@@ -16,6 +16,13 @@ cp -avf "/ctx/system_files"/. /
 # behaviour from them (the ISO builder, package tooling) keep working.
 /ctx/branding.sh "$(realpath /usr/lib/os-release)" "${REPO_URL}"
 
+### Default wallpaper
+# The base image's Plasma theme names its default wallpaper "Fedora", a link
+# that Fedora keeps for exactly this purpose. Point it at the NozaOS
+# wallpaper so that new users, the first-boot wizard and the lock screen get
+# it. This goes away once NozaOS ships its own Plasma theme.
+ln -sfn NozaOS /usr/share/wallpapers/Fedora
+
 ### Icon cache
 # The logo is added to the hicolor icon theme by system_files/, so its cache
 # has to be rebuilt for toolkits that rely on it.

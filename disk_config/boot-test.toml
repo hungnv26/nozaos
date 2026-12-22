@@ -9,6 +9,13 @@ name = "tester"
 password = "nozaostest"
 groups = ["wheel"]
 
-# The installer adds these on real installs; they turn on the boot splash.
+# Marks the first-boot wizard as done, so that the VM goes to the login screen.
+[[customizations.files]]
+path = "/etc/plasma-setup-done"
+data = ""
+
+# "rhgb quiet" turns on the boot splash; the installer adds both on real
+# installs. The disk builder also adds a serial console, which would make the
+# splash fall back to text, so tell the splash to ignore it.
 [customizations.kernel]
-append = "rhgb quiet"
+append = "rhgb quiet plymouth.ignore-serial-consoles"
