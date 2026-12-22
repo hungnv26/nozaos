@@ -11,8 +11,9 @@ REPO_URL="https://github.com/hungnv26/nozaos"
 cp -avf "/ctx/system_files"/. /
 
 ### Identity
-# Rename the system in os-release. ID stays "fedora" so that tools which pick
-# their behaviour from it (the ISO builder, package tooling) keep working.
+# Rename the system in os-release. ID and ID_LIKE are left as the base image
+# sets them ("fedora-remix" and "fedora") so that tools which pick their
+# behaviour from them (the ISO builder, package tooling) keep working.
 /ctx/branding.sh "$(realpath /usr/lib/os-release)" "${REPO_URL}"
 
 ### Packages
