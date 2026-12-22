@@ -1,5 +1,6 @@
 /*
-   Sets the application launcher's button to the NozaOS logo.
+   Sets the application launcher's button to the NozaOS logo. The panel is
+   dark, so this uses the logo's version for dark backgrounds.
 
    Plasma runs each script in this folder once per user. This one follows
    the same pattern as the 00-start-here-2.js script from Fedora's
@@ -21,6 +22,6 @@ for (var i = 0; i < panels.length; ++i) {
             widget.type != "org.kde.plasma.kickerdash")
             continue;
         widget.currentConfigGroup = ["General"];
-        widget.writeConfig("icon", "nozaos-logo-icon");
+        widget.writeConfig("icon", "nozaos-start-here");
     }
 }

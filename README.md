@@ -30,6 +30,7 @@ A push to `main` builds the image and publishes it to `ghcr.io/hungnv26/nozaos`.
 The logo lives in `system_files/usr/share/nozaos/logos/` as SVG: the mark alone, the stacked logo and the horizontal logo, each with a `-dark` version for dark backgrounds. Other places point at these files:
 
 - `usr/share/pixmaps/nozaos-logo.svg` and the `nozaos-logo-icon` icon are links to the mark.
+- The `nozaos-start-here` icon, used for the start button on the dark panel, is a link to the dark version of the mark.
 - `usr/share/plymouth/themes/spinner/watermark.png` is the horizontal dark logo rendered at 64 px high, shown at the bottom of the boot splash.
 - `usr/share/wallpapers/NozaOS/` is an interim wallpaper built from the mark, used on the login screen.
 
