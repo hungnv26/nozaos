@@ -96,19 +96,32 @@ wine_runs() {
 # account's password from disk_config/boot-test.toml to become root.
 wine_diagnosis() {
     as_root() { echo nozaostest | sudo -S -p '' "$@"; }
-    echo "## who and mode"; id -Z; getenforce; getsebool -a | grep -E 'exec(mod|heap|stack|mem)'
-    echo "## labels"
-    ls -Z /usr/bin/wine64 /usr/lib64/wine-wow64/wine/i386-windows/ntdll.dll /usr/lib64/wine-wow64/wine/x86_64-windows/ntdll.dll
-    ls -lZ "${HOME}/.wine/drive_c/windows/syswow64/ntdll.dll" "${HOME}/.wine/drive_c/windows/system32/ntdll.dll"
-    echo "## mounts"; findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS / /sysroot /var /usr
-    echo "## denials"; as_root ausearch -m avc,user_avc -ts boot 2>&1 | tail -n 80
-    echo "## with SELinux reporting only"
-    as_root setenforce 0
-    rm -rf "${HOME}/.wine"
-    WINEDEBUG=err+all timeout 200 wine cmd /c echo nozaos-wine-permissive 2>&1 | tail -n 30
-    timeout 30 wineserver -k > /dev/null 2>&1 || true
-    as_root setenforce 1
-    echo "## denials while reporting only"; as_root ausearch -m avc,user_avc -ts recent 2>&1 | tail -n 60
+    denials() { as_root journalctl -b --no-pager -o cat -g 'avc: +denied' 2> /dev/null; as_root ausearch -m avc -ts boot 2> /dev/null | grep denied; }
+    try_wine() {
+        rm -rf "${HOME}/.wine"
+        WINEDEBUG=-all timeout "$1" wine cmd /c echo "nozaos-wine-$2" 2>&1 | grep -v -E 'MESA|radv' | tail -n 5
+        timeout 30 wineserver -k > /dev/null 2>&1 || true
+    }
+    echo "## who and mode"; id -Z; getenforce; systemctl is-active auditd; grep -v '^#' /etc/selinux/semanage.conf | grep .
+    echo "## mounts"; grep -E ' (/|/sysroot|/usr|/var) ' /proc/mounts
+    echo "## labels of the stored files"
+    as_root sh -c 'ls -dZ /sysroot/composefs /sysroot/ostree/repo/objects /sysroot/ostree/repo/objects/00 2>&1; find /sysroot/ostree/repo/objects/00 /sysroot/composefs -type f 2> /dev/null | head -n 3 | xargs -r ls -Z'
+    echo "## denials so far"; denials | tail -n 30
+    if ! denials | grep -q .; then
+        echo "## none recorded: switching the quiet rules off and trying again"
+        as_root semodule -DB
+        try_wine 90 quiet-rules-off
+        as_root semodule -B
+        echo "## denials now"; denials | tail -n 40
+    fi
+    echo "## rules that would allow what was denied"
+    denials | sed -nE 's/.*denied +\{ ([a-z_ ]+) \}.*scontext=[^:]+:[^:]+:([^:]+):.*tcontext=[^:]+:[^:]+:([^:]+):.*tclass=([a-z_]+).*/(allow \2 \3 (\4 (\1)))/p' | sort -u | tee "${WORK}/nozaos-wine-test.cil"
+    if [[ -s "${WORK}/nozaos-wine-test.cil" ]]; then
+        echo "## with those rules loaded"
+        as_root semodule -i "${WORK}/nozaos-wine-test.cil"
+        try_wine 150 with-rules
+        as_root semodule -r nozaos-wine-test
+    fi
 }
 check ".exe files open with Wine" exe_opens_with_wine
 check "Wine runs a Windows command" wine_runs
@@ -176,9 +189,6 @@ echo "DONE  passed=${passed} failed=${failed}" >> "${RESULTS}"
     echo; echo "## flatpak apps"; flatpak list --system --app --columns=application 2>&1
     echo; echo "## preinstall service"; systemctl status nozaos-flatpak-preinstall.service nozaos-flatpak-preinstall.timer --no-pager 2>&1 | head -n 40
     echo; echo "## start menu log lines"; cat "${WORK}/startmenu-log.txt" 2> /dev/null
-    echo; echo "## wine files"
-    ls -la /usr/bin/wine /etc/alternatives/wine /usr/share/wine /usr/share/wine/mono /usr/share/wine/mono/*/bin 2>&1 | head -n 60
-    env | grep -i wine
     echo; echo "## skopeo, right key"; head -n 8 "${WORK}/skopeo-good.txt" 2> /dev/null
     echo; echo "## skopeo, wrong key"; head -n 8 "${WORK}/skopeo-bad.txt" 2> /dev/null
     echo; echo "## disk"; df -h / /var 2>&1

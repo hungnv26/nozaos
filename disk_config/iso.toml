@@ -10,6 +10,11 @@
 contents = """
 %post
 bootc switch --mutate-in-place --enforce-container-sigpolicy --transport registry ghcr.io/hungnv26/nozaos:latest
+# If an account was made in the installer, skip the first-boot wizard, whose
+# job is to make one.
+if awk -F: '$3 >= 1000 && $3 < 60000 { found = 1 } END { exit !found }' /etc/passwd; then
+    touch /etc/plasma-setup-done
+fi
 %end
 """
 
