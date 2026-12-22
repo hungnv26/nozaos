@@ -125,11 +125,14 @@ shot "light-2-about"
 
 # Alt+Tab. The number is the pause in milliseconds between each key going
 # down and coming back up: Alt down, Tab down, Tab up, Alt up. The switcher
-# is open from the second step to the last, about 1.5 to 4.5 seconds in.
-monitor "sendkey alt-tab 1500"
-sleep 2
-shot "light-3-switcher"
-sleep 6
+# is open from the second step to the last, about 2.5 to 7.5 seconds in.
+monitor "sendkey alt-tab 2500"
+sleep 3
+shot "light-3-switcher-a"
+shot "light-3-switcher-b"
+sleep 1
+shot "light-3-switcher-c"
+sleep 5
 
 # Switch to the dark theme from a terminal; the open windows follow.
 launch "konsole"
