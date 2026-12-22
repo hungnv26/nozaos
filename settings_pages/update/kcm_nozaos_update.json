@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Description": "See the installed version, get updates, or go back to the previous version",
+        "Icon": "system-software-update",
+        "Name": "NozaOS Update"
+    },
+    "X-KDE-Keywords": "update,upgrade,version,restart,rollback,previous version,go back",
+    "X-KDE-System-Settings-Parent-Category": "nozaos-update",
+    "X-KDE-Weight": 10
+}

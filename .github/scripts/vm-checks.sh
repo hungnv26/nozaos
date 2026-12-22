@@ -134,6 +134,21 @@ check "The system has a language, with the NozaOS names first" language_is_set
 check "The Files window is titled Files" files_window_title
 check "Task Manager opens on its Apps page, titled Task Manager" task_manager_title
 check "This PC opens in a window of its own" this_pc_window
+# The pages NozaOS adds to Settings: listed, and opening without an error.
+settings_page() {
+    local page="$1" title="$2"
+    kcmshell6 --list 2> /dev/null | grep -q "^${page} " || { echo "${page} is not among the Settings pages"; return 1; }
+    pkill -x systemsettings || true
+    systemsettings "${page}" > /tmp/settings-page.log 2>&1 &
+    sleep 8
+    window_titled "${title} — Settings" || return 1
+    if grep -q "Error loading QML" /tmp/settings-page.log; then
+        grep -m3 "qml" /tmp/settings-page.log
+        return 1
+    fi
+}
+check "Settings has the NozaOS Update page" settings_page kcm_nozaos_update "NozaOS Update"
+check "Settings has the Windows apps page" settings_page kcm_nozaos_windowsapps "Windows apps"
 if ((installed)); then
     check "The system disk has a name" system_disk_named
 fi

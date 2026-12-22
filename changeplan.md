@@ -18,15 +18,15 @@ Rules that apply to every item:
 | 2 | Real PCs | Started 2026-12-23: the USB stick boots a Lenovo X280 and reaches the installer. Nothing else checked yet |
 | 3 | Look | Wallpaper is a placeholder; some KDE names still show; one colour decision open |
 | 4 | Files and Task Manager | Only two defaults are set. The layouts in the mockups are not built |
-| 5 | Settings | Groups are renamed and reordered. Four groups are missing and the app is still KDE's |
+| 5 | Settings | Groups are renamed and reordered; Update and Windows apps pages added 2026-12-23. Accounts and Gaming groups are missing and the app is still KDE's |
 | 6 | Keyboard shortcuts | Only Ctrl+Shift+Esc is set by NozaOS and tested |
 | 7 | Windows apps and ecosystem | Wine and Bottles are in. Office, games, mail, Microsoft 365 and an app test list are not |
-| 8 | Built-in AI | Not started. The first decisions are open |
+| 8 | Built-in AI | **Paused by the user on 2026-12-23.** Not started; the user will change this section first and say when to run it |
 | 9 | Release | No lasting download, no version numbers, one update channel |
 | 10 | Housekeeping | Key backup, one open pull request, small clean-ups |
 
 Suggested order: 1 and 2 first, because a real PC is on the desk now; then 3, 4 and 6
-(small, visible); then 7 and 9; then the two large ones, 5d and 8.
+(small, visible); then 7 and 9; then the large one, 5d. Section 8 is paused.
 
 ## 1. Installer
 
@@ -104,9 +104,9 @@ Wi-Fi, sound or sleep.
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 5a | Missing groups | The mockup's sidebar also has Accounts, Gaming, Windows apps and Update. None is shipped as a NozaOS group yet. Checked 2026-12-23: KDE's Settings only lists pages that are compiled plug-ins, and each plug-in names its own group, so new groups and pages (5a to 5c) need the same compile step as 5d |
-| 5b | Update page | A plain page: what version is installed, check for updates, restart to finish, go back to the previous version |
-| 5c | Windows apps page | Where Wine and Bottles settings are reached from Settings |
+| 5a | Missing groups | The mockup's sidebar also has Accounts, Gaming, Windows apps and Update. None is shipped as a NozaOS group yet. Checked 2026-12-23: KDE's Settings only lists pages that are compiled plug-ins, and each plug-in names its own group, so new groups and pages need compiled code. **Partly done 2026-12-23:** the image build now has a compile stage (`settings_pages/`), and the Update and Windows apps groups are in, seen on the X280. Still missing: Accounts (KDE's Users page sits under System and cannot be moved without more code) and Gaming (waits for 7b) |
+| 5b | Update page | **Done 2026-12-23, seen on the X280:** "NozaOS Update" shows the version in use and the one waiting, with Restart now, Check for updates and Go back. Open: the buttons have not been pressed yet (2d covers a real update and going back); KDE's own "Software Update" page is still listed under System |
+| 5c | Windows apps page | **Done 2026-12-23, seen on the X280:** says whether Wine and Bottles are in place, opens Bottles, runs a chosen .exe or .msi, leads to Default apps, and says plainly that not everything runs. Open: the buttons have not been pressed yet |
 | 5d | A Settings app of NozaOS's own | **Large.** A new program that shows KDE's settings pages inside the mockup's layout (sidebar plus cards). It is compiled code, so the build needs a compile step it does not have today |
 
 ## 6. Keyboard shortcuts
@@ -136,6 +136,10 @@ the start menu.
 | 7j | Desktop Office and Adobe through a hidden Windows VM (WinApps) | Later and optional. The user needs their own Windows licence |
 
 ## 8. Built-in AI
+
+**Paused by the user on 2026-12-23: do not start any item here.** The user wants to
+change this section first and will say when to run it. "Do all items" does not include
+section 8 until then.
 
 Nothing is built. The README and the website present it as planned.
 
@@ -192,3 +196,7 @@ Nothing is built. The README and the website present it as planned.
 - **2026-12-23:** automatic screen locking switched off on the X280 at the user's word,
   for testing. Done and seen there: 4b, 4d. To switch locking back on: Settings,
   Screen Locking.
+- **2026-12-23:** Settings pages 5b and 5c built and seen on the X280. Found there:
+  Bottles had not been installed, because the X280's installed image is older than the
+  list of apps to install; with today's files the step installs it.
+- **2026-12-23:** the user paused section 8 (built-in AI) to rework it before it is run.

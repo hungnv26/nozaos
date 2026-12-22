@@ -22,7 +22,8 @@ None of this is in the image yet. Which models to use, how they are packaged in 
 
 | Path | Purpose |
 |---|---|
-| `Containerfile` | Picks the base image (`kinoite-main`, pinned to a Fedora release) and runs the build script |
+| `Containerfile` | Picks the base image (`kinoite-main`, pinned to a Fedora release), compiles the Settings pages and runs the build script |
+| `settings_pages/` | The pages NozaOS adds to the Settings app: **NozaOS Update** (version in use, check for updates, restart to finish, go back to the previous version) and **Windows apps** (whether Wine and Bottles are in place, run an installer, default apps). Each page is a QML file plus a few lines of C++ that register it; the only compiled code in the repo |
 | `build_files/build.sh` | Every change made to the base image: files, identity, packages |
 | `build_files/branding.sh` | Rewrites `os-release` so that the system presents itself as NozaOS |
 | `system_files/` | Files copied to `/` in the image as is (for example `system_files/etc/...`) |
@@ -123,6 +124,7 @@ Open a pull request to have the change built without publishing it.
 - **Once, on the PC:** `sudo systemctl enable --now sshd`. Run the script in a terminal, because the PC asks for its account password.
 - **Files under `/usr`** last until the PC restarts; a restart brings back the installed image.
 - **Files under `/etc`** stay, and the PC then keeps its own copy of them through later updates. `tools/push-to-pc.sh --reset user@pc` puts the image's copies back.
+- **Settings pages:** `tools/push-pages-to-pc.sh user@pc` compiles `settings_pages/` on the PC, in a container, and installs the result. The first run takes a few minutes, later ones seconds.
 - **Also run on the PC:** `build_files/tweaks.sh` (app names and shortcuts). Changed shortcuts work after logging out and in again.
 - **Not covered:** the rest of `build_files/build.sh` (packages, SELinux rules, the boot splash), and the installer. Files under `etc/skel` and the taskbar layout only reach accounts created afterwards.
 

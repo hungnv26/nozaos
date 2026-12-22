@@ -1,0 +1,10 @@
+# A group NozaOS adds to the Settings app. Its page is built from
+# settings_pages/ in the repo.
+[Desktop Entry]
+Type=Service
+X-KDE-System-Settings-Category=nozaos-update
+X-KDE-System-Settings-Parent-Category=
+X-KDE-Weight=95
+Icon=system-software-update
+
+Name=Update

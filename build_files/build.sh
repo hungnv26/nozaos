@@ -26,6 +26,8 @@ dnf5 install -y "${PACKAGES[@]}"
 ### System files
 # Everything under system_files/ in the git repo is copied to / as is.
 cp -avf "/ctx/system_files"/. /
+# The Settings pages compiled in the Containerfile's "pages" stage.
+cp -avf /pages/. /
 
 ### Identity
 # Rename the system in os-release. ID and ID_LIKE are left as the base image

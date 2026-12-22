@@ -89,7 +89,7 @@ fi
 step "QML (qmllint)"
 qmllint="$(command -v qmllint-qt6 || command -v qmllint || echo /usr/lib64/qt6/bin/qmllint)"
 if [[ -x "${qmllint}" ]]; then
-    mapfile -t qml < <(find system_files -name '*.qml' | sort)
+    mapfile -t qml < <(find system_files settings_pages -name '*.qml' | sort)
     echo "${#qml[@]} files"
     # Warnings are printed for the reader; only errors fail the check. The
     # "unqualified" warnings are about i18n(), which Plasma provides at run time.
