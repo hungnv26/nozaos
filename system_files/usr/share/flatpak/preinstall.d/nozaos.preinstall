@@ -5,3 +5,13 @@
 [Flatpak Preinstall com.usebottles.bottles]
 Branch=stable
 IsRuntime=false
+
+# LibreOffice opens and saves Word, Excel and PowerPoint files.
+[Flatpak Preinstall org.libreoffice.LibreOffice]
+Branch=stable
+IsRuntime=false
+
+# Thunderbird: mail and calendar.
+[Flatpak Preinstall org.mozilla.thunderbird]
+Branch=stable
+IsRuntime=false

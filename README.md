@@ -95,6 +95,7 @@ All paths are under `system_files/`.
 | `usr/share/flatpak/preinstall.d/nozaos.preinstall` | Apps installed from Flathub in the background on a new system. Today that is Bottles, which manages Windows apps |
 | `usr/lib/systemd/system/nozaos-flatpak-preinstall.*`, `usr/libexec/nozaos-flatpak-preinstall` | The timer and script that do that installing |
 | `usr/bin/nozaos-windows-apps`, `usr/share/applications/nozaos-windows-apps.desktop` | "Windows apps" in the start menu: opens Bottles, or offers to install it |
+| `usr/bin/nozaos-games`, `usr/share/applications/nozaos-games.desktop` | "Games" in the start menu: opens Steam, or offers to get it from the Store. Steam is not preinstalled |
 
 The Store (KDE Discover) installs apps from Flathub, which the build adds as a system-wide source.
 

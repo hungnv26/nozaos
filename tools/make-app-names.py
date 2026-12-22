@@ -52,6 +52,10 @@ NAMES = {
         ("@item", "Removable Devices", "Removable drives"),
         ("KFile System Bookmarks", "Trash", "Recycle Bin"),
     ],
+    "plasma-welcome": [
+        ("@title", "Welcome Center", "NozaOS Tips"),
+        ("@action:inmenu", "About Welcome Center", "About NozaOS Tips"),
+    ],
     "org.kde.plasmasetup": [
         (None, "Welcome to<br/><b>Plasma Desktop</b>", "Welcome to<br/><b>NozaOS</b>"),
         (None, "Make Plasma yours", "Make NozaOS yours"),

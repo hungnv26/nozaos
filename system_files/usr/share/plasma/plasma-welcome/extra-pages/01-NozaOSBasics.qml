@@ -28,7 +28,9 @@ Welcome.ScrollablePage {
         { name: i18n("Store"), keys: "", icon: "plasmadiscover", app: "org.kde.discover",
           text: i18n("Install apps and get updates. Apps come from Flathub, the app store shared by most Linux systems.") },
         { name: i18n("Windows apps"), keys: "", icon: "nozaos-windows-apps", app: "nozaos-windows-apps",
-          text: i18n("Many Windows programs and games run on NozaOS. Open an .exe or .msi file to start it, or manage them here.") }
+          text: i18n("Many Windows programs and games run on NozaOS: open an .exe or .msi file to start it, or manage them here. Not every one works. Games whose anti-cheat runs inside Windows itself do not, and neither do some recent versions of large office and design suites.") },
+        { name: i18n("Games"), keys: "", icon: "applications-games", app: "nozaos-games",
+          text: i18n("Steam runs a large part of its Windows catalogue on NozaOS. It is not installed to begin with; this offers to get it from the Store.") }
     ]
 
     ColumnLayout {

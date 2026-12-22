@@ -19,6 +19,11 @@ PACKAGES=(
     okular             # PDF and document viewer
     kcalc              # calculator
     wine               # runs Windows programs: .exe and .msi files open with it
+    # Fonts with the same letter widths as Calibri and Cambria, the defaults in
+    # Office files, so that such files keep their layout. (Arial, Times New
+    # Roman and Courier New are covered by Liberation, which the base has.)
+    google-carlito-fonts
+    google-caladea-fonts
 )
 
 dnf5 install -y "${PACKAGES[@]}"

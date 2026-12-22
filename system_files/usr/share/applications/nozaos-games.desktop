@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Games
+GenericName=Games Store and Launcher
+Comment=Play games, including many made for Windows
+Icon=applications-games
+Exec=nozaos-games
+Categories=Game;
+Keywords=games;steam;proton;play;

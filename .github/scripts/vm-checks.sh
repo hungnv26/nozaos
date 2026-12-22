@@ -195,6 +195,16 @@ wine_diagnosis() {
 check ".exe files open with Wine" exe_opens_with_wine
 check "Wine runs a Windows command" wine_runs
 check "The Windows apps launcher is in the menu" test -x /usr/bin/nozaos-windows-apps -a -f /usr/share/applications/nozaos-windows-apps.desktop
+check "The Games launcher is in the menu" test -x /usr/bin/nozaos-games -a -f /usr/share/applications/nozaos-games.desktop
+# Office files ask for Calibri and Cambria; fonts of the same widths stand in.
+font_stands_in() {
+    local answer
+    answer="$(fc-match "$1")"
+    [[ "${answer}" == *"$2"* ]] || { echo "$1 is shown with: ${answer}"; return 1; }
+}
+check "Calibri text is shown in a font of the same width" font_stands_in Calibri Carlito
+check "Cambria text is shown in a font of the same width" font_stands_in Cambria Caladea
+check "Arial text is shown in a font of the same width" font_stands_in Arial Liberation
 
 ### App store
 flathub_set_up() { flatpak remotes --system --columns=name | grep -qx flathub; }

@@ -20,7 +20,7 @@ Rules that apply to every item:
 | 4 | Files and Task Manager | Only two defaults are set. The layouts in the mockups are not built |
 | 5 | Settings | Groups are renamed and reordered; Update and Windows apps pages added 2026-12-23. Accounts and Gaming groups are missing and the app is still KDE's |
 | 6 | Keyboard shortcuts | Only Ctrl+Shift+Esc is set by NozaOS and tested |
-| 7 | Windows apps and ecosystem | Wine and Bottles are in. Office, games, mail, Microsoft 365 and an app test list are not |
+| 7 | Windows apps and ecosystem | Wine, Bottles, LibreOffice and Thunderbird are in, with a Games entry. Microsoft 365, an app test list and a real installer run are not |
 | 8 | Built-in AI | **Paused by the user on 2026-12-23.** Not started; the user will change this section first and say when to run it |
 | 9 | Release | No lasting download, no version numbers, one update channel |
 | 10 | Housekeeping | Key backup, one open pull request, small clean-ups |
@@ -124,15 +124,15 @@ the start menu.
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 7a | Office suite | LibreOffice is in the Store but not preinstalled. Preinstalling adds a large download on first start. Also check that Office files open with it and that fonts matching Microsoft's sizes are present |
-| 7b | Games | Steam with Proton is not preinstalled. Decide how to ship it and add a Games entry to the start menu |
-| 7c | Mail | The mockup pins a Mail app; none is chosen yet |
+| 7a | Office suite | **Done 2026-12-23, seen on the X280:** LibreOffice is installed in the background on a new system (811 MB on disk) and Word and Excel files open with it. **Built, not yet seen:** fonts with the widths of Calibri and Cambria (Carlito, Caladea); the X280 showed those in Noto, which shifts layouts. A check is added. To undo the preinstall, remove its entry from `nozaos.preinstall` |
+| 7b | Games | **Built 2026-12-23:** a "Games" entry in the start menu opens Steam, or offers to get it from the Store. Steam is not preinstalled: it is not free software, so installing it is left to the user. Open: the entry has not been clicked on the X280; no game has been run (2g) |
+| 7c | Mail | **Done 2026-12-23, seen on the X280:** Thunderbird is installed in the background on a new system (336 MB) and opens mail links. Not pinned to the taskbar: a pin for an app that is still downloading shows as a blank icon |
 | 7d | Microsoft 365 and OneDrive | Web apps installed as desktop apps, a OneDrive entry in Files, Edge offered in the Store |
 | 7e | Windows app test list | 20 to 30 popular apps and games checked on every release. Today's test runs one Windows command only |
 | 7f | A real installer end to end | Double-click a real `setup.exe`, install, find the app in the start menu, see it in Task Manager |
-| 7g | Windows drives | NTFS read and write, and unlocking a BitLocker drive, are untested |
+| 7g | Windows drives | **Partly done 2026-12-23:** on the X280 a small NTFS disk image was opened through the same service Files uses and files were written to it. Still to do with real drives: an NTFS USB drive opened from Files, and a BitLocker drive |
 | 7h | Review the SELinux rule added for Wine | `usr/share/nozaos/selinux/nozaos-wine.cil` is broader than ideal. Narrow it, or drop it once Fedora's policy handles this case |
-| 7i | Tips page on what will not run | Check that Tips says plainly that some apps and anti-cheat games do not work |
+| 7i | Tips page on what will not run | **Built 2026-12-23:** Tips said nothing about it; its "Windows apps" card now says that games with Windows-level anti-cheat and some large office and design suites do not run, and the Settings page says the same. Tips opens on the X280 (titled "NozaOS Tips" now); the card itself is on a later page that has not been paged to |
 | 7j | Desktop Office and Adobe through a hidden Windows VM (WinApps) | Later and optional. The user needs their own Windows licence |
 
 ## 8. Built-in AI
@@ -199,4 +199,8 @@ Nothing is built. The README and the website present it as planned.
 - **2026-12-23:** Settings pages 5b and 5c built and seen on the X280. Found there:
   Bottles had not been installed, because the X280's installed image is older than the
   list of apps to install; with today's files the step installs it.
+- **2026-12-23:** decisions taken while doing section 7, all easy to reverse: LibreOffice
+  and Thunderbird are preinstalled (in the background, from Flathub); Steam is offered,
+  not preinstalled. 7d (Microsoft 365 web apps) is not started: an entry named after
+  Microsoft's product would cross this file's own legal line, so it needs the user's word.
 - **2026-12-23:** the user paused section 8 (built-in AI) to rework it before it is run.
