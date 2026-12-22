@@ -35,6 +35,9 @@ FocusScope {
 
     property bool showAllApps: false
     property bool powerOpen: false
+    // Where the pointer was last seen; see pointerMoved().
+    property point lastPointer
+    property bool pointerSeen: false
     readonly property bool searching: searchField.text.length > 0
     readonly property string view: searching ? "results" : showAllApps ? "apps" : "home"
     // The list the arrow keys act on, if the visible view has one.
@@ -51,12 +54,24 @@ FocusScope {
         searchField.text = "";
         showAllApps = false;
         powerOpen = false;
+        pointerSeen = false;
         appsList.positionViewAtBeginning();
         searchField.forceActiveFocus();
     }
 
     function close() {
         launcher.expanded = false;
+    }
+
+    // True if the pointer has moved since it was last seen. A list reports
+    // the pointer whenever its lines move under it, also while the pointer
+    // rests: a search result must not become the marked one, the one Enter
+    // opens, just because it appeared under a pointer nobody is moving.
+    function pointerMoved(position: point): bool {
+        const moved = pointerSeen && (position.x !== lastPointer.x || position.y !== lastPointer.y);
+        lastPointer = position;
+        pointerSeen = true;
+        return moved;
     }
 
     // Opens line `index` of `model`, then closes the menu.
@@ -348,7 +363,12 @@ FocusScope {
                         current: ListView.isCurrentItem
                         text: model.display ?? ""
                         icon: model.decoration
-                        onHovered: appsList.currentIndex = index
+                        hoverHighlight: false
+                        onHovered: position => {
+                            if (menu.pointerMoved(position)) {
+                                appsList.currentIndex = index;
+                            }
+                        }
                         onActivated: menu.run(appsList.model, index)
                         onMenuRequested: menu.openItemMenu(this, model.favoriteId)
                     }
@@ -386,7 +406,12 @@ FocusScope {
                         text: model.display ?? ""
                         note: model.description ?? ""
                         icon: model.decoration
-                        onHovered: resultsList.currentIndex = index
+                        hoverHighlight: false
+                        onHovered: position => {
+                            if (menu.pointerMoved(position)) {
+                                resultsList.currentIndex = index;
+                            }
+                        }
                         onActivated: menu.run(resultsList.model, index)
                         onMenuRequested: menu.openItemMenu(this, model.favoriteId)
                     }

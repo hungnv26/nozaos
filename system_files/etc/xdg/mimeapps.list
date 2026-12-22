@@ -1,7 +1,9 @@
 # What opens a file when the user has not chosen an app.
 #
-# Windows programs and installers run through Wine, which is part of NozaOS.
+# Folders open in Files. Windows programs and installers run through Wine,
+# which is part of NozaOS.
 [Default Applications]
+inode/directory=org.kde.dolphin.desktop
 application/x-ms-dos-executable=wine.desktop
 application/x-msdownload=wine.desktop
 application/x-msi=wine.desktop

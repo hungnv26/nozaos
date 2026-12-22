@@ -118,6 +118,7 @@ sleep 5
 launch "terminal"
 sleep 12
 type_text "curl -s 10.0.2.2:${PORT}/vm-checks.sh | bash"
+shot "checks-0-typed"
 monitor "sendkey ret"
 if ! wait_for_line "${OUT}/vm/results.txt" "DONE" 600; then
     echo "The checks inside the virtual machine did not report back in time." >&2

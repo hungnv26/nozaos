@@ -80,6 +80,7 @@ launch() {
 
 # Waits until a file exists and holds a line starting with the given text.
 # Returns 1 if that has not happened after the given number of seconds.
+# Taps Shift now and then, so that the idle desktop does not blank its screen.
 wait_for_line() {
     local file="$1" text="$2" seconds="$3" waited=0
     until grep -q "^${text}" "${file}" 2> /dev/null; do
@@ -88,5 +89,8 @@ wait_for_line() {
         fi
         sleep 5
         waited=$((waited + 5))
+        if ((waited % 30 == 0)); then
+            monitor "sendkey shift"
+        fi
     done
 }

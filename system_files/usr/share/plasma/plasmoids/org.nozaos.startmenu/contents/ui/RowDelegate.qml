@@ -14,10 +14,14 @@ Item {
     property var icon
     property bool current: false
     property bool large: false
+    // False in lists that mark the line under the pointer as current
+    // themselves, so that the line is not highlighted twice over.
+    property bool hoverHighlight: true
 
     signal activated()
     signal menuRequested()
-    signal hovered()
+    // The pointer is over this line, at this place on the screen.
+    signal hovered(point position)
 
     implicitHeight: (large ? Kirigami.Units.iconSizes.medium : Kirigami.Units.iconSizes.smallMedium)
                     + Kirigami.Units.largeSpacing * 2
@@ -33,7 +37,7 @@ Item {
         anchors.bottomMargin: 1
         radius: Kirigami.Units.cornerRadius * 1.5
         color: Kirigami.Theme.highlightColor
-        opacity: mouse.pressed ? 0.28 : mouse.containsMouse || row.current ? 0.16 : 0
+        opacity: mouse.pressed ? 0.28 : (row.hoverHighlight && mouse.containsMouse) || row.current ? 0.16 : 0
     }
 
     RowLayout {
@@ -78,7 +82,7 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onPositionChanged: row.hovered()
+        onPositionChanged: mouse => row.hovered(row.mapToGlobal(mouse.x, mouse.y))
         onClicked: mouse => {
             if (mouse.button === Qt.RightButton) {
                 row.menuRequested();

@@ -12,7 +12,7 @@
     </entry>
     <entry name="favoriteApps" type="StringList">
       <label>The pinned apps, in order. An app that is not installed is left out.</label>
-      <default>preferred://filemanager,preferred://browser,systemsettings.desktop,org.kde.discover.desktop,nozaos-windows-apps.desktop,org.kde.gwenview.desktop,org.kde.konsole.desktop,org.kde.plasma-systemmonitor.desktop,org.kde.kwrite.desktop,org.kde.kcalc.desktop,org.kde.okular.desktop,org.kde.plasma-welcome.desktop</default>
+      <default>org.kde.dolphin.desktop,preferred://browser,systemsettings.desktop,org.kde.discover.desktop,nozaos-windows-apps.desktop,org.kde.gwenview.desktop,org.kde.konsole.desktop,org.kde.plasma-systemmonitor.desktop,org.kde.kwrite.desktop,org.kde.kcalc.desktop,org.kde.okular.desktop,org.kde.plasma-welcome.desktop</default>
     </entry>
   </group>
 </kcfg>

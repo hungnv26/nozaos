@@ -63,7 +63,9 @@ apps_installed() {
         command -v "${app}" > /dev/null || { echo "${app} is not installed"; return 1; }
     done
 }
+folders_open_in_files() { [[ "$(xdg-mime query default inode/directory)" == "org.kde.dolphin.desktop" ]] || { echo "default is '$(xdg-mime query default inode/directory)'"; return 1; }; }
 check "A new user gets the four desktop icons" desktop_icons
+check "Folders open in Files" folders_open_in_files
 check "The file manager is named Files" has_line 'Name=Files' /usr/share/applications/org.kde.dolphin.desktop
 check "System Settings is named Settings" has_line 'Name=Settings' /usr/share/applications/systemsettings.desktop
 check "Discover is named Store" has_line 'Name=Store' /usr/share/applications/org.kde.discover.desktop
