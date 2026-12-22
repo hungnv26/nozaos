@@ -16,6 +16,12 @@ env:
   IMAGE_REGISTRY: "ghcr.io/${{ github.repository_owner }}"
   DEFAULT_TAG: "latest"
   BIB_IMAGE: "quay.io/centos-bootc/bootc-image-builder:latest"
+  # Where the disk builder gets the installer program's packages. It would
+  # pick these itself for an image that calls itself "fedora"; the base image
+  # calls itself "fedora-remix", which it does not know. Move to the next
+  # Fedora release here together with the Containerfile.
+  FEDORA_REPO: "https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os/"
+  FEDORA_UPDATES_REPO: "https://dl.fedoraproject.org/pub/fedora/linux/updates/45/Everything/x86_64/"
 
 concurrency:
   group: ${{ github.workflow }}
@@ -86,7 +92,10 @@ jobs:
           image: ${{ env.IMAGE_REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DEFAULT_TAG }}
           chown: ${{ env.USER_UID }}:${{ env.USER_GID }}
           types: anaconda-iso
-          additional-args: --use-librepo=True --rootfs btrfs
+          additional-args: >-
+            --use-librepo=True --rootfs btrfs
+            --force-repo ${{ env.FEDORA_REPO }}
+            --force-repo ${{ env.FEDORA_UPDATES_REPO }}
 
       - name: Show kernel denials if the ISO build failed
         if: failure()
