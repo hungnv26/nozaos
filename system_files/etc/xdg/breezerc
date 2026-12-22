@@ -1,3 +1,4 @@
-# Window title bars: the title on the left, next to the window's icon.
+# For anyone who switches the window frames back to Breeze: the title on the
+# left, as in the NozaOS frames.
 [Windeco]
 TitleAlignment=AlignLeft

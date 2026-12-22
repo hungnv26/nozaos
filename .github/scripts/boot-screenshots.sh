@@ -119,6 +119,12 @@ sleep 3
 launch "dolphin"
 sleep 15
 shot "light-1-files"
+# Meta+Page Up maximises the window, and again puts it back.
+monitor "sendkey meta_l-pgup"
+sleep 4
+shot "light-1-files-maximised"
+monitor "sendkey meta_l-pgup"
+sleep 4
 launch "about"
 sleep 15
 shot "light-2-about"

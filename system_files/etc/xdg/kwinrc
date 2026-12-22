@@ -1,6 +1,12 @@
-# Title bar buttons: the window's icon on the left; minimise, maximise and
-# close on the right.
+# Window frames: the NozaOS title bar and buttons. The window's icon is on
+# the left; minimise, maximise and close are on the right. Windows have no
+# visible border; BorderSize=None also gives them an unseen strip around the
+# edge to grab for resizing.
 [org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__NozaOS
+BorderSize=None
+BorderSizeAuto=false
 ButtonsOnLeft=M
 ButtonsOnRight=IAX
 
