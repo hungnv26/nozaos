@@ -230,14 +230,7 @@ section.block { padding: 112px 0 0; }
 .note { margin-top: 28px; font-size: .95rem; color: var(--muted); max-width: 70ch; }
 
 /* Try */
-.warn {
-  margin-top: 32px; display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start;
-  padding: 16px 18px; border-radius: 14px;
-  background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-text);
-  max-width: 78ch;
-}
-.warn svg { width: 22px; height: 22px; margin-top: 2px; }
-.ways { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.ways { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 640px; }
 .ways .card h3 { margin-top: 0; }
 .tag {
   display: inline-block; margin-bottom: 14px; padding: 4px 10px; border-radius: 999px;
@@ -245,23 +238,6 @@ section.block { padding: 112px 0 0; }
   background: light-dark(#e3edff, #14264d); color: var(--link);
 }
 .tag.quiet { background: var(--surface-2); color: var(--muted); }
-.cmd {
-  margin-top: 18px; display: flex; align-items: stretch;
-  background: var(--code-bg); color: var(--code-text);
-  border-radius: 12px; overflow: hidden;
-}
-.cmd pre {
-  margin: 0; padding: 16px 18px; flex: 1; min-width: 0; overflow-x: auto;
-  font-family: var(--mono); font-size: .92rem; line-height: 1.5; white-space: pre;
-}
-.cmd button {
-  flex: none; min-width: 84px; padding: 0 16px;
-  border: 0; border-left: 1px solid rgba(255, 255, 255, .14);
-  background: transparent; color: var(--code-text);
-  font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
-}
-.cmd button:hover { background: rgba(255, 255, 255, .08); }
-.small { margin-top: 14px; font-size: .95rem; }
 code { font-family: var(--mono); font-size: .9em; padding: 2px 6px; border-radius: 6px; background: var(--surface-2); white-space: nowrap; }
 .card .btn { margin-top: 20px; }
 

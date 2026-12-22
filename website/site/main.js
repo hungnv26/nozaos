@@ -20,21 +20,4 @@
       if (location.hash) this.href = this.getAttribute("href").split("#")[0] + location.hash;
     });
   }
-
-  // Copy button for the install command. Its labels come from the page, so
-  // each language supplies its own.
-  var copy = document.getElementById("copy-cmd");
-  var label = copy.textContent;
-  copy.addEventListener("click", function () {
-    var text = document.getElementById(copy.getAttribute("data-target")).textContent.trim();
-    function done(ok) {
-      copy.textContent = ok ? copy.getAttribute("data-copied") : copy.getAttribute("data-failed");
-      setTimeout(function () { copy.textContent = label; }, 2000);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-    } else {
-      done(false);
-    }
-  });
 })();
