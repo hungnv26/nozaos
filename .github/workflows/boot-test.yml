@@ -69,7 +69,9 @@ jobs:
           image: ${{ env.IMAGE_REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DEFAULT_TAG }}
           chown: ${{ env.USER_UID }}:${{ env.USER_GID }}
           types: qcow2
-          additional-args: --use-librepo=True
+          # The image does not declare a root filesystem type, so name the one
+          # the installer uses by default.
+          additional-args: --use-librepo=True --rootfs btrfs
 
       - name: Boot and take screenshots
         env:
