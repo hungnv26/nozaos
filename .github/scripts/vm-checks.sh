@@ -91,37 +91,15 @@ wine_runs() {
     timeout 30 wineserver -k > /dev/null 2>&1 || true
     grep -q 'nozaos-wine-ok' "${WORK}/wine.txt" || { wine_diagnosis > "${WORK}/wine-diagnosis.txt" 2>&1; return 1; }
 }
-# What to know when Wine fails: the security labels and denials around it, and
-# whether it runs once SELinux only reports instead of refusing. Uses the test
+# What to know when Wine fails: what SELinux refused since boot. Uses the test
 # account's password from disk_config/boot-test.toml to become root.
 wine_diagnosis() {
     as_root() { echo nozaostest | sudo -S -p '' "$@"; }
-    denials() { as_root journalctl -b --no-pager -o cat -g 'avc: +denied' 2> /dev/null; as_root ausearch -m avc -ts boot 2> /dev/null | grep denied; }
-    try_wine() {
-        rm -rf "${HOME}/.wine"
-        WINEDEBUG=-all timeout "$1" wine cmd /c echo "nozaos-wine-$2" 2>&1 | grep -v -E 'MESA|radv' | tail -n 5
-        timeout 30 wineserver -k > /dev/null 2>&1 || true
-    }
-    echo "## who and mode"; id -Z; getenforce; systemctl is-active auditd; grep -v '^#' /etc/selinux/semanage.conf | grep .
-    echo "## mounts"; grep -E ' (/|/sysroot|/usr|/var) ' /proc/mounts
-    echo "## labels of the stored files"
-    as_root sh -c 'ls -dZ /sysroot/composefs /sysroot/ostree/repo/objects /sysroot/ostree/repo/objects/00 2>&1; find /sysroot/ostree/repo/objects/00 /sysroot/composefs -type f 2> /dev/null | head -n 3 | xargs -r ls -Z'
-    echo "## denials so far"; denials | tail -n 30
-    if ! denials | grep -q .; then
-        echo "## none recorded: switching the quiet rules off and trying again"
-        as_root semodule -DB
-        try_wine 90 quiet-rules-off
-        as_root semodule -B
-        echo "## denials now"; denials | tail -n 40
-    fi
-    echo "## rules that would allow what was denied"
-    denials | sed -nE 's/.*denied +\{ ([a-z_ ]+) \}.*scontext=[^:]+:[^:]+:([^:]+):.*tcontext=[^:]+:[^:]+:([^:]+):.*tclass=([a-z_]+).*/(allow \2 \3 (\4 (\1)))/p' | sort -u | tee "${WORK}/nozaos-wine-test.cil"
-    if [[ -s "${WORK}/nozaos-wine-test.cil" ]]; then
-        echo "## with those rules loaded"
-        as_root semodule -i "${WORK}/nozaos-wine-test.cil"
-        try_wine 150 with-rules
-        as_root semodule -r nozaos-wine-test
-    fi
+    echo "## who and mode"; id -Z; getenforce
+    echo "## policy modules"; as_root semodule -l | grep -i nozaos
+    echo "## denials since boot"
+    as_root journalctl -b --no-pager -o cat -g 'avc: +denied' 2> /dev/null | tail -n 40
+    as_root ausearch -m avc -ts boot 2> /dev/null | grep denied | tail -n 40
 }
 check ".exe files open with Wine" exe_opens_with_wine
 check "Wine runs a Windows command" wine_runs

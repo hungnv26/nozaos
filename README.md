@@ -83,6 +83,7 @@ The build script gives KDE's apps plain names in the menu (Files, Settings, Stor
 | --- | --- |
 | `PACKAGES` in `build_files/build.sh` | Wine is part of the image, so `.exe` and `.msi` files open without any setup |
 | `etc/xdg/mimeapps.list` | Makes Wine the default for Windows programs and installers |
+| `usr/share/nozaos/selinux/nozaos-wine.cil` | SELinux rules without which Wine cannot start 32-bit Windows programs on this kind of system. The file explains why; the build loads it |
 | `usr/share/flatpak/preinstall.d/nozaos.preinstall` | Apps installed from Flathub in the background on a new system. Today that is Bottles, which manages Windows apps |
 | `usr/lib/systemd/system/nozaos-flatpak-preinstall.*`, `usr/libexec/nozaos-flatpak-preinstall` | The timer and script that do that installing |
 | `usr/bin/nozaos-windows-apps`, `usr/share/applications/nozaos-windows-apps.desktop` | "Windows apps" in the start menu: opens Bottles, or offers to install it |

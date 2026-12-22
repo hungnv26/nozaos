@@ -97,6 +97,11 @@ if rpm -q kdebugsettings > /dev/null && rpm -e --test kdebugsettings 2> /dev/nul
     rpm -e kdebugsettings
 fi
 
+### SELinux
+# Extra rules, each explained in its file. -n: build the policy without trying
+# to load it into the kernel of the machine that builds the image.
+semodule -n -i /usr/share/nozaos/selinux/nozaos-wine.cil
+
 ### App store
 # The Store installs apps from Flathub. Add Flathub as a system-wide source,
 # unless the base image already has.

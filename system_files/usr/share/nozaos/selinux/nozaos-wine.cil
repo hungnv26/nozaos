@@ -1,0 +1,18 @@
+; NozaOS SELinux rules that let Wine run 32-bit Windows programs.
+;
+; Wine loads a 32-bit Windows library by mapping its file, adjusting the
+; addresses inside the copy in memory, and then marking that copy as code.
+; SELinux calls that last step "execmod". On NozaOS the system files sit on a
+; read-only overlay, and for a file on an overlay the kernel also asks whether
+; the overlay itself, which the kernel mounted at boot as kernel_t, may do
+; it. Stock policy says no, so Wine's 32-bit side fails to start, and with it
+; the setup of every new Wine folder.
+;
+; These rules answer yes for system libraries and shared data, the two places
+; Wine's own files live in. The program doing it is still checked on its own
+; account, as before.
+;
+; The build loads this file: see "SELinux" in build_files/build.sh.
+(allow kernel_t lib_t (file (execmod)))
+(allow kernel_t textrel_shlib_t (file (execmod)))
+(allow kernel_t usr_t (file (execmod)))
