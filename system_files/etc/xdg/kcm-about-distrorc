@@ -1,3 +1,5 @@
 [General]
-LogoPath=/usr/share/pixmaps/nozaos-logo.svg
+# An icon name, so that the About page gets the logo version that suits a
+# light or a dark theme.
+LogoPath=nozaos-logo-icon
 Website=https://github.com/hungnv26/nozaos

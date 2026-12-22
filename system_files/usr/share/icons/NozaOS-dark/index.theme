@@ -1,0 +1,14 @@
+[Icon Theme]
+Name=NozaOS Dark
+Comment=NozaOS icons for dark backgrounds; everything else comes from Breeze Dark
+Inherits=breeze-dark,hicolor
+Example=folder
+FollowsColorScheme=true
+Directories=apps/scalable
+
+[apps/scalable]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications

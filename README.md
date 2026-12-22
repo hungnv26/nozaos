@@ -6,7 +6,7 @@ It is an image-based system built on [Fedora Kinoite](https://fedoraproject.org/
 
 ## Status
 
-Early setup. The image is Kinoite with NozaOS branding: the name, the logo on the boot splash, the About page and the start button, and a NozaOS wallpaper on the login screen. The Windows-style desktop layout, theme, settings, and app compatibility layer are not built yet.
+Early. The image is Kinoite with NozaOS branding and the first version of the NozaOS theme: light and dark colours, a centred floating taskbar, the Inter font and a matching wallpaper. The start menu, icons, settings layout and app compatibility layer are not built yet.
 
 ## How it is built
 
@@ -30,9 +30,24 @@ A push to `main` builds the image and publishes it to `ghcr.io/hungnv26/nozaos`.
 The logo lives in `system_files/usr/share/nozaos/logos/` as SVG: the mark alone, the stacked logo and the horizontal logo, each with a `-dark` version for dark backgrounds. Other places point at these files:
 
 - `usr/share/pixmaps/nozaos-logo.svg` and the `nozaos-logo-icon` icon are links to the mark.
-- The `nozaos-start-here` icon, used for the start button on the dark panel, is a link to the dark version of the mark.
+- The `nozaos-start-here` icon is the start button. It falls back to the dark version of the mark; the NozaOS icon themes (below) pick the version that suits the theme.
 - `usr/share/plymouth/themes/spinner/watermark.png` is the horizontal dark logo rendered at 64 px high, shown at the bottom of the boot splash.
-- `usr/share/wallpapers/NozaOS/` is an interim wallpaper built from the mark, used on the login screen.
+- `usr/share/wallpapers/NozaOS/` is an interim wallpaper built from the mark, with a light version (`contents/images/`) and a dark one (`contents/images_dark/`). It is used on the desktop, the login screen and the lock screen.
+
+## Theme files
+
+All paths are under `system_files/`.
+
+| Path | What it is |
+| --- | --- |
+| `usr/share/color-schemes/NozaOSLight.colors`, `NozaOSDark.colors` | The colours of windows, buttons, selections and title bars |
+| `usr/share/plasma/look-and-feel/org.nozaos.light.desktop/`, `org.nozaos.dark.desktop/` | The two global themes, listed in System Settings as NozaOS Light and NozaOS Dark. Each names its colours, icons, wallpaper and window style in `contents/defaults`. The light one also holds the screen shown while the session starts (`contents/splash/`) |
+| `usr/share/plasma/layout-templates/org.nozaos.desktop.taskbar/` | The taskbar a new user gets: which widgets, in which order, and the pinned apps |
+| `usr/share/icons/NozaOS/`, `NozaOS-dark/` | Icon themes. They hold the NozaOS logo icons and take every other icon from Breeze. Redrawn icons will go here |
+| `etc/xdg/kdeglobals` | System-wide defaults: the default theme and the font. The build appends the light colours to it |
+| `etc/xdg/breezerc`, `etc/xdg/kwinrc` | Title bar layout and the Alt+Tab switcher |
+
+A user who picks other settings in System Settings overrides all of these for their own account. The taskbar layout applies when an account is first set up; later changes to it do not reach existing accounts.
 
 ## Making changes
 

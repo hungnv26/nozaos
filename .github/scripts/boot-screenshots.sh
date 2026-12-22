@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Boots a NozaOS disk image in QEMU and saves screenshots of the boot splash,
-# the login screen and the desktop.
+# the login screen and the desktop, in the light theme and then the dark one.
 #
 # Usage: boot-screenshots.sh <folder holding the qcow2> <output folder>
 #
@@ -48,12 +48,30 @@ shot() {
     fi
 }
 
+# Types lower-case letters, digits and a few signs, one key at a time.
 type_text() {
-    local text="$1" i
+    local text="$1" i char key
     for ((i = 0; i < ${#text}; i++)); do
-        monitor "sendkey ${text:i:1}"
-        sleep 0.3
+        char="${text:i:1}"
+        case "${char}" in
+            " ") key="spc" ;;
+            "-") key="minus" ;;
+            ".") key="dot" ;;
+            "/") key="slash" ;;
+            *) key="${char}" ;;
+        esac
+        monitor "sendkey ${key}"
+        sleep 0.2
     done
+}
+
+# Opens the launcher, types into its search field and runs the first result.
+launch() {
+    monitor "sendkey meta_l"
+    sleep 5
+    type_text "$1"
+    sleep 5
+    monitor "sendkey ret"
 }
 
 # Boot: a frame every 2 seconds, so that the short-lived splash is caught.
@@ -75,26 +93,55 @@ type_text "${TEST_PASSWORD}"
 shot "login-3-typed"
 monitor "sendkey ret"
 
-# Desktop.
+# Session start: a frame every 2 seconds, to catch the splash.
+for i in $(seq 1 8); do
+    shot "session-${i}"
+    sleep 1
+done
+
+# Desktop, as a new user first sees it.
 sleep 45
 shot "desktop-1"
-sleep 45
-shot "desktop-2"
 
-# Close any welcome window, then open the launcher.
-monitor "sendkey esc"
-sleep 3
+# Close the welcome window.
+monitor "sendkey alt-f4"
+sleep 5
+shot "desktop-2-clean"
+
+# Launcher.
 monitor "sendkey meta_l"
 sleep 6
 shot "desktop-3-launcher"
+monitor "sendkey esc"
+sleep 3
 
-# Search for the About page and open it.
-type_text "about"
-sleep 5
-shot "desktop-4-search"
-monitor "sendkey ret"
+# File manager and the About page, in the light theme.
+launch "dolphin"
 sleep 15
-shot "desktop-5-about"
+shot "light-1-files"
+launch "about"
+sleep 15
+shot "light-2-about"
+
+# Alt+Tab, held down for a few seconds so that the switcher stays open.
+monitor "sendkey alt-tab 5000"
+sleep 2
+shot "light-3-switcher"
+sleep 6
+
+# Switch to the dark theme; the open windows follow.
+launch "plasma-apply-lookandfeel -a org.nozaos.dark.desktop"
+sleep 25
+shot "dark-1-about"
+monitor "sendkey alt-f4"
+sleep 5
+shot "dark-2-files"
+monitor "sendkey alt-f4"
+sleep 5
+shot "dark-3-desktop"
+monitor "sendkey meta_l"
+sleep 6
+shot "dark-4-launcher"
 
 monitor "quit" || true
 sleep 2

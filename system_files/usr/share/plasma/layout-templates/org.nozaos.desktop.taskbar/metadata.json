@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Floating taskbar with the start button and apps in the centre and the system tray on the right",
+        "EnabledByDefault": true,
+        "Id": "org.nozaos.desktop.taskbar",
+        "License": "Apache-2.0",
+        "Name": "NozaOS Taskbar",
+        "Website": "https://github.com/hungnv26/nozaos"
+    },
+    "X-Plasma-ContainmentCategories": [
+        "panel"
+    ],
+    "X-Plasma-Shell": "plasmashell"
+}

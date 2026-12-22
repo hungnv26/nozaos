@@ -16,11 +16,16 @@ cp -avf "/ctx/system_files"/. /
 # behaviour from them (the ISO builder, package tooling) keep working.
 /ctx/branding.sh "$(realpath /usr/lib/os-release)" "${REPO_URL}"
 
+### Default colours
+# Programs read their colours from kdeglobals. Add the NozaOS Light colours to
+# the system-wide copy, so that a new user gets them before choosing anything.
+grep -v -e '^#' -e '^Name=' /usr/share/color-schemes/NozaOSLight.colors >> /etc/xdg/kdeglobals
+
 ### Default wallpaper
-# The base image's Plasma theme names its default wallpaper "Fedora", a link
-# that Fedora keeps for exactly this purpose. Point it at the NozaOS
-# wallpaper so that new users, the first-boot wizard and the lock screen get
-# it. This goes away once NozaOS ships its own Plasma theme.
+# Fedora's own themes and its lock screen settings name their wallpaper
+# "Fedora", a link that Fedora keeps for exactly this purpose. Point it at
+# the NozaOS wallpaper, so that the first-boot wizard and the lock screen get
+# it too. The NozaOS themes name the NozaOS wallpaper directly.
 ln -sfn NozaOS /usr/share/wallpapers/Fedora
 
 ### Icon cache
@@ -43,6 +48,7 @@ chmod 0600 "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
 # Extra RPMs to bake into the image, from any repo enabled on the base image.
 # Desktop apps belong in Flatpak, not here.
 PACKAGES=(
+    rsms-inter-fonts   # Inter, the NozaOS interface font
 )
 
 if [[ ${#PACKAGES[@]} -gt 0 ]]; then

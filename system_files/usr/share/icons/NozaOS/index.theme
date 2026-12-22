@@ -1,0 +1,14 @@
+[Icon Theme]
+Name=NozaOS
+Comment=NozaOS icons for light backgrounds; everything else comes from Breeze
+Inherits=breeze,hicolor
+Example=folder
+FollowsColorScheme=true
+Directories=apps/scalable
+
+[apps/scalable]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications

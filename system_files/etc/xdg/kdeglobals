@@ -1,0 +1,25 @@
+# NozaOS defaults for every user. A user's own choices in System Settings
+# override these.
+#
+# The build adds the colours of the NozaOS Light colour scheme below this
+# text (see build_files/build.sh), so that every program finds them here.
+
+[General]
+font=Inter,10,-1,5,50,0,0,0,0,0
+menuFont=Inter,10,-1,5,50,0,0,0,0,0
+toolBarFont=Inter,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=Inter,8,-1,5,50,0,0,0,0,0
+fixed=Noto Sans Mono,10,-1,5,50,0,0,0,0,0
+
+[WM]
+activeFont=Inter,10,-1,5,50,0,0,0,0,0
+
+[Icons]
+Theme=NozaOS
+
+[KDE]
+LookAndFeelPackage=org.nozaos.light.desktop
+DefaultLightLookAndFeel=org.nozaos.light.desktop
+DefaultDarkLookAndFeel=org.nozaos.dark.desktop
+widgetStyle=Breeze
+SingleClick=false

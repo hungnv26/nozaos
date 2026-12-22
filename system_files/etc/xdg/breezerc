@@ -1,0 +1,3 @@
+# Window title bars: the title on the left, next to the window's icon.
+[Windeco]
+TitleAlignment=AlignLeft

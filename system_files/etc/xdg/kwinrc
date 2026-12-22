@@ -1,0 +1,9 @@
+# Title bar buttons: the window's icon on the left; minimise, maximise and
+# close on the right.
+[org.kde.kdecoration2]
+ButtonsOnLeft=M
+ButtonsOnRight=IAX
+
+# Alt+Tab shows a grid of window previews.
+[TabBox]
+LayoutName=thumbnail_grid

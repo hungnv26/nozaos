@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "",
+        "Description": "The NozaOS look with dark windows and taskbar",
+        "Id": "org.nozaos.dark.desktop",
+        "License": "Apache-2.0",
+        "Name": "NozaOS Dark",
+        "Website": "https://github.com/hungnv26/nozaos"
+    }
+}

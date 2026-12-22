@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "",
+        "Description": "The NozaOS look with light windows and taskbar",
+        "Id": "org.nozaos.light.desktop",
+        "License": "Apache-2.0",
+        "Name": "NozaOS Light",
+        "Website": "https://github.com/hungnv26/nozaos"
+    }
+}
