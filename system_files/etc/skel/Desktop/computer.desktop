@@ -3,4 +3,4 @@ Type=Application
 Name=This PC
 Comment=Drives and folders on this computer
 Icon=computer
-Exec=dolphin --new-window /
+Exec=nozaos-this-pc

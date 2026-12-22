@@ -1,0 +1,11 @@
+[Unit]
+Description=Name the system disk NozaOS if it has no name
+After=local-fs.target
+ConditionPathExists=/sysroot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/nozaos-drive-name
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+#!/usr/bin/bash
+# Opens This PC: the folders and drives on this computer, in a window.
+# The window's contents are the widget org.nozaos.thispc.
+exec plasmawindowed org.nozaos.thispc "$@"

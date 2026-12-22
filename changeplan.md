@@ -94,10 +94,10 @@ Wi-Fi, sound or sleep.
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 4a | Files sidebar | **Done 2026-12-23, seen on the X280:** the drives group is named "This PC" with a bar for used space, and Trash is "Recycle Bin". Open: Music, Videos, Network and the Recent group are still listed, unlike the mockup |
-| 4b | "This PC" desktop icon | It opens the root folder `/` today. It should open the list of drives |
-| 4c | Files toolbar | Back, forward, an address bar and search, as in the mockup |
-| 4d | Drive names | Plain names ("System disk", "Data"), no drive letters |
+| 4a | Files sidebar | **Done 2026-12-23, seen on the X280:** the drives group is named "This PC" with a bar for used space, and Trash is "Recycle Bin". A nameless, 100% full entry for the read-only system image is hidden for new accounts. Music, Videos, Network and the Recent group stay: Files puts them back on first start |
+| 4b | "This PC" desktop icon | **Done 2026-12-23, seen on the X280:** it opens a This PC window (`org.nozaos.thispc`) with the six folders and the drives, each with a bar and "207 GB free of 221 GB". Also in the start menu. Open: nobody has clicked a tile yet; a second drive and a USB stick are untried |
+| 4c | Files toolbar | Looked at on the X280 2026-12-23: back, forward, view switch, address bar, split and search are there as KDE ships them. Not compared with the mockup button by button |
+| 4d | Drive names | **Done 2026-12-23, seen on the X280:** the system disk is named "NozaOS" at start-up if it has no name (it showed as "238.0 GiB Internal Drive"). Other drives show their own name, or "Local disk" / "USB drive" in This PC |
 | 4e | Task Manager front page | **Done 2026-12-23, seen on the X280:** an "Apps" page with CPU, Memory and Disk cards and live graphs above the list of apps |
 
 ## 5. Settings
@@ -189,3 +189,6 @@ Nothing is built. The README and the website present it as planned.
   waiting for a GitHub build to be seen: 1a, 1c, 1f, 3c. Settings groups (5a to 5c)
   turned out to need compiled code like 5d: Settings only lists pages that are
   compiled plug-ins.
+- **2026-12-23:** automatic screen locking switched off on the X280 at the user's word,
+  for testing. Done and seen there: 4b, 4d. To switch locking back on: Settings,
+  Screen Locking.

@@ -73,6 +73,11 @@ fi
 # Installs the apps listed in /usr/share/flatpak/preinstall.d on a new system.
 systemctl enable nozaos-flatpak-preinstall.timer
 
+### Drive name
+# Names the system disk "NozaOS" at start-up if it has no name; see
+# /usr/libexec/nozaos-drive-name.
+systemctl enable nozaos-drive-name.service
+
 ### Signed updates
 # Accept a NozaOS image only if it carries a signature made with the NozaOS
 # key, whose public half is /etc/pki/containers/nozaos.pub. The installer

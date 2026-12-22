@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=This PC
+Comment=The folders and drives on this computer
+Icon=computer
+Exec=nozaos-this-pc
+Categories=System;FileTools;
+Keywords=drives;disks;storage;computer;usb;
+StartupWMClass=plasmawindowed

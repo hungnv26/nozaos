@@ -109,8 +109,20 @@ files_window_title() {
     window_titled "Home — Files"
 }
 task_manager_title() {
-    pgrep -f plasma-systemmonitor > /dev/null || { plasma-systemmonitor > /dev/null 2>&1 & sleep 8; }
+    window_titled "Apps — Task Manager" > /dev/null && return 0
+    plasma-systemmonitor > /dev/null 2>&1 &
+    sleep 8
     window_titled "Apps — Task Manager"
+}
+this_pc_window() {
+    nozaos-this-pc > /dev/null 2>&1 &
+    sleep 8
+    window_titled "This PC"
+}
+system_disk_named() {
+    local device
+    device="$(findmnt --noheadings --first-only --output SOURCE /sysroot)"
+    [[ -n "$(lsblk --noheadings --nodeps --output LABEL "${device%%\[*}")" ]] || { echo "${device} has no name"; return 1; }
 }
 language_is_set() { [[ "${LANG}" != C* && "${LANGUAGE}" == en@nozaos* ]] || { echo "LANG='${LANG}' LANGUAGE='${LANGUAGE}'"; return 1; }; }
 # The test presses Ctrl+Shift+Esc just before it starts these checks.
@@ -121,6 +133,10 @@ fi
 check "The system has a language, with the NozaOS names first" language_is_set
 check "The Files window is titled Files" files_window_title
 check "Task Manager opens on its Apps page, titled Task Manager" task_manager_title
+check "This PC opens in a window of its own" this_pc_window
+if ((installed)); then
+    check "The system disk has a name" system_disk_named
+fi
 check "Win+R opens the run box" key_runs 0x10000052 org.kde.krunner.desktop
 check "Win+E opens Files" key_runs 0x10000045 org.kde.dolphin.desktop
 check "Win+I opens Settings" key_runs 0x10000049 systemsettings.desktop

@@ -1,0 +1,30 @@
+#!/usr/bin/bash
+# Names the system disk "NozaOS" when it has no name, so that Files and
+# This PC show "NozaOS" instead of "238 GiB Internal Drive". Run once at
+# start-up by nozaos-drive-name.service. A name someone has chosen is kept.
+
+set -euo pipefail
+
+device="$(findmnt --noheadings --first-only --output SOURCE /sysroot)"
+device="${device%%\[*}"
+kind="$(lsblk --noheadings --nodeps --output FSTYPE "${device}")"
+name="$(lsblk --noheadings --nodeps --output LABEL "${device}")"
+
+if [[ -n "${name}" ]]; then
+    echo "The system disk is already named '${name}'."
+    exit 0
+fi
+
+case "${kind}" in
+    ext4) e2label "${device}" NozaOS ;;
+    btrfs) btrfs filesystem label /sysroot NozaOS ;;
+    xfs) xfs_io -c "label -s NozaOS" /sysroot ;;
+    *)
+        echo "Not naming a '${kind}' disk."
+        exit 0
+        ;;
+esac
+
+# Have the desktop notice the new name.
+udevadm trigger "${device}"
+echo "Named ${device} NozaOS."
