@@ -9,6 +9,11 @@
 nozaos.com {
 	encode zstd gzip
 
+	# Vietnamese is the default language and lives at /; English is at /en/.
+	# /vi/ was the Vietnamese address for a short while, so send it on.
+	@oldvi path /vi /vi/
+	redir @oldvi / 302
+
 	reverse_proxy nozaos-web:8080
 
 	header {

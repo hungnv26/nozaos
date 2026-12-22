@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NozaOS: a Linux desktop for people coming from Windows</title>
+<meta name="description" content="NozaOS is a desktop Linux distribution that feels familiar to people coming from Windows: a start menu and taskbar where you expect them, Windows programs through Wine, and Fedora's image-based desktop underneath. Local AI and voice control are planned. Early preview, open source.">
+<link rel="canonical" href="https://nozaos.com/en/">
+<link rel="alternate" hreflang="vi" href="https://nozaos.com/">
+<link rel="alternate" hreflang="en" href="https://nozaos.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://nozaos.com/">
+<meta name="theme-color" id="theme-color" content="#eef2fd">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:site_name" content="NozaOS">
+<meta property="og:title" content="NozaOS: a Linux desktop for people coming from Windows">
+<meta property="og:description" content="A familiar taskbar and start menu, light and dark themes and Windows programs through Wine, on an image-based Fedora foundation. Built-in local AI and voice control are planned. Early preview, open source.">
+<meta property="og:url" content="https://nozaos.com/en/">
+<meta property="og:image" content="https://nozaos.com/img/og-start.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<script>
+  // The page opens in the light theme, like NozaOS itself. A visitor who
+  // picked dark with the switch gets dark again; apply that before the page
+  // paints.
+  (function () {
+    try {
+      if (localStorage.getItem("nozaos-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.getElementById("theme-color").setAttribute("content", "#070c1c");
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bar-holder">
+  <header class="bar">
+    <a class="brand" href="/en/" aria-label="NozaOS home">
+      <img class="only-light" src="/img/logo.svg" width="138" height="30" alt="NozaOS">
+      <img class="only-dark" src="/img/logo-dark.svg" width="138" height="30" alt="NozaOS">
+    </a>
+    <nav aria-label="Sections">
+      <a href="#why">Why NozaOS</a>
+      <a href="#ai">AI</a>
+      <a href="#status">Status</a>
+      <a href="#look">Look</a>
+      <a href="#try">Try it</a>
+    </nav>
+    <div class="bar-end">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/" lang="vi" hreflang="vi" title="Tiếng Việt">VI</a>
+        <a href="/en/" lang="en" hreflang="en" title="English" aria-current="true">EN</a>
+      </div>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
+        <svg class="only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        <svg class="only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm gh" href="https://github.com/hungnv26/nozaos" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.9c-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.300 9.300 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.2 10.2 0 0 0 22 12.250C22 6.580 17.520 2 12 2Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+</div>
+
+<div class="top">
+  <main id="main">
+
+    <section class="hero wrap">
+      <p class="pill"><span class="dot" aria-hidden="true"></span>Early preview &middot; built on Fedora Kinoite</p>
+      <h1>A Linux desktop for people coming from Windows.</h1>
+      <p class="lede">NozaOS puts the taskbar, start menu, settings and keyboard shortcuts where you already expect them, so switching doesn't mean relearning your computer. Next comes AI built into the system, running on your own PC. It is open source and built in the open.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#try">Try the preview</a>
+        <a class="btn btn-ghost" href="#status">See what works today</a>
+      </div>
+
+      <figure class="shot">
+        <img class="only-light" src="/img/start-light.webp"
+             srcset="/img/start-light-1100.webp 1100w, /img/start-light.webp 1920w"
+             sizes="(min-width: 1160px) 1120px, 94vw" width="1920" height="1080"
+             alt="The NozaOS desktop in the light theme: the start menu open above a centred, floating taskbar, with pinned apps, a search box and desktop icons for Recycle Bin, Home, NozaOS Tips and This PC.">
+        <img class="only-dark" src="/img/settings-dark.webp" loading="lazy"
+             srcset="/img/settings-dark-1100.webp 1100w, /img/settings-dark.webp 1920w"
+             sizes="(min-width: 1160px) 1120px, 94vw" width="1920" height="1080"
+             alt="The NozaOS desktop in the dark theme: the Settings app open, with its groups listed on the left, above a centred, floating taskbar.">
+      </figure>
+    </section>
+
+    <section class="block wrap" id="why">
+      <p class="eyebrow">Why NozaOS</p>
+      <h2>Familiar on the surface, solid underneath.</h2>
+      <p class="intro">Moving to Linux usually means learning a new desktop on top of everything else. NozaOS takes that part away and keeps the parts of Linux worth switching for.</p>
+
+      <div class="features">
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 16h10"/></svg>
+          </div>
+          <h3>Things are where you expect them</h3>
+          <p>A centred taskbar and a start menu with pinned apps and search. Window buttons on the right. A clock and system tray in the corner. Ctrl+Shift+Esc opens Task Manager. The layout your hands already know.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M6.500 6.500h.01M9.500 6.500h.01"/></svg>
+          </div>
+          <h3>Windows programs can come along</h3>
+          <p>Wine is part of the system, so <code>.exe</code> and <code>.msi</code> files open without any setup. Not every Windows program runs under Wine. For the ones that need more work, Windows apps in the start menu opens Bottles.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+          </div>
+          <h3>Updates that can't half-finish</h3>
+          <p>NozaOS is image-based. An update swaps in a complete system image on the next restart, and the previous one stays on disk so you can boot back into it.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.500-8.500M16 7l2.500 2.500"/></svg>
+          </div>
+          <h3>Updates are signed</h3>
+          <p>Every published image is signed, and the system carries the key to check it. An update is accepted only if its signature is valid.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.900 7.500 9.500 4.500-1.600 7.500-5.100 7.500-9.500V6L12 3Z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg>
+          </div>
+          <h3>Security fixes every day</h3>
+          <p>The image is rebuilt daily on top of Fedora Kinoite, so Fedora's security updates arrive without waiting for a NozaOS release.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8.500 8-4.500 4 4.500 4M15.500 8l4.500 4-4.500 4M13.500 5l-3 14"/></svg>
+          </div>
+          <h3>Nothing hidden</h3>
+          <p>The whole operating system is defined in one public repository and built by GitHub Actions. You can read every change that goes into it.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block wrap" id="ai">
+      <p class="eyebrow">Where it's going</p>
+      <h2>AI built into the desktop.</h2>
+      <p class="intro">Every future build of NozaOS is planned to ship with AI as part of the system, not as an app you add later. The aim is a computer you can run by saying or typing what you want.</p>
+
+      <div class="ask-wrap">
+        <div class="ask" role="img" aria-label="Concept: a request bar with the words: Switch to the dark theme and open my Downloads folder, and a microphone button.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500 13.700 9l5.300 1.800-5.300 1.800L12 18l-1.700-5.400L5 10.800 10.300 9 12 3.500Z"/><path d="M18.500 15.500v4M16.500 17.500h4"/></svg>
+          <p aria-hidden="true">Switch to the dark theme and open my Downloads folder</p>
+          <span class="mic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>
+          </span>
+        </div>
+        <p class="ask-note">A concept of where this is heading. It is planned work and is not in the image yet.</p>
+      </div>
+
+      <div class="trio">
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="6.500" width="11" height="11" rx="2"/><path d="M10 3v3.500M14 3v3.500M10 17.500V21M14 17.500V21M3 10h3.500M3 14h3.500M17.500 10H21M17.500 14H21"/></svg>
+          </div>
+          <h3>Runs on your own PC</h3>
+          <p>The plan is local AI: models that run on your hardware. That means it can work without an internet connection, and what you ask doesn't have to leave your computer.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>
+          </div>
+          <h3>Voice commands</h3>
+          <p>Say what you want instead of hunting through menus: open an app, change a setting, find a file.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.500A2.500 2.500 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500v-7Z"/><path d="M8.500 9h7M8.500 12h4"/></svg>
+          </div>
+          <h3>More than one way to ask</h3>
+          <p>Type a request in plain language, with more ways to direct the system to follow. Voice is one way in, not the only one.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block wrap" id="status">
+      <p class="eyebrow">Status</p>
+      <h2>Where it stands today.</h2>
+      <p class="intro">NozaOS is early. This is what the image contains now, checked on every pushed build by an automated boot test, and what is still to come.</p>
+
+      <div class="status">
+        <div class="card done">
+          <h3>In the image now</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>NozaOS branding, from the boot splash to the About page</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>NozaOS Light and NozaOS Dark themes, each with its own window frames</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A centred, floating taskbar</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A start menu with pinned apps, search, recent files and power</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The NozaOS icon set for folders, devices and common apps</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A Settings app grouped the way Windows users expect</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Wine, so Windows programs and installers open without setup</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The Store, with apps from Flathub</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Signed images, checked on every update</span></li>
+          </ul>
+        </div>
+
+        <div class="card plain todo">
+          <h3>Still to come</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Final wallpapers</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>A Settings app of its own</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Testing on a range of real PCs</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Built-in AI: local models, voice commands and other AI control</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="look">
+      <p class="eyebrow">Look</p>
+      <h2>Light and dark, out of the box.</h2>
+      <p class="intro">Two matched themes ship with the system: colours, window frames, taskbar, wallpaper and login screen change together.</p>
+
+      <div class="pair">
+        <figure>
+          <img src="/img/folders-light.webp" loading="lazy"
+               srcset="/img/folders-light-1100.webp 1100w, /img/folders-light.webp 1920w"
+               sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
+               alt="The NozaOS desktop in the light theme: the Files app showing the Home folder with yellow NozaOS folder icons, above a light floating taskbar.">
+          <figcaption><strong>NozaOS Light.</strong> The default.</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/folders-dark.webp" loading="lazy"
+               srcset="/img/folders-dark-1100.webp 1100w, /img/folders-dark.webp 1920w"
+               sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
+               alt="The NozaOS desktop in the dark theme: the Files app in front of the Settings app, on a deep navy wallpaper with a dark floating taskbar.">
+          <figcaption><strong>NozaOS Dark.</strong> One switch in Settings.</figcaption>
+        </figure>
+      </div>
+      <p class="note">Every screenshot on this page comes from the project's automated boot test, which starts each published build in a virtual machine and captures what it shows.</p>
+    </section>
+
+    <section class="block wrap" id="try">
+      <p class="eyebrow">Try it</p>
+      <h2>Try the preview.</h2>
+
+      <div class="warn" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.800 19.500h18.400L12 4Z"/><path d="M12 10v4.500M12 17.200v.1"/></svg>
+        <p>NozaOS is an early preview for 64-bit Intel and AMD PCs. Use a spare machine or a virtual machine, not a computer you depend on.</p>
+      </div>
+
+      <div class="ways">
+        <div class="card">
+          <span class="tag">Available now</span>
+          <h3>Switch from a Fedora Atomic system</h3>
+          <p>A machine that already runs a Fedora Atomic or Universal Blue system can move to NozaOS with one command, without reinstalling.</p>
+          <div class="cmd">
+            <pre id="switch-cmd" tabindex="0" aria-label="Command">sudo bootc switch ghcr.io/hungnv26/nozaos:latest</pre>
+            <button type="button" id="copy-cmd" data-target="switch-cmd" data-copied="Copied" data-failed="Select and copy">Copy</button>
+          </div>
+          <p class="small">Restart to finish. To return to the system you had before, run <code>sudo bootc rollback</code> and restart.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag quiet">Build it yourself</span>
+          <h3>Install from an ISO</h3>
+          <p>There is no ready-made installer to download yet. The repository includes a workflow that builds an installer ISO on demand, and the README explains how to run it.</p>
+          <a class="btn btn-ghost" href="https://github.com/hungnv26/nozaos#trying-it" rel="noopener">Read the build steps</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="band" aria-labelledby="band-title">
+        <h2 id="band-title">Built in the open. Help shape it.</h2>
+        <p>Follow the work, report something that broke, or tell us what a long-time Windows user would miss on day one.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/hungnv26/nozaos" rel="noopener">View the source</a>
+          <a class="btn btn-ghost" href="https://github.com/hungnv26/nozaos/issues" rel="noopener">Report an issue</a>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <img class="only-light" src="/img/logo.svg" width="120" height="26" alt="NozaOS" loading="lazy">
+        <img class="only-dark" src="/img/logo-dark.svg" width="120" height="26" alt="NozaOS" loading="lazy">
+        <nav aria-label="Project links">
+          <a href="https://github.com/hungnv26/nozaos" rel="noopener">Source</a>
+          <a href="https://github.com/hungnv26/nozaos/issues" rel="noopener">Issues</a>
+          <a href="https://github.com/hungnv26/nozaos/pkgs/container/nozaos" rel="noopener">Container image</a>
+          <a href="https://github.com/hungnv26/nozaos/blob/main/LICENSE" rel="noopener">Licence</a>
+        </nav>
+      </div>
+      <p class="legal">NozaOS is an independent project built on Fedora Kinoite through Universal Blue. It is not affiliated with or endorsed by Microsoft, the Fedora Project or Universal Blue. Windows is a trademark of the Microsoft group of companies; Fedora is a trademark of Red Hat, Inc. The build setup is licensed under Apache-2.0.</p>
+    </div>
+  </footer>
+</div>
+
+<script src="/main.js" defer></script>
+</body>
+</html>
