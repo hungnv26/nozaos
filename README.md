@@ -6,7 +6,7 @@ It is an image-based system built on [Fedora Kinoite](https://fedoraproject.org/
 
 ## Status
 
-Early setup. The image is currently stock Kinoite with the NozaOS name and identity. The Windows-style desktop layout, settings, and app compatibility layer are not built yet.
+Early setup. The image is Kinoite with NozaOS branding: the name, the logo on the boot splash, the About page and the start button, and a NozaOS wallpaper on the login screen. The Windows-style desktop layout, theme, settings, and app compatibility layer are not built yet.
 
 ## How it is built
 
@@ -17,11 +17,21 @@ Early setup. The image is currently stock Kinoite with the NozaOS name and ident
 | `build_files/branding.sh` | Rewrites `os-release` so that the system presents itself as NozaOS |
 | `system_files/` | Files copied to `/` in the image as is (for example `system_files/etc/...`) |
 | `disk_config/iso.toml` | Installer ISO settings |
+| `disk_config/boot-test.toml` | Disk settings for the boot screenshots workflow, including its throwaway test account |
 | `image-template.env` | Image name and metadata read by the `Justfile` |
 | `.github/workflows/build.yml` | Builds and publishes the image on every push to `main` and once a day |
 | `.github/workflows/build-disk.yml` | Builds an installer ISO and a VM disk on demand |
+| `.github/workflows/boot-test.yml` | Boots the published image in a virtual machine after each pushed build and saves screenshots of the boot splash, login screen and desktop |
 
 A push to `main` builds the image and publishes it to `ghcr.io/hungnv26/nozaos`. The daily build picks up Fedora's security updates without any change here.
+
+## Branding files
+
+The logo lives in `system_files/usr/share/nozaos/logos/` as SVG: the mark alone, the stacked logo and the horizontal logo, each with a `-dark` version for dark backgrounds. Other places point at these files:
+
+- `usr/share/pixmaps/nozaos-logo.svg` and the `nozaos-logo-icon` icon are links to the mark.
+- `usr/share/plymouth/themes/spinner/watermark.png` is the horizontal dark logo rendered at 64 px high, shown at the bottom of the boot splash.
+- `usr/share/wallpapers/NozaOS/` is an interim wallpaper built from the mark, used on the login screen.
 
 ## Making changes
 

@@ -23,6 +23,8 @@ VERSION_ID="$(sed -n 's/^VERSION_ID=//p' "${OS_RELEASE}" | tr -d '"')"
 set_key NAME '"NozaOS"'
 set_key PRETTY_NAME "\"NozaOS ${VERSION_ID}\""
 set_key DEFAULT_HOSTNAME '"nozaos"'
+# Icon name looked up in the icon theme; shipped in system_files/.
+set_key LOGO nozaos-logo-icon
 set_key HOME_URL "\"${REPO_URL}\""
 set_key DOCUMENTATION_URL "\"${REPO_URL}#readme\""
 set_key SUPPORT_URL "\"${REPO_URL}/issues\""

@@ -1,0 +1,18 @@
+# Disk image settings for the "Boot screenshots" workflow only.
+#
+# The disk built from this file lives for a few minutes inside a CI virtual
+# machine and is never published. The account below exists so that the VM
+# shows the login screen and can be logged in to for a desktop screenshot.
+
+[[customizations.filesystem]]
+mountpoint = "/"
+minsize = "20 GiB"
+
+[[customizations.user]]
+name = "tester"
+password = "nozaostest"
+groups = ["wheel"]
+
+# The installer adds these on real installs; they turn on the boot splash.
+[customizations.kernel]
+append = "rhgb quiet"

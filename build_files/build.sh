@@ -16,6 +16,22 @@ cp -avf "/ctx/system_files"/. /
 # behaviour from them (the ISO builder, package tooling) keep working.
 /ctx/branding.sh "$(realpath /usr/lib/os-release)" "${REPO_URL}"
 
+### Icon cache
+# The logo is added to the hicolor icon theme by system_files/, so its cache
+# has to be rebuilt for toolkits that rely on it.
+gtk-update-icon-cache -f /usr/share/icons/hicolor
+
+### Boot splash
+# The boot splash starts from the initramfs, which the base image ships
+# prebuilt. Rebuild it so that it picks up the NozaOS watermark from
+# /usr/share/plymouth/themes/spinner/. Same invocation as the base image's
+# own documentation gives for images that change the initramfs.
+KERNEL_VERSION="$(rpm -q --queryformat='%{VERSION}-%{RELEASE}.%{ARCH}' kernel-core)"
+export DRACUT_NO_XATTR=1
+dracut --no-hostonly --kver "${KERNEL_VERSION}" --reproducible --add ostree \
+    -f "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
+chmod 0600 "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
+
 ### Packages
 # Extra RPMs to bake into the image, from any repo enabled on the base image.
 # Desktop apps belong in Flatpak, not here.
