@@ -1,7 +1,15 @@
+# Settings for the installer ISO (the "Installer ISO" workflow).
+#
+# The ISO carries the whole NozaOS image, so installing needs no network. The
+# installer asks which disk to use and for the first user account.
+
+# After the files are copied, point the new system at the image registry for
+# its updates, and have it refuse any update that is not signed with the
+# NozaOS key (see "Signed updates" in build_files/build.sh).
 [customizations.installer.kickstart]
 contents = """
 %post
-bootc switch --mutate-in-place --transport registry ghcr.io/hungnv26/nozaos:latest
+bootc switch --mutate-in-place --enforce-container-sigpolicy --transport registry ghcr.io/hungnv26/nozaos:latest
 %end
 """
 

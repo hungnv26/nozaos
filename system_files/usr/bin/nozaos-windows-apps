@@ -1,0 +1,16 @@
+#!/usr/bin/bash
+# "Windows apps" in the start menu: opens Bottles, the app that runs and
+# manages Windows software. NozaOS installs Bottles in the background on a new
+# system; until that has happened, this offers to open its page in the Store.
+
+BOTTLES="com.usebottles.bottles"
+
+if flatpak info "${BOTTLES}" > /dev/null 2>&1; then
+    exec flatpak run "${BOTTLES}" "$@"
+fi
+
+if kdialog --title "Windows apps" --icon nozaos-windows-apps \
+    --yesno "Bottles, the app that runs Windows software, is not installed yet.\n\nOpen its page in the Store to install it?" \
+    --yes-label "Open the Store" --no-label "Not now"; then
+    exec xdg-open "appstream://${BOTTLES}"
+fi

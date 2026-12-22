@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+
+  <group name="General">
+    <entry name="icon" type="String">
+      <label>The icon of the start button.</label>
+      <default>nozaos-start-here</default>
+    </entry>
+    <entry name="favoriteApps" type="StringList">
+      <label>The pinned apps, in order. An app that is not installed is left out.</label>
+      <default>preferred://filemanager,preferred://browser,systemsettings.desktop,org.kde.discover.desktop,nozaos-windows-apps.desktop,org.kde.gwenview.desktop,org.kde.konsole.desktop,org.kde.plasma-systemmonitor.desktop,org.kde.kwrite.desktop,org.kde.kcalc.desktop,org.kde.okular.desktop,org.kde.plasma-welcome.desktop</default>
+    </entry>
+  </group>
+</kcfg>

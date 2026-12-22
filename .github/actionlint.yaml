@@ -1,0 +1,6 @@
+# Settings for actionlint, which the Lint workflow runs over the workflows.
+self-hosted-runner:
+  # GitHub's own runners that this version of actionlint does not know yet.
+  labels:
+    - ubuntu-26.04
+    - ubuntu-26.04-arm

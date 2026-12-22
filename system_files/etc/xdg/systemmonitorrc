@@ -1,0 +1,3 @@
+# Task Manager (System Monitor) opens on the list of running apps.
+[General]
+startPage=applications.page

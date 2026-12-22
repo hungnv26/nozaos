@@ -1,0 +1,4 @@
+# Files (Dolphin): start in the home folder each time, not in the tabs that
+# were open when it was last closed.
+[General]
+RememberOpenedTabs=false

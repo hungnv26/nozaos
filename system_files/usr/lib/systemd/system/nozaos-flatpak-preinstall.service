@@ -1,0 +1,9 @@
+[Unit]
+Description=Install the apps NozaOS ships as Flatpaks
+Documentation=https://github.com/hungnv26/nozaos
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/nozaos-flatpak-preinstall

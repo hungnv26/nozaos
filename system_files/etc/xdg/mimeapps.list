@@ -1,0 +1,8 @@
+# What opens a file when the user has not chosen an app.
+#
+# Windows programs and installers run through Wine, which is part of NozaOS.
+[Default Applications]
+application/x-ms-dos-executable=wine.desktop
+application/x-msdownload=wine.desktop
+application/x-msi=wine.desktop
+application/x-ms-shortcut=wine.desktop

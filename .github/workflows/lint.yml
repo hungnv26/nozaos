@@ -1,0 +1,43 @@
+---
+name: Lint
+
+# Static checks on every push and pull request: the workflow files, and
+# everything tools/lint.sh covers (scripts, config files, QML, artwork).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check the workflow files
+        run: docker run --rm -v "${PWD}:/repo" --workdir /repo rhysd/actionlint:1.7.7 -color -ignore 'SC2086:info' -ignore 'SC2129:style'
+
+      # Fedora, as the image is, so that the QML is checked against the same
+      # Plasma libraries it will run with.
+      - name: Run tools/lint.sh
+        run: |
+          docker run --rm -v "${PWD}:/repo" --workdir /repo registry.fedoraproject.org/fedora:45 bash -c '
+            set -e
+            dnf5 install -y --setopt=install_weak_deps=False \
+              ShellCheck yamllint desktop-file-utils python3 git diffutils findutils \
+              qt6-qtdeclarative-devel plasma-workspace plasma-welcome kf6-kirigami-addons > /dev/null
+            git config --global --add safe.directory /repo
+            tools/lint.sh
+          '

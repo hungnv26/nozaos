@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+# Installs the Flatpak apps listed in /usr/share/flatpak/preinstall.d. Run by
+# nozaos-flatpak-preinstall.timer; does nothing once they are installed.
+
+set -euo pipefail
+
+if ! flatpak remotes --system --columns=name | grep -qx flathub; then
+    echo "The Flathub remote is not set up; nothing to install from." >&2
+    exit 1
+fi
+
+flatpak preinstall --system --assumeyes --noninteractive

@@ -1,0 +1,42 @@
+# Settings for the ISO that the "Installer ISO" workflow installs by itself in
+# a CI virtual machine, to prove that installing works. Never published.
+#
+# Same as iso.toml, plus the answers a person would give the installer: wipe
+# the one disk, make a test account, restart when done. DO NOT boot this ISO
+# on a real computer: it erases the first disk without asking.
+
+[customizations.installer.kickstart]
+contents = """
+text --non-interactive
+lang en_US.UTF-8
+keyboard us
+timezone UTC --utc
+network --bootproto=dhcp --device=link --activate --onboot=on
+zerombr
+clearpart --all --initlabel --disklabel=gpt
+autopart --noswap --type=btrfs
+rootpw --lock
+user --name=tester --password=nozaostest --plaintext --groups=wheel
+reboot
+
+%post
+bootc switch --mutate-in-place --enforce-container-sigpolicy --transport registry ghcr.io/hungnv26/nozaos:latest
+# The account exists already, so skip the first-boot wizard that makes one.
+touch /etc/plasma-setup-done
+%end
+"""
+
+[customizations.installer.modules]
+enable = [
+  "org.fedoraproject.Anaconda.Modules.Storage",
+  "org.fedoraproject.Anaconda.Modules.Runtime",
+  "org.fedoraproject.Anaconda.Modules.Network",
+  "org.fedoraproject.Anaconda.Modules.Security",
+  "org.fedoraproject.Anaconda.Modules.Services",
+  "org.fedoraproject.Anaconda.Modules.Users",
+  "org.fedoraproject.Anaconda.Modules.Timezone"
+]
+
+disable = [
+  "org.fedoraproject.Anaconda.Modules.Subscription",
+]

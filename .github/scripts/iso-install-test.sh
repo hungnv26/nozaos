@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# Installs NozaOS from an installer ISO onto an empty disk in QEMU, with
+# nobody at the keyboard, then boots the installed system, logs in and runs
+# the checks in vm-checks.sh there.
+#
+# Usage: iso-install-test.sh <folder holding the iso> <output folder>
+#
+# The ISO has to be built from disk_config/iso-test.toml, which answers the
+# installer's questions and creates the test account used here.
+
+set -euo pipefail
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ISO_DIR="$1"
+OUT="$2"
+TEST_PASSWORD="nozaostest"
+PORT=8642
+INSTALL_MINUTES=60
+
+ISO="$(find "${ISO_DIR}" -name '*.iso' | head -n 1)"
+if [[ -z "${ISO}" ]]; then
+    echo "No ISO found under ${ISO_DIR}" >&2
+    exit 1
+fi
+
+mkdir -p "${OUT}/vm"
+OUT="$(cd "${OUT}" && pwd)"
+WORK="$(mktemp -d)"
+# shellcheck source=.github/scripts/vm-lib.sh
+source "${HERE}/vm-lib.sh"
+
+DISK="${WORK}/disk.qcow2"
+qemu-img create -f qcow2 "${DISK}" 40G
+
+### Install
+# The empty disk cannot boot, so the firmware starts the ISO. With -no-reboot
+# QEMU exits when the installer restarts the machine, which is how this
+# script knows that the installation finished.
+start_vm -drive file="${DISK}",if=virtio,format=qcow2 -cdrom "${ISO}" \
+    -no-reboot -serial "file:${OUT}/install-serial.log"
+
+# Pick the highlighted entry of the ISO's boot menu instead of waiting for it.
+sleep 20
+shot "install-00-menu"
+monitor "sendkey ret"
+
+minute=0
+while vm_running; do
+    if ((minute >= INSTALL_MINUTES)); then
+        shot "install-timeout"
+        stop_vm
+        echo "The installer did not finish within ${INSTALL_MINUTES} minutes." >&2
+        exit 1
+    fi
+    sleep 60
+    minute=$((minute + 1))
+    if vm_running; then
+        shot "install-$(printf '%02d' "${minute}")"
+    fi
+done
+rm -f "${WORK}/qemu.pid"
+echo "The installer finished after about ${minute} minutes."
+
+### First boot of the installed system
+python3 "${HERE}/vm-host.py" "${PORT}" "${OUT}/vm" "${HERE}/vm-checks.sh" &
+HOST_PID=$!
+trap 'kill "${HOST_PID}" 2> /dev/null || true' EXIT
+
+start_vm -drive file="${DISK}",if=virtio,format=qcow2 -serial "file:${OUT}/serial.log"
+
+sleep 90
+shot "installed-1-login"
+sleep 30
+shot "installed-2-login"
+
+monitor "sendkey ret"
+sleep 2
+type_text "${TEST_PASSWORD}"
+monitor "sendkey ret"
+sleep 75
+shot "installed-3-desktop"
+
+# Close the Tips window, then run the checks in a terminal.
+monitor "sendkey alt-f4"
+sleep 5
+launch "terminal"
+sleep 15
+type_text "curl -s 10.0.2.2:${PORT}/vm-checks.sh | bash -s installed"
+monitor "sendkey ret"
+if ! wait_for_line "${OUT}/vm/results.txt" "DONE" 600; then
+    echo "The checks inside the installed system did not report back in time." >&2
+fi
+sleep 3
+shot "installed-4-checks"
+
+stop_vm
+ls -l "${OUT}" "${OUT}/vm"
+
+echo
+if [[ ! -f "${OUT}/vm/results.txt" ]] || ! grep -q '^DONE' "${OUT}/vm/results.txt"; then
+    echo "No complete results came back from the installed system."
+    exit 1
+fi
+cat "${OUT}/vm/results.txt"
+if grep -q '^FAIL' "${OUT}/vm/results.txt"; then
+    exit 1
+fi

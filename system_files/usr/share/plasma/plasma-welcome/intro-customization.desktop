@@ -1,0 +1,7 @@
+# The first page of the Tips app (KDE's Welcome Center): NozaOS's own words
+# and logo in place of KDE's.
+[Desktop Entry]
+Name=Welcome to NozaOS. It is built to feel familiar if you come from Windows: the Start menu and taskbar are at the bottom, Settings is laid out the way you know, and many Windows apps and games run here too. The next pages show what is where.
+Icon=nozaos-logo-icon
+Comment=NozaOS
+URL=https://github.com/hungnv26/nozaos

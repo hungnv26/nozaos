@@ -1,0 +1,5 @@
+# NozaOS images are signed with cosign; the signature is stored in the
+# registry next to the image. This tells the image tools to fetch it.
+docker:
+  ghcr.io/hungnv26/nozaos:
+    use-sigstore-attachments: true

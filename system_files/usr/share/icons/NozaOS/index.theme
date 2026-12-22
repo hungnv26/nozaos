@@ -4,7 +4,7 @@ Comment=NozaOS icons for light backgrounds; everything else comes from Breeze
 Inherits=breeze,hicolor
 Example=folder
 FollowsColorScheme=true
-Directories=apps/scalable
+Directories=apps/scalable,places/scalable,devices/scalable,mimetypes/scalable
 
 [apps/scalable]
 Size=48
@@ -12,3 +12,24 @@ MinSize=8
 MaxSize=512
 Type=Scalable
 Context=Applications
+
+[places/scalable]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[devices/scalable]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Devices
+
+[mimetypes/scalable]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=MimeTypes

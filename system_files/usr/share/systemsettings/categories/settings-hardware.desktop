@@ -1,0 +1,11 @@
+# NozaOS names and orders the groups of the Settings app after the layout
+# Windows users know. This file replaces the one from plasma-systemsettings;
+# the pages themselves are KDE's and are not changed.
+[Desktop Entry]
+Type=Service
+X-KDE-System-Settings-Category=hardware
+X-KDE-System-Settings-Parent-Category=
+X-KDE-Weight=10
+Icon=preferences-desktop-peripherals
+
+Name=Bluetooth & devices

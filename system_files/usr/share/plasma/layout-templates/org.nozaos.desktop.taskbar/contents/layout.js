@@ -10,9 +10,11 @@ panel.lengthMode = "fill"
 // Two flexible spacers centre whatever sits between them.
 panel.addWidget("org.kde.plasma.panelspacer")
 
-var start = panel.addWidget("org.kde.plasma.kickoff")
-start.currentConfigGroup = ["General"]
-start.writeConfig("icon", "nozaos-start-here")
+// The NozaOS start menu; its button shows the NozaOS logo.
+var start = panel.addWidget("org.nozaos.startmenu")
+// Alt+F1 opens it, as it does Plasma's own menu; the Windows key does too.
+start.currentConfigGroup = ["Shortcuts"]
+start.writeConfig("global", "Alt+F1")
 
 panel.addWidget("org.kde.milou")
 

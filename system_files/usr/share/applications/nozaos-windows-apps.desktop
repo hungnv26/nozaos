@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Windows apps
+GenericName=Windows Software
+Comment=Install and run Windows apps and games
+Icon=nozaos-windows-apps
+Exec=nozaos-windows-apps
+Categories=System;Emulator;
+Keywords=windows;exe;msi;wine;bottles;

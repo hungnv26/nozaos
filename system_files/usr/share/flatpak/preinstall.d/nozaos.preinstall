@@ -1,0 +1,7 @@
+# Apps NozaOS installs from Flathub on a new system, in the background, once
+# there is a network connection. A user who removes one does not get it back.
+#
+# Bottles runs and manages Windows apps.
+[Flatpak Preinstall com.usebottles.bottles]
+Branch=stable
+IsRuntime=false

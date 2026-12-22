@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "Pinned apps, recent files, search and power, in one menu",
+        "Icon": "nozaos-start-here",
+        "Id": "org.nozaos.startmenu",
+        "License": "Apache-2.0",
+        "Name": "Start Menu",
+        "Version": "1.0",
+        "Website": "https://github.com/hungnv26/nozaos"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ]
+}

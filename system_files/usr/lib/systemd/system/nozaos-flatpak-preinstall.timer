@@ -1,0 +1,12 @@
+[Unit]
+Description=Install the apps NozaOS ships as Flatpaks, shortly after boot
+Documentation=https://github.com/hungnv26/nozaos
+
+[Timer]
+# A few minutes after boot, so that Wi-Fi has had time to connect; then again
+# every few hours, which also covers a first boot without a network.
+OnBootSec=3min
+OnUnitInactiveSec=6h
+
+[Install]
+WantedBy=timers.target
