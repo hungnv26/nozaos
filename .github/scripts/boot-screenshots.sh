@@ -123,15 +123,24 @@ launch "about"
 sleep 15
 shot "light-2-about"
 
-# Alt+Tab, held down for a few seconds so that the switcher stays open.
-monitor "sendkey alt-tab 5000"
+# Alt+Tab. The number is the pause in milliseconds between each key going
+# down and coming back up: Alt down, Tab down, Tab up, Alt up. The switcher
+# is open from the second step to the last, about 1.5 to 4.5 seconds in.
+monitor "sendkey alt-tab 1500"
 sleep 2
 shot "light-3-switcher"
 sleep 6
 
-# Switch to the dark theme; the open windows follow.
-launch "plasma-apply-lookandfeel -a org.nozaos.dark.desktop"
+# Switch to the dark theme from a terminal; the open windows follow.
+launch "konsole"
+sleep 12
+type_text "plasma-apply-lookandfeel -a org.nozaos.dark.desktop"
+monitor "sendkey ret"
 sleep 25
+shot "dark-0-terminal"
+type_text "exit"
+monitor "sendkey ret"
+sleep 5
 shot "dark-1-about"
 monitor "sendkey alt-f4"
 sleep 5

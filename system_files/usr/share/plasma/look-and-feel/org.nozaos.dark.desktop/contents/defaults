@@ -8,7 +8,7 @@ ColorScheme=NozaOSDark
 Theme=NozaOS-dark
 
 [plasmarc][Theme]
-name=default
+name=NozaOS
 
 [Wallpaper]
 Image=NozaOS
