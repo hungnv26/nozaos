@@ -108,6 +108,15 @@ Every published image is signed with cosign. The image carries the public key (`
 
 Open a pull request to have the change built without publishing it.
 
+### Trying a change on a test PC without a build
+
+`tools/push-to-pc.sh user@pc` copies everything under `system_files/` onto an installed NozaOS PC over SSH and restarts its desktop. It is for looking at a theme, icon, start menu or config change in seconds; the change still has to be committed and built to reach anyone else.
+
+- **Once, on the PC:** `sudo systemctl enable --now sshd`. Run the script in a terminal, because the PC asks for its account password.
+- **Files under `/usr`** last until the PC restarts; a restart brings back the installed image.
+- **Files under `/etc`** stay, and the PC then keeps its own copy of them through later updates. `tools/push-to-pc.sh --reset user@pc` puts the image's copies back.
+- **Not covered:** anything `build_files/build.sh` does beyond copying files (packages, app names, shortcuts, SELinux rules, the boot splash), and the installer. Files under `etc/skel` and the taskbar layout only reach accounts created afterwards.
+
 ## Trying it
 
 Build an installer ISO by running the **Installer ISO** workflow from the Actions tab. The ISO and its checksum are attached to the finished run as the `nozaos-installer-iso` artifact. Write the ISO to a USB stick of 16 GB or more, with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or balenaEtcher, and boot a 64-bit Intel or AMD PC from it. Installing erases the disk you choose.
