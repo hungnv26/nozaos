@@ -80,7 +80,16 @@ exe_opens_with_wine() {
     test -f /usr/share/applications/wine.desktop || { echo "wine.desktop does not exist"; return 1; }
     [[ "$(xdg-mime query default application/x-ms-dos-executable)" == "wine.desktop" ]] || { echo "default is '$(xdg-mime query default application/x-ms-dos-executable)'"; return 1; }
 }
-wine_runs() { WINEDEBUG=-all timeout 300 wine cmd /c echo nozaos-wine-ok 2>&1 | tee "${WORK}/wine.txt" | grep -q 'nozaos-wine-ok'; }
+# The first run of Wine sets up the user's Windows folder, which takes a
+# while. It must not stop to ask for anything: a question nobody answers ends
+# in the timeout. Whatever Wine left running is stopped afterwards.
+wine_runs() {
+    local status=0
+    WINEDEBUG=err+all,+mscoree,+appwizcpl timeout 240 wine cmd /c echo nozaos-wine-ok > "${WORK}/wine.txt" 2>&1 || status=$?
+    echo "wine exit status ${status}" >> "${WORK}/wine.txt"
+    timeout 30 wineserver -k > /dev/null 2>&1 || true
+    grep -q 'nozaos-wine-ok' "${WORK}/wine.txt"
+}
 check ".exe files open with Wine" exe_opens_with_wine
 check "Wine runs a Windows command" wine_runs
 check "The Windows apps launcher is in the menu" test -x /usr/bin/nozaos-windows-apps -a -f /usr/share/applications/nozaos-windows-apps.desktop
@@ -147,7 +156,9 @@ echo "DONE  passed=${passed} failed=${failed}" >> "${RESULTS}"
     echo; echo "## flatpak apps"; flatpak list --system --app --columns=application 2>&1
     echo; echo "## preinstall service"; systemctl status nozaos-flatpak-preinstall.service nozaos-flatpak-preinstall.timer --no-pager 2>&1 | head -n 40
     echo; echo "## start menu log lines"; cat "${WORK}/startmenu-log.txt" 2> /dev/null
-    echo; echo "## wine"; cat "${WORK}/wine.txt" 2> /dev/null | head -n 20
+    echo; echo "## wine files"
+    ls -la /usr/bin/wine /etc/alternatives/wine /usr/share/wine /usr/share/wine/mono /usr/share/wine/mono/*/bin 2>&1 | head -n 60
+    env | grep -i wine
     echo; echo "## skopeo, right key"; head -n 8 "${WORK}/skopeo-good.txt" 2> /dev/null
     echo; echo "## skopeo, wrong key"; head -n 8 "${WORK}/skopeo-bad.txt" 2> /dev/null
     echo; echo "## disk"; df -h / /var 2>&1
@@ -156,6 +167,7 @@ journalctl --user -b --no-pager > "${WORK}/journal-user.txt" 2>&1
 
 curl -s -T "${WORK}/info.txt" "${HOST}/info.txt"
 curl -s -T "${WORK}/journal-user.txt" "${HOST}/journal-user.txt"
+curl -s -T "${WORK}/wine.txt" "${HOST}/wine.txt"
 # Last, because the CI machine waits for this one.
 curl -s -T "${RESULTS}" "${HOST}/results.txt"
 
