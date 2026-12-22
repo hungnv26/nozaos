@@ -52,6 +52,8 @@ put_files() {
     # "Default colours": the copy above has just replaced kdeglobals with the
     # repo's version, which is without the colours.
     grep -v -e '^#' -e '^Name=' /usr/share/color-schemes/NozaOSLight.colors >> /etc/xdg/kdeglobals
+    # "App names and shortcuts"
+    bash "$(dirname "$0")/tweaks.sh"
     # "Icon cache"
     if command -v gtk-update-icon-cache > /dev/null; then
         gtk-update-icon-cache -q -f /usr/share/icons/hicolor
@@ -91,7 +93,8 @@ restart_desktop() {
     busctl --user call org.kde.KWin /KWin org.kde.KWin reconfigure > /dev/null 2>&1 || true
     # Taskbar, start menu and desktop.
     systemctl --user restart plasma-plasmashell.service
-    echo "Restarted. The login screen shows its changes after logging out."
+    echo "Restarted. Changed keyboard shortcuts work after logging out and in again;"
+    echo "the login screen shows its changes after logging out."
 }
 
 reset_etc() {

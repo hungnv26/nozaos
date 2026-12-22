@@ -5,6 +5,22 @@
 # file, which goes back to the CI machine together with the logs.
 #
 # Run before the theme is switched: several checks look at the defaults.
+#
+#     vm-checks.sh              in the boot test's virtual machine
+#     vm-checks.sh installed    there, on a system installed from the ISO
+#     vm-checks.sh installed pc on a real PC: nothing is sent to the CI
+#                               machine, and the one check that needs the
+#                               test to press keys first is left out
+
+installed=0
+on_pc=0
+for arg in "$@"; do
+    case "${arg}" in
+        installed) installed=1 ;;
+        pc) on_pc=1 ;;
+        *) ;;
+    esac
+done
 
 HOST="http://10.0.2.2:8642"
 IMAGE="ghcr.io/hungnv26/nozaos"
@@ -72,9 +88,46 @@ check "Discover is named Store" has_line 'Name=Store' /usr/share/applications/or
 check "System Monitor is named Task Manager" has_line 'Name=Task Manager' /usr/share/applications/org.kde.plasma-systemmonitor.desktop
 check "Browser, viewers, calculator and Wine are installed" apps_installed
 check "Settings has the Bluetooth & devices group" has_line 'Name=Bluetooth & devices' /usr/share/systemsettings/categories/settings-hardware.desktop
+
+### Names in windows, and shortcuts
+# What the shortcut service would run for a key, given as Qt's number for it:
+# Meta is 0x10000000, Ctrl 0x04000000, Shift 0x02000000, Tab 0x01000001, and
+# a letter is its ASCII code.
+key_runs() {
+    local key="$1" wanted="$2" answer
+    answer="$(busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel action i "$((key))" 2>&1)"
+    [[ "${answer}" == *"\"${wanted}\""* ]] || { echo "the key runs: ${answer}"; return 1; }
+}
+# The title of an open window, as the window manager's search knows it.
+window_titled() {
+    # --json: plain busctl output writes the long dash in titles as a code.
+    busctl --user --json=short call org.kde.KWin /WindowsRunner org.kde.krunner1 Match s "$1" 2>&1 | grep -qF "$1" || { echo "no window titled '$1'"; return 1; }
+}
+files_window_title() {
+    dolphin "${HOME}" > /dev/null 2>&1 &
+    sleep 8
+    window_titled "Home — Files"
+}
+task_manager_title() {
+    pgrep -f plasma-systemmonitor > /dev/null || { plasma-systemmonitor > /dev/null 2>&1 & sleep 8; }
+    window_titled "Apps — Task Manager"
+}
+language_is_set() { [[ "${LANG}" != C* && "${LANGUAGE}" == en@nozaos* ]] || { echo "LANG='${LANG}' LANGUAGE='${LANGUAGE}'"; return 1; }; }
 # The test presses Ctrl+Shift+Esc just before it starts these checks.
-check "Ctrl+Shift+Esc is set for Task Manager" has_line 'X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc' /usr/share/applications/org.kde.plasma-systemmonitor.desktop
-check "Ctrl+Shift+Esc has opened Task Manager" pgrep -f plasma-systemmonitor
+check "Ctrl+Shift+Esc is set for Task Manager" key_runs 0x07000000 org.kde.plasma-systemmonitor.desktop
+if ((!on_pc)); then
+    check "Ctrl+Shift+Esc has opened Task Manager" pgrep -f plasma-systemmonitor
+fi
+check "The system has a language, with the NozaOS names first" language_is_set
+check "The Files window is titled Files" files_window_title
+check "Task Manager opens on its Apps page, titled Task Manager" task_manager_title
+check "Win+R opens the run box" key_runs 0x10000052 org.kde.krunner.desktop
+check "Win+E opens Files" key_runs 0x10000045 org.kde.dolphin.desktop
+check "Win+I opens Settings" key_runs 0x10000049 systemsettings.desktop
+check "Win+Tab shows all windows" key_runs 0x11000001 Overview
+check "Alt+Tab switches windows" key_runs 0x09000001 "Walk Through Windows"
+check "Win+D shows the desktop" key_runs 0x10000044 "Show Desktop"
+check "Win+L locks the screen" key_runs 0x1000004c "Lock Session"
 
 ### Windows apps
 exe_opens_with_wine() {
@@ -92,9 +145,16 @@ wine_runs() {
     grep -q 'nozaos-wine-ok' "${WORK}/wine.txt" || { wine_diagnosis > "${WORK}/wine-diagnosis.txt" 2>&1; return 1; }
 }
 # What to know when Wine fails: what SELinux refused since boot. Uses the test
-# account's password from disk_config/boot-test.toml to become root.
+# account's password from disk_config/boot-test.toml to become root; on a real
+# PC it only works if sudo asks for no password.
 wine_diagnosis() {
-    as_root() { echo nozaostest | sudo -S -p '' "$@"; }
+    as_root() {
+        if ((on_pc)); then
+            sudo -n "$@"
+        else
+            echo nozaostest | sudo -S -p '' "$@"
+        fi
+    }
     echo "## who and mode"; id -Z; getenforce
     echo "## policy modules"; as_root semodule -l | grep -i nozaos
     echo "## denials since boot"
@@ -153,8 +213,11 @@ check "The image is refused when checked against another key" wrong_key_refused
 
 ### Only on a system installed from the ISO: "vm-checks.sh installed"
 origin_is_signed_image() { rpm-ostree status | grep -q "ostree-image-signed:docker://${IMAGE}"; }
-if [[ "${1:-}" == "installed" ]]; then
+clock_read_as_utc() { ! grep -qx LOCAL /etc/adjtime 2> /dev/null; }
+if ((installed)); then
     check "Updates come from the signed NozaOS image" origin_is_signed_image
+    check "Time sync is switched on" systemctl is-enabled --quiet chronyd.service
+    check "The hardware clock is read as UTC" clock_read_as_utc
 fi
 
 echo "DONE  passed=${passed} failed=${failed}" >> "${RESULTS}"
@@ -172,6 +235,13 @@ echo "DONE  passed=${passed} failed=${failed}" >> "${RESULTS}"
     echo; echo "## disk"; df -h / /var 2>&1
 } > "${WORK}/info.txt" 2>&1
 journalctl --user -b --no-pager > "${WORK}/journal-user.txt" 2>&1
+
+if ((on_pc)); then
+    echo
+    cat "${RESULTS}"
+    echo "Results and logs are in ${WORK}"
+    exit 0
+fi
 
 curl -s -T "${WORK}/info.txt" "${HOST}/info.txt"
 curl -s -T "${WORK}/journal-user.txt" "${HOST}/journal-user.txt"

@@ -1,0 +1,11 @@
+# Keyboard shortcuts of the window manager that differ from Plasma's own,
+# for new accounts. Each line is: action=keys in use,Plasma's default,name.
+# Shortcuts that open an app are set in build_files/tweaks.sh instead.
+#
+# Win+Tab shows all open windows (Plasma's Overview), as it does on Windows.
+# Plasma uses it as a second Alt+Tab.
+[kwin]
+Overview=Meta+W\tMeta+Tab,Meta+W,Toggle Overview
+Walk Through Windows=Alt+Tab,Alt+Tab\tMeta+Tab,Walk Through Windows
+Walk Through Windows (Reverse)=Alt+Shift+Tab,Alt+Shift+Tab\tMeta+Shift+Tab,Walk Through Windows (Reverse)
+_k_friendly_name=KWin

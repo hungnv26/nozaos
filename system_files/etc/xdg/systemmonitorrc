@@ -1,3 +1,9 @@
-# Task Manager (System Monitor) opens on the list of running apps.
+# Task Manager (System Monitor) opens on the NozaOS page: CPU, Memory and Disk
+# cards above the list of running apps
+# (usr/share/plasma-systemmonitor/nozaos-apps.page). KDE's own list of apps
+# says the same with less, so it is hidden; it can be brought back from
+# "Edit or remove pages" in the app's menu.
 [General]
-startPage=applications.page
+startPage=nozaos-apps.page
+pageOrder=nozaos-apps.page,processes.page,history.page,overview.page,applications.page
+hiddenPages=applications.page

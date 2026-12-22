@@ -25,6 +25,14 @@ bootc switch --mutate-in-place --enforce-container-sigpolicy --transport registr
 touch /etc/plasma-setup-done
 # An install in text mode leaves the system starting in text mode too.
 systemctl set-default graphical.target
+# The installer leaves time sync off when the PC had no network during the
+# install, and it may set the PC's hardware clock to be read as local time,
+# which shows the wrong time when the clock holds UTC. Turn sync on and read
+# the clock as UTC.
+systemctl enable chronyd.service
+if [ -f /etc/adjtime ]; then
+    sed -i 's/^LOCAL$/UTC/' /etc/adjtime
+fi
 %end
 """
 

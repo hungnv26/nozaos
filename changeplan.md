@@ -36,12 +36,13 @@ installed system says NozaOS and the installer still says Fedora.
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 1a | Replace the Fedora logo and blue side panel with the NozaOS logo and colours | **Asked for by the user on 2026-12-23. Not started; waiting for a go-ahead.** Steps are below the table |
+| 1a | Replace the Fedora logo and blue side panel with the NozaOS logo and colours | **Built 2026-12-23, not yet seen.** `installer/product/` and `add-installer-branding.sh` add the NozaOS look to the ISO; tried on a copy of the ISO (boot records and self-check intact). Still to do: see it in the ISO workflow's screenshot, then on the X280 from a rewritten stick |
 | 1b | Heading reads "NOZAOS 45 INSTALLATION" | 45 is Fedora's number. Drop it or show a NozaOS version (see 9b) |
-| 1c | Tidy the summary screen | Time zone defaults to New York; "Kickstart insufficient" is shown where it only means "no disk chosen yet". Set better defaults in `disk_config/iso.toml`. Needs a decision on default time zone and language |
-| 1d | Check the stick's boot menu and volume name | The volume is named `Container-Installer-x86_64`. Rename to NozaOS and check what the boot menu says |
+| 1c | Tidy the summary screen | Time zone defaults to New York; "Kickstart insufficient" is shown where it only means "no disk chosen yet". **Partly done 2026-12-23:** the language and keyboard questions are switched on in `iso.toml` (the X280 came out with no language at all), not yet seen in a build. The default time zone is still open |
+| 1g | Clock wrong after installing | **Found on the X280 and fixed 2026-12-23.** The installer left time sync off and read the hardware clock as local time, so the clock was 11 hours out. `iso.toml` now switches sync on and sets UTC; fixed by hand on the X280; two checks added. The installer fix is not yet seen in a build |
+| 1d | Check the stick's boot menu and volume name | Checked 2026-12-23: the boot menu already says "Install NozaOS 45". The volume is named `Container-Installer-x86_64`; the installer finds its files by that name in three places, so renaming is left until it matters |
 | 1e | Check the progress and finish screens for Fedora wording | Not looked at yet |
-| 1f | Test the ordinary install path in CI | Today's install test answers the questions itself in text mode. Add a run that drives the graphical installer and saves screenshots |
+| 1f | Test the ordinary install path in CI | Today's install test answers the questions itself in text mode. **Partly done 2026-12-23:** the workflow now starts the real ISO and saves screenshots of the installer's first screen. Driving the whole graphical install is still to do |
 
 ### 1a in steps
 
@@ -71,9 +72,9 @@ Wi-Fi, sound or sleep.
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 2a | Finish the first install on the X280 and write down what happens | In progress |
+| 2a | Finish the first install on the X280 and write down what happens | **Done 2026-12-23.** Installed and runs. Found: no language set, clock wrong (1g), installer still Fedora's look (1a) |
 | 2b | Hardware checklist on that PC | Graphics and the see-through taskbar with real blur (never seen yet), Wi-Fi, Bluetooth, sound, microphone, camera, touchpad gestures, brightness and volume keys, sleep and wake, battery, external monitor, scaling, USB drives, a printer |
-| 2c | Run the boot-test checks on the real PC | `.github/scripts/vm-checks.sh` needs a small change to run outside the test VM |
+| 2c | Run the boot-test checks on the real PC | **Done 2026-12-23.** `vm-checks.sh installed pc`; 37 of 38 pass on the X280, Wine included. The one miss is the Home desktop icon, which is in that PC's Recycle Bin |
 | 2d | Updates on a real install | Receive a signed update, restart into it, then roll back to the previous version at boot |
 | 2e | Secure Boot switched on | Untested |
 | 2f | A second PC with an Nvidia card | Nvidia is where most driver problems show up |
@@ -84,8 +85,8 @@ Wi-Fi, sound or sleep.
 | Id | What | Notes |
 | --- | --- | --- |
 | 3a | Final wallpapers, light and dark, 4K | Needs the user's artwork. It must not follow the Windows 11 "Bloom" shape. Goes in `usr/share/wallpapers/NozaOS/`; also used on the login and lock screens |
-| 3b | Window titles and About boxes still say "Dolphin", "System Settings" and "System Monitor" | Menu names are already Files, Settings and Task Manager. The method for titles is still to be found; it may need patched packages |
-| 3c | First-boot wizard says "Welcome to Plasma Desktop" | Reword to NozaOS |
+| 3b | Window titles and About boxes still say "Dolphin", "System Settings" and "System Monitor" | **Done 2026-12-23 for English, seen on the X280** ("Home — Files", "Apps — Task Manager"). Method: `tools/make-app-names.py`. Open: other languages show KDE's names; Settings' own title not yet looked at on the X280 |
+| 3c | First-boot wizard says "Welcome to Plasma Desktop" | **Built 2026-12-23, not yet seen:** same method as 3b. It shows only on a system installed without an account, so it needs the install test or a fresh install |
 | 3d | Start button colour | **Decision open:** it uses brighter blues than the logo's navy so that it reads on a dark taskbar. Keep, or match the logo |
 | 3e | More icons | 96 are drawn; every other icon is KDE's Breeze. Add the ones that stand out in real use |
 
@@ -93,17 +94,17 @@ Wi-Fi, sound or sleep.
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 4a | Files sidebar | Home, Desktop, Documents, Downloads, Pictures, then a "This PC" group listing drives with a bar for used space |
+| 4a | Files sidebar | **Done 2026-12-23, seen on the X280:** the drives group is named "This PC" with a bar for used space, and Trash is "Recycle Bin". Open: Music, Videos, Network and the Recent group are still listed, unlike the mockup |
 | 4b | "This PC" desktop icon | It opens the root folder `/` today. It should open the list of drives |
 | 4c | Files toolbar | Back, forward, an address bar and search, as in the mockup |
 | 4d | Drive names | Plain names ("System disk", "Data"), no drive letters |
-| 4e | Task Manager front page | CPU, Memory and Disk cards with small graphs above the list of apps. Today it only opens on KDE's Applications page |
+| 4e | Task Manager front page | **Done 2026-12-23, seen on the X280:** an "Apps" page with CPU, Memory and Disk cards and live graphs above the list of apps |
 
 ## 5. Settings
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 5a | Missing groups | The mockup's sidebar also has Accounts, Gaming, Windows apps and Update. None is shipped as a NozaOS group yet |
+| 5a | Missing groups | The mockup's sidebar also has Accounts, Gaming, Windows apps and Update. None is shipped as a NozaOS group yet. Checked 2026-12-23: KDE's Settings only lists pages that are compiled plug-ins, and each plug-in names its own group, so new groups and pages (5a to 5c) need the same compile step as 5d |
 | 5b | Update page | A plain page: what version is installed, check for updates, restart to finish, go back to the previous version |
 | 5c | Windows apps page | Where Wine and Bottles settings are reached from Settings |
 | 5d | A Settings app of NozaOS's own | **Large.** A new program that shows KDE's settings pages inside the mockup's layout (sidebar plus cards). It is compiled code, so the build needs a compile step it does not have today |
@@ -115,9 +116,9 @@ the start menu.
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 6a | Check the shortcuts Plasma is believed to provide already | Win+E files, Win+D desktop, Win+L lock, Win+V clipboard, Win+Shift+S screenshot, Win+arrows snap, Alt+Tab |
-| 6b | Check, and set where missing | Win+I Settings, Win+R Run, Win+Tab task view, Win+X, Win+. emoji, PrtSc, Ctrl+Alt+Del |
-| 6c | A boot-test check for each shortcut | Press the keys in the VM and confirm that the right thing opens |
+| 6a | Check the shortcuts Plasma is believed to provide already | **Done 2026-12-23 on the X280:** Win+E, Win+I, Win+D, Win+L, Win+V, Win+Shift+S, PrtSc, Win+arrows, Alt+Tab, Win+. and Ctrl+Alt+Del are all bound |
+| 6b | Check, and set where missing | **Done 2026-12-23:** Win+R and Win+S open the run and search box, Win+Tab shows all windows. The X280's shortcut service confirms the bindings; nobody has pressed the keys yet. Win+X has no counterpart and is left out |
+| 6c | A boot-test check for each shortcut | **Partly done 2026-12-23:** the checks ask the shortcut service what each key runs (seven keys). Pressing the keys in the VM is done only for Ctrl+Shift+Esc |
 
 ## 7. Windows apps and ecosystem
 
@@ -167,6 +168,7 @@ Nothing is built. The README and the website present it as planned.
 | 10a | Back up `cosign.key` | **For the user.** Without it, no update can be signed in a way installed systems accept |
 | 10b | Open pull request [hungnv26/nozaos#1](https://github.com/hungnv26/nozaos/pull/1) | Dependabot's update to the ISO builder action, open since 2026-12-22. Run the Installer ISO workflow on it before merging |
 | 10c | Keep the USB writing script | The one used on 2026-12-23 is in the ignored `output/` folder and names one stick. A general version belongs in `tools/` |
+| 10d | Remove the password-free administrator rule from the X280 when testing is over | Added 2026-12-23 at the user's choice so that changes can be copied over unattended. On the X280: `sudo rm /etc/sudoers.d/nozaos-test-pc` |
 
 ## Not planned
 
@@ -182,3 +184,8 @@ Nothing is built. The README and the website present it as planned.
 - **2026-12-23:** NozaOS installed on the X280. `tools/push-to-pc.sh` written and run
   against it: files copied and the desktop restarted. The user asked for the installer's
   Fedora logo to be replaced (1a); planned, not started.
+- **2026-12-23:** the user asked for every item to be done and shown on the X280.
+  Done and seen there: 2a, 2c, 3b, 4a, 4e, 6a, 6b, and the clock fault (1g). Built and
+  waiting for a GitHub build to be seen: 1a, 1c, 1f, 3c. Settings groups (5a to 5c)
+  turned out to need compiled code like 5d: Settings only lists pages that are
+  compiled plug-ins.

@@ -15,6 +15,14 @@ bootc switch --mutate-in-place --enforce-container-sigpolicy --transport registr
 if awk -F: '$3 >= 1000 && $3 < 60000 { found = 1 } END { exit !found }' /etc/passwd; then
     touch /etc/plasma-setup-done
 fi
+# The installer leaves time sync off when the PC had no network during the
+# install, and it may set the PC's hardware clock to be read as local time,
+# which shows the wrong time when the clock holds UTC. Turn sync on and read
+# the clock as UTC.
+systemctl enable chronyd.service
+if [ -f /etc/adjtime ]; then
+    sed -i 's/^LOCAL$/UTC/' /etc/adjtime
+fi
 %end
 """
 
@@ -26,7 +34,8 @@ enable = [
   "org.fedoraproject.Anaconda.Modules.Security",
   "org.fedoraproject.Anaconda.Modules.Services",
   "org.fedoraproject.Anaconda.Modules.Users",
-  "org.fedoraproject.Anaconda.Modules.Timezone"
+  "org.fedoraproject.Anaconda.Modules.Timezone",
+  "org.fedoraproject.Anaconda.Modules.Localization"
 ]
 
 disable = [

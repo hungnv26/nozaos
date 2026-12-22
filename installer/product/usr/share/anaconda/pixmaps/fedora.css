@@ -1,0 +1,40 @@
+/* The look of the installer: NozaOS colours and logo in place of Fedora's.
+ *
+ * The installer is Fedora's (Anaconda), and the ISO builder makes it from
+ * Fedora's own packages, so nothing under system_files/ reaches it. Instead
+ * this folder is packed into images/product.img on the ISO
+ * (.github/scripts/add-installer-branding.sh); the installer lays that file
+ * over itself when it starts. This file replaces Fedora's file of the same
+ * name, which is why it keeps that name.
+ */
+
+/* Other parts of the installer's style refer to this colour by this name. */
+@define-color fedora #1b57c4;
+
+/* The panel down the left side of the main screens. */
+.logo-sidebar {
+    background-image: linear-gradient(to bottom, #0a2a6e, #1b57c4 70%, #2f7df0);
+    background-color: #0a2a6e;
+    background-repeat: no-repeat;
+}
+
+/* The NozaOS logo at the top of that panel. */
+.logo {
+    background-image: url('/usr/share/anaconda/pixmaps/nozaos-logo.svg');
+    background-position: 50% 24px;
+    background-size: 150px 120px;
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+
+.product-logo {
+    background-image: none;
+    background-color: transparent;
+}
+
+/* The bar across the top of the screens that open from the main one. */
+AnacondaSpokeWindow #nav-box {
+    background-color: #0a2a6e;
+    background-image: linear-gradient(to right, #0a2a6e, #1b57c4);
+    color: white;
+}

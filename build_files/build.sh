@@ -45,50 +45,10 @@ grep -v -e '^#' -e '^Name=' /usr/share/color-schemes/NozaOSLight.colors >> /etc/
 # it too. The NozaOS themes name the NozaOS wallpaper directly.
 ln -sfn NozaOS /usr/share/wallpapers/Fedora
 
-### App names
-# KDE's apps keep their own names in their windows, but the start menu,
-# taskbar and search show the plain names a Windows user looks for. Each
-# call sets the name in the app's menu entry and drops the translations of
-# the old name, so that the new one shows in every language.
-rename_app() {
-    local file="/usr/share/applications/$1" name="$2"
-    if [[ ! -f "${file}" ]]; then
-        echo "rename_app: ${file} does not exist" >&2
-        return 1
-    fi
-    awk -v name="${name}" '
-        /^\[/ { main = ($0 == "[Desktop Entry]") }
-        main && /^Name=/ { print "Name=" name; next }
-        main && /^Name\[/ { next }
-        { print }
-    ' "${file}" > /tmp/renamed.desktop
-    # Write into the existing file, which keeps its permissions and labels.
-    cat /tmp/renamed.desktop > "${file}"
-    rm /tmp/renamed.desktop
-}
-
-rename_app org.kde.dolphin.desktop "Files"
-rename_app systemsettings.desktop "Settings"
-rename_app org.kde.discover.desktop "Store"
-rename_app org.kde.konsole.desktop "Terminal"
-rename_app org.kde.plasma-systemmonitor.desktop "Task Manager"
-rename_app org.kde.kwrite.desktop "Text Editor"
-rename_app org.kde.gwenview.desktop "Photos"
-rename_app org.kde.okular.desktop "Document Viewer"
-rename_app org.kde.kcalc.desktop "Calculator"
-rename_app org.kde.kinfocenter.desktop "System Information"
-rename_app org.kde.plasma-welcome.desktop "Tips"
-sed -i 's/^Icon=start-here-kde-plasma$/Icon=nozaos-tips/' /usr/share/applications/org.kde.plasma-welcome.desktop
-
-### Shortcuts
-# Ctrl+Shift+Esc opens Task Manager, next to Plasma's own Meta+Esc. Plasma's
-# shortcut service takes an app's default keys from these two files and from
-# nowhere else: it does not read system-wide config under /etc/xdg.
-for file in /usr/share/applications/org.kde.plasma-systemmonitor.desktop \
-    /usr/share/kglobalaccel/org.kde.plasma-systemmonitor.desktop; do
-    sed -i 's/^X-KDE-Shortcuts=.*/X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc/' "${file}"
-    grep -q '^X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc$' "${file}"
-done
+### App names and shortcuts
+# Edits to files that come from packages. They are in a script of their own
+# so that tools/push-to-pc.sh can run the same steps on a test PC.
+/ctx/tweaks.sh
 
 ### Trimming
 # KDE's tool for switching debug output on shows up as a page in Settings.

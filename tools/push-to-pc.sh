@@ -24,10 +24,10 @@
 #     then keeps its own copy of them through later updates. --reset puts the
 #     image's copies back. Do that before judging an update on that PC.
 #
-# What it does not do: anything build_files/build.sh does beyond copying
-# files. Added packages, app names, shortcuts, the SELinux rules, the boot
-# splash and the system name need a built image. Files under etc/skel and the
-# taskbar layout only reach accounts created afterwards.
+# It also runs build_files/tweaks.sh there (app names and shortcuts). What it
+# does not do is the rest of build_files/build.sh: added packages, the SELinux
+# rules, the boot splash and the system name need a built image. Files under
+# etc/skel and the taskbar layout only reach accounts created afterwards.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -72,6 +72,7 @@ remote_dir=".cache/nozaos-push"
 work="$(mktemp -d)"
 trap 'rm -rf "${work}"' EXIT
 cp tools/push-to-pc-remote.sh "${work}/remote.sh"
+cp build_files/tweaks.sh "${work}/tweaks.sh"
 
 if [[ "${action}" == "push" ]]; then
     # The files are packed as root's, the way the image build installs them.
@@ -89,7 +90,7 @@ else
     echo "== Sending the reset script to ${pc}"
     : > "${work}/files.tar"
 fi
-tar -cf - -C "${work}" files.tar remote.sh |
+tar -cf - -C "${work}" files.tar remote.sh tweaks.sh |
     on_pc "${pc}" "mkdir -p ${remote_dir} && tar -xf - -C ${remote_dir} --warning=no-timestamp"
 
 # A PC whose clock is wrong still takes the files, but it is worth knowing:

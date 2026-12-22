@@ -1,0 +1,7 @@
+# The languages the desktop looks for text in, in order. en@nozaos is a
+# variant of English that exists only on NozaOS and holds nothing but the
+# NozaOS names of KDE's apps (see tools/make-app-names.py); everything else
+# falls through to plain English. Choosing a language in Settings replaces
+# this list for that account.
+[Translations]
+LANGUAGE=en@nozaos:en_US
