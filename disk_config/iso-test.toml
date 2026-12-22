@@ -23,6 +23,8 @@ reboot
 bootc switch --mutate-in-place --enforce-container-sigpolicy --transport registry ghcr.io/hungnv26/nozaos:latest
 # The account exists already, so skip the first-boot wizard that makes one.
 touch /etc/plasma-setup-done
+# An install in text mode leaves the system starting in text mode too.
+systemctl set-default graphical.target
 %end
 """
 
