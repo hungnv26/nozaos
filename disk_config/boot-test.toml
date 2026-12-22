@@ -4,10 +4,6 @@
 # machine and is never published. The account below exists so that the VM
 # shows the login screen and can be logged in to for a desktop screenshot.
 
-[[customizations.filesystem]]
-mountpoint = "/"
-minsize = "20 GiB"
-
 [[customizations.user]]
 name = "tester"
 password = "nozaostest"

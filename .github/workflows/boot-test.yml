@@ -60,6 +60,19 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm
 
+      # Ubuntu's AppArmor profile for bubblewrap blocks the mounts that the
+      # disk builder makes inside its sandbox. Unload that one profile on this
+      # throwaway runner.
+      - name: Allow the disk builder's sandbox to mount
+        run: |
+          sudo aa-status 2> /dev/null | grep -i -E 'bwrap|unpriv' || echo "no bubblewrap profile loaded"
+          for profile in /etc/apparmor.d/bwrap-userns-restrict; do
+            if [[ -f "${profile}" ]]; then
+              sudo apparmor_parser -R "${profile}"
+              echo "unloaded ${profile}"
+            fi
+          done
+
       - name: Build the disk image
         id: build
         uses: osbuild/bootc-image-builder-action@8661cd3832544ad68c12dcde8681b13ab0f56a8d # main
@@ -72,6 +85,10 @@ jobs:
           # The image does not declare a root filesystem type, so name the one
           # the installer uses by default.
           additional-args: --use-librepo=True --rootfs btrfs
+
+      - name: Show kernel denials if the disk build failed
+        if: failure()
+        run: sudo dmesg | grep -i -E 'apparmor|denied|audit' | tail -n 40 || true
 
       - name: Boot and take screenshots
         env:
