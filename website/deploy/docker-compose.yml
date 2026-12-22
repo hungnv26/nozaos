@@ -1,0 +1,41 @@
+# nozaos.com on the Vultr box that already runs BLML.
+#
+# A static site: the files in ./site are served as they are by a tiny Caddy
+# file server. It reuses the caddy:2-alpine image BLML already pulled, so
+# there is no image build and nothing extra to download.
+#
+# It joins BLML's compose network so the existing Caddy (which owns ports 80
+# and 443 and handles HTTPS) can reach it as `nozaos-web:8080`; the port is
+# not published to the internet.
+#
+#   cd /opt/nozaos && docker compose up -d
+#
+# Updating the site is a file copy into /opt/nozaos/site; no restart needed.
+
+name: nozaos
+
+services:
+  nozaos-web:
+    image: caddy:2-alpine
+    container_name: nozaos-web
+    restart: unless-stopped
+    command: ["caddy", "file-server", "--root", "/srv", "--listen", ":8080"]
+    volumes:
+      - ./site:/srv:ro
+    mem_limit: 64m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  default:
+    name: blml_default
+    external: true

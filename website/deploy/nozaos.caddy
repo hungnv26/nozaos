@@ -1,0 +1,40 @@
+# Caddy site block for nozaos.com. Lives at /opt/blml/deploy/sites/ on the
+# VPS and is pulled in by the `import /etc/caddy/sites/*.caddy` line in BLML's
+# Caddyfile. Caddy issues and renews the Let's Encrypt certificate on its own
+# once the A records point here.
+#
+# The pages themselves are static files in /opt/nozaos/site, served by the
+# small nozaos-web container (see docker-compose.yml next to this file).
+
+nozaos.com {
+	encode zstd gzip
+
+	reverse_proxy nozaos-web:8080
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Images and fonts can be cached for a week. Pages (/, /vi/), the shared
+	# stylesheet and the script must revalidate so an edit shows up straight
+	# away in every language.
+	@assets path *.png *.jpg *.jpeg *.svg *.webp *.woff2 *.ico
+	header @assets Cache-Control "public, max-age=604800"
+	@fresh path */ *.html *.css *.js
+	header @fresh Cache-Control "no-cache"
+
+	log {
+		output file /data/nozaos-access.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+	}
+}
+
+# One canonical address. www just forwards.
+www.nozaos.com {
+	redir https://nozaos.com{uri} permanent
+}
