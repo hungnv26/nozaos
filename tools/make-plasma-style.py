@@ -183,9 +183,12 @@ def write(path, text):
         f.write(text)
 
 
-# Plasma picks a folder by what the screen can do: plain and "translucent"
-# when windows can be see-through, "solid" and "opaque" when they cannot.
-for folder, opacity in (("", 0.85), ("translucent/", 0.85), ("solid/", 1), ("opaque/", 1)):
+# Plasma picks a folder by what the screen can do: "translucent" when it can
+# blur what is behind a popup, plain when windows can be see-through but not
+# blurred, "solid" and "opaque" when they cannot be see-through at all.
+# Without blur, text behind a popup stays sharp and gets in the way of the
+# text on it, so the plain version lets much less through.
+for folder, opacity in (("", 0.96), ("translucent/", 0.85), ("solid/", 1), ("opaque/", 1)):
     write(f"{OUT}/{folder}widgets/panel-background.svg", sheet(PANEL_RADIUS, opacity, 8, panel=True))
     write(f"{OUT}/{folder}dialogs/background.svg", sheet(DIALOG_RADIUS, opacity, 4, panel=False))
 
