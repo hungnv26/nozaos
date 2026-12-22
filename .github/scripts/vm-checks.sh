@@ -72,8 +72,9 @@ check "Discover is named Store" has_line 'Name=Store' /usr/share/applications/or
 check "System Monitor is named Task Manager" has_line 'Name=Task Manager' /usr/share/applications/org.kde.plasma-systemmonitor.desktop
 check "Browser, viewers, calculator and Wine are installed" apps_installed
 check "Settings has the Bluetooth & devices group" has_line 'Name=Bluetooth & devices' /usr/share/systemsettings/categories/settings-hardware.desktop
-task_manager_shortcut() { kreadconfig6 --file kglobalshortcutsrc --group services --group org.kde.plasma-systemmonitor.desktop --key _launch | grep -q 'Ctrl+Shift+Esc'; }
-check "Ctrl+Shift+Esc is set for Task Manager" task_manager_shortcut
+# The test presses Ctrl+Shift+Esc just before it starts these checks.
+check "Ctrl+Shift+Esc is set for Task Manager" has_line 'X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc' /usr/share/applications/org.kde.plasma-systemmonitor.desktop
+check "Ctrl+Shift+Esc has opened Task Manager" pgrep -f plasma-systemmonitor
 
 ### Windows apps
 exe_opens_with_wine() {
@@ -85,10 +86,29 @@ exe_opens_with_wine() {
 # in the timeout. Whatever Wine left running is stopped afterwards.
 wine_runs() {
     local status=0
-    WINEDEBUG=err+all,+mscoree,+appwizcpl timeout 240 wine cmd /c echo nozaos-wine-ok > "${WORK}/wine.txt" 2>&1 || status=$?
+    WINEDEBUG=err+all,+mscoree,+appwizcpl timeout 150 wine cmd /c echo nozaos-wine-ok > "${WORK}/wine.txt" 2>&1 || status=$?
     echo "wine exit status ${status}" >> "${WORK}/wine.txt"
     timeout 30 wineserver -k > /dev/null 2>&1 || true
-    grep -q 'nozaos-wine-ok' "${WORK}/wine.txt"
+    grep -q 'nozaos-wine-ok' "${WORK}/wine.txt" || { wine_diagnosis > "${WORK}/wine-diagnosis.txt" 2>&1; return 1; }
+}
+# What to know when Wine fails: the security labels and denials around it, and
+# whether it runs once SELinux only reports instead of refusing. Uses the test
+# account's password from disk_config/boot-test.toml to become root.
+wine_diagnosis() {
+    as_root() { echo nozaostest | sudo -S -p '' "$@"; }
+    echo "## who and mode"; id -Z; getenforce; getsebool -a | grep -E 'exec(mod|heap|stack|mem)'
+    echo "## labels"
+    ls -Z /usr/bin/wine64 /usr/lib64/wine-wow64/wine/i386-windows/ntdll.dll /usr/lib64/wine-wow64/wine/x86_64-windows/ntdll.dll
+    ls -lZ "${HOME}/.wine/drive_c/windows/syswow64/ntdll.dll" "${HOME}/.wine/drive_c/windows/system32/ntdll.dll"
+    echo "## mounts"; findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS / /sysroot /var /usr
+    echo "## denials"; as_root ausearch -m avc,user_avc -ts boot 2>&1 | tail -n 80
+    echo "## with SELinux reporting only"
+    as_root setenforce 0
+    rm -rf "${HOME}/.wine"
+    WINEDEBUG=err+all timeout 200 wine cmd /c echo nozaos-wine-permissive 2>&1 | tail -n 30
+    timeout 30 wineserver -k > /dev/null 2>&1 || true
+    as_root setenforce 1
+    echo "## denials while reporting only"; as_root ausearch -m avc,user_avc -ts recent 2>&1 | tail -n 60
 }
 check ".exe files open with Wine" exe_opens_with_wine
 check "Wine runs a Windows command" wine_runs
@@ -168,6 +188,9 @@ journalctl --user -b --no-pager > "${WORK}/journal-user.txt" 2>&1
 curl -s -T "${WORK}/info.txt" "${HOST}/info.txt"
 curl -s -T "${WORK}/journal-user.txt" "${HOST}/journal-user.txt"
 curl -s -T "${WORK}/wine.txt" "${HOST}/wine.txt"
+if [[ -f "${WORK}/wine-diagnosis.txt" ]]; then
+    curl -s -T "${WORK}/wine-diagnosis.txt" "${HOST}/wine-diagnosis.txt"
+fi
 # Last, because the CI machine waits for this one.
 curl -s -T "${RESULTS}" "${HOST}/results.txt"
 

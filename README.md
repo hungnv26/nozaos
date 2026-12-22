@@ -72,11 +72,10 @@ All paths are under `system_files/`.
 | `usr/share/plasma/plasmoids/org.nozaos.startmenu/` | The start menu: pinned apps, recent files, all apps, search and power. The default pinned apps are in `contents/config/main.xml` |
 | `usr/share/systemsettings/categories/` | The groups of the Settings app, renamed and reordered (System, Bluetooth & devices, Network & internet, Personalization and so on). The pages themselves are KDE's |
 | `etc/skel/Desktop/` | The icons on a new user's desktop: This PC, Home, Recycle Bin and NozaOS Tips |
-| `etc/xdg/kglobalshortcutsrc` | Keyboard shortcuts added to Plasma's defaults (Ctrl+Shift+Esc for Task Manager) |
 | `etc/xdg/dolphinrc`, `etc/xdg/systemmonitorrc` | Defaults for Files and Task Manager |
 | `usr/share/plasma/plasma-welcome/` | NozaOS text and a "Where things are" page for the Tips app (KDE's Welcome Center) |
 
-The build script gives KDE's apps plain names in the menu (Files, Settings, Store, Task Manager, Terminal); see "App names" in `build_files/build.sh`.
+The build script gives KDE's apps plain names in the menu (Files, Settings, Store, Task Manager, Terminal); see "App names" in `build_files/build.sh`. It also adds Ctrl+Shift+Esc as a shortcut for Task Manager; see "Shortcuts" there.
 
 ## Windows apps and the Store
 

@@ -1,7 +1,0 @@
-# Shortcuts NozaOS adds to Plasma's defaults. Most of the Windows ones are
-# already there: Meta+E files, Meta+I settings, Meta+D desktop, Meta+L lock,
-# Meta+V clipboard, Meta+Shift+S screenshot of an area.
-#
-# Task Manager: Ctrl+Shift+Esc, next to Plasma's own Meta+Esc.
-[services][org.kde.plasma-systemmonitor.desktop]
-_launch=Meta+Esc\tCtrl+Shift+Esc

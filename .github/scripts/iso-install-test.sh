@@ -83,11 +83,14 @@ shot "installed-3-desktop"
 # Close the Tips window, then run the checks in a terminal.
 monitor "sendkey alt-f4"
 sleep 5
+# One of the checks looks for the Task Manager that this should open.
+monitor "sendkey ctrl-shift-esc"
+sleep 10
 launch "terminal"
 sleep 15
 type_text "curl -s 10.0.2.2:${PORT}/vm-checks.sh | bash -s installed"
 monitor "sendkey ret"
-if ! wait_for_line "${OUT}/vm/results.txt" "DONE" 600; then
+if ! wait_for_line "${OUT}/vm/results.txt" "DONE" 900; then
     echo "The checks inside the installed system did not report back in time." >&2
 fi
 sleep 3

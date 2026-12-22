@@ -80,6 +80,23 @@ rename_app org.kde.kinfocenter.desktop "System Information"
 rename_app org.kde.plasma-welcome.desktop "Tips"
 sed -i 's/^Icon=start-here-kde-plasma$/Icon=nozaos-tips/' /usr/share/applications/org.kde.plasma-welcome.desktop
 
+### Shortcuts
+# Ctrl+Shift+Esc opens Task Manager, next to Plasma's own Meta+Esc. Plasma's
+# shortcut service takes an app's default keys from these two files and from
+# nowhere else: it does not read system-wide config under /etc/xdg.
+for file in /usr/share/applications/org.kde.plasma-systemmonitor.desktop \
+    /usr/share/kglobalaccel/org.kde.plasma-systemmonitor.desktop; do
+    sed -i 's/^X-KDE-Shortcuts=.*/X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc/' "${file}"
+    grep -q '^X-KDE-Shortcuts=Meta+Esc,Ctrl+Shift+Esc$' "${file}"
+done
+
+### Trimming
+# KDE's tool for switching debug output on shows up as a page in Settings.
+# Take it out, unless another package has come to need it.
+if rpm -q kdebugsettings > /dev/null && rpm -e --test kdebugsettings 2> /dev/null; then
+    rpm -e kdebugsettings
+fi
+
 ### App store
 # The Store installs apps from Flathub. Add Flathub as a system-wide source,
 # unless the base image already has.

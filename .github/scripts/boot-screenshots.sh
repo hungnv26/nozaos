@@ -114,13 +114,16 @@ sleep 1
 shot "light-4-switcher-c"
 sleep 5
 
-# The checks, run in a terminal on the desktop.
+# The checks, run in a terminal on the desktop. One of them looks for the
+# Task Manager that Ctrl+Shift+Esc should have opened.
+monitor "sendkey ctrl-shift-esc"
+sleep 10
 launch "terminal"
 sleep 12
 type_text "curl -s 10.0.2.2:${PORT}/vm-checks.sh | bash"
 shot "checks-0-typed"
 monitor "sendkey ret"
-if ! wait_for_line "${OUT}/vm/results.txt" "DONE" 600; then
+if ! wait_for_line "${OUT}/vm/results.txt" "DONE" 900; then
     echo "The checks inside the virtual machine did not report back in time." >&2
 fi
 sleep 3
