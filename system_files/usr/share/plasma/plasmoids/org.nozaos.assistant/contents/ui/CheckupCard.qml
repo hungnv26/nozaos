@@ -5,7 +5,8 @@
 
     Under the card, "Explain this" asks the assistant to explain the result.
     For that the facts of the check-up are sent to the AI service, so the
-    first time they are shown and the user is asked.
+    first time they are shown and the user is asked. Next to it, "Helped"
+    and "Did not help" say whether the check-up itself was of use.
 */
 pragma ComponentBehavior: Bound
 
@@ -28,6 +29,10 @@ Column {
     required property bool busy
     // The user is being asked whether the facts may be sent.
     required property bool asking
+    // "" until the user said whether the check-up helped, then "helped" or
+    // "not_helped", and the line of thanks that goes with it.
+    required property string feedback
+    required property string thanks
 
     // An AI service is set up, so there is something that can explain.
     property bool canExplain: false
@@ -45,6 +50,7 @@ Column {
 
     signal explain()
     signal consent(bool agreed)
+    signal rated(bool helped)
 
     function mark(level) {
         return level === "problem" ? "data-warning" : level === "note" ? "data-information" : "data-success";
@@ -142,6 +148,14 @@ Column {
         text: i18n("Explain this")
         icon.name: "help-hint"
         onClicked: card.explain()
+    }
+
+    FeedbackRow {
+        width: parent.width
+        visible: !card.busy && !card.asking && card.error === ""
+        given: card.feedback
+        thanks: card.thanks
+        onChosen: helped => card.rated(helped)
     }
 
     // Shown before anything about this PC is sent for the first time.

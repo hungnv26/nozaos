@@ -9,16 +9,19 @@ import threading
 import time
 import uuid
 
-from . import assistant, checkups, config, keys
+from . import assistant, checkups, config, keys, notes
 from .broker import Broker
 from .history import History
-from .i18n import _
+from .i18n import _, ngettext
 from .provider import Provider, ProviderError
 
 NOT_SET_UP = _("The assistant is not set up yet. Open Settings > AI and choose where its answers come from.")
 # D-Bus callers give up after 25 seconds, so slow calls answer before that.
 PATIENCE = 20
 CONFIRM_SECONDS = 120
+# How long a model gets to write the two lines of a note. After that the
+# note is made without it.
+NOTE_SECONDS = 90
 
 
 class Request:
@@ -36,6 +39,8 @@ class Request:
         self.answered = threading.Event()
         self.cancel = threading.Event()
         self.finished_at = None
+        # The ids of the notes from earlier that this answer was given.
+        self.used = []
 
     def state(self):
         with self.lock:
@@ -117,7 +122,9 @@ class Core:
     def new_conversation(self):
         return uuid.uuid4().hex[:12]
 
-    def _start(self, conversation, text, sent=None):
+    def _start(self, conversation, text, sent=None, steps=()):
+        """`steps` is what was already carried out for this question, such
+        as the check-up that is about to be explained."""
         settings = config.load()
         if not config.configured(settings):
             return {"error": NOT_SET_UP}
@@ -172,13 +179,26 @@ class Core:
                     request.error = _("Something went wrong inside the assistant ({error}).").format(
                         error=f"{type(error).__name__}: {error}")
             finally:
+                # Before the answer counts as finished, so that a "Helped"
+                # right after it finds what was carried out.
+                # After the question itself, which answer() stored: a note
+                # names the question that led to the first of these.
+                self._keep_steps(conversation, list(steps) + broker.carried)
                 with request.lock:
+                    request.used = list(helper.notes_used)
                     request.done = True
                     request.confirm = None
                     request.finished_at = time.monotonic()
 
         threading.Thread(target=work, daemon=True).start()
         return {"request": request_id}
+
+    def _keep_steps(self, conversation, steps):
+        try:
+            for step in steps:
+                self.history.add_step(conversation, step["action"], step["arguments"], step["kind"], step["result"])
+        except Exception:  # the answer matters more than the record of it
+            pass
 
     def _forget_old(self):
         now = time.monotonic()
@@ -247,8 +267,9 @@ class Core:
             return {"error": _("Sending check-up findings to the assistant is switched off."), "needs_consent": True}
         if name not in checkups.CHECKUPS:
             return {"error": _("There is no check-up with that name.")}
-        _result, (shown, sent) = assistant.run_and_word_checkup(name)
-        return self._start(conversation or self.new_conversation(), shown, sent=sent)
+        result, (shown, sent) = assistant.run_and_word_checkup(name)
+        ran = {"action": "run_checkup", "arguments": {"name": name}, "kind": "read", "result": checkups.as_text(result)}
+        return self._start(conversation or self.new_conversation(), shown, sent=sent, steps=[ran])
 
     # -- actions ------------------------------------------------------------
     def activity(self, limit=50):
@@ -257,3 +278,90 @@ class Core:
     def undo(self):
         done, message = Broker(self.history, lambda *_question: "no").undo()
         return {"ok": done, "message": message}
+
+    # -- helped or not, and the notes kept from it ---------------------------
+    def feedback(self, entry):
+        """Keeps "helped" or "did not help" about an answer or a check-up.
+
+        `entry` is {"helped": true or false} with either "checkup" (the
+        name of a check-up whose result it is about) or "conversation" and,
+        when known, "answer" (the id Ask gave). With neither, it is about
+        the newest conversation, which is what the command line uses.
+
+        When an answer helped, the conversation dealt with a problem and
+        notes are switched on, a note is written. That can take a while, so
+        the answer here only carries the note's id; Notes() has the note
+        once it is there.
+        """
+        if not isinstance(entry, dict) or not isinstance(entry.get("helped"), bool):
+            return {"ok": False, "message": _("That was not understood as helped or not."), "note": ""}
+        helped = entry["helped"]
+        thanks = _("Thanks.") if helped else _("Thanks. Sorry that did not help.")
+
+        checkup = str(entry.get("checkup") or "")
+        if checkup:
+            if checkup not in checkups.CHECKUPS:
+                return {"ok": False, "message": _("There is no check-up with that name."), "note": ""}
+            self.history.add_feedback("", "", checkup, helped)
+            return {"ok": True, "message": thanks, "note": ""}
+
+        conversation = str(entry.get("conversation") or "") or self.history.latest_conversation()
+        if not conversation or not self.history.messages(conversation, 1):
+            return {"ok": False, "message": _("There is no answer to say that about."), "note": ""}
+        answer = str(entry.get("answer") or "")[:40]
+        request = self.requests.get(answer)
+        said_helped = self.history.verdict(conversation, answer)
+        row = self.history.add_feedback(conversation, answer, "", helped, request.used if request else ())
+        if not helped:
+            # A change of mind about the answer a note came from takes the
+            # note back; so does "did not help" about the conversation as a
+            # whole. Another answer of the same conversation may not have
+            # helped while the one the note came from did.
+            if said_helped or not answer:
+                notes.remove_for(conversation)
+            return {"ok": True, "message": thanks, "note": ""}
+
+        settings = config.load()
+        if not settings["keep_notes"] or not notes.involved_a_problem(self.history.steps(conversation)):
+            return {"ok": True, "message": thanks, "note": ""}
+        when = time.time()
+        note_id = notes.note_id(conversation, when)
+
+        def write():
+            cancel = threading.Event()
+            timer = threading.Timer(NOTE_SECONDS, cancel.set)
+            timer.daemon = True
+            timer.start()
+            try:
+                provider = self._provider(timeout=NOTE_SECONDS // 2) if config.configured(settings) else None
+                note = notes.compose(self.history, conversation, provider, cancel, when)
+                if note:
+                    self.history.set_feedback_note(row, note["id"])
+            except Exception:  # there is nobody left to tell; the feedback itself is kept
+                pass
+            finally:
+                timer.cancel()
+
+        # Not a daemon: a command that ends right after "helped" waits for
+        # the note to be finished instead of cutting it off.
+        threading.Thread(target=write).start()
+        return {"ok": True, "note": note_id,
+                "message": _("Thanks. A short note about what worked is kept on this PC for next time.")}
+
+    def feedback_log(self, limit=50):
+        return self.history.feedback(max(1, min(int(limit), 200)))
+
+    def notes(self):
+        return [{"id": entry["id"], "time": entry["time"], "problem": entry["problem"], "text": entry["text"],
+                 "path": entry["path"]} for entry in notes.entries()]
+
+    def remove_note(self, note_id):
+        if notes.remove(str(note_id)):
+            return {"ok": True, "message": _("The note was removed.")}
+        return {"ok": False, "message": _("There is no note with that name.")}
+
+    def remove_notes(self):
+        count = notes.remove_all()
+        if not count:
+            return {"ok": True, "message": _("There were no notes to remove.")}
+        return {"ok": True, "message": ngettext("Removed one note.", "Removed {n} notes.", count).format(n=count)}

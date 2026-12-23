@@ -107,7 +107,10 @@ PlasmoidItem {
             "name": "",
             "findings": "[]",
             "facts": "",
-            "asking": false
+            "asking": false,
+            "answerId": "",
+            "feedback": "",
+            "thanks": ""
         }, values));
         added();
         return lastKey;
@@ -226,6 +229,9 @@ PlasmoidItem {
                 asking = false;
                 if (id !== "") {
                     request = id;
+                    // The answer's id stays with its line: it is what
+                    // "Helped" and "Did not help" are about.
+                    change(key, { "answerId": id });
                     pollTimer.start();
                     return;
                 }
@@ -295,6 +301,9 @@ PlasmoidItem {
         const row = find(answerKey);
         if (row >= 0 && messages.get(row).text === "")
             messages.setProperty(row, "text", i18n("Stopped."));
+        // Half an answer is not one to say "Helped" about.
+        if (row >= 0)
+            messages.setProperty(row, "answerId", "");
         endAnswer("");
     }
 
@@ -329,6 +338,25 @@ PlasmoidItem {
             return;
         change(key, { "choice": allow ? "yes" : "no" });
         call("Answer", [confirmId, allow ? "yes" : "no"], null);
+    }
+
+    // "Helped" or "Did not help" under an answer or a check-up. The AI core
+    // keeps it on this PC and says in a sentence what it did with it.
+    function rate(key, helped) {
+        const row = find(key);
+        if (row < 0)
+            return;
+        const line = messages.get(row);
+        if (line.feedback !== "")
+            return;
+        const about = line.kind === "checkup" ? { "helped": helped, "checkup": line.name }
+            : { "helped": helped, "conversation": conversation, "answer": line.answerId };
+        change(key, { "feedback": helped ? "helped" : "not_helped", "thanks": i18n("Thanks.") });
+        call("Feedback", [JSON.stringify(about)], text => {
+            const reply = parse(text);
+            if (reply !== null && typeof reply.message === "string" && reply.message !== "")
+                change(key, { "thanks": reply.message });
+        }, () => {});
     }
 
     function runCheckup(name, title) {

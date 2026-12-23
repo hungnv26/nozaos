@@ -1,0 +1,249 @@
+#!/usr/bin/bash
+# "Add a web app" in the start menu: puts a web site in the start menu, to
+# open in a window of its own with its own icon on the taskbar, like an
+# installed app. For sites that have no app for this system.
+#
+#     nozaos-add-web-app            asks for an address and a name
+#     nozaos-add-web-app --remove   lists the web apps and removes one
+#
+# A web app is one menu entry, ~/.local/share/applications/nozaos-webapp-<id>.desktop,
+# that starts nozaos-webapp (webapp/ in the repo), and one folder with what
+# the site saved, ~/.local/share/nozaos-webapps/<id>. Nothing is fetched from
+# the site here: the entry starts with a plain icon, and takes the site's own
+# the first time the web app runs.
+
+set -u
+
+# Text in the desktop's language (translations/ in the repo); English when
+# there is no translation.
+t() { gettext -d nozaos -- "$1"; }
+
+APPS="${XDG_DATA_HOME:-${HOME}/.local/share}/applications"
+DATA="${XDG_DATA_HOME:-${HOME}/.local/share}/nozaos-webapps"
+CACHE="${XDG_CACHE_HOME:-${HOME}/.cache}/nozaos-webapps"
+ICON="applications-internet"
+
+ask() { kdialog --title "$(t "Web apps")" --icon "${ICON}" "$@"; }
+
+# A translated text with its %s replaced by a name.
+fill() {
+    local text="$1" hole='%s'
+    printf '%s' "${text/"${hole}"/"$2"}"
+}
+
+# A text as the value of a line in a menu entry.
+as_value() {
+    local text="$1" one="\\"
+    text="${text//"${one}"/"${one}${one}"}"
+    printf '%s' "${text//[[:cntrl:]]/ }"
+}
+
+# A text as one word of a menu entry's Exec line: in double quotes, with a
+# backslash before the four characters that mean something inside them, each
+# backslash doubled because the line is read as a value first, and % doubled
+# because a single one stands for "the file to open".
+as_word() {
+    local text="${1//[[:cntrl:]]/ }" one="\\" character
+    text="${text//"${one}"/"${one}${one}${one}${one}"}"
+    for character in '"' '`' '$'; do
+        text="${text//"${character}"/"${one}${one}${character}"}"
+    done
+    printf '"%s"' "${text//%/%%}"
+}
+
+webapp_entries() {
+    local file
+    for file in "${APPS}"/nozaos-webapp-*.desktop; do
+        [[ -f "${file}" ]] && grep -qx 'X-NozaOS-WebApp=true' "${file}" && printf '%s\n' "${file}"
+    done
+}
+
+name_in() {
+    local name one="\\"
+    name="$(sed -n 's/^Name=//p' "$1" | head -n 1)"
+    printf '%s' "${name//"${one}${one}"/"${one}"}"
+}
+
+add() {
+    local address="https://" answer scheme host rest port plain name guess app entry text
+    local allow_http=0 icon="${ICON}" icon_from="auto"
+    local shape='^(https?)://([A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?)(:[0-9]{1,5})?([/?#][^[:space:]"`\\]*)?$'
+
+    while true; do
+        address="$(ask --inputbox "$(t "Address of the web site, for example https://example.com")" "${address}")" || return 0
+        # No spaces around it, and https unless something else is written.
+        address="${address#"${address%%[![:space:]]*}"}"
+        address="${address%"${address##*[![:space:]]}"}"
+        [[ -z "${address}" || "${address}" == "https://" ]] && return 0
+        [[ "${address}" == *://* ]] || address="https://${address}"
+        if [[ "${address}" =~ [[:space:]] ]]; then
+            ask --sorry "$(t "A web address has no spaces in it.")"
+            continue
+        fi
+        if [[ ! "${address}" =~ ${shape} ]]; then
+            ask --sorry "$(t "This does not look like a web address. It should look like https://example.com.")"
+            continue
+        fi
+        scheme="${BASH_REMATCH[1]}"
+        host="${BASH_REMATCH[2],,}"
+        port="${BASH_REMATCH[4]#:}"
+        rest="${address#*://}"
+        if [[ "${host}" != *.* && "${host}" != "localhost" ]]; then
+            ask --sorry "$(t "This does not look like a web address. It should look like https://example.com.")"
+            continue
+        fi
+        if [[ "${scheme}" == "http" ]]; then
+            ask --warningyesnocancel "$(t "This address starts with http://, which is not private: others on the network could read what you type there.\n\nUse https:// instead?")" \
+                --yes-label "$(t "Use https")" --no-label "$(t "Keep http")"
+            answer=$?
+            if [[ "${answer}" -eq 0 ]]; then
+                address="https://${rest}"
+            elif [[ "${answer}" -eq 1 ]]; then
+                allow_http=1
+            else
+                continue
+            fi
+        fi
+        break
+    done
+
+    # A first guess at the name: "Zalo" for chat.zalo.me, "Example" for
+    # www.example.com.vn.
+    plain="${host#www.}"
+    local -a parts
+    IFS=. read -r -a parts <<< "${plain}"
+    local count="${#parts[@]}"
+    guess="${parts[0]}"
+    if [[ "${count}" -ge 3 && "${#parts[count - 1]}" -eq 2 && "${parts[count - 2]}" =~ ^(com|net|org|edu|gov|co|ac)$ ]]; then
+        guess="${parts[count - 3]}"
+    elif [[ "${count}" -ge 2 ]]; then
+        guess="${parts[count - 2]}"
+    fi
+    name="${guess^}"
+    while true; do
+        name="$(ask --inputbox "$(t "Name of the web app, as the start menu will show it:")" "${name}")" || return 0
+        name="${name//[[:cntrl:]]/ }"
+        name="${name#"${name%%[![:space:]]*}"}"
+        name="${name%"${name##*[![:space:]]}"}"
+        [[ -n "${name}" ]] && break
+    done
+
+    # The short name the web app's files go by, made from the host name:
+    # "chat-zalo-me". Small letters, digits and hyphens only.
+    app="${plain//[^a-z0-9]/-}"
+    [[ -n "${port}" ]] && app="${app}-${port}"
+    app="${app:0:63}"
+    if [[ ! "${app}" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+        ask --sorry "$(t "This does not look like a web address. It should look like https://example.com.")"
+        return 1
+    fi
+
+    entry="${APPS}/nozaos-webapp-${app}.desktop"
+    if [[ -e "${entry}" ]]; then
+        text="$(fill "$(t "There is already a web app for %s.\n\nReplace it? Your sign-in on that site is kept.")" "${host}")"
+        ask --warningyesno "${text}" --yes-label "$(t "Replace")" --no-label "$(t "Cancel")" || return 0
+    fi
+    # The site's own icon, if an earlier run of the web app kept it.
+    if [[ -f "${DATA}/${app}/icon.png" ]]; then
+        icon="${DATA}/${app}/icon.png"
+        icon_from="site"
+    fi
+
+    local command
+    command="nozaos-webapp --id ${app} --name $(as_word "${name}") --url $(as_word "${address}")"
+    [[ "${allow_http}" -eq 1 ]] && command="${command} --allow-http"
+    mkdir -p "${APPS}"
+    {
+        printf '[Desktop Entry]\n'
+        printf 'Type=Application\n'
+        printf 'Name=%s\n' "$(as_value "${name}")"
+        printf 'Comment=%s\n' "$(as_value "${host}")"
+        printf 'Exec=%s\n' "${command}"
+        printf 'Icon=%s\n' "$(as_value "${icon}")"
+        printf 'Terminal=false\n'
+        printf 'Categories=Network;\n'
+        printf 'StartupNotify=true\n'
+        printf 'StartupWMClass=nozaos-webapp-%s\n' "${app}"
+        printf 'X-NozaOS-WebApp=true\n'
+        printf 'X-NozaOS-WebApp-Icon=%s\n' "${icon_from}"
+    } > "${entry}.new" && mv -f "${entry}.new" "${entry}"
+    if [[ ! -f "${entry}" ]]; then
+        ask --error "$(t "The web app could not be added.")"
+        return 1
+    fi
+    # So that the start menu lists it at once.
+    kbuildsycoca6 > /dev/null 2>&1 &
+
+    text="$(fill "$(t "%s is now in the start menu.\n\nTo keep it on the taskbar, open it, then right-click its icon on the taskbar and pin it.\n\nOpen it now?")" "${name}")"
+    if ask --yesno "${text}" --yes-label "$(t "Open")" --no-label "$(t "Not now")"; then
+        local -a options=(--id "${app}" --name "${name}" --url "${address}")
+        [[ "${allow_http}" -eq 1 ]] && options+=(--allow-http)
+        setsid nozaos-webapp "${options[@]}" > /dev/null 2>&1 < /dev/null &
+    fi
+}
+
+remove() {
+    local file app name answer text
+    local -a list=()
+    while IFS= read -r file; do
+        app="$(basename "${file}" .desktop)"
+        app="${app#nozaos-webapp-}"
+        name="$(name_in "${file}")"
+        list+=("${app}" "${name:-${app}}" off)
+    done < <(webapp_entries)
+    if [[ "${#list[@]}" -eq 0 ]]; then
+        ask --msgbox "$(t "There are no web apps to remove.")"
+        return 0
+    fi
+
+    app="$(ask --radiolist "$(t "Which web app do you want to remove?")" "${list[@]}")" || return 0
+    # The answer becomes part of the names of what is deleted below.
+    [[ "${app}" =~ ^[a-z0-9][a-z0-9-]*$ && -f "${APPS}/nozaos-webapp-${app}.desktop" ]] || return 0
+    name="$(name_in "${APPS}/nozaos-webapp-${app}.desktop")"
+    name="${name:-${app}}"
+
+    if pgrep -u "${UID}" -f -- "nozaos-webapp --id ${app}( |\$)" > /dev/null 2>&1; then
+        ask --sorry "$(fill "$(t "%s is open. Close it, then try again.")" "${name}")"
+        return 0
+    fi
+
+    text="$(fill "$(t "Remove %s from the start menu?\n\nThe web app also saved things on this PC: your sign-in on that site and its settings. You can delete those too, or keep them in case you add the web app again.")" "${name}")"
+    ask --warningyesnocancel "${text}" \
+        --yes-label "$(t "Remove and delete what it saved")" --no-label "$(t "Remove, keep what it saved")"
+    answer=$?
+    [[ "${answer}" -eq 0 || "${answer}" -eq 1 ]] || return 0
+
+    rm -f -- "${APPS}/nozaos-webapp-${app}.desktop"
+    # What can be fetched again goes either way; what was saved, only if asked.
+    rm -rf -- "${CACHE:?}/${app}"
+    if [[ "${answer}" -eq 0 ]]; then
+        rm -rf -- "${DATA:?}/${app}"
+    fi
+    kbuildsycoca6 > /dev/null 2>&1 &
+    ask --passivepopup "$(fill "$(t "%s was removed.")" "${name}")" 5
+}
+
+case "${1:-}" in
+    --remove)
+        remove
+        ;;
+    "")
+        # With web apps there already, the same entry in the start menu is
+        # also the way to remove one.
+        if [[ -n "$(webapp_entries)" ]]; then
+            choice="$(ask --menu "$(t "What do you want to do?")" \
+                add "$(t "Add a web app")" remove "$(t "Remove a web app")")" || exit 0
+            if [[ "${choice}" == "remove" ]]; then
+                remove
+            else
+                add
+            fi
+        else
+            add
+        fi
+        ;;
+    *)
+        echo "nozaos-add-web-app [--remove]" >&2
+        exit 2
+        ;;
+esac

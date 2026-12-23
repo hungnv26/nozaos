@@ -1,0 +1,60 @@
+# A cloud drive as a folder: nozaos-cloud@NAME.service shows the drive that
+# rclone knows as NAME (onedrive, dropbox, onedrive-2 …) in the folder named
+# in ~/.config/nozaos-cloud/NAME.env. Switched on per drive by
+# nozaos-cloud-drives ("enable --now"), so it comes back at every sign-in.
+# See docs/cloud-drives.md.
+#
+# %i is NAME, %h the home folder, %E ~/.config and %C ~/.cache; the program
+# names the same places in nozaos_cloud/where.py.
+[Unit]
+Description=NozaOS cloud drive %i
+Documentation=https://github.com/hungnv26/nozaos/blob/main/docs/cloud-drives.md
+ConditionPathExists=%E/nozaos-cloud/%i.env
+ConditionPathExists=%E/nozaos-cloud/rclone.conf
+# Never give up: with no network at sign-in, or after sleep, it tries again
+# (see Restart below) until the drive answers.
+StartLimitIntervalSec=0
+
+[Service]
+# rclone tells systemd when the folder is ready, so "start" returns then.
+Type=notify
+EnvironmentFile=%E/nozaos-cloud/%i.env
+# Wait up to half a minute for the network; at sign-in Wi-Fi is often not
+# up yet. Going on without it is fine: rclone fails and is started again.
+ExecStartPre=-/usr/bin/nm-online --quiet --timeout=30
+# A drive whose rclone was killed leaves a folder that cannot be read;
+# clear that away, then make the folder writable for the mount (it is
+# read-only while the drive is off, see ExecStopPost).
+ExecStartPre=-/usr/bin/fusermount3 -q -u -z "%h/${NOZAOS_CLOUD_FOLDER}"
+ExecStartPre=/usr/bin/mkdir -p "%h/${NOZAOS_CLOUD_FOLDER}"
+ExecStartPre=/usr/bin/chmod 700 "%h/${NOZAOS_CLOUD_FOLDER}"
+# Files are fetched when they are opened and kept for three days, in at
+# most 2 GB; a changed file is sent up a few seconds after it is closed.
+# The cloud is asked every minute for changes made elsewhere.
+ExecStart=/usr/bin/rclone mount %i: "%h/${NOZAOS_CLOUD_FOLDER}" \
+    --config %E/nozaos-cloud/rclone.conf \
+    --cache-dir %C/nozaos-cloud/%i \
+    --vfs-cache-mode full \
+    --vfs-cache-max-size 2G \
+    --vfs-cache-max-age 72h \
+    --vfs-cache-min-free-space 1G \
+    --dir-cache-time 30m \
+    --poll-interval 1m \
+    --umask 077
+ExecStop=-/usr/bin/fusermount3 -u "%h/${NOZAOS_CLOUD_FOLDER}"
+# Whatever happened to rclone, leave an ordinary, empty folder behind, and
+# one that cannot be written to: a file saved there while the drive is off
+# would never reach the cloud, and would stop the drive from coming back.
+ExecStopPost=-/usr/bin/fusermount3 -q -u -z "%h/${NOZAOS_CLOUD_FOLDER}"
+ExecStopPost=-/usr/bin/chmod 500 "%h/${NOZAOS_CLOUD_FOLDER}"
+# rclone ends with 143 when it is asked to stop; that is not a fault.
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=10
+RestartSteps=6
+RestartMaxDelaySec=5min
+TimeoutStartSec=120
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

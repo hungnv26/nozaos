@@ -136,6 +136,27 @@ class Service(dbus.service.Object):
     def Undo(self, reply, error):
         self._later(self.core.undo, reply)
 
+    # -- helped or not, and the notes kept from it ---------------------------
+    @method("s")
+    def Feedback(self, entry, reply, error):
+        self._later(lambda: self.core.feedback(_json(str(entry), None)), reply)
+
+    @method("s")
+    def FeedbackLog(self, limit, reply, error):
+        self._later(lambda: self.core.feedback_log(int(str(limit)) if str(limit).isdigit() else 50), reply)
+
+    @method()
+    def Notes(self, reply, error):
+        self._later(self.core.notes, reply)
+
+    @method("s")
+    def RemoveNote(self, note, reply, error):
+        self._later(lambda: self.core.remove_note(str(note)), reply)
+
+    @method()
+    def RemoveNotes(self, reply, error):
+        self._later(self.core.remove_notes, reply)
+
 
 def serve():
     dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)

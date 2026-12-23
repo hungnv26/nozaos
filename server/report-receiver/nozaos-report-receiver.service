@@ -1,0 +1,40 @@
+# The receiver for reports from NozaOS PCs. NOT INSTALLED ANYWHERE: see README.md.
+[Unit]
+Description=NozaOS report receiver
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/nozaos-report-receiver/receiver.py
+Environment=NOZAOS_RECEIVER_DIR=/var/lib/nozaos-reports
+Environment=NOZAOS_RECEIVER_PORT=8377
+# The owner's decision; 90 is the proposal in docs/privacy-reports.md.
+Environment=NOZAOS_RECEIVER_KEEP_DAYS=90
+Restart=on-failure
+
+# An account of its own that exists only while this runs, and one folder.
+DynamicUser=yes
+StateDirectory=nozaos-reports
+StateDirectoryMode=0700
+# It has no business anywhere else.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+# It only listens on this machine; the web server in front does the rest.
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=128M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

@@ -11,21 +11,28 @@ COPY build_files /
 COPY system_files /system_files
 COPY translations /translations
 
-# The pages NozaOS adds to the Settings app (settings_pages/) are compiled
-# here, in a copy of the base image so that they match its libraries. Only the
-# built files, under /pages, reach the image; the compiler does not.
-# Keep the tag the same as the base image's below.
+# What NozaOS compiles itself: the pages it adds to the Settings app
+# (settings_pages/) and the program that shows a web site as an app
+# (webapp/). They are compiled here, in a copy of the base image so that they
+# match its libraries. Only the built files, under /pages, reach the image;
+# the compiler does not. Keep the tag the same as the base image's below.
 FROM ghcr.io/ublue-os/kinoite-main:45 AS pages
 COPY settings_pages /src
+COPY webapp /src-webapp
 RUN --mount=type=cache,dst=/var/cache \
     --mount=type=tmpfs,dst=/tmp \
     dnf5 install -y --setopt=install_weak_deps=False \
         cmake gcc-c++ ninja-build extra-cmake-modules \
-        kf6-kcmutils-devel kf6-kcoreaddons-devel qt6-qtdeclarative-devel && \
+        kf6-kcmutils-devel kf6-kcoreaddons-devel qt6-qtdeclarative-devel \
+        qt6-qtwebengine-devel kf6-ki18n-devel libpsl-devel && \
     cmake -S /src -B /tmp/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF && \
     cmake --build /tmp/build && \
-    DESTDIR=/pages cmake --install /tmp/build
+    DESTDIR=/pages cmake --install /tmp/build && \
+    cmake -S /src-webapp -B /tmp/build-webapp -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF && \
+    cmake --build /tmp/build-webapp && \
+    DESTDIR=/pages cmake --install /tmp/build-webapp
 
 # Base image: Universal Blue Kinoite (Fedora Atomic with KDE Plasma).
 # The tag is the Fedora release. Move to the next release on purpose, after

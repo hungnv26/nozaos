@@ -1,0 +1,206 @@
+# nozaos-webapp: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. webapp/main.cpp
+msgid "Shows a web site in a window of its own, like an installed app."
+msgstr "Hiển thị một trang web trong cửa sổ riêng, như một ứng dụng đã cài đặt."
+
+#. webapp/main.cpp
+msgid "Short name of the web app: small letters, digits and hyphens. Each one keeps its own sign-in."
+msgstr "Tên ngắn của ứng dụng web: chữ thường, chữ số và dấu gạch nối. Mỗi tên giữ phần đăng nhập riêng."
+
+#. webapp/main.cpp
+msgid "Name shown in the title bar and on notifications."
+msgstr "Tên hiển thị trên thanh tiêu đề và trong thông báo."
+
+#. webapp/main.cpp
+msgid "Address the web app opens. Must start with https://."
+msgstr "Địa chỉ mà ứng dụng web mở. Phải bắt đầu bằng https://."
+
+#. webapp/main.cpp
+msgid "Icon name or picture file. Without it, the site's own icon is used."
+msgstr "Tên biểu tượng hoặc tệp ảnh. Nếu không có, biểu tượng của chính trang web sẽ được dùng."
+
+#. webapp/main.cpp
+msgid "What the web app tells sites it is, for a site that refuses the usual answer."
+msgstr "Tên trình duyệt mà ứng dụng web báo cho trang web, dùng khi trang web từ chối tên thông thường."
+
+#. webapp/main.cpp
+msgid "Accept an address that starts with http://, which is not private."
+msgstr "Chấp nhận địa chỉ bắt đầu bằng http://, vốn không riêng tư."
+
+#. webapp/main.cpp
+msgid "Let the site ask where you are. Without this it is always refused."
+msgstr "Cho trang web hỏi vị trí của bạn. Nếu không có tuỳ chọn này, yêu cầu đó luôn bị từ chối."
+
+#. webapp/main.cpp
+msgid "Another site whose links also stay in the window. Can be given more than once."
+msgstr "Một trang web khác mà liên kết đến đó cũng mở trong cửa sổ này. Có thể dùng nhiều lần."
+
+#. webapp/main.cpp
+msgid "Give the web app a short name with --id: small letters, digits and hyphens only."
+msgstr "Hãy đặt tên ngắn cho ứng dụng web bằng --id: chỉ gồm chữ thường, chữ số và dấu gạch nối."
+
+#. webapp/main.cpp
+msgid "The address goes after --url."
+msgstr "Địa chỉ phải đặt sau --url."
+
+#. webapp/main.cpp
+msgid "Give the address of the web site with --url, for example https://example.com."
+msgstr "Hãy cho địa chỉ trang web bằng --url, ví dụ https://example.com."
+
+#. webapp/main.cpp
+msgid "This address starts with http://, so others on the network could read what you send. Use https://, or add --allow-http."
+msgstr "Địa chỉ này bắt đầu bằng http://, nên người khác trong mạng có thể đọc được những gì bạn gửi. Hãy dùng https://, hoặc thêm --allow-http."
+
+#. webapp/window.cpp
+msgid "Open link in the browser"
+msgstr "Mở liên kết trong trình duyệt"
+
+#. webapp/window.cpp
+msgid "Open link in this window"
+msgstr "Mở liên kết trong cửa sổ này"
+
+#. webapp/window.cpp
+msgid "Copy link"
+msgstr "Sao chép liên kết"
+
+#. webapp/window.cpp
+msgid "Copy image"
+msgstr "Sao chép ảnh"
+
+#. webapp/window.cpp
+msgid "Save image"
+msgstr "Lưu ảnh"
+
+#. webapp/window.cpp
+msgid "Cut"
+msgstr "Cắt"
+
+#. webapp/window.cpp
+msgid "Copy"
+msgstr "Sao chép"
+
+#. webapp/window.cpp
+msgid "Paste"
+msgstr "Dán"
+
+#. webapp/window.cpp
+msgid "Select all"
+msgstr "Chọn tất cả"
+
+#. webapp/window.cpp
+msgid "Back"
+msgstr "Quay lại"
+
+#. webapp/window.cpp
+msgid "Forward"
+msgstr "Tiến"
+
+#. webapp/window.cpp
+msgid "Reload"
+msgstr "Tải lại"
+
+#. webapp/window.cpp
+msgid "Start page"
+msgstr "Trang đầu"
+
+#. webapp/window.cpp
+msgid "Open this page in the browser"
+msgstr "Mở trang này trong trình duyệt"
+
+#. webapp/window.cpp
+msgid "Copy this page's address"
+msgstr "Sao chép địa chỉ trang này"
+
+#. webapp/window.cpp
+msgid "Ask about permissions again"
+msgstr "Hỏi lại về các quyền"
+
+#. webapp/window.cpp
+msgid "This page stopped working."
+msgstr "Trang này đã ngừng hoạt động."
+
+#. webapp/window.cpp
+msgid "Close"
+msgstr "Đóng"
+
+#. webapp/window.cpp
+msgid "Allow %1 to show notifications?"
+msgstr "Cho phép %1 hiện thông báo?"
+
+#. webapp/window.cpp
+msgid "Allow %1 to use your microphone?"
+msgstr "Cho phép %1 dùng micrô của bạn?"
+
+#. webapp/window.cpp
+msgid "Allow %1 to use your camera?"
+msgstr "Cho phép %1 dùng camera của bạn?"
+
+#. webapp/window.cpp
+msgid "Allow %1 to use your camera and microphone?"
+msgstr "Cho phép %1 dùng camera và micrô của bạn?"
+
+#. webapp/window.cpp
+msgid "Allow %1 to see your screen?"
+msgstr "Cho phép %1 xem màn hình của bạn?"
+
+#. webapp/window.cpp
+msgid "Allow %1 to see your screen and hear the sound of this PC?"
+msgstr "Cho phép %1 xem màn hình của bạn và nghe âm thanh của máy tính này?"
+
+#. webapp/window.cpp
+msgid "Allow %1 to read what you have copied?"
+msgstr "Cho phép %1 đọc nội dung bạn đã sao chép?"
+
+#. webapp/window.cpp
+msgid "Allow %1 to hide the mouse pointer and keep it in this window?"
+msgstr "Cho phép %1 ẩn con trỏ chuột và giữ nó trong cửa sổ này?"
+
+#. webapp/window.cpp
+msgid "Allow %1 to know where you are?"
+msgstr "Cho phép %1 biết vị trí của bạn?"
+
+#. webapp/window.cpp
+msgid "Allow"
+msgstr "Cho phép"
+
+#. webapp/window.cpp
+msgid "Don't allow"
+msgstr "Không cho phép"
+
+#. webapp/window.cpp
+msgid "Your answer is kept for this web app. To be asked again, right-click the page and choose \"Ask about permissions again\"."
+msgstr "Câu trả lời của bạn được lưu cho ứng dụng web này. Để được hỏi lại, hãy bấm chuột phải vào trang rồi chọn \"Hỏi lại về các quyền\"."
+
+#. webapp/window.cpp
+msgid "Screen: %1"
+msgstr "Màn hình: %1"
+
+#. webapp/window.cpp
+msgid "Window: %1"
+msgstr "Cửa sổ: %1"
+
+#. webapp/window.cpp
+msgid "Share your screen"
+msgstr "Chia sẻ màn hình"
+
+#. webapp/window.cpp
+msgid "What do you want to show?"
+msgstr "Bạn muốn chia sẻ gì?"
+
+#. webapp/window.cpp
+msgid "Saved to Downloads"
+msgstr "Đã lưu vào thư mục Tải về"
+
+#. webapp/window.cpp
+msgid "The download did not finish"
+msgstr "Tải về chưa hoàn tất"

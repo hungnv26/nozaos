@@ -1,0 +1,21 @@
+# Caddy: the two addresses of the report receiver. NOT IN USE: see README.md.
+#
+# These lines go INSIDE the site block of nozaos.com, they are not a site of
+# their own. PCs would then be given "address = https://nozaos.com/api".
+#
+# There is no "log" line here on purpose, and the site block must not have
+# one that covers /api either: an access log would write down the address of
+# every PC that sends a report, which the privacy page says is not kept.
+
+handle_path /api/* {
+	@receiver path /report /health
+	handle @receiver {
+		request_body {
+			max_size 256KB
+		}
+		reverse_proxy 127.0.0.1:8377
+	}
+	handle {
+		respond 404
+	}
+}

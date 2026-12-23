@@ -1,0 +1,13 @@
+#!/usr/bin/python3
+"""Report a problem: makes a report about this PC, shows it whole, and sends
+it only when the person says so. See `nozaos-report-problem --help`."""
+import pathlib
+import sys
+
+# /usr/bin/nozaos-report-problem finds its code in /usr/lib/nozaos-report;
+# the same relative path works from a copy of the source tree.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "lib" / "nozaos-report"))
+
+from nozaos_report.cli import main  # noqa: E402
+
+sys.exit(main())

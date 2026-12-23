@@ -1,0 +1,134 @@
+[
+  {
+    "id": "2026-12-23-tips-cards-off-screen",
+    "what": "In the Tips app, the cards of the NozaOS page ran past the right edge of the window and their buttons could not be reached.",
+    "cause": "The page gave its content to the page type directly; that type only lays out and scrolls what is set as its 'view'.",
+    "guards": [
+      {
+        "file": "system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml",
+        "has": "view: Flickable"
+      },
+      {
+        "file": "system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml",
+        "has": "view: Flickable"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-23-win-a-did-nothing",
+    "what": "Win+A did not open the quick panel.",
+    "cause": "The key was already held by the desktop's 'next activity' action, and a key that is held is refused without a word.",
+    "guards": [
+      {
+        "file": "system_files/etc/skel/.config/kglobalshortcutsrc",
+        "has": "next activity=none,none"
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"Win+A opens the taskbar's quick panel\""
+      }
+    ]
+  },
+  {
+    "id": "2026-12-23-typed-capital-lost",
+    "what": "The install test's diagnostics sent nothing: 'curl -T' was typed into the virtual machine as 'curl -'.",
+    "cause": "The test types one key at a time and cannot hold Shift for a letter.",
+    "guards": [
+      {
+        "replay": "typed_text_can_be_typed"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-23-vietnamese-start-in-english",
+    "what": "The boot test's start 'in Vietnamese' showed an English desktop.",
+    "cause": "Only the system's language was set; the account kept its own.",
+    "guards": [
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "kwriteconfig6 --file plasma-localerc --group Formats --key LANG vi_VN.UTF-8"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-23-model-box-empty",
+    "what": "Settings > AI said 'Ready: <model>' above an empty Model box, in Vietnamese, with Save lit: pressing it would have saved no model.",
+    "cause": "The name was only written into the box's text field; the box puts its chosen entry back there when it draws itself anew, and nothing was chosen.",
+    "guards": [
+      {
+        "file": "settings_pages/ai/ui/main.qml",
+        "has": "names.unshift(name);"
+      },
+      {
+        "file": "settings_pages/ai/ui/main.qml",
+        "has": "modelBox.currentIndex = modelBox.find(name);"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-23-checks-answered-in-last-runs-language",
+    "what": "On a test PC, 'Task Manager' and 'This PC' failed their title checks on every run after the first.",
+    "cause": "Both keep to one window. The window left open by the run before answered, in that run's language.",
+    "guards": [
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "jobs -p | xargs -r kill"
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "export LANG=\"en_US.UTF-8\" LANGUAGE=\"en@nozaos:en_US\""
+      }
+    ]
+  },
+  {
+    "id": "2026-12-23-files-sidebar-two-xml-lines",
+    "what": "Files showed its sidebar without the NozaOS entries.",
+    "cause": "The sidebar file had gained a second '<?xml' line, after which nothing could read it.",
+    "guards": [
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"The Files sidebar file is sound and hides the system image\""
+      }
+    ]
+  },
+  {
+    "id": "2026-12-23-translation-reader-read-a-comment",
+    "what": "The translation check stopped with 'i18n() needs a plain string'.",
+    "cause": "A comment in a QML file spelled the call with its bracket, and the reader takes every such spelling for a call.",
+    "guards": [
+      {
+        "replay": "no_i18n_call_in_a_qml_comment"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-23-login-screen-stays-english",
+    "what": "A PC set to Vietnamese greeted in English: the login screen showed 'Wednesday, December 23, 2026'.",
+    "cause": "The login screen is a session of its own and writes the language of its first start into its settings, then keeps to it.",
+    "guards": [
+      {
+        "file": "system_files/usr/lib/systemd/system/plasmalogin.service.d/10-nozaos-language.conf",
+        "has": "ExecStartPre=-/usr/libexec/nozaos-login-language"
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"The login screen is set to the system's language at every start\""
+      }
+    ]
+  },
+  {
+    "id": "2026-12-23-cloud-drive-listed-as-starting",
+    "what": "On a real PC a connected, working cloud drive was listed as 'starting' for ever.",
+    "cause": "Home folders are under /var/home, reached through the link /home; the kernel lists a drive by the first name, the program asked for the second.",
+    "guards": [
+      {
+        "file": "system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py",
+        "has": "def as_kernel_names(folder):"
+      },
+      {
+        "file": "tests/cloud/test_drives.py",
+        "has": "def test_a_home_folder_reached_through_a_link(self):"
+      }
+    ]
+  }
+]

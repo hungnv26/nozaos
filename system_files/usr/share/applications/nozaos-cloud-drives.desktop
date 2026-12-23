@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Cloud drives
+Name[vi]=Ổ đĩa đám mây
+GenericName=Cloud Drives in Files
+GenericName[vi]=Ổ đĩa đám mây trong Tệp
+Comment=Show your OneDrive, Dropbox or Google Drive as a folder in Files
+Comment[vi]=Hiện OneDrive, Dropbox hoặc Google Drive của bạn thành một thư mục trong Tệp
+Icon=folder-cloud
+Exec=nozaos-cloud-drives
+Terminal=false
+Categories=Network;Utility;
+Keywords=cloud;drive;onedrive;dropbox;google drive;online;storage;sync;files;
+Keywords[vi]=đám mây;ổ đĩa;onedrive;dropbox;google drive;trực tuyến;lưu trữ;đồng bộ;tệp;

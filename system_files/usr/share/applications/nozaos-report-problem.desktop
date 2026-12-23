@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Report a problem
+Name[vi]=Báo cáo sự cố
+GenericName=Problem Report
+GenericName[vi]=Báo cáo sự cố
+Comment=Make a report about a problem with this PC and see all of it before anything is sent
+Comment[vi]=Tạo báo cáo về sự cố của máy tính này và xem toàn bộ trước khi gửi bất cứ thứ gì
+Icon=tools-report-bug
+Exec=nozaos-report-problem
+Categories=Utility;System;
+Keywords=report;problem;bug;error;feedback;help;
+Keywords[vi]=báo cáo;sự cố;lỗi;góp ý;trợ giúp;report;bug;

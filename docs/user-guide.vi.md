@@ -108,6 +108,28 @@ Trò chơi có phần chống gian lận chạy bên trong chính Windows thì k
 mới của các bộ phần mềm văn phòng, thiết kế lớn cũng vậy. **Trò chơi** trong menu Bắt đầu
 đưa bạn đến Steam, nơi chạy được phần lớn kho trò chơi Windows của mình.
 
+## Chuyển từ Windows sang
+
+- **Chuyển tệp từ Windows** (trong menu Start) sao chép tài liệu, ảnh, nhạc, video, tệp
+  trên màn hình nền và dấu trang trình duyệt của bạn từ một ổ đĩa Windows: ổ đĩa của máy
+  tính cũ lắp trong hộp USB, hoặc Windows trên một ổ đĩa khác của máy tính này. Bạn chọn
+  người dùng và những gì cần sao chép. Bản sao nằm trong các thư mục tên "Từ Windows"; ổ
+  đĩa Windows chỉ được đọc. Ổ đĩa khoá bằng BitLocker phải được mở khoá trước (mở Tệp, bấm
+  vào ổ đĩa rồi nhập mật khẩu hoặc khoá khôi phục), và Windows phải được tắt hẳn, không
+  ngủ đông.
+- **Ổ đĩa đám mây** (trong menu Start) hiển thị OneDrive, Dropbox hoặc Google Drive thành
+  một thư mục trong Tệp. Bạn đăng nhập trên trang của chính nhà cung cấp. Tệp được tải về
+  khi mở, nên ổ đĩa cần có Internet; đây không phải bản sao thứ hai để dùng khi không có
+  mạng.
+- **Thêm ứng dụng web** (trong menu Start) biến một trang web thành ứng dụng có cửa sổ
+  riêng, biểu tượng trên thanh tác vụ và thông báo, dành cho dịch vụ trò chuyện hoặc thư
+  điện tử chưa có ứng dụng ở đây.
+- **Cài đặt > Bảo mật** cho thấy trên một trang: tường lửa có đang bật không, có bản cập
+  nhật nào đang chờ không, ổ đĩa có được mã hoá và Secure Boot có đang bật không.
+- **Sao lưu**, **Điện thoại** (KDE Connect), ứng dụng máy quét, ứng dụng camera và VLC để
+  xem video, nghe nhạc đã được cài sẵn. Chưa có gì được sao lưu cho đến khi bạn thiết lập
+  một bản sao lưu.
+
 ## Trợ lý NozaOS
 
 Nút hình bong bóng thoại trên thanh tác vụ, cạnh nút tìm kiếm, mở **Trợ lý NozaOS**. Phím
@@ -146,7 +168,9 @@ mô hình bạn chọn; mô hình nhỏ hiểu tiếng Việt kém hơn tiếng 
 NozaOS tìm bản cập nhật mỗi ngày và tải về trong nền. Bản cập nhật bắt đầu chạy ở lần
 khởi động lại tiếp theo. **Cài đặt > Cập nhật NozaOS** cho biết phiên bản đang dùng, kiểm
 tra ngay khi bạn bấm, và có thể quay lại phiên bản trước nếu một bản cập nhật gây trục
-trặc. Trong cả hai trường hợp, tệp và ứng dụng của bạn vẫn được giữ nguyên.
+trặc. Trong cả hai trường hợp, tệp và ứng dụng của bạn vẫn được giữ nguyên. Cũng trang
+này cho bạn chọn giữa các bản **ổn định**, đã được dùng vài ngày, và bản **thử nghiệm**,
+nhận mọi bản dựng mới trước tiên.
 
 ## Câu hỏi thường gặp
 
@@ -159,4 +183,7 @@ giờ tự động.
 vì bấm đúp; Bottles có thể đặt thiết lập riêng cho từng chương trình. Một số chương trình
 hoàn toàn không chạy được.
 
-**Báo lỗi ở đâu?** <https://github.com/hungnv26/nozaos/issues>
+**Báo lỗi ở đâu?** Mở **Báo cáo sự cố** từ menu Start. Chương trình lập một báo cáo về
+máy tính, đã bỏ tên, địa chỉ và tên tệp, rồi cho bạn xem toàn bộ; hãy lưu hoặc sao chép
+báo cáo và thêm vào một mục tại <https://github.com/hungnv26/nozaos/issues>. NozaOS tự nó
+không gửi gì đi.

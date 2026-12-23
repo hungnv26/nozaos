@@ -8,10 +8,13 @@ name: Boot test
 
 on:
   workflow_dispatch:
+  # After a build of main, and after the build of a pull request made from
+  # a branch of this repository: that build pushes the pull request's own
+  # image (build.yml), and this test starts it, with the pull request's own
+  # checks, before anybody reads the pull request.
   workflow_run:
     workflows: ["Build container image"]
     types: [completed]
-    branches: [main]
 
 env:
   IMAGE_NAME: ${{ github.event.repository.name }}
@@ -19,8 +22,9 @@ env:
   DEFAULT_TAG: "latest"
   BIB_IMAGE: "quay.io/centos-bootc/bootc-image-builder:latest"
 
+# One at a time for main, and one at a time for each pull request.
 concurrency:
-  group: ${{ github.workflow }}
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_branch || 'main' }}
   cancel-in-progress: true
 
 jobs:
@@ -31,16 +35,33 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push')
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main') ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'pull_request' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     permissions:
       contents: read
       packages: read
 
     steps:
       - name: Prepare environment
+        env:
+          BUILD_EVENT: ${{ github.event.workflow_run.event }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
         run: |
           echo "IMAGE_REGISTRY=${IMAGE_REGISTRY,,}" >> ${GITHUB_ENV}
-          echo "IMAGE_NAME=${IMAGE_NAME,,}" >> ${GITHUB_ENV}
+          if [[ "${BUILD_EVENT}" == pull_request ]]; then
+            if [[ ! "${PR_NUMBER}" =~ ^[0-9]+$ ]]; then
+              echo "The build names no pull request, so there is no image to test." >&2
+              exit 1
+            fi
+            echo "IMAGE_NAME=${IMAGE_NAME,,}-pr" >> ${GITHUB_ENV}
+            echo "DEFAULT_TAG=pr-${PR_NUMBER}" >> ${GITHUB_ENV}
+            echo "### Boot test of pull request ${PR_NUMBER}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "IMAGE_NAME=${IMAGE_NAME,,}" >> ${GITHUB_ENV}
+          fi
           echo "USER_UID=$(id -u)" >> ${GITHUB_ENV}
           echo "USER_GID=$(id -g)" >> ${GITHUB_ENV}
 
@@ -49,8 +70,20 @@ jobs:
         with:
           remove-codeql: true
 
+      # For a pull request: its own files, so that a check it adds runs.
+      # The job can read the repository and its packages and nothing else.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_sha || '' }}
+          persist-credentials: false
+
+      # A pull request's image is not public the way the released one is.
+      - name: Sign in to read the pull request's image
+        if: github.event.workflow_run.event == 'pull_request'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: sudo podman login ghcr.io --username "${{ github.actor }}" --password-stdin <<< "${TOKEN}"
 
       - name: Install the virtual machine tools
         run: |

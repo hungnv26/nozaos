@@ -22,6 +22,9 @@ DEFAULTS = {
     "share_checkups": False,
     # May the assistant use actions (open apps, change settings, find files)?
     "allow_actions": True,
+    # May the assistant keep notes about what worked on this PC, and read
+    # them again later? Off: no note is written and none is read. See notes.py.
+    "keep_notes": True,
 }
 
 

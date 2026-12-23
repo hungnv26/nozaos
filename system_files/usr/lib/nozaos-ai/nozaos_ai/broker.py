@@ -51,6 +51,10 @@ class Broker:
         "yes", "no" or "timeout"."""
         self.history = history
         self.ask = ask
+        # What was carried out through this broker, oldest first, for
+        # whoever wants to know afterwards: {"action", "arguments", "kind",
+        # "result"}. Refused, unanswered and failed requests are not in it.
+        self.carried = []
 
     def offered(self, settings):
         """Names of the actions a model may ask for under these settings."""
@@ -99,6 +103,7 @@ class Broker:
             self.history.log(name, arguments, action["kind"], decision, _("failed: {problem}").format(problem=error))
             return "It did not work: " + str(error)
         self.history.log(name, arguments, action["kind"], decision, result, undo)
+        self.carried.append({"action": name, "arguments": dict(arguments), "kind": action["kind"], "result": result})
         if on_note and action["kind"] != "read":
             on_note(result)
         elif on_note and name in ("open_app", "open_settings_page"):

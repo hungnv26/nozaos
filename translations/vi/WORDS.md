@@ -186,3 +186,35 @@ changed in the `.po` files next to this page with a search and replace.
 | Windows program | chương trình Windows |
 | installer (.exe, .msi) | trình cài đặt |
 | compatibility | tương thích |
+
+## Added on 2026-12-23, not yet read by the user
+
+Words the new programs of sections 12 and 13 brought in. They follow the
+rules above; the user approved the list as it stood before these.
+
+| English | Vietnamese |
+| --- | --- |
+| Bring files from Windows | Chuyển tệp từ Windows |
+| From Windows (the folder copies go into) | Từ Windows |
+| bookmark | dấu trang |
+| copy (verb) | sao chép |
+| Cloud drives | Ổ đĩa đám mây |
+| Connect / Disconnect (a cloud drive) | Kết nối / Ngắt kết nối |
+| Web app | Ứng dụng web |
+| Add a web app | Thêm ứng dụng web |
+| browser | trình duyệt |
+| link | liên kết |
+| microphone / camera (asked by a web app) | micrô / camera |
+| Allow / Don't allow | Cho phép / Không cho phép |
+| Security | Bảo mật |
+| firewall | tường lửa |
+| disk encryption | mã hoá ổ đĩa |
+| Secure Boot | Khởi động an toàn (Secure Boot) |
+| virus / antivirus | vi-rút / phần mềm diệt vi-rút |
+| On / Off (a protection) | Đang bật / Đang tắt |
+| Report a problem | Báo cáo sự cố |
+| health note (after an update) | ghi chú tình trạng |
+| Helped / Did not help | Hữu ích / Không hữu ích |
+| What the assistant has learned | Những gì trợ lý đã học được |
+| note (kept by the assistant) | ghi chú |
+| Stable / Testing (versions) | Ổn định / Thử nghiệm |

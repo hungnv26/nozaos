@@ -45,6 +45,11 @@ PACKAGES=(
     # Brings ollama-vulkan with it, which can use a graphics card. It is
     # switched off below and holds no model until the user asks for one.
     ollama
+    # Cloud drives in Files (change plan 13j): OneDrive and Dropbox as
+    # folders. fuse3 brings fusermount3, which rclone needs to show a drive
+    # as a folder and which its package does not ask for.
+    rclone
+    fuse3
 )
 
 dnf5 install -y "${PACKAGES[@]}"
@@ -56,12 +61,17 @@ systemctl disable ollama.service
 ### System files
 # Everything under system_files/ in the git repo is copied to / as is.
 cp -avf "/ctx/system_files"/. /
-# The Settings pages compiled in the Containerfile's "pages" stage.
+# The Settings pages and the web app program, compiled in the
+# Containerfile's "pages" stage.
 cp -avf /pages/. /
 
-# The AI core is Python. /usr cannot be written on an installed system, so
-# Python could never keep the compiled form of these files: compile them now.
-python3 -m compileall -q /usr/lib/nozaos-ai
+# NozaOS's own programs are Python (the AI core, the file import, the
+# problem report, ...), one folder each. /usr cannot be written on an
+# installed system, so Python could never keep the compiled form of these
+# files: compile them now.
+for folder in /usr/lib/nozaos-*/; do
+    python3 -m compileall -q "${folder}"
+done
 
 ### Identity
 # Rename the system in os-release. ID and ID_LIKE are left as the base image

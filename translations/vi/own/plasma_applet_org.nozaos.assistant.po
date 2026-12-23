@@ -126,6 +126,14 @@ msgstr "Bạn đã không cho phép việc này."
 msgid "This was not answered, so it was not done."
 msgstr "Câu hỏi này không được trả lời nên việc đó không được thực hiện."
 
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/FeedbackRow.qml
+msgid "Helped"
+msgstr "Hữu ích"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/FeedbackRow.qml
+msgid "Did not help"
+msgstr "Không hữu ích"
+
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
 msgid "The AI service gave an answer that could not be read."
 msgstr "Dịch vụ AI trả về một câu trả lời không đọc được."
@@ -137,6 +145,10 @@ msgstr "Trợ lý không trả lời được."
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
 msgid "Stopped."
 msgstr "Đã dừng."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "Thanks."
+msgstr "Cảm ơn bạn."
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
 msgid "This check-up could not be run."

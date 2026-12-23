@@ -40,6 +40,16 @@ Welcome.ScrollablePage {
           text: i18nd("nozaos-tips", "Copies your own files to another drive on a schedule. NozaOS can undo a system update by itself, but your documents and pictures are only safe if they exist in a second place. Nothing is backed up until you set it up here.") },
         { name: i18nd("nozaos-tips", "Phone"), keys: "", icon: "kdeconnect", app: "org.kde.kdeconnect.app",
           text: i18nd("nozaos-tips", "Links your phone to this PC over your home network: send files and photos both ways, see the phone's notifications here, share the clipboard. The phone needs the KDE Connect app from its app store.") },
+        { name: i18nd("nozaos-tips", "Bring files from Windows"), keys: "", icon: "folder-download", app: "nozaos-import-windows",
+          text: i18nd("nozaos-tips", "Copies your documents, pictures, music and browser bookmarks from a Windows drive: the old PC's disk in a USB case, or Windows on this PC's other disk. The Windows drive is only read, never changed.") },
+        { name: i18nd("nozaos-tips", "Cloud drives"), keys: "", icon: "folder-cloud", app: "nozaos-cloud-drives",
+          text: i18nd("nozaos-tips", "Shows your OneDrive, Google Drive or Dropbox as a folder in Files. You sign in on the provider's own page. Files are fetched when you open them, so the drive needs the internet.") },
+        { name: i18nd("nozaos-tips", "Web apps"), keys: "", icon: "applications-internet", app: "nozaos-add-web-app",
+          text: i18nd("nozaos-tips", "Turns a web site into an app with its own window, taskbar icon and notifications: handy for a chat or mail service that has no app for NozaOS.") },
+        { name: i18nd("nozaos-tips", "Security"), keys: "", icon: "preferences-security", app: "kcm_nozaos_security",
+          text: i18nd("nozaos-tips", "One page that shows what protects this PC and whether it is on: the firewall, updates, disk encryption and Secure Boot.") },
+        { name: i18nd("nozaos-tips", "Report a problem"), keys: "", icon: "tools-report-bug", app: "nozaos-report-problem",
+          text: i18nd("nozaos-tips", "Puts together a report about this PC with names, addresses and file names taken out, and shows you all of it. Nothing is sent unless you say so.") },
         { name: i18nd("nozaos-tips", "Games"), keys: "", icon: "applications-games", app: "nozaos-games",
           text: i18nd("nozaos-tips", "Steam runs a large part of its Windows catalogue on NozaOS. It is not installed to begin with; this offers to get it from the Store.") }
     ]

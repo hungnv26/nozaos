@@ -1,0 +1,312 @@
+# nozaos-report: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "Report a problem needs the desktop. In a terminal, use: nozaos-report-problem --print"
+msgstr "Báo cáo sự cố cần có bàn làm việc. Trong Terminal, hãy dùng: nozaos-report-problem --print"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "You can save the report instead."
+msgstr "Bạn có thể lưu báo cáo thay vào đó."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid ""
+"The report was sent. Thank you.\n"
+"\n"
+"Its reference is {reference}. Keep it if you want to ask about this report later."
+msgstr ""
+"Đã gửi báo cáo. Cảm ơn bạn.\n"
+"\n"
+"Mã tham chiếu là {reference}. Hãy giữ lại nếu sau này bạn muốn hỏi về báo cáo này."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "The report was sent. Thank you."
+msgstr "Đã gửi báo cáo. Cảm ơn bạn."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "The report could not be saved there. Choose another place."
+msgstr "Không lưu được báo cáo vào đó. Hãy chọn nơi khác."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "The report was saved. Nothing was sent."
+msgstr "Đã lưu báo cáo. Không có gì được gửi đi."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "The report was copied. Paste it where you ask for help. Nothing was sent."
+msgstr "Đã sao chép báo cáo. Hãy dán vào nơi bạn nhờ trợ giúp. Không có gì được gửi đi."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "The report could not be copied. Save it to a file instead."
+msgstr "Không sao chép được báo cáo. Hãy lưu vào tệp thay vào đó."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "NozaOS was updated since the last look."
+msgstr "NozaOS đã được cập nhật kể từ lần xem trước."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "NozaOS went back to an earlier version since the last look."
+msgstr "NozaOS đã quay lại bản trước kể từ lần xem trước."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "The version is the same as at the last look, so no note is due."
+msgstr "Phiên bản vẫn như lần xem trước nên chưa có ghi chú nào cần gửi."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "The version has not been looked at before, so no note is due."
+msgstr "Phiên bản chưa từng được xem trước đây nên chưa có ghi chú nào cần gửi."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "The health note is switched on."
+msgstr "Ghi chú tình trạng đang bật."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "The health note is switched off."
+msgstr "Ghi chú tình trạng đang tắt."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "Notes go to: {address}"
+msgstr "Ghi chú được gửi đến: {address}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "There is no address to send notes to."
+msgstr "Chưa có địa chỉ nào để gửi ghi chú."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "A note is these lines and nothing else:"
+msgstr "Một ghi chú chỉ gồm những dòng này, không có gì khác:"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "A note would be sent now, after asking you."
+msgstr "Một ghi chú sẽ được gửi bây giờ, sau khi hỏi bạn."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "Nothing would be sent now."
+msgstr "Bây giờ sẽ không có gì được gửi đi."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "Makes a report about a problem with this PC, shows it whole, and sends it only if you say so. Without options it opens the Report a problem window."
+msgstr "Tạo báo cáo về sự cố của máy tính này, hiển thị toàn bộ báo cáo và chỉ gửi khi bạn đồng ý. Không có tuỳ chọn nào thì mở cửa sổ Báo cáo sự cố."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "print the report and send nothing"
+msgstr "in báo cáo ra và không gửi gì"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "save the report to FILE and send nothing"
+msgstr "lưu báo cáo vào FILE và không gửi gì"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "what went wrong, for --print and --save"
+msgstr "sự cố đã xảy ra, dùng với --print và --save"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "after an update: show the health note and ask before sending it, if you switched that on"
+msgstr "sau khi cập nhật: hiển thị ghi chú tình trạng và hỏi trước khi gửi, nếu bạn đã bật tính năng này"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "with --health-note: only say what would be sent"
+msgstr "dùng với --health-note: chỉ cho biết những gì sẽ được gửi"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "switch the health note after updates on or off for your account"
+msgstr "bật hoặc tắt ghi chú tình trạng sau khi cập nhật cho tài khoản của bạn"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "say where reports go and what is switched on"
+msgstr "cho biết báo cáo được gửi đến đâu và những gì đang bật"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "Reports go to: {address}"
+msgstr "Báo cáo được gửi đến: {address}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "There is no address to send reports to. Nothing can be sent from this PC."
+msgstr "Chưa có địa chỉ nào để gửi báo cáo. Máy tính này không thể gửi gì đi."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/cli.py
+msgid "The report could not be saved: {reason}"
+msgstr "Không lưu được báo cáo: {reason}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "Report a problem"
+msgstr "Báo cáo sự cố"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid ""
+"What went wrong? Say what you did and what happened.\n"
+"\n"
+"Next you will see the whole report. Nothing is sent before you have read it."
+msgstr ""
+"Đã xảy ra sự cố gì? Hãy cho biết bạn đã làm gì và điều gì đã xảy ra.\n"
+"\n"
+"Tiếp theo bạn sẽ thấy toàn bộ báo cáo. Không có gì được gửi đi trước khi bạn đọc xong."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "Putting the report together…"
+msgstr "Đang tạo báo cáo…"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "This is everything that will be sent"
+msgstr "Đây là toàn bộ những gì sẽ được gửi"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "It goes to {address} when you choose Send. Nothing else goes with it."
+msgstr "Báo cáo sẽ được gửi đến {address} khi bạn chọn Gửi. Không có gì khác được gửi kèm."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "This is the whole report"
+msgstr "Đây là toàn bộ báo cáo"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "NozaOS has no address to send reports to yet, so nothing is sent. You can save the report or copy it, and give it to whoever helps you."
+msgstr "NozaOS chưa có địa chỉ nào để gửi báo cáo nên không có gì được gửi đi. Bạn có thể lưu hoặc sao chép báo cáo rồi đưa cho người đang giúp bạn."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "Send"
+msgstr "Gửi"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "Save to a file"
+msgstr "Lưu vào tệp"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "Copy to clipboard"
+msgstr "Chép vào bảng nháp"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "Cancel"
+msgstr "Huỷ"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "nozaos-report.txt"
+msgstr "bao-cao-nozaos.txt"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "Text files (*.txt)"
+msgstr "Tệp văn bản (*.txt)"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid ""
+"This PC runs another version of NozaOS than last time, and you asked to let the project know how updates go.\n"
+"\n"
+"This note is everything that will be sent, to {address}:"
+msgstr ""
+"Máy tính này đang chạy một phiên bản NozaOS khác với lần trước, và bạn đã đồng ý cho dự án biết việc cập nhật diễn ra thế nào.\n"
+"\n"
+"Ghi chú này là toàn bộ những gì sẽ được gửi, đến {address}:"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "It says nothing about you or this PC. You can switch these notes off with: nozaos-report-problem --health-switch off"
+msgstr "Ghi chú không nói gì về bạn hay máy tính này. Bạn có thể tắt các ghi chú này bằng lệnh: nozaos-report-problem --health-switch off"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/dialogs.py
+msgid "Don't send"
+msgstr "Không gửi"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "(nothing)"
+msgstr "(không có gì)"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "(not known)"
+msgstr "(không rõ)"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "What went wrong"
+msgstr "Sự cố đã xảy ra"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "(nothing was written)"
+msgstr "(không ghi gì)"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "This PC"
+msgstr "Máy tính này"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "System: {text}"
+msgstr "Hệ thống: {text}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Version: {text}"
+msgstr "Phiên bản: {text}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Built on: {text}"
+msgstr "Ngày dựng: {text}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Image: {text}"
+msgstr "Ảnh hệ thống: {text}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Standard or Nvidia: {text}"
+msgstr "Tiêu chuẩn hay Nvidia: {text}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Maker and model: {text}"
+msgstr "Hãng và kiểu máy: {text}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Processor: {text}"
+msgstr "Bộ xử lý: {text}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Memory: {text}"
+msgstr "Bộ nhớ: {text}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Graphics driver: {text}"
+msgstr "Trình điều khiển đồ hoạ: {text}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Language: {text}"
+msgstr "Ngôn ngữ: {text}"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "PC check-ups"
+msgstr "Kiểm tra máy tính"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "(the check-ups are not on this PC)"
+msgstr "(máy tính này không có các lượt kiểm tra)"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Services that failed"
+msgstr "Dịch vụ bị lỗi"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Warnings and errors since the PC started: your session"
+msgstr "Cảnh báo và lỗi từ khi máy tính khởi động: phiên của bạn"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Warnings and errors since the PC started: the system"
+msgstr "Cảnh báo và lỗi từ khi máy tính khởi động: hệ thống"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "(nothing, or this account may not read them)"
+msgstr "(không có gì, hoặc tài khoản này không được phép đọc)"
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "The report is too large to send."
+msgstr "Báo cáo quá lớn nên không gửi được."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "Too many reports were sent from here lately. Try again in an hour."
+msgstr "Gần đây đã có quá nhiều báo cáo được gửi từ đây. Hãy thử lại sau một giờ."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "The receiver did not take the report (answer {code})."
+msgstr "Nơi nhận đã không nhận báo cáo (trả lời {code})."
+
+#. system_files/usr/lib/nozaos-report/nozaos_report/report.py
+msgid "The receiver could not be reached. Nothing was sent."
+msgstr "Không liên lạc được với nơi nhận. Không có gì được gửi đi."

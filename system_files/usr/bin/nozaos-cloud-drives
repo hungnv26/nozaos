@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+"""Cloud drives in Files. See `nozaos-cloud-drives --help`."""
+import pathlib
+import sys
+
+# /usr/bin/nozaos-cloud-drives finds its code in /usr/lib/nozaos-cloud; the
+# same relative path works from a copy of the source tree.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "lib" / "nozaos-cloud"))
+
+from nozaos_cloud.cli import main  # noqa: E402
+
+sys.exit(main())

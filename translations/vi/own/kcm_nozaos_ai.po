@@ -199,6 +199,42 @@ msgid "Let the assistant open apps, change settings and find files (it asks befo
 msgstr "Cho trợ lý mở ứng dụng, đổi thiết lập và tìm tệp (trợ lý sẽ hỏi trước mỗi thay đổi)"
 
 #. settings_pages/ai/ui/main.qml
+msgid "What the assistant has learned"
+msgstr "Những gì trợ lý đã học được"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove all"
+msgstr "Xoá tất cả"
+
+#. settings_pages/ai/ui/main.qml
+msgid "When you say that an answer helped with a problem, the assistant keeps a short note: the problem and what worked on this PC. The notes stay on this PC. The ones that fit a later question are sent along with it to the service you chose above. A note is only something the assistant reads: it cannot let the assistant do more, and changes are still asked for first."
+msgstr "Khi bạn cho biết một câu trả lời đã giúp giải quyết một vấn đề, trợ lý lưu lại một ghi chú ngắn: vấn đề đó và cách đã hiệu quả trên máy tính này. Các ghi chú nằm trên máy tính này. Những ghi chú phù hợp với một câu hỏi về sau sẽ được gửi kèm câu hỏi đó đến dịch vụ bạn đã chọn ở trên. Ghi chú chỉ là thứ để trợ lý đọc: nó không cho phép trợ lý làm thêm việc gì, và mọi thay đổi vẫn được hỏi trước."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Keep notes about what worked, and use them in later answers"
+msgstr "Lưu ghi chú về những gì đã hiệu quả và dùng chúng trong các câu trả lời sau"
+
+#. settings_pages/ai/ui/main.qml
+msgid "No notes yet. A note is added when you press Helped under an answer that dealt with a problem."
+msgstr "Chưa có ghi chú nào. Một ghi chú được thêm khi bạn bấm Hữu ích dưới một câu trả lời đã xử lý một vấn đề."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove"
+msgstr "Xoá"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove the note: %1"
+msgstr "Xoá ghi chú: %1"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove all notes?"
+msgstr "Xoá tất cả ghi chú?"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Everything the assistant has noted about this PC will be deleted. This cannot be undone."
+msgstr "Mọi thứ trợ lý đã ghi chú về máy tính này sẽ bị xoá. Không thể hoàn tác việc này."
+
+#. settings_pages/ai/ui/main.qml
 msgid "Recent activity"
 msgstr "Hoạt động gần đây"
 

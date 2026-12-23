@@ -6,11 +6,17 @@ result back, a few rounds at most.
 
 What the model is told is in English whatever the desktop's language is;
 it is told which language to answer in.
+
+When the person lets the assistant keep notes (notes.py), the notes that
+fit the question are added to what the model is told, marked as reference
+text. They change nothing about which actions exist or which of them ask
+first: that is the broker's business and it never sees a note.
 """
 
 import json
 
 from . import checkups, i18n, skills
+from . import notes as notes_module
 from .i18n import _
 from .provider import ProviderError
 
@@ -29,13 +35,20 @@ Rules you always keep:
 - A change needs the person's yes; the system asks them itself. If they say
   no, accept it.
 - If you do not know, say so. Do not invent settings, menus or commands.
+- A fact about this PC (free space, memory, the network, crashed apps, the
+  version, a setting, where a file is) comes from a tool, never from memory.
+  When a tool fits what the person asks, call it before you answer,
+  whatever language they ask in.
 - When steps are needed, give at most five short numbered steps.
 - For a slow PC, network trouble, a full disk, a crashing app or questions
   about updates, the PC check-ups give real measurements. Use run_checkup
   when you have it; otherwise point to the check-up buttons in this panel."""
 
 
-def system_prompt(tool_names):
+def system_prompt(tool_names, notes=()):
+    """What the model is told before the conversation. `notes` are the
+    notes from earlier that fit the question; they come last, in a block
+    of their own that says what they are."""
     parts = [RULES]
     language = i18n.language_name()
     if language:
@@ -50,7 +63,21 @@ def system_prompt(tool_names):
             f"- {entry['name']}: {entry['description']}" for entry in others))
     if not tool_names:
         parts.append("You have no tools in this conversation: explain how the person can do things themselves.")
+    reference = notes_module.for_model(list(notes))
+    if reference:
+        parts.append(reference)
     return "\n\n".join(parts)
+
+
+def notes_for(text, settings):
+    """The notes from earlier that fit this question; none when the person
+    has switched notes off. A folder that cannot be read is no notes."""
+    if not settings.get("keep_notes"):
+        return []
+    try:
+        return notes_module.relevant(text)
+    except Exception:  # a damaged note must not cost the person their answer
+        return []
 
 
 class Assistant:
@@ -59,6 +86,8 @@ class Assistant:
         self.history = history
         self.broker = broker
         self.settings = settings
+        # The ids of the notes the last answer was given.
+        self.notes_used = []
 
     def answer(self, conversation, text, sent=None, on_text=None, on_note=None, cancel=None):
         """Answers `text` in a conversation and stores both sides.
@@ -68,10 +97,15 @@ class Assistant:
         """
         tools = self.broker.tools(self.settings)
         names = [tool["function"]["name"] for tool in tools]
-        messages = [{"role": "system", "content": system_prompt(names)}]
+        found = notes_for(text, self.settings)
+        self.notes_used = [entry["id"] for entry in found]
+        messages = [{"role": "system", "content": system_prompt(names, found)}]
         messages += self.history.for_model(conversation)
         messages.append({"role": "user", "content": sent or text})
         self.history.add(conversation, "user", text, sent)
+        if on_note:
+            for entry in found:
+                on_note(_("Looked at a note from earlier on this PC: {problem}").format(problem=entry["problem"]))
 
         pieces = []
 
@@ -87,7 +121,7 @@ class Assistant:
                 # Some models cannot use tools at all; carry on without them.
                 if tools and "tool" in str(error).lower():
                     tools = []
-                    messages[0] = {"role": "system", "content": system_prompt([])}
+                    messages[0] = {"role": "system", "content": system_prompt([], found)}
                     continue
                 raise
             if cancel is not None and cancel.is_set():

@@ -1,0 +1,341 @@
+# nozaos-cloud: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "Shows your OneDrive, Dropbox or Google Drive as a folder in Files. You sign in on the provider's own page in the browser; no password is asked for here. Without options, the windows open."
+msgstr "Hiện OneDrive, Dropbox hoặc Google Drive của bạn thành một thư mục trong Tệp. Bạn đăng nhập trên trang của chính nhà cung cấp trong trình duyệt; ở đây không hỏi mật khẩu. Không có tuỳ chọn nào thì các cửa sổ sẽ mở ra."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "print the connected drives and how each is doing, as JSON"
+msgstr "in các ổ đĩa đã kết nối và tình trạng của từng ổ, ở dạng JSON"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "connect a drive: {names}"
+msgstr "kết nối một ổ đĩa: {names}"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "sign a connected drive in again"
+msgstr "đăng nhập lại cho một ổ đĩa đã kết nối"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "turn a drive on, now and at every sign-in"
+msgstr "bật một ổ đĩa, ngay bây giờ và mỗi lần đăng nhập"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "turn a drive off; it stays connected"
+msgstr "tắt một ổ đĩa; ổ vẫn được kết nối"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "take a drive off this PC; nothing in the cloud is deleted"
+msgstr "gỡ một ổ đĩa khỏi máy tính này; không có gì trên đám mây bị xoá"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "show a drive in Files"
+msgstr "hiện một ổ đĩa trong Tệp"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "with --disconnect: go on even when files have not finished uploading"
+msgstr "dùng với --disconnect: vẫn tiếp tục dù còn tệp chưa tải lên xong"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "print the commands instead of running them"
+msgstr "in các lệnh ra thay vì chạy chúng"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "One thing at a time: {options}"
+msgstr "Mỗi lần chỉ một việc: {options}"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "Add what to do, for example --connect onedrive. Without any option the windows open."
+msgstr "Hãy thêm việc cần làm, ví dụ --connect onedrive. Không có tuỳ chọn nào thì các cửa sổ sẽ mở ra."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "Your browser opens the sign-in page. Sign in there; this waits. Ctrl+C stops waiting."
+msgstr "Trình duyệt của bạn sẽ mở trang đăng nhập. Hãy đăng nhập ở đó; lệnh này sẽ chờ. Ctrl+C để thôi chờ."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "Disconnected. Nothing in the cloud was deleted."
+msgstr "Đã ngắt kết nối. Không có gì trên đám mây bị xoá."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "Files could not be opened."
+msgstr "Không mở được Tệp."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "These files have not finished uploading:"
+msgstr "Các tệp này chưa tải lên xong:"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "Turn the drive on and wait a little, or add --force to disconnect anyway. With --force the changes to these files are lost."
+msgstr "Hãy bật ổ đĩa và chờ một lát, hoặc thêm --force để vẫn ngắt kết nối. Với --force, các thay đổi trong những tệp này sẽ mất."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/cli.py
+msgid "Stopped."
+msgstr "Đã dừng."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "There is no connected drive named {name}. See: nozaos-cloud-drives --list"
+msgstr "Không có ổ đĩa đã kết nối nào tên là {name}. Xem: nozaos-cloud-drives --list"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "In Files, under {title}."
+msgstr "Trong Tệp, ở mục {title}."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "No Google account has been added yet. Add it in Settings, under Online Accounts."
+msgstr "Chưa có tài khoản Google nào được thêm. Hãy thêm trong Cài đặt, ở mục Tài khoản trực tuyến."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "Add your Google account in Settings, under Online Accounts."
+msgstr "Hãy thêm tài khoản Google của bạn trong Cài đặt, ở mục Tài khoản trực tuyến."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "On. Its files are in {folder}."
+msgstr "Đang bật. Các tệp của ổ nằm trong {folder}."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "Starting…"
+msgstr "Đang khởi động…"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "Turned off."
+msgstr "Đã tắt."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "{name} is not a provider this knows. It knows: {known}"
+msgstr "{name} không phải là nhà cung cấp mà chương trình này biết. Nó biết: {known}"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "The Online Accounts page of Settings could not be opened."
+msgstr "Không mở được trang Tài khoản trực tuyến của Cài đặt."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "{title} is shown by Files itself; there is nothing to turn on or off."
+msgstr "{title} do chính Tệp hiển thị; không có gì để bật hay tắt."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "{folder} is still in use. Close the files and windows that are open from it, then try again."
+msgstr "{folder} vẫn đang được dùng. Hãy đóng các tệp và cửa sổ đang mở từ thư mục đó rồi thử lại."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/drives.py
+msgid "The sign-in for {title} could not be removed from this PC, so it is still connected, and turned off."
+msgstr "Không xoá được thông tin đăng nhập của {title} khỏi máy tính này, nên ổ vẫn được kết nối và đang tắt."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Cloud drives"
+msgstr "Ổ đĩa đám mây"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Your browser has opened the sign-in page of {maker}. Sign in there and allow access to {product}."
+msgstr "Trình duyệt của bạn đã mở trang đăng nhập của {maker}. Hãy đăng nhập ở đó và cho phép truy cập {product}."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "The page asks to let “rclone” use your files. rclone is the free program NozaOS uses to show the drive; it runs on this PC only."
+msgstr "Trang đó hỏi có cho “rclone” dùng các tệp của bạn không. rclone là chương trình tự do mà NozaOS dùng để hiện ổ đĩa; nó chỉ chạy trên máy tính này."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "This window closes by itself when you are done. To stop waiting, close it."
+msgstr "Cửa sổ này tự đóng khi bạn làm xong. Muốn thôi chờ, hãy đóng nó."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Stop waiting"
+msgstr "Thôi chờ"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid ""
+"This account has several drives. Which one do you want in Files?\n"
+"\n"
+"Your own files are usually in the one marked “personal” or “business”."
+msgstr ""
+"Tài khoản này có nhiều ổ đĩa. Bạn muốn ổ nào hiện trong Tệp?\n"
+"\n"
+"Các tệp của riêng bạn thường nằm trong ổ có ghi “personal” hoặc “business”."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Your OneDrive, Dropbox or Google Drive as a folder in Files."
+msgstr "OneDrive, Dropbox hoặc Google Drive của bạn thành một thư mục trong Tệp."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "• Files are fetched when you open them, so the drive needs a connection to the internet. It is not a full copy to use offline."
+msgstr "• Tệp được tải về khi bạn mở, nên ổ đĩa cần có kết nối Internet. Đây không phải là một bản sao đầy đủ để dùng khi không có mạng."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "• You sign in on the provider's own page. NozaOS never sees your password."
+msgstr "• Bạn đăng nhập trên trang của chính nhà cung cấp. NozaOS không bao giờ thấy mật khẩu của bạn."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "• OneDrive and Dropbox are reached with rclone, a free program, under rclone's own registration with the provider. Many people share it, and the providers sometimes slow it down."
+msgstr "• OneDrive và Dropbox được truy cập bằng rclone, một chương trình tự do, theo đăng ký riêng của rclone với nhà cung cấp. Nhiều người dùng chung đăng ký đó, và đôi khi nhà cung cấp làm chậm nó lại."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Connected:"
+msgstr "Đã kết nối:"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "• {title}: {message}"
+msgstr "• {title}: {message}"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Connect {provider}"
+msgstr "Kết nối {provider}"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Open folder"
+msgstr "Mở thư mục"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Close"
+msgstr "Đóng"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Google Drive is set up in Settings, on the Online Accounts page: add your Google account there. The sign-in is Google's own."
+msgstr "Google Drive được thiết lập trong Cài đặt, ở trang Tài khoản trực tuyến: hãy thêm tài khoản Google của bạn ở đó. Việc đăng nhập là của chính Google."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "After that your files are in Files, under “Google Drive” in the sidebar. They are fetched when you open them."
+msgstr "Sau đó các tệp của bạn nằm trong Tệp, ở mục “Google Drive” trên thanh bên. Tệp được tải về khi bạn mở."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Open Online Accounts"
+msgstr "Mở Tài khoản trực tuyến"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Cancel"
+msgstr "Huỷ"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Your browser will open the sign-in page of {maker}. You sign in there, not here, and NozaOS never sees your password."
+msgstr "Trình duyệt của bạn sẽ mở trang đăng nhập của {maker}. Bạn đăng nhập ở đó chứ không phải ở đây, và NozaOS không bao giờ thấy mật khẩu của bạn."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "The page asks to let “rclone” use your files: that is the free program NozaOS uses for this."
+msgstr "Trang đó hỏi có cho “rclone” dùng các tệp của bạn không: đó là chương trình tự do mà NozaOS dùng cho việc này."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "With an account from work or school, the organisation decides whether this is allowed. If the page says an administrator has to approve it, it cannot be connected until they do."
+msgstr "Với tài khoản của cơ quan hoặc trường học, tổ chức đó quyết định việc này có được phép hay không. Nếu trang báo rằng cần quản trị viên phê duyệt thì chưa thể kết nối cho đến khi họ phê duyệt."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Continue"
+msgstr "Tiếp tục"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "{provider} is connected, but it is not showing yet."
+msgstr "{provider} đã được kết nối nhưng chưa hiện ra."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "{provider} could not be connected."
+msgstr "Không kết nối được {provider}."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "{title} is connected. It is in Files, in the sidebar, and comes back every time you sign in to this PC."
+msgstr "{title} đã được kết nối. Ổ nằm trong Tệp, trên thanh bên, và sẽ có lại mỗi lần bạn đăng nhập vào máy tính này."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Disconnect {title} from this PC?"
+msgstr "Ngắt kết nối {title} khỏi máy tính này?"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Its folder leaves Files and the sign-in is removed from this PC. Nothing in the cloud is deleted."
+msgstr "Thư mục của ổ sẽ rời khỏi Tệp và thông tin đăng nhập bị xoá khỏi máy tính này. Không có gì trên đám mây bị xoá."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "If you disconnect now, the changes to them are lost."
+msgstr "Nếu bạn ngắt kết nối bây giờ, các thay đổi trong những tệp đó sẽ mất."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Disconnect anyway"
+msgstr "Vẫn ngắt kết nối"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Keep it connected"
+msgstr "Giữ kết nối"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Google Drive is out of the sidebar. Your Google account is still in Settings, under Online Accounts; remove it there if you want to sign out."
+msgstr "Google Drive đã rời khỏi thanh bên. Tài khoản Google của bạn vẫn còn trong Cài đặt, ở mục Tài khoản trực tuyến; hãy xoá ở đó nếu bạn muốn đăng xuất."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "{title} is disconnected. To take away rclone's permission as well, do that in your account on the provider's website."
+msgstr "{title} đã được ngắt kết nối. Muốn thu hồi cả quyền của rclone, hãy làm việc đó trong tài khoản của bạn trên trang web của nhà cung cấp."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Open in Files"
+msgstr "Mở trong Tệp"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Turn off"
+msgstr "Tắt"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Turn on"
+msgstr "Bật"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Connect again"
+msgstr "Kết nối lại"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "{title} ({maker})"
+msgstr "{title} ({maker})"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "Turning {title} on…"
+msgstr "Đang bật {title}…"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/screens.py
+msgid "The windows need kdialog, which was not found. See: nozaos-cloud-drives --help"
+msgstr "Các cửa sổ cần kdialog, nhưng không tìm thấy. Xem: nozaos-cloud-drives --help"
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/words.py
+msgid "There is no connection to the internet. The drive comes back by itself when there is one."
+msgstr "Không có kết nối Internet. Ổ đĩa sẽ tự có lại khi có kết nối."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/words.py
+msgid "The sign-in has expired. Choose “Connect again”."
+msgstr "Phiên đăng nhập đã hết hạn. Hãy chọn “Kết nối lại”."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/words.py
+msgid "The sign-in for this drive is no longer on this PC. Disconnect it, then connect it again."
+msgstr "Thông tin đăng nhập của ổ đĩa này không còn trên máy tính này. Hãy ngắt kết nối rồi kết nối lại."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/words.py
+msgid "The sign-in was not finished, or access was not allowed. With an account from work or school, the organisation may have to allow it first."
+msgstr "Việc đăng nhập chưa hoàn tất, hoặc quyền truy cập không được cho phép. Với tài khoản của cơ quan hoặc trường học, có thể tổ chức đó phải cho phép trước."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/words.py
+msgid "Another sign-in is still waiting. Finish it or close it, then try again."
+msgstr "Một lần đăng nhập khác vẫn đang chờ. Hãy hoàn tất hoặc đóng nó rồi thử lại."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/words.py
+msgid "The folder {folder} holds files that are only on this PC. Move them somewhere else, then turn the drive on again."
+msgstr "Thư mục {folder} có các tệp chỉ nằm trên máy tính này. Hãy chuyển chúng sang chỗ khác rồi bật lại ổ đĩa."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/words.py
+msgid "A part of NozaOS that cloud drives need (rclone) is missing. Update NozaOS, then try again."
+msgstr "Thiếu một phần của NozaOS mà ổ đĩa đám mây cần (rclone). Hãy cập nhật NozaOS rồi thử lại."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/words.py
+msgid "{maker} is slowing this connection down for now. It carries on by itself."
+msgstr "{maker} đang tạm thời làm chậm kết nối này. Nó sẽ tự tiếp tục."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/words.py
+msgid "No drive was found in this account."
+msgstr "Không tìm thấy ổ đĩa nào trong tài khoản này."
+
+#. system_files/usr/lib/nozaos-cloud/nozaos_cloud/words.py
+msgid "The drive could not be opened."
+msgstr "Không mở được ổ đĩa."

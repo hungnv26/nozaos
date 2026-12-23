@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Add a web app
+Name[vi]=Thêm ứng dụng web
+GenericName=Web Sites as Apps
+GenericName[vi]=Trang web thành ứng dụng
+Comment=Put a web site in the start menu and open it in a window of its own
+Comment[vi]=Đưa một trang web vào menu Bắt đầu và mở nó trong cửa sổ riêng
+Icon=applications-internet
+Exec=nozaos-add-web-app
+Terminal=false
+Categories=Network;Utility;
+Keywords=web;app;site;website;internet;online;chat;zalo;shortcut;install;remove;
+Keywords[vi]=web;ứng dụng;trang web;internet;trực tuyến;trò chuyện;zalo;lối tắt;cài đặt;gỡ bỏ;
+Actions=Remove;
+
+[Desktop Action Remove]
+Name=Remove a web app
+Name[vi]=Gỡ bỏ ứng dụng web
+Exec=nozaos-add-web-app --remove

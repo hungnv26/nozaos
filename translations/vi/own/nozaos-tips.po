@@ -94,6 +94,46 @@ msgid "Links your phone to this PC over your home network: send files and photos
 msgstr "Kết nối điện thoại với máy tính này qua mạng trong nhà: gửi tệp và ảnh theo cả hai chiều, xem thông báo của điện thoại tại đây, dùng chung bảng nháp. Điện thoại cần ứng dụng KDE Connect từ kho ứng dụng của nó."
 
 #. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Bring files from Windows"
+msgstr "Chuyển tệp từ Windows"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Copies your documents, pictures, music and browser bookmarks from a Windows drive: the old PC's disk in a USB case, or Windows on this PC's other disk. The Windows drive is only read, never changed."
+msgstr "Sao chép tài liệu, ảnh, nhạc và dấu trang trình duyệt của bạn từ một ổ đĩa Windows: ổ đĩa của máy tính cũ lắp trong hộp USB, hoặc Windows trên ổ đĩa khác của máy tính này. Ổ đĩa Windows chỉ được đọc, không bao giờ bị thay đổi."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Cloud drives"
+msgstr "Ổ đĩa đám mây"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Shows your OneDrive, Google Drive or Dropbox as a folder in Files. You sign in on the provider's own page. Files are fetched when you open them, so the drive needs the internet."
+msgstr "Hiển thị OneDrive, Google Drive hoặc Dropbox của bạn thành một thư mục trong Tệp. Bạn đăng nhập trên trang của chính nhà cung cấp. Tệp được tải về khi bạn mở, nên ổ đĩa cần có Internet."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Web apps"
+msgstr "Ứng dụng web"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Turns a web site into an app with its own window, taskbar icon and notifications: handy for a chat or mail service that has no app for NozaOS."
+msgstr "Biến một trang web thành ứng dụng có cửa sổ riêng, biểu tượng trên thanh tác vụ và thông báo: tiện cho dịch vụ trò chuyện hoặc thư điện tử chưa có ứng dụng cho NozaOS."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Security"
+msgstr "Bảo mật"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "One page that shows what protects this PC and whether it is on: the firewall, updates, disk encryption and Secure Boot."
+msgstr "Một trang cho thấy những gì đang bảo vệ máy tính này và chúng có đang bật hay không: tường lửa, cập nhật, mã hoá ổ đĩa và Secure Boot."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Report a problem"
+msgstr "Báo cáo sự cố"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Puts together a report about this PC with names, addresses and file names taken out, and shows you all of it. Nothing is sent unless you say so."
+msgstr "Lập một báo cáo về máy tính này, đã bỏ tên, địa chỉ và tên tệp, rồi cho bạn xem toàn bộ. Không có gì được gửi đi nếu bạn chưa đồng ý."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
 #. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
 msgid "Games"
 msgstr "Trò chơi"

@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+"""Bring files from Windows. See `nozaos-import-windows --help`."""
+import pathlib
+import sys
+
+# /usr/bin/nozaos-import-windows finds its code in /usr/lib/nozaos-import; the
+# same relative path works from a copy of the source tree.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "lib" / "nozaos-import"))
+
+from nozaos_import.cli import main  # noqa: E402
+
+sys.exit(main())

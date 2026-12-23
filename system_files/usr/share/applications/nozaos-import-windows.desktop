@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Bring files from Windows
+Name[vi]=Chuyển tệp từ Windows
+GenericName=Copy Files from a Windows Drive
+GenericName[vi]=Sao chép tệp từ ổ đĩa Windows
+Comment=Copy your documents, pictures and bookmarks from your old Windows drive
+Comment[vi]=Sao chép tài liệu, ảnh và dấu trang từ ổ đĩa Windows cũ của bạn
+Icon=folder-download
+Exec=nozaos-import-windows
+Terminal=false
+Categories=Utility;System;
+Keywords=windows;import;migrate;transfer;move;copy;files;documents;pictures;bookmarks;old pc;drive;
+Keywords[vi]=windows;chuyển;sao chép;nhập;tệp;tài liệu;ảnh;dấu trang;máy cũ;ổ đĩa;

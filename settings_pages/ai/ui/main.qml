@@ -3,7 +3,7 @@
 
     Where the assistant's answers come from (nowhere, an online service, or
     another computer on the user's own network), what the assistant may do,
-    and what it has done lately.
+    what it has noted about this PC, and what it has done lately.
 
     The page keeps nothing itself. It reads and changes everything through
     the AI service on the session bus, which docs/ai-interface.md describes:
@@ -30,6 +30,7 @@ KCM.SimpleKCM {
             "model": "",
             "share_checkups": false,
             "allow_actions": true,
+            "keep_notes": true,
             "has_key": false,
             "configured": false
         })
@@ -47,6 +48,12 @@ KCM.SimpleKCM {
     property bool activityNoteIsError: false
     // The newest entries of the service's activity log.
     property list<var> activity: []
+    // The notes the assistant keeps about what worked on this PC, newest
+    // first: { id, time, problem, text }.
+    property list<var> learned: []
+    // The outcome of the last "Remove" or "Remove all" there.
+    property string learnedNote: ""
+    property bool learnedNoteIsError: false
 
     // The fields that belong to the choice on screen.
     readonly property ServiceFields fields: kind === "online" ? onlineFields : networkFields
@@ -98,6 +105,31 @@ KCM.SimpleKCM {
             page.show();
             page.service = "yes";
             page.loadActivity();
+            page.loadNotes();
+        });
+    }
+
+    // A service that was started before an update does not know about
+    // notes yet; the rest of the page still works then.
+    function loadNotes() {
+        call("Notes", [], entries => page.learned = Array.isArray(entries) ? entries : [], () => page.learned = []);
+    }
+
+    function removeNote(id) {
+        learnedNote = "";
+        call("RemoveNote", [String(id)], answer => {
+            page.learnedNote = answer.ok ? "" : answer.message;
+            page.learnedNoteIsError = !answer.ok;
+            page.loadNotes();
+        });
+    }
+
+    function removeAllNotes() {
+        learnedNote = "";
+        call("RemoveNotes", [], answer => {
+            page.learnedNote = answer.message;
+            page.learnedNoteIsError = !answer.ok;
+            page.loadNotes();
         });
     }
 
@@ -129,6 +161,8 @@ KCM.SimpleKCM {
     function showSwitches() {
         checkupsSwitch.checked = saved.share_checkups;
         actionsSwitch.checked = saved.allow_actions;
+        // Only a service from before notes leaves this out; it keeps none.
+        notesSwitch.checked = saved.keep_notes === true;
     }
 
     function choose(newKind) {
@@ -246,7 +280,7 @@ KCM.SimpleKCM {
         });
     }
 
-    // The two switches act at once, without Save.
+    // The switches act at once, without Save.
     function setOne(name, value) {
         const changes = {};
         changes[name] = value;
@@ -329,6 +363,7 @@ KCM.SimpleKCM {
                     page.service = "";
                     page.note = "";
                     page.activityNote = "";
+                    page.learnedNote = "";
                     page.tested = "";
                     page.load();
                 }
@@ -516,7 +551,116 @@ KCM.SimpleKCM {
                 onChosen: page.setOne("allow_actions", checked)
             }
 
-            // 5. What the assistant did lately.
+            // 5. What the assistant has noted about this PC.
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                spacing: Kirigami.Units.largeSpacing
+
+                Kirigami.Heading {
+                    Layout.fillWidth: true
+                    level: 4
+                    wrapMode: Text.WordWrap
+                    text: i18n("What the assistant has learned")
+                }
+
+                QQC2.Button {
+                    enabled: page.learned.length > 0
+                    icon.name: "edit-delete"
+                    text: i18n("Remove all")
+                    onClicked: removeAllDialog.open()
+                }
+            }
+
+            QQC2.Label {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                text: i18n("When you say that an answer helped with a problem, the assistant keeps a short note: the problem and what worked on this PC. The notes stay on this PC. The ones that fit a later question are sent along with it to the service you chose above. A note is only something the assistant reads: it cannot let the assistant do more, and changes are still asked for first.")
+            }
+
+            SwitchRow {
+                id: notesSwitch
+                label: i18n("Keep notes about what worked, and use them in later answers")
+                onChosen: page.setOne("keep_notes", checked)
+            }
+
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                visible: page.learnedNote !== ""
+                type: page.learnedNoteIsError ? Kirigami.MessageType.Error : Kirigami.MessageType.Positive
+                text: page.learnedNote
+            }
+
+            Kirigami.AbstractCard {
+                Layout.fillWidth: true
+
+                contentItem: ColumnLayout {
+                    spacing: Kirigami.Units.largeSpacing
+
+                    QQC2.Label {
+                        Layout.fillWidth: true
+                        visible: page.learned.length === 0
+                        wrapMode: Text.WordWrap
+                        opacity: 0.8
+                        text: i18n("No notes yet. A note is added when you press Helped under an answer that dealt with a problem.")
+                    }
+
+                    Repeater {
+                        model: page.learned
+
+                        RowLayout {
+                            id: noteRow
+
+                            required property var modelData
+
+                            Layout.fillWidth: true
+                            spacing: Kirigami.Units.largeSpacing
+
+                            // A note can hold anything a model wrote or a
+                            // person typed, so it is shown as plain text.
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: Kirigami.Units.smallSpacing
+
+                                QQC2.Label {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.Wrap
+                                    textFormat: Text.PlainText
+                                    font.bold: true
+                                    text: noteRow.modelData.problem ?? ""
+                                }
+
+                                QQC2.Label {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.Wrap
+                                    textFormat: Text.PlainText
+                                    opacity: 0.8
+                                    text: noteRow.modelData.text ?? ""
+                                }
+                            }
+
+                            QQC2.Button {
+                                Layout.alignment: Qt.AlignTop
+                                icon.name: "edit-delete"
+                                text: i18n("Remove")
+                                Accessible.name: i18n("Remove the note: %1", noteRow.modelData.problem ?? "")
+                                onClicked: page.removeNote(noteRow.modelData.id)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Removing every note cannot be undone, so it is asked first.
+            Kirigami.PromptDialog {
+                id: removeAllDialog
+                title: i18n("Remove all notes?")
+                subtitle: i18n("Everything the assistant has noted about this PC will be deleted. This cannot be undone.")
+                standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+                onAccepted: page.removeAllNotes()
+            }
+
+            // 6. What the assistant did lately.
             RowLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: Kirigami.Units.largeSpacing
@@ -607,7 +751,17 @@ KCM.SimpleKCM {
         property alias key: keyField.text
         readonly property alias modelName: modelBox.editText
 
+        // The name is made one of the list's entries and chosen there. Only
+        // writing it into the field is not enough: the box puts its chosen
+        // entry back into the field whenever it draws itself anew, and with
+        // nothing chosen that emptied the field (seen in Vietnamese on
+        // 2026-12-23: "Ready: <model>" above an empty Model box).
         function setModel(name) {
+            const names = Array.from(modelBox.model ?? []);
+            if (name !== "" && !names.includes(name)) {
+                names.unshift(name);
+                modelBox.model = names;
+            }
             modelBox.currentIndex = modelBox.find(name);
             modelBox.editText = name;
         }

@@ -121,6 +121,33 @@ jobs:
 
       # These `if` statements are so that pull requests for your custom images do not make it publish any packages under your name without you knowing
       # They also check if the runner is on the default branch so that things like the merge queue (if you enable it), are going to work
+      # A pull request made from a branch of this repository gets its image
+      # under a name of its own, <image>-pr:pr-<number> (and -nvidia): not
+      # signed, never offered to a PC, there for the boot test to start (see
+      # boot-test.yml and AGENTS.md). A pull request from a fork is built and
+      # nothing more: it gets no token that could push.
+      - name: Login for the pull request's image
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push the pull request's image
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          VARIANT_TAG: ${{ matrix.tag }}
+        run: |
+          set -euo pipefail
+          suffix=""
+          if [[ "${VARIANT_TAG}" != latest ]]; then
+            suffix="-${VARIANT_TAG}"
+          fi
+          podman push "${IMAGE_NAME}:${DEFAULT_TAG}" "${IMAGE_REGISTRY}/${IMAGE_NAME}-pr:pr-${PR_NUMBER}${suffix}"
+          echo "Pushed ${IMAGE_REGISTRY}/${IMAGE_NAME}-pr:pr-${PR_NUMBER}${suffix}" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Login to GitHub Container Registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)

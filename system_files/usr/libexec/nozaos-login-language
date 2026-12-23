@@ -1,0 +1,37 @@
+#!/usr/bin/bash
+# The login screen in the system's language.
+#
+# The login screen is a small desktop session of its own, for the account
+# "plasmalogin". The first time it starts, it writes the language of that
+# moment into its settings and keeps to it from then on: a PC set to
+# Vietnamese later (or by the installer, after a first start in English)
+# went on greeting in English. This runs before the login screen at every
+# start and writes the system's language there instead.
+set -u
+
+home="$(getent passwd plasmalogin | cut -d: -f6)"
+[[ -n "${home}" && -d "${home}" ]] || exit 0
+
+# /etc/locale.conf is a list of NAME=value lines, read here in a shell of
+# its own so that nothing of it stays behind.
+settings="$(
+    unset LANG "${!LC_@}"
+    # shellcheck disable=SC1091
+    . /etc/locale.conf 2> /dev/null
+    for name in LANG LC_NUMERIC LC_TIME LC_MONETARY LC_MEASUREMENT LC_PAPER LC_ADDRESS LC_TELEPHONE LC_NAME; do
+        [[ -n "${!name:-}" ]] && printf '%s=%s\n' "${name}" "${!name}"
+    done
+)"
+[[ "${settings}" == LANG=* ]] || exit 0
+
+file="${home}/.config/plasma-localerc"
+wanted="$(printf '[Formats]\n%s\n' "${settings}")"
+if [[ "$(cat "${file}" 2> /dev/null)" != "${wanted}" ]]; then
+    install -d -o plasmalogin -g plasmalogin -m 0755 "${home}/.config"
+    printf '%s\n' "${wanted}" > "${file}.new"
+    chown plasmalogin:plasmalogin "${file}.new"
+    chmod 0600 "${file}.new"
+    mv -f "${file}.new" "${file}"
+    command -v restorecon > /dev/null && restorecon -F "${file}" 2> /dev/null
+fi
+echo "login screen language: ${settings%%$'\n'*}"

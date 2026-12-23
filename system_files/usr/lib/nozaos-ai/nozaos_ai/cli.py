@@ -23,6 +23,7 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
   status                 what is set up
   set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME
                          share_checkups=yes|no  allow_actions=yes|no
+                         keep_notes=yes|no
   set-key                save the key for the service (asked for, not shown)
   test                   check that the service answers
   models                 list the models the service offers
@@ -32,6 +33,12 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
   explain NAME           run a check-up and have the assistant explain it
   activity               what the assistant did or was refused
   undo                   put back the last change it made
+  helped [CHECK-UP]      say that the last answer helped (or a check-up did)
+  not-helped [CHECK-UP]  say that it did not
+  feedback               what was said about answers and check-ups
+  notes                  what the assistant has noted about this PC
+  note NAME              show one note
+  forget NAME            remove one note; "forget all" removes every note
   skills                 list the guides the assistant can read
   serve                  run the service (started by the desktop itself)
 """)
@@ -46,6 +53,8 @@ class Remote:
         "cancel": "Cancel", "answer": "Answer", "messages": "Messages", "clear_history": "ClearHistory",
         "checkups": "Checkups", "run_checkup": "RunCheckup", "explain_checkup": "ExplainCheckup",
         "activity": "Activity", "undo": "Undo",
+        "feedback": "Feedback", "feedback_log": "FeedbackLog", "notes": "Notes",
+        "remove_note": "RemoveNote", "remove_notes": "RemoveNotes",
     }
 
     def __init__(self):
@@ -157,6 +166,9 @@ def main(argv=None):
             print(_("Ready: {answer}").format(answer=yes_or_no(settings["configured"])))
         print(_("Check-up findings may be sent: {answer}").format(answer=yes_or_no(settings["share_checkups"])))
         print(_("Actions allowed: {answer}").format(answer=yes_or_no(settings["allow_actions"])))
+        # A service that was started before an update may not know this one yet.
+        if "keep_notes" in settings:
+            print(_("Notes about what worked are kept: {answer}").format(answer=yes_or_no(settings["keep_notes"])))
         return 0
     if command == "set":
         changes = {}
@@ -165,7 +177,7 @@ def main(argv=None):
             if not equals:
                 print(_("Write {item} as NAME=VALUE.").format(item=item), file=sys.stderr)
                 return 2
-            changes[name] = boolean(value) if name in ("share_checkups", "allow_actions") else value
+            changes[name] = boolean(value) if name in ("share_checkups", "allow_actions", "keep_notes") else value
         result = core.set_settings(changes)
         print(result["message"])
         return 0 if result["ok"] else 1
@@ -202,6 +214,53 @@ def main(argv=None):
         return 0
     if command == "undo":
         result = core.undo()
+        print(result["message"])
+        return 0 if result["ok"] else 1
+    if command in ("helped", "not-helped"):
+        entry = {"helped": command == "helped"}
+        if rest:
+            entry["checkup"] = rest[0]
+        result = core.feedback(entry)
+        print(result["message"])
+        if result["ok"] and result["note"]:
+            # The note is written after the answer to "helped" has come back.
+            deadline = time.monotonic() + 100
+            while time.monotonic() < deadline:
+                written = [note for note in core.notes() if note["id"] == result["note"]]
+                if written:
+                    print(written[0]["path"])
+                    break
+                time.sleep(0.3)
+            else:
+                print(_("The note has not been written yet."), file=sys.stderr)
+                return 1
+        return 0 if result["ok"] else 1
+    if command == "feedback":
+        for entry in core.feedback_log(30):
+            when = time.strftime("%Y-%m-%d %H:%M", time.localtime(entry["time"]))
+            verdict = _("helped") if entry["helped"] else _("did not help")
+            about = entry["checkup"] or entry["conversation"]
+            print(f"{when}  {verdict}  {about}  {entry['note']}".rstrip())
+        return 0
+    if command == "notes":
+        for note in core.notes():
+            when = time.strftime("%Y-%m-%d", time.localtime(note["time"]))
+            print(f"{note['id']}  {when}  {note['problem']}")
+        return 0
+    if command == "note":
+        found = [note for note in core.notes() if rest and note["id"] == rest[0]]
+        if not found:
+            print(_("There is no note with that name. See: nozaos-ai notes"), file=sys.stderr)
+            return 1
+        print(found[0]["problem"])
+        print()
+        print(found[0]["text"])
+        return 0
+    if command == "forget":
+        if not rest:
+            print(_("Which note? Give its name from \"nozaos-ai notes\", or \"all\"."), file=sys.stderr)
+            return 2
+        result = core.remove_notes() if rest[0] == "all" else core.remove_note(rest[0])
         print(result["message"])
         return 0 if result["ok"] else 1
 

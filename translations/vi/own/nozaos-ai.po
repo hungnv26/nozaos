@@ -355,6 +355,10 @@ msgid "They are installed next to the running system and start the next time the
 msgstr "Bản cập nhật được cài đặt bên cạnh hệ thống đang chạy và có hiệu lực ở lần khởi động lại máy tính tới."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/assistant.py
+msgid "Looked at a note from earlier on this PC: {problem}"
+msgstr "Đã xem một ghi chú trước đây trên máy tính này: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/assistant.py
 msgid "Explain the {title} check-up"
 msgstr "Giải thích lượt kiểm tra {title}"
 
@@ -650,6 +654,7 @@ msgid ""
 "  status                 what is set up\n"
 "  set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
+"                         keep_notes=yes|no\n"
 "  set-key                save the key for the service (asked for, not shown)\n"
 "  test                   check that the service answers\n"
 "  models                 list the models the service offers\n"
@@ -659,6 +664,12 @@ msgid ""
 "  explain NAME           run a check-up and have the assistant explain it\n"
 "  activity               what the assistant did or was refused\n"
 "  undo                   put back the last change it made\n"
+"  helped [CHECK-UP]      say that the last answer helped (or a check-up did)\n"
+"  not-helped [CHECK-UP]  say that it did not\n"
+"  feedback               what was said about answers and check-ups\n"
+"  notes                  what the assistant has noted about this PC\n"
+"  note NAME              show one note\n"
+"  forget NAME            remove one note; \"forget all\" removes every note\n"
 "  skills                 list the guides the assistant can read\n"
 "  serve                  run the service (started by the desktop itself)\n"
 msgstr ""
@@ -667,6 +678,7 @@ msgstr ""
 "  status                 những gì đã được thiết lập\n"
 "  set TÊN=GIÁ_TRỊ ...    kind=off|online|network  url=ĐỊA_CHỈ  model=TÊN\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
+"                         keep_notes=yes|no\n"
 "  set-key                lưu khoá của dịch vụ (được hỏi, không hiện ra)\n"
 "  test                   kiểm tra xem dịch vụ có trả lời không\n"
 "  models                 liệt kê các mô hình mà dịch vụ cung cấp\n"
@@ -676,6 +688,12 @@ msgstr ""
 "  explain TÊN            chạy một lượt kiểm tra và nhờ trợ lý giải thích\n"
 "  activity               những việc trợ lý đã làm hoặc bị từ chối\n"
 "  undo                   hoàn tác thay đổi gần nhất của trợ lý\n"
+"  helped [KIỂM_TRA]      cho biết câu trả lời gần nhất hữu ích (hoặc một lượt kiểm tra hữu ích)\n"
+"  not-helped [KIỂM_TRA]  cho biết là không hữu ích\n"
+"  feedback               những nhận xét đã có về các câu trả lời và lượt kiểm tra\n"
+"  notes                  những gì trợ lý đã ghi chú về máy tính này\n"
+"  note TÊN               xem một ghi chú\n"
+"  forget TÊN             xoá một ghi chú; \"forget all\" xoá mọi ghi chú\n"
 "  skills                 liệt kê các hướng dẫn mà trợ lý có thể đọc\n"
 "  serve                  chạy dịch vụ (hệ thống tự khởi động dịch vụ này)\n"
 
@@ -740,6 +758,10 @@ msgid "Actions allowed: {answer}"
 msgstr "Cho phép hành động: {answer}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Notes about what worked are kept: {answer}"
+msgstr "Lưu ghi chú về những gì đã hiệu quả: {answer}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Write {item} as NAME=VALUE."
 msgstr "Hãy viết {item} theo dạng TÊN=GIÁ_TRỊ."
 
@@ -754,6 +776,26 @@ msgstr "Hãy viết câu hỏi trong dấu ngoặc kép: nozaos-ai ask \"...\""
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Which check-up?"
 msgstr "Lượt kiểm tra nào?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "The note has not been written yet."
+msgstr "Ghi chú chưa được viết xong."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "helped"
+msgstr "hữu ích"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "did not help"
+msgstr "không hữu ích"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "There is no note with that name. See: nozaos-ai notes"
+msgstr "Không có ghi chú nào tên như vậy. Xem: nozaos-ai notes"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Which note? Give its name from \"nozaos-ai notes\", or \"all\"."
+msgstr "Ghi chú nào? Hãy nhập tên của nó theo \"nozaos-ai notes\", hoặc \"all\"."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/config.py
 msgid "The value for {name} is of the wrong kind."
@@ -827,6 +869,43 @@ msgstr "Không có lượt kiểm tra nào có tên đó."
 msgid "Sending check-up findings to the assistant is switched off."
 msgstr "Việc gửi kết quả kiểm tra cho trợ lý đang tắt."
 
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "That was not understood as helped or not."
+msgstr "Không hiểu được đó là hữu ích hay không."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "Thanks."
+msgstr "Cảm ơn bạn."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "Thanks. Sorry that did not help."
+msgstr "Cảm ơn bạn. Rất tiếc vì chưa giúp được."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "There is no answer to say that about."
+msgstr "Chưa có câu trả lời nào để nhận xét."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "Thanks. A short note about what worked is kept on this PC for next time."
+msgstr "Cảm ơn bạn. Một ghi chú ngắn về cách đã hiệu quả được lưu trên máy tính này cho lần sau."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "The note was removed."
+msgstr "Đã xoá ghi chú."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "There is no note with that name."
+msgstr "Không có ghi chú nào tên như vậy."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "There were no notes to remove."
+msgstr "Không có ghi chú nào để xoá."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "Removed one note."
+msgid_plural "Removed {n} notes."
+msgstr[0] "Đã xoá {n} ghi chú."
+
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/keys.py
 msgid "NozaOS Assistant: key for the AI service"
 msgstr "Trợ lý NozaOS: khoá của dịch vụ AI"
@@ -838,6 +917,34 @@ msgstr "Không mở được kho mật khẩu (ví KDE) nên khoá chưa đượ
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/keys.py
 msgid "The password store refused to save the key."
 msgstr "Kho mật khẩu từ chối lưu khoá."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notes.py
+msgid "What worked on this PC: {text}"
+msgstr "Cách đã hiệu quả trên máy tính này: {text}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notes.py
+msgid "You asked: {text}"
+msgstr "Bạn đã hỏi: {text}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notes.py
+msgid "What the assistant did: {text}"
+msgstr "Trợ lý đã làm: {text}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notes.py
+msgid "Date: {date}"
+msgstr "Ngày: {date}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notes.py
+msgid "Ran the {title} check-up."
+msgstr "Đã chạy lượt kiểm tra {title}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notes.py
+msgid "A problem on this PC"
+msgstr "Một vấn đề trên máy tính này"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notes.py
+msgid "The answer that helped: {text}"
+msgstr "Câu trả lời hữu ích: {text}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
 msgid "That address is not written the way an address should be."

@@ -1,7 +1,8 @@
 /*
     One message in the conversation: what the user wrote, on the right, or
     what the assistant answered, on the left. Under an answer, in small grey
-    lines, what the assistant did while answering.
+    lines, what the assistant did while answering, and under a finished
+    answer "Helped" and "Did not help".
 
     An answer is shown as Markdown; everything else is plain text.
 */
@@ -15,17 +16,29 @@ import org.kde.plasma.components as PlasmaComponents
 Item {
     id: bubble
 
+    required property int key
     required property string kind
     required property string text
     required property string notes
     required property string error
     required property bool busy
+    // The id the answer has at the AI core; empty for what the user wrote
+    // and for an answer that was stopped.
+    required property string answerId
+    // "" until the user said whether the answer helped, then "helped" or
+    // "not_helped", and the line of thanks that goes with it.
+    required property string feedback
+    required property string thanks
     // What to show while the answer has no text yet.
     property string waitingText
 
     readonly property bool mine: kind === "user"
+    // A whole answer that arrived can be said to have helped or not.
+    readonly property bool finished: !mine && !busy && error === "" && text !== "" && answerId !== ""
     readonly property real pad: Kirigami.Units.largeSpacing
     readonly property real widest: Math.round(width * 0.9)
+
+    signal rated(bool helped)
 
     implicitHeight: parts.implicitHeight
     height: implicitHeight
@@ -149,6 +162,14 @@ Item {
                 font: Kirigami.Theme.smallFont
                 opacity: 0.65
             }
+        }
+
+        FeedbackRow {
+            width: bubble.widest
+            visible: bubble.finished
+            given: bubble.feedback
+            thanks: bubble.thanks
+            onChosen: helped => bubble.rated(helped)
         }
     }
 }

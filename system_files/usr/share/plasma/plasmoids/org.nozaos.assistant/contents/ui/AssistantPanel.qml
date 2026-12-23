@@ -195,6 +195,7 @@ PlasmaExtras.Representation {
                                         waiting: panel.assistant.answering
                                         onExplain: panel.assistant.explain(key)
                                         onConsent: agreed => panel.assistant.consent(key, agreed)
+                                        onRated: helped => panel.assistant.rate(key, helped)
                                     }
                                 }
 
@@ -203,6 +204,7 @@ PlasmaExtras.Representation {
                                     MessageBubble {
                                         width: lines.lineWidth
                                         waitingText: panel.assistant.confirmKey >= 0 ? i18n("Waiting for your answer…") : i18n("Thinking…")
+                                        onRated: helped => panel.assistant.rate(key, helped)
                                     }
                                 }
                             }

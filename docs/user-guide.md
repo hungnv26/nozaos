@@ -88,6 +88,25 @@ inside Windows itself do not, and neither do some recent versions of large offic
 design suites. **Games** in the start menu offers Steam, which runs a large part of its
 Windows catalogue.
 
+## Coming from Windows
+
+- **Bring files from Windows** (start menu) copies your documents, pictures, music,
+  videos, desktop files and browser bookmarks from a Windows drive: the old PC's disk
+  in a USB case, or Windows on another disk of this PC. You pick the person and what to
+  copy. The copies go into folders named "From Windows"; the Windows drive is only read.
+  A drive locked with BitLocker has to be unlocked first (open Files, click the drive
+  and type its password or recovery key), and Windows has to have been shut down fully,
+  not hibernated.
+- **Cloud drives** (start menu) shows OneDrive, Dropbox or Google Drive as a folder in
+  Files. You sign in on the provider's own page. Files are fetched when opened, so the
+  drive needs the internet; it is not a second copy for use offline.
+- **Add a web app** (start menu) turns a web site into an app with its own window,
+  taskbar icon and notifications, for a chat or mail service that has no app here.
+- **Settings > Security** shows on one page whether the firewall is on, whether an
+  update is waiting, and whether the disk is encrypted and Secure Boot is on.
+- **Backups**, **Phone** (KDE Connect), a scanner app, a camera app and VLC for video
+  and music are installed. Nothing is backed up until you set a backup up.
+
 ## NozaOS Assistant
 
 The speech-bubble button on the taskbar, next to search, opens **NozaOS Assistant**. So does
@@ -138,7 +157,9 @@ This guide in Vietnamese: [user-guide.vi.md](user-guide.vi.md).
 NozaOS looks for updates every day and downloads them in the background. An update
 starts the next time you restart. **Settings > NozaOS Update** shows the version in use,
 checks at once, and can go back to the previous version if an update causes trouble.
-Your files and apps stay as they are either way.
+Your files and apps stay as they are either way. The same page chooses between the
+**stable** versions, which have been in use for some days, and **testing**, which gets
+every new build first.
 
 ## Common questions
 
@@ -151,4 +172,7 @@ setting the date and time automatically.
 double-clicking; Bottles can give each program its own settings. Some programs do not
 run at all.
 
-**Where do I report a problem?** <https://github.com/hungnv26/nozaos/issues>
+**Where do I report a problem?** Open **Report a problem** from the start menu. It puts
+together a report about the PC with names, addresses and file names taken out and shows
+you all of it; save or copy it and add it to an issue at
+<https://github.com/hungnv26/nozaos/issues>. NozaOS itself sends nothing.

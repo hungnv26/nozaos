@@ -1,0 +1,30 @@
+# Files that only the owner changes (change plan 12d, and rule 6 of
+# AGENTS.md). With the branch rule "Require review from Code Owners" on main,
+# a pull request that touches one of them cannot be merged on anybody else's
+# approval.
+
+# The signing key and what PCs accept.
+/cosign.pub                                   @hungnv26
+/system_files/etc/pki/                        @hungnv26
+/system_files/etc/containers/                 @hungnv26
+
+# What is built, signed, released and run in this repository's name.
+/.github/                                     @hungnv26
+/Containerfile                                @hungnv26
+/build_files/                                 @hungnv26
+
+# The assistant's actions and the broker that asks before each one.
+/system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py   @hungnv26
+/system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py    @hungnv26
+/system_files/usr/libexec/nozaos-ai-helper             @hungnv26
+/system_files/usr/libexec/nozaos-security-helper       @hungnv26
+/system_files/usr/share/polkit-1/                      @hungnv26
+
+# What a PC reports, and where to.
+/system_files/usr/lib/nozaos-report/          @hungnv26
+/system_files/usr/share/nozaos/report.conf    @hungnv26
+/server/                                      @hungnv26
+
+# The rules themselves.
+/AGENTS.md                                    @hungnv26
+/changeplan.md                                @hungnv26

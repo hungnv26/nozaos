@@ -34,3 +34,99 @@ msgstr "Ứng dụng Windows"
 #. system_files/usr/bin/nozaos-windows-apps
 msgid "Bottles, the app that runs Windows software, is not installed yet.\\n\\nOpen its page in the Store to install it?"
 msgstr "Bottles, ứng dụng chạy phần mềm Windows, chưa được cài đặt.\\n\\nMở trang của nó trong Cửa hàng để cài đặt?"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Web apps"
+msgstr "Ứng dụng web"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Address of the web site, for example https://example.com"
+msgstr "Địa chỉ trang web, ví dụ https://example.com"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "A web address has no spaces in it."
+msgstr "Địa chỉ web không có dấu cách."
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "This does not look like a web address. It should look like https://example.com."
+msgstr "Đây có vẻ không phải là địa chỉ web. Địa chỉ web có dạng như https://example.com."
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "This address starts with http://, which is not private: others on the network could read what you type there.\\n\\nUse https:// instead?"
+msgstr "Địa chỉ này bắt đầu bằng http://, vốn không riêng tư: người khác trong mạng có thể đọc được những gì bạn nhập ở đó.\\n\\nDùng https:// thay thế?"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Use https"
+msgstr "Dùng https"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Keep http"
+msgstr "Giữ http"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Name of the web app, as the start menu will show it:"
+msgstr "Tên của ứng dụng web, như sẽ hiện trong menu Bắt đầu:"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "There is already a web app for %s.\\n\\nReplace it? Your sign-in on that site is kept."
+msgstr "Đã có ứng dụng web cho %s.\\n\\nThay thế nó? Phần đăng nhập của bạn trên trang đó vẫn được giữ."
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Replace"
+msgstr "Thay thế"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Cancel"
+msgstr "Huỷ"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "The web app could not be added."
+msgstr "Không thêm được ứng dụng web."
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "%s is now in the start menu.\\n\\nTo keep it on the taskbar, open it, then right-click its icon on the taskbar and pin it.\\n\\nOpen it now?"
+msgstr "%s đã có trong menu Bắt đầu.\\n\\nĐể giữ nó trên thanh tác vụ, hãy mở nó, rồi bấm chuột phải vào biểu tượng của nó trên thanh tác vụ và ghim lại.\\n\\nMở ngay bây giờ?"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Open"
+msgstr "Mở"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "There are no web apps to remove."
+msgstr "Không có ứng dụng web nào để gỡ bỏ."
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Which web app do you want to remove?"
+msgstr "Bạn muốn gỡ bỏ ứng dụng web nào?"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "%s is open. Close it, then try again."
+msgstr "%s đang mở. Hãy đóng nó rồi thử lại."
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Remove %s from the start menu?\\n\\nThe web app also saved things on this PC: your sign-in on that site and its settings. You can delete those too, or keep them in case you add the web app again."
+msgstr "Gỡ bỏ %s khỏi menu Bắt đầu?\\n\\nỨng dụng web cũng đã lưu dữ liệu trên máy tính này: phần đăng nhập của bạn trên trang đó và các thiết lập của nó. Bạn có thể xoá cả những thứ đó, hoặc giữ lại phòng khi thêm lại ứng dụng web."
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Remove and delete what it saved"
+msgstr "Gỡ bỏ và xoá dữ liệu đã lưu"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Remove, keep what it saved"
+msgstr "Gỡ bỏ, giữ dữ liệu đã lưu"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "%s was removed."
+msgstr "Đã gỡ bỏ %s."
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "What do you want to do?"
+msgstr "Bạn muốn làm gì?"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Add a web app"
+msgstr "Thêm ứng dụng web"
+
+#. system_files/usr/bin/nozaos-add-web-app
+msgid "Remove a web app"
+msgstr "Gỡ bỏ ứng dụng web"

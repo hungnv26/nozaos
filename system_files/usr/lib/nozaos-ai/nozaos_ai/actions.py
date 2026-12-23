@@ -420,7 +420,10 @@ def _action(kind, description, properties, run, ask=None, needs=None):
 
 ACTIONS = {
     "run_checkup": _action(
-        "read", "Run one of the PC check-ups and get its findings.",
+        "read", "Measure this PC and get the findings. disk: free space and what takes the most room. "
+        "slow_pc: memory, the processor and the busiest programs. wifi: the network and the internet connection. "
+        "crashes: apps that crashed in the last week. updates: the version in use and whether an update is waiting. "
+        "Call it before answering a question about any of these, in whatever language it is asked.",
         {"name": _string("Which check-up.", checkups.CHECKUPS)}, run_checkup, needs="share_checkups"),
     "read_skill": _action(
         "read", "Read a guide about how NozaOS works before answering a question it covers.",
