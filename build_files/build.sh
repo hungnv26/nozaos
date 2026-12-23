@@ -52,6 +52,10 @@ PACKAGES=(
     fuse3
 )
 
+# Before any package work: note what the base image's makers changed in
+# packaged files, so that it can be put back after the upgrade below.
+/ctx/keep-base-changes.sh record /tmp/base-changes
+
 dnf5 install -y "${PACKAGES[@]}"
 
 # One level for everything but the kernel and the Nvidia driver.
@@ -89,6 +93,18 @@ if [[ -d "${policy_unpacked}" ]]; then
     rm -rf /var/lib/selinux/targeted
     semodule -s targeted -n -B
     echo "Security policy rebuilt from selinux-policy-targeted $(rpm -q --qf '%{VERSION}' selinux-policy-targeted)."
+fi
+
+# An upgraded package brings its own copy of every file back, also of those
+# the base image's makers had changed or removed. Put those back as they
+# were (see keep-base-changes.sh for what went wrong without this).
+/ctx/keep-base-changes.sh restore /tmp/base-changes
+# The one that matters most: without the rule that /home is /var/home, the
+# home folders of an installed system get a label that no rule knows.
+if ! grep -q -E '^/home +/var/home$' /etc/selinux/targeted/contexts/files/file_contexts.subs_dist; then
+    echo "The security policy has lost the rule that /home is /var/home:" >&2
+    grep -n home /etc/selinux/targeted/contexts/files/file_contexts.subs_dist >&2 || true
+    exit 1
 fi
 
 # And the build stops if KDE's libraries are still at more than one version.

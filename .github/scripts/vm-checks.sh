@@ -734,12 +734,27 @@ sign_in_reached_the_home_folder() {
 check "Signing in could write to the home folder: the wallet was set up" sign_in_reached_the_home_folder
 # The folders behind /home and /root have to carry the labels the policy
 # gives them; an image that brings its own copies of them does not (same day).
+# That the labels agree with the policy is not enough: on that day they did,
+# because the policy itself had lost the rule that /home is /var/home, and
+# both said "default_t". So the labels are named here.
 home_folders_carry_their_labels() {
     local answer
     answer="$(matchpathcon -V /home /var/home "${HOME}" /var/roothome 2>&1)" || true
     [[ "$(grep -c ' verified\.$' <<< "${answer}")" -eq 4 ]] || { echo "${answer}"; return 1; }
+    [[ "$(stat -c %C /var/home)" == *:home_root_t:* && "$(stat -c %C "${HOME}")" == *:user_home_dir_t:* ]] ||
+        { stat -c '%C %n' /var/home "${HOME}"; return 1; }
 }
 check "The home folders carry the labels the security policy gives them" home_folders_carry_their_labels
+# The base image sets up Flathub and keeps Fedora's own app source switched
+# off. An upgraded flatpak package once brought Fedora's service back: its
+# source was on, and "flatpak preinstall" then failed asking for a sign-in
+# helper that a system service does not have (same day, Nvidia version).
+only_flathub_is_on() {
+    local on
+    on="$(flatpak remotes --system --columns=name 2> /dev/null | sort | paste -sd ' ' -)"
+    [[ "${on}" == "flathub" ]] || { echo "app sources switched on: ${on:-none}"; return 1; }
+}
+check "Flathub is the only app source switched on" only_flathub_is_on
 
 # The login screen keeps a language file of its own, written at its first
 # start; a program run before it at every start puts the system's language

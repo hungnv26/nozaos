@@ -197,9 +197,25 @@
   },
   {
     "id": "2026-12-23-nvidia-image-brought-its-own-home-folders",
-    "what": "With the policy right, a system installed from the Nvidia ISO still refused the login screen's helper the new account's home folder: no wallet at the first sign-in.",
-    "cause": "The build's upgrade step let Fedora's filesystem package create /var/home, /var/roothome, /var/mnt and /var/srv inside the image, with the build's own files in root's home. An installed system started with those copies instead of making the folders itself. The standard image never carried them.",
+    "what": "With the policy right, a system installed from the Nvidia ISO still refused the login screen's helper the new account's home folder (no wallet at the first sign-in), and its app preinstall failed.",
+    "cause": "The build's upgrade step brought each package's own files back over what the base image's makers had changed: the policy's path rules lost \"/home is /var/home\", so home folders got a label no rule knew; flatpak's service was Fedora's again and switched Fedora's app source on; and Fedora's filesystem package made /var/home and root's home inside the image.",
     "guards": [
+      {
+        "file": "build_files/build.sh",
+        "has": "/ctx/keep-base-changes.sh record /tmp/base-changes"
+      },
+      {
+        "file": "build_files/build.sh",
+        "has": "/ctx/keep-base-changes.sh restore /tmp/base-changes"
+      },
+      {
+        "file": "build_files/build.sh",
+        "has": "The security policy has lost the rule that /home is /var/home"
+      },
+      {
+        "file": "build_files/keep-base-changes.sh",
+        "has": "cat \"${KEEP}/files${path}\" > \"${path}\""
+      },
       {
         "file": "build_files/build.sh",
         "has": "for folder in /var/home /var/mnt /var/srv /var/opt /var/usrlocal; do"
@@ -207,6 +223,10 @@
       {
         "file": ".github/scripts/vm-checks.sh",
         "has": "check \"The home folders carry the labels the security policy gives them\""
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"Flathub is the only app source switched on\""
       }
     ]
   }
