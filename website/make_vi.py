@@ -56,8 +56,8 @@ T = [
  'NozaOS là hệ điều hành Linux tích hợp sẵn trợ lý AI. Hãy hỏi vì sao máy chạy chậm, nhờ đổi một cài đặt hay tìm một tệp; trợ lý luôn hỏi trước khi thay đổi bất cứ điều gì. Thanh tác vụ, menu Start và phần cài đặt nằm đúng ở nơi người dùng Windows quen tìm, và toàn bộ là mã nguồn mở.', 1),
 ('<a class="btn btn-primary" href="#try">Try the preview</a>', '<a class="btn btn-primary" href="#try">Dùng thử NozaOS</a>', 1),
 ('<a class="btn btn-ghost" href="#status">See what works today</a>', '<a class="btn btn-ghost" href="#status">Xem những gì đã có</a>', 1),
-('alt="The NozaOS desktop in the light theme: the start menu open above a centred, floating taskbar, with pinned apps, a search box, a list of recent files and desktop icons for Recycle Bin, Home, NozaOS Tips and This PC."',
- 'alt="Màn hình NozaOS ở giao diện sáng: menu Start mở phía trên thanh tác vụ nổi, căn giữa, với các ứng dụng đã ghim, ô tìm kiếm, danh sách tệp gần đây và các biểu tượng Recycle Bin, Home, NozaOS Tips, This PC trên màn hình nền."', 1),
+('alt="The NozaOS desktop in the light theme: the start menu open above a centred, floating taskbar, with pinned apps, a search box and a list of recent files. A tooltip on the taskbar\'s chat button reads: NozaOS Assistant. Ask a question, or check how this PC is doing."',
+ 'alt="Màn hình NozaOS ở giao diện sáng: menu Start mở phía trên thanh tác vụ nổi, căn giữa, với các ứng dụng đã ghim, ô tìm kiếm và danh sách tệp gần đây. Chú thích trên nút trò chuyện của thanh tác vụ ghi: NozaOS Assistant. Đặt câu hỏi, hoặc kiểm tra tình trạng của máy tính này."', 1),
 ('alt="The NozaOS desktop in the dark theme: the start menu open above a centred, floating taskbar, with pinned apps, a search box and a list of recent files."',
  'alt="Màn hình NozaOS ở giao diện tối: menu Start mở phía trên thanh tác vụ nổi, căn giữa, với các ứng dụng đã ghim, ô tìm kiếm và danh sách tệp gần đây."', 1),
 
