@@ -21,12 +21,12 @@ Rules that apply to every item:
 | 5 | Settings | Groups are renamed and reordered; all four missing groups (Accounts, Gaming, Windows apps, Update) added 2026-12-23. The app itself is still KDE's (5d) |
 | 6 | Keyboard shortcuts | The Windows keys are set (Win+R, E, I, S, Tab, D, L, Alt+Tab, Ctrl+Shift+Esc) and confirmed by the shortcut service; the boot test presses four of them for real (not yet seen in a run) |
 | 7 | Windows apps and ecosystem | Wine, Bottles, LibreOffice and Thunderbird are in, with a Games entry. Microsoft 365, an app test list and a real installer run are not |
-| 8 | Built-in AI | **Paused by the user on 2026-12-23.** Not started; the user will change this section first and say when to run it |
+| 8 | Built-in AI | **Planned 2026-12-23, not started:** section 8 holds the plan from the user's roadmap, with everyday users first and no local model in the first stage. It runs when the user says so |
 | 9 | Release | Version 0.1, a change log, a user guide and a "Promote to stable" workflow are in (2026-12-23). The workflow has never run, so there is still one channel and no lasting download |
 | 10 | Housekeeping | Key backup, one open pull request, small clean-ups |
 
 Suggested order: 1 and 2 first, because a real PC is on the desk now; then 3, 4 and 6
-(small, visible); then 7 and 9; then the large one, 5d. Section 8 is paused.
+(small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word.
 
 ## 1. Installer
 
@@ -138,20 +138,69 @@ the start menu.
 
 ## 8. Built-in AI
 
-**Paused by the user on 2026-12-23: do not start any item here.** The user wants to
-change this section first and will say when to run it. "Do all items" does not include
-section 8 until then.
+**Rewritten 2026-12-23** from the user's roadmap (`NozaOS_AI_Native_Implementation_Roadmap.docx`)
+and the review of it. **Not started: the user paused this section on 2026-12-23 and has
+not yet said to run it.** "Do all items" does not include section 8 until then.
 
-Nothing is built. The README and the website present it as planned.
+Decided by the user on 2026-12-23:
 
-| Id | What | Notes |
+- The first AI release is for **everyday Windows switchers**: the assistant and PC
+  check-ups come first, the hub for coding agents last.
+- **No local model in the first stage.** The X280 is not strong enough; local AI is added
+  later. Until then the model runs at an online provider or on another computer on the
+  network.
+
+Rules for every item here:
+
+- **Nothing leaves the PC** until the user has set up a provider in Settings > AI.
+- **A model never gets unrestricted administrator rights.** Changes go through a fixed
+  list of actions, ask first in a dialog NozaOS draws, and are logged.
+- **Text the assistant reads is not an instruction:** web pages, files, logs and
+  screenshots can hold text aimed at the model.
+- **The core stays free of desktop code** (plain Python behind one interface), so that a
+  local model, another desktop or another distribution can be added without a rebuild.
+- Screens use the system's light and dark themes; no web page inside a window.
+
+### First stage
+
+Each item ends in something seen on the X280.
+
+| Id | What | Size | Done when |
+| --- | --- | --- | --- |
+| 8a | **AI core and Settings > AI.** A per-user service with one provider interface (OpenAI-compatible), settings, keys kept in KDE Wallet, history and logging; a command-line client for testing; a Settings page with a provider or another computer's address, a key field, a Test button and an off switch | Medium | From the X280: a chat through one online provider and through another computer on the network. The tests pass against a stand-in model server |
+| 8b | **Assistant.** A taskbar button that opens a chat panel; answers stream in; light and dark; a clear "not set up yet" state that leads to Settings > AI | Medium | Seen on the X280 |
+| 8c | **PC check-ups, read-only.** Slow PC, Wi-Fi, disk space, crashed app, update status, written as ordinary code. They show their findings in plain words with no model; with one, the assistant explains them. The first time, the user sees what would be sent to the provider | Medium | Each check-up run on the X280, with and without a model |
+| 8d | **Actions and permission broker.** The assistant can open apps, change the user's own settings and find files. Changes ask first and can be undone; administrator actions go through a small helper with a fixed list and the system's password dialog; every action is logged | Large | A test proves that an action outside the list is refused and that nothing changes without a yes |
+| 8e | **Skills.** `nozaos-system`, `nozaos-settings`, `nozaos-diagnose`, `nozaos-update` as documented text files under `/usr/share/nozaos/skills/` and a per-user folder | Small | The assistant loads them |
+| 8f | **Tests on every build.** The boot test gets a stand-in model server, so the assistant, the check-ups and the permission checks run with no graphics card and no provider. Built together with 8a to 8d, not after them | With each item | The checks appear in the boot test's results |
+
+A consequence the user has accepted for this stage: an everyday user has no API key, so
+the assistant answers only after a provider is set up. The check-ups in 8c are useful
+without one.
+
+### Later, in this order unless the user says otherwise
+
+| Id | What | Waits for |
 | --- | --- | --- |
-| 8a | **Decisions first** | Which program runs the models, which models, the least hardware supported, and whether models ship in the image or download on first use (they are several GB each) |
-| 8b | Where the assistant lives | A taskbar button, the start menu's search box, or both |
-| 8c | Actions | Open apps, change settings, find files. Decide which actions ask for a yes first |
-| 8d | Voice | Speech to text for commands; spoken replies |
-| 8e | Privacy default | Requests stay on the PC unless the user turns on an online service |
-| 8f | Tests | Checks that run without a graphics card in CI, plus a list to run on real PCs |
+| 8g | **Voice.** Push-to-talk and spoken answers, Vietnamese and English | Speech recognition is a local model too, so the X280 has the same problem as with a local LLM: an online speech service or a stronger PC |
+| 8h | **Screen help.** "Explain what is on my screen", asking before each capture; text read from images on the PC | An online vision model works; local needs a stronger PC |
+| 8i | **Local AI.** Ollama (a Fedora 45 package) in the image, off by default; a model picked to fit the PC; download and remove from Settings > AI | A PC with more memory, ideally with a graphics card (2f) |
+| 8j | **Agent hub** for coding agents: install from the maker on request, open in a terminal, connect NozaOS's tools and skills. Two agents first | 8d and 8e |
+
+### Open, with the default that will be used
+
+| What | Default |
+| --- | --- |
+| Providers shown by name in Settings > AI | None by name at first: "Online service (address and key)" and "Another computer on my network". The user names the ones to add |
+| Look | The system themes with the existing blue, not the roadmap's navy and violet |
+| Names | "NozaOS Assistant" and "Settings > AI" |
+| Testing against the Mac Studio's Ollama | Yes, but ask the user before switching Ollama on the Mac to accept connections from the network |
+
+### Not planned for now
+
+The roadmap's multi-agent orchestrator, a skill marketplace, an always-listening wake
+word, dictation into any text field, Nvidia acceleration (waits for an Nvidia PC), and
+the AI core as a product of its own.
 
 ## 9. Release
 
@@ -205,3 +254,8 @@ Nothing is built. The README and the website present it as planned.
   not preinstalled. 7d (Microsoft 365 web apps) is not started: an entry named after
   Microsoft's product would cross this file's own legal line, so it needs the user's word.
 - **2026-12-23:** the user paused section 8 (built-in AI) to rework it before it is run.
+- **2026-12-23:** section 8 (built-in AI) rewritten from the user's roadmap document and
+  the review of it. The user decided: everyday Windows switchers first, and no local
+  model in the first stage because the X280 is not strong enough. The roadmap's GTK,
+  Podman and package-manager choices were replaced by ones that fit NozaOS (Qt/QML,
+  Fedora's own packages, Flatpak). Not started.
