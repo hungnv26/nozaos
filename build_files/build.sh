@@ -242,3 +242,23 @@ export DRACUT_NO_XATTR=1
 dracut --no-hostonly --kver "${KERNEL_VERSION}" --reproducible --add ostree \
     -f "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
 chmod 0600 "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
+
+### Nothing of the build stays behind /home, /root, /mnt, /srv and /opt
+# On this kind of system these are links into /var, and a new system makes
+# the folders behind them at its first start, with the labels the security
+# policy gives them. The upgrade step lets Fedora's `filesystem` package
+# make them inside the image instead, and leaves the build's own files in
+# root's home. An installed system then starts with those folders: on the
+# Nvidia version (2026-12-23) the login screen's helper was refused the new
+# account's home folder at the first sign-in. The standard image never
+# carried them; neither does this one now.
+rm -rf /var/roothome
+for folder in /var/home /var/mnt /var/srv /var/opt /var/usrlocal; do
+    [[ -d "${folder}" ]] || continue
+    find "${folder}" -depth -type d -empty -delete
+    if [[ -e "${folder}" ]]; then
+        echo "Left under ${folder} by the build, which an installed system would start with:" >&2
+        find "${folder}" | head -n 20 >&2
+        exit 1
+    fi
+done

@@ -3,6 +3,10 @@
 # nozaos-flatpak-preinstall.timer; does nothing once they are installed.
 
 set -euo pipefail
+# Which step failed goes to the system's log: on the Nvidia version the
+# service once ended with flatpak's "Cannot autolaunch D-Bus" and no word
+# on which of the commands below had said it.
+trap 'echo "nozaos-flatpak-preinstall: failed at line ${LINENO}: ${BASH_COMMAND}" >&2' ERR
 
 if ! flatpak remotes --system --columns=name | grep -qx flathub; then
     echo "The Flathub remote is not set up; nothing to install from." >&2

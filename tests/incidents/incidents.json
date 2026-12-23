@@ -194,5 +194,20 @@
         "has": "check \"Signing in could write to the home folder: the wallet was set up\""
       }
     ]
+  },
+  {
+    "id": "2026-12-23-nvidia-image-brought-its-own-home-folders",
+    "what": "With the policy right, a system installed from the Nvidia ISO still refused the login screen's helper the new account's home folder: no wallet at the first sign-in.",
+    "cause": "The build's upgrade step let Fedora's filesystem package create /var/home, /var/roothome, /var/mnt and /var/srv inside the image, with the build's own files in root's home. An installed system started with those copies instead of making the folders itself. The standard image never carried them.",
+    "guards": [
+      {
+        "file": "build_files/build.sh",
+        "has": "for folder in /var/home /var/mnt /var/srv /var/opt /var/usrlocal; do"
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"The home folders carry the labels the security policy gives them\""
+      }
+    ]
   }
 ]

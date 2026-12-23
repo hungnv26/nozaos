@@ -732,6 +732,14 @@ sign_in_reached_the_home_folder() {
     [[ -z "${refused}" ]] || { echo "${refused}"; return 1; }
 }
 check "Signing in could write to the home folder: the wallet was set up" sign_in_reached_the_home_folder
+# The folders behind /home and /root have to carry the labels the policy
+# gives them; an image that brings its own copies of them does not (same day).
+home_folders_carry_their_labels() {
+    local answer
+    answer="$(matchpathcon -V /home /var/home "${HOME}" /var/roothome 2>&1)" || true
+    [[ "$(grep -c ' verified\.$' <<< "${answer}")" -eq 4 ]] || { echo "${answer}"; return 1; }
+}
+check "The home folders carry the labels the security policy gives them" home_folders_carry_their_labels
 
 # The login screen keeps a language file of its own, written at its first
 # start; a program run before it at every start puts the system's language
@@ -906,6 +914,14 @@ echo "DONE  passed=${passed} failed=${failed}" >> "${RESULTS}"
     echo; echo "## skopeo, right key"; head -n 8 "${WORK}/skopeo-good.txt" 2> /dev/null
     echo; echo "## skopeo, wrong key"; head -n 8 "${WORK}/skopeo-bad.txt" 2> /dev/null
     echo; echo "## disk"; df -h / /var 2>&1
+    echo; echo "## home folders: owners, labels, and what the policy refused"
+    id
+    ls -ladnZ / /home /var/home "${HOME}" "${HOME}/.local" "${HOME}/.local/share" /var/roothome /var/mnt /var/srv 2>&1
+    matchpathcon -V /home /var/home "${HOME}" "${HOME}/.local" /var/roothome 2>&1
+    # shellcheck disable=SC2009  # pgrep cannot print the label
+    ps -eo label,user,comm 2> /dev/null | grep -E 'plasmalogin|ksecretd|kwalletd' | head -n 8
+    journalctl -b --no-pager 2> /dev/null | grep -E 'avc: +denied' | tail -n 40
+    journalctl -b --no-pager -u nozaos-flatpak-preinstall.service 2> /dev/null | tail -n 20
     echo "--- drives as Files lists them"
     solid-hardware6 list 2> /dev/null | grep -i -E 'fstab|block' || true
     grep -c . "${HOME}/.local/share/user-places.xbel" 2> /dev/null || true
