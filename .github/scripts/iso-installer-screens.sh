@@ -108,8 +108,10 @@ click 52 52
 sleep 12
 shot "install-5c-summary-ready"
 
-# Begin Installation, then a screenshot every two minutes.
-click 1838 990
+# Begin Installation, then a screenshot every two minutes. The button sits
+# lower than on the first summary screenshot: the yellow warning bar under it
+# has gone now that nothing is left to complete.
+click 1838 1025
 for minute in 02 04 06 08 10 12 14 16 18 20 22 24; do
     sleep 120
     if ! vm_running; then
