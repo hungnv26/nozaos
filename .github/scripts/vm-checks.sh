@@ -77,6 +77,17 @@ start_menu_loads_cleanly() {
     fi
 }
 check "The taskbar holds the NozaOS start menu" start_menu_on_taskbar
+# Asked of the running desktop, not read from its file.
+clock_text() {
+    busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s '
+        panels().forEach(function (panel) {
+            panel.widgets("org.kde.plasma.digitalclock").forEach(function (clock) {
+                clock.currentConfigGroup = ["Appearance"]
+                print("clock " + clock.readConfig("autoFontAndSize", true) + " " + clock.readConfig("fontFamily", "") + " " + clock.readConfig("fontSize", 0))
+            })
+        })' | grep -q 'clock false Inter 8'
+}
+check "The taskbar clock's text is Inter at 8 points" clock_text
 check "The start menu loads without QML errors" start_menu_loads_cleanly
 
 ### Desktop and apps

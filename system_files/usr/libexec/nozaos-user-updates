@@ -61,6 +61,40 @@ win_tab_shows_windows() {
     fi
 }
 
+# The taskbar clock picked its own text size; the default is now Inter
+# Regular at 8 points. The desktop keeps its widgets' settings in memory, so
+# the change is made by asking the running desktop, not by editing its file.
+# A clock whose font the user has already chosen is left alone. If the
+# desktop is not up yet, the step fails and runs again at the next login.
+clock_text_size() {
+    local script answer tries=0
+    script='
+        var changed = 0, seen = 0
+        panels().forEach(function (panel) {
+            panel.widgets("org.kde.plasma.digitalclock").forEach(function (clock) {
+                seen++
+                clock.currentConfigGroup = ["Appearance"]
+                if (String(clock.readConfig("autoFontAndSize", true)) == "false") return
+                clock.writeConfig("autoFontAndSize", false)
+                clock.writeConfig("fontFamily", "Inter")
+                clock.writeConfig("fontSize", 8)
+                clock.writeConfig("fontStyleName", "Regular")
+                clock.writeConfig("fontWeight", 400)
+                changed++
+            })
+        })
+        print("clocks " + seen + " changed " + changed)
+    '
+    while ((tries++ < 6)); do
+        answer="$(busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell \
+            org.kde.PlasmaShell evaluateScript s "${script}" 2> /dev/null)"
+        [[ "${answer}" == *"clocks "* ]] && return 0
+        sleep 5
+    done
+    return 1
+}
+
 step 2026-12-this-pc-icon this_pc_icon
 step 2026-12-hide-system-image-drive hide_system_image_drive
 step 2026-12-win-tab win_tab_shows_windows
+step 2026-12-clock-text-size clock_text_size

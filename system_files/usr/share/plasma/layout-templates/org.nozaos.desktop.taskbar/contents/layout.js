@@ -32,4 +32,13 @@ tasks.writeConfig("launchers", [
 panel.addWidget("org.kde.plasma.panelspacer")
 
 panel.addWidget("org.kde.plasma.systemtray")
-panel.addWidget("org.kde.plasma.digitalclock")
+// The clock's text has a fixed size, Inter Regular at 8 points, instead of
+// one the clock works out from the height of the taskbar, which came out
+// larger than the rest of the taskbar's text.
+var clock = panel.addWidget("org.kde.plasma.digitalclock")
+clock.currentConfigGroup = ["Appearance"]
+clock.writeConfig("autoFontAndSize", false)
+clock.writeConfig("fontFamily", "Inter")
+clock.writeConfig("fontSize", 8)
+clock.writeConfig("fontStyleName", "Regular")
+clock.writeConfig("fontWeight", 400)
