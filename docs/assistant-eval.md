@@ -217,6 +217,11 @@ right service) and lost two questions there: it sent "NozaOS Light" as the theme
 which the broker refused, and it ran the disk check-up when asked whether there is a C:
 drive.
 
+Tried and left out, because the score did not move: check-up findings sent to the model
+as readable Vietnamese instead of `\uXXXX` codes (what `json.dumps` writes by default).
+Both models scored exactly as before in both languages, so the action's code stayed as
+it was.
+
 What still fails with the small model: it never reads a guide before answering (three
 questions, both languages), and in Vietnamese it does not open the calculator ("Máy
 tính"), explains how to mute instead of muting, says the sound is back on without having
