@@ -502,5 +502,10 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
     progress and was skipped). Such a run now gets a group of its own.
   - **Tips:** the new cards were not looked at on a screen; stepping through Tips needs a
     pointer, which the X280 setup does not have.
+  - **One lint run failed and nobody knows why.** The run before the commit of this
+    entry ended in "Lint failed"; its output was not kept, and the commit went out
+    regardless (a slip in the command, on a change to two documents only). The same
+    files then passed 23 runs in a row, four at a time. So one of the tests is unsteady
+    and has not been found: keep the output of the next run that fails.
   - `AGENTS.md` does not name `build_files/keep-base-changes.sh` in "Where things are".
     That file is the owner's to change.
