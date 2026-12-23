@@ -25,11 +25,9 @@ s = open(os.path.join(SITE, 'en', 'index.html'), encoding='utf-8').read()
 T = [
 # ---------------- head
 ('<html lang="en">', '<html lang="vi">', 1),
-('NozaOS: a Linux desktop for people coming from Windows', 'NozaOS: hệ điều hành Linux cho người chuyển từ Windows', 2),
-("NozaOS is a desktop Linux distribution that feels familiar to people coming from Windows: a start menu and taskbar where you expect them, Windows programs through Wine, and Fedora's image-based desktop underneath. Local AI and voice control are planned. Early preview, open source.",
- 'NozaOS là bản phân phối Linux cho máy tính cá nhân, quen thuộc với người chuyển từ Windows: menu Start và thanh tác vụ ở đúng chỗ bạn quen, chạy chương trình Windows qua Wine, trên nền Fedora dạng ảnh hệ thống. AI chạy cục bộ và điều khiển bằng giọng nói nằm trong kế hoạch. Bản thử nghiệm sớm, mã nguồn mở.', 1),
-('A familiar taskbar and start menu, light and dark themes and Windows programs through Wine, on an image-based Fedora foundation. Built-in local AI and voice control are planned. Early preview, open source.',
- 'Thanh tác vụ và menu Start quen thuộc, giao diện sáng và tối, chạy chương trình Windows qua Wine, trên nền Fedora dạng ảnh hệ thống. AI chạy cục bộ và điều khiển bằng giọng nói nằm trong kế hoạch. Bản thử nghiệm sớm, mã nguồn mở.', 1),
+('NozaOS: the AI-native Linux for people coming from Windows', 'NozaOS: Linux tích hợp AI cho người chuyển từ Windows', 2),
+("NozaOS is a desktop Linux distribution with an AI assistant designed into the system, made for people coming from Windows: a start menu and taskbar where you expect them, Windows programs through Wine, and Fedora's image-based desktop underneath. The assistant is in development. Early preview, open source.", 'NozaOS là bản phân phối Linux cho máy tính cá nhân có trợ lý AI được thiết kế thành một phần của hệ thống, dành cho người chuyển từ Windows: menu Start và thanh tác vụ ở đúng chỗ bạn quen, chạy chương trình Windows qua Wine, trên nền Fedora dạng ảnh hệ thống. Trợ lý AI đang được phát triển. Bản thử nghiệm sớm, mã nguồn mở.', 1),
+('A Linux desktop with an AI assistant as part of the system, a familiar taskbar and start menu, and Windows programs through Wine. The assistant is in development; the desktop is ready to try. Open source.', 'Hệ điều hành Linux có trợ lý AI là một phần của hệ thống, thanh tác vụ và menu Start quen thuộc, chạy chương trình Windows qua Wine. Trợ lý đang được phát triển; phần giao diện đã sẵn sàng để dùng thử. Mã nguồn mở.', 1),
 ('<link rel="canonical" href="https://nozaos.com/en/">', '<link rel="canonical" href="https://nozaos.com/">', 1),
 ('<meta property="og:url" content="https://nozaos.com/en/">', '<meta property="og:url" content="https://nozaos.com/">', 1),
 ('<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="vi_VN">',
@@ -49,10 +47,9 @@ T = [
 ('aria-label="Switch between light and dark theme" title="Switch theme"', 'aria-label="Chuyển giữa giao diện sáng và tối" title="Đổi giao diện"', 1),
 
 # ---------------- hero
-('Early preview &middot; built on Fedora Kinoite', 'Bản thử nghiệm sớm &middot; xây dựng trên Fedora Kinoite', 1),
-('<h1>A Linux desktop for people coming from Windows.</h1>', '<h1>Hệ điều hành Linux cho người chuyển từ Windows.</h1>', 1),
-("NozaOS puts the taskbar, start menu, settings and keyboard shortcuts where you already expect them, so switching doesn't mean relearning your computer. Next comes AI built into the system, running on your own PC. It is open source and built in the open.",
- 'NozaOS đặt thanh tác vụ, menu Start, phần cài đặt và phím tắt đúng ở nơi bạn vốn quen tìm, để chuyển sang Linux không có nghĩa là phải học lại cách dùng máy tính. Bước tiếp theo là AI tích hợp sẵn trong hệ thống, chạy ngay trên máy của bạn. Dự án là mã nguồn mở và được phát triển công khai.', 1),
+('Early preview &middot; AI assistant in development', 'Bản thử nghiệm sớm &middot; trợ lý AI đang được phát triển', 1),
+('<h1>The AI-native Linux for people coming from Windows.</h1>', '<h1>Linux tích hợp AI cho người chuyển từ Windows.</h1>', 1),
+('NozaOS is a Linux desktop with an AI assistant as part of the system. Ask it why the PC is slow, to change a setting or to find a file; it asks before it changes anything. The taskbar, start menu and settings sit where a Windows user expects them. The assistant is in development; the desktop is ready to try today.', 'NozaOS là hệ điều hành Linux có trợ lý AI là một phần của hệ thống. Hãy hỏi vì sao máy chạy chậm, nhờ đổi một cài đặt hay tìm một tệp; trợ lý luôn hỏi trước khi thay đổi bất cứ điều gì. Thanh tác vụ, menu Start và phần cài đặt nằm đúng ở nơi người dùng Windows quen tìm. Trợ lý đang được phát triển; phần giao diện đã sẵn sàng để dùng thử.', 1),
 ('<a class="btn btn-primary" href="#try">Try the preview</a>', '<a class="btn btn-primary" href="#try">Dùng thử NozaOS</a>', 1),
 ('<a class="btn btn-ghost" href="#status">See what works today</a>', '<a class="btn btn-ghost" href="#status">Xem những gì đã có</a>', 1),
 ('alt="The NozaOS desktop in the light theme: the start menu open above a centred, floating taskbar, with pinned apps, a search box, a list of recent files and desktop icons for Recycle Bin, Home, NozaOS Tips and This PC."',
@@ -86,23 +83,18 @@ T = [
 
 # ---------------- ai
 ("<p class=\"eyebrow\">Where it's going</p>", '<p class="eyebrow">Định hướng</p>', 1),
-('<h2>AI built into the desktop.</h2>', '<h2>AI tích hợp sẵn trong hệ điều hành.</h2>', 1),
-('Every future build of NozaOS is planned to ship with AI as part of the system, not as an app you add later. The aim is a computer you can run by saying or typing what you want.',
- 'Mọi bản dựng NozaOS trong tương lai đều được lên kế hoạch đi kèm AI như một phần của hệ thống, chứ không phải một ứng dụng cài thêm về sau. Mục tiêu là một chiếc máy tính bạn có thể điều khiển bằng cách nói hoặc gõ ra điều mình muốn.', 1),
+('<h2>An AI agent, built into Linux.</h2>', '<h2>Trợ lý AI, tích hợp ngay trong Linux.</h2>', 1),
+('NozaOS is designed around an assistant that ships with the system, not an app you add later. It opens from the taskbar, checks what is wrong with your PC and carries out what you ask: by typing first, with voice and help with what is on your screen to follow.', 'NozaOS được thiết kế xoay quanh một trợ lý đi kèm hệ thống, chứ không phải một ứng dụng cài thêm về sau. Trợ lý mở ngay từ thanh tác vụ, kiểm tra xem máy đang gặp vấn đề gì và làm điều bạn yêu cầu: trước hết bằng cách gõ, về sau có thêm giọng nói và trợ giúp về những gì đang hiển thị trên màn hình.', 1),
 ('aria-label="Concept: a request bar with the words: Switch to the dark theme and open my Downloads folder, and a microphone button."',
  'aria-label="Minh họa ý tưởng: một thanh nhập yêu cầu với dòng chữ: Chuyển sang giao diện tối và mở thư mục Tải xuống, kèm nút micro."', 1),
 ('<p aria-hidden="true">Switch to the dark theme and open my Downloads folder</p>', '<p aria-hidden="true">Chuyển sang giao diện tối và mở thư mục Tải xuống</p>', 1),
-('A concept of where this is heading. It is planned work and is not in the image yet.',
- 'Đây là minh họa cho định hướng sắp tới. Tính năng đang trong kế hoạch và chưa có trong ảnh hệ thống.', 1),
-('<h3>Runs on your own PC</h3>', '<h3>Chạy ngay trên máy của bạn</h3>', 1),
-("The plan is local AI: models that run on your hardware. That means it can work without an internet connection, and what you ask doesn't have to leave your computer.",
- 'Kế hoạch là dùng AI cục bộ: các mô hình chạy trên chính phần cứng của bạn. Nhờ vậy trợ lý có thể hoạt động khi không có kết nối Internet, và những gì bạn yêu cầu không cần phải rời khỏi máy tính.', 1),
-('<h3>Voice commands</h3>', '<h3>Ra lệnh bằng giọng nói</h3>', 1),
-('Say what you want instead of hunting through menus: open an app, change a setting, find a file.',
- 'Nói ra điều bạn muốn thay vì lần tìm trong các menu: mở một ứng dụng, đổi một thiết lập, tìm một tệp.', 1),
-('<h3>More than one way to ask</h3>', '<h3>Nhiều cách để yêu cầu</h3>', 1),
-('Type a request in plain language, with more ways to direct the system to follow. Voice is one way in, not the only one.',
- 'Gõ yêu cầu bằng ngôn ngữ thường ngày, và sẽ còn thêm những cách khác để điều khiển hệ thống. Giọng nói là một lối vào, không phải lối duy nhất.', 1),
+('A concept of the assistant. It is in development and is not in the image yet.', 'Đây là minh họa ý tưởng về trợ lý. Trợ lý đang được phát triển và chưa có trong ảnh hệ thống.', 1),
+('<h3>You choose where the AI runs</h3>', '<h3>Bạn chọn nơi AI chạy</h3>', 1),
+('At first the assistant connects to an AI service you choose, or to another computer on your network. Nothing leaves your PC until you set one up. Models that run on the PC itself come later.', 'Ban đầu, trợ lý kết nối với một dịch vụ AI do bạn chọn, hoặc với một máy tính khác trong mạng của bạn. Không có gì rời khỏi máy cho đến khi bạn thiết lập. Các mô hình chạy ngay trên máy sẽ có sau.', 1),
+('<h3>Check-ups for your PC</h3>', '<h3>Kiểm tra tình trạng máy tính</h3>', 1),
+('A slow PC, Wi-Fi trouble, a full disk, a crashed app: the assistant looks into it and explains what it found in plain words.', 'Máy chạy chậm, Wi-Fi trục trặc, ổ đĩa đầy, ứng dụng bị lỗi: trợ lý kiểm tra rồi giải thích những gì tìm thấy bằng lời lẽ dễ hiểu.', 1),
+('<h3>It asks before it changes anything</h3>', '<h3>Luôn hỏi trước khi thay đổi</h3>', 1),
+('The assistant can open apps, change settings and find files. A change needs your yes, can be undone and is logged, and the assistant never gets unrestricted administrator rights.', 'Trợ lý có thể mở ứng dụng, đổi cài đặt và tìm tệp. Mọi thay đổi đều cần bạn đồng ý, có thể hoàn tác và được ghi lại; trợ lý không bao giờ có toàn quyền quản trị.', 1),
 
 # ---------------- status
 ('<p class="eyebrow">Status</p>', '<p class="eyebrow">Hiện trạng</p>', 1),
@@ -128,7 +120,7 @@ T = [
 ('<span>Final wallpapers</span>', '<span>Hình nền chính thức</span>', 1),
 ('<span>A Settings app of its own</span>', '<span>Ứng dụng Settings riêng của NozaOS</span>', 1),
 ('<span>Testing on a range of real PCs</span>', '<span>Kiểm thử trên nhiều dòng máy tính thật</span>', 1),
-('<span>Built-in AI: local models, voice commands and other AI control</span>', '<span>AI tích hợp: mô hình cục bộ, lệnh giọng nói và các cách điều khiển bằng AI khác</span>', 1),
+('<span>The AI assistant: chat from the taskbar, PC check-ups and actions that ask first; voice and local models later</span>', '<span>Trợ lý AI: trò chuyện từ thanh tác vụ, kiểm tra máy tính và các thao tác luôn hỏi trước; giọng nói và mô hình cục bộ sẽ có sau</span>', 1),
 
 # ---------------- look
 ('<p class="eyebrow">Look</p>', '<p class="eyebrow">Giao diện</p>', 1),
