@@ -1,0 +1,72 @@
+---
+# Makes the newest build the "stable" one.
+#
+# Every push to main publishes ghcr.io/<owner>/nozaos:latest: the testing
+# channel. This workflow, started by hand, gives that same image the tag
+# "stable" as well. Nothing is rebuilt or signed again: a tag is a second name
+# for the same image, and the signature belongs to the image, not the name.
+#
+# Run it when a build has passed its boot test and has been tried on a real
+# PC. It refuses an image whose signature does not match cosign.pub, and it
+# starts the Installer ISO workflow so that the release has its own ISO.
+name: Promote to stable
+on:
+  workflow_dispatch:
+
+env:
+  IMAGE: "ghcr.io/${{ github.repository_owner }}/nozaos"
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  promote:
+    name: Tag the latest image as stable
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      packages: write
+      actions: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: 'v3.1.5'
+
+      - name: Find the image and check its signature
+        id: image
+        run: |
+          set -euo pipefail
+          digest="$(skopeo inspect --format '{{.Digest}}' "docker://${IMAGE}:latest")"
+          version="$(skopeo inspect --format '{{index .Labels "org.opencontainers.image.version"}}' "docker://${IMAGE}:latest")"
+          echo "Promoting ${IMAGE}@${digest} (${version})"
+          cosign verify --key cosign.pub "${IMAGE}@${digest}" > /dev/null
+          echo "digest=${digest}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Tag it as stable
+        env:
+          DIGEST: ${{ steps.image.outputs.digest }}
+          VERSION: ${{ steps.image.outputs.version }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          skopeo login ghcr.io --username "${{ github.actor }}" --password-stdin <<< "${TOKEN}"
+          skopeo copy --all --preserve-digests "docker://${IMAGE}@${DIGEST}" "docker://${IMAGE}:stable"
+          now="$(skopeo inspect --format '{{.Digest}}' "docker://${IMAGE}:stable")"
+          if [[ "${now}" != "${DIGEST}" ]]; then
+            echo "stable is ${now}, expected ${DIGEST}" >&2
+            exit 1
+          fi
+          echo "### stable is now ${VERSION}" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`${IMAGE}@${DIGEST}\`" >> "$GITHUB_STEP_SUMMARY"
+
+      # A release gets an installer of its own; see installer-iso.yml.
+      - name: Build the installer ISO for this release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run installer-iso.yml --repo "${{ github.repository }}"

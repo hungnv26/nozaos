@@ -100,6 +100,10 @@ All paths are under `system_files/`.
 
 The Store (KDE Discover) installs apps from Flathub, which the build adds as a system-wide source.
 
+## Channels
+
+`ghcr.io/hungnv26/nozaos:latest` is the testing channel: every push to `main` and every daily build lands there. The **Promote to stable** workflow, started by hand, gives the newest build the tag `stable` too, after checking its signature, and starts an ISO build for it. Until the first promotion there is no `stable` tag and installed systems follow `latest`.
+
 ## Signed updates
 
 Every published image is signed with cosign. The image carries the public key (`etc/pki/containers/nozaos.pub`, a copy of `cosign.pub`) and a policy that accepts a NozaOS image only with a valid signature; the build script writes that policy. A system installed from the ISO checks it on every update.

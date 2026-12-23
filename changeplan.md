@@ -158,8 +158,8 @@ Nothing is built. The README and the website present it as planned.
 | --- | --- | --- |
 | 9a | A lasting ISO download | The ISO built on 2026-12-22 leaves GitHub after 14 days (about 2027-01-05). GitHub Releases take at most 2 GB a file and the ISO is 5.9 GB, so it needs storage of its own, with the link and checksum on nozaos.com |
 | 9b | Version numbers and release notes | **Built 2026-12-23, not yet seen:** the system names itself "NozaOS 0.1" (`build_files/version`) instead of "NozaOS 45"; Fedora's number stays only where tools need it. Settings > Update shows it with the build date (seen on the X280, which still says 45 until it updates). Release notes are in `CHANGELOG.md`. The number 0.1 is a first choice; change the file to change it |
-| 9c | `stable` and `testing` channels | One `latest` channel today. A change should sit in `testing` for a while before reaching everyone |
-| 9d | Build the ISO with each release | Started by hand today |
+| 9c | `stable` and `testing` channels | **Built 2026-12-23, not yet run:** `latest` is the testing channel (every build); the "Promote to stable" workflow gives a signed build the tag `stable`. **Left for the user:** the first promotion, because it declares a build fit for everyone. After it, one line in `disk_config/iso.toml` moves new installs from `latest` to `stable` |
+| 9d | Build the ISO with each release | **Built 2026-12-23, not yet run:** promoting a build to stable starts the Installer ISO workflow |
 | 9e | User guide | Writing the USB stick from Windows, installing, first steps, common questions. Keep the website's status in step |
 | 9f | Trademark search for the name and logo | Recommended before more is invested in them |
 | 9g | Changes to defaults for existing accounts | A new taskbar layout reaches only new accounts today |
