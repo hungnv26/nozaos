@@ -91,7 +91,22 @@ monitor "sendkey alt-d"
 sleep 4
 monitor "sendkey alt-d"
 sleep 12
-shot "install-5-summary-ready"
+shot "install-5-summary-account-made"
+
+# Keyboard and Time & Date keep their warning signs, and Begin Installation
+# stays grey, until each has been opened once, even to accept what it shows.
+# The Done button sits at the top left of each sub-screen.
+click 808 462
+sleep 12
+shot "install-5a-keyboard"
+click 52 52
+sleep 10
+click 820 606
+sleep 15
+shot "install-5b-time-and-date"
+click 52 52
+sleep 12
+shot "install-5c-summary-ready"
 
 # Begin Installation, then a screenshot every two minutes.
 click 1838 990
