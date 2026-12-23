@@ -118,7 +118,7 @@ the start menu.
 | --- | --- | --- |
 | 6a | Check the shortcuts Plasma is believed to provide already | **Done 2026-12-23 on the X280:** Win+E, Win+I, Win+D, Win+L, Win+V, Win+Shift+S, PrtSc, Win+arrows, Alt+Tab, Win+. and Ctrl+Alt+Del are all bound |
 | 6b | Check, and set where missing | **Done 2026-12-23:** Win+R and Win+S open the run and search box, Win+Tab shows all windows. The X280's shortcut service confirms the bindings; nobody has pressed the keys yet. Win+X has no counterpart and is left out |
-| 6c | A boot-test check for each shortcut | **Partly done 2026-12-23:** the checks ask the shortcut service what each key runs (seven keys). Pressing the keys in the VM is done only for Ctrl+Shift+Esc |
+| 6c | A boot-test check for each shortcut | **Built 2026-12-23:** the checks ask the shortcut service what each key runs (seven keys), and the boot test now presses Win+R, Win+E, Win+I and Win+Tab for real, with a screenshot of each and a check that Files and Settings opened. Not yet seen in a run |
 
 ## 7. Windows apps and ecosystem
 

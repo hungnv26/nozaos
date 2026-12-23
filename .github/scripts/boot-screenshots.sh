@@ -114,8 +114,34 @@ sleep 1
 shot "light-4-switcher-c"
 sleep 5
 
-# The checks, run in a terminal on the desktop. One of them looks for the
-# Task Manager that Ctrl+Shift+Esc should have opened.
+# The Windows shortcuts, by real key presses. Files and Settings, opened from
+# the menu above, are closed first, so that the windows the checks and the
+# dark screenshots find below are the ones Win+E and Win+I opened.
+monitor "sendkey alt-f4"
+sleep 4
+monitor "sendkey alt-f4"
+sleep 4
+shot "keys-0-empty-desktop"
+monitor "sendkey meta_l-r"
+sleep 6
+shot "keys-1-win-r-run-box"
+monitor "sendkey esc"
+sleep 3
+monitor "sendkey meta_l-e"
+sleep 12
+shot "keys-2-win-e-files"
+monitor "sendkey meta_l-i"
+sleep 12
+shot "keys-3-win-i-settings"
+monitor "sendkey meta_l-tab"
+sleep 5
+shot "keys-4-win-tab-all-windows"
+monitor "sendkey esc"
+sleep 3
+
+# The checks, run in a terminal on the desktop. They look for the Files and
+# Settings windows opened by the keys above, and for the Task Manager that
+# Ctrl+Shift+Esc should open here.
 monitor "sendkey ctrl-shift-esc"
 sleep 10
 launch "terminal"

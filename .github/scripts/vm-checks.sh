@@ -49,6 +49,12 @@ setting_is() { [[ "$(setting "$1" "$2" "$3")" == "$4" ]] || { echo "$1 [$2] $3 i
 has_line() { grep -qxF "$1" "$2" || { echo "no line '$1' in $2"; return 1; }; }
 
 ### Identity and theme
+# First, before any check below starts an app itself: the test has pressed
+# Win+E and Win+I, and closed every other window before that.
+if ((!on_pc)); then
+    check "Win+E has opened Files" pgrep -x dolphin
+    check "Win+I has opened Settings" pgrep -x systemsettings
+fi
 check "The system calls itself NozaOS" has_line 'NAME="NozaOS"' /etc/os-release
 nozaos_version() {
     local version
