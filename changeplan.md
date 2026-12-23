@@ -128,7 +128,7 @@ the start menu.
 | 7b | Games | **Built 2026-12-23:** a "Games" entry in the start menu opens Steam, or offers to get it from the Store. Steam is not preinstalled: it is not free software, so installing it is left to the user. Open: the entry has not been clicked on the X280; no game has been run (2g) |
 | 7c | Mail | **Done 2026-12-23, seen on the X280:** Thunderbird is installed in the background on a new system (336 MB) and opens mail links. Not pinned to the taskbar: a pin for an app that is still downloading shows as a blank icon |
 | 7d | Microsoft 365 and OneDrive | Web apps installed as desktop apps, a OneDrive entry in Files, Edge offered in the Store |
-| 7e | Windows app test list | 20 to 30 popular apps and games checked on every release. Today's test runs one Windows command only |
+| 7e | Windows app test list | **Written 2026-12-23:** `docs/windows-app-tests.md` lists 22 apps and games with how to test each. No row has been run: each needs an installer downloaded onto the test PC, which waits for the user's go-ahead |
 | 7f | A real installer end to end | Double-click a real `setup.exe`, install, find the app in the start menu, see it in Task Manager |
 | 7g | Windows drives | **Partly done 2026-12-23:** on the X280 a small NTFS disk image was opened through the same service Files uses and files were written to it. Still to do with real drives: an NTFS USB drive opened from Files, and a BitLocker drive |
 | 7h | Review the SELinux rule added for Wine | `usr/share/nozaos/selinux/nozaos-wine.cil` is broader than ideal. Narrow it, or drop it once Fedora's policy handles this case |
