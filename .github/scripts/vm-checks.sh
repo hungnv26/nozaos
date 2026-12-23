@@ -706,6 +706,16 @@ if ((!on_pc)); then
     ai set kind=off url= model= share_checkups=no > /dev/null 2>&1
 fi
 
+# KDE's libraries belong together: one upgraded and its neighbour not means
+# programs that cannot load (the Nvidia version's black screen, 2026-12-23).
+kde_libraries_are_one_version() {
+    local versions
+    versions="$(rpm -q --qf '%{VERSION}\n' kf6-kcoreaddons kf6-kconfig kf6-ki18n kf6-kio-core kf6-kio-widgets-libs \
+        kf6-kwidgetsaddons kf6-kxmlgui kf6-kirigami kf6-kcmutils | sort -u)"
+    [[ "$(wc -l <<< "${versions}")" -eq 1 ]] || { echo "versions: ${versions//$'\n'/ }"; return 1; }
+}
+check "KDE's libraries are all at one version" kde_libraries_are_one_version
+
 # The login screen keeps a language file of its own, written at its first
 # start; a program run before it at every start puts the system's language
 # there. Seen here: the program ran at this start and named that language.

@@ -141,5 +141,24 @@
         "has": "python3 git diffutils findutils jq"
       }
     ]
+  },
+  {
+    "id": "2026-12-23-nvidia-black-screen-mixed-libraries",
+    "what": "The Nvidia version, installed from its ISO, showed a black screen with a mouse pointer instead of the login screen.",
+    "cause": "Its base image lags Fedora's updates. Installing NozaOS's packages upgraded KDE's file library to 6.33 and left its core library at 6.31; the login screen's program could not load.",
+    "guards": [
+      {
+        "file": "build_files/build.sh",
+        "has": "dnf5 upgrade -y --exclude='kernel*' --exclude='*nvidia*'"
+      },
+      {
+        "file": "build_files/build.sh",
+        "has": "KDE's libraries are at more than one version"
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"KDE's libraries are all at one version\""
+      }
+    ]
   }
 ]

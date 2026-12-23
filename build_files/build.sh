@@ -54,6 +54,29 @@ PACKAGES=(
 
 dnf5 install -y "${PACKAGES[@]}"
 
+# One level for everything but the kernel and the Nvidia driver.
+#
+# The base image is a few days behind Fedora's updates, the Nvidia one more
+# so. Installing a package then pulls in the newest version of some of the
+# libraries it needs and leaves their neighbours as they were. On
+# 2026-12-23 that gave the Nvidia version KDE's file library at 6.33 beside
+# its core library at 6.31: the login screen's program could not load, and
+# the installed system showed a black screen with a mouse pointer. The
+# kernel and the boot loader stay as the base has them: the Nvidia driver
+# in the base is built for exactly that kernel, and the driver's own parts
+# stay with it.
+dnf5 upgrade -y --exclude='kernel*' --exclude='*nvidia*' --exclude='akmod*' --exclude='kmod-*' \
+    --exclude='grub2*' --exclude='shim*'
+
+# And the build stops if KDE's libraries are still at more than one version.
+kde_versions="$(rpm -q --qf '%{VERSION}\n' kf6-kcoreaddons kf6-kconfig kf6-ki18n kf6-kio-core kf6-kio-widgets-libs \
+    kf6-kwidgetsaddons kf6-kxmlgui kf6-kirigami kf6-kcmutils | sort -u)"
+if [[ "$(wc -l <<< "${kde_versions}")" -ne 1 ]]; then
+    echo "KDE's libraries are at more than one version:" >&2
+    rpm -qa 'kf6-*' | sort >&2
+    exit 1
+fi
+
 # Installed, not running: a model server that nobody asked for would only
 # cost memory.
 systemctl disable ollama.service
