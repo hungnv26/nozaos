@@ -11,7 +11,7 @@ real PC, a Lenovo ThinkPad X280. Keep a backup of anything you cannot lose.
 - A PC with a 64-bit Intel or AMD processor. PCs with an Nvidia graphics card are not
   tested yet.
 - At least 4 GB of memory and 40 GB of disk space; 8 GB of memory is more comfortable.
-- A USB stick of 8 GB or more. Everything on it is erased.
+- A USB stick of 16 GB or more. Everything on it is erased.
 - An internet connection during and after installing.
 
 **Installing erases the disk you install to.** Running NozaOS beside Windows on the same
@@ -19,7 +19,7 @@ disk is not tested.
 
 ## 1. Get the installer
 
-The installer is one file, `nozaos-x86_64.iso` (about 5.9 GB). Download it from
+The installer is one file, `nozaos-x86_64.iso` (about 8.5 GB). Download it from
 [nozaos.com](https://nozaos.com/en/#try). The page shows the file's SHA-256 checksum, and
 a checksum file sits beside the ISO at the same address with `.sha256` added.
 

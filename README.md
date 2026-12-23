@@ -153,7 +153,7 @@ The installer on the ISO is Fedora's (Anaconda). The ISO builder makes it from F
 
 People who only want to install NozaOS should read [docs/user-guide.md](docs/user-guide.md).
 
-Build an installer ISO by running the **Installer ISO** workflow from the Actions tab. The ISO and its checksum are attached to the finished run as the `nozaos-installer-iso` artifact. Write the ISO to a USB stick of 8 GB or more, with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or balenaEtcher, and boot a 64-bit Intel or AMD PC from it. Installing erases the disk you choose.
+Build an installer ISO by running the **Installer ISO** workflow from the Actions tab. The ISO and its checksum are attached to the finished run as the `nozaos-installer-iso` artifact. Write the ISO to a USB stick of 16 GB or more, with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or balenaEtcher, and boot a 64-bit Intel or AMD PC from it. Installing erases the disk you choose.
 
 A machine that already runs a Fedora Atomic or Universal Blue system can switch to NozaOS without reinstalling:
 

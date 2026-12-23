@@ -203,11 +203,12 @@ T = [
 ('<h2>Try the preview.</h2>', '<h2>Dùng thử NozaOS.</h2>', 1),
 ('<span class="tag">Preview installer</span>', '<span class="tag">Bộ cài bản xem trước</span>', 1),
 ('<h3>Install from an ISO</h3>', '<h3>Cài đặt từ tệp ISO</h3>', 1),
-('Download the installer, write it to a USB stick of 8 GB or more, and start a 64-bit Intel or AMD PC from it. The install guide walks through each step. The assistant is newer than this ISO: it arrives with the first update after you install.',
- 'Tải bộ cài về, ghi vào USB có dung lượng từ 8 GB trở lên, rồi khởi động máy tính dùng bộ xử lý Intel hoặc AMD 64-bit từ USB đó. Hướng dẫn cài đặt trình bày từng bước. Trợ lý mới hơn tệp ISO này: trợ lý sẽ có sau lần cập nhật đầu tiên kể từ khi cài đặt.', 1),
+('Download the installer, write it to a USB stick of 16 GB or more, and start a 64-bit Intel or AMD PC from it. The install guide walks through each step.',
+ 'Tải bộ cài về, ghi vào USB có dung lượng từ 16 GB trở lên, rồi khởi động máy tính dùng bộ xử lý Intel hoặc AMD 64-bit từ USB đó. Hướng dẫn cài đặt trình bày từng bước.', 1),
 ('</svg>Download the ISO</a>', '</svg>Tải tệp ISO</a>', 1),
 ('rel="noopener">Read the install guide</a>', 'rel="noopener">Xem hướng dẫn cài đặt (tiếng Anh)</a>', 1),
-('· 5.9 GB · built 22 December 2026</p>', '· 5,9 GB · dựng ngày 22 tháng 12 năm 2026</p>', 1),
+('· 8.5 GB · built 23 December 2026</p>',
+ '· 8,5 GB · dựng ngày 23 tháng 12 năm 2026</p>', 1),
 ('<p class="file">SHA-256 checksum: ', '<p class="file">Mã kiểm tra SHA-256: ', 1),
 
 # ---------------- band
