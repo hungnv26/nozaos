@@ -26,6 +26,8 @@ KCM.SimpleKCM {
     property var running: null
     property var waiting: null
     property var previous: null
+    // "NozaOS 0.1", as the system names itself.
+    property string systemName: "NozaOS"
 
     // What the page is busy with: "", "check", "back".
     property string busy: ""
@@ -34,6 +36,7 @@ KCM.SimpleKCM {
     property bool noteIsError: false
 
     readonly property string statusCommand: "rpm-ostree status --json"
+    readonly property string nameCommand: "sed -n 's/^PRETTY_NAME=//p' /etc/os-release | tr -d '\"'"
     readonly property string checkCommand: "rpm-ostree upgrade 2>&1"
     readonly property string backCommand: "rpm-ostree rollback 2>&1"
     readonly property string restartCommand: "busctl --user call org.kde.LogoutPrompt /LogoutPrompt org.kde.LogoutPrompt promptReboot"
@@ -113,11 +116,13 @@ KCM.SimpleKCM {
     P5Support.DataSource {
         id: commands
         engine: "executable"
-        connectedSources: [page.statusCommand]
+        connectedSources: [page.statusCommand, page.nameCommand]
         onNewData: (source, data) => {
             disconnectSource(source);
             if (source === page.statusCommand)
                 page.readStatus(data.stdout);
+            else if (source === page.nameCommand)
+                page.systemName = data.stdout.trim() || "NozaOS";
             else if (source !== page.restartCommand)
                 page.finished(source, data.stdout, data["exit code"]);
         }
@@ -147,20 +152,20 @@ KCM.SimpleKCM {
                         Layout.fillWidth: true
                         level: 2
                         wrapMode: Text.WordWrap
-                        text: page.waiting !== null ? i18n("Restart to finish updating") : page.busy === "check" ? i18n("Looking for updates…") : i18n("NozaOS")
+                        text: page.waiting !== null ? i18n("Restart to finish updating") : page.busy === "check" ? i18n("Looking for updates…") : page.systemName
                     }
 
                     QQC2.Label {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
-                        text: page.running === null ? "" : i18n("Version in use: %1", page.versionName(page.running))
+                        text: page.running === null ? "" : i18n("In use: %1, built %2", page.systemName, page.versionName(page.running))
                     }
 
                     QQC2.Label {
                         Layout.fillWidth: true
                         visible: page.waiting !== null
                         wrapMode: Text.WordWrap
-                        text: i18n("Ready to start: %1", page.versionName(page.waiting))
+                        text: i18n("Ready to start: the version built %1", page.versionName(page.waiting))
                     }
                 }
 

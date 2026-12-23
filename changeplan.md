@@ -37,7 +37,7 @@ installed system says NozaOS and the installer still says Fedora.
 | Id | What | Notes |
 | --- | --- | --- |
 | 1a | Replace the Fedora logo and blue side panel with the NozaOS logo and colours | **Built 2026-12-23, not yet seen.** `installer/product/` and `add-installer-branding.sh` add the NozaOS look to the ISO; tried on a copy of the ISO (boot records and self-check intact). Still to do: see it in the ISO workflow's screenshot, then on the X280 from a rewritten stick |
-| 1b | Heading reads "NOZAOS 45 INSTALLATION" | 45 is Fedora's number. Drop it or show a NozaOS version (see 9b) |
+| 1b | Heading reads "NOZAOS 45 INSTALLATION" | 45 is Fedora's number. Looked into 2026-12-23: the installer takes it from a file that the product.img route cannot replace, and the ISO builder needs the image's own number to stay 45. One more route is left to try (pointing the installer at a second version file); each try is a 32-minute ISO build |
 | 1c | Tidy the summary screen | Time zone defaults to New York; "Kickstart insufficient" is shown where it only means "no disk chosen yet". **Partly done 2026-12-23:** the language and keyboard questions are switched on in `iso.toml` (the X280 came out with no language at all), not yet seen in a build. The default time zone is still open |
 | 1g | Clock wrong after installing | **Found on the X280 and fixed 2026-12-23.** The installer left time sync off and read the hardware clock as local time, so the clock was 11 hours out. `iso.toml` now switches sync on and sets UTC; fixed by hand on the X280; two checks added. The installer fix is not yet seen in a build |
 | 1d | Check the stick's boot menu and volume name | Checked 2026-12-23: the boot menu already says "Install NozaOS 45". The volume is named `Container-Installer-x86_64`; the installer finds its files by that name in three places, so renaming is left until it matters |
@@ -73,7 +73,7 @@ Wi-Fi, sound or sleep.
 | Id | What | Notes |
 | --- | --- | --- |
 | 2a | Finish the first install on the X280 and write down what happens | **Done 2026-12-23.** Installed and runs. Found: no language set, clock wrong (1g), installer still Fedora's look (1a) |
-| 2b | Hardware checklist on that PC | Graphics and the see-through taskbar with real blur (never seen yet), Wi-Fi, Bluetooth, sound, microphone, camera, touchpad gestures, brightness and volume keys, sleep and wake, battery, external monitor, scaling, USB drives, a printer |
+| 2b | Hardware checklist on that PC | **Partly done 2026-12-23, checked on the X280 from the Mac:** graphics on the Intel chip with the blur effect loaded, Wi-Fi, Bluetooth switched on, speakers and microphone found, camera found, touchpad and TrackPoint found, backlight, battery (84% of its design capacity), 125% scaling, sleep for 30 seconds and wake with Wi-Fi back. No failed services. **Needs a person at the PC:** hearing sound, seeing the camera picture, gestures, brightness and volume keys, an external monitor, a USB drive, a printer |
 | 2c | Run the boot-test checks on the real PC | **Done 2026-12-23.** `vm-checks.sh installed pc`; 37 of 38 pass on the X280, Wine included. The one miss is the Home desktop icon, which is in that PC's Recycle Bin |
 | 2d | Updates on a real install | Receive a signed update, restart into it, then roll back to the previous version at boot |
 | 2e | Secure Boot switched on | Untested |
@@ -157,7 +157,7 @@ Nothing is built. The README and the website present it as planned.
 | Id | What | Notes |
 | --- | --- | --- |
 | 9a | A lasting ISO download | The ISO built on 2026-12-22 leaves GitHub after 14 days (about 2027-01-05). GitHub Releases take at most 2 GB a file and the ISO is 5.9 GB, so it needs storage of its own, with the link and checksum on nozaos.com |
-| 9b | Version numbers and release notes | Images carry dates only |
+| 9b | Version numbers and release notes | **Built 2026-12-23, not yet seen:** the system names itself "NozaOS 0.1" (`build_files/version`) instead of "NozaOS 45"; Fedora's number stays only where tools need it. Settings > Update shows it with the build date (seen on the X280, which still says 45 until it updates). Release notes are in `CHANGELOG.md`. The number 0.1 is a first choice; change the file to change it |
 | 9c | `stable` and `testing` channels | One `latest` channel today. A change should sit in `testing` for a while before reaching everyone |
 | 9d | Build the ISO with each release | Started by hand today |
 | 9e | User guide | Writing the USB stick from Windows, installing, first steps, common questions. Keep the website's status in step |

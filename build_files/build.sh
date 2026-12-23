@@ -38,7 +38,7 @@ cp -avf /pages/. /
 # Rename the system in os-release. ID and ID_LIKE are left as the base image
 # sets them ("fedora-remix" and "fedora") so that tools which pick their
 # behaviour from them (the ISO builder, package tooling) keep working.
-/ctx/branding.sh "$(realpath /usr/lib/os-release)" "${REPO_URL}"
+/ctx/branding.sh "$(realpath /usr/lib/os-release)" "${REPO_URL}" "$(cat /ctx/version)"
 
 ### Default colours
 # Programs read their colours from kdeglobals. Add the NozaOS Light colours to

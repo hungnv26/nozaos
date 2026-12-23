@@ -50,6 +50,13 @@ has_line() { grep -qxF "$1" "$2" || { echo "no line '$1' in $2"; return 1; }; }
 
 ### Identity and theme
 check "The system calls itself NozaOS" has_line 'NAME="NozaOS"' /etc/os-release
+nozaos_version() {
+    local version
+    version="$(sed -n 's/^IMAGE_VERSION=//p' /etc/os-release)"
+    [[ "${version}" =~ ^[0-9]+\.[0-9]+ ]] || { echo "IMAGE_VERSION is '${version}'"; return 1; }
+    grep -qx "PRETTY_NAME=\"NozaOS ${version}\"" /etc/os-release || { grep PRETTY_NAME /etc/os-release; return 1; }
+}
+check "The system carries a NozaOS version, not Fedora's number" nozaos_version
 check "The default theme is NozaOS Light" setting_is kdeglobals KDE LookAndFeelPackage org.nozaos.light.desktop
 check "The icon theme is NozaOS" setting_is kdeglobals Icons Theme NozaOS
 check "Folder icons come from the NozaOS set" test -s /usr/share/icons/NozaOS/places/scalable/folder.svg

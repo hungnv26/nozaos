@@ -26,6 +26,7 @@ None of this is in the image yet. Which models to use, how they are packaged in 
 | `settings_pages/` | The pages NozaOS adds to the Settings app: **NozaOS Update** (version in use, check for updates, restart to finish, go back to the previous version) and **Windows apps** (whether Wine and Bottles are in place, run an installer, default apps). Each page is a QML file plus a few lines of C++ that register it; the only compiled code in the repo |
 | `build_files/build.sh` | Every change made to the base image: files, identity, packages |
 | `build_files/branding.sh` | Rewrites `os-release` so that the system presents itself as NozaOS |
+| `build_files/version` | The NozaOS version people see ("NozaOS 0.1"). Raised by hand; `CHANGELOG.md` says what each version holds |
 | `system_files/` | Files copied to `/` in the image as is (for example `system_files/etc/...`) |
 | `disk_config/iso.toml` | Installer ISO settings |
 | `disk_config/iso-test.toml` | The same, plus the installer's answers, for the ISO that CI installs by itself in a virtual machine. Never boot that ISO on a real computer: it erases the first disk |
