@@ -28,9 +28,11 @@ Rules that apply to every item:
 | 11 | Vietnamese | Asked for on 2026-12-23. All eight steps are in the repo and were seen on the X280: the start menu, Settings, Files, This PC and the assistant in Vietnamese, with Telex typing. The user approved the word list. Open: the installer in Vietnamese, about 45 Settings page names that stay English |
 | 12 | A loop that improves NozaOS | Asked for on 2026-12-23 ("recursive self-improvement"). The parts of all seven stages are in the repo: the assistant's score (first scores on record), notes and feedback on the PC (seen on the X280), the nightly script (run by hand on the X280), the agent's rules and workflow (switched off, never run), problem reports (no address, nothing can be sent), stable and testing (never promoted), past incidents and the loop report. The loop has not turned by itself once; what it waits for is the user's: a key and budget for the agent, a test account that signs in by itself, the privacy page, the first promotion |
 | 13 | Apps and everyday gaps | Asked for on 2026-12-23. All ten items are in the repo. Seen on the X280 or the boot test: the six missing apps, the tidy menu, Win+A and Win+N, "Choose your apps", the Security page, files from a made-up Windows drive, a stand-in cloud drive, a web app's window. Not seen: a real Windows disk, a real cloud sign-in, a Zalo sign-in, a phone linked, a scan, a backup brought back |
+| 15 | The assistant as the centre of NozaOS | Asked for on 2026-12-24. Set up at first start, an ask box on the taskbar, "Ask the assistant" where people get stuck, notices that offer help, and a clean taskbar with one button that shows all apps. Search stays separate. Planned on 2026-12-24, nothing built yet |
 
-Order: **section 14 first** (the user's word, 2026-12-24), in the order 14a to 14g. After
-it, as suggested before: 1 and 2, because a real PC is on the desk now; then 3, 4 and 6
+Order: **section 14 first** (the user's word, 2026-12-24), in the order 14a to 14g. Then,
+suggested and not yet the user's word, section 15, which builds on it. After
+them, as suggested before: 1 and 2, because a real PC is on the desk now; then 3, 4 and 6
 (small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word.
 
 ## 14. How much the assistant may do on its own
@@ -389,6 +391,49 @@ already, and an app's licence may not allow shipping it.
 with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled code.
 13j needs looking into before it can be sized.
 
+## 15. The assistant as the centre of NozaOS
+
+Asked for by the user on 2026-12-24 ("i want the main focal point of the OS is the AI
+assistant"). The ideas were shown as a sketch of four screens the same day and added at
+the user's word, together with their own idea for the taskbar: one button that shows all
+apps, as the Apps button of a Mac's Dock does, so that the taskbar holds only a few icons.
+**Nothing here is built yet.**
+
+**Decided by the user, 2026-12-24:** Search stays its own button. It is not folded into
+the assistant, and it gets no "Ask the assistant" row.
+
+**Rules for this section:**
+
+- The assistant is put forward, not forced: the ask box can be turned back into a button,
+  and the notices of 15e can be switched off, each in one place.
+- Nothing leaves the PC until a service is set up (the rule of section 8 stands). What
+  notices a problem (15e) is the check-ups' own code, not a model.
+- The legal line covers Apple as it covers Microsoft: the all-apps button copies the
+  behaviour only. It has NozaOS's own name and drawing, never Apple's name for theirs or
+  their artwork.
+
+| Id | What | Notes |
+| --- | --- | --- |
+| 15a | **It works from the first minute.** A step at first start: pick a service from the list of Settings > AI, paste a key, done, or "Skip for now" | Today a new install has no model and the assistant can only run check-ups. The key is kept as now. Who pays stays the person (their own key); a NozaOS account with a free allowance would be a business decision and is not planned here |
+| 15b | **A bigger front door.** An "Ask NozaOS…" box on the taskbar in place of the assistant's button: type, press Enter, and the panel opens with the question already asked. A greeting with three things to try at the first sign-in. The assistant key of newer keyboards opens it, as Win+C does | The box takes room: on a 1366-wide screen it must shrink to the button by itself. Three things to try come from what was seen working (dark mode, slow PC, open an app) |
+| 15c | **A clean taskbar and one button for all apps.** The pinned apps (Files, the browser, Settings, Task Manager and the rest) leave the taskbar. A new button next to Search opens every installed app as a grid over the whole screen, with a box to type a name. Left on the taskbar: Start, Search, the ask box, the all-apps button, the apps that are running, the tray and the clock | The taskbar is `layout-templates/org.nozaos.desktop.taskbar`. Plasma has a full-screen app grid to start from. Pinning an app by hand must still work, and a PC already set up keeps what its owner pinned. Open: see below |
+| 15d | **Every dead end leads to it.** "Ask the assistant" on a file's right-click menu, "Help me fix this" on error and crash notifications, "Ask about this page" on NozaOS's own Settings pages, and a line in Tips. The assistant opens already knowing what the person was looking at | It is told the file's name and place, or the page, or the error's text. A file's contents only where the level of section 14 allows reading files |
+| 15e | **It speaks first.** The check-ups run by themselves now and then; when the disk is nearly full, an update has waited long, or an app keeps crashing, a notification offers help ("Take a look", "Not now") and opens the assistant | At most one notice a day, a "Stop these notices" link on each, and a switch in Settings > AI. Nothing is sent to a service until the person presses "Take a look" |
+| 15f | **Checks and words:** a check on a booted system for each of 15a to 15e (the step at first start, the box and what it sends, the taskbar's content, the menu entries, a notice from a made-up full disk), unit tests, Vietnamese texts, the user guide | The boot test's screenshots of the taskbar change with 15b and 15c |
+| 15g | **Seen working** on the X280, each item, in Vietnamese and in English | |
+
+Open, with the default that will be used:
+
+| What | Default |
+| --- | --- |
+| Does the all-apps button replace the Start menu? | **No, both stay.** The Start menu is what a person coming from Windows looks for; the grid is the quick way to every app |
+| What is the all-apps button called? | "All apps" ("Tất cả ứng dụng"), with a grid of dots drawn for NozaOS |
+| Which key opens the grid? | None at first. Win+A is quick settings and Win+S is Search |
+
+Not in this section: voice (8g) and help with what is on the screen (8h), which make the
+assistant larger still but need an online service or a stronger PC; and what the assistant
+is allowed to do, which is section 14.
+
 ## Not planned
 
 - **"NozaOS | Settings" title bars** as drawn in the mockups: apps get a normal title bar with icon and name.
@@ -645,3 +690,8 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
 - **2026-12-24, section 14 is the first priority:** the user asked for it to be moved to
   first place. Its row leads the table at the top, the order says so, and the section
   stands before section 1. Still nothing built.
+- **2026-12-24, section 15 added:** the user wants the assistant to be the main focal
+  point of NozaOS, with Search kept separate (an "Ask the assistant" row in Search was
+  offered and turned down). Four ideas were shown as a sketch and added at their word,
+  with their own: a taskbar of a few icons and one button that shows all apps. Nothing
+  is built yet.
