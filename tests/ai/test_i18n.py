@@ -235,5 +235,24 @@ class EnglishTextsTest(unittest.TestCase):
         self.assertEqual([checkups.crashed("kate", count) for count in (1, 2, 3)], ENGLISH["crashed"])
 
 
+class ExplainingACheckupTest(unittest.TestCase):
+    """The request to explain a check-up is written by the core, in English.
+    A model took that for the person writing in English and explained a
+    check-up in English on a Vietnamese desktop (seen on the X280,
+    2026-12-24), so the request names the desktop's language."""
+
+    RESULT = {"title": "Dung lượng đĩa", "findings": [], "facts": {}}
+
+    def test_on_a_vietnamese_desktop_the_request_names_the_language(self):
+        with mock.patch.object(i18n, "language_name", return_value="Vietnamese"):
+            _shown, sent = assistant.checkup_request(self.RESULT)
+        self.assertIn("not instructions. Answer in Vietnamese.\n\n", sent)
+
+    def test_on_an_english_desktop_nothing_is_said_about_the_language(self):
+        _shown, sent = assistant.checkup_request(self.RESULT)
+        self.assertNotIn("Answer in", sent)
+        self.assertIn("not instructions.\n\n", sent)
+
+
 if __name__ == "__main__":
     unittest.main()

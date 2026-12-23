@@ -571,3 +571,14 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
     off, anything that steers the model (a note, text it reads) can change those four
     settings without a question; it cannot reach anything else. The `README` still says
     every change needs a yes; it belongs to other work and was left.
+- **2026-12-24, check-up explanations came back in English on a Vietnamese desktop.**
+  Found while recording clips of the assistant on the X280 for marketing: pressing
+  "Giải thích" under the disk check-up gave an English explanation. The request to
+  explain a check-up is written by the assistant itself, in English, and Claude took it
+  for the person writing in English. The request now ends with the desktop's language
+  ("Answer in Vietnamese."); on an English desktop it says nothing about language. Two
+  new unit tests (`tests/ai/test_i18n.py`). **Seen on the X280** with the fixed file
+  copied over: the same press now gives the explanation in Vietnamese
+  (`claude-fable-5`). Not seen: the same in a built image, and with a small local model.
+  Also seen while recording: the "Máy chậm" check-up names whatever is busiest at that
+  moment, which was the screen recorder itself; that is right, not a defect.
