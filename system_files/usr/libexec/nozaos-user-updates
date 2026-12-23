@@ -1,0 +1,66 @@
+#!/usr/bin/bash
+# Brings an existing account in line with defaults NozaOS changed after the
+# account was made. Files under /etc/skel only reach new accounts; this
+# covers the others.
+#
+# Run at every login by /etc/xdg/autostart/nozaos-user-updates.desktop. Each
+# step runs once per account (the list of finished steps is kept in
+# ~/.config/nozaos-user-updates) and only changes a setting that still has
+# its old default: what the user has changed is left alone.
+#
+# To add a step: write a function that returns 0 when it is finished, and
+# add a "step" line for it at the bottom with a name of its own.
+
+set -u
+
+config="${XDG_CONFIG_HOME:-${HOME}/.config}"
+data="${XDG_DATA_HOME:-${HOME}/.local/share}"
+finished="${config}/nozaos-user-updates"
+
+mkdir -p "${config}"
+touch "${finished}"
+
+step() {
+    local name="$1" action="$2"
+    grep -qx "${name}" "${finished}" && return 0
+    if "${action}"; then
+        echo "${name}" >> "${finished}"
+    fi
+}
+
+# The This PC icon on the desktop opened the root folder; it now opens the
+# This PC window.
+this_pc_icon() {
+    local icon
+    icon="$(xdg-user-dir DESKTOP)/computer.desktop"
+    [[ -f "${icon}" ]] || return 0
+    sed -i 's|^Exec=dolphin --new-window /$|Exec=nozaos-this-pc|' "${icon}"
+}
+
+# Files listed the read-only system image as a nameless, full drive. Hide it,
+# unless the entry is already in the file, which means the user has chosen.
+hide_system_image_drive() {
+    local places="${data}/user-places.xbel"
+    [[ -f "${places}" ]] || return 0
+    grep -q '<UDI>/org/kde/fstab/overlay/</UDI>' "${places}" && return 0
+    sed -i 's|^</xbel>$| <separator>\n  <info>\n   <metadata owner="http://www.kde.org">\n    <UDI>/org/kde/fstab/overlay/</UDI>\n    <isSystemItem>true</isSystemItem>\n    <IsHidden>true</IsHidden>\n   </metadata>\n  </info>\n </separator>\n</xbel>|' "${places}"
+}
+
+# Win+Tab was a second Alt+Tab; it now shows all open windows. The window
+# manager reads its shortcuts when it starts, so this shows at the next login.
+win_tab_shows_windows() {
+    local file="${config}/kglobalshortcutsrc"
+    local tab=$'\t'
+    [[ -f "${file}" ]] || return 0
+    [[ "$(kreadconfig6 --file "${file}" --group kwin --key Overview)" == "Meta+W,Meta+W,Toggle Overview" ]] || return 0
+    [[ "$(kreadconfig6 --file "${file}" --group kwin --key "Walk Through Windows")" == "Alt+Tab${tab}Meta+Tab,Alt+Tab${tab}Meta+Tab,Walk Through Windows" ]] || return 0
+    kwriteconfig6 --file "${file}" --group kwin --key Overview "Meta+W${tab}Meta+Tab,Meta+W,Toggle Overview"
+    kwriteconfig6 --file "${file}" --group kwin --key "Walk Through Windows" "Alt+Tab,Alt+Tab${tab}Meta+Tab,Walk Through Windows"
+    if [[ "$(kreadconfig6 --file "${file}" --group kwin --key "Walk Through Windows (Reverse)")" == "Alt+Shift+Tab${tab}Meta+Shift+Tab,Alt+Shift+Tab${tab}Meta+Shift+Tab,Walk Through Windows (Reverse)" ]]; then
+        kwriteconfig6 --file "${file}" --group kwin --key "Walk Through Windows (Reverse)" "Alt+Shift+Tab,Alt+Shift+Tab${tab}Meta+Shift+Tab,Walk Through Windows (Reverse)"
+    fi
+}
+
+step 2026-12-this-pc-icon this_pc_icon
+step 2026-12-hide-system-image-drive hide_system_image_drive
+step 2026-12-win-tab win_tab_shows_windows

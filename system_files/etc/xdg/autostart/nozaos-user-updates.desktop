@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NozaOS account updates
+Comment=Applies defaults that NozaOS changed after this account was made
+Exec=/usr/libexec/nozaos-user-updates
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-AutostartScript=true

@@ -140,6 +140,12 @@ fi
 check "The system has a language, with the NozaOS names first" language_is_set
 check "The Files window is titled Files" files_window_title
 check "Task Manager opens on its Apps page, titled Task Manager" task_manager_title
+account_updates_ran() {
+    local count
+    count="$(grep -c . "${HOME}/.config/nozaos-user-updates" 2> /dev/null || true)"
+    [[ "${count:-0}" -ge 3 ]] || { echo "${count:-0} steps recorded in ~/.config/nozaos-user-updates"; return 1; }
+}
+check "The once-per-account updates ran at login" account_updates_ran
 check "This PC opens in a window of its own" this_pc_window
 # The pages NozaOS adds to Settings: listed, and opening without an error.
 settings_page() {

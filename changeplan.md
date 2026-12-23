@@ -162,7 +162,7 @@ Nothing is built. The README and the website present it as planned.
 | 9d | Build the ISO with each release | **Built 2026-12-23, not yet run:** promoting a build to stable starts the Installer ISO workflow |
 | 9e | User guide | Writing the USB stick from Windows, installing, first steps, common questions. Keep the website's status in step |
 | 9f | Trademark search for the name and logo | Recommended before more is invested in them |
-| 9g | Changes to defaults for existing accounts | A new taskbar layout reaches only new accounts today |
+| 9g | Changes to defaults for existing accounts | **Built 2026-12-23, tried on the X280 against a copy of its account's original settings:** a step at login applies changed defaults once per account and skips anything the user has changed. First three steps: the This PC icon, the hidden system-image drive, Win+Tab. Not yet seen at a real login. A changed taskbar layout is not covered yet |
 | 9h | Move to each new Fedora release | The base is pinned to Fedora 45; about every six months |
 
 ## 10. Housekeeping
