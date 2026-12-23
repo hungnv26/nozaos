@@ -148,8 +148,8 @@ T = [
  'alt="Bàn làm việc NozaOS bằng tiếng Việt: menu Bắt đầu đang mở với ô tìm kiếm, các ứng dụng đã ghim như Tệp, Cài đặt, Cửa hàng và Trình quản lý tác vụ, danh sách tệp gần đây, cùng các biểu tượng Thùng rác, Máy tính này và Mẹo dùng NozaOS trên bàn làm việc."', 1),
 ('<figcaption><strong>The start menu in Vietnamese.</strong> The search box, the pinned apps and the desktop icons carry their Vietnamese names.</figcaption>',
  '<figcaption><strong>Menu Bắt đầu bằng tiếng Việt.</strong> Ô tìm kiếm, các ứng dụng đã ghim và biểu tượng trên bàn làm việc đều mang tên tiếng Việt.</figcaption>', 1),
-('<p class="note">Still in English: the names of some Settings pages. The installer has not been checked in Vietnamese yet. The ISO for most PCs on this page was built before the Vietnamese interface, so a PC installed from it gets Vietnamese with its first update; the Nvidia ISO already includes it.</p>',
- '<p class="note">Còn bằng tiếng Anh: tên của một số trang trong Cài đặt. Bộ cài chưa được kiểm tra bằng tiếng Việt. Tệp ISO dành cho hầu hết máy tính trên trang này được dựng trước khi có giao diện tiếng Việt, nên máy cài từ tệp đó sẽ có tiếng Việt sau lần cập nhật đầu tiên; tệp ISO cho Nvidia đã có sẵn tiếng Việt.</p>', 1),
+('<p class="note">Still in English: the names of some Settings pages. The installer has not been checked in Vietnamese yet.</p>',
+ '<p class="note">Còn bằng tiếng Anh: tên của một số trang trong Cài đặt. Bộ cài chưa được kiểm tra bằng tiếng Việt.</p>', 1),
 
 # ---------------- status
 ('<p class="eyebrow">Status</p>', '<p class="eyebrow">Hiện trạng</p>', 1),
