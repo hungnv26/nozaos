@@ -14,6 +14,7 @@ Rules that apply to every item:
 
 | # | Area | Where it stands |
 | --- | --- | --- |
+| 14 | How much the assistant may do on its own | **First priority (the user, 2026-12-24).** Four levels of control in Settings > AI, from asking every time to full control; full control is a choice, a new install stays at level 2. Planned on 2026-12-24, nothing built yet |
 | 1 | Installer | NozaOS logo and colours are in, seen in the ISO workflow's screenshot (2026-12-23). The version in the headings and the clock fix are built and wait for the next ISO. Not yet seen on a real PC from a rewritten stick |
 | 2 | Real PCs | NozaOS is installed on a Lenovo X280 and tested there since 2026-12-23: graphics, Wi-Fi, Bluetooth, sound, camera and sleep checked. An update and a roll-back wait for a restart. A second PC with an Nvidia RTX 3060 Ti is coming (2f): an Nvidia version of the image is being built for it |
 | 3 | Look | Wallpaper is a placeholder; some KDE names still show; one colour decision open |
@@ -28,8 +29,63 @@ Rules that apply to every item:
 | 12 | A loop that improves NozaOS | Asked for on 2026-12-23 ("recursive self-improvement"). The parts of all seven stages are in the repo: the assistant's score (first scores on record), notes and feedback on the PC (seen on the X280), the nightly script (run by hand on the X280), the agent's rules and workflow (switched off, never run), problem reports (no address, nothing can be sent), stable and testing (never promoted), past incidents and the loop report. The loop has not turned by itself once; what it waits for is the user's: a key and budget for the agent, a test account that signs in by itself, the privacy page, the first promotion |
 | 13 | Apps and everyday gaps | Asked for on 2026-12-23. All ten items are in the repo. Seen on the X280 or the boot test: the six missing apps, the tidy menu, Win+A and Win+N, "Choose your apps", the Security page, files from a made-up Windows drive, a stand-in cloud drive, a web app's window. Not seen: a real Windows disk, a real cloud sign-in, a Zalo sign-in, a phone linked, a scan, a backup brought back |
 
-Suggested order: 1 and 2 first, because a real PC is on the desk now; then 3, 4 and 6
+Order: **section 14 first** (the user's word, 2026-12-24), in the order 14a to 14g. After
+it, as suggested before: 1 and 2, because a real PC is on the desk now; then 3, 4 and 6
 (small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word.
+
+## 14. How much the assistant may do on its own
+
+Asked for by the user on 2026-12-24 ("i want NozaOS to go wild, change to the lowest
+level of restrictions but with some place in the setting to change it back to more
+control by human"). The plan was shown the same day. **Decided by the user:** the top
+level is a choice a person makes, not what NozaOS ships with; a new install stays at
+level 2. **Nothing here is built yet.**
+
+**First priority, by the user's word on 2026-12-24:** this section is done before
+anything else in this file, which is why it stands first. It keeps the number 14 so that
+the ids 14a to 14g stay as they were.
+
+One control in Settings > AI replaces the "Ask before changing a setting" switch:
+
+| Level | What the assistant may do | Asks the person |
+| --- | --- | --- |
+| 1. Ask every time | The nine actions of section 8 | Before every change |
+| 2. Balanced (the default; what there is today) | The nine actions | Before downloading updates and before restarting a service |
+| 3. Free hand | The nine actions | Never, and no password for the three services |
+| 4. Full control | Anything the person could do, and administrator work | Never |
+
+**Rules for this section:**
+
+- Going down a level is one click. Going up to level 3 or 4 asks for the person's
+  password once, and the level is kept where the assistant's ordinary actions cannot
+  change it.
+- At every level, everything asked for is in the activity log, and there is a way to
+  stop it and a way back (Undo for settings, the Recycle Bin for files, the previous
+  system version for the system).
+- Even at level 4 three things stay out of reach, kept out by the system and not by
+  looking for words in a command: wiping a disk, changing which updates the PC trusts
+  (the signing key and the container policy), and reading saved passwords and keys.
+- These change rules that are the owner's: section 8 says a model never gets unrestricted
+  administrator rights and that updates and services always ask; `AGENTS.md` rule 8 says
+  the assistant never changes system files, and rule 6 lists `actions.py`, `broker.py`,
+  the helper and the polkit rules. Each item below that touches them says so, and the
+  new wording for `AGENTS.md` is given to the owner, not written into it.
+
+| Id | What | Notes |
+| --- | --- | --- |
+| 14a | **The level control**, in Settings > AI, in the permission code and in `nozaos-ai status` and `set`. Levels 1 to 3 work with the actions there are | Replaces `ask_before_changes` (on becomes level 1, off level 2). The level is stored outside the assistant's own settings file, and raising it goes through the administrator question. Level 3 needs a rule that lets the helper restart the three services without a password while the level says so |
+| 14b | **Level 4, as the person:** run a command, read and write a file, move a file, delete to the Recycle Bin, install and remove an app from the Store, change any setting, restart, shut down, lock | New actions that exist only at level 4. The six-round limit rises to about 30 at this level, with a Stop button in the panel |
+| 14c | **Level 4, as administrator:** a command with administrator rights through the helper, with no password | The largest change to what is the owner's. System files are read-only on NozaOS and a bad system change is undone by going back a version; that is not true of the person's own files |
+| 14d | **The three things that stay out of reach** (see the rules): commands run in a restricted unit that cannot open disks as devices, the signing files or the password stores | To be seen working by trying each from level 4 and seeing it refused by the system |
+| 14e | **Seeing and stopping:** the activity log shows each command and what came back; Stop ends a running job; the panel shows which level is in use | A level-4 job can run for minutes |
+| 14f | **Checks and words:** unit tests for every level, the assistant's score at each level, checks on a booted system (level 2 after install; a change refused at level 1; level 4 not reachable without the password), Vietnamese texts, the user guide, `docs/ai-interface.md` | The score run stays at level 1 so that it keeps counting a change made without asking |
+| 14g | **Seen working:** each level tried on the X280 with the user's model | |
+
+Not in this section: clicking and typing inside other apps (section 8, "Later").
+
+What it costs, said plainly: at level 4 one wrong answer from a model can delete the
+person's own files, and text the model reads (a web page, a file) can steer it. The log,
+the Recycle Bin and the three things kept out of reach soften that; they do not remove it.
 
 ## 1. Installer
 
@@ -333,56 +389,6 @@ already, and an app's licence may not allow shipping it.
 with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled code.
 13j needs looking into before it can be sized.
 
-## 14. How much the assistant may do on its own
-
-Asked for by the user on 2026-12-24 ("i want NozaOS to go wild, change to the lowest
-level of restrictions but with some place in the setting to change it back to more
-control by human"). The plan was shown the same day. **Decided by the user:** the top
-level is a choice a person makes, not what NozaOS ships with; a new install stays at
-level 2. **Nothing here is built yet.**
-
-One control in Settings > AI replaces the "Ask before changing a setting" switch:
-
-| Level | What the assistant may do | Asks the person |
-| --- | --- | --- |
-| 1. Ask every time | The nine actions of section 8 | Before every change |
-| 2. Balanced (the default; what there is today) | The nine actions | Before downloading updates and before restarting a service |
-| 3. Free hand | The nine actions | Never, and no password for the three services |
-| 4. Full control | Anything the person could do, and administrator work | Never |
-
-**Rules for this section:**
-
-- Going down a level is one click. Going up to level 3 or 4 asks for the person's
-  password once, and the level is kept where the assistant's ordinary actions cannot
-  change it.
-- At every level, everything asked for is in the activity log, and there is a way to
-  stop it and a way back (Undo for settings, the Recycle Bin for files, the previous
-  system version for the system).
-- Even at level 4 three things stay out of reach, kept out by the system and not by
-  looking for words in a command: wiping a disk, changing which updates the PC trusts
-  (the signing key and the container policy), and reading saved passwords and keys.
-- These change rules that are the owner's: section 8 says a model never gets unrestricted
-  administrator rights and that updates and services always ask; `AGENTS.md` rule 8 says
-  the assistant never changes system files, and rule 6 lists `actions.py`, `broker.py`,
-  the helper and the polkit rules. Each item below that touches them says so, and the
-  new wording for `AGENTS.md` is given to the owner, not written into it.
-
-| Id | What | Notes |
-| --- | --- | --- |
-| 14a | **The level control**, in Settings > AI, in the permission code and in `nozaos-ai status` and `set`. Levels 1 to 3 work with the actions there are | Replaces `ask_before_changes` (on becomes level 1, off level 2). The level is stored outside the assistant's own settings file, and raising it goes through the administrator question. Level 3 needs a rule that lets the helper restart the three services without a password while the level says so |
-| 14b | **Level 4, as the person:** run a command, read and write a file, move a file, delete to the Recycle Bin, install and remove an app from the Store, change any setting, restart, shut down, lock | New actions that exist only at level 4. The six-round limit rises to about 30 at this level, with a Stop button in the panel |
-| 14c | **Level 4, as administrator:** a command with administrator rights through the helper, with no password | The largest change to what is the owner's. System files are read-only on NozaOS and a bad system change is undone by going back a version; that is not true of the person's own files |
-| 14d | **The three things that stay out of reach** (see the rules): commands run in a restricted unit that cannot open disks as devices, the signing files or the password stores | To be seen working by trying each from level 4 and seeing it refused by the system |
-| 14e | **Seeing and stopping:** the activity log shows each command and what came back; Stop ends a running job; the panel shows which level is in use | A level-4 job can run for minutes |
-| 14f | **Checks and words:** unit tests for every level, the assistant's score at each level, checks on a booted system (level 2 after install; a change refused at level 1; level 4 not reachable without the password), Vietnamese texts, the user guide, `docs/ai-interface.md` | The score run stays at level 1 so that it keeps counting a change made without asking |
-| 14g | **Seen working:** each level tried on the X280 with the user's model | |
-
-Not in this section: clicking and typing inside other apps (section 8, "Later").
-
-What it costs, said plainly: at level 4 one wrong answer from a model can delete the
-person's own files, and text the model reads (a web page, a file) can steer it. The log,
-the Recycle Bin and the three things kept out of reach soften that; they do not remove it.
-
 ## Not planned
 
 - **"NozaOS | Settings" title bars** as drawn in the mockups: apps get a normal title bar with icon and name.
@@ -636,3 +642,6 @@ the Recycle Bin and the three things kept out of reach soften that; they do not 
   restrictions, with a place in Settings to take control back. The plan (four levels,
   from "ask every time" to "full control") was shown and the user chose that full
   control is a choice, not the default. Nothing is built yet.
+- **2026-12-24, section 14 is the first priority:** the user asked for it to be moved to
+  first place. Its row leads the table at the top, the order says so, and the section
+  stands before section 1. Still nothing built.
