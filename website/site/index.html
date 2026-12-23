@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="NozaOS">
 <meta property="og:title" content="NozaOS: Linux tích hợp AI cho người chuyển từ Windows">
-<meta property="og:description" content="Hệ điều hành Linux tích hợp sẵn trợ lý AI: trợ lý kiểm tra máy, giải thích sự cố bằng lời lẽ dễ hiểu và luôn hỏi trước khi thay đổi bất cứ điều gì. Thanh tác vụ và menu Start quen thuộc, chạy chương trình Windows qua Wine. Bản thử nghiệm sớm, mã nguồn mở.">
+<meta property="og:description" content="Hệ điều hành Linux tích hợp sẵn trợ lý AI: trợ lý kiểm tra máy, giải thích sự cố bằng lời lẽ dễ hiểu và luôn hỏi trước những thay đổi lớn. Thanh tác vụ và menu Start quen thuộc, chạy chương trình Windows qua Wine. Bản thử nghiệm sớm, mã nguồn mở.">
 <meta property="og:url" content="https://nozaos.com/">
 <meta property="og:image" content="https://nozaos.com/img/og-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -85,7 +85,7 @@
     <section class="hero wrap">
       <p class="pill"><span class="dot" aria-hidden="true"></span>Bản thử nghiệm sớm &middot; tích hợp sẵn trợ lý AI</p>
       <h1>Linux tích hợp AI cho người chuyển từ Windows.</h1>
-      <p class="lede">NozaOS là hệ điều hành Linux tích hợp sẵn trợ lý AI. Hãy hỏi vì sao máy chạy chậm, nhờ đổi một cài đặt hay tìm một tệp; trợ lý luôn hỏi trước khi thay đổi bất cứ điều gì. Thanh tác vụ, menu Start và phần cài đặt nằm đúng ở nơi người dùng Windows quen tìm, và toàn bộ là mã nguồn mở.</p>
+      <p class="lede">NozaOS là hệ điều hành Linux tích hợp sẵn trợ lý AI. Hãy hỏi vì sao máy chạy chậm, nhờ đổi một cài đặt hay tìm một tệp; thay đổi nhỏ có thể hoàn tác bằng một lần bấm, còn thay đổi lớn thì trợ lý luôn hỏi trước. Thanh tác vụ, menu Start và phần cài đặt nằm đúng ở nơi người dùng Windows quen tìm, và toàn bộ là mã nguồn mở.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#try">Dùng thử NozaOS</a>
         <a class="btn btn-ghost" href="#status">Xem những gì đã có</a>
@@ -164,23 +164,27 @@
       <h2>Trợ lý AI, có sẵn ngay trong máy tính của bạn.</h2>
       <p class="intro">NozaOS đi kèm một trợ lý. Mở trợ lý từ thanh tác vụ và nhờ giúp đỡ bằng lời lẽ của chính bạn: trợ lý kiểm tra xem máy đang gặp vấn đề gì, giải thích dễ hiểu và có thể làm giúp bạn những việc nhỏ.</p>
 
-      <div class="duo">
+      <div class="duo demo" data-demo>
         <figure>
-          <img src="/img/laptop-assistant.webp" width="640" height="806" loading="lazy" decoding="async"
-               alt="Bảng NozaOS Assistant: mục kiểm tra Dung lượng ổ đĩa báo còn trống 200,7 GB trên 233,2 GB và mục kiểm tra Cập nhật, mỗi mục kèm lời giải thích của trợ lý, bên dưới là các nút cho năm mục kiểm tra máy tính và ô để gõ câu hỏi.">
+          <video width="880" height="880" muted playsinline controls preload="metadata"
+                 poster="/img/assistant-dark-mode-vi.webp" src="/video/assistant-dark-mode-vi.mp4"
+                 aria-label="Đoạn ghi màn hình: Trợ lý NozaOS thực hiện ví dụ được chọn bên cạnh."></video>
         </figure>
         <div class="points">
-          <div>
+          <div class="point" data-clip="/video/assistant-dark-mode-vi.mp4" data-poster="/img/assistant-dark-mode-vi.webp">
             <h3>Hỏi bằng lời lẽ của bạn</h3>
             <p>Bấm nút trò chuyện trên thanh tác vụ, hoặc nhấn Win+C, rồi gõ điều bạn muốn biết, chẳng hạn &ldquo;Vì sao Wi-Fi của tôi hay bị rớt?&rdquo;</p>
+            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: &ldquo;bật chế độ tối&rdquo;</button>
           </div>
-          <div>
+          <div class="point" data-clip="/video/assistant-disk-checkup-vi.mp4" data-poster="/img/assistant-disk-checkup-vi.webp">
             <h3>Kiểm tra máy chỉ với một lần bấm</h3>
             <p>Năm mục kiểm tra xem xét máy chạy chậm, Wi-Fi và mạng, dung lượng ổ đĩa, ứng dụng bị lỗi và bản cập nhật, rồi cho bạn biết kết quả bằng lời lẽ dễ hiểu. Các mục này hoạt động ngay cả khi AI đang tắt.</p>
+            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: kiểm tra dung lượng đĩa</button>
           </div>
-          <div>
+          <div class="point" data-clip="/video/assistant-open-app-vi.mp4" data-poster="/img/assistant-open-app-vi.webp">
             <h3>Nhờ trợ lý làm những việc nhỏ</h3>
-            <p>Mở một ứng dụng, chuyển sang giao diện tối, chỉnh âm lượng, tìm một tệp. Trợ lý luôn hỏi trước khi thay đổi bất cứ điều gì, và một nút bấm sẽ hoàn tác thay đổi gần nhất.</p>
+            <p>Mở một ứng dụng, chuyển sang giao diện tối, chỉnh âm lượng, tìm một tệp. Những thay đổi nhỏ như vậy được làm ngay và một nút bấm sẽ hoàn tác thay đổi gần nhất. Với việc lớn hơn, trợ lý luôn hỏi trước.</p>
+            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: &ldquo;mở ứng dụng bảng tính&rdquo;</button>
           </div>
         </div>
       </div>
@@ -219,7 +223,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>
           </div>
           <h3>Không có gì diễn ra sau lưng bạn</h3>
-          <p>Mọi thay đổi đều cần bạn đồng ý, và những việc cần quyền quản trị sẽ hỏi mật khẩu của bạn. Settings &gt; AI liệt kê mọi việc trợ lý đã làm.</p>
+          <p>Thay đổi nhỏ về cài đặt được ghi ngay dưới câu trả lời và có thể hoàn tác; bật một công tắc là trợ lý sẽ hỏi trước cả những thay đổi đó. Việc lớn hơn luôn cần bạn đồng ý, và việc cần quyền quản trị sẽ hỏi mật khẩu của bạn. Settings &gt; AI liệt kê mọi việc trợ lý đã làm.</p>
         </article>
       </div>
 
@@ -283,7 +287,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Wine, để chương trình và bộ cài Windows mở được mà không cần thiết lập</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Store, với kho ứng dụng Flathub</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Ảnh hệ thống có chữ ký, được kiểm tra ở mỗi lần cập nhật</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>NozaOS Assistant: trò chuyện từ thanh tác vụ, năm mục kiểm tra máy tính và các thao tác luôn hỏi trước</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>NozaOS Assistant: trò chuyện từ thanh tác vụ, năm mục kiểm tra máy tính và những việc nhỏ có thể hoàn tác</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Tiếng Việt: bàn làm việc, trợ lý và kiểu gõ Telex</span></li>
           </ul>
         </div>

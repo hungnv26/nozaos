@@ -16,7 +16,7 @@
 <meta property="og:locale:alternate" content="vi_VN">
 <meta property="og:site_name" content="NozaOS">
 <meta property="og:title" content="NozaOS: the AI-native Linux for people coming from Windows">
-<meta property="og:description" content="A Linux desktop with an AI assistant built in: it checks your PC, explains problems in plain words and asks before it changes anything. A familiar taskbar and start menu, and Windows programs through Wine. Early preview, open source.">
+<meta property="og:description" content="A Linux desktop with an AI assistant built in: it checks your PC, explains problems in plain words and asks before any big change. A familiar taskbar and start menu, and Windows programs through Wine. Early preview, open source.">
 <meta property="og:url" content="https://nozaos.com/en/">
 <meta property="og:image" content="https://nozaos.com/img/og-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -84,7 +84,7 @@
     <section class="hero wrap">
       <p class="pill"><span class="dot" aria-hidden="true"></span>Early preview &middot; AI assistant built in</p>
       <h1>The AI-native Linux for people coming from Windows.</h1>
-      <p class="lede">NozaOS is a Linux desktop with an AI assistant built in. Ask it why the PC is slow, to change a setting or to find a file; it asks before it changes anything. The taskbar, start menu and settings sit where a Windows user expects them, and it is all open source.</p>
+      <p class="lede">NozaOS is a Linux desktop with an AI assistant built in. Ask it why the PC is slow, to change a setting or to find a file; small changes can be undone with one click, and it asks before bigger ones. The taskbar, start menu and settings sit where a Windows user expects them, and it is all open source.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#try">Try the preview</a>
         <a class="btn btn-ghost" href="#status">See what works today</a>
@@ -163,23 +163,27 @@
       <h2>An AI assistant, built into your PC.</h2>
       <p class="intro">NozaOS comes with an assistant. Open it from the taskbar and ask for help in your own words: it checks what is wrong with your PC, explains it simply and can do small jobs for you.</p>
 
-      <div class="duo">
+      <div class="duo demo" data-demo>
         <figure>
-          <img src="/img/laptop-assistant.webp" width="640" height="806" loading="lazy" decoding="async"
-               alt="The NozaOS Assistant panel: a Disk space check-up reporting 200.7 GB free of 233.2 GB and an Updates check-up, each followed by the assistant's explanation, with buttons for the five PC check-ups and a box to type a question below.">
+          <video width="880" height="880" muted playsinline controls preload="metadata"
+                 poster="/img/assistant-dark-mode-en.webp" src="/video/assistant-dark-mode-en.mp4"
+                 aria-label="Screen recording: the NozaOS Assistant carries out the example chosen beside it."></video>
         </figure>
         <div class="points">
-          <div>
+          <div class="point" data-clip="/video/assistant-dark-mode-en.mp4" data-poster="/img/assistant-dark-mode-en.webp">
             <h3>Ask in your own words</h3>
             <p>Click the chat button on the taskbar, or press Win+C, and type what you want to know, such as &ldquo;Why does my Wi-Fi keep dropping?&rdquo;</p>
+            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Watch: &ldquo;turn on dark mode&rdquo;</button>
           </div>
-          <div>
+          <div class="point" data-clip="/video/assistant-disk-checkup-en.mp4" data-poster="/img/assistant-disk-checkup-en.webp">
             <h3>Check your PC with one click</h3>
             <p>Five check-ups look at a slow PC, Wi-Fi and network, disk space, crashed apps and updates, then tell you what they found in plain words. They work even with the AI switched off.</p>
+            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Watch: a disk space check-up</button>
           </div>
-          <div>
+          <div class="point" data-clip="/video/assistant-open-app-en.mp4" data-poster="/img/assistant-open-app-en.webp">
             <h3>Let it do small jobs</h3>
-            <p>Open an app, switch to the dark theme, change the volume, find a file. It asks before it changes anything, and one button undoes the last change.</p>
+            <p>Open an app, switch to the dark theme, change the volume, find a file. Small changes like these happen straight away and one button undoes the last one. Before anything bigger, it asks.</p>
+            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Watch: &ldquo;open the spreadsheet app&rdquo;</button>
           </div>
         </div>
       </div>
@@ -218,7 +222,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>
           </div>
           <h3>Nothing happens behind your back</h3>
-          <p>A change needs your yes, and a job that needs administrator rights asks for your password. Settings &gt; AI lists everything the assistant did.</p>
+          <p>A small change to a setting is noted under the answer and can be undone; one switch makes the assistant ask first for those too. Bigger jobs always need your yes, and one that needs administrator rights asks for your password. Settings &gt; AI lists everything the assistant did.</p>
         </article>
       </div>
 
@@ -282,7 +286,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Wine, so Windows programs and installers open without setup</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The Store, with apps from Flathub</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Signed images, checked on every update</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The NozaOS Assistant: chat from the taskbar, five PC check-ups, and actions that ask first</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The NozaOS Assistant: chat from the taskbar, five PC check-ups, and small jobs you can undo</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Vietnamese: the desktop, the assistant and Telex typing</span></li>
           </ul>
         </div>

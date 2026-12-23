@@ -20,4 +20,74 @@
       if (location.hash) this.href = this.getAttribute("href").split("#")[0] + location.hash;
     });
   }
+
+  // The assistant's clips. Each point beside the video has a button that
+  // plays its clip; when a clip ends the next one starts. The video plays
+  // only while it is on screen, and not at all by itself for a reader who
+  // asked for less motion.
+  var demo = document.querySelector("[data-demo]");
+  if (demo) {
+    var video = demo.querySelector("video");
+    var points = demo.querySelectorAll("[data-clip]");
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var current = 0, onScreen = false, stoppedByReader = false, stoppedByPage = false;
+
+    var play = function () {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+    var show = function (n, start) {
+      current = n;
+      for (var k = 0; k < points.length; k++) {
+        points[k].classList.toggle("on", k === n);
+        points[k].querySelector(".watch").setAttribute("aria-pressed", k === n ? "true" : "false");
+      }
+      var clip = points[n].getAttribute("data-clip");
+      if (video.getAttribute("src") !== clip) {
+        video.setAttribute("poster", points[n].getAttribute("data-poster"));
+        video.setAttribute("src", clip);
+      } else if (video.ended) {
+        video.currentTime = 0;
+      }
+      if (start) play();
+    };
+    var choose = function (n) {
+      return function () {
+        stoppedByReader = false;
+        show(n, true);
+        // On a phone the video sits above the points: bring it back into view.
+        var box = video.getBoundingClientRect();
+        if (box.top < 0 || box.bottom > window.innerHeight) {
+          video.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+        }
+      };
+    };
+    for (var n = 0; n < points.length; n++) {
+      var button = points[n].querySelector(".watch");
+      button.hidden = false;
+      button.addEventListener("click", choose(n));
+    }
+    show(0, false);
+
+    video.addEventListener("ended", function () {
+      if (!calm) show((current + 1) % points.length, onScreen);
+    });
+    video.addEventListener("pause", function () {
+      if (!video.ended && !stoppedByPage) stoppedByReader = true;
+      stoppedByPage = false;
+    });
+    video.addEventListener("play", function () { stoppedByReader = false; });
+
+    if (!calm && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[entries.length - 1].isIntersecting;
+        if (onScreen) {
+          if (!stoppedByReader) play();
+        } else if (!video.paused) {
+          stoppedByPage = true;
+          video.pause();
+        }
+      }, { threshold: 0.5 }).observe(video);
+    }
+  }
 })();
