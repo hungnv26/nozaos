@@ -18,6 +18,12 @@ start.writeConfig("global", "Alt+F1")
 
 panel.addWidget("org.kde.milou")
 
+// NozaOS Assistant: its button opens the chat panel, and so does Win+C.
+// Nothing is sent anywhere until a provider is set up in Settings > AI.
+var assistant = panel.addWidget("org.nozaos.assistant")
+assistant.currentConfigGroup = ["Shortcuts"]
+assistant.writeConfig("global", "Meta+C")
+
 var tasks = panel.addWidget("org.kde.plasma.icontasks")
 tasks.currentConfigGroup = ["General"]
 // Take only the room the icons need, so that the spacers can centre them.

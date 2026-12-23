@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.nozaos.AI
+Exec=/usr/bin/nozaos-ai serve
+SystemdService=nozaos-ai.service

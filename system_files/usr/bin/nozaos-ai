@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+"""Starts the NozaOS AI core's command. See `nozaos-ai --help`."""
+import pathlib
+import sys
+
+# /usr/bin/nozaos-ai finds its code in /usr/lib/nozaos-ai; the same relative
+# path works from a copy of the source tree.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "lib" / "nozaos-ai"))
+
+from nozaos_ai.cli import main  # noqa: E402
+
+sys.exit(main())

@@ -34,6 +34,10 @@ cp -avf "/ctx/system_files"/. /
 # The Settings pages compiled in the Containerfile's "pages" stage.
 cp -avf /pages/. /
 
+# The AI core is Python. /usr cannot be written on an installed system, so
+# Python could never keep the compiled form of these files: compile them now.
+python3 -m compileall -q /usr/lib/nozaos-ai
+
 ### Identity
 # Rename the system in os-release. ID and ID_LIKE are left as the base image
 # sets them ("fedora-remix" and "fedora") so that tools which pick their

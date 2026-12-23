@@ -1,0 +1,715 @@
+/*
+    Settings > AI.
+
+    Where the assistant's answers come from (nowhere, an online service, or
+    another computer on the user's own network), what the assistant may do,
+    and what it has done lately.
+
+    The page keeps nothing itself. It reads and changes everything through
+    the AI service on the session bus, which docs/ai-interface.md describes:
+    every argument and every answer there is one string, with JSON inside.
+*/
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+import org.kde.kcmutils as KCM
+import org.kde.plasma.workspace.dbus as DBus
+
+KCM.SimpleKCM {
+    id: page
+
+    // Does the AI service answer? "": not asked yet, "yes", "no".
+    property string service: ""
+    // The settings as the service last gave them.
+    property var saved: ({
+            "kind": "off",
+            "url": "",
+            "model": "",
+            "share_checkups": false,
+            "allow_actions": true,
+            "has_key": false,
+            "configured": false
+        })
+    // The choice on screen, which may not be saved yet: "off", "online", "network".
+    property string kind: "off"
+    // What the page is waiting for: "", "save", "test", "models", "key".
+    property string busy: ""
+    // The outcome of the last button pressed, shown under the buttons.
+    property string note: ""
+    property bool noteIsError: false
+    // How the last test of the saved service went: "", "ok", "failed".
+    property string tested: ""
+    // The same for the "Undo last change" button.
+    property string activityNote: ""
+    property bool activityNoteIsError: false
+    // The newest entries of the service's activity log.
+    property list<var> activity: []
+
+    // The fields that belong to the choice on screen.
+    readonly property ServiceFields fields: kind === "online" ? onlineFields : networkFields
+    // Is what is on screen different from what is saved?
+    readonly property bool changed: kind !== saved.kind || (kind !== "off" && (fields.address.trim() !== saved.url || fields.modelName.trim() !== saved.model || fields.key !== ""))
+
+    // One call to the AI service. "args" is a list of strings. The answer,
+    // read from its JSON, goes to onReply. If the call itself fails, the
+    // error (with a "name" and a "message") goes to onError, or the page
+    // shows that the service is not there.
+    function call(member, args, onReply, onError) {
+        const message = {
+            "service": "org.nozaos.AI",
+            "path": "/org/nozaos/AI",
+            "iface": "org.nozaos.AI1",
+            "member": member,
+            // Each argument says itself that it is a string, so the
+            // signature can stay empty.
+            "arguments": args.map(text => new DBus.string(text)),
+            "signature": ""
+        };
+        DBus.SessionBus.asyncCall(message, reply => {
+            let answer;
+            try {
+                answer = JSON.parse(String(reply.value));
+            } catch (error) {
+                answer = null;
+            }
+            if (answer === null)
+                page.notThere();
+            else
+                onReply(answer);
+        }, reply => {
+            if (onError)
+                onError(reply.error);
+            else
+                page.notThere();
+        });
+    }
+
+    function notThere() {
+        busy = "";
+        service = "no";
+    }
+
+    function load() {
+        call("GetSettings", [], settings => {
+            page.saved = settings;
+            page.show();
+            page.service = "yes";
+            page.loadActivity();
+        });
+    }
+
+    function loadActivity() {
+        call("Activity", ["10"], entries => page.activity = entries);
+    }
+
+    // Puts the saved settings on screen, over whatever was typed.
+    function show() {
+        kind = saved.kind;
+        showKind();
+        if (kind !== "off") {
+            fields.address = saved.url;
+            fields.setModel(saved.model);
+        }
+        onlineFields.key = "";
+        networkFields.key = "";
+        showSwitches();
+    }
+
+    // Radio buttons and switches forget a binding once they are clicked, so
+    // they are set by hand.
+    function showKind() {
+        offChoice.checked = kind === "off";
+        onlineChoice.checked = kind === "online";
+        networkChoice.checked = kind === "network";
+    }
+
+    function showSwitches() {
+        checkupsSwitch.checked = saved.share_checkups;
+        actionsSwitch.checked = saved.allow_actions;
+    }
+
+    function choose(newKind) {
+        kind = newKind;
+        note = "";
+    }
+
+    function failed(message) {
+        busy = "";
+        note = message;
+        noteIsError = true;
+    }
+
+    // Saves what is on screen, then calls then(message).
+    function save(then) {
+        const changes = {
+            "kind": kind
+        };
+        let key = "";
+        if (kind !== "off") {
+            changes.url = fields.address.trim();
+            changes.model = fields.modelName.trim();
+            key = fields.key;
+        }
+        call("SetSettings", [JSON.stringify(changes)], answer => {
+            if (!answer.ok) {
+                page.failed(answer.message);
+                return;
+            }
+            page.saved = answer.settings;
+            page.tested = "";
+            if (key === "") {
+                page.show();
+                then(answer.message);
+                return;
+            }
+            page.call("SetKey", [key], keyAnswer => {
+                if (!keyAnswer.ok) {
+                    page.failed(keyAnswer.message);
+                    return;
+                }
+                // SetKey does not say whether a key is saved now; ask.
+                page.call("GetSettings", [], settings => {
+                    page.saved = settings;
+                    page.show();
+                    then(answer.message);
+                });
+            });
+        });
+    }
+
+    function saveNow() {
+        note = "";
+        busy = "save";
+        save(message => {
+            page.busy = "";
+            page.note = message || i18n("Saved.");
+            page.noteIsError = false;
+        });
+    }
+
+    // Tests what is on screen, so anything not saved yet is saved first.
+    function test() {
+        note = "";
+        busy = "test";
+        const go = () => page.call("Test", [], answer => {
+            page.busy = "";
+            page.tested = answer.ok ? "ok" : "failed";
+            page.note = answer.message;
+            page.noteIsError = !answer.ok;
+        }, error => {
+            // The bus gives up on a call after 25 seconds.
+            if (/NoReply|Timeout|TimedOut/.test(error.name)) {
+                page.tested = "failed";
+                page.failed(i18n("No answer came in time. The model may still be starting: try again in a minute."));
+            } else {
+                page.notThere();
+            }
+        });
+        if (changed)
+            save(go);
+        else
+            go();
+    }
+
+    function findModels() {
+        note = "";
+        busy = "models";
+        const target = fields;
+        const go = () => page.call("Models", [], answer => {
+            page.busy = "";
+            if (!answer.ok) {
+                page.failed(answer.message);
+                return;
+            }
+            target.setModels(answer.models);
+            page.noteIsError = false;
+            page.note = answer.models.length === 0 ? i18n("The service did not list any models. Type the model's name instead.") : i18np("Found one model. Choose it in the Model list.", "Found %1 models. Choose one in the Model list, then press Save.", answer.models.length);
+        });
+        if (changed)
+            save(go);
+        else
+            go();
+    }
+
+    function removeKey() {
+        note = "";
+        busy = "key";
+        call("SetKey", [""], answer => {
+            page.busy = "";
+            page.note = answer.message;
+            page.noteIsError = !answer.ok;
+            // Only "has_key" is new; leave what is being typed alone.
+            page.call("GetSettings", [], settings => page.saved = settings);
+        });
+    }
+
+    // The two switches act at once, without Save.
+    function setOne(name, value) {
+        const changes = {};
+        changes[name] = value;
+        call("SetSettings", [JSON.stringify(changes)], answer => {
+            if (answer.settings)
+                page.saved = answer.settings;
+            page.showSwitches();
+            if (!answer.ok)
+                page.failed(answer.message);
+        });
+    }
+
+    function undo() {
+        activityNote = "";
+        call("Undo", [], answer => {
+            page.activityNote = answer.message;
+            page.activityNoteIsError = !answer.ok;
+            page.loadActivity();
+        });
+    }
+
+    // The log gives the time as seconds since 1970.
+    function timeText(seconds) {
+        const time = new Date(Number(seconds) * 1000);
+        if (isNaN(time.getTime()))
+            return "";
+        if (time.toDateString() === new Date().toDateString())
+            return time.toLocaleTimeString(Qt.locale(), Locale.ShortFormat);
+        return time.toLocaleString(Qt.locale(), Locale.ShortFormat);
+    }
+
+    // "set_setting" with {"name": "theme", "value": "dark"} reads better as
+    // "Change a setting: theme, dark".
+    function actionText(entry) {
+        const names = {
+            "run_checkup": i18n("Run a PC check-up"),
+            "find_files": i18n("Find files"),
+            "get_setting": i18n("Read a setting"),
+            "read_skill": i18n("Read a guide"),
+            "open_app": i18n("Open an app"),
+            "open_settings_page": i18n("Open a Settings page"),
+            "set_setting": i18n("Change a setting"),
+            "install_updates": i18n("Download updates"),
+            "restart_service": i18n("Restart a system service")
+        };
+        const what = names[entry.action] ?? entry.action;
+        const details = Object.values(entry.arguments ?? {}).map(value => String(value)).filter(text => text !== "").join(", ");
+        return details === "" ? what : i18n("%1: %2", what, details);
+    }
+
+    function decisionText(decision) {
+        const names = {
+            "allowed": i18n("Allowed"),
+            "yes": i18n("You said yes"),
+            "no": i18n("You said no"),
+            "refused": i18n("Refused"),
+            "timeout": i18n("Nobody answered"),
+            "undo": i18n("Put back")
+        };
+        return names[decision] ?? decision;
+    }
+
+    Component.onCompleted: load()
+
+    ColumnLayout {
+        spacing: Kirigami.Units.largeSpacing
+
+        // Shown instead of everything else when the service does not answer.
+        Kirigami.PlaceholderMessage {
+            Layout.fillWidth: true
+            Layout.topMargin: Kirigami.Units.gridUnit * 4
+            visible: page.service === "no"
+            icon.name: "dialog-warning"
+            text: i18n("The AI service is not running on this PC.")
+            explanation: i18n("Nothing is sent anywhere. If it is still not running after another try, restart the PC.")
+            helpfulAction: Kirigami.Action {
+                icon.name: "view-refresh"
+                text: i18n("Retry")
+                onTriggered: {
+                    page.service = "";
+                    page.note = "";
+                    page.activityNote = "";
+                    page.tested = "";
+                    page.load();
+                }
+            }
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            visible: page.service === "yes"
+            spacing: Kirigami.Units.largeSpacing
+
+            // 1. How things stand.
+            Kirigami.AbstractCard {
+                Layout.fillWidth: true
+
+                contentItem: RowLayout {
+                    spacing: Kirigami.Units.largeSpacing
+
+                    Kirigami.Icon {
+                        Layout.preferredWidth: Kirigami.Units.iconSizes.large
+                        Layout.preferredHeight: Kirigami.Units.iconSizes.large
+                        source: page.saved.kind === "off" ? "preferences-desktop-feedback" : page.saved.configured && page.tested !== "failed" ? "data-success" : "data-warning"
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: Kirigami.Units.smallSpacing
+
+                        Kirigami.Heading {
+                            Layout.fillWidth: true
+                            level: 2
+                            wrapMode: Text.WordWrap
+                            text: page.saved.kind === "off" ? i18n("The assistant is off") : page.saved.configured ? i18n("Ready: %1 at %2", page.saved.model, page.saved.url) : page.saved.url === "" ? i18n("Not finished: fill in the address") : i18n("Not finished: choose a model")
+                        }
+
+                        QQC2.Label {
+                            Layout.fillWidth: true
+                            wrapMode: Text.WordWrap
+                            opacity: 0.8
+                            text: page.saved.kind === "off" ? i18n("Nothing is sent anywhere. The PC check-ups work without it.") : !page.saved.configured ? i18n("The assistant cannot answer until this is filled in and saved.") : page.tested === "ok" ? i18n("The test got an answer.") : page.tested === "failed" ? i18n("The last test did not get an answer.") : i18n("Press Test to see whether it answers.")
+                        }
+                    }
+                }
+            }
+
+            // 2. Where the answers come from.
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                level: 4
+                wrapMode: Text.WordWrap
+                text: i18n("Where the assistant's answers come from")
+            }
+
+            QQC2.ButtonGroup {
+                id: kinds
+            }
+
+            QQC2.RadioButton {
+                id: offChoice
+                QQC2.ButtonGroup.group: kinds
+                checked: true
+                text: i18n("Off")
+                onToggled: page.choose("off")
+            }
+
+            QQC2.Label {
+                Layout.fillWidth: true
+                Layout.leftMargin: offChoice.indicator.width + offChoice.spacing
+                wrapMode: Text.WordWrap
+                opacity: 0.8
+                text: i18n("There is no assistant, and nothing is sent anywhere.")
+            }
+
+            QQC2.RadioButton {
+                id: onlineChoice
+                QQC2.ButtonGroup.group: kinds
+                text: i18n("An online service")
+                onToggled: page.choose("online")
+            }
+
+            QQC2.Label {
+                Layout.fillWidth: true
+                Layout.leftMargin: offChoice.indicator.width + offChoice.spacing
+                wrapMode: Text.WordWrap
+                opacity: 0.8
+                text: i18n("A service on the internet that you have an account with. It gives you an address, a key and the names of its models.")
+            }
+
+            ServiceFields {
+                id: onlineFields
+                Layout.leftMargin: offChoice.indicator.width + offChoice.spacing
+                visible: page.kind === "online"
+                addressPlaceholder: "https://…/v1"
+            }
+
+            QQC2.RadioButton {
+                id: networkChoice
+                QQC2.ButtonGroup.group: kinds
+                text: i18n("Another computer on my network")
+                onToggled: page.choose("network")
+            }
+
+            QQC2.Label {
+                Layout.fillWidth: true
+                Layout.leftMargin: offChoice.indicator.width + offChoice.spacing
+                wrapMode: Text.WordWrap
+                opacity: 0.8
+                text: i18n("A computer at home or at work that runs a model and shares it with this PC.")
+            }
+
+            ServiceFields {
+                id: networkFields
+                Layout.leftMargin: offChoice.indicator.width + offChoice.spacing
+                visible: page.kind === "network"
+                addressPlaceholder: "192.168.1.20:11434"
+                keyOptional: true
+            }
+
+            // 3. Save and Test.
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.smallSpacing
+                spacing: Kirigami.Units.smallSpacing
+
+                QQC2.Button {
+                    enabled: page.changed && page.busy === ""
+                    icon.name: "document-save"
+                    text: i18n("Save")
+                    onClicked: page.saveNow()
+                }
+
+                QQC2.Button {
+                    enabled: page.kind !== "off" && page.busy === ""
+                    text: i18n("Test")
+                    onClicked: page.test()
+                }
+
+                QQC2.BusyIndicator {
+                    Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+                    Layout.preferredWidth: Kirigami.Units.iconSizes.medium
+                    visible: page.busy !== ""
+                    running: visible
+                }
+
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    visible: page.busy === "test" || page.busy === "models"
+                    wrapMode: Text.WordWrap
+                    opacity: 0.8
+                    text: page.busy === "test" ? i18n("Asking for an answer. This can take a little while.") : i18n("Asking which models there are…")
+                }
+            }
+
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                visible: page.note !== ""
+                type: page.noteIsError ? Kirigami.MessageType.Error : Kirigami.MessageType.Positive
+                text: page.note
+            }
+
+            // 4. Privacy.
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                level: 4
+                text: i18n("Privacy")
+            }
+
+            QQC2.Label {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                text: i18n("What you ask, and what the assistant looks up to answer, is sent to the service you chose above. Nothing is sent while the assistant is off.")
+            }
+
+            SwitchRow {
+                id: checkupsSwitch
+                label: i18n("Let the assistant explain PC check-ups (sends the check-up's findings to the service)")
+                onChosen: page.setOne("share_checkups", checked)
+            }
+
+            SwitchRow {
+                id: actionsSwitch
+                label: i18n("Let the assistant open apps, change settings and find files (it asks before any change)")
+                onChosen: page.setOne("allow_actions", checked)
+            }
+
+            // 5. What the assistant did lately.
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                spacing: Kirigami.Units.largeSpacing
+
+                Kirigami.Heading {
+                    Layout.fillWidth: true
+                    level: 4
+                    text: i18n("Recent activity")
+                }
+
+                QQC2.Button {
+                    enabled: page.activity.some(entry => entry.can_undo)
+                    icon.name: "edit-undo"
+                    text: i18n("Undo last change")
+                    onClicked: page.undo()
+                }
+            }
+
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                visible: page.activityNote !== ""
+                type: page.activityNoteIsError ? Kirigami.MessageType.Error : Kirigami.MessageType.Positive
+                text: page.activityNote
+            }
+
+            Kirigami.AbstractCard {
+                Layout.fillWidth: true
+
+                contentItem: ColumnLayout {
+                    spacing: Kirigami.Units.smallSpacing
+
+                    QQC2.Label {
+                        Layout.fillWidth: true
+                        visible: page.activity.length === 0
+                        wrapMode: Text.WordWrap
+                        opacity: 0.8
+                        text: i18n("Nothing yet. What the assistant does on this PC, and what it was not allowed to do, is listed here.")
+                    }
+
+                    Repeater {
+                        model: page.activity
+
+                        RowLayout {
+                            id: entryRow
+
+                            required property var modelData
+
+                            Layout.fillWidth: true
+                            spacing: Kirigami.Units.largeSpacing
+
+                            QQC2.Label {
+                                Layout.preferredWidth: Kirigami.Units.gridUnit * 7
+                                Layout.alignment: Qt.AlignTop
+                                opacity: 0.8
+                                elide: Text.ElideRight
+                                text: page.timeText(entryRow.modelData.time)
+                            }
+
+                            QQC2.Label {
+                                Layout.fillWidth: true
+                                Layout.alignment: Qt.AlignTop
+                                wrapMode: Text.WordWrap
+                                text: page.actionText(entryRow.modelData)
+                            }
+
+                            QQC2.Label {
+                                Layout.alignment: Qt.AlignTop
+                                opacity: 0.8
+                                text: page.decisionText(entryRow.modelData.decision)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // The address, key and model of one kind of service.
+    component ServiceFields: GridLayout {
+        id: fields
+
+        property string addressPlaceholder
+        // Another computer on the network seldom wants a key.
+        property bool keyOptional: false
+        property alias address: addressField.text
+        // Only what is typed now. The saved key never comes back from the service.
+        property alias key: keyField.text
+        readonly property alias modelName: modelBox.editText
+
+        function setModel(name) {
+            modelBox.currentIndex = modelBox.find(name);
+            modelBox.editText = name;
+        }
+
+        // Fills the list, keeping the name that is in the field, and opens
+        // it so that the names can be seen and one picked.
+        function setModels(names) {
+            const name = modelBox.editText;
+            modelBox.model = names;
+            setModel(name);
+            if (names.length > 0)
+                modelBox.popup.open();
+        }
+
+        Layout.fillWidth: true
+        Layout.maximumWidth: Kirigami.Units.gridUnit * 34
+        columns: 3
+        columnSpacing: Kirigami.Units.smallSpacing
+        rowSpacing: Kirigami.Units.smallSpacing
+
+        QQC2.Label {
+            text: i18n("Address:")
+        }
+
+        QQC2.TextField {
+            id: addressField
+            Layout.fillWidth: true
+            Layout.columnSpan: 2
+            placeholderText: fields.addressPlaceholder
+            inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+            Accessible.name: i18n("Address")
+        }
+
+        QQC2.Label {
+            text: fields.keyOptional ? i18n("Key, if it asks for one:") : i18n("Key:")
+        }
+
+        Kirigami.PasswordField {
+            id: keyField
+            Layout.fillWidth: true
+            Layout.columnSpan: page.saved.has_key ? 1 : 2
+            placeholderText: page.saved.has_key ? i18n("A key is saved") : fields.keyOptional ? i18n("Leave empty if it has none") : i18n("The key the service gave you")
+            Accessible.name: i18n("Key")
+        }
+
+        QQC2.Button {
+            visible: page.saved.has_key
+            enabled: page.busy === ""
+            icon.name: "edit-delete"
+            text: i18n("Remove key")
+            onClicked: page.removeKey()
+        }
+
+        QQC2.Label {
+            text: i18n("Model:")
+        }
+
+        QQC2.ComboBox {
+            id: modelBox
+            Layout.fillWidth: true
+            editable: true
+            model: []
+            Accessible.name: i18n("Model")
+        }
+
+        QQC2.Button {
+            enabled: addressField.text.trim() !== "" && page.busy === ""
+            icon.name: "view-refresh"
+            text: i18n("Find models")
+            onClicked: page.findModels()
+        }
+    }
+
+    // A switch whose text may run over several lines.
+    component SwitchRow: RowLayout {
+        id: row
+
+        property string label
+        property alias checked: toggle.checked
+        signal chosen
+
+        Layout.fillWidth: true
+        spacing: Kirigami.Units.smallSpacing
+
+        QQC2.Switch {
+            id: toggle
+            Layout.alignment: Qt.AlignTop
+            Accessible.name: row.label
+            onToggled: row.chosen()
+        }
+
+        QQC2.Label {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            text: row.label
+
+            TapHandler {
+                onTapped: {
+                    toggle.toggle();
+                    row.chosen();
+                }
+            }
+        }
+    }
+}

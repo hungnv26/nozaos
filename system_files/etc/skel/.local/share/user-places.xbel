@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE xbel>
-<!--
-  The starting point for the sidebar of Files, for new accounts. Files adds
-  its usual folders (Home, Desktop, Documents and so on) to this by itself;
-  this file only hides the entry for "/". On NozaOS the system files are a
-  read-only image, which shows up as a nameless drive that is 100% full. The
-  disk itself is listed under "This PC" by its name.
--->
 <xbel xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks" xmlns:kdepriv="http://www.kde.org/kdepriv" xmlns:mime="http://www.freedesktop.org/standards/shared-mime-info">
  <separator>
   <info>

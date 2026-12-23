@@ -1,0 +1,72 @@
+"""The API key, kept in the desktop's password store (KDE Wallet).
+
+It is reached through the Secret Service interface, the same one browsers
+and mail programs use, so the key is stored encrypted and never in a file
+of NozaOS's own. NOZAOS_AI_KEY in the environment overrides it, for tests.
+"""
+
+import contextlib
+import os
+
+ATTRIBUTES = {"application": "nozaos-ai", "kind": "api-key"}
+LABEL = "NozaOS Assistant: key for the AI service"
+
+
+class KeyStoreError(Exception):
+    """The password store could not be used. The message is for the user."""
+
+
+@contextlib.contextmanager
+def _collection():
+    """The password store's default collection, on a connection of its own
+    that is closed again afterwards."""
+    try:
+        import secretstorage
+        bus = secretstorage.dbus_init()
+    except Exception as error:  # every failure here means "no usable store"
+        raise KeyStoreError(
+            "The password store (KDE Wallet) could not be opened, so the key was not saved."
+        ) from error
+    try:
+        try:
+            collection = secretstorage.get_default_collection(bus)
+            if collection.is_locked():
+                collection.unlock()
+        except Exception as error:
+            raise KeyStoreError(
+                "The password store (KDE Wallet) could not be opened, so the key was not saved."
+            ) from error
+        yield collection
+    finally:
+        bus.close()
+
+
+def get():
+    override = os.environ.get("NOZAOS_AI_KEY")
+    if override is not None:
+        return override
+    try:
+        with _collection() as collection:
+            for item in collection.search_items(ATTRIBUTES):
+                return item.get_secret().decode("utf-8", "replace")
+    except Exception:  # no store, a locked store or no key all mean "no key"
+        return ""
+    return ""
+
+
+def has_key():
+    return bool(get())
+
+
+def set(key):
+    """Stores the key; an empty key removes it."""
+    try:
+        with _collection() as collection:
+            for item in collection.search_items(ATTRIBUTES):
+                item.delete()
+            if key:
+                collection.create_item(LABEL, ATTRIBUTES, key.encode("utf-8"), replace=True)
+    except KeyStoreError:
+        raise
+    except Exception as error:
+        raise KeyStoreError("The password store refused to save the key.") from error

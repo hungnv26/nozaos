@@ -1,0 +1,11 @@
+# The NozaOS AI core. Started the first time the desktop asks for it, and
+# it stops by itself when it has had nothing to do for a while.
+[Unit]
+Description=NozaOS AI core
+Documentation=https://github.com/hungnv26/nozaos/blob/main/docs/ai-interface.md
+
+[Service]
+Type=dbus
+BusName=org.nozaos.AI
+ExecStart=/usr/bin/nozaos-ai serve
+Slice=background.slice

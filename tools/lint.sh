@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Static checks for everything in this repo: scripts, config files, QML, SVG
-# and the generated artwork. Nothing is built and nothing is changed.
+# and the generated artwork, and the unit tests of the AI core. Nothing is
+# built and nothing is changed.
 #
 #     tools/lint.sh
 #
@@ -39,10 +40,19 @@ fi
 
 step "Python"
 export PYTHONPYCACHEPREFIX="${TMPDIR:-/tmp}/nozaos-lint-pycache"
-for file in tools/*.py .github/scripts/*.py; do
+for file in tools/*.py .github/scripts/*.py tests/ai/*.py \
+    system_files/usr/lib/nozaos-ai/nozaos_ai/*.py; do
     [[ -e "${file}" ]] || continue
     python3 -m py_compile "${file}" || bad "${file} does not compile"
 done
+
+step "AI core (unit tests)"
+# Plain unittest, no extra packages. The tests talk to a stand-in model on
+# 127.0.0.1 (tests/ai/standin.py) and keep to temporary folders, so they need
+# no network, no key and no desktop. PYTHONPYCACHEPREFIX, set above, keeps
+# Python from leaving __pycache__ folders in system_files/.
+PYTHONPATH=system_files/usr/lib/nozaos-ai python3 -m unittest discover -s tests/ai -v ||
+    bad "the AI core's unit tests failed"
 
 step "JSON, TOML, XML and SVG are well formed"
 python3 - << 'PY' || bad "a data file does not parse"
@@ -52,7 +62,8 @@ import xml.etree.ElementTree as ET
 bad = 0
 count = 0
 for path in sorted(pathlib.Path(".").rglob("*")):
-    if ".git" in path.parts or path.parts[0].startswith("_build") or not path.is_file() or path.is_symlink():
+    # output/ holds test results and screenshots; it is not part of the repo.
+    if ".git" in path.parts or path.parts[0].startswith("_build") or path.parts[0] == "output" or not path.is_file() or path.is_symlink():
         continue
     try:
         if path.suffix == ".json":

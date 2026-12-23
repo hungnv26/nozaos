@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Description": "The assistant: where its answers come from, and what it may do",
+        "Icon": "preferences-desktop-feedback",
+        "Name": "AI"
+    },
+    "X-KDE-Keywords": "ai,assistant,chat,model,provider,api key,key,ollama,privacy,artificial intelligence",
+    "X-KDE-System-Settings-Parent-Category": "nozaos-ai",
+    "X-KDE-Weight": 10
+}

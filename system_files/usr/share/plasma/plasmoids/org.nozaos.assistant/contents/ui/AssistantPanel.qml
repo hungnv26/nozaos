@@ -1,0 +1,326 @@
+/*
+    What the assistant's panel shows, from top to bottom: the title with
+    "New chat" and the settings button, the conversation, the PC check-ups,
+    and the field to type in.
+
+    While the conversation is empty its place explains what to do next: set
+    the assistant up, try again when the service is not running, or just ask.
+*/
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Layouts
+import Qt.labs.qmlmodels
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.components as PlasmaComponents
+import org.kde.plasma.extras as PlasmaExtras
+
+PlasmaExtras.Representation {
+    id: panel
+
+    // The widget this panel belongs to (main.qml); it holds the conversation.
+    required property var assistant
+
+    readonly property bool ready: assistant.service === "ready"
+    readonly property bool unreachable: assistant.service === "unreachable"
+    readonly property bool empty: assistant.messages.count === 0
+
+    Layout.minimumWidth: Kirigami.Units.gridUnit * 18
+    Layout.minimumHeight: Kirigami.Units.gridUnit * 20
+    Layout.preferredWidth: Kirigami.Units.gridUnit * 26
+    Layout.preferredHeight: Kirigami.Units.gridUnit * 34
+    collapseMarginsHint: true
+
+    function submit() {
+        if (assistant.send(input.text))
+            input.clear();
+    }
+
+    Window.onVisibilityChanged: {
+        if (Window.visibility !== Window.Hidden)
+            assistant.refresh();
+    }
+
+    // The settings may have changed while the user was in another window.
+    Window.onActiveChanged: {
+        if (Window.active) {
+            assistant.refresh();
+            input.forceActiveFocus();
+        }
+    }
+
+    Connections {
+        target: panel.assistant
+
+        function onAdded() {
+            conversation.follow = true;
+            conversation.toEnd();
+        }
+    }
+
+    Kirigami.Action {
+        id: retryAction
+        text: i18n("Retry")
+        icon.name: "view-refresh"
+        onTriggered: panel.assistant.retry()
+    }
+
+    Kirigami.Action {
+        id: settingsAction
+        text: i18n("Open Settings > AI")
+        icon.name: "configure"
+        onTriggered: panel.assistant.openSettings()
+    }
+
+    header: PlasmaExtras.PlasmoidHeading {
+        contentItem: RowLayout {
+            spacing: Kirigami.Units.smallSpacing
+
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                Layout.leftMargin: Kirigami.Units.smallSpacing
+                level: 3
+                text: i18n("NozaOS Assistant")
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+            }
+
+            PlasmaComponents.ToolButton {
+                text: i18n("New chat")
+                icon.name: "list-add"
+                enabled: !panel.empty
+                onClicked: {
+                    panel.assistant.newChat();
+                    input.forceActiveFocus();
+                }
+            }
+
+            PlasmaComponents.ToolButton {
+                text: i18n("Settings")
+                icon.name: "configure"
+                display: PlasmaComponents.AbstractButton.IconOnly
+                onClicked: panel.assistant.openSettings()
+
+                PlasmaComponents.ToolTip.text: text
+                PlasmaComponents.ToolTip.visible: hovered
+                PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+            }
+        }
+    }
+
+    contentItem: ColumnLayout {
+        spacing: 0
+
+        // The service went away in the middle of a conversation.
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            Layout.margins: Kirigami.Units.smallSpacing
+            visible: panel.unreachable && !panel.empty
+            type: Kirigami.MessageType.Error
+            text: i18n("The AI service is not running on this PC.")
+            actions: [retryAction]
+        }
+
+        Item {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+
+            PlasmaComponents.ScrollView {
+                id: scroll
+                anchors.fill: parent
+                PlasmaComponents.ScrollBar.horizontal.policy: PlasmaComponents.ScrollBar.AlwaysOff
+
+                Flickable {
+                    id: conversation
+
+                    // True while the view should stay at the newest line: it
+                    // is, until the user scrolls up to read something older.
+                    property bool follow: true
+                    property bool placing: false
+
+                    function toEnd() {
+                        placing = true;
+                        contentY = Math.max(0, contentHeight - height);
+                        placing = false;
+                    }
+
+                    clip: true
+                    contentWidth: width
+                    contentHeight: lines.height
+                    boundsBehavior: Flickable.StopAtBounds
+
+                    onContentYChanged: {
+                        if (!placing)
+                            follow = contentY >= contentHeight - height - Kirigami.Units.gridUnit;
+                    }
+                    onContentHeightChanged: {
+                        if (follow)
+                            toEnd();
+                    }
+                    onHeightChanged: {
+                        if (follow)
+                            toEnd();
+                    }
+
+                    Column {
+                        id: lines
+
+                        readonly property real lineWidth: width - 2 * padding
+
+                        width: conversation.width
+                        padding: Kirigami.Units.largeSpacing
+                        spacing: Kirigami.Units.largeSpacing
+
+                        Repeater {
+                            model: panel.assistant.messages
+
+                            delegate: DelegateChooser {
+                                role: "kind"
+
+                                DelegateChoice {
+                                    roleValue: "confirm"
+
+                                    ConfirmCard {
+                                        width: lines.lineWidth
+                                        onAnswered: allow => panel.assistant.answer(key, allow)
+                                    }
+                                }
+
+                                DelegateChoice {
+                                    roleValue: "checkup"
+
+                                    CheckupCard {
+                                        width: lines.lineWidth
+                                        canExplain: panel.assistant.configured && panel.ready
+                                        waiting: panel.assistant.answering
+                                        onExplain: panel.assistant.explain(key)
+                                        onConsent: agreed => panel.assistant.consent(key, agreed)
+                                    }
+                                }
+
+                                // "user" and "assistant".
+                                DelegateChoice {
+                                    MessageBubble {
+                                        width: lines.lineWidth
+                                        waitingText: panel.assistant.confirmKey >= 0 ? i18n("Waiting for your answer…") : i18n("Thinking…")
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            PlasmaComponents.BusyIndicator {
+                anchors.centerIn: parent
+                visible: panel.empty && panel.assistant.service === "starting"
+                running: visible
+            }
+
+            PlasmaExtras.PlaceholderMessage {
+                anchors.centerIn: parent
+                width: parent.width - Kirigami.Units.gridUnit * 4
+                visible: panel.empty && panel.assistant.service !== "starting"
+                iconName: panel.unreachable ? "data-warning" : "dialog-messages"
+                text: panel.unreachable ? i18n("The AI service is not running on this PC.")
+                    : panel.assistant.configured ? i18n("How can I help?")
+                    : i18n("The assistant is not set up yet.")
+                explanation: panel.unreachable ? ""
+                    : panel.assistant.configured ? i18n("Ask a question about this PC, or pick a check-up below.")
+                    : i18n("It needs an AI service to answer; the PC check-ups below work without one.")
+                helpfulAction: panel.unreachable ? retryAction : panel.assistant.configured ? null : settingsAction
+            }
+        }
+
+        // The PC check-ups. They need no AI service.
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.margins: Kirigami.Units.largeSpacing
+            Layout.topMargin: Kirigami.Units.smallSpacing
+            visible: panel.assistant.checkups.length > 0
+            spacing: Kirigami.Units.smallSpacing
+
+            PlasmaComponents.Label {
+                Layout.fillWidth: true
+                text: i18n("PC check-ups")
+                textFormat: Text.PlainText
+                font: Kirigami.Theme.smallFont
+                opacity: 0.65
+            }
+
+            Flow {
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.smallSpacing
+
+                Repeater {
+                    model: panel.assistant.checkups
+
+                    Kirigami.Chip {
+                        id: chip
+
+                        required property var modelData
+
+                        text: modelData.title ?? ""
+                        closable: false
+                        checkable: false
+                        enabled: panel.ready && panel.assistant.checking === 0
+                        onClicked: panel.assistant.runCheckup(modelData.name, text)
+
+                        PlasmaComponents.ToolTip.text: modelData.about ?? ""
+                        PlasmaComponents.ToolTip.visible: hovered && (modelData.about ?? "") !== ""
+                        PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    }
+                }
+            }
+        }
+    }
+
+    footer: PlasmaExtras.PlasmoidHeading {
+        position: PlasmaComponents.ToolBar.Footer
+
+        contentItem: RowLayout {
+            spacing: Kirigami.Units.smallSpacing
+
+            PlasmaComponents.ScrollView {
+                Layout.fillWidth: true
+                Layout.maximumHeight: Kirigami.Units.gridUnit * 7
+
+                PlasmaComponents.TextArea {
+                    id: input
+
+                    enabled: panel.ready && panel.assistant.configured
+                    wrapMode: TextEdit.Wrap
+                    placeholderText: panel.assistant.configured || !panel.ready ? i18n("Ask about this PC")
+                        : i18n("Set up the assistant in Settings > AI to ask questions")
+
+                    // Enter sends; Shift+Enter starts a new line.
+                    Keys.onPressed: event => {
+                        const enter = event.key === Qt.Key_Return || event.key === Qt.Key_Enter;
+                        if (enter && !(event.modifiers & Qt.ShiftModifier)) {
+                            event.accepted = true;
+                            panel.submit();
+                        }
+                    }
+                }
+            }
+
+            PlasmaComponents.Button {
+                Layout.alignment: Qt.AlignBottom
+                text: panel.assistant.answering ? i18n("Stop") : i18n("Send")
+                icon.name: panel.assistant.answering ? "media-playback-stop" : "document-send"
+                // "Stop" has nothing to stop until the question has an id.
+                enabled: panel.assistant.answering ? panel.assistant.request !== ""
+                    : input.enabled && input.text.trim() !== ""
+                onClicked: {
+                    if (panel.assistant.answering)
+                        panel.assistant.stop();
+                    else
+                        panel.submit();
+                    input.forceActiveFocus();
+                }
+            }
+        }
+    }
+
+    Component.onCompleted: input.forceActiveFocus()
+}

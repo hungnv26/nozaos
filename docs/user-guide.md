@@ -88,6 +88,34 @@ inside Windows itself do not, and neither do some recent versions of large offic
 design suites. **Games** in the start menu offers Steam, which runs a large part of its
 Windows catalogue.
 
+## NozaOS Assistant
+
+The speech-bubble button on the taskbar, next to search, opens **NozaOS Assistant**. So does
+**Win+C**.
+
+**PC check-ups work at once, with nothing set up.** The buttons at the bottom of the
+panel (Slow PC, Wi-Fi and network, Disk space, Crashed apps, Updates) look at the PC and
+say what they found in plain words. Nothing is sent anywhere.
+
+**To ask questions, the assistant needs an AI service.** NozaOS does not come with one.
+Open **Settings > AI** and choose where the answers come from:
+
+- **An online service:** the address, key and model name the service gives you.
+- **Another computer on my network:** the address of a computer at home or at work that
+  runs AI models (for example `192.168.1.20:11434`), and a model that it has.
+
+**Test** says whether it answers. Until this is done, the assistant is off.
+
+With a service set up, the assistant can answer questions about NozaOS, explain a
+check-up, open apps and Settings pages, find files by name, and change a few settings
+(light or dark theme, Night Light, volume). **It asks before it changes anything**, and
+the question shows exactly what will happen. Restarting a system service also asks for
+your password. **Settings > AI** lists what it did and has **Undo last change**.
+
+What is sent to the service you chose: what you type, and what the assistant looks up to
+answer it. A check-up's findings are sent only after you have seen them and agreed. The
+two switches in **Settings > AI** turn off explaining check-ups and turn off actions.
+
 ## Updates
 
 NozaOS looks for updates every day and downloads them in the background. An update

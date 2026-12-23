@@ -41,9 +41,28 @@ this_pc_icon() {
 # unless the entry is already in the file, which means the user has chosen.
 hide_system_image_drive() {
     local places="${data}/user-places.xbel"
-    [[ -f "${places}" ]] || return 0
+    # No sidebar file yet: start from the one new accounts get, which has the
+    # entry. Files adds its usual folders to it by itself.
+    if [[ ! -f "${places}" ]]; then
+        mkdir -p "${data}"
+        cp /etc/skel/.local/share/user-places.xbel "${places}"
+        return
+    fi
     grep -q '<UDI>/org/kde/fstab/overlay/</UDI>' "${places}" && return 0
     sed -i 's|^</xbel>$| <separator>\n  <info>\n   <metadata owner="http://www.kde.org">\n    <UDI>/org/kde/fstab/overlay/</UDI>\n    <isSystemItem>true</isSystemItem>\n    <IsHidden>true</IsHidden>\n   </metadata>\n  </info>\n </separator>\n</xbel>|' "${places}"
+}
+
+# Until 2026-12-23 the sidebar file for new accounts began with a comment.
+# KDE's bookmark code then writes a second "<?xml" line after the comment,
+# which no XML reader accepts, so from then on every program fell back to
+# the default sidebar and nothing changed in it was kept. Such a file is
+# replaced by the one new accounts get now. (That file must never have
+# anything but the DOCTYPE line between its first line and <xbel>.)
+repair_files_sidebar() {
+    local places="${data}/user-places.xbel"
+    [[ -f "${places}" ]] || return 0
+    (($(grep -c '<?xml' "${places}") > 1)) || return 0
+    cp /etc/skel/.local/share/user-places.xbel "${places}"
 }
 
 # Win+Tab was a second Alt+Tab; it now shows all open windows. The window
@@ -94,7 +113,41 @@ clock_text_size() {
     return 1
 }
 
+# Accounts made before NozaOS had the assistant get its button on the
+# taskbar, after the search button, where a new account has it, with Win+C
+# to open it. A taskbar
+# that no longer holds the NozaOS start menu is somebody's own and is left
+# alone.
+assistant_on_taskbar() {
+    local script answer tries=0
+    script='
+        var seen = 0, added = 0
+        panels().forEach(function (panel) {
+            if (panel.widgets("org.nozaos.startmenu").length == 0) return
+            seen++
+            if (panel.widgets("org.nozaos.assistant").length > 0) return
+            var before = panel.widgets("org.kde.milou").concat(panel.widgets("org.nozaos.startmenu"))[0]
+            var button = panel.addWidget("org.nozaos.assistant")
+            button.index = before.index + 1
+            button.currentConfigGroup = ["Shortcuts"]
+            button.writeConfig("global", "Meta+C")
+            button.reloadConfig()
+            added++
+        })
+        print("taskbars " + seen + " added " + added)
+    '
+    while ((tries++ < 6)); do
+        answer="$(busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell \
+            org.kde.PlasmaShell evaluateScript s "${script}" 2> /dev/null)"
+        [[ "${answer}" == *"taskbars "* ]] && return 0
+        sleep 5
+    done
+    return 1
+}
+
 step 2026-12-this-pc-icon this_pc_icon
 step 2026-12-hide-system-image-drive hide_system_image_drive
 step 2026-12-win-tab win_tab_shows_windows
 step 2026-12-clock-text-size clock_text_size
+step 2026-12-repair-files-sidebar repair_files_sidebar
+step 2026-12-assistant-on-taskbar assistant_on_taskbar

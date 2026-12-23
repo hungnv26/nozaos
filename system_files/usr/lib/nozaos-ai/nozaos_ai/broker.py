@@ -1,0 +1,127 @@
+"""The permission broker: every action the model asks for goes through here.
+
+The rules it keeps:
+  - Only actions in actions.ACTIONS exist. Any other name is refused.
+  - Arguments are checked against the action's schema before anything runs.
+  - A change or an administrator action runs only after the user said yes
+    to a question worded by NozaOS's own code, never by the model.
+  - Everything asked for, allowed or not, is written to the activity log.
+
+A model never gets a shell, a file to write, or administrator rights.
+"""
+
+from . import actions
+from .actions import ActionError
+
+
+def check_arguments(schema, arguments):
+    """Returns a problem in words, or "" when the arguments fit the schema."""
+    if not isinstance(arguments, dict):
+        return "The arguments have to be a set of named values."
+    properties = schema.get("properties", {})
+    for name in arguments:
+        if name not in properties:
+            return f"There is no argument called {name}."
+    for name in schema.get("required", []):
+        if name not in arguments:
+            return f"The argument {name} is missing."
+    for name, value in arguments.items():
+        if not isinstance(value, str):
+            # Models often send numbers as numbers; accept those as text.
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                arguments[name] = str(value)
+                value = arguments[name]
+            else:
+                return f"The argument {name} has to be text."
+        if len(value) > 300:
+            return f"The argument {name} is too long."
+        choices = properties[name].get("enum")
+        if choices and value not in choices:
+            return f"{name} has to be one of: {', '.join(choices)}."
+    return ""
+
+
+class Broker:
+    def __init__(self, history, ask):
+        """ask(title, detail, kind) puts a question to the user and returns
+        "yes", "no" or "timeout"."""
+        self.history = history
+        self.ask = ask
+
+    def offered(self, settings):
+        """Names of the actions a model may ask for under these settings."""
+        if not settings.get("allow_actions", True):
+            return []
+        return [name for name, action in actions.ACTIONS.items()
+                if not action["needs"] or settings.get(action["needs"])]
+
+    def tools(self, settings):
+        """The offered actions, in the form the chat interface wants."""
+        return [
+            {"type": "function", "function": {
+                "name": name,
+                "description": actions.ACTIONS[name]["description"],
+                "parameters": actions.ACTIONS[name]["parameters"],
+            }}
+            for name in self.offered(settings)
+        ]
+
+    def execute(self, name, arguments, settings, on_note=None):
+        """Runs one action if it is allowed. Returns text for the model."""
+        if name not in actions.ACTIONS or name not in self.offered(settings):
+            self.history.log(str(name)[:80], _loggable(arguments), "unknown", "refused", "not on the list of actions")
+            return "Refused: that is not something the assistant can do."
+        action = actions.ACTIONS[name]
+        problem = check_arguments(action["parameters"], arguments)
+        if problem:
+            self.history.log(name, _loggable(arguments), action["kind"], "refused", problem)
+            return "Refused: " + problem
+
+        decision = "allowed"
+        if action["kind"] in ("change", "admin"):
+            try:
+                title, detail = action["ask"](arguments)
+            except ActionError as error:
+                self.history.log(name, arguments, action["kind"], "refused", str(error))
+                return "Refused: " + str(error)
+            decision = self.ask(title, detail, action["kind"])
+            if decision != "yes":
+                self.history.log(name, arguments, action["kind"], decision, "not done")
+                return "The user did not allow this. Do not ask again; tell them how to do it themselves if that helps."
+
+        try:
+            result, undo = action["run"](arguments)
+        except ActionError as error:
+            self.history.log(name, arguments, action["kind"], decision, "failed: " + str(error))
+            return "It did not work: " + str(error)
+        self.history.log(name, arguments, action["kind"], decision, result, undo)
+        if on_note and action["kind"] != "read":
+            on_note(result)
+        elif on_note and name in ("open_app", "open_settings_page"):
+            on_note(result)
+        return result
+
+    def undo(self):
+        """Puts back the last change that can be put back."""
+        entry = self.history.last_undo()
+        if not entry:
+            return False, "There is nothing to undo."
+        step = entry["undo"]
+        action = actions.ACTIONS.get(step.get("action"))
+        if not action or check_arguments(action["parameters"], step.get("arguments")):
+            self.history.clear_undo(entry["id"])
+            return False, "That change can no longer be undone."
+        try:
+            result, _ = action["run"](step["arguments"])
+        except ActionError as error:
+            return False, "It could not be undone: " + str(error)
+        self.history.clear_undo(entry["id"])
+        self.history.log(step["action"], step["arguments"], action["kind"], "undo", result)
+        return True, "Undone: " + result
+
+
+def _loggable(arguments):
+    """Arguments of a refused request, cut down so the log stays small."""
+    if not isinstance(arguments, dict):
+        return {"value": str(arguments)[:200]}
+    return {str(name)[:40]: str(value)[:200] for name, value in list(arguments.items())[:8]}

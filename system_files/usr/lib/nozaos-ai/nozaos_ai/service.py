@@ -1,0 +1,149 @@
+"""The AI core as a per-user D-Bus service: org.nozaos.AI.
+
+Every method takes and returns strings; structured values are JSON text.
+Each call runs on its own thread, so one slow call (a model that takes a
+while) never holds up another. The service starts on first use and stops
+by itself after a quarter of an hour with nothing to do.
+"""
+
+import json
+import threading
+import time
+
+import dbus
+import dbus.mainloop.glib
+import dbus.service
+from gi.repository import GLib
+
+from .core import Core
+
+BUS_NAME = "org.nozaos.AI"
+OBJECT_PATH = "/org/nozaos/AI"
+INTERFACE = "org.nozaos.AI1"
+IDLE_SECONDS = 900
+
+
+def method(arguments=""):
+    return dbus.service.method(INTERFACE, in_signature=arguments, out_signature="s", async_callbacks=("reply", "error"))
+
+
+def _json(text, fallback):
+    try:
+        return json.loads(text)
+    except ValueError:
+        return fallback
+
+
+class Service(dbus.service.Object):
+    def __init__(self, bus, loop):
+        super().__init__(bus, OBJECT_PATH)
+        self.core = Core()
+        self.loop = loop
+        self.last_used = time.monotonic()
+        GLib.timeout_add_seconds(60, self._stop_when_idle)
+
+    def _stop_when_idle(self):
+        if not self.core.busy() and time.monotonic() - self.last_used > IDLE_SECONDS:
+            self.loop.quit()
+            return False
+        return True
+
+    def _later(self, work, reply, plain=False):
+        """Runs work() off the main loop and sends its result back."""
+        self.last_used = time.monotonic()
+
+        def run():
+            try:
+                result = work()
+            except Exception as error:  # the caller must always get an answer
+                result = {"ok": False, "error": f"{type(error).__name__}: {error}",
+                          "message": "Something went wrong inside the assistant."}
+            text = result if plain and isinstance(result, str) else json.dumps(result)
+            GLib.idle_add(lambda: reply(text) and False)
+
+        threading.Thread(target=run, daemon=True).start()
+
+    # -- settings ---------------------------------------------------------
+    @method()
+    def GetSettings(self, reply, error):
+        self._later(self.core.get_settings, reply)
+
+    @method("s")
+    def SetSettings(self, changes, reply, error):
+        self._later(lambda: self.core.set_settings(_json(str(changes), None)), reply)
+
+    @method("s")
+    def SetKey(self, key, reply, error):
+        self._later(lambda: self.core.set_key(str(key)), reply)
+
+    @method()
+    def Test(self, reply, error):
+        self._later(self.core.test, reply)
+
+    @method()
+    def Models(self, reply, error):
+        self._later(self.core.models, reply)
+
+    # -- conversations ------------------------------------------------------
+    @method()
+    def NewConversation(self, reply, error):
+        self._later(self.core.new_conversation, reply, plain=True)
+
+    @method("ss")
+    def Ask(self, conversation, text, reply, error):
+        self._later(lambda: self.core.ask(str(conversation), str(text)), reply)
+
+    @method("s")
+    def Poll(self, request, reply, error):
+        self._later(lambda: self.core.poll(str(request)), reply)
+
+    @method("s")
+    def Cancel(self, request, reply, error):
+        self._later(lambda: self.core.cancel(str(request)), reply)
+
+    @method("ss")
+    def Answer(self, request, choice, reply, error):
+        self._later(lambda: self.core.answer(str(request), str(choice)), reply)
+
+    @method("s")
+    def Messages(self, conversation, reply, error):
+        self._later(lambda: self.core.messages(str(conversation)), reply)
+
+    @method()
+    def ClearHistory(self, reply, error):
+        self._later(self.core.clear_history, reply)
+
+    # -- check-ups ----------------------------------------------------------
+    @method()
+    def Checkups(self, reply, error):
+        self._later(self.core.checkups, reply)
+
+    @method("s")
+    def RunCheckup(self, name, reply, error):
+        self._later(lambda: self.core.run_checkup(str(name)), reply)
+
+    @method("ss")
+    def ExplainCheckup(self, conversation, name, reply, error):
+        self._later(lambda: self.core.explain_checkup(str(conversation), str(name)), reply)
+
+    # -- actions ------------------------------------------------------------
+    @method("s")
+    def Activity(self, limit, reply, error):
+        self._later(lambda: self.core.activity(int(str(limit)) if str(limit).isdigit() else 50), reply)
+
+    @method()
+    def Undo(self, reply, error):
+        self._later(self.core.undo, reply)
+
+
+def serve():
+    dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
+    bus = dbus.SessionBus()
+    reply = bus.request_name(BUS_NAME, dbus.bus.NAME_FLAG_DO_NOT_QUEUE)
+    if reply != dbus.bus.REQUEST_NAME_REPLY_PRIMARY_OWNER:
+        print("The AI service is already running.")
+        return 0
+    loop = GLib.MainLoop()
+    Service(bus, loop)
+    loop.run()
+    return 0

@@ -128,8 +128,14 @@ window_titled() {
     busctl --user --json=short call org.kde.KWin /WindowsRunner org.kde.krunner1 Match s "$1" 2>&1 | grep -qF "$1" || { echo "no window titled '$1'"; return 1; }
 }
 files_window_title() {
+    local tries=0
     dolphin "${HOME}" > /dev/null 2>&1 &
-    sleep 8
+    # A system just installed is still busy with its first start, so allow
+    # the window half a minute.
+    while ((tries++ < 6)); do
+        sleep 5
+        window_titled "Home — Files" > /dev/null && return 0
+    done
     window_titled "Home — Files"
 }
 task_manager_title() {
@@ -164,6 +170,16 @@ account_updates_ran() {
 }
 check "The once-per-account updates ran at login" account_updates_ran
 check "This PC opens in a window of its own" this_pc_window
+# The sidebar file has to stay one that XML readers accept (KDE once wrote a
+# second "<?xml" line into it), and keep the entry that hides the read-only
+# system image, which would otherwise show as a nameless drive that is full.
+files_sidebar_is_sound() {
+    local places="${HOME}/.local/share/user-places.xbel"
+    python3 -c 'import sys, xml.dom.minidom; xml.dom.minidom.parse(sys.argv[1])' "${places}" || return 1
+    grep -q -A2 '<UDI>/org/kde/fstab/overlay/</UDI>' "${places}" || { echo "no entry for the system image in ${places}"; return 1; }
+    grep -A2 '<UDI>/org/kde/fstab/overlay/</UDI>' "${places}" | grep -q '<IsHidden>true</IsHidden>' || { echo "the system image is not hidden"; return 1; }
+}
+check "The Files sidebar file is sound and hides the system image" files_sidebar_is_sound
 # The pages NozaOS adds to Settings: listed, and opening without an error.
 settings_page() {
     local page="$1" title="$2"
@@ -295,6 +311,120 @@ check "The update policy requires a signature on NozaOS images" policy_names_key
 check "The published image's signature is accepted" signature_accepted
 check "The image is refused when checked against another key" wrong_key_refused
 
+### Built-in AI (change plan 8)
+# Runs last among the checks, because one of them switches the theme and back.
+ai() { nozaos-ai "$@" < /dev/null; }
+theme_is() { setting_is kdeglobals KDE LookAndFeelPackage "org.nozaos.$1.desktop"; }
+latest_action() { nozaos-ai activity | head -n 1; }
+ai_service_answers() {
+    busctl --user --timeout=30 call org.nozaos.AI /org/nozaos/AI org.nozaos.AI1 GetSettings | grep -q 'share_checkups'
+}
+ai_checkups_run() {
+    local name
+    for name in slow_pc wifi disk crashes updates; do
+        ai checkup "${name}" > "${WORK}/checkup.txt" 2>&1
+        grep -q -E '^  (OK|Note|Problem): ' "${WORK}/checkup.txt" || { echo "check-up ${name}:"; cat "${WORK}/checkup.txt"; return 1; }
+    done
+}
+ai_skills() { [[ "$(ai skills | grep -c '^nozaos-')" -eq 4 ]] || { ai skills; return 1; }; }
+# The helper that runs with administrator rights: only its own short list,
+# and the password dialog every time.
+ai_helper_is_strict() {
+    local status=0
+    /usr/libexec/nozaos-ai-helper restart-service sshd > /dev/null 2>&1 || status=$?
+    [[ ${status} -eq 2 ]] || { echo "the helper answered ${status} to a service outside its list"; return 1; }
+    pkaction --action-id org.nozaos.ai.helper --verbose | grep -q -E 'implicit active: +auth_admin$' || {
+        pkaction --action-id org.nozaos.ai.helper --verbose
+        return 1
+    }
+}
+assistant_on_taskbar() {
+    busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s '
+        panels().forEach(function (panel) {
+            panel.widgets("org.nozaos.assistant").forEach(function (widget) { print("assistant is there") })
+        })' | grep -q 'assistant is there'
+}
+assistant_loads_cleanly() {
+    ! journalctl --user -b --no-pager | grep -E 'org\.nozaos\.assistant.*(Error|is not a type|Cannot assign|ReferenceError|TypeError)'
+}
+check "The AI service answers on first use" ai_service_answers
+check "The five PC check-ups give findings with no model" ai_checkups_run
+check "The assistant finds its four skills" ai_skills
+check "The administrator helper refuses what is not on its list" ai_helper_is_strict
+check "Settings has the AI page" settings_page kcm_nozaos_ai "AI"
+check "The taskbar holds the assistant" assistant_on_taskbar
+# Win+C (0x10000000 + "C") belongs to the assistant's button, whatever number
+# the desktop gave that button.
+win_c_opens_assistant() {
+    local answer
+    answer="$(busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel action i "$((0x10000043))" 2>&1)"
+    [[ "${answer}" == *'"plasmashell"'*'"activate widget '* ]] || { echo "the key runs: ${answer}"; return 1; }
+    grep -q -E '^activate widget [0-9]+=Meta\+C,.*NozaOS Assistant' "${HOME}/.config/kglobalshortcutsrc" || {
+        grep 'activate widget' "${HOME}/.config/kglobalshortcutsrc"
+        return 1
+    }
+}
+check "Win+C opens the assistant" win_c_opens_assistant
+check "The assistant loads without QML errors" assistant_loads_cleanly
+
+# With a model. The CI machine's helper plays one (tests/ai/standin.py), so
+# this needs no provider and no graphics card. Left out on a real PC, whose
+# owner may have set up a provider of their own.
+if ((!on_pc)); then
+    ai_off_until_set_up() {
+        ai status | grep -q 'The assistant is off' || { ai status; return 1; }
+        if ai ask "hello" > "${WORK}/ai-off.txt" 2>&1; then
+            echo "a question was answered with nothing set up:"
+            cat "${WORK}/ai-off.txt"
+            return 1
+        fi
+        grep -q 'not set up yet' "${WORK}/ai-off.txt"
+    }
+    ai_connects() { ai set kind=network "url=${HOST}/v1" model=stand-in && ai test; }
+    ai_answers() {
+        local answer
+        answer="$(ai ask "hello")"
+        [[ "${answer}" == "Hello from the stand-in model." ]] || { echo "answered: ${answer}"; return 1; }
+    }
+    ai_findings_need_consent() {
+        if ai explain disk > "${WORK}/ai-explain.txt" 2>&1; then
+            echo "check-up findings were sent without the user's agreement"
+            return 1
+        fi
+        grep -q 'switched off' "${WORK}/ai-explain.txt"
+    }
+    # The stand-in asks for the dark theme whenever it is told "dark theme".
+    ai_no_means_no() {
+        echo n | nozaos-ai ask "switch to the dark theme" > "${WORK}/ai-no.txt" 2>&1
+        sleep 2
+        theme_is light || return 1
+        latest_action | grep -q -E ' no +set_setting ' || { latest_action; return 1; }
+    }
+    # ... and for an action that does not exist when told "forbidden".
+    ai_refuses_unlisted_action() {
+        ai ask "do the forbidden thing" > "${WORK}/ai-forbidden.txt" 2>&1
+        latest_action | grep -q -E ' refused +delete_everything ' || { latest_action; cat "${WORK}/ai-forbidden.txt"; return 1; }
+    }
+    ai_yes_then_undo() {
+        echo y | nozaos-ai ask "switch to the dark theme" > "${WORK}/ai-yes.txt" 2>&1
+        sleep 3
+        theme_is dark || { cat "${WORK}/ai-yes.txt"; return 1; }
+        ai undo
+        sleep 3
+        theme_is light
+    }
+    check "The assistant is off and sends nothing until it is set up" ai_off_until_set_up
+    check "The assistant connects to a model on another computer" ai_connects
+    check "A question gets the model's answer" ai_answers
+    check "Check-up findings are not sent without the user's agreement" ai_findings_need_consent
+    check "A change the user refuses is not made" ai_no_means_no
+    check "An action outside the list is refused and logged" ai_refuses_unlisted_action
+    check "A change the user allows is made, and Undo puts it back" ai_yes_then_undo
+    nozaos-ai activity > "${WORK}/ai-activity.txt" 2>&1
+    # Back to how a new account starts.
+    ai set kind=off url= model= > /dev/null 2>&1
+fi
+
 ### Only on a system installed from the ISO: "vm-checks.sh installed"
 origin_is_signed_image() { rpm-ostree status | grep -q "ostree-image-signed:docker://${IMAGE}"; }
 clock_read_as_utc() { ! grep -qx LOCAL /etc/adjtime 2> /dev/null; }
@@ -340,6 +470,9 @@ if [[ -f "${HOME}/.local/share/user-places.xbel" ]]; then
 fi
 curl -s -T "${WORK}/journal-user.txt" "${HOST}/journal-user.txt"
 curl -s -T "${WORK}/wine.txt" "${HOST}/wine.txt"
+if [[ -f "${WORK}/ai-activity.txt" ]]; then
+    curl -s -T "${WORK}/ai-activity.txt" "${HOST}/ai-activity.txt"
+fi
 if [[ -f "${WORK}/wine-diagnosis.txt" ]]; then
     curl -s -T "${WORK}/wine-diagnosis.txt" "${HOST}/wine-diagnosis.txt"
 fi
