@@ -317,6 +317,10 @@ echo "DONE  passed=${passed} failed=${failed}" >> "${RESULTS}"
     echo; echo "## skopeo, right key"; head -n 8 "${WORK}/skopeo-good.txt" 2> /dev/null
     echo; echo "## skopeo, wrong key"; head -n 8 "${WORK}/skopeo-bad.txt" 2> /dev/null
     echo; echo "## disk"; df -h / /var 2>&1
+    echo "--- drives as Files lists them"
+    solid-hardware6 list 2> /dev/null | grep -i -E 'fstab|block' || true
+    grep -c . "${HOME}/.local/share/user-places.xbel" 2> /dev/null || true
+    grep -B2 -A3 'IsHidden' "${HOME}/.local/share/user-places.xbel" 2> /dev/null || true
 } > "${WORK}/info.txt" 2>&1
 journalctl --user -b --no-pager > "${WORK}/journal-user.txt" 2>&1
 

@@ -195,7 +195,8 @@ sleep 12
 type_text "mokutil --sb-state | tee sb.txt"
 monitor "sendkey ret"
 sleep 3
-type_text "curl -s -T sb.txt 10.0.2.2:${PORT}/secure-boot.txt"
+# Lower-case letters only: type_text cannot press Shift for a capital.
+type_text "curl -s --upload-file sb.txt 10.0.2.2:${PORT}/secure-boot.txt"
 monitor "sendkey ret"
 wait_for_line "${OUT}/vm/secure-boot.txt" "SecureBoot" 60 || true
 shot "secure-boot-3-terminal"

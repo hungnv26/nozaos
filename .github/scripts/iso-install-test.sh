@@ -84,6 +84,11 @@ shot "installed-3-desktop"
 monitor "sendkey alt-f4"
 sleep 5
 # One of the checks looks for the Task Manager that this should open.
+# Win+E and Win+I by real key presses; the checks look for the windows.
+monitor "sendkey meta_l-e"
+sleep 12
+monitor "sendkey meta_l-i"
+sleep 12
 monitor "sendkey ctrl-shift-esc"
 sleep 10
 launch "terminal"
