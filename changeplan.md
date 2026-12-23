@@ -80,7 +80,7 @@ Wi-Fi, sound or sleep.
 | 2c | Run the boot-test checks on the real PC | **Done 2026-12-23.** `vm-checks.sh installed pc`; 37 of 38 pass on the X280, Wine included. The one miss is the Home desktop icon, which is in that PC's Recycle Bin |
 | 2d | Updates on a real install | **Partly done 2026-12-23 on the X280:** the daily check had staged a signed update by itself, and the command behind Settings > NozaOS Update > "Check for updates", run the way a desktop app runs it, downloaded and staged a newer signed build with no password asked. Still to do, and it needs someone at the PC to log in again: restart into the update, then go back to the previous version |
 | 2e | Secure Boot switched on | **Done in the boot test 2026-12-23:** the disk is started a second time with firmware that enforces Secure Boot (Microsoft's keys enrolled); it reaches the desktop and the system answers "SecureBoot enabled". The test now fails if it does not. Still untested on a real PC: the X280 has Secure Boot switched off |
-| 2f | A second PC with an Nvidia card | Nvidia is where most driver problems show up. **2026-12-23: the user has one** (RTX 3060 Ti, 16 GB of memory) and will install the next NozaOS on it. A system whose files are a read-only image cannot have a driver added afterwards, so NozaOS is now built in two versions under one name: `nozaos:latest` for most PCs and `nozaos:nvidia`, which starts from the base image with Nvidia's driver built in. The Installer ISO workflow builds either (`nozaos-x86_64.iso`, `nozaos-nvidia-x86_64.iso`); a PC installed from the Nvidia ISO takes its updates from the Nvidia image. **Open:** not yet built; nothing is seen on the card until the user has installed it. Secure Boot with Nvidia's driver may need a key enrolled at first start: to be read from the first build's log. "Promote to stable" does not cover the Nvidia version yet |
+| 2f | A second PC with an Nvidia card | Nvidia is where most driver problems show up. **2026-12-23: the user has one** (RTX 3060 Ti, 16 GB of memory) and will install the next NozaOS on it. A system whose files are a read-only image cannot have a driver added afterwards, so NozaOS is now built in two versions under one name: `nozaos:latest` for most PCs and `nozaos:nvidia`, which starts from the base image with Nvidia's driver built in. The Installer ISO workflow builds either (`nozaos-x86_64.iso`, `nozaos-nvidia-x86_64.iso`); a PC installed from the Nvidia ISO takes its updates from the Nvidia image. **Built, and on 2026-12-23 its install test passed** (run 51348924669, image `c55d227`): installed from its ISO in a virtual machine, signed in, 116 checks passed and 0 failed. Four defects were on the way there, all from the base image lagging Fedora's updates (see the log). **Open:** nothing is seen on a real card until the user has installed it; the virtual machine has no Nvidia card, so the driver itself was never exercised. Secure Boot with Nvidia's driver may need a key enrolled at first start: to be read from the first build's log. "Promote to stable" does not cover the Nvidia version yet |
 | 2g | Windows apps on real hardware | Speed, sound and one game |
 
 ## 3. Look
@@ -111,7 +111,7 @@ Wi-Fi, sound or sleep.
 | 5a | Missing groups | The mockup's sidebar also has Accounts, Gaming, Windows apps and Update. None is shipped as a NozaOS group yet. Checked 2026-12-23: KDE's Settings only lists pages that are compiled plug-ins, and each plug-in names its own group, so new groups and pages need compiled code. **Done 2026-12-23, seen on the X280:** the image build has a compile stage (`settings_pages/`) and all four groups are in. Accounts shows who is signed in and leads to KDE's pages for users, the sign-in screen, locking and online accounts, which stay listed in their old groups as well. Gaming leads to Steam and the controller page |
 | 5b | Update page | **Done 2026-12-23, seen on the X280:** "NozaOS Update" shows the version in use and the one waiting, with Restart now, Check for updates and Go back. Open: the buttons have not been pressed yet (2d covers a real update and going back); KDE's own "Software Update" page is still listed under System |
 | 5c | Windows apps page | **Done 2026-12-23, seen on the X280:** says whether Wine and Bottles are in place, opens Bottles, runs a chosen .exe or .msi, leads to Default apps, and says plainly that not everything runs. Open: the buttons have not been pressed yet |
-| 5d | A Settings app of NozaOS's own | **Large.** A new program that shows KDE's settings pages inside the mockup's layout (sidebar plus cards). It is compiled code, so the build needs a compile step it does not have today. **Built 2026-12-23, seen on the X280 by keyboard, not the default.** `settings_app/` (`nozaos-settings`): the mockup's sidebar and cards in the desktop's colours, 13 groups and 51 cards with every other KDE page under "More settings", a search box, each page opened inside the window with Apply, Reset and Defaults, one window per account, in Vietnamese. It is in the image but hidden from the menu, and Win+I still opens KDE's Settings. Before it takes over: a pass with the mouse (never tried: there is no pointer tool), a page that asks for the administrator's password, the doubled page titles, and everything that calls KDE's Settings by name |
+| 5d | A Settings app of NozaOS's own | **Large.** A new program that shows KDE's settings pages inside the mockup's layout (sidebar plus cards). It is compiled code, so the build needs a compile step it does not have today. **Built 2026-12-23, seen on the X280 by keyboard, not the default.** `settings_app/` (`nozaos-settings`): the mockup's sidebar and cards in the desktop's colours, 13 groups and 51 cards with every other KDE page under "More settings", a search box, each page opened inside the window with Apply, Reset and Defaults, one window per account, in Vietnamese. It is in the image but hidden from the menu, and Win+I still opens KDE's Settings. Its five checks pass on a booted image (boot test and both install tests). Before it takes over: a pass with the mouse (never tried: there is no pointer tool), a page that asks for the administrator's password, the doubled page titles, and everything that calls KDE's Settings by name |
 
 ## 6. Keyboard shortcuts
 
@@ -444,7 +444,7 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
     because home folders are under `/var/home` there (fixed, with a test); the checks of
     the boot test failed on a Vietnamese desktop and on their second run (fixed: they now
     run in English whatever the account's language and close what they opened).
-  - **New checks on a booted image**, not yet run there: the assistant's notes (five,
+  - **New checks on a booted image** (seen passing later the same day, see below): the assistant's notes (five,
     rehearsed against the stand-in model in a container), files from Windows (two),
     problem reports (three, one of which fails if the program opens any connection), web
     apps (two), cloud drives (three), the login screen's language, and five more
@@ -459,7 +459,7 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
     the login screen's program could not load. It was never about the missing Nvidia
     card. The build now brings everything but the kernel, the boot loader and the Nvidia
     driver to one level and stops if KDE's libraries still differ; the boot test checks
-    the same. **Not yet seen fixed:** it needs a build and an Nvidia install test.
+    the same. Seen fixed later the same day (see below).
   - **Zalo in a web app:** the page stays blank for one to two minutes on the X280, then
     shows the QR sign-in page (seen twice). What it waits for was not found.
   - **Not done, and why:** 1c's default time zone (the installer takes it from the
@@ -468,3 +468,39 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
     (the user's), 8g, 8h and 8j (each needs an online service or the stronger PC, and 8j
     installs other makers' programs), 8i's next step (on the Nvidia PC), 2d and the
     nightly's `--update` (the X280 has to be restarted with someone there to sign in).
+- **2026-12-23, end of the run:** every item that needs nobody but the builder is in the
+  repo and was looked at on a started system. What the tests say, for image `c55d227`:
+  - **Boot test: 112 checks passed, 0 failed** (run 51348852125). The login screen is in
+    Vietnamese on a Vietnamese system ("Thứ Tư, 23 tháng 12, 2026").
+  - **Standard ISO: installed, signed in, 113 passed, 0 failed** (run 51314647457, image
+    `b9184bd`).
+  - **Nvidia ISO: installed, signed in, 116 passed, 0 failed** (run 51348924669). The
+    black screen is gone. After the run that brought back the system's log it took four
+    more install tests; the first three each showed the next defect:
+    1. KDE's libraries at two versions (the black screen itself). Fixed by upgrading
+       everything but the kernel, the boot loader and the Nvidia driver.
+    2. That upgrade replaced the security policy's package, whose modules are unpacked
+       where this kind of system does not read them: new programs ran on the old policy.
+       The build now moves the modules into the policy's store and builds it.
+    3. The same upgrade made `/var/home` and root's home inside the image. Removed at the
+       end of the build.
+    4. And it brought each package's own files back over what the base image's makers had
+       changed: the policy's rule that `/home` is `/var/home` (home folders got a label
+       no rule knew, so the first sign-in could not set the wallet up), and the service
+       that sets up app sources (Fedora's own source was switched on and the app
+       preinstall failed). `build_files/keep-base-changes.sh` now records such files
+       before any package work and puts them back afterwards: on the Nvidia build it put
+       back 4 files and removed 135 paths the base does not carry.
+    Each has an entry in `tests/incidents/` and a check on a booted image.
+  - **The assistant waited without limit behind the password store's window** when the
+    wallet was not set up: Settings > AI said the service was not running and the checks
+    never finished. A read of the key now gives up after eight seconds (four unit tests).
+  - **A trial pull request** (number 2, closed unmerged) got its own image and boot
+    test: 102 passed, 1 failed, a check that did not know a pull request's image (fixed).
+  - **The boot test was cancelled twice by a run that then did nothing** (a build
+    replaced by a later push still started a boot-test run, which cancelled the one in
+    progress and was skipped). Such a run now gets a group of its own.
+  - **Tips:** the new cards were not looked at on a screen; stepping through Tips needs a
+    pointer, which the X280 setup does not have.
+  - `AGENTS.md` does not name `build_files/keep-base-changes.sh` in "Where things are".
+    That file is the owner's to change.

@@ -30,9 +30,9 @@ switched off, and no night has run by schedule.
 
 | Number | Value |
 | --- | --- |
-| Checks on a booted image | 106 in the script; 82 passed on the last image tested (build of 2026-12-23) |
+| Checks on a booted image | 116 in the script. On the last image tested (`c55d227`, 2026-12-23): boot test 112 passed, 0 failed; Nvidia version installed from its ISO 116 passed, 0 failed. Standard version installed from its ISO (`b9184bd`): 113 passed, 0 failed |
 | Unit tests | 870 and more across eight areas |
-| Past incidents replayed | 12 |
+| Past incidents replayed | 15 |
 | Assistant score | see `docs/assistant-eval.md` for the first one on record |
 | Nights with a nightly run | 0 by schedule; 2 runs by hand on the X280 (83 passed, 6 failed: checks newer than its image) |
 | Hours from a failure to a pull request | not measurable: the agent is off |
@@ -51,6 +51,14 @@ Found by a person or a real PC, and what was added so that a test finds it next 
 - **Tips cards off the window, Win+A**: fixed earlier this week; both have a check on a
   booted image and an incident entry.
 - **Zalo draws a blank page in a web app**: open.
+
+Found by the install test rather than a person, and worth the same note: the Nvidia
+version needed seven install tests in all, and each of the later ones showed the next defect (libraries at
+two versions, the security policy not rebuilt, home folders inside the image, the base
+image's own changes overwritten). The first two runs said only "black screen" and "the
+checks did not finish"; what found the cause was making the test bring back facts
+(the system's log from a text console, then owners, labels and what the policy
+refused). A test that fails should come back with what a person would look at next.
 
 What holds the loop back, in order:
 
