@@ -26,6 +26,7 @@ Rules that apply to every item:
 | 10 | Housekeeping | Key backup, one open pull request, small clean-ups |
 | 11 | Vietnamese | Asked for on 2026-12-23. All eight steps are in the repo and were seen on the X280: the start menu, Settings, Files, This PC and the assistant in Vietnamese, with Telex typing. The user approved the word list. Open: the installer in Vietnamese, about 45 Settings page names that stay English |
 | 12 | A loop that improves NozaOS | Asked for on 2026-12-23 ("recursive self-improvement"). Seven stages planned, none built. Today the loop is run by hand: a person asks, an assistant session changes the repo, the tests judge it |
+| 13 | Apps and everyday gaps | Asked for on 2026-12-23. The basics are in (browser, files, office, mail, PDF, photos, Windows apps). Missing on day one: a media player, paint, scanning, backup of personal files, a remote desktop client, a camera app. Nothing of this section is built |
 
 Suggested order: 1 and 2 first, because a real PC is on the desk now; then 3, 4 and 6
 (small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word.
@@ -299,6 +300,35 @@ much), then 12g.
 NozaOS rewrites itself on a user's PC. Improvements reach PCs one way only: as a signed
 image that passed the tests and that a person released.
 
+## 13. Apps and everyday gaps
+
+Asked for by the user on 2026-12-23 ("any tools, app that i need to bundle in?") and added
+at their word. Looked up on the X280 the same day: the image has Firefox, Files, Kate and
+KWrite, Photos, Document Viewer, Calculator, Ark, Spectacle, Filelight, KDE Connect,
+Partition Manager and, as Flatpaks, LibreOffice, Thunderbird and Bottles. It has no media
+player, paint program, scanning app, backup tool, remote desktop client or camera app.
+
+**Rule for this section:** small things everyone needs go into the image or the Flatpak
+preinstall list; large or proprietary apps are offered, not bundled. The ISO is 8.5 GB
+already, and an app's licence may not allow shipping it.
+
+| Id | What | Notes |
+| --- | --- | --- |
+| 13a | **Bundle the missing basics:** a player for video and music (VLC, the name Windows users know), paint (KolourPaint), scanning (Skanpage), a remote desktop client for reaching a Windows PC (KRDC), a camera app | Look each name up in Fedora 45 and on Flathub first (names from memory were wrong twice, see the log). Each gets a plain name in the menu, in English and Vietnamese, and opens the right file types. Seen working means: a video with sound plays on the X280, a scan arrives from a real scanner if one is at hand |
+| 13b | **Back up my files.** The system can go back a version, but nothing protects the user's own files. A backup app (Kup or Pika Backup, to be compared), a first-run hint to pick a drive, and a line in Settings | The Windows habit is File History: pick a drive once, then forget it. Seen working means a file deleted on the X280 is brought back from a USB drive |
+| 13c | **"Choose your apps" at first start.** A page in NozaOS Tips that offers, with one click each from the Store: Chrome or Brave, Telegram, Zoom, Discord, Spotify, Steam, and others the user names. Nothing proprietary is in the image | Zalo has no Linux app; it needs 13d |
+| 13d | **Web apps as apps** (Zalo, office suites on the web): a site opens in its own window with its own taskbar icon | Firefox cannot do this on Linux. Needs a second browser or a small wrapper: compare before choosing. Ties in with 7a (Microsoft 365 on the web) and its naming question (7d) |
+| 13e | **Bring my files from Windows.** A tool that reads the old Windows drive (inside the PC or on USB) and copies Documents, Pictures, Desktop, Downloads and browser bookmarks into the NozaOS account | The largest item here and the one that fits "for people coming from Windows" best. Read-only on the Windows drive, always. Needs a Windows drive to test with: **the user's to provide** |
+| 13f | **A Security page in Settings:** firewall on or off, updates current or not, disk encrypted or not, in one place | The firewall is already running and nothing shows it. Answers "where is my antivirus?". A compiled Settings page like the five that exist |
+| 13g | **Phone link.** KDE Connect is in the image under its KDE name. Give it a plain name ("Phone", "Điện thoại"), an entry in the start menu and a page in Tips | Not Microsoft's product name. Needs a phone with the KDE Connect app to be seen working |
+| 13h | **Start menu clean-up.** Hide what a switcher never needs: the input-method setup tools, htop, nvtop, DOSBox, one of the two text editors, firewall-config once 13f exists | Check first which are hidden already; the list above is from the files on disk, not from the menu |
+| 13i | **Win+A and Win+N.** Win+A switches KDE activities; on Windows it opens quick settings. Win+N does nothing; on Windows it opens notifications | Win+V, Win+Shift+S, Win+. and Win+P already do what Windows does (looked up on the X280, 2026-12-23). Add both to the boot test's key checks |
+| 13j | **Cloud drives in Files:** Google Drive and OneDrive as places in the sidebar | Not looked into yet: what KDE's online accounts give for Google Drive on this image, and which tool is sound for OneDrive |
+
+**Order.** 13a, 13h and 13i first: small, and seen at once. Then 13b and 13g. Then 13c
+with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled code.
+13j needs looking into before it can be sized.
+
 ## Not planned
 
 - **"NozaOS | Settings" title bars** as drawn in the mockups: apps get a normal title bar with icon and name.
@@ -365,3 +395,5 @@ image that passed the tests and that a person released.
   the This PC window labels them its own way.
 - **2026-12-23:** the user asked what to improve and for "recursive self-improvement",
   then for a plan of all seven stages. Added as section 12. Nothing of it is built.
+- **2026-12-23:** the user approved the Vietnamese word list as it stands, asked which
+  apps to bundle, and said to add the answer to the plan: section 13.
