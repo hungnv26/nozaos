@@ -19,11 +19,15 @@ disk is not tested.
 
 ## 1. Get the installer
 
-The installer is one file, `nozaos-x86_64.iso` (about 5.9 GB), with a checksum file
-beside it. For now it is built on GitHub: open the newest successful run of the
+The installer is one file, `nozaos-x86_64.iso` (about 5.9 GB). Download it from
+[nozaos.com](https://nozaos.com/en/#try). The page shows the file's SHA-256 checksum, and
+a checksum file sits beside the ISO at the same address with `.sha256` added.
+
+A newer build than the one on the site can come straight from GitHub: open the newest
+successful run of the
 [Installer ISO workflow](https://github.com/hungnv26/nozaos/actions/workflows/installer-iso.yml)
 and download `nozaos-installer-iso` (a GitHub account is needed, and GitHub removes the
-file after 14 days). A lasting download is planned.
+file after 14 days).
 
 ## 2. Write it to the USB stick
 

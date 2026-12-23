@@ -240,6 +240,11 @@ section.block { padding: 112px 0 0; }
 .tag.quiet { background: var(--surface-2); color: var(--muted); }
 code { font-family: var(--mono); font-size: .9em; padding: 2px 6px; border-radius: 6px; background: var(--surface-2); white-space: nowrap; }
 .card .btn { margin-top: 20px; }
+.get { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.get .btn { text-align: center; }
+.card .file { margin-top: 18px; font-size: .9rem; }
+.card .file + .file { margin-top: 6px; }
+.sum { white-space: normal; overflow-wrap: anywhere; }
 
 /* Closing band */
 .band {

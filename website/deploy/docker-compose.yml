@@ -11,6 +11,12 @@
 #   cd /opt/nozaos && docker compose up -d
 #
 # Updating the site is a file copy into /opt/nozaos/site; no restart needed.
+#
+# The installer ISO is too big for the repository, so it lives beside the site
+# in /opt/nozaos/downloads and shows up at https://nozaos.com/download/. Each
+# build gets a dated folder there (2026-12-22/nozaos-x86_64.iso and its
+# .sha256). The empty folder /opt/nozaos/site/download has to exist on the
+# server: it is where the downloads are mounted.
 
 name: nozaos
 
@@ -22,6 +28,7 @@ services:
     command: ["caddy", "file-server", "--root", "/srv", "--listen", ":8080"]
     volumes:
       - ./site:/srv:ro
+      - ./downloads:/srv/download:ro
     mem_limit: 64m
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
