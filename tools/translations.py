@@ -55,6 +55,7 @@ OWN = {
     "kcm_nozaos_accounts": [PAGES / "accounts"],
     "kcm_nozaos_ai": [PAGES / "ai"],
     "kcm_nozaos_gaming": [PAGES / "gaming"],
+    "kcm_nozaos_security": [PAGES / "security"],
     "kcm_nozaos_update": [PAGES / "update"],
     "kcm_nozaos_windowsapps": [PAGES / "windowsapps"],
     "nozaos-ai": [ROOT / "system_files/usr/lib/nozaos-ai"],

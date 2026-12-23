@@ -40,11 +40,14 @@ fi
 
 step "Python"
 export PYTHONPYCACHEPREFIX="${TMPDIR:-/tmp}/nozaos-lint-pycache"
-for file in tools/*.py build_files/*.py .github/scripts/*.py tests/ai/*.py tests/translations/*.py \
-    system_files/usr/lib/nozaos-ai/nozaos_ai/*.py; do
-    [[ -e "${file}" ]] || continue
+# Every .py file, and the programs under usr/bin and usr/libexec that are
+# Python without saying so in their name.
+while IFS= read -r file; do
     python3 -m py_compile "${file}" || bad "${file} does not compile"
-done
+done < <(
+    find tools build_files .github/scripts tests system_files/usr/lib server webapp -name '*.py' 2> /dev/null | sort
+    grep -l -E '^#!.*python' system_files/usr/bin/* system_files/usr/libexec/* 2> /dev/null | sort
+)
 
 step "AI core (unit tests)"
 # Plain unittest, no extra packages. The tests talk to a stand-in model on
@@ -53,6 +56,21 @@ step "AI core (unit tests)"
 # Python from leaving __pycache__ folders in system_files/.
 PYTHONPATH=system_files/usr/lib/nozaos-ai python3 -m unittest discover -s tests/ai -v ||
     bad "the AI core's unit tests failed"
+
+step "NozaOS's other programs (unit tests)"
+# One folder under tests/ for each: the channel tool, the Security page's
+# status script, the file import, the problem report, the cloud drives. Each
+# is plain unittest and needs no network and no desktop. The programs' own
+# folders under system_files/usr/lib are on the path, as on an installed
+# system.
+program_path="$(find system_files/usr/lib -maxdepth 1 -name 'nozaos-*' -type d | sort | paste -sd: -)"
+for folder in tests/*/; do
+    area="$(basename "${folder}")"
+    [[ "${area}" == ai || "${area}" == translations ]] && continue
+    ls "${folder}"test_*.py > /dev/null 2>&1 || continue
+    PYTHONPATH="${program_path}" python3 -m unittest discover -s "${folder}" ||
+        bad "the unit tests in tests/${area} failed"
+done
 
 step "Translations"
 # The tools first (plain unittest), then the translations themselves: every

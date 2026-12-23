@@ -1,0 +1,34 @@
+{
+   "blockdevices": [
+      {
+         "name": "sdb",
+         "type": "disk",
+         "mountpoints": []
+      },{
+         "name": "zram0",
+         "type": "disk",
+         "mountpoints": [
+             "[SWAP]"
+         ]
+      },{
+         "name": "nvme0n1",
+         "type": "disk",
+         "mountpoints": [],
+         "children": [
+            {
+               "name": "nvme0n1p1",
+               "type": "part",
+               "mountpoints": [
+                   "/sysroot/boot/efi", "/boot/efi"
+               ]
+            },{
+               "name": "nvme0n1p2",
+               "type": "part",
+               "mountpoints": [
+                   "/var", "/boot", "/sysroot/ostree/deploy/default/var", "/sysroot", "/etc"
+               ]
+            }
+         ]
+      }
+   ]
+}

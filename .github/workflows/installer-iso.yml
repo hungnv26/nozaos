@@ -1,5 +1,7 @@
 ---
 name: Installer ISO
+# The run's title names the version; the Promote workflow looks for it.
+run-name: "Installer ISO (${{ inputs.variant || 'standard' }})"
 
 # Builds the ISO that installs NozaOS on a PC, from the published image, and
 # proves that installing works: a second ISO, which answers the installer's

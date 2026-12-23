@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Switching the firewall on or off from Settings > Security always asks
+     for an administrator's password, every time, and only for someone
+     sitting at the PC. -->
+<policyconfig>
+  <vendor>NozaOS</vendor>
+  <action id="org.nozaos.security.helper">
+    <description>Switch the firewall on or off</description>
+    <description xml:lang="vi">Bật hoặc tắt tường lửa</description>
+    <message>Settings wants to switch the firewall on or off. Enter your password to allow it.</message>
+    <message xml:lang="vi">Cài đặt muốn bật hoặc tắt tường lửa. Hãy nhập mật khẩu của bạn để cho phép.</message>
+    <icon_name>preferences-security-firewall</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/nozaos-security-helper</annotate>
+  </action>
+</policyconfig>

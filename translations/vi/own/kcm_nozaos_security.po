@@ -1,0 +1,194 @@
+# kcm_nozaos_security: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. settings_pages/security/ui/main.qml
+msgid "The firewall was not changed: administrator rights were not given."
+msgstr "Tường lửa không thay đổi: chưa được cấp quyền quản trị viên."
+
+#. settings_pages/security/ui/main.qml
+msgid "The firewall could not be switched: %1"
+msgstr "Không bật hoặc tắt được tường lửa: %1"
+
+#. settings_pages/security/ui/main.qml
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
+#. settings_pages/security/ui/main.qml
+msgid "On"
+msgstr "Đang bật"
+
+#. settings_pages/security/ui/main.qml
+msgid "The firewall decides which connections from other devices on the network may reach this PC."
+msgstr "Tường lửa quyết định kết nối nào từ các thiết bị khác trong mạng được phép tới máy tính này."
+
+#. settings_pages/security/ui/main.qml
+msgid "On until the PC restarts"
+msgstr "Đang bật cho đến khi máy tính khởi động lại"
+
+#. settings_pages/security/ui/main.qml
+msgid "The firewall is running now, but it is set not to start with the PC. Switch it on here to keep it on."
+msgstr "Tường lửa đang chạy, nhưng được đặt là không khởi động cùng máy tính. Hãy bật ở đây để tường lửa luôn bật."
+
+#. settings_pages/security/ui/main.qml
+msgid "Off until the PC restarts"
+msgstr "Đang tắt cho đến khi máy tính khởi động lại"
+
+#. settings_pages/security/ui/main.qml
+msgid "The firewall has been stopped. It starts again with the PC; switch it on here to start it now."
+msgstr "Tường lửa đã bị dừng. Nó sẽ chạy lại khi máy tính khởi động; hãy bật ở đây để chạy ngay."
+
+#. settings_pages/security/ui/main.qml
+msgid "Off"
+msgstr "Đang tắt"
+
+#. settings_pages/security/ui/main.qml
+msgid "Nothing decides which connections from other devices on the network may reach this PC. Switch the firewall on unless you have a reason not to."
+msgstr "Không có gì quyết định kết nối nào từ các thiết bị khác trong mạng được phép tới máy tính này. Hãy bật tường lửa, trừ khi bạn có lý do để tắt."
+
+#. settings_pages/security/ui/main.qml
+msgid "Not installed"
+msgstr "Chưa cài đặt"
+
+#. settings_pages/security/ui/main.qml
+msgid "This PC has no firewall installed."
+msgstr "Máy tính này chưa cài tường lửa."
+
+#. settings_pages/security/ui/main.qml
+msgid "Could not be read"
+msgstr "Không đọc được"
+
+#. settings_pages/security/ui/main.qml
+msgid "Up to date"
+msgstr "Đã là bản mới nhất"
+
+#. settings_pages/security/ui/main.qml
+msgid "NozaOS last looked for updates by itself on %1."
+msgstr "Lần gần nhất NozaOS tự tìm bản cập nhật: %1."
+
+#. settings_pages/security/ui/main.qml
+msgid "Restart to finish updating"
+msgstr "Khởi động lại để hoàn tất cập nhật"
+
+#. settings_pages/security/ui/main.qml
+msgid "A new version is downloaded. It starts the next time the PC is restarted."
+msgstr "Phiên bản mới đã được tải về. Nó sẽ chạy từ lần khởi động lại máy tính tới."
+
+#. settings_pages/security/ui/main.qml
+msgid "An update is available"
+msgstr "Có bản cập nhật"
+
+#. settings_pages/security/ui/main.qml
+msgid "A new version of NozaOS has been found. Open NozaOS Update to get it."
+msgstr "Đã tìm thấy phiên bản NozaOS mới. Hãy mở Cập nhật NozaOS để nhận."
+
+#. settings_pages/security/ui/main.qml
+msgid "Not checked lately"
+msgstr "Gần đây chưa kiểm tra"
+
+#. settings_pages/security/ui/main.qml
+msgid "NozaOS last looked for updates by itself on %1. To look now, open NozaOS Update."
+msgstr "Lần gần nhất NozaOS tự tìm bản cập nhật: %1. Để tìm ngay, hãy mở Cập nhật NozaOS."
+
+#. settings_pages/security/ui/main.qml
+msgid "NozaOS has not looked for updates by itself yet, or could not reach the internet when it tried. To look now, open NozaOS Update."
+msgstr "NozaOS chưa tự tìm bản cập nhật lần nào, hoặc không vào được internet khi tìm. Để tìm ngay, hãy mở Cập nhật NozaOS."
+
+#. settings_pages/security/ui/main.qml
+msgid "Open NozaOS Update to see the installed version and look for a new one."
+msgstr "Hãy mở Cập nhật NozaOS để xem phiên bản đã cài và tìm phiên bản mới."
+
+#. settings_pages/security/ui/main.qml
+msgid "NozaOS is set not to look for updates by itself on this PC."
+msgstr "Trên máy tính này, NozaOS được đặt là không tự tìm bản cập nhật."
+
+#. settings_pages/security/ui/main.qml
+msgid "Encryption is chosen when NozaOS is installed. It cannot be switched on or off here."
+msgstr "Việc mã hoá được chọn khi cài đặt NozaOS. Không thể bật hoặc tắt ở đây."
+
+#. settings_pages/security/ui/main.qml
+msgid "The disk NozaOS is installed on is encrypted: taken out of this PC, it cannot be read without its password."
+msgstr "Ổ đĩa cài NozaOS đã được mã hoá: khi bị tháo khỏi máy tính này, không ai đọc được nó nếu không có mật khẩu của ổ đĩa."
+
+#. settings_pages/security/ui/main.qml
+msgid "The disk NozaOS is installed on is not encrypted: someone who has the PC or its disk in their hands can read the files on it without your password."
+msgstr "Ổ đĩa cài NozaOS chưa được mã hoá: người cầm được máy tính hoặc ổ đĩa này có thể đọc các tệp trên đó mà không cần mật khẩu của bạn."
+
+#. settings_pages/security/ui/main.qml
+msgid "Secure Boot is a setting of the PC itself, in its BIOS or UEFI set-up screen. It cannot be switched on or off here."
+msgstr "Secure Boot là một thiết lập của chính máy tính, nằm trong màn hình thiết lập BIOS hoặc UEFI. Không thể bật hoặc tắt ở đây."
+
+#. settings_pages/security/ui/main.qml
+msgid "Each time the PC starts, it checks that the software NozaOS starts with is signed and has not been changed."
+msgstr "Mỗi lần khởi động, máy tính kiểm tra rằng phần mềm dùng để khởi động NozaOS đã được ký và chưa bị thay đổi."
+
+#. settings_pages/security/ui/main.qml
+msgid "When the PC starts, it does not check the software NozaOS starts with."
+msgstr "Khi khởi động, máy tính không kiểm tra phần mềm dùng để khởi động NozaOS."
+
+#. settings_pages/security/ui/main.qml
+msgid "Not available on this PC"
+msgstr "Máy tính này không có"
+
+#. settings_pages/security/ui/main.qml
+msgid "This PC, or the way it starts, has no Secure Boot."
+msgstr "Máy tính này, hoặc cách nó khởi động, không có Secure Boot."
+
+#. settings_pages/security/ui/main.qml
+msgid "What protects this PC, and whether it is switched on."
+msgstr "Những gì bảo vệ máy tính này, và chúng có đang bật hay không."
+
+#. settings_pages/security/ui/main.qml
+msgid "Firewall"
+msgstr "Tường lửa"
+
+#. settings_pages/security/ui/main.qml
+msgid "Firewall settings"
+msgstr "Thiết lập tường lửa"
+
+#. settings_pages/security/ui/main.qml
+msgid "Updates"
+msgstr "Cập nhật"
+
+#. settings_pages/security/ui/main.qml
+msgid "Open"
+msgstr "Mở"
+
+#. settings_pages/security/ui/main.qml
+msgid "Open NozaOS Update"
+msgstr "Mở Cập nhật NozaOS"
+
+#. settings_pages/security/ui/main.qml
+msgid "Disk encryption"
+msgstr "Mã hoá ổ đĩa"
+
+#. settings_pages/security/ui/main.qml
+msgid "Secure Boot"
+msgstr "Khởi động an toàn (Secure Boot)"
+
+#. settings_pages/security/ui/main.qml
+msgid "Viruses"
+msgstr "Vi-rút"
+
+#. settings_pages/security/ui/main.qml
+msgid "NozaOS has no antivirus built in. Its system files are read-only and signed, so a program cannot change them, and apps from the Store run in a sandbox that limits what they can reach. What that does not cover: a Windows program run through the compatibility layer, like anything else you download and run yourself, can still read and change your own files. Run only programs from places you trust."
+msgstr "NozaOS không có sẵn phần mềm diệt vi-rút. Các tệp hệ thống của NozaOS ở chế độ chỉ đọc và được ký, nên chương trình không thể thay đổi chúng, còn ứng dụng từ Cửa hàng chạy trong hộp cát, nơi giới hạn những gì ứng dụng chạm tới được. Điều đó không bao gồm: một chương trình Windows chạy qua lớp tương thích, cũng như bất cứ thứ gì bạn tự tải về và chạy, vẫn có thể đọc và thay đổi các tệp của riêng bạn. Chỉ nên chạy chương trình từ những nơi bạn tin tưởng."
+
+#. settings_pages/security/ui/main.qml
+msgid "Sign-in and locking"
+msgstr "Đăng nhập và khoá màn hình"
+
+#. settings_pages/security/ui/main.qml
+msgid "A locked screen asks for your password before anyone can use the PC. Choose when it locks by itself; Win+L locks it at once."
+msgstr "Màn hình đã khoá sẽ hỏi mật khẩu của bạn trước khi ai đó dùng được máy tính. Hãy chọn khi nào màn hình tự khoá; Win+L khoá ngay lập tức."
+
+#. settings_pages/security/ui/main.qml
+msgid "Open the screen locking page"
+msgstr "Mở trang khoá màn hình"

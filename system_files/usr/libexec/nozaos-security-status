@@ -1,0 +1,288 @@
+#!/usr/bin/python3
+"""Prints, as JSON, what protects this PC and whether it is switched on.
+
+    nozaos-security-status                  everything, as one JSON object
+    nozaos-security-status firewall.state   one value, as plain text
+
+Read by the Security page of Settings (settings_pages/security) and by the
+boot test. It only reads, needs no administrator rights and never asks for a
+password. What it prints:
+
+    firewall     state: on, off, missing or unknown
+                 starts_with_pc: true or false (null when not known)
+    updates      state: up_to_date, restart (a new version is downloaded and
+                 starts at the next restart), available (a new version
+                 exists and is not downloaded yet), not_checked (NozaOS has
+                 not looked for a week, or never) or unknown
+                 last_check: when NozaOS last looked by itself and it worked,
+                 in seconds since 1970 (null when never)
+                 automatic: whether NozaOS looks by itself every day
+    encryption   state: on, off or unknown; device: the system disk's name
+    secure_boot  state: on, off, unsupported or unknown
+
+Each answer is worked out by a function that takes the text of a command's
+output, so tests/security can feed it captured samples.
+"""
+
+import glob
+import json
+import subprocess
+import sys
+import time
+
+# The commands whose output is read, by the name the functions below know
+# them by. None of them needs administrator rights.
+COMMANDS = {
+    "firewall": ["systemctl", "show", "firewalld.service", "--property=LoadState,ActiveState,UnitFileState"],
+    "deployments": ["rpm-ostree", "status", "--json"],
+    "update_check": [
+        "systemctl",
+        "show",
+        "rpm-ostreed-automatic.timer",
+        "rpm-ostreed-automatic.service",
+        "--property=Id,ActiveState,LastTriggerUSec,Result",
+        "--timestamp=unix",
+    ],
+    "disks": ["lsblk", "--json", "--output", "NAME,TYPE,MOUNTPOINTS"],
+    "secure_boot": ["mokutil", "--sb-state"],
+}
+
+# Where the PC's firmware says whether Secure Boot is on: four bytes of
+# flags, then one byte that is 1 for on.
+EFI = "/sys/firmware/efi"
+SECURE_BOOT_VARIABLE = EFI + "/efivars/SecureBoot-*"
+
+# NozaOS looks for updates every day. After this long without a look that
+# worked, "up to date" is no longer a fair thing to say.
+STALE_AFTER = 7 * 24 * 3600
+
+
+class System:
+    """The running PC, as far as this script looks at it. The tests put a
+    stand-in with the same three methods in its place."""
+
+    def run(self, name):
+        """What the command prints (errors included), or None if the
+        command is not installed or does not finish."""
+        try:
+            done = subprocess.run(
+                COMMANDS[name],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                timeout=20,
+                check=False,
+                env={"PATH": "/usr/bin:/usr/sbin", "LC_ALL": "C.UTF-8"},
+            )
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return done.stdout.decode("utf-8", errors="replace")
+
+    def has_efi(self):
+        """Whether the PC was started the modern way (UEFI). Secure Boot
+        only exists there."""
+        return bool(glob.glob(EFI))
+
+    def secure_boot_variable(self):
+        """The bytes of the firmware's Secure Boot setting, or None."""
+        for path in glob.glob(SECURE_BOOT_VARIABLE):
+            try:
+                with open(path, "rb") as file:
+                    return file.read()
+            except OSError:
+                return None
+        return None
+
+
+def properties(text):
+    """The "Name=value" lines systemctl prints, as one dict per unit; units
+    are separated by an empty line."""
+    units = [{}]
+    for line in (text or "").splitlines():
+        if not line.strip():
+            if units[-1]:
+                units.append({})
+            continue
+        name, equals, value = line.partition("=")
+        if equals:
+            units[-1][name.strip()] = value.strip()
+    return [unit for unit in units if unit]
+
+
+def firewall(text):
+    """From "systemctl show firewalld.service"."""
+    answer = {"state": "unknown", "starts_with_pc": None}
+    units = properties(text)
+    if not units or "LoadState" not in units[0]:
+        return answer
+    unit = units[0]
+    if unit["LoadState"] == "not-found":
+        answer["state"] = "missing"
+        return answer
+    active = unit.get("ActiveState", "")
+    if active in ("active", "reloading", "activating"):
+        answer["state"] = "on"
+    elif active in ("inactive", "failed", "deactivating"):
+        answer["state"] = "off"
+    enabled = unit.get("UnitFileState", "")
+    if enabled:
+        answer["starts_with_pc"] = enabled in ("enabled", "enabled-runtime", "static", "alias")
+    return answer
+
+
+def seconds(value):
+    """"@1797981151", as systemctl prints a time with --timestamp=unix, as a
+    number; None for a time that never was."""
+    value = (value or "").strip().lstrip("@")
+    if not value.isdigit() or int(value) == 0:
+        return None
+    return int(value)
+
+
+def updates(deployments_text, check_text, now=None):
+    """From "rpm-ostree status --json", which is also what the NozaOS Update
+    page reads, and "systemctl show" of the daily look for updates."""
+    now = time.time() if now is None else now
+    answer = {"state": "unknown", "last_check": None, "automatic": None}
+
+    worked = None
+    for unit in properties(check_text):
+        name = unit.get("Id", "")
+        if name.endswith(".timer"):
+            answer["automatic"] = unit.get("ActiveState") == "active"
+            answer["last_check"] = seconds(unit.get("LastTriggerUSec"))
+        elif name.endswith(".service"):
+            worked = unit.get("Result", "") == "success"
+    if worked is False:
+        # The last look failed (no network, say): it does not count.
+        answer["last_check"] = None
+
+    try:
+        status = json.loads(deployments_text or "")
+        versions = status["deployments"]
+    except (ValueError, KeyError, TypeError):
+        return answer
+    if not isinstance(versions, list) or not any(isinstance(v, dict) and v.get("booted") for v in versions):
+        return answer
+
+    # Versions are listed newest first. One listed before the running one is
+    # downloaded and takes over at the next restart.
+    waiting = False
+    for version in versions:
+        if not isinstance(version, dict):
+            continue
+        if version.get("booted"):
+            break
+        waiting = True
+    running = next(v for v in versions if isinstance(v, dict) and v.get("booted"))
+    # What the last look found. It stays in the list after the PC has
+    # restarted into that version, so it only counts while it is another one.
+    cached = status.get("cached-update")
+    newer = (
+        isinstance(cached, dict)
+        and bool(cached.get("ref-has-new-commit"))
+        and cached.get("checksum") != running.get("checksum")
+    )
+    if waiting:
+        answer["state"] = "restart"
+    elif newer:
+        answer["state"] = "available"
+    elif answer["last_check"] is None or now - answer["last_check"] > STALE_AFTER:
+        answer["state"] = "not_checked"
+    else:
+        answer["state"] = "up_to_date"
+    return answer
+
+
+def encryption(text):
+    """From "lsblk --json": whether the disk NozaOS is installed on sits on
+    an encrypted (LUKS) layer."""
+    answer = {"state": "unknown", "device": None}
+    try:
+        devices = json.loads(text or "")["blockdevices"]
+    except (ValueError, KeyError, TypeError):
+        return answer
+    if not isinstance(devices, list):
+        return answer
+
+    # Every mounted device, with the devices it is stacked on.
+    found = []
+
+    def walk(device, above):
+        if not isinstance(device, dict):
+            return
+        chain = above + [device]
+        places = device.get("mountpoints")
+        if places is None:
+            # Older lsblk: one place per device.
+            places = [device.get("mountpoint")]
+        places = [place for place in places if place]
+        if places:
+            found.append((places, chain))
+        for child in device.get("children") or []:
+            walk(child, chain)
+
+    for device in devices:
+        walk(device, [])
+
+    # NozaOS's own files are on /sysroot (what "/" shows is a read-only view
+    # of them); "/" and "/var" cover systems laid out differently.
+    for place in ("/sysroot", "/", "/var"):
+        for places, chain in found:
+            if place in places:
+                answer["device"] = chain[-1].get("name")
+                answer["state"] = "on" if any(part.get("type") == "crypt" for part in chain) else "off"
+                return answer
+    return answer
+
+
+def secure_boot(mokutil_text, has_efi, variable):
+    """From "mokutil --sb-state" if that gives an answer, else from the
+    firmware's own setting."""
+    text = (mokutil_text or "").lower()
+    if "secureboot enabled" in text:
+        # The firmware can have it on while the boot loader has been told
+        # not to check anything: that is off for all practical purposes.
+        return {"state": "off" if "validation is disabled" in text else "on"}
+    if "secureboot disabled" in text:
+        return {"state": "off"}
+    if "doesn't support secure boot" in text or "not supported on this system" in text:
+        return {"state": "unsupported"}
+    if not has_efi:
+        return {"state": "unsupported"}
+    if variable is None:
+        return {"state": "unknown"}
+    if len(variable) < 5:
+        return {"state": "unknown"}
+    return {"state": "on" if variable[4] == 1 else "off"}
+
+
+def collect(system, now=None):
+    return {
+        "firewall": firewall(system.run("firewall")),
+        "updates": updates(system.run("deployments"), system.run("update_check"), now),
+        "encryption": encryption(system.run("disks")),
+        "secure_boot": secure_boot(system.run("secure_boot"), system.has_efi(), system.secure_boot_variable()),
+    }
+
+
+def main(arguments, system=None, out=sys.stdout, err=sys.stderr):
+    if len(arguments) > 1 or (arguments and arguments[0].startswith("-")):
+        print(__doc__.strip(), file=err)
+        return 2
+    status = collect(system or System())
+    if not arguments:
+        print(json.dumps(status), file=out)
+        return 0
+    value = status
+    for part in arguments[0].split("."):
+        if not isinstance(value, dict) or part not in value:
+            print(f"nozaos-security-status: no such value: {arguments[0]}", file=err)
+            return 2
+        value = value[part]
+    print(value if isinstance(value, str) else json.dumps(value), file=out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

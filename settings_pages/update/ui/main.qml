@@ -39,6 +39,13 @@ KCM.SimpleKCM {
     readonly property string nameCommand: "sed -n 's/^PRETTY_NAME=//p' /etc/os-release | tr -d '\"'"
     readonly property string checkCommand: "rpm-ostree upgrade 2>&1"
     readonly property string backCommand: "rpm-ostree rollback 2>&1"
+    // Which versions this PC follows: "stable", "testing", or "other" for a
+    // PC that somebody pointed at another image by hand. See
+    // /usr/libexec/nozaos-channel.
+    property string channel: ""
+    readonly property string channelCommand: "/usr/libexec/nozaos-channel show 2>/dev/null"
+    readonly property string toStableCommand: "/usr/libexec/nozaos-channel set stable 2>&1"
+    readonly property string toTestingCommand: "/usr/libexec/nozaos-channel set testing 2>&1"
     readonly property string restartCommand: "busctl --user call org.kde.LogoutPrompt /LogoutPrompt org.kde.LogoutPrompt promptReboot"
 
     function readStatus(text) {
@@ -104,8 +111,28 @@ KCM.SimpleKCM {
                 note = i18n("The previous version starts at the next restart.");
             }
         }
+        else if (command === toStableCommand || command === toTestingCommand) {
+            const stable = command === toStableCommand;
+            if (exitCode !== 0 && (output.includes("manifest unknown") || output.includes("not found"))) {
+                note = stable ? i18n("There is no stable release yet. This PC keeps getting the testing versions.") : i18n("The testing versions could not be found: %1", lastLine(output));
+                noteIsError = true;
+            } else if (exitCode !== 0) {
+                note = i18n("The change could not be made: %1", lastLine(output));
+                noteIsError = true;
+            } else {
+                note = stable ? i18n("This PC now follows the stable versions. Restart to start using the newest one.") : i18n("This PC now follows the testing versions. Restart to start using the newest one.");
+            }
+            run(channelCommand);
+        }
         busy = "";
         run(statusCommand);
+    }
+
+    function follow(wanted) {
+        note = "";
+        noteIsError = false;
+        busy = "channel";
+        run(wanted === "stable" ? toStableCommand : toTestingCommand);
     }
 
     function lastLine(text) {
@@ -116,13 +143,15 @@ KCM.SimpleKCM {
     P5Support.DataSource {
         id: commands
         engine: "executable"
-        connectedSources: [page.statusCommand, page.nameCommand]
+        connectedSources: [page.statusCommand, page.nameCommand, page.channelCommand]
         onNewData: (source, data) => {
             disconnectSource(source);
             if (source === page.statusCommand)
                 page.readStatus(data.stdout);
             else if (source === page.nameCommand)
                 page.systemName = data.stdout.trim() || "NozaOS";
+            else if (source === page.channelCommand)
+                page.channel = data.stdout.trim().split(" ")[0];
             else if (source !== page.restartCommand)
                 page.finished(source, data.stdout, data["exit code"]);
         }
@@ -251,6 +280,45 @@ KCM.SimpleKCM {
                         page.busy = "back";
                         page.run(page.backCommand);
                     }
+                }
+            }
+        }
+
+        // Stable or testing.
+        Kirigami.AbstractCard {
+            Layout.fillWidth: true
+            visible: page.channel === "stable" || page.channel === "testing"
+
+            contentItem: ColumnLayout {
+                spacing: Kirigami.Units.smallSpacing
+
+                Kirigami.Heading {
+                    Layout.fillWidth: true
+                    level: 4
+                    text: i18n("Which versions this PC gets")
+                }
+
+                QQC2.RadioButton {
+                    Layout.fillWidth: true
+                    enabled: page.busy === ""
+                    checked: page.channel === "stable"
+                    text: i18n("Stable: versions released after they were tested. Recommended.")
+                    onClicked: if (page.channel !== "stable") page.follow("stable")
+                }
+
+                QQC2.RadioButton {
+                    Layout.fillWidth: true
+                    enabled: page.busy === ""
+                    checked: page.channel === "testing"
+                    text: i18n("Testing: every new version as soon as it is built. For people who help test NozaOS.")
+                    onClicked: if (page.channel !== "testing") page.follow("testing")
+                }
+
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    opacity: 0.8
+                    text: i18n("Changing this downloads the other version; it starts at the next restart, and the version in use now is kept as the one to go back to.")
                 }
             }
         }

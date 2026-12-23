@@ -26,7 +26,7 @@ Rules that apply to every item:
 | 10 | Housekeeping | Key backup, one open pull request, small clean-ups |
 | 11 | Vietnamese | Asked for on 2026-12-23. All eight steps are in the repo and were seen on the X280: the start menu, Settings, Files, This PC and the assistant in Vietnamese, with Telex typing. The user approved the word list. Open: the installer in Vietnamese, about 45 Settings page names that stay English |
 | 12 | A loop that improves NozaOS | Asked for on 2026-12-23 ("recursive self-improvement"). Seven stages planned, none built. Today the loop is run by hand: a person asks, an assistant session changes the repo, the tests judge it |
-| 13 | Apps and everyday gaps | Asked for on 2026-12-23. The basics are in (browser, files, office, mail, PDF, photos, Windows apps). Missing on day one: a media player, paint, scanning, backup of personal files, a remote desktop client, a camera app. Nothing of this section is built |
+| 13 | Apps and everyday gaps | Asked for on 2026-12-23. In the repo and seen on the X280: the six missing apps, the tidy menu, Win+A and Win+N, the "Choose your apps" page, the Security page. Unfinished: backup seen end to end, web apps, files from Windows, cloud drives (see the log) |
 
 Suggested order: 1 and 2 first, because a real PC is on the desk now; then 3, 4 and 6
 (small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word.
@@ -397,3 +397,37 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
   then for a plan of all seven stages. Added as section 12. Nothing of it is built.
 - **2026-12-23:** the user approved the Vietnamese word list as it stands, asked which
   apps to bundle, and said to add the answer to the plan: section 13.
+- **2026-12-23, later:** the user said to do everything open in the plan without asking.
+  Work stopped part-way when the session's usage limit was reached. State at that point:
+  - **Boot test of the Vietnamese build (`ce042db`): 77 of 77 pass**, the eight Vietnamese
+    checks included. Its extra start "in Vietnamese" came up in English: the test set the
+    system's language but the screens did not follow. The test now also sets the account
+    and reports what it did; not yet run again.
+  - **Standard ISO: built, install test passed. Nvidia ISO: built; the installed system
+    again showed a black screen with a mouse pointer** in the test VM (which has no Nvidia
+    card). The log upload failed on a typing slip in the test; fixed, not yet run again.
+  - **13a, 13g, 13h, 13i, 13c: in `93cb735`, seen on the X280.** VLC plays an H.264 video
+    with sound; Paint, Scan, Remote Desktop, Camera and Backups open; the menu names and
+    hidden entries are in place; Win+A opens the tray's panel and Win+N the notifications;
+    Tips has "Choose your apps" and cards for Backups and Phone, in Vietnamese, and both
+    NozaOS pages now keep inside the window (their buttons had been out of sight since the
+    page was first made). Not seen: the camera's picture (the X280's shutter is closed or
+    the camera is off: a frame read straight from it is black), a scan (no scanner), a
+    phone linked.
+  - **13b: partly.** Backups (Kup) is installed and its page opens. A backup and a restore
+    were not seen: a test plan loaded but the run started over D-Bus produced no files.
+  - **13f: built by a helper, seen on the X280 in Settings** under Privacy & security:
+    firewall on, update waiting, disk not encrypted, Secure Boot off. The firewall switch
+    and its password dialog have not been pressed.
+  - **12f: built, seen in part.** `/usr/libexec/nozaos-channel` (11 unit tests) and a
+    stable/testing choice on the Update page, seen on the X280 showing Testing. "Promote
+    to stable" now moves both versions, keeps the previous release, refuses unless the
+    boot test and both install tests passed, and can withdraw. Never run.
+  - **Helpers stopped unfinished, their files left in the checkout and not committed:**
+    12a (measuring the assistant), 12b (notes and feedback; it edits the AI core, the
+    assistant widget and Settings > AI), 12e (problem reports), 13d (web apps), 13e (files
+    from Windows), 13j (cloud drives). None of it is checked. The X280 was sent the AI
+    core while 12b was half-written, so the assistant there may misbehave until the files
+    are pushed again or the PC is restarted.
+  - **Not started:** 12c, 12d, 12g, 5d, the later AI items (8g to 8j), and the leftovers of
+    sections 1 to 10.

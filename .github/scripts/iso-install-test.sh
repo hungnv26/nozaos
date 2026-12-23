@@ -108,10 +108,20 @@ if ! wait_for_line "${OUT}/vm/results.txt" "DONE" 900; then
     type_text "${TEST_PASSWORD}"
     monitor "sendkey ret"
     sleep 6
+    # Only lower-case letters and a few signs can be typed here: the first
+    # try used "curl -T", lost the capital and sent nothing.
     type_text "journalctl -b -p 5 | tail -n 4000 | tee j.txt | wc -l"
     monitor "sendkey ret"
     sleep 20
-    type_text "curl -s -T j.txt 10.0.2.2:${PORT}/journal-console.txt"
+    # The desktop's own lines at any level, and what is set for graphics:
+    # the Nvidia version came up as a black screen with a mouse pointer.
+    type_text "journalctl -b | grep -i -e plasmashell -e kwin -e nvidia -e egl -e drm | tail -n 600 >> j.txt"
+    monitor "sendkey ret"
+    sleep 10
+    type_text "env | grep -i -e nv -e gbm -e glx -e kwin >> j.txt; lsmod | grep -i -e nv -e virtio_gpu >> j.txt"
+    monitor "sendkey ret"
+    sleep 5
+    type_text "curl -s --upload-file j.txt 10.0.2.2:${PORT}/journal-console.txt"
     monitor "sendkey ret"
     wait_for_line "${OUT}/vm/journal-console.txt" "" 60 || true
     shot "installed-5-text-console"

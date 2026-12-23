@@ -93,6 +93,11 @@ type_text() {
             ":") key="shift-semicolon" ;;
             "|") key="shift-backslash" ;;
             "_") key="shift-minus" ;;
+            ">") key="shift-dot" ;;
+            ";") key="semicolon" ;;
+            "=") key="equal" ;;
+            ",") key="comma" ;;
+            "&") key="shift-7" ;;
             *) key="${char}" ;;
         esac
         monitor "sendkey ${key}"

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "See what protects this PC: the firewall, updates, disk encryption and Secure Boot",
+        "Description[vi]": "Xem những gì đang bảo vệ máy tính này: tường lửa, cập nhật, mã hoá ổ đĩa và Secure Boot",
+        "Icon": "preferences-security",
+        "Name": "Security",
+        "Name[vi]": "Bảo mật"
+    },
+    "X-KDE-Keywords": "security,protection,protected,firewall,virus,viruses,antivirus,malware,encryption,encrypted,secure boot,updates,lock,safe",
+    "X-KDE-Keywords[vi]": "bảo mật,bảo vệ,an toàn,tường lửa,vi-rút,virus,diệt vi-rút,phần mềm độc hại,mã hoá,secure boot,khởi động an toàn,cập nhật,khoá",
+    "X-KDE-System-Settings-Parent-Category": "security-privacy",
+    "X-KDE-Weight": 1
+}

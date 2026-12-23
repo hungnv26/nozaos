@@ -1,17 +1,39 @@
 ---
-# Makes the newest build the "stable" one.
+# Makes the newest build the "stable" one, or takes a stable release back.
 #
-# Every push to main publishes ghcr.io/<owner>/nozaos:latest: the testing
-# channel. This workflow, started by hand, gives that same image the tag
-# "stable" as well. Nothing is rebuilt or signed again: a tag is a second name
-# for the same image, and the signature belongs to the image, not the name.
+# Every push to main publishes two images: ghcr.io/<owner>/nozaos:latest and,
+# for PCs with an Nvidia card, :nvidia. Those are the testing channel. This
+# workflow, started by hand, gives the same two images the names "stable" and
+# "nvidia-stable" as well. Nothing is rebuilt or signed again: a name is a
+# second label for the same image, and the signature belongs to the image.
+# The image that was stable until then is kept under "stable-previous" and
+# "nvidia-stable-previous".
 #
-# Run it when a build has passed its boot test and has been tried on a real
-# PC. It refuses an image whose signature does not match cosign.pub, and it
-# starts the Installer ISO workflow so that the release has its own ISO.
+# "promote" refuses to go on unless, for the commit the images were built
+# from, the boot test passed and the Installer ISO's install test passed for
+# both versions. "force" skips that gate and says so in the summary; it does
+# not skip the signature check. Change plan 12f adds two more conditions
+# later: clean nightly runs on real PCs and no rise in PCs going back.
+#
+# "withdraw" points stable back at the previous release, for when a release
+# turns out to be bad. PCs on the stable channel then get the older image as
+# their next update.
+#
+# A release gets installers of its own: the Installer ISO workflow is started
+# for both versions at the end.
 name: Promote to stable
 on:
   workflow_dispatch:
+    inputs:
+      action:
+        description: "promote: latest becomes stable. withdraw: stable goes back to the release before"
+        type: choice
+        options: [promote, withdraw]
+        default: promote
+      force:
+        description: "Promote even though a test has not passed for this build (say why in the run's notes)"
+        type: boolean
+        default: false
 
 env:
   IMAGE: "ghcr.io/${{ github.repository_owner }}/nozaos"
@@ -21,7 +43,7 @@ concurrency:
 
 jobs:
   promote:
-    name: Tag the latest image as stable
+    name: Move the stable names
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -37,36 +59,120 @@ jobs:
         with:
           cosign-release: 'v3.1.5'
 
-      - name: Find the image and check its signature
-        id: image
-        run: |
-          set -euo pipefail
-          digest="$(skopeo inspect --format '{{.Digest}}' "docker://${IMAGE}:latest")"
-          version="$(skopeo inspect --format '{{index .Labels "org.opencontainers.image.version"}}' "docker://${IMAGE}:latest")"
-          echo "Promoting ${IMAGE}@${digest} (${version})"
-          cosign verify --key cosign.pub "${IMAGE}@${digest}" > /dev/null
-          echo "digest=${digest}" >> "$GITHUB_OUTPUT"
-          echo "version=${version}" >> "$GITHUB_OUTPUT"
-
-      - name: Tag it as stable
+      - name: Sign in to the image server
         env:
-          DIGEST: ${{ steps.image.outputs.digest }}
-          VERSION: ${{ steps.image.outputs.version }}
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: skopeo login ghcr.io --username "${{ github.actor }}" --password-stdin <<< "${TOKEN}"
+
+      # The two images to release, each checked against the NozaOS key, and
+      # the commit they were built from (the end of the version label,
+      # "latest.20261223-ce042db").
+      - name: Find the images and check their signatures
+        id: images
+        if: inputs.action == 'promote'
         run: |
           set -euo pipefail
-          skopeo login ghcr.io --username "${{ github.actor }}" --password-stdin <<< "${TOKEN}"
-          skopeo copy --all --preserve-digests "docker://${IMAGE}@${DIGEST}" "docker://${IMAGE}:stable"
-          now="$(skopeo inspect --format '{{.Digest}}' "docker://${IMAGE}:stable")"
-          if [[ "${now}" != "${DIGEST}" ]]; then
-            echo "stable is ${now}, expected ${DIGEST}" >&2
-            exit 1
-          fi
-          echo "### stable is now ${VERSION}" >> "$GITHUB_STEP_SUMMARY"
-          echo "\`${IMAGE}@${DIGEST}\`" >> "$GITHUB_STEP_SUMMARY"
+          for pair in latest:standard nvidia:nvidia; do
+            tag="${pair%%:*}"; variant="${pair##*:}"
+            digest="$(skopeo inspect --format '{{.Digest}}' "docker://${IMAGE}:${tag}")"
+            version="$(skopeo inspect --format '{{index .Labels "org.opencontainers.image.version"}}' "docker://${IMAGE}:${tag}")"
+            echo "${variant}: ${IMAGE}@${digest} (${version})"
+            cosign verify --key cosign.pub "${IMAGE}@${digest}" > /dev/null
+            echo "${variant}_digest=${digest}" >> "$GITHUB_OUTPUT"
+            echo "${variant}_version=${version}" >> "$GITHUB_OUTPUT"
+            echo "${variant}_commit=${version##*-}" >> "$GITHUB_OUTPUT"
+          done
 
-      # A release gets an installer of its own; see installer-iso.yml.
-      - name: Build the installer ISO for this release
+      - name: Check that the tests passed for this build
+        if: inputs.action == 'promote'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run installer-iso.yml --repo "${{ github.repository }}"
+          STANDARD_COMMIT: ${{ steps.images.outputs.standard_commit }}
+          NVIDIA_COMMIT: ${{ steps.images.outputs.nvidia_commit }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          problems=()
+          if [[ "${STANDARD_COMMIT}" != "${NVIDIA_COMMIT}" ]]; then
+            problems+=("the two versions were built from different commits (${STANDARD_COMMIT} and ${NVIDIA_COMMIT})")
+          fi
+          # Newest finished run of a workflow for the commit: its conclusion.
+          result() {
+            gh run list --repo "${{ github.repository }}" --workflow "$1" --limit 40 \
+              --json headSha,conclusion,status,displayTitle \
+              --jq "[.[] | select(.headSha | startswith(\"${STANDARD_COMMIT}\")) | select(.status == \"completed\") $2][0].conclusion // \"none\""
+          }
+          boot="$(result boot-test.yml "")"
+          [[ "${boot}" == success ]] || problems+=("boot test: ${boot}")
+          # The ISO workflow is started by hand, once for each version; the
+          # run's title names the version.
+          for variant in standard nvidia; do
+            iso="$(result installer-iso.yml "| select(.displayTitle | test(\"${variant}\"; \"i\"))")"
+            [[ "${iso}" == success ]] || problems+=("installer and install test, ${variant}: ${iso}")
+          done
+          {
+            echo "### Tests for ${STANDARD_COMMIT}"
+            if ((${#problems[@]} == 0)); then
+              echo "Boot test and both install tests passed."
+            else
+              printf -- '- %s\n' "${problems[@]}"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if ((${#problems[@]} > 0)); then
+            if [[ "${FORCE}" == true ]]; then
+              echo "**Promoted anyway: \"force\" was ticked.**" >> "$GITHUB_STEP_SUMMARY"
+            else
+              printf '%s\n' "${problems[@]}" >&2
+              echo "Not promoted. Fix the tests, or run again with \"force\"." >&2
+              exit 1
+            fi
+          fi
+
+      - name: Give the images the stable names
+        if: inputs.action == 'promote'
+        env:
+          STANDARD_DIGEST: ${{ steps.images.outputs.standard_digest }}
+          NVIDIA_DIGEST: ${{ steps.images.outputs.nvidia_digest }}
+          VERSION: ${{ steps.images.outputs.standard_version }}
+        run: |
+          set -euo pipefail
+          move() {
+            local digest="$1" name="$2" now
+            # Keep what was stable until now, unless this is the first release
+            # or the same image is being promoted a second time.
+            if now="$(skopeo inspect --format '{{.Digest}}' "docker://${IMAGE}:${name}" 2> /dev/null)" && [[ "${now}" != "${digest}" ]]; then
+              skopeo copy --all --preserve-digests "docker://${IMAGE}@${now}" "docker://${IMAGE}:${name}-previous"
+            fi
+            skopeo copy --all --preserve-digests "docker://${IMAGE}@${digest}" "docker://${IMAGE}:${name}"
+            now="$(skopeo inspect --format '{{.Digest}}' "docker://${IMAGE}:${name}")"
+            [[ "${now}" == "${digest}" ]] || { echo "${name} is ${now}, expected ${digest}" >&2; exit 1; }
+            echo "\`${IMAGE}:${name}\` is \`${digest}\`" >> "$GITHUB_STEP_SUMMARY"
+          }
+          echo "### stable is now ${VERSION}" >> "$GITHUB_STEP_SUMMARY"
+          move "${STANDARD_DIGEST}" stable
+          move "${NVIDIA_DIGEST}" nvidia-stable
+
+      - name: Point the stable names back at the release before
+        if: inputs.action == 'withdraw'
+        run: |
+          set -euo pipefail
+          echo "### stable withdrawn" >> "$GITHUB_STEP_SUMMARY"
+          for name in stable nvidia-stable; do
+            if ! previous="$(skopeo inspect --format '{{.Digest}}' "docker://${IMAGE}:${name}-previous" 2> /dev/null)"; then
+              echo "There is no ${name}-previous to go back to." >&2
+              exit 1
+            fi
+            cosign verify --key cosign.pub "${IMAGE}@${previous}" > /dev/null
+            skopeo copy --all --preserve-digests "docker://${IMAGE}@${previous}" "docker://${IMAGE}:${name}"
+            echo "\`${IMAGE}:${name}\` is back at \`${previous}\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      # A release gets installers of its own; see installer-iso.yml.
+      - name: Build the installer ISOs for this release
+        if: inputs.action == 'promote'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run installer-iso.yml --repo "${{ github.repository }}" -f variant=standard
+          sleep 5
+          gh workflow run installer-iso.yml --repo "${{ github.repository }}" -f variant=nvidia

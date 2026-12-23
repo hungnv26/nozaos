@@ -38,6 +38,26 @@ msgid "The previous version starts at the next restart."
 msgstr "Phiên bản trước sẽ chạy từ lần khởi động lại tới."
 
 #. settings_pages/update/ui/main.qml
+msgid "There is no stable release yet. This PC keeps getting the testing versions."
+msgstr "Chưa có bản phát hành ổn định nào. Máy tính này tiếp tục nhận các phiên bản thử nghiệm."
+
+#. settings_pages/update/ui/main.qml
+msgid "The testing versions could not be found: %1"
+msgstr "Không tìm thấy các phiên bản thử nghiệm: %1"
+
+#. settings_pages/update/ui/main.qml
+msgid "The change could not be made: %1"
+msgstr "Không thể thực hiện thay đổi: %1"
+
+#. settings_pages/update/ui/main.qml
+msgid "This PC now follows the stable versions. Restart to start using the newest one."
+msgstr "Máy tính này giờ nhận các phiên bản ổn định. Khởi động lại để bắt đầu dùng bản mới nhất."
+
+#. settings_pages/update/ui/main.qml
+msgid "This PC now follows the testing versions. Restart to start using the newest one."
+msgstr "Máy tính này giờ nhận các phiên bản thử nghiệm. Khởi động lại để bắt đầu dùng bản mới nhất."
+
+#. settings_pages/update/ui/main.qml
 msgid "Restart to finish updating"
 msgstr "Khởi động lại để hoàn tất cập nhật"
 
@@ -84,3 +104,19 @@ msgstr "Máy tính này chưa giữ phiên bản trước nào. Sau bản cập 
 #. settings_pages/update/ui/main.qml
 msgid "Go back"
 msgstr "Quay lại bản trước"
+
+#. settings_pages/update/ui/main.qml
+msgid "Which versions this PC gets"
+msgstr "Máy tính này nhận những phiên bản nào"
+
+#. settings_pages/update/ui/main.qml
+msgid "Stable: versions released after they were tested. Recommended."
+msgstr "Ổn định: các phiên bản được phát hành sau khi đã kiểm thử. Nên dùng."
+
+#. settings_pages/update/ui/main.qml
+msgid "Testing: every new version as soon as it is built. For people who help test NozaOS."
+msgstr "Thử nghiệm: mọi phiên bản mới ngay khi vừa được tạo. Dành cho người giúp kiểm thử NozaOS."
+
+#. settings_pages/update/ui/main.qml
+msgid "Changing this downloads the other version; it starts at the next restart, and the version in use now is kept as the one to go back to."
+msgstr "Thay đổi mục này sẽ tải về phiên bản kia; nó bắt đầu chạy ở lần khởi động lại tiếp theo, và phiên bản đang dùng được giữ lại để có thể quay lại."

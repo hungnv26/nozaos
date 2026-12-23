@@ -1,0 +1,8 @@
+Id=rpm-ostreed-automatic.timer
+ActiveState=active
+LastTriggerUSec=@1797981151
+Result=success
+
+Id=rpm-ostreed-automatic.service
+ActiveState=inactive
+Result=success

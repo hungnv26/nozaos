@@ -1,0 +1,26 @@
+#!/bin/bash
+# The only things the Security page of Settings can do with administrator
+# rights: switch the firewall on, or off.
+#
+# Run through pkexec, so the system's own password dialog comes first (see
+# /usr/share/polkit-1/actions/org.nozaos.security.policy). The list below is
+# fixed: anything else is refused, whatever asks for it.
+#
+# "on" also makes the firewall start with the PC; "off" also stops it from
+# starting with the PC, so that the switch still shows the truth after a
+# restart.
+set -euo pipefail
+
+if [[ $# -eq 2 && "$1" == "firewall" ]]; then
+    case "$2" in
+        on)
+            exec systemctl enable --now firewalld.service
+            ;;
+        off)
+            exec systemctl disable --now firewalld.service
+            ;;
+    esac
+fi
+
+echo "nozaos-security-helper: refused." >&2
+exit 2

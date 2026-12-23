@@ -1,0 +1,33 @@
+{
+  "deployments": [
+    {
+      "booted": false,
+      "staged": true,
+      "version": "latest.20261222-8b51e33",
+      "timestamp": 1797983948,
+      "pinned": false,
+      "checksum": "498e242ecd9b90605febcf6d33b0e6bbe9fa574c855b4a1da1aaac216942043d",
+      "container-image-reference": "ostree-image-signed:docker://ghcr.io/hungnv26/nozaos:latest"
+    },
+    {
+      "booted": true,
+      "staged": false,
+      "version": "latest.20261222-96dfc66",
+      "timestamp": 1797945426,
+      "pinned": false,
+      "checksum": "046e891c5d4b1d986264d6824c33a1654af327c4501c6ec02e3b8c313a221904",
+      "container-image-reference": "ostree-image-signed:docker://ghcr.io/hungnv26/nozaos:latest"
+    }
+  ],
+  "transaction": null,
+  "cached-update": {
+    "osname": "default",
+    "origin": "ostree-image-signed:docker://ghcr.io/hungnv26/nozaos:latest",
+    "deployment": "default-498e242ecd9b90605febcf6d33b0e6bbe9fa574c855b4a1da1aaac216942043d.0",
+    "update-sha256": "046e891c5d4b1d986264d6824c33a1654af327c4501c6ec02e3b8c313a221904",
+    "ref-has-new-commit": true,
+    "checksum": "498e242ecd9b90605febcf6d33b0e6bbe9fa574c855b4a1da1aaac216942043d",
+    "timestamp": 1797983948
+  },
+  "update-driver": null
+}

@@ -197,6 +197,26 @@ check "Settings has the NozaOS Update page" settings_page kcm_nozaos_update "Noz
 check "Settings has the Windows apps page" settings_page kcm_nozaos_windowsapps "Windows apps"
 check "Settings has the Accounts page" settings_page kcm_nozaos_accounts "Accounts"
 check "Settings has the Gaming page" settings_page kcm_nozaos_gaming "Gaming"
+check "Settings has the Security page" settings_page kcm_nozaos_security "Security"
+firewall_is_on() {
+    [[ "$(/usr/libexec/nozaos-security-status firewall.state)" == on &&
+        "$(/usr/libexec/nozaos-security-status firewall.starts_with_pc)" == true ]] ||
+        { /usr/libexec/nozaos-security-status; return 1; }
+}
+security_helper_refuses() {
+    local status=0
+    /usr/libexec/nozaos-security-helper firewall sideways > /dev/null 2>&1 || status=$?
+    [[ ${status} -eq 2 ]] || { echo "the helper answered ${status}"; return 1; }
+}
+check "The firewall is on and starts with the PC" firewall_is_on
+check "The Security page's helper refuses anything but the firewall switch" security_helper_refuses
+# The Update page's choice between stable and testing versions (12f).
+follows_a_channel() {
+    local answer
+    answer="$(/usr/libexec/nozaos-channel show 2>&1)" || { echo "${answer}"; return 1; }
+    [[ "${answer}" == "testing "* || "${answer}" == "stable "* ]] || { echo "${answer}"; return 1; }
+}
+check "The system knows which versions it follows" follows_a_channel
 # Plasma takes a general icon of the first icon set before a specific one of
 # the next set; build_files/tweaks.sh links the specific ones in. The set's
 # own folders must still win.
@@ -407,6 +427,7 @@ language_follows_choice() {
 vietnamese_texts() {
     says dolphin "Dolphin" "Tệp" && says kcm_nozaos_ai "Saved." "Đã lưu." &&
         says nozaos-tips "Choose your apps" "Chọn ứng dụng của bạn" &&
+        says kcm_nozaos_security "Firewall settings" "Thiết lập tường lửa" &&
         says plasma_applet_org.nozaos.startmenu "Pinned" "Đã ghim" && says nozaos "Not now" "Để sau" &&
         says nozaos-ai "Disk space" "Dung lượng đĩa"
 }

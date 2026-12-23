@@ -1,0 +1,83 @@
+#!/usr/bin/bash
+# Which line of NozaOS versions this PC follows, and a way to change it.
+#
+#   nozaos-channel show          prints "<channel> <image>", channel being
+#                                stable, testing or other
+#   nozaos-channel set stable    follow the versions released after testing
+#   nozaos-channel set testing   follow every new build
+#
+# A channel is a name on the image server: "latest" is every build, "stable"
+# is the build somebody released (the Promote to stable workflow in the
+# repo). The version for Nvidia cards has the same pair under the names
+# "nvidia" and "nvidia-stable". Changing channel asks the system's update
+# service to fetch the other name; it starts at the next restart, and the
+# version in use stays as the one to go back to. Every channel is signed with
+# the same key, and an unsigned image is refused as before.
+#
+# Used by Settings > NozaOS Update.
+
+set -euo pipefail
+
+rpm_ostree="${NOZAOS_RPM_OSTREE:-rpm-ostree}"
+
+# The image this PC runs, as the update service names it, for example
+# ostree-image-signed:docker://ghcr.io/hungnv26/nozaos:latest
+reference() {
+    "${rpm_ostree}" status --json | jq -r '
+        [.deployments[] | select(.booted)][0]["container-image-reference"] // empty'
+}
+
+# "latest" -> testing, "nvidia-stable" -> stable, anything else -> other.
+channel_of() {
+    case "$1" in
+        latest | nvidia) echo testing ;;
+        stable | nvidia-stable) echo stable ;;
+        *) echo other ;;
+    esac
+}
+
+# The name to follow for a channel, in the family (standard or Nvidia) of the
+# name in use now. A PC on some other name is not moved: it was put there on
+# purpose.
+tag_for() {
+    local channel="$1" current="$2"
+    case "${current}" in
+        latest | stable) [[ "${channel}" == stable ]] && echo stable || echo latest ;;
+        nvidia | nvidia-stable) [[ "${channel}" == stable ]] && echo nvidia-stable || echo nvidia ;;
+        *) return 1 ;;
+    esac
+}
+
+ref="$(reference)"
+if [[ -z "${ref}" || "${ref}" != *:* ]]; then
+    echo "This system does not follow an image, so it has no channel." >&2
+    exit 3
+fi
+image="${ref%:*}"
+tag="${ref##*:}"
+
+case "${1:-show}" in
+    show)
+        echo "$(channel_of "${tag}") ${ref}"
+        ;;
+    set)
+        wanted="${2:-}"
+        if [[ "${wanted}" != stable && "${wanted}" != testing ]]; then
+            echo "usage: nozaos-channel set stable|testing" >&2
+            exit 2
+        fi
+        if ! new="$(tag_for "${wanted}" "${tag}")"; then
+            echo "This PC follows \"${tag}\", which is neither channel; it is left as it is." >&2
+            exit 4
+        fi
+        if [[ "${new}" == "${tag}" ]]; then
+            echo "Already on ${wanted}."
+            exit 0
+        fi
+        exec "${rpm_ostree}" rebase "${image}:${new}"
+        ;;
+    *)
+        echo "usage: nozaos-channel show | set stable|testing" >&2
+        exit 2
+        ;;
+esac
