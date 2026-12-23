@@ -36,7 +36,7 @@ jobs:
           docker run --rm -v "${PWD}:/repo" --workdir /repo registry.fedoraproject.org/fedora:45 bash -c '
             set -e
             dnf5 install -y --setopt=install_weak_deps=False \
-              ShellCheck yamllint desktop-file-utils python3 git diffutils findutils \
+              ShellCheck yamllint desktop-file-utils python3 git diffutils findutils jq \
               qt6-qtdeclarative-devel plasma-workspace plasma-welcome kf6-kirigami-addons > /dev/null
             git config --global --add safe.directory /repo
             tools/lint.sh

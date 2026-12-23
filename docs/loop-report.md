@@ -32,7 +32,7 @@ switched off, and no night has run by schedule.
 | --- | --- |
 | Checks on a booted image | 106 in the script; 82 passed on the last image tested (build of 2026-12-23) |
 | Unit tests | 870 and more across eight areas |
-| Past incidents replayed | 10 |
+| Past incidents replayed | 11 |
 | Assistant score | see `docs/assistant-eval.md` for the first one on record |
 | Nights with a nightly run | 0 by schedule; 2 runs by hand on the X280 (83 passed, 6 failed: checks newer than its image) |
 | Hours from a failure to a pull request | not measurable: the agent is off |

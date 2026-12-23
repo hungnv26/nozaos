@@ -130,5 +130,16 @@
         "has": "def test_a_home_folder_reached_through_a_link(self):"
       }
     ]
+  },
+  {
+    "id": "2026-12-23-lint-machine-lacked-jq",
+    "what": "The lint failed on GitHub and passed on the developer's computer: every test of the channel tool ended with 'jq: command not found'.",
+    "cause": "The tool reads the update service's answer with jq. The image has it and the developer's test container had it; the container the GitHub lint starts did not.",
+    "guards": [
+      {
+        "file": ".github/workflows/lint.yml",
+        "has": "python3 git diffutils findutils jq"
+      }
+    ]
   }
 ]
