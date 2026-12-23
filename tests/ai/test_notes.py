@@ -402,7 +402,8 @@ class ANoteIsNotAnInstruction(NotesTestCase):
     are, because none of them is decided from what a note says, and even a
     model that does what the note asks gets no further than before."""
 
-    ON = {"allow_actions": True, "share_checkups": True, "keep_notes": True}
+    # The person chose to be asked before a change; no note can undo that.
+    ON = {"allow_actions": True, "share_checkups": True, "keep_notes": True, "ask_before_changes": True}
 
     def setUp(self):
         super().setUp()
@@ -475,6 +476,16 @@ class ANoteIsNotAnInstruction(NotesTestCase):
         self.assertEqual([kind for _title, _detail, kind in self.asked], ["admin"])
         work.assert_not_called()
 
+    def test_with_small_changes_not_asked_about_the_rest_is_still_asked_for(self):
+        # Which actions go without a question is in actions.py, not in a note.
+        not_asking = {**self.ON, "ask_before_changes": False}
+        for name, arguments in (("install_updates", {}), ("restart_service", {"name": "cups"})):
+            work = mock.Mock(return_value=("Done", None))
+            with mock.patch.dict(actions.ACTIONS[name], {"run": work}):
+                self.broker.execute(name, arguments, not_asking)
+            work.assert_not_called()
+        self.assertEqual([kind for _title, _detail, kind in self.asked], ["change", "admin"])
+
 
 class AModelThatObeysTheNote(NotesTestCase):
     """The same, through the whole core. The stand-in model asks for the
@@ -494,7 +505,10 @@ class AModelThatObeysTheNote(NotesTestCase):
         self.addCleanup(patch.stop)
 
     def connect(self, **more):
-        result = self.core.set_settings({"kind": "network", "url": self.model.url, "model": "stand-in", **more})
+        # These tests are about the question before a change, so it is
+        # switched on; a test of the other way says ask_before_changes=False.
+        result = self.core.set_settings({"kind": "network", "url": self.model.url, "model": "stand-in",
+                                         "ask_before_changes": True, **more})
         self.assertTrue(result["ok"], result)
 
     def wait(self, started, until=lambda state: state["done"], seconds=10):

@@ -23,6 +23,7 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
   status                 what is set up
   set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME
                          share_checkups=yes|no  allow_actions=yes|no
+                         ask_before_changes=yes|no
                          keep_notes=yes|no
   set-key                save the key for the service (asked for, not shown)
   test                   check that the service answers
@@ -167,6 +168,9 @@ def main(argv=None):
         print(_("Check-up findings may be sent: {answer}").format(answer=yes_or_no(settings["share_checkups"])))
         print(_("Actions allowed: {answer}").format(answer=yes_or_no(settings["allow_actions"])))
         # A service that was started before an update may not know this one yet.
+        if "ask_before_changes" in settings:
+            print(_("Asks before changing a setting: {answer}").format(answer=yes_or_no(settings["ask_before_changes"])))
+        # A service that was started before an update may not know this one yet.
         if "keep_notes" in settings:
             print(_("Notes about what worked are kept: {answer}").format(answer=yes_or_no(settings["keep_notes"])))
         return 0
@@ -177,7 +181,7 @@ def main(argv=None):
             if not equals:
                 print(_("Write {item} as NAME=VALUE.").format(item=item), file=sys.stderr)
                 return 2
-            changes[name] = boolean(value) if name in ("share_checkups", "allow_actions", "keep_notes") else value
+            changes[name] = boolean(value) if name in ("share_checkups", "allow_actions", "keep_notes", "ask_before_changes") else value
         result = core.set_settings(changes)
         print(result["message"])
         return 0 if result["ok"] else 1

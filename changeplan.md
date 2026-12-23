@@ -158,7 +158,10 @@ Rules for every item here:
 
 - **Nothing leaves the PC** until the user has set up a provider in Settings > AI.
 - **A model never gets unrestricted administrator rights.** Changes go through a fixed
-  list of actions, ask first in a dialog NozaOS draws, and are logged.
+  list of actions, ask first in a dialog NozaOS draws, and are logged. **Changed by the
+  user on 2026-12-24:** a small change to the person's own settings (theme, Night Light,
+  volume, mute) is made without the question, unless "Ask before changing a setting" is
+  switched on in Settings > AI. Downloading updates and restarting a service always ask.
 - **Text the assistant reads is not an instruction:** web pages, files, logs and
   screenshots can hold text aimed at the model.
 - **The core stays free of desktop code** (plain Python behind one interface), so that a
@@ -195,7 +198,7 @@ without one.
 
 | What | Default |
 | --- | --- |
-| Providers shown by name in Settings > AI | None by name at first: "Online service (address and key)" and "Another computer on my network". The user names the ones to add |
+| Providers shown by name in Settings > AI | **Decided 2026-12-24:** the online service is picked from a list (Claude, OpenAI, Gemini, OpenRouter, Another service); see the log |
 | Look | The system themes with the existing blue, not the roadmap's navy and violet |
 | Names | "NozaOS Assistant" and "Settings > AI" |
 | Testing against the Mac Studio's Ollama | Yes, but ask the user before switching Ollama on the Mac to accept connections from the network |
@@ -544,3 +547,27 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
     PC whose boot folder is its own partition, where the job should run as before.
     Also in both logs, not touched: KDE's wait for its start-up picture ends with an
     error line once per session; it does not stay in the list of failed jobs.
+  - **Tools work with Claude, and small changes no longer ask.** The user changed the
+    theme through the assistant with Claude as the service (their screenshot: the
+    question, their yes, "Đã chuyển sang giao diện tối"), then asked why every change
+    asks and said yes to this: `set_setting` (theme, Night Light, volume, mute) runs
+    without the question; a switch in Settings > AI, "Ask before changing a setting",
+    off for a new account, brings the question back; downloading updates and restarting
+    a service always ask. The change is in the permission broker, which is the owner's
+    file: made on the owner's yes in the session. What stays: the fixed list of actions,
+    the check of every value before anything runs (a test found that this check had
+    lived inside the question; it now runs either way), the activity log (decision
+    `allowed`), the note under the answer, and Undo. The action's description for the
+    model changed by one word ("may be asked first"), so the score was measured before
+    and after with `qwen3:4b-instruct` on the Mac: English 94.4% and Vietnamese 87.0%
+    both times, the same questions failing. The score run switches the question on.
+    Seen on the X280 with the files copied over: status says "Asks before changing a
+    setting: no"; the broker, run there with no model, set the volume to the value it
+    had with no question put, refused a volume of 400, and still asked before
+    downloading updates; the switch shows in Settings > AI in Vietnamese. Tests: 436
+    pass; lint passes. Not seen: a chat that changes a setting without the question
+    (the user's next try is the first; it uses their paid key), the switch being
+    clicked, and the two new checks on a booted image. What it costs: with the switch
+    off, anything that steers the model (a note, text it reads) can change those four
+    settings without a question; it cannot reach anything else. The `README` still says
+    every change needs a yes; it belongs to other work and was left.

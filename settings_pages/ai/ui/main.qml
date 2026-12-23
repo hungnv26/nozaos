@@ -30,6 +30,7 @@ KCM.SimpleKCM {
             "model": "",
             "share_checkups": false,
             "allow_actions": true,
+            "ask_before_changes": false,
             "keep_notes": true,
             "has_key": false,
             "configured": false
@@ -168,6 +169,7 @@ KCM.SimpleKCM {
     function showSwitches() {
         checkupsSwitch.checked = saved.share_checkups;
         actionsSwitch.checked = saved.allow_actions;
+        askSwitch.checked = saved.ask_before_changes === true;
         // Only a service from before notes leaves this out; it keeps none.
         notesSwitch.checked = saved.keep_notes === true;
     }
@@ -555,8 +557,15 @@ KCM.SimpleKCM {
 
             SwitchRow {
                 id: actionsSwitch
-                label: i18n("Let the assistant open apps, change settings and find files (it asks before any change)")
+                label: i18n("Let the assistant open apps, change settings and find files")
                 onChosen: page.setOne("allow_actions", checked)
+            }
+
+            SwitchRow {
+                id: askSwitch
+                enabled: actionsSwitch.checked
+                label: i18n("Ask before changing a setting (theme, Night Light, volume). The assistant always asks before it downloads updates or restarts a service")
+                onChosen: page.setOne("ask_before_changes", checked)
             }
 
             // 5. What the assistant has noted about this PC.
@@ -583,7 +592,7 @@ KCM.SimpleKCM {
             QQC2.Label {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
-                text: i18n("When you say that an answer helped with a problem, the assistant keeps a short note: the problem and what worked on this PC. The notes stay on this PC. The ones that fit a later question are sent along with it to the service you chose above. A note is only something the assistant reads: it cannot let the assistant do more, and changes are still asked for first.")
+                text: i18n("When you say that an answer helped with a problem, the assistant keeps a short note: the problem and what worked on this PC. The notes stay on this PC. The ones that fit a later question are sent along with it to the service you chose above. A note is only something the assistant reads: it cannot let the assistant do more than the switches above allow.")
             }
 
             SwitchRow {

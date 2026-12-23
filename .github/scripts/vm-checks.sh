@@ -630,6 +630,25 @@ if ((!on_pc)); then
         grep -q 'switched off' "${WORK}/ai-explain.txt"
     }
     # The stand-in asks for the dark theme whenever it is told "dark theme".
+    # A new account is not asked about a small change like this one (the
+    # owner's choice, 2026-12-24): it is made, logged as made without a
+    # question, and Undo puts it back.
+    ai_small_change_unasked() {
+        ai status | grep -q 'Asks before changing a setting: no' || { ai status; return 1; }
+        ai ask "switch to the dark theme" > "${WORK}/ai-unasked.txt" 2>&1
+        sleep 3
+        theme_is dark || { cat "${WORK}/ai-unasked.txt"; return 1; }
+        latest_action | grep -q -E ' allowed +set_setting ' || { latest_action; return 1; }
+        ai undo
+        sleep 3
+        theme_is light
+    }
+    # With the question switched on, every change waits for a yes. The checks
+    # below this one are about that question, so it stays on for them.
+    ai_asks_when_told_to() {
+        ai set ask_before_changes=yes > /dev/null || return 1
+        ai status | grep -q 'Asks before changing a setting: yes'
+    }
     ai_no_means_no() {
         echo n | nozaos-ai ask "switch to the dark theme" > "${WORK}/ai-no.txt" 2>&1
         sleep 2
@@ -653,6 +672,8 @@ if ((!on_pc)); then
     check "The assistant connects to a model on another computer" ai_connects
     check "A question gets the model's answer" ai_answers
     check "Check-up findings are not sent without the user's agreement" ai_findings_need_consent
+    check "A small change is made without a question, and Undo puts it back" ai_small_change_unasked
+    check "The question before a change can be switched on" ai_asks_when_told_to
     check "A change the user refuses is not made" ai_no_means_no
     check "An action outside the list is refused and logged" ai_refuses_unlisted_action
     check "A change the user allows is made, and Undo puts it back" ai_yes_then_undo
@@ -708,7 +729,7 @@ if ((!on_pc)); then
     check "Remove all empties the notes" ai_forgets_its_notes
     nozaos-ai activity > "${WORK}/ai-activity.txt" 2>&1
     # Back to how a new account starts.
-    ai set kind=off url= model= share_checkups=no > /dev/null 2>&1
+    ai set kind=off url= model= share_checkups=no ask_before_changes=no > /dev/null 2>&1
 fi
 
 # KDE's libraries belong together: one upgraded and its neighbour not means

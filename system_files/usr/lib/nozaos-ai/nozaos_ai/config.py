@@ -22,6 +22,11 @@ DEFAULTS = {
     "share_checkups": False,
     # May the assistant use actions (open apps, change settings, find files)?
     "allow_actions": True,
+    # Does the assistant ask before a small change to the person's own
+    # settings (theme, Night Light, volume, mute)? Off: it makes the change,
+    # says what it changed, and the change can be put back. Whatever this
+    # says, it asks before it downloads updates or restarts a service.
+    "ask_before_changes": False,
     # May the assistant keep notes about what worked on this PC, and read
     # them again later? Off: no note is written and none is read. See notes.py.
     "keep_notes": True,

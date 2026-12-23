@@ -18,8 +18,8 @@ that string. This keeps the interface the same for QML, Python and the shell.
 
 | Method | Takes | Returns |
 | --- | --- | --- |
-| `GetSettings()` | | `{"kind", "url", "model", "share_checkups", "allow_actions", "keep_notes", "has_key", "configured", "services"}` |
-| `SetSettings(json)` | any of `kind`, `url`, `model`, `share_checkups`, `allow_actions`, `keep_notes` | `{"ok", "message", "settings": {…as GetSettings}}` |
+| `GetSettings()` | | `{"kind", "url", "model", "share_checkups", "allow_actions", "ask_before_changes", "keep_notes", "has_key", "configured", "services"}` |
+| `SetSettings(json)` | any of `kind`, `url`, `model`, `share_checkups`, `allow_actions`, `ask_before_changes`, `keep_notes` | `{"ok", "message", "settings": {…as GetSettings}}` |
 | `SetKey(key)` | the API key; empty removes it | `{"ok", "message"}` |
 | `Test()` | | `{"ok", "message"}` |
 | `Models()` | | `{"ok", "models": [names], "message"}` |
@@ -114,8 +114,13 @@ The model can ask for these; every one goes through the broker in `broker.py`.
 | `restart_service(name)` | admin | `NetworkManager`, `bluetooth` or `cups`, through the system's password dialog |
 
 Read actions run at once. Change and admin actions wait for the user's yes (see
-`confirm` above). An action that is not in this table is refused. Everything, allowed
-or not, is written to the activity log.
+`confirm` above), with one exception the owner chose on 2026-12-24: `set_setting` is
+marked `small` in `actions.py`, and a small change runs without the question unless the
+setting `ask_before_changes` is on (it is off for a new account; the switch is in
+Settings > AI). Such a change is still checked, written to the activity log with the
+decision `allowed`, shown under the answer as a note, and can be undone.
+`install_updates` and `restart_service` always ask. An action that is not in this table
+is refused. Everything, allowed or not, is written to the activity log.
 
 | Method | Takes | Returns |
 | --- | --- | --- |
@@ -124,7 +129,8 @@ or not, is written to the activity log.
 
 In an activity entry `time` is seconds since 1970, `arguments` is the action's own
 arguments as an object of strings (`{"name": "theme", "value": "dark"}`), and `decision`
-is one of `allowed` (a read action, no question needed), `yes`, `no`, `timeout` (nobody
+is one of `allowed` (no question needed: a read action, or a small change while
+`ask_before_changes` is off), `yes`, `no`, `timeout` (nobody
 answered), `refused` (not on the list, or bad arguments) and `undo`. `yes` says what the
 user answered; `result` says whether the action then worked.
 

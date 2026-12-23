@@ -5,6 +5,12 @@ The rules it keeps:
   - Arguments are checked against the action's schema before anything runs.
   - A change or an administrator action runs only after the user said yes
     to a question worded by NozaOS's own code, never by the model.
+  - The one exception is the user's own choice (2026-12-24): an action marked
+    "small" in actions.py, which today is set_setting alone (theme, Night
+    Light, volume, mute), runs without the question unless the setting
+    "ask_before_changes" is on. It is still checked, logged, shown to the
+    user as a note, and can be put back. Nothing a model or a note says
+    changes which actions are small: that is in actions.py.
   - Everything asked for, allowed or not, is written to the activity log.
 
 A model never gets a shell, a file to write, or administrator rights.
@@ -43,6 +49,15 @@ def check_arguments(schema, arguments):
         if choices and value not in choices:
             return _("{name} has to be one of: {choices}.").format(name=name, choices=", ".join(choices))
     return ""
+
+
+def needs_a_yes(action, settings):
+    """Whether the user has to say yes before this action runs."""
+    if action["kind"] not in ("change", "admin"):
+        return False
+    if action["kind"] == "change" and action.get("small") and not settings.get("ask_before_changes", False):
+        return False
+    return True
 
 
 class Broker:
@@ -87,11 +102,15 @@ class Broker:
 
         decision = "allowed"
         if action["kind"] in ("change", "admin"):
+            # Wording the question also checks the values (a theme that does
+            # not exist, a volume of 400), so it is done even when the
+            # question is not put: a bad value is refused before anything runs.
             try:
                 title, detail = action["ask"](arguments)
             except ActionError as error:
                 self.history.log(name, arguments, action["kind"], "refused", str(error))
                 return "Refused: " + str(error)
+        if needs_a_yes(action, settings):
             decision = self.ask(title, detail, action["kind"])
             if decision != "yes":
                 self.history.log(name, arguments, action["kind"], decision, _("not done"))

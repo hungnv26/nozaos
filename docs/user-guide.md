@@ -127,9 +127,11 @@ Open **Settings > AI** and choose where the answers come from:
 
 With a service set up, the assistant can answer questions about NozaOS, explain a
 check-up, open apps and Settings pages, find files by name, and change a few settings
-(light or dark theme, Night Light, volume). **It asks before it changes anything**, and
-the question shows exactly what will happen. Restarting a system service also asks for
-your password. **Settings > AI** lists what it did and has **Undo last change**.
+(light or dark theme, Night Light, volume). It makes such a small change straight away
+and says under its answer what it changed. **It always asks before it downloads updates
+or restarts a system service**, and the question shows exactly what will happen;
+restarting a service also asks for your password. If you want to be asked before a
+setting is changed too, switch on **Ask before changing a setting** in **Settings > AI**. **Settings > AI** lists what it did and has **Undo last change**.
 
 What is sent to the service you chose: what you type, and what the assistant looks up to
 answer it. A check-up's findings are sent only after you have seen them and agreed. The

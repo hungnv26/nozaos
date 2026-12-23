@@ -199,8 +199,12 @@ msgid "Let the assistant explain PC check-ups (sends the check-up's findings to 
 msgstr "Cho trợ lý giải thích các lượt kiểm tra máy tính (gửi kết quả kiểm tra đến dịch vụ)"
 
 #. settings_pages/ai/ui/main.qml
-msgid "Let the assistant open apps, change settings and find files (it asks before any change)"
-msgstr "Cho trợ lý mở ứng dụng, đổi thiết lập và tìm tệp (trợ lý sẽ hỏi trước mỗi thay đổi)"
+msgid "Let the assistant open apps, change settings and find files"
+msgstr "Cho trợ lý mở ứng dụng, đổi thiết lập và tìm tệp"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Ask before changing a setting (theme, Night Light, volume). The assistant always asks before it downloads updates or restarts a service"
+msgstr "Hỏi trước khi thay đổi thiết lập (giao diện, Ánh sáng đêm, âm lượng). Trợ lý luôn hỏi trước khi tải bản cập nhật hoặc khởi động lại một dịch vụ"
 
 #. settings_pages/ai/ui/main.qml
 msgid "What the assistant has learned"
@@ -211,8 +215,8 @@ msgid "Remove all"
 msgstr "Xoá tất cả"
 
 #. settings_pages/ai/ui/main.qml
-msgid "When you say that an answer helped with a problem, the assistant keeps a short note: the problem and what worked on this PC. The notes stay on this PC. The ones that fit a later question are sent along with it to the service you chose above. A note is only something the assistant reads: it cannot let the assistant do more, and changes are still asked for first."
-msgstr "Khi bạn cho biết một câu trả lời đã giúp giải quyết một vấn đề, trợ lý lưu lại một ghi chú ngắn: vấn đề đó và cách đã hiệu quả trên máy tính này. Các ghi chú nằm trên máy tính này. Những ghi chú phù hợp với một câu hỏi về sau sẽ được gửi kèm câu hỏi đó đến dịch vụ bạn đã chọn ở trên. Ghi chú chỉ là thứ để trợ lý đọc: nó không cho phép trợ lý làm thêm việc gì, và mọi thay đổi vẫn được hỏi trước."
+msgid "When you say that an answer helped with a problem, the assistant keeps a short note: the problem and what worked on this PC. The notes stay on this PC. The ones that fit a later question are sent along with it to the service you chose above. A note is only something the assistant reads: it cannot let the assistant do more than the switches above allow."
+msgstr "Khi bạn cho biết một câu trả lời đã giúp giải quyết một vấn đề, trợ lý lưu lại một ghi chú ngắn: vấn đề đó và cách đã hiệu quả trên máy tính này. Các ghi chú nằm trên máy tính này. Những ghi chú phù hợp với một câu hỏi về sau sẽ được gửi kèm câu hỏi đó đến dịch vụ bạn đã chọn ở trên. Ghi chú chỉ là thứ để trợ lý đọc: nó không cho phép trợ lý làm nhiều hơn những gì các công tắc ở trên cho phép."
 
 #. settings_pages/ai/ui/main.qml
 msgid "Keep notes about what worked, and use them in later answers"

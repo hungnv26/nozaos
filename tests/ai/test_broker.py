@@ -14,7 +14,10 @@ from nozaos_ai import actions
 from nozaos_ai.broker import Broker, check_arguments
 from nozaos_ai.history import History
 
-ALL_ON = {"allow_actions": True, "share_checkups": True}
+# With the question before every change switched on, as most checks here need.
+ALL_ON = {"allow_actions": True, "share_checkups": True, "ask_before_changes": True}
+# As a new account has it: a small change to a setting is not asked about.
+NOT_ASKING = {"allow_actions": True, "share_checkups": True, "ask_before_changes": False}
 
 
 class BrokerTestCase(support.CoreTestCase):
@@ -137,6 +140,49 @@ class NothingChangesWithoutAYes(BrokerTestCase):
 
 
 class Arguments(BrokerTestCase):
+    # -- the person's choice: small changes without a question ------------------
+    def test_a_new_account_is_not_asked_about_small_changes(self):
+        from nozaos_ai import config
+        self.assertIs(config.DEFAULTS["ask_before_changes"], False)
+
+    def test_only_changing_a_setting_counts_as_small(self):
+        small = [name for name, action in actions.ACTIONS.items() if action["small"]]
+        self.assertEqual(small, ["set_setting"], "a new small action is the owner's decision")
+        self.assertEqual(actions.ACTIONS["set_setting"]["kind"], "change")
+
+    def test_a_small_change_runs_without_a_question_and_is_logged(self):
+        undo = {"action": "set_setting", "arguments": {"name": "theme", "value": "light"}}
+        work = self.fake("set_setting", "The theme is now dark (it was light)", undo)
+        notes = []
+        answer = self.broker.execute("set_setting", {"name": "theme", "value": "dark"}, NOT_ASKING, on_note=notes.append)
+        self.assertEqual(self.asked, [])
+        work.assert_called_once_with({"name": "theme", "value": "dark"})
+        self.assertEqual(answer, "The theme is now dark (it was light)")
+        self.assertEqual(notes, ["The theme is now dark (it was light)"], "the person is told what was changed")
+        self.assertEqual(self.decisions(), [("set_setting", "allowed")])
+        self.assertTrue(self.history.activity()[0]["can_undo"])
+
+    def test_without_the_setting_it_is_as_a_new_account_has_it(self):
+        work = self.fake("set_setting")
+        self.broker.execute("set_setting", {"name": "mute", "value": "on"}, {"allow_actions": True})
+        self.assertEqual(self.asked, [])
+        work.assert_called_once()
+
+    def test_updates_and_services_ask_whatever_the_switch_says(self):
+        self.reply = "no"
+        for name, arguments in (("install_updates", {}), ("restart_service", {"name": "cups"})):
+            work = self.fake(name)
+            self.broker.execute(name, arguments, NOT_ASKING)
+            work.assert_not_called()
+        self.assertEqual([kind for _title, _detail, kind in self.asked], ["change", "admin"])
+
+    def test_a_small_change_is_still_checked_when_it_is_not_asked_about(self):
+        work = self.fake("set_setting")
+        for arguments in ({"name": "theme", "value": "dark; rm -rf ~"}, {"name": "wallpaper", "value": "x"},
+                          {"name": "volume"}, {"name": "volume", "value": "40", "also": "this"}):
+            self.assertTrue(self.broker.execute("set_setting", arguments, NOT_ASKING).startswith("Refused"), arguments)
+        work.assert_not_called()
+
     def test_arguments_are_checked_before_anything_runs(self):
         work = self.fake("restart_service")
         for arguments in ({"name": "sshd"}, {"name": "cups", "extra": "x"}, {}, {"name": ["cups"]}, {"name": "c" * 400}, "cups"):

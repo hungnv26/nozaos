@@ -406,7 +406,7 @@ def _string(description, choices=None):
     return schema
 
 
-def _action(kind, description, properties, run, ask=None, needs=None):
+def _action(kind, description, properties, run, ask=None, needs=None, small=False):
     return {
         "kind": kind,
         "description": description,
@@ -415,6 +415,10 @@ def _action(kind, description, properties, run, ask=None, needs=None):
         "ask": ask,
         # A setting that has to be on for the action to be offered at all.
         "needs": needs,
+        # A change small enough to be made without a question when the person
+        # chose that (the "ask_before_changes" setting): it touches only their
+        # own desktop and can be put back. See broker.py.
+        "small": small,
     }
 
 
@@ -441,8 +445,9 @@ ACTIONS = {
         "read", "Open the Settings app at a page.",
         {"page": _string("Which page.", sorted(SETTINGS_PAGES))}, open_settings_page),
     "set_setting": _action(
-        "change", "Change one setting: theme (light, dark), night_light (on, off), volume (0 to 100), mute (on, off). The user is asked first.",
-        {"name": _string("Which setting.", SETTING_WORDS), "value": _string("The new value.")}, set_setting, ask=ask_set_setting),
+        "change", "Change one setting: theme (light, dark), night_light (on, off), volume (0 to 100), mute (on, off). The user may be asked first.",
+        {"name": _string("Which setting.", SETTING_WORDS), "value": _string("The new value.")}, set_setting, ask=ask_set_setting,
+        small=True),
     "install_updates": _action(
         "change", "Download waiting system updates. They start at the next restart. The user is asked first.",
         {}, install_updates, ask=ask_install_updates),

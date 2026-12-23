@@ -654,6 +654,7 @@ msgid ""
 "  status                 what is set up\n"
 "  set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
+"                         ask_before_changes=yes|no\n"
 "                         keep_notes=yes|no\n"
 "  set-key                save the key for the service (asked for, not shown)\n"
 "  test                   check that the service answers\n"
@@ -678,6 +679,7 @@ msgstr ""
 "  status                 những gì đã được thiết lập\n"
 "  set TÊN=GIÁ_TRỊ ...    kind=off|online|network  url=ĐỊA_CHỈ  model=TÊN\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
+"                         ask_before_changes=yes|no\n"
 "                         keep_notes=yes|no\n"
 "  set-key                lưu khoá của dịch vụ (được hỏi, không hiện ra)\n"
 "  test                   kiểm tra xem dịch vụ có trả lời không\n"
@@ -756,6 +758,10 @@ msgstr "Cho phép gửi kết quả kiểm tra: {answer}"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Actions allowed: {answer}"
 msgstr "Cho phép hành động: {answer}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Asks before changing a setting: {answer}"
+msgstr "Hỏi trước khi thay đổi thiết lập: {answer}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Notes about what worked are kept: {answer}"

@@ -151,9 +151,12 @@ lý ở trạng thái tắt.
 
 Khi đã có dịch vụ, trợ lý có thể trả lời câu hỏi về NozaOS, giải thích một lượt kiểm tra,
 mở ứng dụng và các trang Cài đặt, tìm tệp theo tên, và đổi một vài thiết lập (giao diện
-sáng hoặc tối, Ánh sáng đêm, âm lượng). **Trợ lý hỏi trước khi thay đổi bất cứ điều gì**,
-và câu hỏi nêu rõ điều sẽ xảy ra. Khởi động lại một dịch vụ hệ thống còn hỏi mật khẩu của
-bạn. **Cài đặt > AI** liệt kê những việc trợ lý đã làm và có nút **Hoàn tác thay đổi gần
+sáng hoặc tối, Ánh sáng đêm, âm lượng). Với một thay đổi nhỏ như vậy, trợ lý làm ngay và
+ghi bên dưới câu trả lời điều đã thay đổi. **Trợ lý luôn hỏi trước khi tải bản cập nhật
+hoặc khởi động lại một dịch vụ hệ thống**, và câu hỏi nêu rõ điều sẽ xảy ra; khởi động lại
+một dịch vụ còn hỏi mật khẩu của bạn. Nếu bạn muốn được hỏi cả trước khi một thiết lập
+được thay đổi, hãy bật **Hỏi trước khi thay đổi thiết lập** trong **Cài đặt > AI**.
+**Cài đặt > AI** liệt kê những việc trợ lý đã làm và có nút **Hoàn tác thay đổi gần
 nhất**.
 
 Những gì được gửi đến dịch vụ bạn chọn: những gì bạn gõ, và những gì trợ lý tra cứu để
