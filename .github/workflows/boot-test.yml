@@ -23,8 +23,15 @@ env:
   BIB_IMAGE: "quay.io/centos-bootc/bootc-image-builder:latest"
 
 # One at a time for main, and one at a time for each pull request.
+# A newer boot test of the same branch replaces one in progress. A run that
+# will be skipped (its build failed, or was itself replaced by a later push)
+# gets a group of its own: on 2026-12-23 such runs twice cancelled a boot
+# test that was 40 minutes in and then did nothing themselves.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_branch || 'main' }}
+  group: >-
+    ${{ github.workflow }}-${{
+    (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') && github.run_id ||
+    (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_branch || 'main') }}
   cancel-in-progress: true
 
 jobs:
