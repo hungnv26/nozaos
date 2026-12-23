@@ -241,7 +241,10 @@ check "The Security page's helper refuses anything but the firewall switch" secu
 follows_a_channel() {
     local answer
     answer="$(/usr/libexec/nozaos-channel show 2>&1)" || { echo "${answer}"; return 1; }
-    [[ "${answer}" == "testing "* || "${answer}" == "stable "* ]] || { echo "${answer}"; return 1; }
+    # A pull request's own image (nozaos-pr:pr-<number>) is neither: there
+    # the right answer is "other" with that image's name.
+    [[ "${answer}" == "testing "* || "${answer}" == "stable "* || "${answer}" == "other "*/nozaos-pr:pr-* ]] ||
+        { echo "${answer}"; return 1; }
 }
 check "The system knows which versions it follows" follows_a_channel
 # Plasma takes a general icon of the first icon set before a specific one of
