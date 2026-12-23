@@ -1,0 +1,395 @@
+{
+    "about": "The groups and cards of the Settings app (nozaos-settings, built from settings_app/). 'page' is the id of a settings page: 'kcmshell6 --list' prints the ones on a PC. A card whose page is not installed is left out. Every page that no card names is shown in the group with 'rest': true, so none is lost. Names and descriptions are in English here; each must also be in settings_app/texts.cpp, where the translation tools find them (tests/settings checks that).",
+    "groups": [
+        {
+            "id": "system",
+            "name": "System",
+            "icon": "preferences-system",
+            "cards": [
+                {
+                    "page": "kcm_kscreen",
+                    "name": "Display",
+                    "description": "Resolution, scaling, arrangement of screens",
+                    "icon": "video-display"
+                },
+                {
+                    "page": "kcm_nightlight",
+                    "name": "Night light",
+                    "description": "Warmer colors in the evening",
+                    "icon": "preferences-desktop-display-color"
+                },
+                {
+                    "page": "kcm_pulseaudio",
+                    "name": "Sound",
+                    "description": "Output, input, app volume",
+                    "icon": "audio-speakers"
+                },
+                {
+                    "page": "kcm_notifications",
+                    "name": "Notifications",
+                    "description": "Alerts and do not disturb",
+                    "icon": "preferences-desktop-notification"
+                },
+                {
+                    "page": "kcm_powerdevilprofilesconfig",
+                    "name": "Power and battery",
+                    "description": "Sleep, screen off, power mode",
+                    "icon": "preferences-system-power-management"
+                },
+                {
+                    "page": "kcm_disks",
+                    "name": "Storage",
+                    "description": "Health of the drives in this PC",
+                    "icon": "drive-harddisk"
+                },
+                {
+                    "page": "kcm_kup",
+                    "name": "Backups",
+                    "description": "Keep copies of your files on another drive",
+                    "icon": "kup"
+                },
+                {
+                    "page": "kcm_access",
+                    "name": "Accessibility",
+                    "description": "Help with seeing, hearing, and using the keyboard and mouse",
+                    "icon": "preferences-desktop-accessibility"
+                },
+                {
+                    "page": "kcm_smserver",
+                    "name": "Startup and shutdown",
+                    "description": "Reopen apps after signing in, ask before shutting down",
+                    "icon": "preferences-system-startup"
+                },
+                {
+                    "page": "kcm_about-distro",
+                    "name": "About",
+                    "description": "Version of NozaOS, processor, memory",
+                    "icon": "computer-laptop"
+                }
+            ]
+        },
+        {
+            "id": "devices",
+            "name": "Bluetooth and devices",
+            "icon": "preferences-system-bluetooth",
+            "cards": [
+                {
+                    "page": "kcm_bluetooth",
+                    "name": "Bluetooth",
+                    "description": "Pair and manage devices",
+                    "icon": "preferences-system-bluetooth"
+                },
+                {
+                    "page": "kcm_printer_manager",
+                    "name": "Printers",
+                    "description": "Add and manage printers",
+                    "icon": "preferences-devices-printer"
+                },
+                {
+                    "page": "kcm_mouse",
+                    "name": "Mouse",
+                    "description": "Pointer speed, buttons, scrolling",
+                    "icon": "preferences-desktop-mouse"
+                },
+                {
+                    "page": "kcm_touchpad",
+                    "name": "Touchpad",
+                    "description": "Tapping, scrolling, gestures",
+                    "icon": "preferences-desktop-touchpad"
+                },
+                {
+                    "page": "kcm_keyboard",
+                    "name": "Keyboard",
+                    "description": "Layouts, key repeat, special keys",
+                    "icon": "preferences-desktop-keyboard"
+                },
+                {
+                    "page": "kcm_keys",
+                    "name": "Keyboard shortcuts",
+                    "description": "Keys that start apps and actions",
+                    "icon": "preferences-desktop-keyboard-shortcut"
+                },
+                {
+                    "page": "kcm_touchscreen",
+                    "name": "Touchscreen",
+                    "description": "Turn touch on or off, choose its screen",
+                    "icon": "preferences-desktop-touchscreen"
+                },
+                {
+                    "page": "kcm_tablet",
+                    "name": "Drawing tablet",
+                    "description": "Pen buttons, pressure, which screen it draws on",
+                    "icon": "preferences-desktop-tablet"
+                },
+                {
+                    "page": "kcm_device_automounter",
+                    "name": "Removable drives",
+                    "description": "Make USB drives ready as soon as they are plugged in",
+                    "icon": "drive-removable-media"
+                }
+            ]
+        },
+        {
+            "id": "network",
+            "name": "Network and internet",
+            "icon": "network-wireless",
+            "cards": [
+                {
+                    "page": "kcm_networkmanagement",
+                    "name": "Wi-Fi and network",
+                    "description": "Connections, passwords, VPN",
+                    "icon": "network-wireless"
+                },
+                {
+                    "page": "kcm_proxy",
+                    "name": "Proxy",
+                    "description": "A server that stands between this PC and the internet",
+                    "icon": "preferences-system-network-proxy"
+                },
+                {
+                    "page": "kcm_krdpserver",
+                    "name": "Remote Desktop",
+                    "description": "Let another computer see and control this PC",
+                    "icon": "preferences-system-network-remote"
+                }
+            ]
+        },
+        {
+            "id": "personalization",
+            "name": "Personalization",
+            "icon": "preferences-desktop-theme-global",
+            "cards": [
+                {
+                    "page": "kcm_wallpaper",
+                    "name": "Wallpaper",
+                    "description": "The picture behind your windows",
+                    "icon": "preferences-desktop-wallpaper"
+                },
+                {
+                    "page": "kcm_lookandfeel",
+                    "name": "Theme",
+                    "description": "Light or dark, and the whole look at once",
+                    "icon": "preferences-desktop-theme-global"
+                },
+                {
+                    "page": "kcm_colors",
+                    "name": "Colors",
+                    "description": "Accent color and color scheme",
+                    "icon": "preferences-desktop-color"
+                },
+                {
+                    "page": "kcm_fonts",
+                    "name": "Fonts",
+                    "description": "Typeface and size of text",
+                    "icon": "preferences-desktop-font"
+                },
+                {
+                    "page": "kcm_cursortheme",
+                    "name": "Mouse pointer",
+                    "description": "Shape and size of the pointer",
+                    "icon": "preferences-desktop-cursors"
+                },
+                {
+                    "page": "kcm_screenlocker",
+                    "name": "Lock screen",
+                    "description": "When the screen locks, and what it shows",
+                    "icon": "preferences-desktop-user-password"
+                },
+                {
+                    "page": "kcm_soundtheme",
+                    "name": "System sounds",
+                    "description": "The sounds that come with notifications",
+                    "icon": "preferences-desktop-notification-bell"
+                }
+            ]
+        },
+        {
+            "id": "apps",
+            "name": "Apps",
+            "icon": "applications-all",
+            "cards": [
+                {
+                    "page": "kcm_componentchooser",
+                    "name": "Default apps",
+                    "description": "Browser, mail, music, video and more",
+                    "icon": "preferences-desktop-default-applications"
+                },
+                {
+                    "page": "kcm_filetypes",
+                    "name": "File types",
+                    "description": "Which app opens which kind of file",
+                    "icon": "preferences-desktop-filetype-association"
+                },
+                {
+                    "page": "kcm_autostart",
+                    "name": "Startup apps",
+                    "description": "Apps that start when you sign in",
+                    "icon": "system-run"
+                },
+                {
+                    "page": "kcm_app-permissions",
+                    "name": "App permissions",
+                    "description": "What each app may use",
+                    "icon": "preferences-security"
+                }
+            ]
+        },
+        {
+            "id": "accounts",
+            "name": "Accounts",
+            "icon": "preferences-desktop-user",
+            "cards": [
+                {
+                    "page": "kcm_nozaos_accounts",
+                    "name": "Your account",
+                    "description": "How you sign in, and who else uses this PC",
+                    "icon": "preferences-desktop-user"
+                },
+                {
+                    "page": "kcm_users",
+                    "name": "Users",
+                    "description": "Add, change or remove the people who use this PC",
+                    "icon": "preferences-system-users"
+                },
+                {
+                    "page": "kcm_plasmalogin",
+                    "name": "Sign-in screen",
+                    "description": "How it looks, and signing in without a password",
+                    "icon": "preferences-system-login"
+                },
+                {
+                    "page": "kcm_kaccounts",
+                    "name": "Online accounts",
+                    "description": "Google, Nextcloud and other accounts",
+                    "icon": "preferences-online-accounts"
+                },
+                {
+                    "page": "kcm_kwallet",
+                    "name": "Saved passwords",
+                    "description": "Where apps keep the passwords you let them remember",
+                    "icon": "kwalletmanager"
+                }
+            ]
+        },
+        {
+            "id": "time",
+            "name": "Time and language",
+            "icon": "preferences-desktop-locale",
+            "cards": [
+                {
+                    "page": "kcm_clock",
+                    "name": "Date and time",
+                    "description": "Clock, time zone",
+                    "icon": "preferences-system-time"
+                },
+                {
+                    "page": "kcm_regionandlang",
+                    "name": "Language and region",
+                    "description": "Language, numbers, dates, currency",
+                    "icon": "preferences-desktop-locale"
+                },
+                {
+                    "page": "kcm_fcitx5",
+                    "name": "Typing",
+                    "description": "Type Vietnamese, Chinese, Japanese and more",
+                    "icon": "input-keyboard"
+                },
+                {
+                    "page": "kcm_spellchecking",
+                    "name": "Spelling",
+                    "description": "The languages checked for spelling mistakes",
+                    "icon": "applications-education-language"
+                }
+            ]
+        },
+        {
+            "id": "gaming",
+            "name": "Gaming",
+            "icon": "applications-games",
+            "cards": [
+                {
+                    "page": "kcm_nozaos_gaming",
+                    "name": "Gaming",
+                    "description": "Games, the games store, and controllers",
+                    "icon": "applications-games"
+                },
+                {
+                    "page": "kcm_gamecontroller",
+                    "name": "Game controllers",
+                    "description": "Try out the buttons and sticks",
+                    "icon": "preferences-desktop-gaming"
+                }
+            ]
+        },
+        {
+            "id": "windows-apps",
+            "name": "Windows apps",
+            "icon": "nozaos-windows-apps",
+            "cards": [
+                {
+                    "page": "kcm_nozaos_windowsapps",
+                    "name": "Windows apps",
+                    "description": "Install and run Windows apps and games",
+                    "icon": "nozaos-windows-apps"
+                }
+            ]
+        },
+        {
+            "id": "security",
+            "name": "Privacy and security",
+            "icon": "preferences-security",
+            "cards": [
+                {
+                    "page": "kcm_nozaos_security",
+                    "name": "Security",
+                    "description": "Firewall, updates, disk encryption, Secure Boot",
+                    "icon": "preferences-security"
+                },
+                {
+                    "page": "kcm_recentFiles",
+                    "name": "Recent files",
+                    "description": "Which files are remembered as recently used",
+                    "icon": "document-open-recent"
+                },
+                {
+                    "page": "kcm_feedback",
+                    "name": "Feedback",
+                    "description": "What is sent to the makers of the desktop about how it is used",
+                    "icon": "preferences-desktop-feedback"
+                }
+            ]
+        },
+        {
+            "id": "assistant",
+            "name": "AI assistant",
+            "icon": "preferences-desktop-feedback",
+            "cards": [
+                {
+                    "page": "kcm_nozaos_ai",
+                    "name": "Assistant",
+                    "description": "Where its answers come from, and what it may do",
+                    "icon": "preferences-desktop-feedback"
+                }
+            ]
+        },
+        {
+            "id": "update",
+            "name": "Update",
+            "icon": "system-software-update",
+            "cards": [
+                {
+                    "page": "kcm_nozaos_update",
+                    "name": "NozaOS Update",
+                    "description": "Installed version, updates, going back",
+                    "icon": "system-software-update"
+                }
+            ]
+        },
+        {
+            "id": "more",
+            "name": "More settings",
+            "icon": "preferences-desktop",
+            "rest": true
+        }
+    ]
+}

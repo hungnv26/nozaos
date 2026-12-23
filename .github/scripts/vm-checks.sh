@@ -210,7 +210,9 @@ settings_page() {
     local page="$1" title="$2"
     kcmshell6 --list 2> /dev/null | grep -q "^${page} " || { echo "${page} is not among the Settings pages"; return 1; }
     pkill -x systemsettings || true
-    systemsettings "${page}" > /tmp/settings-page.log 2>&1 &
+    # Qt writes to the system's log when it has no terminal; this keeps its
+    # lines in the file, where the look for page errors below reads them.
+    QT_FORCE_STDERR_LOGGING=1 systemsettings "${page}" > /tmp/settings-page.log 2>&1 &
     sleep 8
     window_titled "${title} — Settings" || return 1
     if grep -q "Error loading QML" /tmp/settings-page.log; then
@@ -786,6 +788,49 @@ webapp_runs() {
 }
 check "The web app program starts and keeps each site's data apart" webapp_runs
 check "Add a web app is in the menu" test -x /usr/bin/nozaos-add-web-app -a -f /usr/share/applications/nozaos-add-web-app.desktop
+# The Settings app of NozaOS (change plan 5d). It is not the default yet and
+# not in the menu, so nothing else starts it: these checks do.
+settings_app_cards() {
+    # Its own check of its list of cards against the pages installed; needs
+    # no screen.
+    local answer
+    answer="$(env -u WAYLAND_DISPLAY -u DISPLAY nozaos-settings --check 2>&1)" || { echo "${answer}" | tail -n 8; return 1; }
+    grep -q '^OK ' <<< "${answer}" || { echo "${answer}" | tail -n 8; return 1; }
+}
+settings_app_has_cards_for() {
+    local list page
+    list="$(nozaos-settings --list 2> /dev/null)"
+    for page in "$@"; do
+        grep -q "^    ${page}"$'\t' <<< "${list}" || { echo "no card for ${page}"; return 1; }
+    done
+}
+settings_app_opens() {
+    local page="$1" title="$2"
+    # Qt writes to the system's log when it has no terminal; this keeps its
+    # lines in the file instead.
+    QT_FORCE_STDERR_LOGGING=1 nozaos-settings "${page}" > /tmp/nozaos-settings.log 2>&1 &
+    sleep 8
+    window_titled "${title} — Settings" || return 1
+    grep -qx "Opened ${page}" /tmp/nozaos-settings.log || { echo "the page did not open"; tail -n 5 /tmp/nozaos-settings.log; return 1; }
+    if grep -q "Error loading QML" /tmp/nozaos-settings.log; then
+        grep -m3 "qml" /tmp/nozaos-settings.log
+        return 1
+    fi
+}
+settings_app_runs_once() {
+    # A second start hands its page to the first and leaves.
+    timeout 10 nozaos-settings kcm_kscreen > /dev/null 2>&1 || { echo "the second start did not leave"; return 1; }
+    sleep 4
+    [[ "$(pgrep -cx nozaos-settings)" == 1 ]] || { echo "$(pgrep -cx nozaos-settings) copies are running"; return 1; }
+    window_titled "Display — Settings"
+}
+check "The Settings app's list of cards is sound" settings_app_cards
+check "The Settings app has cards for the NozaOS pages" settings_app_has_cards_for kcm_nozaos_update kcm_nozaos_windowsapps kcm_nozaos_accounts kcm_nozaos_gaming kcm_nozaos_security
+check "The Settings app opens a page inside its window" settings_app_opens kcm_nozaos_update "NozaOS Update"
+check "The Settings app runs once and takes a second start's page" settings_app_runs_once
+check "The Settings app is not in the menu yet" has_line 'NoDisplay=true' /usr/share/applications/nozaos-settings.desktop
+pkill -x nozaos-settings || true
+
 # Cloud drives: the parts are there, nothing is connected on a new account,
 # and connecting OneDrive would start with the command it should. No account
 # is signed in to here.

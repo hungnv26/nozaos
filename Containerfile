@@ -19,12 +19,14 @@ COPY translations /translations
 FROM ghcr.io/ublue-os/kinoite-main:45 AS pages
 COPY settings_pages /src
 COPY webapp /src-webapp
+COPY settings_app /src-settings
 RUN --mount=type=cache,dst=/var/cache \
     --mount=type=tmpfs,dst=/tmp \
     dnf5 install -y --setopt=install_weak_deps=False \
         cmake gcc-c++ ninja-build extra-cmake-modules \
         kf6-kcmutils-devel kf6-kcoreaddons-devel qt6-qtdeclarative-devel \
-        qt6-qtwebengine-devel kf6-ki18n-devel libpsl-devel && \
+        qt6-qtwebengine-devel kf6-ki18n-devel libpsl-devel \
+        kf6-kdbusaddons-devel kf6-kwindowsystem-devel kf6-kconfig-devel qt6-qtbase-devel && \
     cmake -S /src -B /tmp/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF && \
     cmake --build /tmp/build && \
@@ -32,7 +34,11 @@ RUN --mount=type=cache,dst=/var/cache \
     cmake -S /src-webapp -B /tmp/build-webapp -G Ninja -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF && \
     cmake --build /tmp/build-webapp && \
-    DESTDIR=/pages cmake --install /tmp/build-webapp
+    DESTDIR=/pages cmake --install /tmp/build-webapp && \
+    cmake -S /src-settings -B /tmp/build-settings -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF && \
+    cmake --build /tmp/build-settings && \
+    DESTDIR=/pages cmake --install /tmp/build-settings
 
 # Base image: Universal Blue Kinoite (Fedora Atomic with KDE Plasma).
 # The tag is the Fedora release. Move to the next release on purpose, after

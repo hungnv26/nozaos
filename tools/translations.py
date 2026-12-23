@@ -63,6 +63,7 @@ OWN = {
     "nozaos-import": [ROOT / "system_files/usr/lib/nozaos-import"],
     "nozaos-report": [ROOT / "system_files/usr/lib/nozaos-report"],
     "nozaos-webapp": [ROOT / "webapp"],
+    "nozaos-settings": [ROOT / "settings_app"],
     # The pages NozaOS adds to the Tips app; they name this file with i18nd().
     "nozaos-tips": [ROOT / "system_files/usr/share/plasma/plasma-welcome/extra-pages"],
     "nozaos": [ROOT / "system_files/usr/bin", ROOT / "system_files/usr/libexec"],

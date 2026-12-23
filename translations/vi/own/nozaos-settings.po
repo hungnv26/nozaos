@@ -1,0 +1,541 @@
+# nozaos-settings: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. settings_app/catalogue.cpp
+#. settings_app/texts.cpp
+msgid "More settings"
+msgstr "Thiết lập khác"
+
+#. settings_app/main.cpp
+msgid "The settings of this PC."
+msgstr "Các thiết lập của máy tính này."
+
+#. settings_app/main.cpp
+msgid "Print the groups and the cards in each, then leave."
+msgstr "In ra các nhóm và các thẻ trong từng nhóm rồi thoát."
+
+#. settings_app/main.cpp
+msgid "Check the list of cards against the pages installed on this PC, then leave."
+msgstr "Kiểm tra danh sách thẻ so với các trang đã cài trên máy tính này rồi thoát."
+
+#. settings_app/main.cpp
+msgid "Words to hand to the page that is opened."
+msgstr "Các từ chuyển cho trang được mở."
+
+#. settings_app/main.cpp
+msgid "A page to open at once, for example kcm_kscreen."
+msgstr "Trang cần mở ngay, ví dụ kcm_kscreen."
+
+#. settings_app/main.cpp
+#. settings_app/pageview.cpp
+#. settings_app/window.cpp
+msgid "Settings"
+msgstr "Cài đặt"
+
+#. settings_app/pageview.cpp
+msgid "Apply"
+msgstr "Áp dụng"
+
+#. settings_app/pageview.cpp
+msgid "Reset"
+msgstr "Đặt lại"
+
+#. settings_app/pageview.cpp
+msgid "Defaults"
+msgstr "Mặc định"
+
+#. settings_app/pageview.cpp
+msgid "Back"
+msgstr "Quay lại"
+
+#. settings_app/pageview.cpp
+msgid "This page could not be opened."
+msgstr "Không mở được trang này."
+
+#. settings_app/pageview.cpp
+msgid "This page has changes that are not applied yet."
+msgstr "Trang này có thay đổi chưa được áp dụng."
+
+#. settings_app/pageview.cpp
+msgid "Apply them, or leave the settings as they were?"
+msgstr "Áp dụng các thay đổi, hay giữ thiết lập như cũ?"
+
+#. settings_app/pageview.cpp
+msgid "Discard"
+msgstr "Bỏ thay đổi"
+
+#. settings_app/pageview.cpp
+msgid "Cancel"
+msgstr "Huỷ"
+
+#. settings_app/texts.cpp
+msgid "System"
+msgstr "Hệ thống"
+
+#. settings_app/texts.cpp
+msgid "Display"
+msgstr "Hiển thị"
+
+#. settings_app/texts.cpp
+msgid "Resolution, scaling, arrangement of screens"
+msgstr "Độ phân giải, tỷ lệ, cách sắp xếp các màn hình"
+
+#. settings_app/texts.cpp
+msgid "Night light"
+msgstr "Ánh sáng đêm"
+
+#. settings_app/texts.cpp
+msgid "Warmer colors in the evening"
+msgstr "Màu ấm hơn vào buổi tối"
+
+#. settings_app/texts.cpp
+msgid "Sound"
+msgstr "Âm thanh"
+
+#. settings_app/texts.cpp
+msgid "Output, input, app volume"
+msgstr "Đầu ra, đầu vào, âm lượng ứng dụng"
+
+#. settings_app/texts.cpp
+msgid "Notifications"
+msgstr "Thông báo"
+
+#. settings_app/texts.cpp
+msgid "Alerts and do not disturb"
+msgstr "Cảnh báo và chế độ không làm phiền"
+
+#. settings_app/texts.cpp
+msgid "Power and battery"
+msgstr "Nguồn và pin"
+
+#. settings_app/texts.cpp
+msgid "Sleep, screen off, power mode"
+msgstr "Ngủ, tắt màn hình, chế độ nguồn"
+
+#. settings_app/texts.cpp
+msgid "Storage"
+msgstr "Lưu trữ"
+
+#. settings_app/texts.cpp
+msgid "Health of the drives in this PC"
+msgstr "Tình trạng các ổ đĩa trong máy tính này"
+
+#. settings_app/texts.cpp
+msgid "Backups"
+msgstr "Sao lưu"
+
+#. settings_app/texts.cpp
+msgid "Keep copies of your files on another drive"
+msgstr "Giữ bản sao các tệp của bạn trên một ổ đĩa khác"
+
+#. settings_app/texts.cpp
+msgid "Accessibility"
+msgstr "Trợ năng"
+
+#. settings_app/texts.cpp
+msgid "Help with seeing, hearing, and using the keyboard and mouse"
+msgstr "Hỗ trợ nhìn, nghe và dùng bàn phím, chuột"
+
+#. settings_app/texts.cpp
+msgid "Startup and shutdown"
+msgstr "Khởi động và tắt máy"
+
+#. settings_app/texts.cpp
+msgid "Reopen apps after signing in, ask before shutting down"
+msgstr "Mở lại ứng dụng sau khi đăng nhập, hỏi trước khi tắt máy"
+
+#. settings_app/texts.cpp
+msgid "About"
+msgstr "Giới thiệu"
+
+#. settings_app/texts.cpp
+msgid "Version of NozaOS, processor, memory"
+msgstr "Phiên bản NozaOS, bộ xử lý, bộ nhớ"
+
+#. settings_app/texts.cpp
+msgid "Bluetooth and devices"
+msgstr "Bluetooth và thiết bị"
+
+#. settings_app/texts.cpp
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#. settings_app/texts.cpp
+msgid "Pair and manage devices"
+msgstr "Ghép đôi và quản lý thiết bị"
+
+#. settings_app/texts.cpp
+msgid "Printers"
+msgstr "Máy in"
+
+#. settings_app/texts.cpp
+msgid "Add and manage printers"
+msgstr "Thêm và quản lý máy in"
+
+#. settings_app/texts.cpp
+msgid "Mouse"
+msgstr "Chuột"
+
+#. settings_app/texts.cpp
+msgid "Pointer speed, buttons, scrolling"
+msgstr "Tốc độ con trỏ, nút bấm, cuộn"
+
+#. settings_app/texts.cpp
+msgid "Touchpad"
+msgstr "Bàn cảm ứng"
+
+#. settings_app/texts.cpp
+msgid "Tapping, scrolling, gestures"
+msgstr "Chạm, cuộn, cử chỉ"
+
+#. settings_app/texts.cpp
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+#. settings_app/texts.cpp
+msgid "Layouts, key repeat, special keys"
+msgstr "Bố cục, lặp phím, phím đặc biệt"
+
+#. settings_app/texts.cpp
+msgid "Keyboard shortcuts"
+msgstr "Phím tắt"
+
+#. settings_app/texts.cpp
+msgid "Keys that start apps and actions"
+msgstr "Các phím mở ứng dụng và thực hiện thao tác"
+
+#. settings_app/texts.cpp
+msgid "Touchscreen"
+msgstr "Màn hình cảm ứng"
+
+#. settings_app/texts.cpp
+msgid "Turn touch on or off, choose its screen"
+msgstr "Bật hoặc tắt cảm ứng, chọn màn hình của nó"
+
+#. settings_app/texts.cpp
+msgid "Drawing tablet"
+msgstr "Bảng vẽ"
+
+#. settings_app/texts.cpp
+msgid "Pen buttons, pressure, which screen it draws on"
+msgstr "Nút bút, lực nhấn, màn hình mà bút vẽ lên"
+
+#. settings_app/texts.cpp
+msgid "Removable drives"
+msgstr "Ổ đĩa di động"
+
+#. settings_app/texts.cpp
+msgid "Make USB drives ready as soon as they are plugged in"
+msgstr "Sẵn sàng dùng ổ USB ngay khi cắm vào"
+
+#. settings_app/texts.cpp
+msgid "Network and internet"
+msgstr "Mạng và internet"
+
+#. settings_app/texts.cpp
+msgid "Wi-Fi and network"
+msgstr "Wi-Fi và mạng"
+
+#. settings_app/texts.cpp
+msgid "Connections, passwords, VPN"
+msgstr "Kết nối, mật khẩu, VPN"
+
+#. settings_app/texts.cpp
+msgid "Proxy"
+msgstr "Proxy"
+
+#. settings_app/texts.cpp
+msgid "A server that stands between this PC and the internet"
+msgstr "Máy chủ đứng giữa máy tính này và internet"
+
+#. settings_app/texts.cpp
+msgid "Remote Desktop"
+msgstr "Máy tính từ xa"
+
+#. settings_app/texts.cpp
+msgid "Let another computer see and control this PC"
+msgstr "Cho phép máy tính khác xem và điều khiển máy tính này"
+
+#. settings_app/texts.cpp
+msgid "Personalization"
+msgstr "Cá nhân hoá"
+
+#. settings_app/texts.cpp
+msgid "Wallpaper"
+msgstr "Hình nền"
+
+#. settings_app/texts.cpp
+msgid "The picture behind your windows"
+msgstr "Bức ảnh phía sau các cửa sổ của bạn"
+
+#. settings_app/texts.cpp
+msgid "Theme"
+msgstr "Giao diện"
+
+#. settings_app/texts.cpp
+msgid "Light or dark, and the whole look at once"
+msgstr "Sáng hoặc tối, và đổi toàn bộ giao diện cùng lúc"
+
+#. settings_app/texts.cpp
+msgid "Colors"
+msgstr "Màu sắc"
+
+#. settings_app/texts.cpp
+msgid "Accent color and color scheme"
+msgstr "Màu nhấn và bảng màu"
+
+#. settings_app/texts.cpp
+msgid "Fonts"
+msgstr "Phông chữ"
+
+#. settings_app/texts.cpp
+msgid "Typeface and size of text"
+msgstr "Kiểu chữ và cỡ chữ"
+
+#. settings_app/texts.cpp
+msgid "Mouse pointer"
+msgstr "Con trỏ chuột"
+
+#. settings_app/texts.cpp
+msgid "Shape and size of the pointer"
+msgstr "Hình dạng và kích cỡ con trỏ"
+
+#. settings_app/texts.cpp
+msgid "Lock screen"
+msgstr "Màn hình khoá"
+
+#. settings_app/texts.cpp
+msgid "When the screen locks, and what it shows"
+msgstr "Khi nào màn hình khoá, và nó hiện gì"
+
+#. settings_app/texts.cpp
+msgid "System sounds"
+msgstr "Âm thanh hệ thống"
+
+#. settings_app/texts.cpp
+msgid "The sounds that come with notifications"
+msgstr "Âm thanh đi kèm thông báo"
+
+#. settings_app/texts.cpp
+msgid "Apps"
+msgstr "Ứng dụng"
+
+#. settings_app/texts.cpp
+msgid "Default apps"
+msgstr "Ứng dụng mặc định"
+
+#. settings_app/texts.cpp
+msgid "Browser, mail, music, video and more"
+msgstr "Trình duyệt, thư, nhạc, video và hơn nữa"
+
+#. settings_app/texts.cpp
+msgid "File types"
+msgstr "Loại tệp"
+
+#. settings_app/texts.cpp
+msgid "Which app opens which kind of file"
+msgstr "Ứng dụng nào mở loại tệp nào"
+
+#. settings_app/texts.cpp
+msgid "Startup apps"
+msgstr "Ứng dụng khởi động"
+
+#. settings_app/texts.cpp
+msgid "Apps that start when you sign in"
+msgstr "Các ứng dụng tự mở khi bạn đăng nhập"
+
+#. settings_app/texts.cpp
+msgid "App permissions"
+msgstr "Quyền của ứng dụng"
+
+#. settings_app/texts.cpp
+msgid "What each app may use"
+msgstr "Mỗi ứng dụng được phép dùng những gì"
+
+#. settings_app/texts.cpp
+msgid "Accounts"
+msgstr "Tài khoản"
+
+#. settings_app/texts.cpp
+msgid "Your account"
+msgstr "Tài khoản của bạn"
+
+#. settings_app/texts.cpp
+msgid "How you sign in, and who else uses this PC"
+msgstr "Cách bạn đăng nhập, và những ai khác dùng máy tính này"
+
+#. settings_app/texts.cpp
+msgid "Users"
+msgstr "Người dùng"
+
+#. settings_app/texts.cpp
+msgid "Add, change or remove the people who use this PC"
+msgstr "Thêm, sửa hoặc xoá người dùng máy tính này"
+
+#. settings_app/texts.cpp
+msgid "Sign-in screen"
+msgstr "Màn hình đăng nhập"
+
+#. settings_app/texts.cpp
+msgid "How it looks, and signing in without a password"
+msgstr "Giao diện, và đăng nhập không cần mật khẩu"
+
+#. settings_app/texts.cpp
+msgid "Online accounts"
+msgstr "Tài khoản trực tuyến"
+
+#. settings_app/texts.cpp
+msgid "Google, Nextcloud and other accounts"
+msgstr "Google, Nextcloud và các tài khoản khác"
+
+#. settings_app/texts.cpp
+msgid "Saved passwords"
+msgstr "Mật khẩu đã lưu"
+
+#. settings_app/texts.cpp
+msgid "Where apps keep the passwords you let them remember"
+msgstr "Nơi ứng dụng giữ các mật khẩu bạn cho phép chúng nhớ"
+
+#. settings_app/texts.cpp
+msgid "Time and language"
+msgstr "Thời gian và ngôn ngữ"
+
+#. settings_app/texts.cpp
+msgid "Date and time"
+msgstr "Ngày và giờ"
+
+#. settings_app/texts.cpp
+msgid "Clock, time zone"
+msgstr "Đồng hồ, múi giờ"
+
+#. settings_app/texts.cpp
+msgid "Language and region"
+msgstr "Ngôn ngữ và khu vực"
+
+#. settings_app/texts.cpp
+msgid "Language, numbers, dates, currency"
+msgstr "Ngôn ngữ, số, ngày tháng, tiền tệ"
+
+#. settings_app/texts.cpp
+msgid "Typing"
+msgstr "Gõ chữ"
+
+#. settings_app/texts.cpp
+msgid "Type Vietnamese, Chinese, Japanese and more"
+msgstr "Gõ tiếng Việt, tiếng Trung, tiếng Nhật và các ngôn ngữ khác"
+
+#. settings_app/texts.cpp
+msgid "Spelling"
+msgstr "Chính tả"
+
+#. settings_app/texts.cpp
+msgid "The languages checked for spelling mistakes"
+msgstr "Các ngôn ngữ được kiểm tra lỗi chính tả"
+
+#. settings_app/texts.cpp
+msgid "Gaming"
+msgstr "Trò chơi"
+
+#. settings_app/texts.cpp
+msgid "Games, the games store, and controllers"
+msgstr "Trò chơi, cửa hàng trò chơi và tay cầm chơi game"
+
+#. settings_app/texts.cpp
+msgid "Game controllers"
+msgstr "Tay cầm chơi game"
+
+#. settings_app/texts.cpp
+msgid "Try out the buttons and sticks"
+msgstr "Thử các nút và cần điều khiển"
+
+#. settings_app/texts.cpp
+msgid "Windows apps"
+msgstr "Ứng dụng Windows"
+
+#. settings_app/texts.cpp
+msgid "Install and run Windows apps and games"
+msgstr "Cài đặt và chạy ứng dụng, trò chơi Windows"
+
+#. settings_app/texts.cpp
+msgid "Privacy and security"
+msgstr "Quyền riêng tư và bảo mật"
+
+#. settings_app/texts.cpp
+msgid "Security"
+msgstr "Bảo mật"
+
+#. settings_app/texts.cpp
+msgid "Firewall, updates, disk encryption, Secure Boot"
+msgstr "Tường lửa, cập nhật, mã hoá ổ đĩa, Khởi động an toàn (Secure Boot)"
+
+#. settings_app/texts.cpp
+msgid "Recent files"
+msgstr "Tệp gần đây"
+
+#. settings_app/texts.cpp
+msgid "Which files are remembered as recently used"
+msgstr "Những tệp nào được ghi nhớ là mới dùng gần đây"
+
+#. settings_app/texts.cpp
+msgid "Feedback"
+msgstr "Phản hồi"
+
+#. settings_app/texts.cpp
+msgid "What is sent to the makers of the desktop about how it is used"
+msgstr "Thông tin về cách dùng được gửi cho nhà phát triển bàn làm việc"
+
+#. settings_app/texts.cpp
+msgid "AI assistant"
+msgstr "Trợ lý AI"
+
+#. settings_app/texts.cpp
+msgid "Assistant"
+msgstr "Trợ lý"
+
+#. settings_app/texts.cpp
+msgid "Where its answers come from, and what it may do"
+msgstr "Câu trả lời đến từ đâu, và trợ lý được phép làm gì"
+
+#. settings_app/texts.cpp
+msgid "Update"
+msgstr "Cập nhật"
+
+#. settings_app/texts.cpp
+msgid "NozaOS Update"
+msgstr "Cập nhật NozaOS"
+
+#. settings_app/texts.cpp
+msgid "Installed version, updates, going back"
+msgstr "Phiên bản đã cài, bản cập nhật, quay lại bản trước"
+
+#. settings_app/window.cpp
+msgid "Search settings"
+msgstr "Tìm thiết lập"
+
+#. settings_app/window.cpp
+msgid "Groups of settings"
+msgstr "Các nhóm thiết lập"
+
+#. settings_app/window.cpp
+msgid "No settings pages are installed on this PC."
+msgstr "Máy tính này chưa cài trang thiết lập nào."
+
+#. settings_app/window.cpp
+msgid "Search results"
+msgstr "Kết quả tìm kiếm"
+
+#. settings_app/window.cpp
+msgid "Nothing found for “%1”."
+msgstr "Không tìm thấy gì cho “%1”."
+
+#. settings_app/window.cpp
+msgid "There is no settings page named “%1” on this PC."
+msgstr "Máy tính này không có trang thiết lập nào tên là “%1”."

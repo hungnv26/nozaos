@@ -1,0 +1,16 @@
+# The Settings app of NozaOS, built from settings_app/ in the repo. It is
+# not in the start menu yet (NoDisplay): KDE's Settings stays the one that
+# Win+I and the menu open until the owner decides to change over.
+# "nozaos-settings kcm_kscreen" opens one page directly.
+[Desktop Entry]
+Type=Application
+Name=Settings
+Name[vi]=Cài đặt
+Comment=Change how this PC looks and works
+Comment[vi]=Thay đổi giao diện và cách hoạt động của máy tính này
+Exec=nozaos-settings
+Icon=preferences-system
+Categories=Qt;KDE;Settings;
+StartupNotify=true
+SingleMainWindow=true
+NoDisplay=true
