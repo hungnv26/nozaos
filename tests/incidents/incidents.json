@@ -175,5 +175,24 @@
         "has": "test_a_store_that_does_not_answer_means_no_key_for_now"
       }
     ]
+  },
+  {
+    "id": "2026-12-23-nvidia-new-programs-on-the-old-policy",
+    "what": "On a system installed from the Nvidia ISO the first sign-in could not set the wallet up or write its log, and systemd's home service was refused /home.",
+    "cause": "The build's upgrade step replaced the security policy's package, but its modules are unpacked under /var/lib/selinux while this kind of system builds its policy from /etc/selinux/targeted/active. The upgraded systemd and login screen ran on the policy of the older base.",
+    "guards": [
+      {
+        "file": "build_files/build.sh",
+        "has": "mv \"${policy_unpacked}\" \"${policy_store}/modules/100\""
+      },
+      {
+        "file": "build_files/build.sh",
+        "has": "The security policy's modules were unpacked outside its store again."
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"Signing in could write to the home folder: the wallet was set up\""
+      }
+    ]
   }
 ]

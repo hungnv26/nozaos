@@ -68,6 +68,29 @@ dnf5 install -y "${PACKAGES[@]}"
 dnf5 upgrade -y --exclude='kernel*' --exclude='*nvidia*' --exclude='akmod*' --exclude='kmod-*' \
     --exclude='grub2*' --exclude='shim*'
 
+# The security policy's package is one of those upgraded, and it needs a
+# hand. This kind of system builds its policy from the modules under
+# /etc/selinux/targeted/active (store-root in /etc/selinux/semanage.conf),
+# while the package unpacks its modules under /var/lib/selinux, where nothing
+# reads them. On 2026-12-23 the Nvidia version therefore ran the upgraded
+# systemd and login screen on the policy of the older base: on a system
+# installed from its ISO the first sign-in could not set the wallet up.
+# Put the package's modules where the policy is built from and build it.
+policy_unpacked=/var/lib/selinux/targeted/active/modules/100
+policy_store=/etc/selinux/targeted/active
+if [[ -d "${policy_unpacked}" ]]; then
+    if [[ ! -d "${policy_store}/modules/100" ]] || ! grep -q '^store-root *= */etc/selinux' /etc/selinux/semanage.conf; then
+        echo "The security policy is not kept where this script expects it:" >&2
+        ls -d /etc/selinux/targeted/active /var/lib/selinux/targeted/active >&2 || true
+        exit 1
+    fi
+    rm -rf "${policy_store}/modules/100"
+    mv "${policy_unpacked}" "${policy_store}/modules/100"
+    rm -rf /var/lib/selinux/targeted
+    semodule -s targeted -n -B
+    echo "Security policy rebuilt from selinux-policy-targeted $(rpm -q --qf '%{VERSION}' selinux-policy-targeted)."
+fi
+
 # And the build stops if KDE's libraries are still at more than one version.
 kde_versions="$(rpm -q --qf '%{VERSION}\n' kf6-kcoreaddons kf6-kconfig kf6-ki18n kf6-kio-core kf6-kio-widgets-libs \
     kf6-kwidgetsaddons kf6-kxmlgui kf6-kirigami kf6-kcmutils | sort -u)"
@@ -200,6 +223,13 @@ KARGS
     fi
 else
     echo standard > /usr/share/nozaos/variant
+fi
+
+# Nothing above may have left policy modules where the system does not read
+# them (see the upgrade step).
+if [[ -d /var/lib/selinux/targeted/active/modules ]]; then
+    echo "The security policy's modules were unpacked outside its store again." >&2
+    exit 1
 fi
 
 ### Boot splash

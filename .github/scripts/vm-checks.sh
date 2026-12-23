@@ -721,6 +721,18 @@ kde_libraries_are_one_version() {
 }
 check "KDE's libraries are all at one version" kde_libraries_are_one_version
 
+# The security policy and the programs belong together as well. The Nvidia
+# version once ran an upgraded login screen on the policy of its older base
+# (2026-12-23): the login screen's helper was refused the home folder, so the
+# sign-in could neither set the wallet up nor keep its own log.
+sign_in_reached_the_home_folder() {
+    local refused
+    refused="$(journalctl -b --no-pager -o cat -t plasmalogin-helper 2> /dev/null |
+        grep -E "pam_kwallet5: Couldn't create directory|Could not open stderr" | head -n 3)"
+    [[ -z "${refused}" ]] || { echo "${refused}"; return 1; }
+}
+check "Signing in could write to the home folder: the wallet was set up" sign_in_reached_the_home_folder
+
 # The login screen keeps a language file of its own, written at its first
 # start; a program run before it at every start puts the system's language
 # there. Seen here: the program ran at this start and named that language.
