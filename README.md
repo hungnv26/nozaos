@@ -1,22 +1,29 @@
 # NozaOS
 
-NozaOS is a desktop Linux distribution that aims to feel familiar to people coming from Windows: the same kind of taskbar, start menu, settings layout and keyboard shortcuts, with a compatibility layer for Windows apps and games. Future builds are planned to have AI built into the system: local models, voice commands and other ways to run the computer by asking for what you want.
+**The AI-native Linux for people coming from Windows.**
+
+NozaOS is a desktop Linux distribution with an AI assistant designed into the system. The assistant checks what is wrong with the PC, changes settings, opens apps and finds files when asked, and asks before it changes anything. The desktop feels familiar to people coming from Windows: the same kind of taskbar, start menu, settings layout and keyboard shortcuts, with a compatibility layer for Windows apps and games. The assistant is in development; the desktop is ready to try.
 
 It is an image-based system built on [Fedora Kinoite](https://fedoraproject.org/atomic-desktops/kinoite/) (KDE Plasma) through [Universal Blue](https://universal-blue.org/). The whole OS is defined in this repo, built by GitHub Actions, and delivered as a container image that installed machines update from.
 
 ## Status
 
-Early, but installable. The image has NozaOS branding, light and dark themes, its own window frames, icon set and start menu, a Settings app grouped the way Windows users expect, and Wine for running Windows programs. Still to come: final wallpapers, a Settings app of its own, and testing on a range of real PCs. Built-in AI is not built yet.
+Early, but installable. The image has NozaOS branding, light and dark themes, its own window frames, icon set and start menu, a Settings app grouped the way Windows users expect, and Wine for running Windows programs. Still to come: final wallpapers, a Settings app of its own, and testing on a range of real PCs. The AI assistant is in development and is not in the image yet.
 
-## Direction: built-in AI
+## Direction: an AI agent built into Linux
 
-Every future build of NozaOS is planned to ship with AI as part of the system, not as an app added later. The aim is a computer a person can run by saying or typing what they want.
+NozaOS is designed around an assistant that ships with the system, not an app added later. The plan is section 8 of [changeplan.md](changeplan.md).
 
-- **Local AI:** models that run on the machine itself, so the assistant can work without an internet connection and requests do not have to leave the computer.
-- **Voice commands:** opening apps, changing settings and finding files by speaking.
-- **Other AI control methods:** typed requests in plain language, with more ways to direct the system to follow.
+First stage:
 
-None of this is in the image yet. Which models to use, how they are packaged in the image and what hardware they need are still to be decided.
+- **Assistant:** a taskbar button that opens a chat panel.
+- **PC check-ups:** slow PC, Wi-Fi, disk space, a crashed app and update status, explained in plain words. They work without a model too.
+- **Actions that ask first:** opening apps, changing the user's own settings and finding files. A change needs a yes, can be undone and is logged, and a model never gets unrestricted administrator rights.
+- **Where the model runs:** at an online service the user chooses, or on another computer on their network. Nothing leaves the PC until a provider is set up in Settings > AI.
+
+Later: voice, help with what is on the screen, models that run on the PC itself, and a hub for coding agents.
+
+None of this is in the image yet.
 
 ## How it is built
 
