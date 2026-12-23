@@ -160,5 +160,20 @@
         "has": "check \"KDE's libraries are all at one version\""
       }
     ]
+  },
+  {
+    "id": "2026-12-23-assistant-waits-behind-the-wallet-window",
+    "what": "On a system installed from the Nvidia ISO the checks never finished and Settings > AI said the AI service was not running.",
+    "cause": "The first sign-in could not set the wallet up, so the password store put a window on the screen at the first read of the assistant's key, and the read waited for it without a limit.",
+    "guards": [
+      {
+        "file": "system_files/usr/lib/nozaos-ai/nozaos_ai/keys.py",
+        "has": "read.join(WAIT if first_wait else 0.2)"
+      },
+      {
+        "file": "tests/ai/test_keys.py",
+        "has": "test_a_store_that_does_not_answer_means_no_key_for_now"
+      }
+    ]
   }
 ]

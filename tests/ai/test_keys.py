@@ -6,6 +6,7 @@ of the `secretstorage` module for as long as it runs.
 """
 
 import os
+import threading
 import sys
 import types
 import unittest
@@ -197,3 +198,51 @@ class StoreTest(KeysTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WaitingStoreTest(KeysTestCase):
+    """The store can put a window on the screen and answer only when the
+    person does. On an installed system the first sign-in could not set the
+    wallet up, the window came, and the whole service waited behind it."""
+
+    def setUp(self):
+        super().setUp()
+        del os.environ["NOZAOS_AI_KEY"]
+        self.addCleanup(setattr, keys, "_waiting", None)
+        limit = mock.patch.object(keys, "WAIT", 0.3)
+        limit.start()
+        self.addCleanup(limit.stop)
+        self.answered = threading.Event()
+        self.addCleanup(self.answered.set)
+        self.reads = 0
+
+        def slow_read():
+            self.reads += 1
+            self.answered.wait(10)
+            return "key-after-the-window"
+
+        read = mock.patch.object(keys, "_read", slow_read)
+        read.start()
+        self.addCleanup(read.stop)
+
+    def test_a_store_that_does_not_answer_means_no_key_for_now(self):
+        self.assertEqual(keys.get(), "")
+        self.assertFalse(keys.has_key())
+
+    def test_one_read_waits_however_often_the_key_is_asked_for(self):
+        for _ in range(5):
+            keys.get()
+        self.assertEqual(self.reads, 1)
+
+    def test_the_answer_is_used_once_the_person_has_answered(self):
+        self.assertEqual(keys.get(), "")
+        self.answered.set()
+        keys._waiting.join(5)
+        self.assertEqual(keys.get(), "key-after-the-window")
+        self.assertIsNone(keys._waiting)
+
+    def test_saving_a_key_drops_the_read_that_was_waiting(self):
+        self.use_store(PretendStore())
+        self.assertEqual(keys.get(), "")
+        keys.set("sk-new")
+        self.assertIsNone(keys._waiting)

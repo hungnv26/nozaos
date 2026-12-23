@@ -121,6 +121,24 @@ if ! wait_for_line "${OUT}/vm/results.txt" "DONE" 900; then
     type_text "env | grep -i -e nv -e gbm -e glx -e kwin >> j.txt; lsmod | grep -i -e nv -e virtio_gpu >> j.txt"
     monitor "sendkey ret"
     sleep 5
+    # Whether the home folder carries the labels the login screen's helper
+    # may write to (it could not set the wallet up at the first sign-in),
+    # and what the system refused since it started.
+    type_text "ls -ladn / /home /var /var/home /var/home/tester /var/home/tester/.local /var/home/tester/.local/share >> j.txt 2>&1"
+    monitor "sendkey ret"
+    sleep 3
+    type_text "ls -lad --context / /home /var /var/home /var/home/tester /var/home/tester/.local /var/home/tester/.local/share >> j.txt 2>&1"
+    monitor "sendkey ret"
+    sleep 3
+    type_text "ps -e --context | grep -e plasmalogin -e kwallet -e ksecretd >> j.txt; getenforce >> j.txt"
+    monitor "sendkey ret"
+    sleep 3
+    type_text "sudo ausearch -m avc -ts boot > a.txt 2>&1; grep denied a.txt | tail -n 60 >> j.txt"
+    monitor "sendkey ret"
+    sleep 4
+    type_text "${TEST_PASSWORD}"
+    monitor "sendkey ret"
+    sleep 12
     type_text "curl -s --upload-file j.txt 10.0.2.2:${PORT}/journal-console.txt"
     monitor "sendkey ret"
     wait_for_line "${OUT}/vm/journal-console.txt" "" 60 || true
