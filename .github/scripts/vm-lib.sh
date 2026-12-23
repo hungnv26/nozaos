@@ -7,11 +7,22 @@ MON="${WORK}/monitor.sock"
 
 # Starts QEMU in the background with a 1920x1080 screen, UEFI firmware and
 # user-mode networking. Arguments are added to the command line: the drives.
+#
+# With SECURE_BOOT=1 the firmware is the one that enforces Secure Boot, with
+# the usual Microsoft keys enrolled, as on a PC from a shop: it refuses a boot
+# loader or kernel that is not signed by a key it knows.
 start_vm() {
-    cp /usr/share/OVMF/OVMF_VARS_4M.fd "${WORK}/vars.fd"
+    local code=/usr/share/OVMF/OVMF_CODE_4M.fd vars=/usr/share/OVMF/OVMF_VARS_4M.fd
+    local -a machine=(-machine q35)
+    if [[ "${SECURE_BOOT:-0}" == 1 ]]; then
+        code=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd
+        vars=/usr/share/OVMF/OVMF_VARS_4M.ms.fd
+        machine=(-machine "q35,smm=on" -global "driver=cfi.pflash01,property=secure,value=on")
+    fi
+    cp "${vars}" "${WORK}/vars.fd"
     qemu-system-x86_64 \
-        -enable-kvm -cpu host -smp 4 -m 8G -machine q35 \
-        -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
+        -enable-kvm -cpu host -smp 4 -m 8G "${machine[@]}" \
+        -drive if=pflash,format=raw,readonly=on,file="${code}" \
         -drive if=pflash,format=raw,file="${WORK}/vars.fd" \
         -device virtio-vga,xres=1920,yres=1080 -display none \
         -device qemu-xhci -device usb-kbd -device usb-tablet \

@@ -175,10 +175,40 @@ sleep 6
 shot "dark-4-start"
 
 stop_vm
+
+# A second start of the same disk with Secure Boot switched on. It logs in,
+# asks the system whether Secure Boot is on and sends the answer back. This
+# part reports but does not fail the test until it has been seen working.
+sleep 5
+SECURE_BOOT=1 start_vm -drive file="${DISK}",if=virtio,format=qcow2 \
+    -serial "file:${OUT}/serial-secure-boot.log"
+sleep 100
+shot "secure-boot-1-login"
+monitor "sendkey ret"
+sleep 2
+type_text "${TEST_PASSWORD}"
+monitor "sendkey ret"
+sleep 60
+shot "secure-boot-2-desktop"
+launch "terminal"
+sleep 12
+type_text "mokutil --sb-state | tee sb.txt"
+monitor "sendkey ret"
+sleep 3
+type_text "curl -s -T sb.txt 10.0.2.2:${PORT}/secure-boot.txt"
+monitor "sendkey ret"
+wait_for_line "${OUT}/vm/secure-boot.txt" "SecureBoot" 60 || true
+shot "secure-boot-3-terminal"
+stop_vm
 ls -l "${OUT}" "${OUT}/vm"
 
 # The verdict.
 echo
+if grep -q '^SecureBoot enabled' "${OUT}/vm/secure-boot.txt" 2> /dev/null; then
+    echo "Secure Boot: the system started and reached the desktop with Secure Boot on."
+else
+    echo "Secure Boot: NOT confirmed; see the secure-boot screenshots. This does not fail the test yet."
+fi
 if [[ ! -f "${OUT}/vm/results.txt" ]] || ! grep -q '^DONE' "${OUT}/vm/results.txt"; then
     echo "No complete results came back from the virtual machine."
     exit 1

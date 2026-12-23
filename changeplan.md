@@ -14,15 +14,15 @@ Rules that apply to every item:
 
 | # | Area | Where it stands |
 | --- | --- | --- |
-| 1 | Installer | Fedora's logo and wording still show. Seen on a real PC on 2026-12-23 |
-| 2 | Real PCs | Started 2026-12-23: the USB stick boots a Lenovo X280 and reaches the installer. Nothing else checked yet |
+| 1 | Installer | NozaOS logo and colours are in, seen in the ISO workflow's screenshot (2026-12-23). The version in the headings and the clock fix are built and wait for the next ISO. Not yet seen on a real PC from a rewritten stick |
+| 2 | Real PCs | NozaOS is installed on a Lenovo X280 and tested there since 2026-12-23: graphics, Wi-Fi, Bluetooth, sound, camera and sleep checked. An update and a roll-back wait for a restart. No PC with an Nvidia card yet |
 | 3 | Look | Wallpaper is a placeholder; some KDE names still show; one colour decision open |
-| 4 | Files and Task Manager | Only two defaults are set. The layouts in the mockups are not built |
+| 4 | Files and Task Manager | This PC window, a named system drive, Windows-like sidebar names and Task Manager's cards are in, seen on the X280 (2026-12-23) |
 | 5 | Settings | Groups are renamed and reordered; all four missing groups (Accounts, Gaming, Windows apps, Update) added 2026-12-23. The app itself is still KDE's (5d) |
-| 6 | Keyboard shortcuts | Only Ctrl+Shift+Esc is set by NozaOS and tested |
+| 6 | Keyboard shortcuts | The Windows keys are set (Win+R, E, I, S, Tab, D, L, Alt+Tab, Ctrl+Shift+Esc) and confirmed by the shortcut service; the boot test presses four of them for real (not yet seen in a run) |
 | 7 | Windows apps and ecosystem | Wine, Bottles, LibreOffice and Thunderbird are in, with a Games entry. Microsoft 365, an app test list and a real installer run are not |
 | 8 | Built-in AI | **Paused by the user on 2026-12-23.** Not started; the user will change this section first and say when to run it |
-| 9 | Release | No lasting download, no version numbers, one update channel |
+| 9 | Release | Version 0.1, a change log, a user guide and a "Promote to stable" workflow are in (2026-12-23). The workflow has never run, so there is still one channel and no lasting download |
 | 10 | Housekeeping | Key backup, one open pull request, small clean-ups |
 
 Suggested order: 1 and 2 first, because a real PC is on the desk now; then 3, 4 and 6
@@ -76,7 +76,7 @@ Wi-Fi, sound or sleep.
 | 2b | Hardware checklist on that PC | **Partly done 2026-12-23, checked on the X280 from the Mac:** graphics on the Intel chip with the blur effect loaded, Wi-Fi, Bluetooth switched on, speakers and microphone found, camera found, touchpad and TrackPoint found, backlight, battery (84% of its design capacity), 125% scaling, sleep for 30 seconds and wake with Wi-Fi back. No failed services. **Needs a person at the PC:** hearing sound, seeing the camera picture, gestures, brightness and volume keys, an external monitor, a USB drive, a printer |
 | 2c | Run the boot-test checks on the real PC | **Done 2026-12-23.** `vm-checks.sh installed pc`; 37 of 38 pass on the X280, Wine included. The one miss is the Home desktop icon, which is in that PC's Recycle Bin |
 | 2d | Updates on a real install | Receive a signed update, restart into it, then roll back to the previous version at boot |
-| 2e | Secure Boot switched on | Untested |
+| 2e | Secure Boot switched on | **Built 2026-12-23, not yet seen:** the boot test starts the disk a second time with firmware that enforces Secure Boot (Microsoft's keys enrolled), logs in and asks the system whether it is on. It reports without failing the test until it has been seen working. Still untested on a real PC: the X280 has Secure Boot switched off |
 | 2f | A second PC with an Nvidia card | Nvidia is where most driver problems show up |
 | 2g | Windows apps on real hardware | Speed, sound and one game |
 
