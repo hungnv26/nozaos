@@ -523,3 +523,9 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
     service" showing an empty address box. OpenAI's and Gemini's addresses were only
     checked to answer as those services do without a key; OpenRouter's lists its models.
     Not seen: picking a service with a mouse, and the list in the new Settings app.
+  - **Seen in the built image** (later the same day): the boot test of `d512a13` passed,
+    and the X280 updated itself to that image and was restarted into it by the user. On
+    it, with nothing copied over by hand: Settings > AI shows "Service: Claude" and
+    "Ready", and the model list with the saved key gives sixteen models. Known and
+    unchanged: `grub-boot-success.service` fails at every sign-in on this PC ("Read-only
+    file system"), as it did on 22 and 23 December; no check covers it yet.
