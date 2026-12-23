@@ -47,6 +47,21 @@ changed in the `.po` files next to this page with a search and replace.
 | NozaOS Assistant | Trợ lý NozaOS | |
 | NozaOS Update | Cập nhật NozaOS | |
 | Home (folder) | Thư mục nhà | KDE's sidebar says "Nhà" |
+| Paint | Vẽ | Added 2026-12-23 with the apps below; not yet read by the user |
+| Scan | Quét tài liệu | |
+| Remote Desktop | Máy tính từ xa | |
+| Camera | Máy ảnh | |
+| Archive Manager | Trình quản lý tệp nén | |
+| Screenshot | Chụp màn hình | |
+| Disk Usage | Mức dùng đĩa | |
+| Disks | Quản lý ổ đĩa | |
+| Help | Trợ giúp | |
+| Emoji | Biểu tượng cảm xúc | |
+| Character Map | Bảng ký tự | |
+| Firewall | Tường lửa | |
+| Phone (links a phone to the PC) | Điện thoại | |
+| Backups | Sao lưu | |
+| Quick panel (Win+A) | Bảng nhanh | |
 
 ## The desktop
 

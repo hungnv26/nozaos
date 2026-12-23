@@ -31,6 +31,16 @@ PACKAGES=(
     fcitx5
     fcitx5-unikey
     kcm-fcitx5
+    # What someone coming from Windows looks for on the first day and did not
+    # find (change plan 13a). Their menu names are set in tweaks.sh.
+    vlc                # plays video and music files
+    kolourpaint        # Paint
+    skanpage           # scans documents
+    krdc               # connects to another PC's desktop, a Windows PC included
+    plasma-camera      # the webcam
+    # Copies the person's own files to another drive on a schedule (13b). It
+    # adds a Backups page to Settings and an icon in the taskbar's corner.
+    kup-backup
     # Runs AI models on the PC itself, for NozaOS Assistant (change plan 8i).
     # Brings ollama-vulkan with it, which can use a graphics card. It is
     # switched off below and holds no model until the user asks for one.

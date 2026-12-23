@@ -145,6 +145,56 @@ assistant_on_taskbar() {
     return 1
 }
 
+# Win+A opens the panel in the taskbar's corner and Win+N the notifications,
+# as on Windows. Win+A is taken from Plasma's "walk through activities", if
+# the person has not moved that somewhere else; a key the person has given to
+# something else is left alone. The tray takes Win+A at once; the
+# notifications widget lives inside the tray, where the desktop only reads
+# its key when it starts, so Win+N works from the next login.
+win_a_and_n() {
+    local file="${config}/kglobalshortcutsrc" script answer tries=0 current
+    current="$(kreadconfig6 --file "${file}" --group plasmashell --key "next activity")"
+    case "${current}" in
+        Meta+A,*)
+            busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel \
+                setForeignShortcutKeys 'asa(ai)' 4 plasmashell "next activity" plasmashell \
+                "Walk through activities" 0 > /dev/null 2>&1 || return 1
+            ;;
+    esac
+    script='
+        var trays = 0, notifications = 0
+        panels().forEach(function (panel) {
+            if (panel.widgets("org.nozaos.startmenu").length == 0) return
+            panel.widgets("org.kde.plasma.systemtray").forEach(function (tray) {
+                trays++
+                if (String(tray.globalShortcut) == "") tray.globalShortcut = "Meta+A"
+                tray.currentConfigGroup = ["Applets"]
+                var ids = String(tray.configGroups).split(",")
+                for (var i = 0; i < ids.length; i++) {
+                    tray.currentConfigGroup = ["Applets", ids[i]]
+                    if (tray.readConfig("plugin", "") != "org.kde.plasma.notifications") continue
+                    notifications++
+                    tray.currentConfigGroup = ["Applets", ids[i], "Shortcuts"]
+                    if (tray.readConfig("global", "") == "") tray.writeConfig("global", "Meta+N")
+                }
+                tray.reloadConfig()
+            })
+        })
+        print("trays " + trays + " notifications " + notifications)
+    '
+    # Finished when the NozaOS taskbar is gone (the taskbar is somebody's own)
+    # or when its tray and the notifications widget inside it were found. On a
+    # first login the tray fills a moment after the desktop appears.
+    while ((tries++ < 8)); do
+        answer="$(busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell \
+            org.kde.PlasmaShell evaluateScript s "${script}" 2> /dev/null)"
+        [[ "${answer}" == *"trays 0 "* ]] && return 0
+        [[ "${answer}" == *"trays "* && "${answer}" != *"notifications 0"* ]] && return 0
+        sleep 5
+    done
+    return 1
+}
+
 # An account whose desktop is in Vietnamese gets Vietnamese typing: Unikey,
 # with Telex to begin with (VNI and the others are a choice in Settings >
 # Input Method), switched on and off with Ctrl+Space, shown in the taskbar's
@@ -212,3 +262,4 @@ step 2026-12-repair-files-sidebar repair_files_sidebar
 step 2026-12-assistant-on-taskbar assistant_on_taskbar
 step 2026-12-desktop-icon-names desktop_icon_names
 step 2026-12-vietnamese-typing vietnamese_typing
+step 2026-12-win-a-and-n win_a_and_n

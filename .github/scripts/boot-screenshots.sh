@@ -208,7 +208,7 @@ monitor "sendkey ret"
 sleep 3
 type_text "${TEST_PASSWORD}"
 monitor "sendkey ret"
-sleep 6
+sleep 15
 shot "vi-0-language-set"
 stop_vm
 

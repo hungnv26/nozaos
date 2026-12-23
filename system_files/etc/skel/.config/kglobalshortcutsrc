@@ -9,3 +9,11 @@ Overview=Meta+W\tMeta+Tab,Meta+W,Toggle Overview
 Walk Through Windows=Alt+Tab,Alt+Tab\tMeta+Tab,Walk Through Windows
 Walk Through Windows (Reverse)=Alt+Shift+Tab,Alt+Shift+Tab\tMeta+Shift+Tab,Walk Through Windows (Reverse)
 _k_friendly_name=KWin
+
+# Win+A opens the panel in the taskbar's corner (network, sound, battery),
+# as it opens quick settings on Windows. Plasma uses it to step through
+# "activities", which NozaOS does not show anywhere. The key itself is given
+# to the tray in the taskbar's layout.
+[plasmashell]
+next activity=none,none,Walk through activities
+_k_friendly_name=plasmashell

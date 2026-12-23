@@ -45,6 +45,59 @@ rename_app org.kde.okular.desktop "Document Viewer" vi="Trình xem tài liệu"
 rename_app org.kde.kcalc.desktop "Calculator" vi="Máy tính"
 rename_app org.kde.kinfocenter.desktop "System Information" vi="Thông tin hệ thống"
 rename_app org.kde.plasma-welcome.desktop "Tips" vi="Mẹo"
+rename_app org.kde.kolourpaint.desktop "Paint" vi="Vẽ"
+rename_app org.kde.skanpage.desktop "Scan" vi="Quét tài liệu"
+rename_app org.kde.krdc.desktop "Remote Desktop" vi="Máy tính từ xa"
+rename_app org.kde.plasma.camera.desktop "Camera" vi="Máy ảnh"
+rename_app org.kde.ark.desktop "Archive Manager" vi="Trình quản lý tệp nén"
+rename_app org.kde.spectacle.desktop "Screenshot" vi="Chụp màn hình"
+rename_app org.kde.filelight.desktop "Disk Usage" vi="Mức dùng đĩa"
+rename_app org.kde.partitionmanager.desktop "Disks" vi="Quản lý ổ đĩa"
+rename_app org.kde.khelpcenter.desktop "Help" vi="Trợ giúp"
+rename_app org.kde.plasma.emojier.desktop "Emoji" vi="Biểu tượng cảm xúc"
+rename_app org.kde.kcharselect.desktop "Character Map" vi="Bảng ký tự"
+rename_app firewall-config.desktop "Firewall" vi="Tường lửa"
+# KDE Connect links a phone to the PC: messages, files, the clipboard.
+rename_app org.kde.kdeconnect.app.desktop "Phone" vi="Điện thoại"
+
+### Start menu clean-up
+# Programs that stay installed and stay out of the menu and out of search:
+# tools for administrators, second copies of something the menu already has,
+# and helpers that another program opens when it needs them. hide_app marks
+# the menu entry as not shown; "Open with" still offers the program.
+hide_app() {
+    local file="/usr/share/applications/$1" edited
+    if [[ ! -f "${file}" ]]; then
+        # What the base image carries changes from month to month.
+        echo "hide_app: $1 is not in this image, so there is nothing to hide"
+        return 0
+    fi
+    edited="$(mktemp)"
+    awk '
+        function flush() { if (main && !done) { print "NoDisplay=true"; done = 1 } }
+        /^\[/ { flush(); main = ($0 == "[Desktop Entry]") }
+        main && /^NoDisplay=/ { next }
+        { print }
+        END { flush() }
+    ' "${file}" > "${edited}"
+    cat "${edited}" > "${file}"
+    rm "${edited}"
+}
+
+hide_app htop.desktop                              # a task manager for the terminal
+hide_app nvtop.desktop                             # the same for graphics cards
+hide_app org.dosbox-staging.dosbox-staging.desktop # shows an empty DOS prompt
+hide_app org.kde.kate.desktop                      # a second text editor, for programmers
+hide_app kdesystemsettings.desktop                 # a second entry for Settings
+hide_app org.kde.kdeconnect.nonplasma.desktop      # Phone, for other desktops
+hide_app org.kde.kdeconnect.sms.desktop            # opened from Phone
+hide_app org.kde.kmenuedit.desktop                 # edits this menu
+hide_app org.kde.kjournaldbrowser.desktop          # the system log
+hide_app org.kde.drkonqi.coredump.gui.desktop      # crash records
+hide_app org.kde.kfind.desktop                     # Files and search already find files
+hide_app org.kde.krfb.desktop                      # shares the screen; Settings has a page for it
+hide_app fcitx5-configtool.desktop                 # Settings has this as "Input Method"
+hide_app org.kde.kwalletmanager.desktop            # the store of saved passwords
 sed -i 's/^Icon=start-here-kde-plasma$/Icon=nozaos-tips/' /usr/share/applications/org.kde.plasma-welcome.desktop
 
 ### Shortcuts

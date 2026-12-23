@@ -1,0 +1,9 @@
+# VLC's settings for a new account. Without this file VLC opens with a
+# question about fetching album art and titles from the internet, ticked
+# "yes". NozaOS answers "no" for the person: nothing about what they play
+# leaves the PC unless they switch it on in VLC's own settings.
+[qt]
+qt-privacy-ask=0
+
+[core]
+metadata-network-access=0

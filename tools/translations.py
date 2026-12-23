@@ -58,6 +58,8 @@ OWN = {
     "kcm_nozaos_update": [PAGES / "update"],
     "kcm_nozaos_windowsapps": [PAGES / "windowsapps"],
     "nozaos-ai": [ROOT / "system_files/usr/lib/nozaos-ai"],
+    # The pages NozaOS adds to the Tips app; they name this file with i18nd().
+    "nozaos-tips": [ROOT / "system_files/usr/share/plasma/plasma-welcome/extra-pages"],
     "nozaos": [ROOT / "system_files/usr/bin", ROOT / "system_files/usr/libexec"],
 }
 
@@ -73,7 +75,11 @@ NAMED = [
 ]
 
 STRING = r'"((?:[^"\\\n]|\\.)*)"'
-I18N_CALL = re.compile(r"\b(x?i18n(?:c|p|cp)?)\s*\(\s*")
+# i18n("text"), i18nc("context", "text"), i18np("one", "many", n) and so on;
+# with a "d" (i18nd, i18ndc, ...) the first string is the name of the
+# translation file to look in, which the Tips pages need: they are loaded by
+# a KDE program, whose own translation file a plain i18n() would search.
+I18N_CALL = re.compile(r"\b(x?i18nd?(?:c|p|cp)?)\s*\(\s*")
 ARGUMENT = re.compile(r"\s*" + STRING + r"\s*([,)])")
 SHELL_CALL = re.compile(r'(?<![\w.-])t\s+"((?:[^"\\$`]|\\.)*)"')
 C_ESCAPES = {"n": "\n", "t": "\t", '"': '"', "\\": "\\", "'": "'"}
@@ -101,7 +107,9 @@ def texts_in_qml_or_cpp(path, problems):
     source = path.read_text(encoding="utf-8")
     for match in I18N_CALL.finditer(source):
         kind = match.group(1).lstrip("x")
-        wanted = {"i18n": 1, "i18nc": 2, "i18np": 2, "i18ncp": 3}[kind]
+        named = kind.startswith("i18nd")
+        kind = kind.replace("i18nd", "i18n", 1)
+        wanted = {"i18n": 1, "i18nc": 2, "i18np": 2, "i18ncp": 3}[kind] + named
         position, strings = match.end(), []
         while len(strings) < wanted:
             argument = ARGUMENT.match(source, position)
@@ -115,6 +123,8 @@ def texts_in_qml_or_cpp(path, problems):
             line = source.count("\n", 0, match.start()) + 1
             problems.append(f"{path.relative_to(ROOT)}:{line}: {kind}() needs {wanted} plain string(s) in double quotes first")
             continue
+        if named:
+            strings = strings[1:]
         context = strings[0] if kind in ("i18nc", "i18ncp") else None
         rest = strings[1:] if context is not None else strings
         plural = rest[1] if kind in ("i18np", "i18ncp") else None

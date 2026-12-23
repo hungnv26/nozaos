@@ -37,7 +37,12 @@ tasks.writeConfig("launchers", [
 
 panel.addWidget("org.kde.plasma.panelspacer")
 
-panel.addWidget("org.kde.plasma.systemtray")
+// Win+A opens the tray's panel, as it opens quick settings on Windows.
+// (Win+N for notifications is set by /usr/libexec/nozaos-user-updates: the
+// notifications widget inside the tray does not exist yet at this point.)
+var tray = panel.addWidget("org.kde.plasma.systemtray")
+tray.currentConfigGroup = ["Shortcuts"]
+tray.writeConfig("global", "Meta+A")
 // The clock's text has a fixed size, Inter Regular at 8 points, instead of
 // one the clock works out from the height of the taskbar, which came out
 // larger than the rest of the taskbar's text.

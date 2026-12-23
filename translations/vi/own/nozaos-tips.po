@@ -1,0 +1,191 @@
+# nozaos-tips: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Where things are"
+msgstr "Mọi thứ nằm ở đâu"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "The parts of NozaOS you will use most, and the keys that open them."
+msgstr "Những phần của NozaOS bạn sẽ dùng nhiều nhất, và phím để mở chúng."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Start menu"
+msgstr "Menu Bắt đầu"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Windows key"
+msgstr "Phím Windows"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Your pinned apps, recent files and search. The power button is at its bottom right."
+msgstr "Ứng dụng đã ghim, tệp gần đây và tìm kiếm. Nút nguồn nằm ở góc dưới bên phải."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Files"
+msgstr "Tệp"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Your folders and drives. USB sticks and other disks appear in the list on the left."
+msgstr "Thư mục và ổ đĩa của bạn. USB và các ổ đĩa khác hiện trong danh sách bên trái."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Settings"
+msgstr "Cài đặt"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Display, sound, network, the look of the desktop and everything else."
+msgstr "Màn hình, âm thanh, mạng, giao diện của bàn làm việc và mọi thứ khác."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Task Manager"
+msgstr "Trình quản lý tác vụ"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "What is running, how busy the computer is, and a way to stop an app that hangs."
+msgstr "Những gì đang chạy, máy tính đang bận đến mức nào, và cách dừng một ứng dụng bị treo."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Store"
+msgstr "Cửa hàng"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Install apps and get updates. Apps come from Flathub, the app store shared by most Linux systems."
+msgstr "Cài đặt ứng dụng và nhận bản cập nhật. Ứng dụng đến từ Flathub, kho ứng dụng dùng chung của hầu hết các hệ thống Linux."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Windows apps"
+msgstr "Ứng dụng Windows"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Many Windows programs and games run on NozaOS: open an .exe or .msi file to start it, or manage them here. Not every one works. Games whose anti-cheat runs inside Windows itself do not, and neither do some recent versions of large office and design suites."
+msgstr "Nhiều chương trình và trò chơi Windows chạy được trên NozaOS: mở tệp .exe hoặc .msi để chạy, hoặc quản lý chúng tại đây. Không phải cái nào cũng chạy được. Trò chơi có phần chống gian lận chạy bên trong chính Windows thì không, và một số phiên bản gần đây của các bộ ứng dụng văn phòng và thiết kế lớn cũng vậy."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Quick panel"
+msgstr "Bảng nhanh"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Network, sound, Bluetooth and battery, in the corner of the taskbar. Win + N shows your notifications."
+msgstr "Mạng, âm thanh, Bluetooth và pin, ở góc thanh tác vụ. Win + N hiện các thông báo của bạn."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Backups"
+msgstr "Sao lưu"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Copies your own files to another drive on a schedule. NozaOS can undo a system update by itself, but your documents and pictures are only safe if they exist in a second place. Nothing is backed up until you set it up here."
+msgstr "Sao chép các tệp của riêng bạn sang một ổ đĩa khác theo lịch. NozaOS tự hoàn tác được một bản cập nhật hệ thống, nhưng tài liệu và ảnh của bạn chỉ an toàn khi chúng có ở một nơi thứ hai. Không có gì được sao lưu cho đến khi bạn thiết lập tại đây."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Phone"
+msgstr "Điện thoại"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Links your phone to this PC over your home network: send files and photos both ways, see the phone's notifications here, share the clipboard. The phone needs the KDE Connect app from its app store."
+msgstr "Kết nối điện thoại với máy tính này qua mạng trong nhà: gửi tệp và ảnh theo cả hai chiều, xem thông báo của điện thoại tại đây, dùng chung bảng nháp. Điện thoại cần ứng dụng KDE Connect từ kho ứng dụng của nó."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Games"
+msgstr "Trò chơi"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Steam runs a large part of its Windows catalogue on NozaOS. It is not installed to begin with; this offers to get it from the Store."
+msgstr "Steam chạy được phần lớn kho trò chơi Windows của nó trên NozaOS. Ban đầu Steam chưa được cài đặt; mục này sẽ đề nghị tải nó từ Cửa hàng."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Open"
+msgstr "Mở"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Choose your apps"
+msgstr "Chọn ứng dụng của bạn"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Apps many people install first. None of them is part of NozaOS: each comes from the Store, from its own maker, and some are not free software. \"Show in Store\" opens the app's page there; nothing is installed until you choose to."
+msgstr "Những ứng dụng nhiều người cài đặt đầu tiên. Không cái nào là một phần của NozaOS: mỗi ứng dụng đến từ Cửa hàng, do chính nhà sản xuất của nó làm ra, và một số không phải phần mềm tự do. \"Xem trong Cửa hàng\" mở trang của ứng dụng ở đó; không có gì được cài đặt cho đến khi bạn chọn."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Web browsers"
+msgstr "Trình duyệt web"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Google's browser, with your Google account, bookmarks and extensions."
+msgstr "Trình duyệt của Google, với tài khoản Google, dấu trang và tiện ích mở rộng của bạn."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "A browser built on the same base as Chrome that blocks ads and trackers."
+msgstr "Trình duyệt xây trên cùng nền tảng với Chrome, chặn quảng cáo và trình theo dõi."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Chat and calls"
+msgstr "Trò chuyện và gọi điện"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Zalo has no app for Linux. It works in the web browser, where you sign in with your phone."
+msgstr "Zalo không có ứng dụng cho Linux. Zalo chạy được trong trình duyệt web, nơi bạn đăng nhập bằng điện thoại."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Messages, groups and calls, in step with your phone."
+msgstr "Tin nhắn, nhóm và cuộc gọi, đồng bộ với điện thoại của bạn."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Messages and calls, linked to the Viber app on your phone."
+msgstr "Tin nhắn và cuộc gọi, liên kết với ứng dụng Viber trên điện thoại của bạn."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Video meetings."
+msgstr "Họp qua video."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Voice and text chat for groups and games."
+msgstr "Trò chuyện bằng giọng nói và tin nhắn cho nhóm và trò chơi."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Music and video"
+msgstr "Nhạc và video"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Music and podcasts from your Spotify account."
+msgstr "Nhạc và podcast từ tài khoản Spotify của bạn."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Records the screen and streams it live."
+msgstr "Quay màn hình và phát trực tiếp."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Cuts and joins video clips, with titles, sound and effects."
+msgstr "Cắt và ghép các đoạn video, có tiêu đề, âm thanh và hiệu ứng."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Pictures and office"
+msgstr "Hình ảnh và văn phòng"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Edits photos and pictures in depth: layers, retouching, cut-outs."
+msgstr "Sửa ảnh chuyên sâu: lớp, chỉnh sửa chi tiết, tách nền."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "An office suite laid out like the one most Windows users know. NozaOS already has LibreOffice; some people prefer this one."
+msgstr "Bộ ứng dụng văn phòng có bố cục giống bộ mà phần lớn người dùng Windows đã quen. NozaOS đã có sẵn LibreOffice; một số người thích bộ này hơn."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "The game store. It runs a large part of its Windows catalogue on NozaOS."
+msgstr "Cửa hàng trò chơi. Phần lớn kho trò chơi Windows của nó chạy được trên NozaOS."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Show in Store"
+msgstr "Xem trong Cửa hàng"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/02-NozaOSApps.qml
+msgid "Open in browser"
+msgstr "Mở trong trình duyệt"

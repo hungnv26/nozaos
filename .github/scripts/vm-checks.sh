@@ -218,6 +218,73 @@ check "Win+Tab shows all windows" key_runs 0x11000001 Overview
 check "Alt+Tab switches windows" key_runs 0x09000001 "Walk Through Windows"
 check "Win+D shows the desktop" key_runs 0x10000044 "Show Desktop"
 check "Win+L locks the screen" key_runs 0x1000004c "Lock Session"
+# Win+A opens the panel in the taskbar's corner and Win+N the notifications
+# (change plan 13i). Win+A belongs to the tray from the first login. Win+N is
+# written by the per-account step and read by the desktop when it next
+# starts, so on a first login only the setting can be checked.
+win_a_opens_tray() {
+    local answer
+    answer="$(busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel action i "$((0x10000041))" 2>&1)"
+    [[ "${answer}" == *'"activate widget '* ]] || { echo "the key runs: ${answer}"; return 1; }
+}
+win_n_is_set() {
+    local tries=0
+    # The step waits for the desktop to be up, so give it a moment.
+    while ((tries++ < 8)); do
+        grep -q -x 'global=Meta+N' "${HOME}/.config/plasma-org.kde.plasma.desktop-appletsrc" && return 0
+        sleep 5
+    done
+    echo "no widget has Win+N"; grep -c 'plugin=org.kde.plasma.notifications' "${HOME}/.config/plasma-org.kde.plasma.desktop-appletsrc"
+    return 1
+}
+check "Win+A opens the taskbar's quick panel" win_a_opens_tray
+check "Win+N is set for notifications" win_n_is_set
+
+### Apps a Windows user looks for (change plan 13)
+new_apps() {
+    local app
+    for app in vlc org.kde.kolourpaint org.kde.skanpage org.kde.krdc org.kde.plasma.camera kcm_kup; do
+        [[ -f "/usr/share/applications/${app}.desktop" ]] || { echo "${app} is not installed"; return 1; }
+    done
+    has_line 'Name=Paint' /usr/share/applications/org.kde.kolourpaint.desktop &&
+        has_line 'Name=Phone' /usr/share/applications/org.kde.kdeconnect.app.desktop &&
+        has_line 'Name=Screenshot' /usr/share/applications/org.kde.spectacle.desktop
+}
+# What tweaks.sh hides must be hidden wherever it exists; what a person
+# needs must not be.
+menu_is_tidy() {
+    local app
+    for app in htop nvtop org.kde.kate kdesystemsettings org.kde.kmenuedit org.kde.kfind fcitx5-configtool; do
+        [[ -f "/usr/share/applications/${app}.desktop" ]] || continue
+        grep -q -x 'NoDisplay=true' "/usr/share/applications/${app}.desktop" || { echo "${app} is in the menu"; return 1; }
+    done
+    for app in org.kde.dolphin systemsettings org.kde.kwrite vlc org.kde.kolourpaint; do
+        ! grep -q -x 'NoDisplay=true' "/usr/share/applications/${app}.desktop" || { echo "${app} is hidden"; return 1; }
+    done
+}
+default_apps() {
+    local pair
+    for pair in video/mp4=vlc.desktop audio/mpeg=vlc.desktop image/png=org.kde.gwenview.desktop \
+        image/jpeg=org.kde.gwenview.desktop application/pdf=org.kde.okular.desktop; do
+        [[ "$(xdg-mime query default "${pair%%=*}")" == "${pair#*=}" ]] ||
+            { echo "${pair%%=*} opens with $(xdg-mime query default "${pair%%=*}")"; return 1; }
+    done
+}
+# A video with sound, made on the spot, is decoded to its end by VLC with no
+# window: this is where a missing codec would show.
+plays_video() {
+    local work
+    work="$(mktemp -d)"
+    ffmpeg -loglevel error -f lavfi -i testsrc=size=320x240:rate=25 -f lavfi -i sine=frequency=440 \
+        -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac "${work}/clip.mp4" || { echo "could not make a test clip"; return 1; }
+    timeout 60 cvlc --intf dummy --vout dummy --aout dummy --play-and-exit "${work}/clip.mp4" > "${work}/log" 2>&1 ||
+        { tail -n 5 "${work}/log"; return 1; }
+    ! grep -q -i -E 'no suitable decoder|could not decode|codec not supported' "${work}/log" || { grep -i -m3 decod "${work}/log"; return 1; }
+}
+check "Player, Paint, Scan, Remote Desktop, Camera and Backups are installed" new_apps
+check "The start menu is free of administrators' tools" menu_is_tidy
+check "Video and music open in VLC, pictures in Photos" default_apps
+check "VLC plays an H.264 video with AAC sound" plays_video
 
 ### Windows apps
 exe_opens_with_wine() {
@@ -339,6 +406,7 @@ language_follows_choice() {
 }
 vietnamese_texts() {
     says dolphin "Dolphin" "Tệp" && says kcm_nozaos_ai "Saved." "Đã lưu." &&
+        says nozaos-tips "Choose your apps" "Chọn ứng dụng của bạn" &&
         says plasma_applet_org.nozaos.startmenu "Pinned" "Đã ghim" && says nozaos "Not now" "Để sau" &&
         says nozaos-ai "Disk space" "Dung lượng đĩa"
 }
@@ -549,7 +617,16 @@ fi
 # a system set to Vietnamese: the CI machine types "sh setvi.sh" (it can only
 # type lower-case letters) and then the test account's password.
 if ((!on_pc)); then
-    printf '%s\n' '#!/bin/sh' 'sudo localectl set-locale LANG=vi_VN.UTF-8' > "${HOME}/setvi.sh"
+    # The whole system, and this account too: the first try set only the
+    # system and the next start came up in English all the same (boot test
+    # of 2026-12-23), so the script now also reports what it left behind.
+    cat > "${HOME}/setvi.sh" << SETVI
+#!/bin/sh
+sudo localectl set-locale LANG=vi_VN.UTF-8 > "\${HOME}/setvi.txt" 2>&1
+kwriteconfig6 --file plasma-localerc --group Formats --key LANG vi_VN.UTF-8
+{ localectl status; echo; cat /etc/locale.conf; echo; cat "\${HOME}/.config/plasma-localerc"; } >> "\${HOME}/setvi.txt" 2>&1
+curl -s --upload-file "\${HOME}/setvi.txt" ${HOST}/setvi.txt
+SETVI
 fi
 
 echo "DONE  passed=${passed} failed=${failed}" >> "${RESULTS}"
