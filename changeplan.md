@@ -25,6 +25,7 @@ Rules that apply to every item:
 | 9 | Release | Version 0.1, a change log, a user guide and a "Promote to stable" workflow are in (2026-12-23). The workflow has never run, so there is still one channel and no lasting download |
 | 10 | Housekeeping | Key backup, one open pull request, small clean-ups |
 | 11 | Vietnamese | Asked for on 2026-12-23. All eight steps are in the repo and were seen on the X280: the start menu, Settings, Files, This PC and the assistant in Vietnamese, with Telex typing. Open: the user's review of the word list, the installer in Vietnamese, about 45 Settings page names that stay English |
+| 12 | A loop that improves NozaOS | Asked for on 2026-12-23 ("recursive self-improvement"). Seven stages planned, none built. Today the loop is run by hand: a person asks, an assistant session changes the repo, the tests judge it |
 
 Suggested order: 1 and 2 first, because a real PC is on the desk now; then 3, 4 and 6
 (small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word.
@@ -250,6 +251,54 @@ Firefox's Vietnamese pack and a font that shows Vietnamese (Inter) are in the im
 | 11g | **Kept from slipping.** The lint fails when a NozaOS text has no Vietnamese; the boot test shows the desktop in Vietnamese, takes screenshots and checks a few titles | **Done.** `tools/translations.py check` runs in the lint (every text translated, placeholders and tags intact, own texts in step with the programs, every launcher and page named), with tests for the tools in `tests/translations`. The boot test has eight Vietnamese checks and a third start in Vietnamese |
 | 11h | **User guide in Vietnamese** | **Written:** `docs/user-guide.vi.md`; the English guide has a Vietnamese section |
 
+## 12. A loop that improves NozaOS
+
+Asked for by the user on 2026-12-23: "I want it to have Recursive Self improvement
+capability". What that can mean for an operating system, said plainly: NozaOS cannot make
+its AI model cleverer, because the model comes from the service or local model the user
+picks. It can have a loop that finds its own defects, proposes fixes, proves them with
+tests and ships them, where **every fix also adds to the tests that judge the next fix**.
+That last part is what makes it compound.
+
+**What exists already:** images that build the same way every time, the lint, the boot
+test, the install test, signed updates with a way back, a fast copy to a test PC, the
+assistant's fixed action list with a permission broker, and skills kept as text. **What is
+missing:** a measure of how good the assistant is, any signal from a PC that something
+went wrong, test PCs that run by themselves, an agent that works without being asked, and
+a second release channel.
+
+**Rules for every stage.** These are held by GitHub's settings and by code, not by good
+intentions:
+
+- A person approves every merge and every release. No automatic merging unless the user
+  asks for it, item class by item class (12g).
+- The agent cannot change: the signing key or policy, the assistant's action list and
+  permission broker, what PCs report, its own budget, its own approval rules, or this list.
+- Images stay signed and every update can be undone.
+- Nothing leaves a PC unless its owner switched that on, and the owner sees what is sent.
+- A check is never removed or weakened without a stated reason and the user's yes.
+- The on-PC assistant never changes system files. The system is a read-only image, which
+  is what makes this safe to promise.
+
+| Id | What | How it is seen working | Needs from the user |
+| --- | --- | --- | --- |
+| 12a | **Measure the assistant.** A fixed set of questions in English and Vietnamese, each with the action or check-up a good answer leads to, and questions that must lead to no action. `tools/assistant-eval.py` asks a real model through the AI core with the actions recorded instead of carried out, and writes a score per language and kind of question. First entry: "đĩa của tôi còn bao nhiêu chỗ trống", which the small test model answered by opening Files (11d). Used two ways: to pick the model for a PC (8i), and as a gate, where a change to the assistant's rules, skills or action descriptions must not lower the score | A first score for the current model in both languages is on record, and one change to the rules or skills is shown to raise the Vietnamese score without lowering the English one | Nothing |
+| 12b | **Learn on the PC.** "Helped" and "Did not help" under each answer and check-up, kept on the PC. When a fix helped, the assistant keeps a short note (the problem, what worked on this PC) and looks notes up the way it looks up skills. Settings > AI lists the notes, removes them one by one and has one switch for the lot. A note is reference text: it cannot add an action or skip a question | On the X280: a problem solved once is solved faster the second time with the note in use; with the switch off no note is written or read | Nothing |
+| 12c | **A nightly run on real PCs.** The X280 and the Nvidia PC fetch the newest image, restart, sign in to a test account by themselves, run the checks (`vm-checks.sh pc`, made independent of the language) plus hardware checks a virtual machine cannot do: sleep and wake, Wi-Fi back after wake, the graphics driver in use, sound, start-up time, new errors in the log. Once a week the run also goes back to the previous version and returns. Driven from the Mac at first, so that no key sits on a test PC; a failure opens an issue with the log | Seven nights of results in a row for each PC, and an image broken on purpose is caught | A test account that signs in by itself on both PCs (its password is the user's to set); the Nvidia PC installed and set up for key login as the X280 was; both PCs left on at night |
+| 12d | **An agent that maintains the repo.** Started every day and by a failed run. It reads failed builds and tests with their screenshots, open issues, the nightly results (12c), the score (12a), and what changed upstream (a new base image, a Fedora or KDE release, new KDE Vietnamese that makes `translations/vi/kde` entries unneeded). For each problem it opens one pull request: the fix, a new check that would have caught it, and a line for this file. It works from a rules file in the repo (`AGENTS.md`: done means seen working, the legal line, the fixed rules above). A pull request gets its own image under a throwaway tag and its own boot test before anyone reads it. Protected files need the user's own review (`CODEOWNERS`); the agent's access lets it push branches and open pull requests, nothing else | A failure planted on a branch comes back as a correct pull request with no help, and a week of runs stays inside the budget | A key for the agent, stored by the user as a repo secret; a monthly budget; rules on `main` so that changes arrive as pull requests (this also changes how other sessions push); reading and merging its pull requests |
+| 12e | **Reports from users' PCs.** Two things, both off until the owner says yes. A "Report a problem" button that shows exactly what will be sent (version, PC model, check-up findings, recent errors) with names, addresses, network names and file paths taken out by tested code. And a small health note after each update: version, standard or Nvidia, updated or went back. A small receiver on the web server turns reports into issues and health notes into counts, which the agent (12d) uses to choose what to fix first | A report from the X280 arrives with nothing personal in it, read by the user; with the switches off the boot test sees no connection to the receiver | The privacy rules: what is asked, what is kept and for how long, written as a page on the site; a yes to the receiver on the web server |
+| 12f | **Staged releases.** Two channels: `testing` gets every build that passes; `stable` is what the ISO on the site installs and what PCs follow unless Settings > NozaOS Update is set to Testing. A build is offered for promotion when the boot test and install test pass for both versions, the nightly runs (12c) are clean for a set number of nights and the health notes (12e, once there are any) show no rise in going back. The "Promote to stable" workflow exists and has never run (9a); it gains the Nvidia version and a way to point `stable` back at the previous build | One real promotion, and one rehearsed withdrawal after which a PC on `stable` gets the previous build | Pressing Promote; choosing how many clean nights (suggested: three) |
+| 12g | **The loop improves itself.** The agent may propose changes to its own rules file, the assistant's rules and skills, the checks, the questions of 12a and this plan. Such a pull request must show: every past incident replayed (`tests/incidents/`, one small case per bug fixed, kept forever), the score before and after, and the cost before and after. A weekly page, `docs/loop-report.md`, tracks whether the loop is getting better: hours from failure to pull request, share of the agent's pull requests merged unchanged, defects found by people instead of tests, the score, the number of checks, the cost | Three changes to the loop itself merged, each with a measured gain | Reading the weekly page; deciding how far to let it go: pull requests only (the start), or automatic merging for named low-risk kinds (refreshed translations, added checks, documents) after a run of clean merges |
+
+**Order.** 12a and 12b first: small, they need nothing from the user, and they fix a
+weakness seen on 2026-12-23. Then 12c, which the later stages lean on. The channel split
+of 12f can be built alongside 12c. Then 12d, then 12e (which needs users to be worth
+much), then 12g.
+
+**What this is not.** The agent does not train or change an AI model, and no part of
+NozaOS rewrites itself on a user's PC. Improvements reach PCs one way only: as a signed
+image that passed the tests and that a person released.
+
 ## Not planned
 
 - **"NozaOS | Settings" title bars** as drawn in the mockups: apps get a normal title bar with icon and name.
@@ -314,3 +363,5 @@ Firefox's Vietnamese pack and a font that shows Vietnamese (Inter) are in the im
   Found and left: a new account on a PC set to Vietnamese gets folder names from the
   system's standard translations ("Tài liệu", "Bản tải về", "Ảnh động" for Videos), and
   the This PC window labels them its own way.
+- **2026-12-23:** the user asked what to improve and for "recursive self-improvement",
+  then for a plan of all seven stages. Added as section 12. Nothing of it is built.
