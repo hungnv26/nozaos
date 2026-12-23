@@ -229,5 +229,28 @@
         "has": "check \"Flathub is the only app source switched on\""
       }
     ]
+  },
+  {
+    "id": "2026-12-24-boot-mark-job-failed-at-every-sign-in",
+    "what": "On the test PC and in the boot test's virtual machine, the job that marks a start-up as good (grub-boot-success.service) failed two minutes into every session: \"Creating tmpfile failed: Read-only file system\". No check looked at failed jobs, so it went unnoticed for days.",
+    "cause": "The job writes into the boot folder. On a system set up by the NozaOS installer that folder is part of the system disk and is read-only while the system runs. The boot menu in use does not read the mark, so the job has nothing to do there.",
+    "guards": [
+      {
+        "file": "system_files/usr/lib/systemd/user/grub-boot-success.service.d/10-nozaos.conf",
+        "has": "ConditionPathIsReadWrite=/boot"
+      },
+      {
+        "file": "system_files/usr/lib/systemd/user/grub-boot-success.timer.d/10-nozaos.conf",
+        "has": "ConditionPathIsReadWrite=/boot"
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"No job of the signed-in user has failed\""
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"Marking a start-up as good does not fail\""
+      }
+    ]
   }
 ]

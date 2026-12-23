@@ -227,6 +227,7 @@ the AI core as a product of its own.
 | 10b | Open pull request [hungnv26/nozaos#1](https://github.com/hungnv26/nozaos/pull/1) | Dependabot's update to the ISO builder action, open since 2026-12-22. Run the Installer ISO workflow on it before merging |
 | 10c | Keep the USB writing script | **Built 2026-12-23:** `tools/write-usb.sh` takes the ISO and the stick, writes only to external removable disks up to 256 GB, and asks for the disk's name to be typed. Its listing mode is tried (it does not offer the Mac's external SSD); the writing path gets its first use when the stick is next rewritten |
 | 10d | Remove the password-free administrator rule from the X280 when testing is over | Added 2026-12-23 at the user's choice so that changes can be copied over unattended. On the X280: `sudo rm /etc/sudoers.d/nozaos-test-pc` |
+| 10e | The job that marks a start-up as good must not fail | **Fixed 2026-12-24, tried on the X280; not yet seen in a built image.** `grub-boot-success.service` failed two minutes into every session ("Read-only file system"): it writes into the boot folder, which is read-only on a system set up by the NozaOS installer, and the boot menu in use does not read the mark. The job now runs only where the boot folder can be written. Two new checks on a booted system: no job of the signed-in user has failed, and this job does not fail when started |
 
 ## 11. Vietnamese
 
@@ -529,3 +530,17 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
     "Ready", and the model list with the saved key gives sixteen models. Known and
     unchanged: `grub-boot-success.service` fails at every sign-in on this PC ("Read-only
     file system"), as it did on 22 and 23 December; no check covers it yet.
+  - **The start-up job that failed at every sign-in is fixed (10e).** Cause: the job
+    (`grub-boot-success.service`) writes a "this start-up went well" mark into the boot
+    folder; on a system set up by the NozaOS installer that folder is part of the system
+    disk and read-only while the system runs. The boot menu NozaOS uses does not read
+    the mark, so nothing is lost. The job and its timer now run only where the boot
+    folder can be written. The boot test's virtual machine had the same failure in its
+    log all along; no check looked at failed jobs. Two checks were added: no job of the
+    signed-in user has failed, and this job does not fail when started. Seen on the
+    X280 with the two settings files placed in the session's temporary folder: the job
+    is skipped, not failed, the list of failed jobs is empty, and both new checks pass.
+    Not seen: the fix in a built image (the next boot test runs the new checks), and a
+    PC whose boot folder is its own partition, where the job should run as before.
+    Also in both logs, not touched: KDE's wait for its start-up picture ends with an
+    error line once per session; it does not stay in the list of failed jobs.

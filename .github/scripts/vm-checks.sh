@@ -891,6 +891,24 @@ check "Cloud drives: rclone, the folder helper and the service are installed" cl
 check "Cloud drives: a new account has none connected" cloud_lists_nothing
 check "Cloud drives: connecting OneDrive starts with the right command" cloud_dry_run
 
+### Start-up jobs
+# Fedora's job that marks a start-up as good failed at every sign-in where the
+# boot folder is read-only (incident 2026-12-24), and nothing was looking. It
+# now runs only where it can write; started here, it must not end as failed
+# either way. The first check is the wide one: any failed job of the user.
+no_failed_user_jobs() {
+    local list
+    list="$(systemctl --user --failed --no-legend --plain | awk '{print $1}' | paste -sd' ' -)"
+    [[ -z "${list}" ]] || { echo "failed: ${list}"; return 1; }
+}
+boot_mark_job_ok() {
+    systemctl --user reset-failed grub-boot-success.service 2> /dev/null
+    systemctl --user start grub-boot-success.service 2>&1
+    ! systemctl --user is-failed --quiet grub-boot-success.service
+}
+check "No job of the signed-in user has failed" no_failed_user_jobs
+check "Marking a start-up as good does not fail" boot_mark_job_ok
+
 ### Only on a system installed from the ISO: "vm-checks.sh installed"
 origin_is_signed_image() { rpm-ostree status | grep -q "ostree-image-signed:docker://${IMAGE}"; }
 clock_read_as_utc() { ! grep -qx LOCAL /etc/adjtime 2> /dev/null; }
