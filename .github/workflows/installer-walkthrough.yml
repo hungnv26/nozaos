@@ -15,6 +15,10 @@ on:
         description: "Installer ISO run to take the ISO from (empty: the newest successful one)"
         required: false
         default: ""
+      install:
+        description: "Go on and install, by mouse and keyboard, with a screenshot every two minutes"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -57,7 +61,9 @@ jobs:
           (cd iso && sha256sum -c nozaos-x86_64.iso.sha256)
 
       - name: Start the installer and take screenshots
-        run: ./.github/scripts/iso-installer-screens.sh iso/nozaos-x86_64.iso installer-screens
+        env:
+          INSTALL: ${{ inputs.install && 'install' || '' }}
+        run: ./.github/scripts/iso-installer-screens.sh iso/nozaos-x86_64.iso installer-screens "${INSTALL}"
 
       - name: Upload the installer's screenshots
         if: always()
