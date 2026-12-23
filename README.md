@@ -14,7 +14,7 @@ Early, but installable. The image has NozaOS branding, light and dark themes, it
 
 NozaOS is designed around an assistant that ships with the system, not an app added later. The plan is section 8 of [changeplan.md](changeplan.md).
 
-First stage:
+First stage, in the image now:
 
 - **Assistant:** a taskbar button that opens a chat panel.
 - **PC check-ups:** slow PC, Wi-Fi, disk space, a crashed app and update status, explained in plain words. They work without a model too.
@@ -22,8 +22,6 @@ First stage:
 - **Where the model runs:** at an online service the user chooses, or on another computer on their network. Nothing leaves the PC until a provider is set up in Settings > AI.
 
 Later: voice, help with what is on the screen, models that run on the PC itself, and a hub for coding agents.
-
-None of this is in the image yet.
 
 ## How it is built
 

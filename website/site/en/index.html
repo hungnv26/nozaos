@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NozaOS: the AI-native Linux for people coming from Windows</title>
-<meta name="description" content="NozaOS is a desktop Linux distribution with an AI assistant designed into the system, made for people coming from Windows: a start menu and taskbar where you expect them, Windows programs through Wine, and Fedora's image-based desktop underneath. The assistant is in development. Early preview, open source.">
+<meta name="description" content="NozaOS is a desktop Linux distribution with an AI assistant built into the system, made for people coming from Windows: a start menu and taskbar where you expect them, Windows programs through Wine, and Fedora's image-based desktop underneath. Early preview, open source.">
 <link rel="canonical" href="https://nozaos.com/en/">
 <link rel="alternate" hreflang="vi" href="https://nozaos.com/">
 <link rel="alternate" hreflang="en" href="https://nozaos.com/en/">
@@ -16,7 +16,7 @@
 <meta property="og:locale:alternate" content="vi_VN">
 <meta property="og:site_name" content="NozaOS">
 <meta property="og:title" content="NozaOS: the AI-native Linux for people coming from Windows">
-<meta property="og:description" content="A Linux desktop with an AI assistant as part of the system, a familiar taskbar and start menu, and Windows programs through Wine. The assistant is in development; the desktop is ready to try. Open source.">
+<meta property="og:description" content="A Linux desktop with an AI assistant built in: it checks your PC, explains problems in plain words and asks before it changes anything. A familiar taskbar and start menu, and Windows programs through Wine. Early preview, open source.">
 <meta property="og:url" content="https://nozaos.com/en/">
 <meta property="og:image" content="https://nozaos.com/img/og-laptop.jpg">
 <meta property="og:image:width" content="1200">
@@ -81,9 +81,9 @@
   <main id="main">
 
     <section class="hero wrap">
-      <p class="pill"><span class="dot" aria-hidden="true"></span>Early preview &middot; AI assistant in development</p>
+      <p class="pill"><span class="dot" aria-hidden="true"></span>Early preview &middot; AI assistant built in</p>
       <h1>The AI-native Linux for people coming from Windows.</h1>
-      <p class="lede">NozaOS is a Linux desktop with an AI assistant as part of the system. Ask it why the PC is slow, to change a setting or to find a file; it asks before it changes anything. The taskbar, start menu and settings sit where a Windows user expects them. The assistant is in development; the desktop is ready to try today.</p>
+      <p class="lede">NozaOS is a Linux desktop with an AI assistant built in. Ask it why the PC is slow, to change a setting or to find a file; it asks before it changes anything. The taskbar, start menu and settings sit where a Windows user expects them, and it is all open source.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#try">Try the preview</a>
         <a class="btn btn-ghost" href="#status">See what works today</a>
@@ -158,46 +158,70 @@
     </section>
 
     <section class="block wrap" id="ai">
-      <p class="eyebrow">Where it's going</p>
-      <h2>An AI agent, built into Linux.</h2>
-      <p class="intro">NozaOS is designed around an assistant that ships with the system, not an app you add later. It opens from the taskbar, checks what is wrong with your PC and carries out what you ask: by typing first, with voice and help with what is on your screen to follow.</p>
+      <p class="eyebrow">Built-in AI</p>
+      <h2>An AI assistant, built into your PC.</h2>
+      <p class="intro">NozaOS comes with an assistant. Open it from the taskbar and ask for help in your own words: it checks what is wrong with your PC, explains it simply and can do small jobs for you.</p>
 
-      <div class="ask-wrap">
-        <div class="ask" role="img" aria-label="Concept: a request bar with the words: Switch to the dark theme and open my Downloads folder, and a microphone button.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500 13.700 9l5.300 1.800-5.300 1.800L12 18l-1.700-5.400L5 10.800 10.300 9 12 3.500Z"/><path d="M18.500 15.500v4M16.500 17.500h4"/></svg>
-          <p aria-hidden="true">Switch to the dark theme and open my Downloads folder</p>
-          <span class="mic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>
-          </span>
+      <div class="duo">
+        <figure>
+          <img src="/img/laptop-assistant.webp" width="640" height="806" loading="lazy" decoding="async"
+               alt="The NozaOS Assistant panel: a Disk space check-up reporting 200.7 GB free of 233.2 GB and an Updates check-up, each followed by the assistant's explanation, with buttons for the five PC check-ups and a box to type a question below.">
+        </figure>
+        <div class="points">
+          <div>
+            <h3>Ask in your own words</h3>
+            <p>Click the chat button on the taskbar, or press Win+C, and type what you want to know, such as &ldquo;Why does my Wi-Fi keep dropping?&rdquo;</p>
+          </div>
+          <div>
+            <h3>Check your PC with one click</h3>
+            <p>Five check-ups look at a slow PC, Wi-Fi and network, disk space, crashed apps and updates, then tell you what they found in plain words. They work even with the AI switched off.</p>
+          </div>
+          <div>
+            <h3>Let it do small jobs</h3>
+            <p>Open an app, switch to the dark theme, change the volume, find a file. It asks before it changes anything, and one button undoes the last change.</p>
+          </div>
         </div>
-        <p class="ask-note">A concept of the assistant. It is in development and is not in the image yet.</p>
       </div>
+
+      <h3 class="sub">You stay in control.</h3>
+
+      <figure class="wide">
+        <a href="/img/laptop-ai-settings.webp">
+        <img src="/img/laptop-ai-settings.webp" loading="lazy" decoding="async"
+             srcset="/img/laptop-ai-settings-1100.webp 1100w, /img/laptop-ai-settings.webp 1564w"
+             sizes="(max-width: 1200px) 100vw, 1160px" width="1564" height="960"
+             alt="The Settings page for AI in NozaOS: a choice of where the assistant's answers come from (Off, An online service, or Another computer on my network), two privacy switches, and a Recent activity list of everything the assistant did with the answer given each time.">
+        </a>
+        <figcaption><strong>Settings &gt; AI.</strong> Choose where the assistant's answers come from and what it may do, and see everything it has done.</figcaption>
+      </figure>
 
       <div class="trio">
         <article class="card">
           <div class="ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="6.500" width="11" height="11" rx="2"/><path d="M10 3v3.500M14 3v3.500M10 17.500V21M14 17.500V21M3 10h3.500M3 14h3.500M17.500 10H21M17.500 14H21"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500v8"/><path d="M6.800 6.800a7.500 7.500 0 1 0 10.400 0"/></svg>
           </div>
-          <h3>You choose where the AI runs</h3>
-          <p>At first the assistant connects to an AI service you choose, or to another computer on your network. Nothing leaves your PC until you set one up. Models that run on the PC itself come later.</p>
+          <h3>Off until you turn it on</h3>
+          <p>On a new PC the assistant is off and nothing is sent anywhere. The check-ups work without it.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.500-6 4 12 2.500-6h5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="6.500" width="11" height="11" rx="2"/><path d="M10 3v3.500M14 3v3.500M10 17.500V21M14 17.500V21M3 10h3.500M3 14h3.500M17.500 10H21M17.500 14H21"/></svg>
           </div>
-          <h3>Check-ups for your PC</h3>
-          <p>A slow PC, Wi-Fi trouble, a full disk, a crashed app: the assistant looks into it and explains what it found in plain words.</p>
+          <h3>You choose where answers come from</h3>
+          <p>The assistant needs an AI model to answer. Connect it to an online AI service you have an account with, or to another computer on your network that runs one. NozaOS does not include a model of its own yet.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>
           </div>
-          <h3>It asks before it changes anything</h3>
-          <p>The assistant can open apps, change settings and find files. A change needs your yes, can be undone and is logged, and the assistant never gets unrestricted administrator rights.</p>
+          <h3>Nothing happens behind your back</h3>
+          <p>A change needs your yes, and a job that needs administrator rights asks for your password. Settings &gt; AI lists everything the assistant did.</p>
         </article>
       </div>
+
+      <p class="note">Coming later: voice, help with what is on your screen, and a model that runs on the PC itself.</p>
     </section>
 
     <section class="block wrap" id="status">
@@ -218,6 +242,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Wine, so Windows programs and installers open without setup</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The Store, with apps from Flathub</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Signed images, checked on every update</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The NozaOS Assistant: chat from the taskbar, five PC check-ups, and actions that ask first</span></li>
           </ul>
         </div>
 
@@ -227,7 +252,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Final wallpapers</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>A Settings app of its own</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Testing on a range of real PCs</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>The AI assistant: chat from the taskbar, PC check-ups and actions that ask first; voice and local models later</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>For the assistant: voice, help with what is on your screen, and a model that runs on the PC itself</span></li>
           </ul>
         </div>
       </div>
@@ -321,7 +346,7 @@
         <div class="card">
           <span class="tag">Preview installer</span>
           <h3>Install from an ISO</h3>
-          <p>Download the installer, write it to a USB stick of 8 GB or more, and start a 64-bit Intel or AMD PC from it. The install guide walks through each step.</p>
+          <p>Download the installer, write it to a USB stick of 8 GB or more, and start a 64-bit Intel or AMD PC from it. The install guide walks through each step. The assistant is newer than this ISO: it arrives with the first update after you install.</p>
           <div class="get">
             <a class="btn btn-primary" href="/download/2026-12-22/nozaos-x86_64.iso" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Download the ISO</a>
             <a class="btn btn-ghost" href="https://github.com/hungnv26/nozaos/blob/main/docs/user-guide.md" rel="noopener">Read the install guide</a>

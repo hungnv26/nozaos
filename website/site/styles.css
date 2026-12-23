@@ -189,21 +189,23 @@ section.block { padding: 112px 0 0; }
 .card p { margin-top: 8px; color: var(--muted); }
 
 /* AI direction */
-.ask-wrap { margin-top: 44px; }
-.ask {
-  display: grid; grid-template-columns: 24px minmax(0, 1fr) 44px; align-items: center; gap: 14px;
-  max-width: 760px; padding: 12px 12px 12px 20px;
-  background: var(--surface); border: 1px solid var(--line-2); border-radius: 20px;
-  box-shadow: var(--shadow-md);
+.duo { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+.duo figure { margin: 0; }
+.duo img {
+  display: block; width: 100%; height: auto;
+  border-radius: 18px; border: 1px solid var(--line-2); box-shadow: var(--shadow-md);
 }
-.ask > svg { width: 24px; height: 24px; color: var(--ok); }
-.ask p { font-size: 1.12rem; font-weight: 500; }
-.ask .mic {
-  width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
-  background: var(--accent); color: var(--on-accent);
+.points { display: grid; gap: 30px; }
+.points h3 { font-size: 1.3rem; font-weight: 650; letter-spacing: -0.012em; }
+.points p { margin-top: 8px; color: var(--muted); font-size: 1.05rem; }
+.block h3.sub { margin-top: 72px; font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 700; letter-spacing: -0.015em; }
+.wide { margin: 24px 0 0; }
+.wide img {
+  display: block; width: 100%; height: auto;
+  border-radius: 14px; border: 1px solid var(--line-2); box-shadow: var(--shadow-md);
 }
-.ask .mic svg { width: 20px; height: 20px; }
-.ask-note { margin-top: 12px; font-size: .92rem; color: var(--muted); }
+.wide figcaption { margin-top: 12px; font-size: .95rem; color: var(--muted); }
+.wide figcaption strong { color: var(--text); font-weight: 600; }
 .trio { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
 /* Status */
@@ -277,6 +279,9 @@ footer { margin-top: 72px; padding: 32px 0 56px; border-top: 1px solid var(--lin
   .bar { grid-template-columns: 1fr auto; }
   .bar nav { display: none; }
   .features, .status, .pair, .ways, .trio { grid-template-columns: minmax(0, 1fr); }
+  .duo { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .duo figure { max-width: 460px; }
+  .block h3.sub { margin-top: 56px; }
   section.block { padding-top: 84px; }
   .hero { padding-top: 60px; }
   .shot { margin-top: 44px; border-radius: 12px; }
@@ -291,7 +296,6 @@ footer { margin-top: 72px; padding: 32px 0 56px; border-top: 1px solid var(--lin
   .icon-btn { width: 36px; }
   .card { padding: 22px; }
   .cta .btn { width: 100%; }
-  .ask p { font-size: 1rem; }
   .brand img { height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
