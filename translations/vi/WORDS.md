@@ -1,7 +1,7 @@
 # Word list for Vietnamese
 
 The words NozaOS uses in Vietnamese, so that the same thing has the same name everywhere.
-Written on 2026-12-23 by the assistant; **the user reviews it**. A word changed here is
+Written on 2026-12-23 by the assistant; **read and approved by the user the same day**, as it stands. A word changed here is
 changed in the `.po` files next to this page with a search and replace.
 
 ## Rules
@@ -30,7 +30,7 @@ changed in the `.po` files next to this page with a search and replace.
 | --- | --- | --- |
 | Settings (the app) | Cài đặt | KDE's own pages say "thiết lập" for a setting |
 | Files (the app) | Tệp | |
-| This PC | Máy tính này | **To decide:** close to "Máy tính" (Calculator). "PC này" is the other choice |
+| This PC | Máy tính này | Kept (user, 2026-12-23), though close to "Máy tính", the calculator |
 | Recycle Bin | Thùng rác | |
 | Removable drives | Ổ đĩa di động | |
 | Task Manager | Trình quản lý tác vụ | |
@@ -39,7 +39,7 @@ changed in the `.po` files next to this page with a search and replace.
 | Text Editor | Trình soạn văn bản | |
 | Photos | Ảnh | |
 | Document Viewer | Trình xem tài liệu | |
-| Calculator | Máy tính | **To decide:** see "This PC" |
+| Calculator | Máy tính | Kept (user, 2026-12-23) |
 | System Information | Thông tin hệ thống | |
 | Tips / NozaOS Tips | Mẹo / Mẹo dùng NozaOS | |
 | Games | Trò chơi | |
@@ -55,7 +55,7 @@ changed in the `.po` files next to this page with a search and replace.
 | start menu | menu Bắt đầu |
 | Start (the button) | Bắt đầu |
 | taskbar | thanh tác vụ |
-| desktop | bàn làm việc (KDE's word; **to decide:** Windows says "màn hình nền") |
+| desktop | bàn làm việc (KDE's word, kept by the user on 2026-12-23; Windows says "màn hình nền") |
 | window | cửa sổ |
 | app | ứng dụng |
 | file / folder | tệp / thư mục |
