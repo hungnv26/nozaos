@@ -62,3 +62,5 @@ What holds the loop back, in order:
 4. `stable` has never been promoted.
 
 Level of freedom: pull requests only. Nothing merges without a person.
+
+<!-- A trial pull request to see that a pull request gets its own image and boot test (change plan 12d). Not for merging. -->
