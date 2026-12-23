@@ -320,7 +320,9 @@ echo "DONE  passed=${passed} failed=${failed}" >> "${RESULTS}"
     echo "--- drives as Files lists them"
     solid-hardware6 list 2> /dev/null | grep -i -E 'fstab|block' || true
     grep -c . "${HOME}/.local/share/user-places.xbel" 2> /dev/null || true
-    grep -B2 -A3 'IsHidden' "${HOME}/.local/share/user-places.xbel" 2> /dev/null || true
+    ls -la --time-style=full-iso "${HOME}/.local/share/user-places.xbel" "${HOME}/.config/nozaos-user-updates" /etc/skel/.local/share/user-places.xbel 2>&1
+    cat "${HOME}/.config/nozaos-user-updates" 2>&1
+    journalctl --user -b --no-pager 2> /dev/null | grep -i -E 'nozaos-user-updates|user-places' | tail -n 10 || true
 } > "${WORK}/info.txt" 2>&1
 journalctl --user -b --no-pager > "${WORK}/journal-user.txt" 2>&1
 
@@ -332,6 +334,10 @@ if ((on_pc)); then
 fi
 
 curl -s -T "${WORK}/info.txt" "${HOST}/info.txt"
+# The sidebar of Files as this account has it, to compare with /etc/skel.
+if [[ -f "${HOME}/.local/share/user-places.xbel" ]]; then
+    curl -s -T "${HOME}/.local/share/user-places.xbel" "${HOST}/user-places.xbel"
+fi
 curl -s -T "${WORK}/journal-user.txt" "${HOST}/journal-user.txt"
 curl -s -T "${WORK}/wine.txt" "${HOST}/wine.txt"
 if [[ -f "${WORK}/wine-diagnosis.txt" ]]; then
