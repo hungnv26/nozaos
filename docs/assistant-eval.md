@@ -199,7 +199,7 @@ questions asked once per language.
 | `qwen3:4b-instruct` | as they were | 48/54, 88.9% | 42/54, 77.8% |
 | `qwen3:4b-instruct` | with the change below | 51/54, 94.4% | 47/54, 87.0% |
 | `qwen3:8b` | as they were | 52/54, 96.3% | 45/54, 83.3% |
-| `qwen3:8b` | with the change below | not measured yet | not measured yet |
+| `qwen3:8b` | with the change below | 52/54, 96.3% | 49/54, 90.7% |
 
 The first change made with this measure, two pieces of text and no code:
 
@@ -211,6 +211,11 @@ The first change made with this measure, two pieces of text and no code:
 
 With the small model, "đĩa của tôi còn bao nhiêu chỗ trống" now runs the disk check-up
 instead of opening Files, and the volume is read instead of made up.
+
+The larger model gained in Vietnamese too (it now opens the calculator and restarts the
+right service) and lost two questions there: it sent "NozaOS Light" as the theme's value,
+which the broker refused, and it ran the disk check-up when asked whether there is a C:
+drive.
 
 What still fails with the small model: it never reads a guide before answering (three
 questions, both languages), and in Vietnamese it does not open the calculator ("Máy
