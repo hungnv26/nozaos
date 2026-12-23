@@ -1,0 +1,201 @@
+# kcm_kwinrules: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info"
+msgid "Click <interface>Add New…</interface> to add some"
+msgstr "Bấm <interface>Thêm mới…</interface> để thêm"
+
+msgctxt "@info:placeholder"
+msgid "No properties left to add"
+msgstr "Không còn thuộc tính nào để thêm"
+
+msgctxt "@info:placeholder %1 is a filter text introduced by the user"
+msgid "No properties match \"%1\""
+msgstr "Không có thuộc tính nào khớp với \"%1\""
+
+msgctxt "@info:tooltip"
+msgid "Controls whether or not the window appears in the <shortcut>Alt+Tab</shortcut> window list."
+msgstr "Điều khiển việc cửa sổ có xuất hiện trong danh sách cửa sổ <shortcut>Alt+Tab</shortcut> hay không."
+
+msgctxt "@info:tooltip"
+msgid "Controls whether or not the window appears in the Task Manager."
+msgstr "Điều khiển việc cửa sổ có xuất hiện trong Trình quản lý tác vụ hay không."
+
+msgctxt "@info:tooltip"
+msgid "Controls whether or not the window appears in the Virtual Desktop manager."
+msgstr "Điều khiển việc cửa sổ có xuất hiện trong trình quản lý bàn làm việc ảo hay không."
+
+msgctxt "@info:tooltip"
+msgid "KWin tries to prevent windows that were opened without direct user action from raising themselves and taking focus while you're currently interacting with another window. This property can be used to change the level of focus stealing prevention applied to individual windows and apps.<nl/><nl/>Here's what will happen to a window opened without your direct action at each level of focus stealing prevention:<nl/><list><item><emphasis strong='true'>None:</emphasis> The window will be raised and focused.</item><item><emphasis strong='true'>Low:</emphasis> Focus stealing prevention will be applied, but in the case of a situation KWin considers ambiguous, the window will be raised and focused.</item><item><emphasis strong='true'>Normal:</emphasis> Focus stealing prevention will be applied, but  in the case of a situation KWin considers ambiguous, the window will <emphasis>not</emphasis> be raised and focused.</item><item><emphasis strong='true'>High:</emphasis> The window will only be raised and focused if it belongs to the same app as the currently-focused window.</item><item><emphasis strong='true'>Extreme:</emphasis> The window will never be raised and focused.</item></list>"
+msgstr "KWin cố gắng ngăn các cửa sổ được mở mà không do người dùng trực tiếp thao tác tự nâng lên và lấy nhắm trong khi bạn đang tương tác với một cửa sổ khác. Thuộc tính này có thể được dùng để thay đổi mức ngăn chặn lấy nhắm áp dụng cho từng cửa sổ và ứng dụng.<nl/><nl/>Đây là điều sẽ xảy ra với một cửa sổ được mở mà không do bạn trực tiếp thao tác, ở từng mức ngăn chặn lấy nhắm:<nl/><list><item><emphasis strong='true'>Không:</emphasis> Cửa sổ sẽ được nâng lên và được nhắm.</item><item><emphasis strong='true'>Thấp:</emphasis> Việc ngăn chặn lấy nhắm sẽ được áp dụng, nhưng trong tình huống mà KWin coi là không rõ ràng, cửa sổ sẽ được nâng lên và được nhắm.</item><item><emphasis strong='true'>Trung bình:</emphasis> Việc ngăn chặn lấy nhắm sẽ được áp dụng, nhưng trong tình huống mà KWin coi là không rõ ràng, cửa sổ sẽ <emphasis>không</emphasis> được nâng lên và được nhắm.</item><item><emphasis strong='true'>Cao:</emphasis> Cửa sổ sẽ chỉ được nâng lên và được nhắm nếu nó thuộc cùng ứng dụng với cửa sổ đang được nhắm.</item><item><emphasis strong='true'>Cực độ:</emphasis> Cửa sổ sẽ không bao giờ được nâng lên và được nhắm.</item></list>"
+
+msgctxt "@info:tooltip"
+msgid "Some applications can set their own geometry, overriding the window manager preferences. Setting this property overrides their placement requests.<nl/><nl/>This affects <interface>Size</interface> and <interface>Position</interface> but not <interface>Maximized</interface> or <interface>Fullscreen</interface> states.<nl/><nl/>Note that the position can also be used to map to a different <interface>Screen</interface>"
+msgstr "Một số ứng dụng có thể tự đặt hình dạng của mình, ghi đè các lựa chọn của trình quản lý cửa sổ. Đặt thuộc tính này sẽ ghi đè các yêu cầu xếp chỗ của chúng.<nl/><nl/>Điều này ảnh hưởng đến <interface>Kích thước</interface> và <interface>Vị trí</interface> nhưng không ảnh hưởng đến các trạng thái <interface>Tối đa hoá</interface> hay <interface>Toàn màn hình</interface>.<nl/><nl/>Lưu ý rằng vị trí cũng có thể được dùng để ánh xạ đến một <interface>Màn hình</interface> khác"
+
+msgctxt "@info:tooltip"
+msgid "This property controls the focus protection level of the currently active window. It is used to override the focus stealing prevention applied to new windows that are opened without your direct action.<nl/><nl/>Here's what happens to new windows that are opened without your direct action at each level of focus protection while the window with this property applied to it has focus:<nl/><list><item><emphasis strong='true'>None</emphasis>: Newly-opened windows always raise themselves and take focus.</item><item><emphasis strong='true'>Low:</emphasis> Focus stealing prevention will be applied to the newly-opened window, but in the case of a situation KWin considers ambiguous, the window will be raised and focused.</item><item><emphasis strong='true'>Normal:</emphasis> Focus stealing prevention will be applied to the newly-opened window, but in the case of a situation KWin considers ambiguous, the window will <emphasis>not</emphasis> be raised and focused.</item><item><emphasis strong='true'>High:</emphasis> Newly-opened windows will only raise themselves and take focus if they belongs to the same app as the currently-focused window.</item><item><emphasis strong='true'>Extreme:</emphasis> Newly-opened windows never raise themselves and take focus.</item></list>"
+msgstr "Thuộc tính này điều khiển mức bảo vệ nhắm của cửa sổ đang hoạt động. Nó được dùng để ghi đè việc ngăn chặn lấy nhắm áp dụng cho các cửa sổ mới được mở mà không do bạn trực tiếp thao tác.<nl/><nl/>Đây là điều sẽ xảy ra với các cửa sổ mới được mở mà không do bạn trực tiếp thao tác, ở từng mức bảo vệ nhắm, trong khi cửa sổ có áp dụng thuộc tính này đang được nhắm:<nl/><list><item><emphasis strong='true'>Không</emphasis>: Các cửa sổ mới mở luôn tự nâng lên và lấy nhắm.</item><item><emphasis strong='true'>Thấp:</emphasis> Việc ngăn chặn lấy nhắm sẽ được áp dụng cho cửa sổ mới mở, nhưng trong tình huống mà KWin coi là không rõ ràng, cửa sổ sẽ được nâng lên và được nhắm.</item><item><emphasis strong='true'>Trung bình:</emphasis> Việc ngăn chặn lấy nhắm sẽ được áp dụng cho cửa sổ mới mở, nhưng trong tình huống mà KWin coi là không rõ ràng, cửa sổ sẽ <emphasis>không</emphasis> được nâng lên và được nhắm.</item><item><emphasis strong='true'>Cao:</emphasis> Các cửa sổ mới mở sẽ chỉ tự nâng lên và lấy nhắm nếu chúng thuộc cùng ứng dụng với cửa sổ đang được nhắm.</item><item><emphasis strong='true'>Cực độ:</emphasis> Các cửa sổ mới mở không bao giờ tự nâng lên và lấy nhắm.</item></list>"
+
+msgctxt "@info:tooltip"
+msgid "Use this property to prevent global keyboard shortcuts from working while the window is focused. This can be useful for apps like emulators or virtual machines that handle some of the same shortcuts themselves.<nl/><nl/>Note that you won't be able to <shortcut>Alt+Tab</shortcut> out of the window or use any other global shortcuts such as <shortcut>Alt+Space</shortcut> to activate KRunner."
+msgstr "Dùng thuộc tính này để ngăn các phím tắt toàn cục hoạt động trong khi cửa sổ đang được nhắm. Điều này có thể hữu ích cho các ứng dụng như trình giả lập hay máy ảo, vốn tự xử lý một số phím tắt giống vậy.<nl/><nl/>Lưu ý rằng bạn sẽ không thể dùng <shortcut>Alt+Tab</shortcut> để ra khỏi cửa sổ hay dùng bất kì phím tắt toàn cục nào khác như <shortcut>Alt+Space</shortcut> để kích hoạt KRunner."
+
+msgctxt "@item:inlistbox"
+msgid "Exact match"
+msgstr "Khớp chính xác"
+
+msgctxt "@item:inlistbox"
+msgid "Regular expression"
+msgstr "Biểu thức chính quy"
+
+msgctxt "@item:inlistbox"
+msgid "Substring match"
+msgstr "Khớp chuỗi con"
+
+msgctxt "@item:inlistbox"
+msgid "Unimportant"
+msgstr "Không quan trọng"
+
+msgctxt "@item:inlistbox This is a noun"
+msgid "Match"
+msgstr "Khớp"
+
+msgid "Above"
+msgstr "Trên"
+
+msgid "Adaptive sync"
+msgstr "Đồng bộ thích ứng"
+
+msgid "Add New…"
+msgstr "Thêm mới…"
+
+msgid "All activities"
+msgstr "Tất cả các Hoạt động"
+
+msgid "All desktops"
+msgstr "Tất cả các bàn làm việc"
+
+msgid "All window types"
+msgstr "Tất cả các kiểu cửa sổ"
+
+msgid "Allow tearing"
+msgstr "Cho phép xé hình"
+
+msgctxt "Always draw a server side decoration"
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgctxt "Always draw a server side drop shadow"
+msgid "Only shadow"
+msgstr "Chỉ bóng"
+
+msgid "Apply initially"
+msgstr "Áp dụng ban đầu"
+
+msgid "Apply now"
+msgstr "Áp dụng ngay"
+
+msgid "Below"
+msgstr "Dưới"
+
+msgid "Controls whether or not the window becomes focused when clicked."
+msgstr "Điều khiển việc cửa sổ có được nhắm khi được bấm vào hay không."
+
+msgid "Critical notification"
+msgstr "Thông báo nguy cấp"
+
+msgid "Dialog window"
+msgstr "Cửa sổ hộp thoại"
+
+msgid "Do not affect"
+msgstr "Không ảnh hưởng"
+
+msgctxt "Draw a server side decoration if the application asks for it"
+msgid "If the application asks"
+msgstr "Nếu ứng dụng yêu cầu"
+
+msgid "Export…"
+msgstr "Xuất khẩu…"
+
+msgid "Force temporarily"
+msgstr "Ép tạm thời"
+
+msgid "Has parent window"
+msgstr "Có cửa sổ cha"
+
+msgid "Hide from screenshots and screen recordings"
+msgstr "Ẩn khỏi ảnh chụp và bản ghi màn hình"
+
+msgid "Import…"
+msgstr "Nhập khẩu…"
+
+msgid "In top-left corner"
+msgstr "Ở góc trên bên trái"
+
+msgid "Layer"
+msgstr "Tầng"
+
+msgid "Minimal overlapping"
+msgstr "Chồng lấn tối thiểu"
+
+msgctxt "Never draw a server side decoration"
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "No placement"
+msgstr "Không xếp chỗ"
+
+msgid "Normal window"
+msgstr "Cửa sổ thường"
+
+msgid "Notification"
+msgstr "Thông báo"
+
+msgid "On main window"
+msgstr "Trên cửa sổ chính"
+
+msgid "On-screen display"
+msgstr "Ô hiện nổi"
+
+msgid "Overlay"
+msgstr "Lớp phủ"
+
+msgid "Popup"
+msgstr "Ô bật lên"
+
+msgid "Splash screen"
+msgstr "Màn hình khởi động"
+
+msgid "Standalone menubar"
+msgstr "Thanh trình đơn độc lập"
+
+msgid "Torn-off menu"
+msgstr "Trình đơn tách rời"
+
+msgid "Under mouse"
+msgstr "Dưới con chuột"
+
+msgid "Utility window"
+msgstr "Cửa sổ tiện ích"
+
+msgid "Virtual desktop"
+msgstr "Bàn làm việc ảo"
+
+msgid "Virtual desktops"
+msgstr "Bàn làm việc ảo"
+
+msgid "Window manager draws titlebar, frame, and shadows"
+msgstr "Trình quản lý cửa sổ vẽ thanh tiêu đề, khung và bóng"
+
+msgid "Window tag"
+msgstr "Thẻ cửa sổ"

@@ -1,0 +1,54 @@
+# kcm_nozaos_gaming: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Games"
+msgstr "Trò chơi"
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Steam is installed. It runs a large part of its Windows catalogue on NozaOS."
+msgstr "Steam đã được cài đặt. Nó chạy được phần lớn kho trò chơi Windows của mình trên NozaOS."
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Steam, the games store and launcher, is not installed. It runs a large part of its Windows catalogue on NozaOS."
+msgstr "Steam, cửa hàng kiêm trình khởi chạy trò chơi, chưa được cài đặt. Nó chạy được phần lớn kho trò chơi Windows của mình trên NozaOS."
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Open"
+msgstr "Mở"
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Get it from the Store"
+msgstr "Tải từ Cửa hàng"
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Controllers"
+msgstr "Tay cầm chơi game"
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Test a game controller and see what its buttons and sticks send."
+msgstr "Thử một tay cầm chơi game và xem các nút, cần điều khiển của nó gửi gì."
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Windows games from outside Steam"
+msgstr "Trò chơi Windows ngoài Steam"
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Games with an installer of their own are installed and run through Windows apps."
+msgstr "Trò chơi có trình cài đặt riêng được cài và chạy qua mục Ứng dụng Windows."
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Windows apps"
+msgstr "Ứng dụng Windows"
+
+#. settings_pages/gaming/ui/main.qml
+msgid "Games whose anti-cheat runs inside Windows itself do not work on NozaOS. This includes several large online shooters."
+msgstr "Trò chơi có phần chống gian lận chạy bên trong chính Windows thì không hoạt động trên NozaOS. Trong đó có một số trò chơi bắn súng trực tuyến lớn."

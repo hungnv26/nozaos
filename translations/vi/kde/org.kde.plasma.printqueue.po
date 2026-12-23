@@ -1,0 +1,184 @@
+# org.kde.plasma.printqueue: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Move"
+msgstr "Chuyển"
+
+msgctxt "@action:button"
+msgid "Set Up a Printer…"
+msgstr "Thiết lập máy in…"
+
+msgctxt "@action:button Cancel all active jobs"
+msgid "Cancel All Jobs"
+msgstr "Huỷ tất cả công việc"
+
+msgctxt "@action:button Configure printer in the kcm"
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgctxt "@action:button Open additional printer settings"
+msgid "Media Settings…"
+msgstr "Thiết lập giấy in…"
+
+msgctxt "@action:button Pause printing"
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgctxt "@action:button Resume printing"
+msgid "Resume"
+msgstr "Tiếp tục"
+
+msgctxt "@action:button This action cancels the job"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action:button This action holds the job"
+msgid "Hold"
+msgstr "Giữ lại"
+
+msgctxt "@action:button This action prompts for user/password to authenticate the job"
+msgid "Authenticate"
+msgstr "Xác thực"
+
+msgctxt "@action:button This action releases the job"
+msgid "Release"
+msgstr "Nhả"
+
+msgctxt "@action:button This action reprints the job"
+msgid "Reprint"
+msgstr "In lại"
+
+msgctxt "@action:button about this application"
+msgid "About"
+msgstr "Thông tin"
+
+msgctxt "@action:inmenu Move the job to /info/ which is the friendly name of the other print queue"
+msgid "Move to %1"
+msgstr "Chuyển sang %1"
+
+msgctxt "@info:credit"
+msgid "Developer"
+msgstr "Nhà phát triển"
+
+msgctxt "@info:credit"
+msgid "Manage printer job queues"
+msgstr "Quản lý hàng đợi công việc của máy in"
+
+msgctxt "@info:credit"
+msgid "Mike Noe"
+msgstr "Mike Noe"
+
+msgctxt "@info:credit"
+msgid "Plasma Print Queue Manager"
+msgstr "Trình quản lý hàng đợi in Plasma"
+
+msgctxt "@info:status"
+msgid "No printers have been set up"
+msgstr "Chưa có máy in nào được thiết lập"
+
+msgctxt "@info:status"
+msgid "Printing services not available"
+msgstr "Dịch vụ in không khả dụng"
+
+msgctxt "@info:status"
+msgid "Unknown error condition with printing services"
+msgstr "Tình trạng lỗi không rõ với dịch vụ in"
+
+msgctxt "@info:status Print jobs not found in the print queue"
+msgid "The print queue is empty"
+msgstr "Hàng đợi in trống"
+
+msgctxt "@info:usagetip %1 is the distribution bug report URL %2 is the distribution name"
+msgid "Check for issues here: <a href=\"%1\">%2 Issues</a>"
+msgstr "Kiểm tra các vấn đề tại đây: <a href=\"%1\">Vấn đề của %2</a>"
+
+msgctxt "@info:usagetip %1 is the distribution support URL %2 is the distribution name"
+msgid "Verify that the CUPS system service is active or check: <a href=\"%1\">%2 Support</a>"
+msgstr "Hãy xác minh rằng dịch vụ hệ thống CUPS đang hoạt động hoặc xem: <a href=\"%1\">Hỗ trợ của %2</a>"
+
+msgctxt "@label Job types currently showing"
+msgid "%1 Jobs"
+msgstr "Công việc %1"
+
+msgctxt "@label:header"
+msgid "Printers"
+msgstr "Máy in"
+
+msgctxt "@label:info"
+msgid "Status: %1"
+msgstr "Trạng thái: %1"
+
+msgctxt "@label:info"
+msgid "Status: %1, %2"
+msgstr "Trạng thái: %1, %2"
+
+msgctxt "@label:info Date completed"
+msgid "Completed: %1"
+msgstr "Hoàn thành: %1"
+
+msgctxt "@label:info Date created"
+msgid "Created: %1"
+msgstr "Tạo lúc: %1"
+
+msgctxt "@label:info Date processed"
+msgid "Processed: %1"
+msgstr "Xử lý lúc: %1"
+
+msgctxt "@label:info Job page count"
+msgid "Pages: %1"
+msgstr "Số trang: %1"
+
+msgctxt "@label:info device description"
+msgid "Printer Groups"
+msgstr "Nhóm máy in"
+
+msgctxt "@label:info device description"
+msgid "Printers"
+msgstr "Máy in"
+
+msgctxt "@label:listbox"
+msgid "Filter Jobs"
+msgstr "Lọc công việc"
+
+msgctxt "@option:check Hide expanded job view"
+msgid "Hide Job Details"
+msgstr "Ẩn chi tiết công việc"
+
+msgctxt "@option:check Show expanded job view"
+msgid "Show Job Details"
+msgstr "Hiện chi tiết công việc"
+
+msgctxt "@title:window"
+msgid "Cancel all active print jobs?"
+msgstr "Huỷ tất cả các công việc in đang hoạt động?"
+
+msgid "Enter credentials to print from <b>%1</b>"
+msgstr "Nhập thông tin đăng nhập để in từ <b>%1</b>"
+
+msgid "Show printer queue"
+msgstr "Hiện hàng đợi máy in"
+
+msgctxt "option:check Show active Jobs"
+msgid "Active"
+msgstr "Đang hoạt động"
+
+msgctxt "option:check Show all jobs"
+msgid "All"
+msgstr "Tất cả"
+
+msgctxt "option:check Show completed jobs"
+msgid "Completed"
+msgstr "Đã hoàn thành"
+
+msgid "© KDE Community"
+msgstr "© Cộng đồng KDE"

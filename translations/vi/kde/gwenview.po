@@ -1,0 +1,1650 @@
+# gwenview: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " %"
+msgstr " %"
+
+msgid " px"
+msgstr " px"
+
+msgid "%"
+msgstr "%"
+
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 tệp"
+
+msgid "%1 folder"
+msgid_plural "%1 folders"
+msgstr[0] "%1 thư mục"
+
+msgctxt "%1 is the importer keyword, %2 is keyword explanation"
+msgid "%1: %2"
+msgstr "%1: %2"
+
+msgid "&Checkerboard background"
+msgstr "Nền ô bàn cờ"
+
+msgid "&File"
+msgstr "Tệp"
+
+msgid "&Fit image to page"
+msgstr "Chỉnh ảnh vừa trang"
+
+msgid "&No scaling"
+msgstr "Không co giãn"
+
+msgid "&Rating"
+msgstr "Đánh giá"
+
+msgid "&Scale to:"
+msgstr "Co giãn thành:"
+
+msgid "&Solid color background:"
+msgstr "Nền một màu:"
+
+msgid "&Stop"
+msgstr "Dừng"
+
+msgid "&View"
+msgstr "Xem"
+
+msgctxt "(qtundo-format)"
+msgid "Flip"
+msgstr "Lật"
+
+msgctxt "(qtundo-format)"
+msgid "Mirror"
+msgstr "Phản chiếu"
+
+msgctxt "(qtundo-format)"
+msgid "Resize"
+msgstr "Đổi cỡ"
+
+msgctxt "(qtundo-format)"
+msgid "Rotate Left"
+msgstr "Xoay trái"
+
+msgctxt "(qtundo-format)"
+msgid "Rotate Right"
+msgstr "Xoay phải"
+
+msgctxt "(qtundo-format)"
+msgid "Transform"
+msgstr "Biến đổi"
+
+msgid "<b>Thumbnail Bar</b>"
+msgstr "<b>Thanh ảnh thu nhỏ</b>"
+
+msgid "<i>Type text or click the items below to customize the format</i>"
+msgstr "<i>Gõ văn bản hoặc bấm vào các mục bên dưới để tuỳ biến định dạng</i>"
+
+msgctxt "@action"
+msgid ""
+"Assuming that the image format won't be changed and\n"
+"for lossy images using the value set in 'Lossy image save quality'."
+msgstr ""
+"Giả định rằng định dạng ảnh sẽ không bị thay đổi và\n"
+"với ảnh nén mất dữ liệu thì dùng giá trị đặt ở 'Chất lượng lưu ảnh nén mất dữ liệu'."
+
+msgctxt "@action"
+msgid "Dark Mode"
+msgstr "Chế độ tối"
+
+msgctxt "@action"
+msgid "Edit Tags"
+msgstr "Sửa thẻ gắn"
+
+msgctxt "@action"
+msgid "Exit Full Screen"
+msgstr "Thoát toàn màn hình"
+
+msgctxt "@action"
+msgid "Follow color scheme"
+msgstr "Theo quy hoạch màu"
+
+msgctxt "@action"
+msgid "Light Mode"
+msgstr "Chế độ sáng"
+
+msgctxt "@action"
+msgid "Neutral Mode"
+msgstr "Chế độ trung tính"
+
+msgctxt "@action"
+msgid "Properties"
+msgstr "Thuộc tính"
+
+msgctxt "@action"
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+msgctxt "@action"
+msgid "Spotlight Mode"
+msgstr "Chế độ tiêu điểm"
+
+msgctxt "@action"
+msgid "Start Page"
+msgstr "Trang bắt đầu"
+
+msgctxt "@action Go to first image"
+msgid "First"
+msgstr "Đầu tiên"
+
+msgctxt "@action Go to last image"
+msgid "Last"
+msgstr "Cuối cùng"
+
+msgctxt "@action Go to next image"
+msgid "Next"
+msgstr "Tiếp"
+
+msgctxt "@action Go to previous image"
+msgid "Previous"
+msgstr "Trước"
+
+msgctxt "@action Open Recent menu"
+msgid "Clear List"
+msgstr "Xoá danh sách"
+
+msgctxt "@action Rating value of zero"
+msgid "Zero"
+msgstr "Không"
+
+msgctxt "@action Recent Files view"
+msgid "Add Containing Folder to Places"
+msgstr "Thêm thư mục chứa vào Địa điểm"
+
+msgctxt "@action Recent Files view"
+msgid "Forget All Files"
+msgstr "Quên tất cả tệp"
+
+msgctxt "@action Recent Files view"
+msgid "Forget This File"
+msgstr "Quên tệp này"
+
+msgctxt "@action Recent Folders view"
+msgid "Add Folder to Places"
+msgstr "Thêm thư mục vào Địa điểm"
+
+msgctxt "@action Recent Folders view"
+msgid "Forget All Folders"
+msgstr "Quên tất cả thư mục"
+
+msgctxt "@action Recent Folders view"
+msgid "Forget This Folder"
+msgstr "Quên thư mục này"
+
+msgctxt "@action Share images"
+msgid "Share"
+msgstr "Chia sẻ"
+
+msgctxt "@action opens crop, rename, etc."
+msgid "Show Editing Tools"
+msgstr "Hiện công cụ chỉnh sửa"
+
+msgctxt "@action reload the currently viewed image"
+msgid "Reload"
+msgstr "Tải lại"
+
+msgctxt "@action show more image meta info"
+msgid "Show more details..."
+msgstr "Hiện thêm chi tiết..."
+
+msgctxt "@action:button"
+msgid "Copy"
+msgstr "Chép"
+
+msgctxt "@action:button"
+msgid "Deselect"
+msgstr "Bỏ chọn"
+
+msgctxt "@action:button"
+msgid "Discard Changes and Reload"
+msgstr "Bỏ các thay đổi và tải lại"
+
+msgctxt "@action:button"
+msgid "Install Support for this Camera…"
+msgstr "Cài đặt hỗ trợ cho máy ảnh này…"
+
+msgctxt "@action:button"
+msgid "Link"
+msgstr "Liên kết"
+
+msgctxt "@action:button"
+msgid "Move"
+msgstr "Di chuyển"
+
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgctxt "@action:button %1 protocol name"
+msgid "Install Protocol Support for \"%1\"…"
+msgstr "Cài đặt hỗ trợ giao thức cho \"%1\"…"
+
+msgctxt "@action:button %1 protocol name"
+msgid "Search the Web for How to Install Protocol Support for \"%1\"…"
+msgstr "Tìm trên web cách cài đặt hỗ trợ giao thức cho \"%1\"…"
+
+msgctxt "@action:button Zoom to fill (fit width or height), shown in status bar, keep it short please"
+msgid "Fill"
+msgstr "Lấp đầy"
+
+msgctxt "@action:button Zoom to fit, shown in status bar, keep it short please"
+msgid "Fit"
+msgstr "Vừa"
+
+msgctxt "@action:inmenu"
+msgid "Add Folder to Places"
+msgstr "Thêm thư mục vào Địa điểm"
+
+msgctxt "@action:inmenu"
+msgid "Date"
+msgstr "Ngày"
+
+msgctxt "@action:inmenu"
+msgid "File Size"
+msgstr "Kích thước tệp"
+
+msgctxt "@action:inmenu"
+msgid "Filename"
+msgstr "Tên tệp"
+
+msgctxt "@action:inmenu"
+msgid "Filter by Date"
+msgstr "Lọc theo ngày"
+
+msgctxt "@action:inmenu"
+msgid "Filter by Dimensions"
+msgstr "Lọc theo kích thước ảnh"
+
+msgctxt "@action:inmenu"
+msgid "Filter by Name"
+msgstr "Lọc theo tên"
+
+msgctxt "@action:inmenu"
+msgid "Filter by Rating"
+msgstr "Lọc theo đánh giá"
+
+msgctxt "@action:inmenu"
+msgid "Filter by Tag"
+msgstr "Lọc theo thẻ gắn"
+
+msgctxt "@action:inmenu"
+msgid "Image Size"
+msgstr "Kích thước ảnh"
+
+msgctxt "@action:inmenu"
+msgid "Open in New Window"
+msgstr "Mở trong cửa sổ mới"
+
+msgctxt "@action:inmenu"
+msgid "Rating"
+msgstr "Đánh giá"
+
+msgctxt "@action:inmenu"
+msgid "Sort By"
+msgstr "Sắp xếp theo"
+
+msgctxt "@action:inmenu"
+msgid "Thumbnail Details"
+msgstr "Chi tiết ảnh thu nhỏ"
+
+msgctxt "@action:inmenu Navigation Bar"
+msgid "Edit Location"
+msgstr "Sửa địa điểm"
+
+msgctxt "@action:inmenu Navigation Bar"
+msgid "Replace Location"
+msgstr "Thay thế địa điểm"
+
+msgctxt "@action:inmenu Sort"
+msgid "Descending"
+msgstr "Giảm dần"
+
+msgctxt "@action:inmenu Start a slideshow Dolphin context menu"
+msgid "Start a Slideshow"
+msgstr "Bắt đầu trình chiếu"
+
+msgctxt "@action:inmenu Start a slideshow Dolphin context menu"
+msgid "Start a Slideshow with selected images"
+msgstr "Bắt đầu trình chiếu với các ảnh đã chọn"
+
+msgctxt "@action:inmenu View"
+msgid "Show Hidden Files"
+msgstr "Hiện tệp ẩn"
+
+msgctxt "@action:inmenu a spacer that aligns toolbar buttons with the sidebar"
+msgid "Sidebar Alignment Spacer"
+msgstr "Khoảng đệm căn chỉnh với thanh bên"
+
+msgctxt "@action:intoolbar"
+msgid "Adjust Colors"
+msgstr "Chỉnh màu"
+
+msgctxt "@action:intoolbar"
+msgid "Annotate"
+msgstr "Chú thích"
+
+msgctxt "@action:intoolbar Switch to file list"
+msgid "Browse"
+msgstr "Duyệt"
+
+msgctxt "@action:intoolbar Switch to image view"
+msgid "View"
+msgstr "Xem"
+
+msgctxt "@addAction:inmenu"
+msgid "Date"
+msgstr "Ngày"
+
+msgctxt "@addAction:inmenu"
+msgid "Name"
+msgstr "Tên"
+
+msgctxt "@addAction:inmenu"
+msgid "Rating"
+msgstr "Đánh giá"
+
+msgctxt "@addAction:inmenu"
+msgid "Size"
+msgstr "Kích thước"
+
+msgctxt "@addAction:inmenu"
+msgid "Type"
+msgstr "Kiểu"
+
+msgctxt "@info"
+msgid "<emphasis strong='true'>Saving <filename>%1</filename> failed:</emphasis><nl />%2"
+msgstr "<emphasis strong='true'>Lưu <filename>%1</filename> thất bại:</emphasis><nl />%2"
+
+msgctxt "@info"
+msgid "Could not open file %1"
+msgstr "Không mở được tệp %1"
+
+msgctxt "@info"
+msgid "Could not open file for writing, check that you have the necessary rights in <filename>%1</filename>."
+msgstr "Không mở được tệp để ghi, hãy kiểm tra xem bạn có đủ quyền cần thiết trong <filename>%1</filename> không."
+
+msgctxt "@info"
+msgid "Could not open file for writing."
+msgstr "Không mở được tệp để ghi."
+
+msgctxt "@info"
+msgid "Could not overwrite file, check that you have the necessary rights to write in <filename>%1</filename>."
+msgstr "Không ghi đè được tệp, hãy kiểm tra xem bạn có đủ quyền ghi trong <filename>%1</filename> không."
+
+msgctxt "@info"
+msgid "Gwenview cannot display documents of type %1. Install the kimageformats package to gain support for a wider range of media types."
+msgstr "Gwenview không hiển thị được tài liệu kiểu %1. Hãy cài đặt gói kimageformats để hỗ trợ thêm nhiều kiểu phương tiện hơn."
+
+msgctxt "@info"
+msgid "Gwenview cannot edit this kind of image."
+msgstr "Gwenview không sửa được loại ảnh này."
+
+msgctxt "@info"
+msgid "Gwenview cannot save images as %1."
+msgstr "Gwenview không lưu được ảnh ở dạng %1."
+
+msgctxt "@info"
+msgid "Gwenview cannot save this kind of documents."
+msgstr "Gwenview không lưu được loại tài liệu này."
+
+msgctxt "@info"
+msgid "Loading image failed."
+msgstr "Tải ảnh thất bại."
+
+msgctxt "@info"
+msgid "Loading meta information failed."
+msgstr "Tải siêu thông tin thất bại."
+
+msgctxt "@info"
+msgid "No data to store."
+msgstr "Không có dữ liệu để lưu."
+
+msgctxt "@info"
+msgid "One document could not be saved:"
+msgid_plural "%1 documents could not be saved:"
+msgstr[0] "Không lưu được %1 tài liệu:"
+
+msgctxt "@info"
+msgid "This image has been modified. Reloading it will discard all your changes."
+msgstr "Ảnh này đã bị sửa. Tải lại sẽ bỏ mọi thay đổi của bạn."
+
+msgctxt "@info %1 is the name of the document which failed to save, %2 is the reason for the failure"
+msgid "<filename>%1</filename>: %2"
+msgstr "<filename>%1</filename>: %2"
+
+msgctxt "@info above install button when Kamera is not installed"
+msgid "Support for your camera is not installed."
+msgstr "Chưa cài đặt phần hỗ trợ cho máy ảnh của bạn."
+
+msgctxt "@info above install button, %1 protocol name"
+msgid "The protocol support library for \"%1\" is not installed."
+msgstr "Chưa cài đặt thư viện hỗ trợ giao thức cho \"%1\"."
+
+msgctxt "@info above install button, %1 protocol name %2 error text from KIO"
+msgid "The protocol support library for \"%1\" is not installed. Error: %2"
+msgstr "Chưa cài đặt thư viện hỗ trợ giao thức cho \"%1\". Lỗi: %2"
+
+msgctxt "@info this text will be used as a search term in an online search engine, %1 protocol name"
+msgid "How to install protocol support for \"%1\" on Linux"
+msgstr "Cách cài đặt hỗ trợ giao thức \"%1\" trên Linux"
+
+msgctxt "@info when failing to launch plasma-discover, %1 protocol name"
+msgid "Opening Discover failed.<nl/>Please check if Discover is installed on your system, or use your system's package manager to install the protocol support library for \"%1\"."
+msgstr "Mở Discover thất bại.<nl/>Hãy kiểm tra xem Discover đã được cài trên hệ thống của bạn chưa, hoặc dùng trình quản lý gói của hệ thống để cài đặt thư viện hỗ trợ giao thức cho \"%1\"."
+
+msgctxt "@info when failing to open the appstream URL"
+msgid "Opening Discover failed.<nl/>Please check if Discover is installed on your system, or use your system's package manager to install \"Kamera\" package."
+msgstr "Mở Discover thất bại.<nl/>Hãy kiểm tra xem Discover đã được cài trên hệ thống của bạn chưa, hoặc dùng trình quản lý gói của hệ thống để cài đặt gói \"Kamera\"."
+
+msgctxt "@info:progress saving all image changes"
+msgid "Saving..."
+msgstr "Đang lưu..."
+
+msgctxt "@info:status %1 current document index, %2 total documents"
+msgid "%1 of %2"
+msgstr "%1 trên %2"
+
+msgctxt "@info:status %1 number of selected documents, %2 total number of documents, %3 total filesize of selected documents"
+msgid "Selected %1 of %2 (%3)"
+msgstr "Đã chọn %1 trên %2 (%3)"
+
+msgctxt "@info:status Image files"
+msgid "%1 image"
+msgid_plural "%1 images"
+msgstr[0] "%1 ảnh"
+
+msgctxt "@info:status Video files"
+msgid "%1 video"
+msgid_plural "%1 videos"
+msgstr[0] "%1 phim"
+
+msgctxt "@info:status images, videos"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgctxt "@info:tooltip"
+msgid "Assign this tag to all selected images"
+msgstr "Gắn thẻ này cho tất cả ảnh đã chọn"
+
+msgctxt "@info:tooltip"
+msgid "Browse folders for images"
+msgstr "Duyệt các thư mục để tìm ảnh"
+
+msgctxt "@info:tooltip"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "@info:tooltip"
+msgid "Configure full screen mode"
+msgstr "Cấu hình chế độ toàn màn hình"
+
+msgctxt "@info:tooltip"
+msgid "Fit image into the viewing area"
+msgstr "Chỉnh ảnh vừa với vùng xem"
+
+msgctxt "@info:tooltip"
+msgid "Full screen"
+msgstr "Toàn màn hình"
+
+msgctxt "@info:tooltip"
+msgid "Go to first image"
+msgstr "Đi đến ảnh đầu tiên"
+
+msgctxt "@info:tooltip"
+msgid "Go to last image"
+msgstr "Đi đến ảnh cuối cùng"
+
+msgctxt "@info:tooltip"
+msgid "Go to next image"
+msgstr "Đi đến ảnh tiếp theo"
+
+msgctxt "@info:tooltip"
+msgid "Go to previous image"
+msgstr "Đi đến ảnh trước"
+
+msgctxt "@info:tooltip"
+msgid "Hide sidebar"
+msgstr "Ẩn thanh bên"
+
+msgctxt "@info:tooltip"
+msgid "Open the start page"
+msgstr "Mở trang bắt đầu"
+
+msgctxt "@info:tooltip"
+msgid "Rotate image to the left"
+msgstr "Xoay ảnh sang trái"
+
+msgctxt "@info:tooltip"
+msgid "Rotate image to the right"
+msgstr "Xoay ảnh sang phải"
+
+msgctxt "@info:tooltip"
+msgid "Rotate left"
+msgstr "Xoay trái"
+
+msgctxt "@info:tooltip"
+msgid "Rotate right"
+msgstr "Xoay phải"
+
+msgctxt "@info:tooltip"
+msgid "Save"
+msgstr "Lưu"
+
+msgctxt "@info:tooltip"
+msgid "Save all modified images"
+msgstr "Lưu tất cả ảnh đã sửa"
+
+msgctxt "@info:tooltip"
+msgid "Show sidebar"
+msgstr "Hiện thanh bên"
+
+msgctxt "@info:tooltip"
+msgid "Toggle selection"
+msgstr "Bật/tắt chọn"
+
+msgctxt "@info:tooltip"
+msgid "Trash"
+msgstr "Chuyển vào thùng rác"
+
+msgctxt "@info:tooltip"
+msgid "View selected images"
+msgstr "Xem các ảnh đã chọn"
+
+msgctxt "@info:tooltip for a button, %1 protocol name"
+msgid "Launch Discover to install the protocol support library for \"%1\""
+msgstr "Khởi chạy Discover để cài đặt thư viện hỗ trợ giao thức cho \"%1\""
+
+msgctxt "@info:tooltip of custom toolbar button"
+msgid "%1"
+msgstr "%1"
+
+msgctxt "@info:usagetip above install button"
+msgid "After finishing the installation process, restart this Importer to continue."
+msgstr "Sau khi cài đặt xong, hãy khởi động lại Trình nhập này để tiếp tục."
+
+msgctxt "@info:whatsthis"
+msgid "<para>This toggles a small bar showing all the other images in the current folder. Selecting one of them changes the currently viewed image.</para><para>Select multiple images at the same time to see them side by side.</para><para>The bar can optionally be moved to the right side of the screen and contain multiple rows of images; <link url='%1'>configure these options in the settings</link>.</para>"
+msgstr "<para>Mục này bật/tắt một thanh nhỏ hiện tất cả các ảnh khác trong thư mục hiện tại. Chọn một ảnh trong đó sẽ đổi ảnh đang xem.</para><para>Chọn nhiều ảnh cùng lúc để xem chúng cạnh nhau.</para><para>Có thể chuyển thanh này sang cạnh phải màn hình và cho nó chứa nhiều hàng ảnh; <link url='%1'>cấu hình các lựa chọn này trong phần thiết lập</link>.</para>"
+
+msgctxt "@info:whatsthis %1 is the action's text"
+msgid "<para>This fits the image into the available viewing area:<list><item>Images that are bigger than the viewing area are displayed at a smaller size so they fit.</item><item>Images that are smaller than the viewing area are displayed at their normal size. If smaller images should instead use all of the available viewing area, turn on <emphasis>Enlarge smaller images</emphasis> <link url='%2'>in the settings</link>.</item></list></para><para>If \"%1\" is already enabled, pressing it again will switch it off and the image will be displayed at its normal size instead.</para><para>\"%1\" is the default zoom mode for images. This can be changed so images are displayed at a previous zoom value instead <link url='%2'>in the settings</link>.</para>"
+msgstr "<para>Mục này chỉnh ảnh vừa với vùng xem hiện có:<list><item>Ảnh lớn hơn vùng xem được hiển thị ở kích thước nhỏ hơn để vừa.</item><item>Ảnh nhỏ hơn vùng xem được hiển thị ở kích thước bình thường. Nếu muốn ảnh nhỏ dùng hết vùng xem hiện có, hãy bật <emphasis>Phóng to ảnh nhỏ</emphasis> <link url='%2'>trong phần thiết lập</link>.</item></list></para><para>Nếu \"%1\" đã được bật, bấm lần nữa sẽ tắt nó và ảnh sẽ được hiển thị ở kích thước bình thường.</para><para>\"%1\" là chế độ thu phóng mặc định cho ảnh. Có thể đổi để ảnh được hiển thị theo giá trị thu phóng trước đó <link url='%2'>trong phần thiết lập</link>.</para>"
+
+msgctxt "@info:whatsthis for a button when Kamera is not installed"
+msgid "You need Kamera installed on your system to read from the camera. Click here to launch Discover to install Kamera to enable protocol support for \"camera:/\" on your system."
+msgstr "Hệ thống của bạn cần cài Kamera để đọc từ máy ảnh. Bấm vào đây để khởi chạy Discover và cài đặt Kamera nhằm bật hỗ trợ giao thức \"camera:/\" trên hệ thống của bạn."
+
+msgctxt "@info:whatsthis for a button, %1 protocol name"
+msgid "Click here to launch Discover to install the missing protocol support library to enable the protocol support for \"%1:/\" on your system."
+msgstr "Bấm vào đây để khởi chạy Discover và cài đặt thư viện hỗ trợ giao thức còn thiếu nhằm bật hỗ trợ giao thức \"%1:/\" trên hệ thống của bạn."
+
+msgctxt "@item:inmenu"
+msgid "Background Color Mode"
+msgstr "Chế độ màu nền"
+
+msgctxt "@item:inmenu toggle loop in slideshow"
+msgid "Loop"
+msgstr "Lặp lại"
+
+msgctxt "@item:inmenu toggle random order in slideshow"
+msgid "Random"
+msgstr "Ngẫu nhiên"
+
+msgctxt "@item:intable"
+msgid "Comment"
+msgstr "Chú thích"
+
+msgctxt "@item:intable"
+msgid "Date Accessed"
+msgstr "Ngày truy cập"
+
+msgctxt "@item:intable"
+msgid "Date Created"
+msgstr "Ngày tạo"
+
+msgctxt "@item:intable"
+msgid "Date Modified"
+msgstr "Ngày sửa đổi"
+
+msgctxt "@item:intable"
+msgid "File Size"
+msgstr "Kích thước tệp"
+
+msgctxt "@item:intable"
+msgid "File Type"
+msgstr "Kiểu tệp"
+
+msgctxt "@item:intable"
+msgid "Image Size"
+msgstr "Kích thước ảnh"
+
+msgctxt "@item:intable"
+msgid "Path"
+msgstr "Đường dẫn"
+
+msgctxt "@item:intable %1 is image width, %2 is image height"
+msgid "%1x%2"
+msgstr "%1x%2"
+
+msgctxt "@item:intable %1 is number of millions of pixels in image"
+msgid "(%1MP)"
+msgstr "(%1MP)"
+
+msgctxt "@item:intable Image file name"
+msgid "Name"
+msgstr "Tên"
+
+msgctxt "@item:intext %1 is a key, we append a colon to it. A value is displayed after"
+msgid "%1:"
+msgstr "%1:"
+
+msgctxt "@item:intext fullscreen meta info separator"
+msgid ", "
+msgstr ", "
+
+msgctxt "@label"
+msgid "%1 file selected"
+msgid_plural "%1 files selected"
+msgstr[0] "Đã chọn %1 tệp"
+
+msgctxt "@label"
+msgid "%1 folder selected"
+msgid_plural "%1 folders selected"
+msgstr[0] "Đã chọn %1 thư mục"
+
+msgctxt "@label. The two parameters are strings like '2 folders' and '1 file'."
+msgid "%1 and %2 selected"
+msgstr "Đã chọn %1 và %2"
+
+msgctxt "@label:listbox"
+msgid "Aspect ratio:"
+msgstr "Tỉ lệ khung hình:"
+
+msgctxt "@label:spinbox"
+msgid "Position:"
+msgstr "Vị trí:"
+
+msgctxt "@label:spinbox"
+msgid "Size:"
+msgstr "Kích thước:"
+
+msgctxt "@label:spinbox Percentage 1-100"
+msgid "%v%"
+msgstr "%v%"
+
+msgctxt "@option:Perceptual rendering intent"
+msgid "Perceptual"
+msgstr "Cảm quan"
+
+msgctxt "@option:Relative Colorimetric rendering intent"
+msgid "Relative Colorimetric"
+msgstr "Đo màu tương đối"
+
+msgctxt "@option:check"
+msgid "Advanced settings"
+msgstr "Thiết lập nâng cao"
+
+msgctxt "@option:check"
+msgid "Preserve aspect ratio"
+msgstr "Giữ tỉ lệ khung hình"
+
+msgctxt "@option:check"
+msgid "Show Gridlines"
+msgstr "Hiện đường lưới"
+
+msgctxt "@option:radio action on mouse wheel"
+msgid "Browse"
+msgstr "Duyệt"
+
+msgctxt "@option:radio action on mouse wheel"
+msgid "Scroll"
+msgstr "Cuộn"
+
+msgctxt "@option:radio action on mouse wheel"
+msgid "Zoom"
+msgstr "Thu phóng"
+
+msgctxt "@title actions category"
+msgid "Edit"
+msgstr "Sửa"
+
+msgctxt "@title actions category"
+msgid "File"
+msgstr "Tệp"
+
+msgctxt "@title actions category - means actions changing image"
+msgid "Edit"
+msgstr "Sửa"
+
+msgctxt "@title actions category - means actions changing smth in interface"
+msgid "Edit"
+msgstr "Sửa"
+
+msgctxt "@title actions category - means actions changing smth in interface"
+msgid "View"
+msgstr "Xem"
+
+msgctxt "@title:column"
+msgid "Property"
+msgstr "Thuộc tính"
+
+msgctxt "@title:column"
+msgid "Value"
+msgstr "Giá trị"
+
+msgctxt "@title:group"
+msgid "Image Information"
+msgstr "Thông tin ảnh"
+
+msgctxt "@title:group General info about the image"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "@title:menu submenu for actions that open configuration dialogs"
+msgid "Configure"
+msgstr "Cấu hình"
+
+msgctxt "@title:window"
+msgid "Image Information"
+msgstr "Thông tin ảnh"
+
+msgctxt "@title:window"
+msgid "Import Finished"
+msgstr "Nhập xong"
+
+msgctxt "@title:window"
+msgid "Open Image"
+msgstr "Mở ảnh"
+
+msgctxt "@title:window"
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgctxt "@title:window"
+msgid "Save Image"
+msgstr "Lưu ảnh"
+
+msgctxt "@title:window %1 file name"
+msgid "Copy %1"
+msgstr "Chép %1"
+
+msgctxt "@title:window %1 file name"
+msgid "Link %1"
+msgstr "Liên kết %1"
+
+msgctxt "@title:window %1 file name"
+msgid "Move %1"
+msgstr "Di chuyển %1"
+
+msgctxt "@title:window %1 number of images"
+msgid "Copy %1 image"
+msgid_plural "Copy %1 images"
+msgstr[0] "Chép %1 ảnh"
+
+msgctxt "@title:window %1 number of images"
+msgid "Link %1 image"
+msgid_plural "Link %1 images"
+msgstr[0] "Liên kết %1 ảnh"
+
+msgctxt "@title:window %1 number of images"
+msgid "Move %1 image"
+msgid_plural "Move %1 images"
+msgstr[0] "Di chuyển %1 ảnh"
+
+msgctxt "@title:window Annotate [filename]"
+msgid "Annotate %1"
+msgstr "Chú thích %1"
+
+msgid ""
+"A list of filename extensions Gwenview should not try to\n"
+"            load. We exclude *.new as well because this is the extension\n"
+"            used for temporary files by KSaveFile."
+msgstr "Danh sách các phần mở rộng tên tệp mà Gwenview không nên thử tải. Chúng tôi loại trừ cả *.new vì đây là phần mở rộng KSaveFile dùng cho tệp tạm."
+
+msgctxt "A number of thumbnail actions to show"
+msgid "None"
+msgstr "Không"
+
+msgid "A starting file or folders"
+msgstr "Một tệp hoặc các thư mục để bắt đầu"
+
+msgid "Add Filter"
+msgstr "Thêm bộ lọc"
+
+msgid "Add tag"
+msgstr "Thêm thẻ gắn"
+
+msgid "Adjust Colors"
+msgstr "Chỉnh màu"
+
+msgid "Advanced"
+msgstr "Nâng cao"
+
+msgid "After the last image:"
+msgstr "Sau ảnh cuối cùng:"
+
+msgid "All buttons"
+msgstr "Tất cả các nút"
+
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgid "An Image Viewer"
+msgstr "Một trình xem ảnh"
+
+msgid "Animations:"
+msgstr "Hiệu ứng động:"
+
+msgid "Autofit each image"
+msgstr "Tự động vừa từng ảnh"
+
+msgid "Automatically play"
+msgstr "Tự động phát"
+
+msgid "Black"
+msgstr "Đen"
+
+msgid "Brightness:"
+msgstr "Độ sáng:"
+
+msgid "Browsing by tags is not available. Make sure Nepomuk is properly installed on your computer."
+msgstr "Không duyệt theo thẻ gắn được. Hãy đảm bảo Nepomuk được cài đặt đúng cách trên máy tính của bạn."
+
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Centimeters"
+msgstr "Xentimét"
+
+msgid "Click on a red eye and choose a size, or double-click to correct instantly."
+msgstr "Bấm vào một mắt đỏ rồi chọn kích thước, hoặc bấm đúp để sửa ngay."
+
+msgid "Color management:"
+msgstr "Quản lý màu:"
+
+msgid "Configure"
+msgstr "Cấu hình"
+
+msgid "Contrast:"
+msgstr "Độ tương phản:"
+
+msgid "Copy Here"
+msgstr "Chép vào đây"
+
+msgid "Copyright 2000–%1 Gwenview authors"
+msgstr "Bản quyền 2000–%1 các tác giả Gwenview"
+
+msgid "Could not create destination folder."
+msgstr "Không tạo được thư mục đích."
+
+msgid "Could not create temporary upload folder."
+msgstr "Không tạo được thư mục tải lên tạm thời."
+
+msgid "Could not load document %1"
+msgstr "Không tải được tài liệu %1"
+
+msgid "Create Folder..."
+msgstr "Tạo thư mục..."
+
+msgid "Crop"
+msgstr "Cắt xén"
+
+msgid "Current Image"
+msgstr "Ảnh hiện tại"
+
+msgid "Current Maintainer"
+msgstr "Bảo trì viên hiện tại"
+
+msgid "Current file size:"
+msgstr "Kích thước tệp hiện tại:"
+
+msgid "Current image modified"
+msgstr "Ảnh hiện tại đã bị sửa"
+
+msgid "Current size:"
+msgstr "Kích thước hiện tại:"
+
+msgid "Dark gray texture"
+msgstr "Hoạ tiết xám đậm"
+
+msgid "Date <="
+msgstr "Ngày <="
+
+msgid "Date ="
+msgstr "Ngày ="
+
+msgid "Date >="
+msgstr "Ngày >="
+
+msgid ""
+"Defines how colors are rendered when your display\n"
+"            uses an ICC color profile and an image has colors that do not\n"
+"            fit within the profile's color gamut. \"Perceptual\" will scale\n"
+"            the colors of the entire image so that they all fit within the\n"
+"            display's capabilities. \"Relative\" will squash only the colors\n"
+"            that cannot be displayed, and leave the other colors alone."
+msgstr "Xác định cách hiển thị màu khi màn hình của bạn dùng hồ sơ màu ICC và ảnh có những màu nằm ngoài gam màu của hồ sơ. \"Cảm quan\" sẽ co giãn màu của toàn bộ ảnh để tất cả nằm trong khả năng của màn hình. \"Tương đối\" sẽ chỉ nén những màu không hiển thị được và giữ nguyên các màu khác."
+
+msgid ""
+"Defines what happens when going to image B after\n"
+"            having zoomed in on an area of image A.  If set to Autofit,\n"
+"            image B is zoomed out to fit the screen.  If set to KeepSame,\n"
+"            all images share the same zoom and position: image B is set\n"
+"            to the same zoom parameters as image A (and if these are\n"
+"            changed, image A will then be displayed with the updated zoom\n"
+"            and position).  If set to Individual, all images remember\n"
+"            their own zoom and position: image B is initially set to the\n"
+"            same zoom parameters as image A, but will then remember its\n"
+"            own zoom and position (if these are changed, image A will NOT\n"
+"            be displayed with the updated zoom and position)."
+msgstr "Xác định điều xảy ra khi chuyển đến ảnh B sau khi đã phóng to một vùng của ảnh A. Nếu đặt là Autofit, ảnh B được thu nhỏ để vừa màn hình. Nếu đặt là KeepSame, mọi ảnh dùng chung mức thu phóng và vị trí: ảnh B được đặt cùng tham số thu phóng với ảnh A (và nếu các tham số này thay đổi, ảnh A sau đó sẽ được hiển thị với mức thu phóng và vị trí mới). Nếu đặt là Individual, mỗi ảnh nhớ mức thu phóng và vị trí riêng: ảnh B ban đầu được đặt cùng tham số thu phóng với ảnh A, nhưng sau đó sẽ nhớ mức thu phóng và vị trí của riêng nó (nếu các tham số này thay đổi, ảnh A sẽ KHÔNG được hiển thị với mức thu phóng và vị trí mới)."
+
+msgid "Delete the imported document from the device?"
+msgid_plural "Delete the %1 imported documents from the device?"
+msgstr[0] "Xoá %1 tài liệu đã nhập khỏi thiết bị?"
+
+msgid "Delete the skipped document from the device?"
+msgid_plural "Delete the %1 skipped documents from the device?"
+msgstr[0] "Xoá %1 tài liệu đã bỏ qua khỏi thiết bị?"
+
+msgid "Description"
+msgstr "Mô tả"
+
+msgid "Developer"
+msgstr "Nhà phát triển"
+
+msgid "Device UDI"
+msgstr "UDI của thiết bị"
+
+msgctxt "Dimension separator, as in: '15 x 10 centimeters'"
+msgid "x"
+msgstr "x"
+
+msgid "Dimensions <="
+msgstr "Kích thước ảnh <="
+
+msgid "Dimensions ="
+msgstr "Kích thước ảnh ="
+
+msgid "Dimensions >="
+msgstr "Kích thước ảnh >="
+
+msgid "Discard Changes"
+msgstr "Bỏ các thay đổi"
+
+msgid "Display slide show images in random order"
+msgstr "Hiển thị ảnh trình chiếu theo thứ tự ngẫu nhiên"
+
+msgid "Edit"
+msgstr "Sửa"
+
+msgid "Enable color management"
+msgstr "Bật quản lý màu"
+
+msgid "Enable this option if you do not have a lot of disk space. This will avoid storing thumbnails on disk and will prefer embedded thumbnails of lower quality that are faster to load, if available."
+msgstr "Bật lựa chọn này nếu bạn không có nhiều dung lượng đĩa. Việc này sẽ tránh lưu ảnh thu nhỏ lên đĩa và ưu tiên dùng ảnh thu nhỏ nhúng sẵn, chất lượng thấp hơn nhưng tải nhanh hơn, nếu có."
+
+msgid "Enlarge smaller images"
+msgstr "Phóng to ảnh nhỏ"
+
+msgid "Enter the import destination"
+msgstr "Gõ đích đến cho lượt nhập"
+
+msgid "Error while sharing: %1"
+msgstr "Lỗi khi chia sẻ: %1"
+
+msgid "Estimated new file size:"
+msgstr "Kích thước tệp mới ước tính:"
+
+msgid "Failed to create %1 destination subfolder."
+msgid_plural "Failed to create %1 destination subfolders."
+msgstr[0] "Tạo %1 thư mục con đích thất bại."
+
+msgid "Failed to create subfolders:"
+msgstr "Tạo các thư mục con thất bại:"
+
+msgid ""
+"Failed to delete the document:\n"
+"%2"
+msgid_plural ""
+"Failed to delete documents:\n"
+"%2"
+msgstr[0] ""
+"Xoá tài liệu thất bại:\n"
+"%2"
+
+msgid "Failed to import %1 document."
+msgid_plural "Failed to import %1 documents."
+msgstr[0] "Nhập %1 tài liệu thất bại."
+
+msgid "Failed to import documents:"
+msgstr "Nhập tài liệu thất bại:"
+
+msgid "File Operations"
+msgstr "Thao tác với tệp"
+
+msgid "Flip"
+msgstr "Lật"
+
+msgid "Folders"
+msgstr "Thư mục"
+
+msgid "Fullscreen background:"
+msgstr "Nền toàn màn hình:"
+
+msgid "Gamma:"
+msgstr "Gamma:"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "Go Back to the Document List"
+msgstr "Quay lại danh sách tài liệu"
+
+msgid "Go back to the original"
+msgstr "Quay lại bản gốc"
+
+msgid "Go to first modified image"
+msgstr "Đi đến ảnh đã sửa đầu tiên"
+
+msgid "Go to it"
+msgstr "Đi đến đó"
+
+msgid "Go to the First Document"
+msgstr "Đi đến tài liệu đầu tiên"
+
+msgid "Go to the Last Document"
+msgstr "Đi đến tài liệu cuối cùng"
+
+msgid "Gwenview"
+msgstr "Gwenview"
+
+msgid "Gwenview Importer"
+msgstr "Trình nhập Gwenview"
+
+msgid "Gwenview cannot save images in '%1' format."
+msgstr "Gwenview không lưu được ảnh ở định dạng '%1'."
+
+msgid "Gwenview does not know how to display this kind of document"
+msgstr "Gwenview không biết cách hiển thị loại tài liệu này"
+
+msgid "Height"
+msgstr "Chiều cao"
+
+msgid "Height:"
+msgstr "Chiều cao:"
+
+msgid "Hide menu bar"
+msgstr "Ẩn thanh trình đơn"
+
+msgid "History has been disabled."
+msgstr "Lịch sử đã bị tắt."
+
+msgid "History:"
+msgstr "Lịch sử:"
+
+msgid "Horizontal"
+msgstr "Ngang"
+
+msgid "ISO (A4, A3...)"
+msgstr "ISO (A4, A3...)"
+
+msgid "If you quit now, your changes will be lost."
+msgstr "Nếu bạn thoát bây giờ, các thay đổi của bạn sẽ bị mất."
+
+msgid "Ignore"
+msgstr "Bỏ qua"
+
+msgid "Image &quality:"
+msgstr "Chất lượng ảnh:"
+
+msgid "Image Information"
+msgstr "Thông tin ảnh"
+
+msgid "Image Operations"
+msgstr "Thao tác với ảnh"
+
+msgid "Image Position"
+msgstr "Vị trí ảnh"
+
+msgid "Image Settings"
+msgstr "Thiết lập ảnh"
+
+msgid "Image View"
+msgstr "Khung xem ảnh"
+
+msgid "Import All"
+msgstr "Nhập tất cả"
+
+msgid "Import Selected"
+msgstr "Nhập mục đã chọn"
+
+msgid "Import more Documents"
+msgstr "Nhập thêm tài liệu"
+
+msgid "Importing documents..."
+msgstr "Đang nhập tài liệu..."
+
+msgid "Inches"
+msgstr "Inch"
+
+msgid "Index representing selected ratio in the Advanced settings combobox"
+msgstr "Chỉ số đại diện cho tỉ lệ được chọn trong hộp kết hợp ở phần Thiết lập nâng cao"
+
+msgid "Information"
+msgstr "Thông tin"
+
+msgid "Interval between images (in seconds)"
+msgstr "Khoảng thời gian giữa các ảnh (tính bằng giây)"
+
+msgid "Interval:"
+msgstr "Khoảng thời gian:"
+
+msgid "Invalid source folder."
+msgstr "Thư mục nguồn không hợp lệ."
+
+msgid "Keep"
+msgstr "Giữ"
+
+msgid "Keep aspect ratio"
+msgstr "Giữ tỉ lệ khung hình"
+
+msgid "Keep ratio"
+msgstr "Giữ tỉ lệ"
+
+msgid "Keep same zoom and position"
+msgstr "Giữ nguyên mức thu phóng và vị trí"
+
+msgid "Landscape"
+msgstr "Nằm ngang"
+
+msgid "Last used crop ratio height when Advanced Settings enabled"
+msgstr "Chiều cao của tỉ lệ cắt xén dùng lần cuối khi bật Thiết lập nâng cao"
+
+msgid "Last used crop ratio width when Advanced Settings enabled"
+msgstr "Chiều rộng của tỉ lệ cắt xén dùng lần cuối khi bật Thiết lập nâng cao"
+
+msgid "Last used gridlines visibility when Advanced Settings enabled"
+msgstr "Trạng thái hiện đường lưới dùng lần cuối khi bật Thiết lập nâng cao"
+
+msgid "Last visited: %1"
+msgstr "Truy cập lần cuối: %1"
+
+msgid "Link Here"
+msgstr "Liên kết vào đây"
+
+msgid "Listing content of:"
+msgstr "Đang liệt kê nội dung của:"
+
+msgid "Loading <filename>%1</filename> failed"
+msgstr "Tải <filename>%1</filename> thất bại"
+
+msgid "Loop"
+msgstr "Lặp lại"
+
+msgid "Loop on images"
+msgstr "Lặp lại các ảnh"
+
+msgid "Lossy image save quality:"
+msgstr "Chất lượng lưu ảnh nén mất dữ liệu:"
+
+msgid "Low resource usage mode"
+msgstr "Chế độ dùng ít tài nguyên"
+
+msgid "Main Toolbar"
+msgstr "Thanh công cụ chính"
+
+msgid "Millimeters"
+msgstr "Milimét"
+
+msgid "Mirror"
+msgstr "Phản chiếu"
+
+msgid "Missing required source folder argument."
+msgstr "Thiếu đối số thư mục nguồn bắt buộc."
+
+msgid "Mouse wheel behavior:"
+msgstr "Hành vi của bánh xe chuột:"
+
+msgid "Move Here"
+msgstr "Di chuyển vào đây"
+
+msgid "Name contains"
+msgstr "Tên chứa"
+
+msgid "Name does not contain"
+msgstr "Tên không chứa"
+
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "New size:"
+msgstr "Kích thước mới:"
+
+msgid "Next"
+msgstr "Tiếp"
+
+msgid "Next modified image"
+msgstr "Ảnh đã sửa tiếp theo"
+
+msgid "No document selected"
+msgstr "Chưa chọn tài liệu nào"
+
+msgid "None"
+msgstr "Không"
+
+msgid "Not Tagged"
+msgstr "Chưa gắn thẻ"
+
+msgid "Notify after reaching the last image:"
+msgstr "Thông báo sau khi đến ảnh cuối cùng:"
+
+msgid "One document has been imported."
+msgid_plural "%1 documents have been imported."
+msgstr[0] "Đã nhập %1 tài liệu."
+
+msgid "One document has been skipped because it had already been imported."
+msgid_plural "%1 documents have been skipped because they had already been imported."
+msgstr[0] "Đã bỏ qua %1 tài liệu vì chúng đã được nhập từ trước."
+
+msgid "One image has been modified."
+msgid_plural "%1 images have been modified."
+msgstr[0] "%1 ảnh đã bị sửa."
+
+msgid "One image modified"
+msgid_plural "%1 images modified"
+msgstr[0] "%1 ảnh đã sửa"
+
+msgid "One of them has been renamed because another document with the same name had already been imported."
+msgid_plural "%1 of them have been renamed because other documents with the same name had already been imported."
+msgstr[0] "%1 tài liệu trong số đó đã được đổi tên vì đã có tài liệu khác cùng tên được nhập từ trước."
+
+msgid "Only during slideshows"
+msgstr "Chỉ khi trình chiếu"
+
+msgid "Open Containing Folder"
+msgstr "Mở thư mục chứa"
+
+msgid "Open With"
+msgstr "Mở bằng"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Operations"
+msgstr "Thao tác"
+
+msgid "Orientation:"
+msgstr "Hướng:"
+
+msgid "Original extension"
+msgstr "Phần mở rộng gốc"
+
+msgid "Original extension, in lower case"
+msgstr "Phần mở rộng gốc, viết thường"
+
+msgid "Original filename"
+msgstr "Tên tệp gốc"
+
+msgid "Original filename, in lower case"
+msgstr "Tên tệp gốc, viết thường"
+
+msgctxt "Original image size percent value"
+msgid "100%"
+msgstr "100%"
+
+msgid "Other Application..."
+msgstr "Ứng dụng khác..."
+
+msgid "Pause Slideshow"
+msgstr "Tạm dừng trình chiếu"
+
+msgid "Per image zoom and position"
+msgstr "Thu phóng và vị trí theo từng ảnh"
+
+msgctxt "Percent value"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Photo Importer"
+msgstr "Trình nhập ảnh"
+
+msgid "Places"
+msgstr "Địa điểm"
+
+msgid "Portrait"
+msgstr "Thẳng đứng"
+
+msgid "Preview:"
+msgstr "Xem thử:"
+
+msgid "Previous"
+msgstr "Trước"
+
+msgid "Previous modified image"
+msgstr "Ảnh đã sửa trước đó"
+
+msgid "Print Image"
+msgstr "In ảnh"
+
+msgid "Properties"
+msgstr "Thuộc tính"
+
+msgid "Quit"
+msgstr "Thoát"
+
+msgid "Random"
+msgstr "Ngẫu nhiên"
+
+msgid "Rating <="
+msgstr "Đánh giá <="
+
+msgid "Rating ="
+msgstr "Đánh giá ="
+
+msgid "Rating >="
+msgstr "Đánh giá >="
+
+msgid "Rating:"
+msgstr "Đánh giá:"
+
+msgid "Recent Files"
+msgstr "Tệp gần đây"
+
+msgid "Recent Folders"
+msgstr "Thư mục gần đây"
+
+msgid "Redo"
+msgstr "Làm lại"
+
+msgid "Reduce Red Eye"
+msgstr "Giảm mắt đỏ"
+
+msgid "Remember folders and URLs"
+msgstr "Nhớ các thư mục và URL"
+
+msgid "Rename <filename>%1</filename> to:"
+msgstr "Đổi tên <filename>%1</filename> thành:"
+
+msgid "Rename Format:"
+msgstr "Định dạng đổi tên:"
+
+msgid "Rename documents automatically"
+msgstr "Tự động đổi tên tài liệu"
+
+msgid "Rendering intent:"
+msgstr "Ý đồ kết xuất:"
+
+msgid "Resize"
+msgstr "Đổi cỡ"
+
+msgid "Resize Image"
+msgstr "Đổi cỡ ảnh"
+
+msgid "Restore"
+msgstr "Phục hồi"
+
+msgid "Restrict crop to image ratio when Advanced Settings disabled"
+msgstr "Giới hạn vùng cắt xén theo tỉ lệ ảnh khi tắt Thiết lập nâng cao"
+
+msgid "Resume Slideshow"
+msgstr "Tiếp tục trình chiếu"
+
+msgid "Retry"
+msgstr "Thử lại"
+
+msgid "Rotate Left"
+msgstr "Xoay trái"
+
+msgid "Rotate Right"
+msgstr "Xoay phải"
+
+msgid "Row count:"
+msgstr "Số hàng:"
+
+msgid "Save All"
+msgstr "Lưu tất cả"
+
+msgid "Save All Changes"
+msgstr "Lưu mọi thay đổi"
+
+msgid "Save using another format"
+msgstr "Lưu bằng định dạng khác"
+
+msgid "Scale all colors equally to fit them within the active color profile's color gamut"
+msgstr "Co giãn đều mọi màu để chúng nằm trong gam màu của hồ sơ màu đang dùng"
+
+msgid "Scaling"
+msgstr "Co giãn"
+
+msgid "Select Image Information to Display..."
+msgstr "Chọn thông tin ảnh cần hiển thị..."
+
+msgid "Select the documents to import"
+msgstr "Chọn các tài liệu cần nhập"
+
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgid "Settings..."
+msgstr "Thiết lập..."
+
+msgid "Shooting date"
+msgstr "Ngày chụp"
+
+msgid "Shooting time"
+msgstr "Giờ chụp"
+
+msgid "Show Bird's Eye View When Zoomed In"
+msgstr "Hiện khung nhìn toàn cảnh khi phóng to"
+
+msgid "Show Thumbnails"
+msgstr "Hiện ảnh thu nhỏ"
+
+msgid "Show failed files..."
+msgstr "Hiện các tệp bị lỗi..."
+
+msgid "Show failed subfolders..."
+msgstr "Hiện các thư mục con bị lỗi..."
+
+msgid "Show selection button only"
+msgstr "Chỉ hiện nút chọn"
+
+msgid "Show slideshow in fullscreen mode"
+msgstr "Trình chiếu ở chế độ toàn màn hình"
+
+msgid "Show thumbnails"
+msgstr "Hiện ảnh thu nhỏ"
+
+msgid "Show transparency with:"
+msgstr "Hiện phần trong suốt bằng:"
+
+msgid "Show videos"
+msgstr "Hiện phim"
+
+msgctxt "Singular sentence is actually never used."
+msgid "Delete the imported or skipped document from the device?"
+msgid_plural "Delete the %1 imported and skipped documents from the device?"
+msgstr[0] "Xoá %1 tài liệu đã nhập và đã bỏ qua khỏi thiết bị?"
+
+msgid "Size:"
+msgstr "Kích thước:"
+
+msgid "Slideshow"
+msgstr "Trình chiếu"
+
+msgctxt "Slideshow interval in seconds"
+msgid "%1 sec"
+msgid_plural "%1 secs"
+msgstr[0] "%1 giây"
+
+msgid "Software"
+msgstr "Phần mềm"
+
+msgid "Source folder"
+msgstr "Thư mục nguồn"
+
+msgid "Square"
+msgstr "Vuông"
+
+msgid "Squash colors that don't fit within the active color profile's color gamut, leaving other colors untouched"
+msgstr "Nén những màu nằm ngoài gam màu của hồ sơ màu đang dùng, giữ nguyên các màu khác"
+
+msgid "Start Slideshow"
+msgstr "Bắt đầu trình chiếu"
+
+msgid "Start in fullscreen mode"
+msgstr "Khởi động ở chế độ toàn màn hình"
+
+msgid "Start in slideshow mode"
+msgstr "Khởi động ở chế độ trình chiếu"
+
+msgid "Start in spotlight mode"
+msgstr "Khởi động ở chế độ tiêu điểm"
+
+msgid "Start over"
+msgstr "Bắt đầu lại"
+
+msgid "Stay There"
+msgstr "Ở lại đây"
+
+msgid "Stop at last image of folder"
+msgstr "Dừng ở ảnh cuối cùng của thư mục"
+
+msgid "Surrounding background"
+msgstr "Nền xung quanh"
+
+msgid "Synchronize"
+msgstr "Đồng bộ hoá"
+
+msgid "Tag Editor"
+msgstr "Trình sửa thẻ gắn"
+
+msgid "Tagged"
+msgstr "Đã gắn thẻ"
+
+msgid "Tags"
+msgstr "Thẻ gắn"
+
+msgid "Tags:"
+msgstr "Thẻ gắn:"
+
+msgid "The device UDI, used to retrieve information about the device (name, icon...)"
+msgstr "UDI của thiết bị, dùng để lấy thông tin về thiết bị (tên, biểu tượng...)"
+
+msgid ""
+"The percentage of memory used by Gwenview before it\n"
+"            warns the user and suggest saving changes."
+msgstr "Tỉ lệ phần trăm bộ nhớ Gwenview được dùng trước khi nó cảnh báo người dùng và gợi ý lưu các thay đổi."
+
+msgid "The quality level when saving images using lossy image formats such as JPEG, WEBP, AVIF, HEIF, and HEIC. Higher quality increases the file size."
+msgstr "Mức chất lượng khi lưu ảnh bằng các định dạng nén mất dữ liệu như JPEG, WEBP, AVIF, HEIF và HEIC. Chất lượng cao hơn làm tăng kích thước tệp."
+
+msgid "The shared image link (<a href=\"%1\">%1</a>) has been copied to the clipboard."
+msgstr "Liên kết ảnh chia sẻ (<a href=\"%1\">%1</a>) đã được chép vào bảng nháp."
+
+msgid "This Screen"
+msgstr "Màn hình này"
+
+msgid "This will hide the menu bar completely. You can show it again by typing %1."
+msgstr "Việc này sẽ ẩn hoàn toàn thanh trình đơn. Bạn có thể hiện lại nó bằng cách gõ %1."
+
+msgid "Thumbnail actions:"
+msgstr "Hành động trên ảnh thu nhỏ:"
+
+msgid "Thumbnails"
+msgstr "Ảnh thu nhỏ"
+
+msgid "Thumbnails:"
+msgstr "Ảnh thu nhỏ:"
+
+msgid "Too many arguments."
+msgstr "Quá nhiều đối số."
+
+msgid "US Letter"
+msgstr "US Letter"
+
+msgid "Undo"
+msgstr "Đảo ngược"
+
+msgctxt "Verb"
+msgid "Copy To..."
+msgstr "Chép đến..."
+
+msgctxt "Verb"
+msgid "Move To..."
+msgstr "Di chuyển đến..."
+
+msgctxt "Verb"
+msgid "Rename..."
+msgstr "Đổi tên..."
+
+msgctxt "Verb"
+msgid "Trash"
+msgstr "Chuyển vào thùng rác"
+
+msgctxt "Verb: create link to the file where user wants"
+msgid "Link To..."
+msgstr "Liên kết đến..."
+
+msgid "Vertical"
+msgstr "Dọc"
+
+msgid "Videos:"
+msgstr "Phim:"
+
+msgid "View Imported Documents with Gwenview"
+msgstr "Xem các tài liệu đã nhập bằng Gwenview"
+
+msgid "Viewing media"
+msgstr "Xem phương tiện"
+
+msgid "What do you want to do now?"
+msgstr "Bây giờ bạn muốn làm gì?"
+
+msgid "When color management is disabled, Gwenview will convert images to the sRGB color space rather than to the color space it detects for the display. This is only appropriate for displays that are calibrated to the sRGB color space or are known to provide an incorrect color profile."
+msgstr "Khi tắt quản lý màu, Gwenview sẽ chuyển đổi ảnh sang không gian màu sRGB thay vì không gian màu mà nó phát hiện cho màn hình. Điều này chỉ phù hợp với những màn hình đã được cân chỉnh theo không gian màu sRGB hoặc được biết là cung cấp hồ sơ màu không đúng."
+
+msgid "Width"
+msgstr "Chiều rộng"
+
+msgid "You are now viewing the new document."
+msgstr "Bạn đang xem tài liệu mới."
+
+msgid "You have modified many images. To avoid memory problems, you should save your changes."
+msgstr "Bạn đã sửa nhiều ảnh. Để tránh các vấn đề về bộ nhớ, bạn nên lưu các thay đổi."
+
+msgid "You reached the first document, what do you want to do?"
+msgstr "Bạn đã đến tài liệu đầu tiên, bạn muốn làm gì?"
+
+msgid "You reached the last document, what do you want to do?"
+msgstr "Bạn đã đến tài liệu cuối cùng, bạn muốn làm gì?"
+
+msgid "Zoom mode:"
+msgstr "Chế độ thu phóng:"
+
+msgid "Zoom to Fit"
+msgstr "Thu phóng cho vừa"
+
+msgid "Zoom to fill window by fitting to width or height"
+msgstr "Thu phóng để lấp đầy cửa sổ bằng cách vừa theo chiều rộng hoặc chiều cao"
+
+msgid "error"
+msgstr "lỗi"
+
+msgctxt "search engine URL, %1 search keyword, and translators can replace duckduckgo with other search engines"
+msgid "https://duckduckgo.com/?q=%1"
+msgstr "https://duckduckgo.com/?q=%1"

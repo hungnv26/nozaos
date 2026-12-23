@@ -16,6 +16,7 @@ import dbus.service
 from gi.repository import GLib
 
 from .core import Core
+from .i18n import _
 
 BUS_NAME = "org.nozaos.AI"
 OBJECT_PATH = "/org/nozaos/AI"
@@ -57,7 +58,7 @@ class Service(dbus.service.Object):
                 result = work()
             except Exception as error:  # the caller must always get an answer
                 result = {"ok": False, "error": f"{type(error).__name__}: {error}",
-                          "message": "Something went wrong inside the assistant."}
+                          "message": _("Something went wrong inside the assistant.")}
             text = result if plain and isinstance(result, str) else json.dumps(result)
             GLib.idle_add(lambda: reply(text) and False)
 
@@ -141,7 +142,7 @@ def serve():
     bus = dbus.SessionBus()
     reply = bus.request_name(BUS_NAME, dbus.bus.NAME_FLAG_DO_NOT_QUEUE)
     if reply != dbus.bus.REQUEST_NAME_REPLY_PRIMARY_OWNER:
-        print("The AI service is already running.")
+        print(_("The AI service is already running."))
         return 0
     loop = GLib.MainLoop()
     Service(bus, loop)

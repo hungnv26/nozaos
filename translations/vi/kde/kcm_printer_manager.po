@@ -1,0 +1,513 @@
+# kcm_printer_manager: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Add Group…"
+msgstr "Thêm nhóm…"
+
+msgctxt "@action:button"
+msgid "Add Printer…"
+msgstr "Thêm máy in…"
+
+msgctxt "@action:button"
+msgid "CUPS Print Server Admin"
+msgstr "Quản trị máy chủ in CUPS"
+
+msgctxt "@action:button"
+msgid "CUPS Printers Overview Help"
+msgstr "Trợ giúp tổng quan về máy in CUPS"
+
+msgctxt "@action:button"
+msgid "Clean Print Heads"
+msgstr "Làm sạch đầu in"
+
+msgctxt "@action:button"
+msgid "Configure Print Server…"
+msgstr "Cấu hình máy chủ in…"
+
+msgctxt "@action:button"
+msgid "Continue with Address…"
+msgstr "Tiếp tục với địa chỉ…"
+
+msgctxt "@action:button"
+msgid "Manual Driver Search…"
+msgstr "Tìm trình điều khiển thủ công…"
+
+msgctxt "@action:button"
+msgid "Open Print Queue"
+msgstr "Mở hàng đợi in"
+
+msgctxt "@action:button"
+msgid "Print Self-Test Page"
+msgstr "In trang tự kiểm tra"
+
+msgctxt "@action:button"
+msgid "Print Test Page"
+msgstr "In trang thử"
+
+msgctxt "@action:button"
+msgid "Printer/Device Admin Page"
+msgstr "Trang quản trị máy in/thiết bị"
+
+msgctxt "@action:button"
+msgid "Refresh"
+msgstr "Cập nhật"
+
+msgctxt "@action:button"
+msgid "Remove Group"
+msgstr "Xoá nhóm"
+
+msgctxt "@action:button"
+msgid "Remove Printer"
+msgstr "Xoá máy in"
+
+msgctxt "@action:button"
+msgid "Select PPD File…"
+msgstr "Chọn tệp PPD…"
+
+msgctxt "@action:button"
+msgid "Select Printer…"
+msgstr "Chọn máy in…"
+
+msgctxt "@action:button"
+msgid "Select Recommended Driver"
+msgstr "Chọn trình điều khiển được đề xuất"
+
+msgctxt "@action:button"
+msgid "Show Detected Devices"
+msgstr "Hiện các thiết bị đã phát hiện"
+
+msgctxt "@action:button"
+msgid "Show Manual Options"
+msgstr "Hiện các lựa chọn thủ công"
+
+msgctxt "@action:button Accept current values and continue"
+msgid "Save Printer…"
+msgstr "Lưu máy in…"
+
+msgctxt "@action:button Add printer"
+msgid "Add"
+msgstr "Thêm"
+
+msgctxt "@action:button Apply changes"
+msgid "Apply"
+msgstr "Áp dụng"
+
+msgctxt "@action:button Apply new settings"
+msgid "Apply"
+msgstr "Áp dụng"
+
+msgctxt "@action:button Install printer setup helper package"
+msgid "Install It"
+msgstr "Cài đặt"
+
+msgctxt "@action:button Pause printing"
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgctxt "@action:button Reset to current settings"
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgctxt "@action:button Resume printing"
+msgid "Resume"
+msgstr "Tiếp tục"
+
+msgctxt "@action:button Select ipp everywhere driver"
+msgid "Use IPP Everywhere™"
+msgstr "Dùng IPP Everywhere™"
+
+msgctxt "@action:button Select printer make/model"
+msgid "Select…"
+msgstr "Chọn…"
+
+msgctxt "@action:button The thing being added is a printer"
+msgid "Add…"
+msgstr "Thêm…"
+
+msgctxt "@action:check"
+msgid "Accepting print jobs"
+msgstr "Nhận công việc in"
+
+msgctxt "@action:check"
+msgid "Share this group"
+msgstr "Chia sẻ nhóm này"
+
+msgctxt "@action:check"
+msgid "Share this printer"
+msgstr "Chia sẻ máy in này"
+
+msgctxt "@action:check Set default printer"
+msgid "Default printer"
+msgstr "Máy in mặc định"
+
+msgctxt "@info"
+msgid "Failed to get server settings: %1"
+msgstr "Lấy thiết lập máy chủ thất bại: %1"
+
+msgctxt "@info"
+msgid "Fatal Save Server Settings: (%1): %2"
+msgstr "Lỗi nghiêm trọng khi lưu thiết lập máy chủ: (%1): %2"
+
+msgctxt "@info"
+msgid ""
+"Install Error (package: %1)\n"
+"Check authentication credentials and make sure PackageKit is installed properly."
+msgstr ""
+"Lỗi cài đặt (gói: %1)\n"
+"Hãy kiểm tra thông tin xác thực và đảm bảo PackageKit được cài đặt đúng."
+
+msgctxt "@info"
+msgid "Server Settings Not Saved: (%1): %2"
+msgstr "Thiết lập máy chủ chưa được lưu: (%1): %2"
+
+msgctxt "@info"
+msgid "To change the default printer, set another printer as the default."
+msgstr "Để đổi máy in mặc định, hãy đặt một máy in khác làm mặc định."
+
+msgctxt "@info %1 is the name of a printer or printer group"
+msgid "'%1' will be removed."
+msgstr "'%1' sẽ bị xoá."
+
+msgctxt "@info The printer/device address"
+msgid "Enter device address"
+msgstr "Nhập địa chỉ thiết bị"
+
+msgctxt "@info:placeholder"
+msgid "Filter Models"
+msgstr "Lọc mẫu máy"
+
+msgctxt "@info:placeholder The LPD device queue name"
+msgid "LPD queue name"
+msgstr "Tên hàng đợi LPD"
+
+msgctxt "@info:status"
+msgid "CUPS request error (%1): %2"
+msgstr "Lỗi yêu cầu CUPS (%1): %2"
+
+msgctxt "@info:status"
+msgid "Configuring %1, please wait…"
+msgstr "Đang cấu hình %1, vui lòng đợi…"
+
+msgctxt "@info:status"
+msgid "Install has completed successfully"
+msgstr "Cài đặt đã hoàn tất thành công"
+
+msgctxt "@info:status"
+msgid "Installation failed"
+msgstr "Cài đặt thất bại"
+
+msgctxt "@info:status"
+msgid "Installing…"
+msgstr "Đang cài đặt…"
+
+msgctxt "@info:status"
+msgid "Invalid LPD URL: %1"
+msgstr "URL LPD không hợp lệ: %1"
+
+msgctxt "@info:status"
+msgid "Invalid Printer URL: %1"
+msgstr "URL máy in không hợp lệ: %1"
+
+msgctxt "@info:status"
+msgid "Make/Model is required. Choose \"Select\" to pick Make/Model"
+msgstr "Cần có hãng/mẫu máy. Bấm \"Chọn\" để chọn hãng/mẫu máy"
+
+msgctxt "@info:status"
+msgid "No Printers found at host: %1"
+msgstr "Không tìm thấy máy in nào ở máy: %1"
+
+msgctxt "@info:status"
+msgid "No printers are currently set up"
+msgstr "Hiện chưa có máy in nào được thiết lập"
+
+msgctxt "@info:status"
+msgid "Printing services not available"
+msgstr "Dịch vụ in không khả dụng"
+
+msgctxt "@info:status"
+msgid "Queue name is required. Enter a unique queue name."
+msgstr "Cần có tên hàng đợi. Hãy nhập một tên hàng đợi không trùng."
+
+msgctxt "@info:status"
+msgid "Queue name must be unique. Enter a unique queue name."
+msgstr "Tên hàng đợi không được trùng. Hãy nhập một tên hàng đợi không trùng."
+
+msgctxt "@info:status"
+msgid "This feature is not available (%1)"
+msgstr "Tính năng này không khả dụng (%1)"
+
+msgctxt "@info:status"
+msgid "Unable to automatically discover any printing devices"
+msgstr "Không thể tự động phát hiện thiết bị in nào"
+
+msgctxt "@info:tooltip"
+msgid "Pause printing"
+msgstr "Tạm dừng in"
+
+msgctxt "@info:tooltip"
+msgid "Recommended drivers are based on printer make/model and connection type"
+msgstr "Trình điều khiển được đề xuất dựa trên hãng/mẫu máy in và kiểu kết nối"
+
+msgctxt "@info:tooltip"
+msgid "Resume printing"
+msgstr "Tiếp tục in"
+
+msgctxt "@info:tooltip"
+msgid "Search for and select a driver based on printer make/model"
+msgstr "Tìm và chọn một trình điều khiển dựa trên hãng/mẫu máy in"
+
+msgctxt "@info:usagetip"
+msgid "A printer support package that provides convenience features does not appear to be installed."
+msgstr "Có vẻ như chưa cài đặt gói hỗ trợ máy in cung cấp các tính năng tiện lợi."
+
+msgctxt "@info:usagetip"
+msgid "A printer support package that provides convenience features does not appear to be installed.<nl/><nl/>Because this distro does not include PackageKit, we cannot provide an install option. Please use your package manager to install the <command>system-config-printer</command> package manually."
+msgstr "Có vẻ như chưa cài đặt gói hỗ trợ máy in cung cấp các tính năng tiện lợi.<nl/><nl/>Vì bản phân phối này không có PackageKit, chúng tôi không thể đưa ra lựa chọn cài đặt. Hãy dùng trình quản lý gói của bạn để tự cài đặt gói <command>system-config-printer</command>."
+
+msgctxt "@info:usagetip"
+msgid "Choose \"Refresh\" to try again or choose a manual configuration option from the list"
+msgstr "Chọn \"Cập nhật\" để thử lại hoặc chọn một lựa chọn cấu hình thủ công trong danh sách"
+
+msgctxt "@info:usagetip"
+msgid "Choose a device connection"
+msgstr "Chọn một kết nối thiết bị"
+
+msgctxt "@info:usagetip"
+msgid "Choose a manual configuration option from the list"
+msgstr "Chọn một lựa chọn cấu hình thủ công trong danh sách"
+
+msgctxt "@info:usagetip"
+msgid "Click <interface>Add…</interface> to set up a new printer on this computer"
+msgstr "Bấm <interface>Thêm…</interface> để thiết lập một máy in mới trên máy tính này"
+
+msgctxt "@info:usagetip"
+msgid "Click <interface>Configure Print Server…</interface> to check settings, or verify that the CUPS system service is active."
+msgstr "Bấm <interface>Cấu hình máy chủ in…</interface> để kiểm tra thiết lập, hoặc xác minh rằng dịch vụ hệ thống CUPS đang hoạt động."
+
+msgctxt "@info:usagetip"
+msgid "Enter the address of the AppSocket device"
+msgstr "Nhập địa chỉ của thiết bị AppSocket"
+
+msgctxt "@info:usagetip"
+msgid "Enter the address of the LPD device"
+msgstr "Nhập địa chỉ của thiết bị LPD"
+
+msgctxt "@info:usagetip"
+msgid "Enter the address of the Windows Printer"
+msgstr "Nhập địa chỉ của máy in Windows"
+
+msgctxt "@info:usagetip"
+msgid "Enter the address of the remote host/device"
+msgstr "Nhập địa chỉ của máy/thiết bị ở xa"
+
+msgctxt "@info:usagetip"
+msgid "Example Addresses"
+msgstr "Địa chỉ ví dụ"
+
+msgctxt "@info:usagetip"
+msgid "Report this issue to %1"
+msgstr "Báo cáo trục trặc này cho %1"
+
+msgctxt "@info:whatsthis"
+msgid "If the printer address is known, enter it and choose <interface>Continue</interface>.  If the printer is on a remote host, enter that address and choose <interface>Search</interface>."
+msgstr "Nếu biết địa chỉ máy in, hãy nhập nó rồi chọn <interface>Tiếp tục</interface>.  Nếu máy in nằm trên một máy ở xa, hãy nhập địa chỉ đó rồi chọn <interface>Tìm kiếm</interface>."
+
+msgctxt "@label:listbox"
+msgid "Member Printers:"
+msgstr "Máy in thành viên:"
+
+msgctxt "@label:textbox"
+msgid "Address:"
+msgstr "Địa chỉ:"
+
+msgctxt "@label:textbox"
+msgid "Connection:"
+msgstr "Kết nối:"
+
+msgctxt "@label:textbox"
+msgid "Description:"
+msgstr "Mô tả:"
+
+msgctxt "@label:textbox"
+msgid "Location:"
+msgstr "Vị trí:"
+
+msgctxt "@label:textbox"
+msgid "Make/Model:"
+msgstr "Hãng/mẫu máy:"
+
+msgctxt "@label:textbox"
+msgid "Queue Name:"
+msgstr "Tên hàng đợi:"
+
+msgctxt "@label:textbox"
+msgid "Queue:"
+msgstr "Hàng đợi:"
+
+msgctxt "@label:textbox Authentication password"
+msgid "Password:"
+msgstr "Mật khẩu:"
+
+msgctxt "@label:textbox Authentication user name"
+msgid "Username:"
+msgstr "Tên người dùng:"
+
+msgctxt "@label:title"
+msgid "Printing Device"
+msgstr "Thiết bị in"
+
+msgctxt "@list:item"
+msgid "Driverless"
+msgstr "Không cần trình điều khiển"
+
+msgctxt "@list:item"
+msgid "IPP Everywhere™"
+msgstr "IPP Everywhere™"
+
+msgctxt "@list:item"
+msgid "PPD File"
+msgstr "Tệp PPD"
+
+msgctxt "@option:check"
+msgid "Allow printing from the Internet"
+msgstr "Cho phép in từ Internet"
+
+msgctxt "@option:check"
+msgid "Allow remote administration"
+msgstr "Cho phép quản trị từ xa"
+
+msgctxt "@option:check"
+msgid "Allow users to cancel any job (not just their own)"
+msgstr "Cho phép người dùng huỷ bất kì công việc nào (không chỉ của chính họ)"
+
+msgctxt "@option:check"
+msgid "Share printers connected to this system"
+msgstr "Chia sẻ các máy in kết nối với hệ thống này"
+
+msgctxt "@option:radio"
+msgid "PPD file:"
+msgstr "Tệp PPD:"
+
+msgctxt "@option:radio"
+msgid "Select Make and Model:"
+msgstr "Chọn hãng và mẫu máy:"
+
+msgctxt "@title:group"
+msgid "AppSocket Protocol (aka JetDirect)"
+msgstr "Giao thức AppSocket (còn gọi là JetDirect)"
+
+msgctxt "@title:group"
+msgid "Find remote printing devices"
+msgstr "Tìm các thiết bị in ở xa"
+
+msgctxt "@title:group"
+msgid "Line Printer Daemon (LPD) Protocol"
+msgstr "Giao thức Line Printer Daemon (LPD)"
+
+msgctxt "@title:group"
+msgid "Set up a printer on a Windows Network"
+msgstr "Thiết lập máy in trên mạng Windows"
+
+msgctxt "@title:window"
+msgid "Add Group"
+msgstr "Thêm nhóm"
+
+msgctxt "@title:window"
+msgid "Add Printer"
+msgstr "Thêm máy in"
+
+msgctxt "@title:window"
+msgid "CUPS Server Settings"
+msgstr "Thiết lập máy chủ CUPS"
+
+msgctxt "@title:window"
+msgid "Printer Driver"
+msgstr "Trình điều khiển máy in"
+
+msgctxt "@title:window"
+msgid "Printer Driver (%1)"
+msgstr "Trình điều khiển máy in (%1)"
+
+msgctxt "@title:window"
+msgid "Printer Setup Helpers"
+msgstr "Trình trợ giúp thiết lập máy in"
+
+msgctxt "@title:window"
+msgid "Remove Group?"
+msgstr "Xoá nhóm?"
+
+msgctxt "@title:window"
+msgid "Remove Printer?"
+msgstr "Xoá máy in?"
+
+msgctxt "@title:window"
+msgid "Select a printer make/model"
+msgstr "Chọn hãng/mẫu máy in"
+
+msgctxt "@title:window"
+msgid "Set up a Printer Connection"
+msgstr "Thiết lập kết nối máy in"
+
+msgid "Add a new printer"
+msgstr "Thêm máy in mới"
+
+msgid "Add a new printer group"
+msgstr "Thêm nhóm máy in mới"
+
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Configure a printer"
+msgstr "Cấu hình máy in"
+
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgid "Failed to remove the printer: %1"
+msgstr "Xoá máy in thất bại: %1"
+
+msgid "Invalid Socket URL: %1"
+msgstr "URL socket không hợp lệ: %1"
+
+msgid "Please wait while the CUPS server restarts"
+msgstr "Vui lòng đợi trong lúc máy chủ CUPS khởi động lại"
+
+msgid "PostScript Printer Description Files (*.ppd)"
+msgstr "Tệp PostScript Printer Description (*.ppd)"
+
+msgid "Printer Groups"
+msgstr "Nhóm máy in"
+
+msgid "Printer model is required.  Please select a printer model."
+msgstr "Cần có mẫu máy in.  Hãy chọn một mẫu máy in."
+
+msgid "Printers"
+msgstr "Máy in"
+
+msgid "Remove"
+msgstr "Xoá"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Select"
+msgstr "Chọn"
+
+msgid "Select a PostScript Printer Description (PPD) file"
+msgstr "Chọn một tệp PostScript Printer Description (PPD)"
+
+msgid "new_group"
+msgstr "nhom_moi"
+
+msgid "new_queue"
+msgstr "hang_doi_moi"

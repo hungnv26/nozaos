@@ -1,0 +1,70 @@
+# okular_poppler: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is an error message"
+msgid "Failed renaming temporary file: %1"
+msgstr "Đổi tên tệp tạm thời thất bại: %1"
+
+msgctxt "%1 is the thing to open (hardware or software token, certificate DB,...)"
+msgid "Enter password to open: %1"
+msgstr "Nhập mật khẩu để mở: %1"
+
+msgctxt "@button"
+msgid "List certificates"
+msgstr "Liệt kê chứng chỉ"
+
+msgctxt "@info Kind of a notice/warning"
+msgid "These signatures only work between modern versions of Okular with the GnuPG based backend activated"
+msgstr "Các chữ ký này chỉ hoạt động giữa các phiên bản Okular hiện đại có bật hậu phương dựa trên GnuPG"
+
+msgctxt "@info:tooltip"
+msgid "These signatures can only be validated by modern Okular users with GnuPG backend activated"
+msgstr "Các chữ ký này chỉ có thể được xác thực bởi người dùng Okular hiện đại có bật hậu phương GnuPG"
+
+msgctxt "@option:check"
+msgid "Allow PGP keys for signatures (Okular extension)"
+msgstr "Cho phép dùng khoá PGP cho chữ ký (phần mở rộng của Okular)"
+
+msgctxt "@title:dialog"
+msgid "Enable PGP Signatures"
+msgstr "Bật chữ ký PGP"
+
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Default scaling mode when printing:"
+msgstr "Chế độ đổi cỡ mặc định khi in:"
+
+msgid "Enable overprint preview:"
+msgstr "Bật xem thử in đè:"
+
+msgid "Failed removing file"
+msgstr "Xoá tệp thất bại"
+
+msgid "Failed renaming temporary file"
+msgstr "Đổi tên tệp tạm thời thất bại"
+
+msgid "Failed writing temporary file"
+msgstr "Ghi tệp tạm thời thất bại"
+
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "Signature backend:"
+msgstr "Hậu phương chữ ký:"
+
+msgctxt "certificate end validity"
+msgid "forever"
+msgstr "mãi mãi"

@@ -14,7 +14,7 @@ etc/xdg/plasma-localerc makes that variant the first language of the desktop;
 every other piece of text falls through to plain English.
 
 Someone who picks another language in Settings gets KDE's own names in that
-language.
+language, unless the language is in TRANSLATED below.
 
 Each entry below is: the app's translation file, the text as the app has it
 (with its context, if it has one), and the NozaOS text.
@@ -62,6 +62,28 @@ NAMES = {
     ],
 }
 
+# The same names in other languages: the NozaOS name in English -> the name
+# in that language. Written as translations/<language>/names/*.po, which the
+# image build lays over KDE's own translation of that language (see
+# build_files/translations.py). A language not listed here shows KDE's names.
+TRANSLATED = {
+    "vi": {
+        "Files": "Tệp",
+        "Task Manager": "Trình quản lý tác vụ",
+        "About Task Manager": "Giới thiệu Trình quản lý tác vụ",
+        "Settings": "Cài đặt",
+        "Store": "Cửa hàng",
+        "Terminal": "Terminal",
+        "This PC": "Máy tính này",
+        "Removable drives": "Ổ đĩa di động",
+        "Recycle Bin": "Thùng rác",
+        "NozaOS Tips": "Mẹo dùng NozaOS",
+        "About NozaOS Tips": "Giới thiệu Mẹo dùng NozaOS",
+        "Welcome to<br/><b>NozaOS</b>": "Chào mừng đến với<br/><b>NozaOS</b>",
+        "Make NozaOS yours": "Biến NozaOS thành của bạn",
+    },
+}
+
 HEADER = (
     "Project-Id-Version: nozaos\n"
     f"Language: {LANGUAGE}\n"
@@ -96,6 +118,10 @@ def mo_file(entries):
     return header + table_o + table_t + data
 
 
+def po_string(text):
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     wanted = set()
@@ -107,6 +133,31 @@ def main():
     for path in OUT.glob("*.mo"):
         if path.name not in wanted:
             path.unlink()
+    for language, names in TRANSLATED.items():
+        folder = OUT.parents[5] / "translations" / language / "names"
+        folder.mkdir(parents=True, exist_ok=True)
+        wanted = set()
+        for domain, entries in NAMES.items():
+            lines = [
+                f"# {domain}: the NozaOS names of this KDE program's things, in {language}.",
+                "# They win over KDE's own translation. Made by: tools/make-app-names.py",
+                'msgid ""',
+                'msgstr ""',
+                f'"Language: {language}\\n"',
+                '"Content-Type: text/plain; charset=UTF-8\\n"',
+                "",
+            ]
+            for context, text, new_text in entries:
+                if context is not None:
+                    lines.append(f"msgctxt {po_string(context)}")
+                lines += [f"msgid {po_string(text)}", f"msgstr {po_string(names[new_text])}", ""]
+            path = folder / f"{domain}.po"
+            path.write_text("\n".join(lines), encoding="utf-8")
+            wanted.add(path.name)
+            print(path.relative_to(OUT.parents[5]))
+        for path in folder.glob("*.po"):
+            if path.name not in wanted:
+                path.unlink()
 
 
 if __name__ == "__main__":

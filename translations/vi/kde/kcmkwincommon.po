@@ -1,0 +1,26 @@
+# kcmkwincommon: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Error loading widget from %1: %2"
+msgstr "Lỗi khi tải phụ kiện từ %1: %2"
+
+msgctxt "Error message"
+msgid "Could not locate package metadata"
+msgstr "Không tìm thấy siêu dữ liệu của gói"
+
+msgctxt "Required file does not exist"
+msgid "%1 does not contain a valid metadata.json file"
+msgstr "%1 không chứa tệp metadata.json hợp lệ"
+
+msgctxt "Required file does not exist"
+msgid "%1 does not exist"
+msgstr "%1 không tồn tại"

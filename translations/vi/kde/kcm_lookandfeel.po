@@ -1,0 +1,163 @@
+# kcm_lookandfeel: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action:button"
+msgid "Delete Permanently"
+msgstr "Xoá vĩnh viễn"
+
+msgctxt "@action:button"
+msgid "Save Current Theme…"
+msgstr "Lưu chủ đề hiện tại…"
+
+msgctxt "@action:button Configure day-night cycle times"
+msgid "Configure Day/Night Cycle…"
+msgstr "Cấu hình chu kì ngày/đêm…"
+
+msgctxt "@action:button Configure day-night cycle times"
+msgid "Take a screenshot…"
+msgstr "Chụp ảnh màn hình…"
+
+msgctxt "@action:button Confirm creating new global theme from the user's current appearance settings"
+msgid "Confirm"
+msgstr "Xác nhận"
+
+msgctxt "@action:intoolbar"
+msgid "Get New…"
+msgstr "Lấy mới…"
+
+msgctxt "@info"
+msgid "A global theme with this name or id already exists."
+msgstr "Đã tồn tại một chủ đề toàn cục có tên hoặc mã định danh này."
+
+msgctxt "@info"
+msgid "Plasma’s current appearance and theme settings will be saved in a new global theme."
+msgstr "Các thiết lập diện mạo và chủ đề hiện tại của Plasma sẽ được lưu vào một chủ đề toàn cục mới."
+
+msgctxt "@info"
+msgid "The chosen light Global Theme will be used during the day, and the dark one will be used at night."
+msgstr "Chủ đề toàn cục sáng đã chọn sẽ được dùng vào ban ngày, còn chủ đề tối sẽ được dùng vào ban đêm."
+
+msgctxt "@info:placeholder"
+msgid "Add a preview image…"
+msgstr "Thêm ảnh xem thử…"
+
+msgctxt "@info:placeholder"
+msgid "Type in name…"
+msgstr "Nhập tên…"
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete system-installed themes"
+msgstr "Không thể xoá các chủ đề do hệ thống cài đặt"
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete the active theme"
+msgstr "Không thể xoá chủ đề đang dùng"
+
+msgctxt "@info:tooltip"
+msgid "Minimizes interruptions when actively using the computer."
+msgstr "Giảm thiểu việc gián đoạn khi đang dùng máy tính."
+
+msgctxt "@info:tooltip"
+msgid "Preview Theme"
+msgstr "Xem thử chủ đề"
+
+msgctxt "@info:tooltip"
+msgid "Remove theme"
+msgstr "Xoá chủ đề"
+
+msgctxt "@item:valuesuffix idle interval"
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 giây"
+
+msgctxt "@label"
+msgid "Contains Desktop layout"
+msgstr "Có chứa bố cục bàn làm việc"
+
+msgctxt "@label"
+msgid "Do you really want to permanently delete this theme?"
+msgstr "Bạn có thực sự muốn xoá vĩnh viễn chủ đề này?"
+
+msgctxt "@label:textbox Name of new global theme that will be created"
+msgid "Name:"
+msgstr "Tên:"
+
+msgctxt "@option:check"
+msgid "Switch to Dark Mode at Night"
+msgstr "Chuyển sang chế độ tối vào ban đêm"
+
+msgctxt "@option:check"
+msgid "Wait until idleness before switching:"
+msgstr "Chờ đến khi máy rỗi rồi mới chuyển:"
+
+msgctxt "@option:radio Dark global theme"
+msgid "Dark"
+msgstr "Tối"
+
+msgctxt "@option:radio Light global theme"
+msgid "Light"
+msgstr "Sáng"
+
+msgctxt "@title:title"
+msgid "Choose a Preview Image"
+msgstr "Chọn ảnh xem thử"
+
+msgctxt "@title:window"
+msgid "Choose Dark Global Theme"
+msgstr "Chọn chủ đề toàn cục tối"
+
+msgctxt "@title:window"
+msgid "Choose Light Global Theme"
+msgstr "Chọn chủ đề toàn cục sáng"
+
+msgctxt "@title:window"
+msgid "Delete Permanently"
+msgstr "Xoá vĩnh viễn"
+
+msgctxt "@title:window"
+msgid "Save Current Theme"
+msgstr "Lưu chủ đề hiện tại"
+
+msgid "Applying a Desktop layout will delete the current set of desktops, panels, docks, and widgets, replacing them with what the theme specifies."
+msgstr "Áp dụng một bố cục bàn làm việc sẽ xoá tập hợp các bàn làm việc, bảng, giá và phụ kiện hiện tại, thay chúng bằng những gì chủ đề chỉ định."
+
+msgid "Global Look and Feel package, alternate"
+msgstr "Gói nhìn và cảm toàn cục, thay thế"
+
+msgid "How long the computer should be idle in order to switch between dark and light global themes, in seconds"
+msgstr "Máy tính cần rỗi trong bao lâu thì mới chuyển giữa chủ đề toàn cục tối và sáng, tính bằng giây"
+
+msgctxt "Name filter for file dialogs: File type (file extension wildcards)"
+msgid "Image Files (%1)"
+msgstr "Tệp ảnh (%1)"
+
+msgid "Pointers"
+msgstr "Con trỏ"
+
+msgid "Prevent --apply from disabling the automatic mode"
+msgstr "Ngăn --apply tắt chế độ tự động"
+
+msgid "Switch between dark and light global themes depending on time of day"
+msgstr "Chuyển giữa chủ đề toàn cục tối và sáng tuỳ theo thời gian trong ngày"
+
+msgid "Switch between dark and light global themes when the computer is idle"
+msgstr "Chuyển giữa chủ đề toàn cục tối và sáng khi máy tính rỗi"
+
+msgid "Window Decoration Size"
+msgstr "Kích thước trang trí cửa sổ"
+
+msgid "Window Decoration Style"
+msgstr "Kiểu cách trang trí cửa sổ"

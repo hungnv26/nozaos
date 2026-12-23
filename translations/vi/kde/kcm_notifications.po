@@ -1,0 +1,81 @@
+# kcm_notifications: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button Application-specific notifications"
+msgid "Configure for Applications…"
+msgstr "Cấu hình cho ứng dụng…"
+
+msgctxt "@action:button Plasma-specific notifications"
+msgid "Configure for System…"
+msgstr "Cấu hình cho hệ thống…"
+
+msgctxt "@action:button choose custom notification position"
+msgid "Choose…"
+msgstr "Chọn…"
+
+msgctxt "@info:tooltip"
+msgid "Preview sound"
+msgstr "Nghe thử âm thanh"
+
+msgctxt "@option:check Show progress bar on notifications indicating when it will hide"
+msgid "Show timeout indicator"
+msgstr "Hiện chỉ báo thời gian chờ"
+
+msgctxt "@title:table Configure individual notification events in an app"
+msgid "Configure Events"
+msgstr "Cấu hình sự kiện"
+
+msgctxt "@title:window kcm page title, configure app-specific notification settings"
+msgid "Application Notifications"
+msgstr "Thông báo của ứng dụng"
+
+msgctxt "Automatically enable Do Not Disturb mode during screen sharing"
+msgid "During screen sharing"
+msgstr "Trong lúc chia sẻ màn hình"
+
+msgctxt "Automatically enable Do Not Disturb mode when screens are mirrored"
+msgid "Enable automatically:"
+msgstr "Tự động bật:"
+
+msgctxt "Automatically enable Do Not Disturb mode when screens are mirrored"
+msgid "When screens are mirrored"
+msgstr "Khi các màn hình được phản chiếu"
+
+msgctxt "Automatically enable Do Not Disturb mode while a fullscreen application is focused"
+msgid "While a fullscreen application is focused"
+msgstr "Trong khi một ứng dụng toàn màn hình đang được nhắm"
+
+msgid "Choose sound file"
+msgstr "Chọn tệp âm thanh"
+
+msgctxt "Keyboard shortcut to turn Do Not Disturb mode on and off"
+msgid "Manually toggle with shortcut:"
+msgstr "Bật/tắt thủ công bằng phím tắt:"
+
+msgid "No application or event matches your search term"
+msgstr "Không có ứng dụng hay sự kiện nào khớp với từ khoá tìm kiếm của bạn"
+
+msgid "Play a sound"
+msgstr "Phát âm thanh"
+
+msgctxt "Reset the notification sound to a default one"
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgid "Select an application from the list to configure its notification settings and behavior"
+msgstr "Chọn một ứng dụng trong danh sách để cấu hình thiết lập và hành vi thông báo của nó"
+
+msgid "Show a message in a pop-up"
+msgstr "Hiện thông điệp trong một ô bật lên"
+
+msgid "This application does not support configuring notifications on a per-event basis"
+msgstr "Ứng dụng này không hỗ trợ cấu hình thông báo theo từng sự kiện"

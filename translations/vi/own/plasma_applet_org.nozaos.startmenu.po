@@ -1,0 +1,54 @@
+# plasma_applet_org.nozaos.startmenu: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Unpin from Start"
+msgstr "Bỏ ghim khỏi menu Bắt đầu"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Pin to Start"
+msgstr "Ghim vào menu Bắt đầu"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Search apps, files, and settings"
+msgstr "Tìm ứng dụng, tệp và thiết lập"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Pinned"
+msgstr "Đã ghim"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "All apps ›"
+msgstr "Tất cả ứng dụng ›"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Recent"
+msgstr "Gần đây"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Files you open will show up here."
+msgstr "Các tệp bạn mở sẽ hiện ở đây."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "All apps"
+msgstr "Tất cả ứng dụng"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "‹ Back"
+msgstr "‹ Quay lại"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "No results"
+msgstr "Không có kết quả"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Power"
+msgstr "Nguồn"

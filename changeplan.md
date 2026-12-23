@@ -24,6 +24,7 @@ Rules that apply to every item:
 | 8 | Built-in AI | **First stage (8a to 8f) built 2026-12-23 and seen on the X280** with a real model on another computer: the AI core and `nozaos-ai`, Settings > AI, NozaOS Assistant on the taskbar (Win+C), five PC check-ups, actions that ask first and can be undone, four skills, and tests on every build. Not yet tried: an online provider with a key, and the assistant by real mouse and keyboard. Voice, screen help, local AI and the agent hub come later |
 | 9 | Release | Version 0.1, a change log, a user guide and a "Promote to stable" workflow are in (2026-12-23). The workflow has never run, so there is still one channel and no lasting download |
 | 10 | Housekeeping | Key backup, one open pull request, small clean-ups |
+| 11 | Vietnamese | Asked for on 2026-12-23. All eight steps are in the repo and were seen on the X280: the start menu, Settings, Files, This PC and the assistant in Vietnamese, with Telex typing. Open: the user's review of the word list, the installer in Vietnamese, about 45 Settings page names that stay English |
 
 Suggested order: 1 and 2 first, because a real PC is on the desk now; then 3, 4 and 6
 (small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word.
@@ -225,6 +226,30 @@ the AI core as a product of its own.
 | 10c | Keep the USB writing script | **Built 2026-12-23:** `tools/write-usb.sh` takes the ISO and the stick, writes only to external removable disks up to 256 GB, and asks for the disk's name to be typed. Its listing mode is tried (it does not offer the Mac's external SSD); the writing path gets its first use when the stick is next rewritten |
 | 10d | Remove the password-free administrator rule from the X280 when testing is over | Added 2026-12-23 at the user's choice so that changes can be copied over unattended. On the X280: `sudo rm /etc/sudoers.d/nozaos-test-pc` |
 
+## 11. Vietnamese
+
+Asked for by the user on 2026-12-23: the interface in Vietnamese. English stays the
+default; Vietnamese is a choice made in the installer or in Settings > Region & Language.
+
+**Where it stood on 2026-12-23**, seen by opening Settings, Files and Settings > AI in
+Vietnamese on the X280 (`output/x280/vi-*.png`): Files is mostly Vietnamese; Settings is a
+mix; the NozaOS pages, the start menu, the assistant, the check-ups and the app names are
+English only; the NozaOS renames ("Files", "This PC", "Recycle Bin") are lost. KDE's
+Vietnamese has 391 translation files against 620 for French: the lock screen, the display,
+sound and Bluetooth pages, Gwenview, the calculator and Ark are among the missing.
+Firefox's Vietnamese pack and a font that shows Vietnamese (Inter) are in the image.
+
+| Id | What | Notes |
+| --- | --- | --- |
+| 11a | **A language choice that works.** The desktop's language order follows the user's choice instead of being fixed to English; the Vietnamese spelling dictionary; LibreOffice and Thunderbird fetch their Vietnamese parts | **Done in the files, seen on the X280.** `/etc/xdg/plasma-localerc` (English for everyone) is gone; `plasma-workspace/env/nozaos-language.sh` puts the NozaOS names first only for an English choice. `hunspell-vi` is in the image; Flatpak is told to fetch Vietnamese for every app. Not seen yet: LibreOffice's menus in Vietnamese after its language part arrives |
+| 11b | **Vietnamese typing.** Unikey with Telex and VNI, switched on when Vietnamese is chosen, with a taskbar indicator | **Seen working on the X280** with real key presses: `tieengs Vieetj` gives "tiếng Việt", English words stay whole, Ctrl+Space switches. Fcitx 5 and Unikey are in the image; an account in Vietnamese gets them switched on at its first sign-in (`nozaos-user-updates`), an account in English keeps the on-screen keyboard. The start menu searches on the word still being typed. Not tried: Firefox and GTK apps; VNI is a choice in Unikey's settings, not tried |
+| 11c | **A word list.** One page of agreed terms, following the words Vietnamese Windows users know ("Cài đặt", "Thùng rác", "Máy tính này") | **Written:** `translations/vi/WORDS.md`. **For the user to review**, with three points marked "to decide": "Máy tính này" against "PC này", "Máy tính" for the calculator, and "bàn làm việc" (KDE's word) against "màn hình nền" (Windows's) for the desktop |
+| 11d | **NozaOS's own text.** Translation files in the repo, built into the image: start menu, taskbar, Settings pages, assistant, check-ups, the questions before a change, app names and the renames | **Done, seen on the X280** (`output/x280/vi2-*.png`): 402 texts in `translations/vi/own/`, the names in `translations/vi/names/`, `Name[vi]` on every launcher, desktop icon, Settings group and page. The assistant's core answers in Vietnamese and finds apps by either name; its guides stay in English and the model is told to answer in Vietnamese. With the small test model a Vietnamese question got a poor answer (it opened Files when asked about disk space): to be tried again with a larger model |
+| 11e | **KDE's gaps, most visible first:** lock screen, display, sound, Bluetooth, power, then the small apps | **Done for 258 programs: 12,107 texts** in `translations/vi/kde/`, written by the assistant and not yet read by a Vietnamese speaker. KDE's own translation wins wherever it has one. Also 280 texts in Qt's own format (`translations/vi/qt/`: the search box, the menu of a text field, standard buttons, drive names). **Stays in English:** the names of about 45 Settings pages (Power Management, Sound, Display Configuration and others), which sit inside KDE's programs and are not read from translation files; most of Qt's own texts (printing, colour and font dialogs). Could be offered to KDE's Vietnamese team |
+| 11f | **Login screen and installer** checked in Vietnamese; what is NozaOS's is fixed | **Partly.** The login screen, lock screen and first-run wizard have their Vietnamese texts (11e) and take the language the installer set; the installer asks for the language. The boot test's last start now sets the system to Vietnamese and takes screenshots of the login screen and desktop. **Not seen yet:** the installer itself in Vietnamese (the installer walkthrough, 1c), and the first-run wizard, which in English still says "Plasma Desktop" because the NozaOS names reach a signed-in session only |
+| 11g | **Kept from slipping.** The lint fails when a NozaOS text has no Vietnamese; the boot test shows the desktop in Vietnamese, takes screenshots and checks a few titles | **Done.** `tools/translations.py check` runs in the lint (every text translated, placeholders and tags intact, own texts in step with the programs, every launcher and page named), with tests for the tools in `tests/translations`. The boot test has eight Vietnamese checks and a third start in Vietnamese |
+| 11h | **User guide in Vietnamese** | **Written:** `docs/user-guide.vi.md`; the English guide has a Vietnamese section |
+
 ## Not planned
 
 - **"NozaOS | Settings" title bars** as drawn in the mockups: apps get a normal title bar with icon and name.
@@ -272,3 +297,20 @@ the AI core as a product of its own.
   3060 Ti, 16 GB of memory) so that larger models can run on the PC itself. Started for
   it: an Nvidia version of the image and its ISO (2f), and Ollama in the image, switched
   off (first step of 8i).
+- **2026-12-23:** the user asked for the interface in Vietnamese and, after seeing the
+  plan, for all eight steps at once. Added as section 11.
+- **2026-12-23:** boot test of the image with the larger test disk and Ollama: 69 of 69
+  checks passed, Wine included. The standard ISO was built and its install test passed.
+  **The Nvidia ISO was built, installed in the test's virtual machine and started, but its
+  screen stayed black with only a mouse pointer**, so its checks never ran. The virtual
+  machine has no Nvidia card, so this may be the test and not the image; not known yet.
+  The install test now fetches the system log from a text console when this happens, so
+  that the next Nvidia ISO run says why. Until then the standard ISO is the tested way
+  in; the Nvidia version can be switched to afterwards (2f).
+- **2026-12-23:** section 11 done in the repo and shown on the X280, whose running
+  session was switched to Vietnamese for it (signing out puts it back to English).
+  Found on the way and fixed: the start menu did not search while Unikey was still
+  putting a word together; desktop icons of an existing account kept their English names.
+  Found and left: a new account on a PC set to Vietnamese gets folder names from the
+  system's standard translations ("Tài liệu", "Bản tải về", "Ảnh động" for Videos), and
+  the This PC window labels them its own way.

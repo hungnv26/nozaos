@@ -1,0 +1,72 @@
+# purpose6_reviewboard: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "/"
+msgstr "/"
+
+msgid "Authentication"
+msgstr "Xác thực"
+
+msgid "Base Dir:"
+msgstr "Thư mục gốc:"
+
+msgid ""
+"Could not create the new request:\n"
+"%1"
+msgstr ""
+"Không thể tạo yêu cầu mới:\n"
+"%1"
+
+msgid "Could not get reviews list"
+msgstr "Không lấy được danh sách bản duyệt"
+
+msgid "Could not set metadata"
+msgstr "Không đặt được siêu dữ liệu"
+
+msgid "Could not upload the patch"
+msgstr "Không tải bản vá lên được"
+
+msgid "Destination"
+msgstr "Đích"
+
+msgid "JSON error: %1"
+msgstr "Lỗi JSON: %1"
+
+msgid "Password:"
+msgstr "Mật khẩu:"
+
+msgid "Repository"
+msgstr "Kho"
+
+msgid "Repository:"
+msgstr "Kho:"
+
+msgid "Request Error: %1"
+msgstr "Lỗi yêu cầu: %1"
+
+msgid "Server:"
+msgstr "Máy chủ:"
+
+msgid "Update Review:"
+msgstr "Cập nhật bản duyệt:"
+
+msgid "Update review"
+msgstr "Cập nhật bản duyệt"
+
+msgid "User name in the specified service"
+msgstr "Tên người dùng trong dịch vụ đã chỉ định"
+
+msgid "Username:"
+msgstr "Tên người dùng:"
+
+msgid "Where this project was checked out from"
+msgstr "Nơi dự án này được lấy về"

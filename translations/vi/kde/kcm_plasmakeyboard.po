@@ -1,0 +1,85 @@
+# kcm_plasmakeyboard: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@title:group"
+msgid "Feedback"
+msgstr "Phản hồi"
+
+msgctxt "@title:group"
+msgid "General"
+msgstr "Chung"
+
+msgid "Alternate characters:"
+msgstr "Ký tự thay thế:"
+
+msgid "Auto-capitalization"
+msgstr "Tự động viết hoa"
+
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Tự động viết hoa chữ cái đầu câu"
+
+msgid "Filter languages"
+msgstr "Lọc ngôn ngữ"
+
+msgid "Filter languages…"
+msgstr "Lọc ngôn ngữ…"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "General:"
+msgstr "Chung:"
+
+msgid "Hold delay:"
+msgstr "Độ trễ khi giữ:"
+
+msgid "Key press feedback"
+msgstr "Phản hồi khi nhấn phím"
+
+msgid "Key press feedback:"
+msgstr "Phản hồi khi nhấn phím:"
+
+msgid "Keyboard Languages"
+msgstr "Ngôn ngữ bàn phím"
+
+msgid "Keyboard navigation"
+msgstr "Điều hướng bằng bàn phím"
+
+msgid "Languages"
+msgstr "Ngôn ngữ"
+
+msgid "No languages selected. The default keyboard layout for the system will be used."
+msgstr "Chưa chọn ngôn ngữ nào. Bố cục bàn phím mặc định của hệ thống sẽ được dùng."
+
+msgid "Show popup when holding a key"
+msgstr "Hiện ô bật lên khi giữ một phím"
+
+msgid "Sound"
+msgstr "Âm thanh"
+
+msgid "Test the virtual keyboard…"
+msgstr "Thử bàn phím ảo…"
+
+msgid "Vibration"
+msgstr "Rung"
+
+msgid "Whether to emit a sound on key press"
+msgstr "Có phát âm thanh khi nhấn phím hay không"
+
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "Có dùng các phím mũi tên để điều hướng trên bàn phím hay không"
+
+msgid "Whether to vibrate on key press"
+msgstr "Có rung khi nhấn phím hay không"
+
+msgid "milliseconds"
+msgstr "mili giây"

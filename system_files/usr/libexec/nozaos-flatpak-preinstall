@@ -9,4 +9,11 @@ if ! flatpak remotes --system --columns=name | grep -qx flathub; then
     exit 1
 fi
 
+# Apps come with the PC's language and English. Vietnamese is added for
+# every PC, so that an account switched to Vietnamese in Settings finds
+# LibreOffice and Thunderbird in Vietnamese too; it costs a few megabytes.
+if [[ -z "$(flatpak config --system --get extra-languages 2> /dev/null | grep -v '^\*unset\*$' || true)" ]]; then
+    flatpak config --system --set extra-languages vi
+fi
+
 flatpak preinstall --system --assumeyes --noninteractive

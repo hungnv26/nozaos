@@ -1,0 +1,629 @@
+# plasma-systemmonitor: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 seconds"
+msgstr "%1 giây"
+
+msgid "1 second"
+msgstr "1 giây"
+
+msgctxt "@action"
+msgid "About KDE"
+msgstr "Về KDE"
+
+msgctxt "@action"
+msgid "About System Monitor"
+msgstr "Về Trình quản lý tác vụ"
+
+msgctxt "@action"
+msgid "Add"
+msgstr "Thêm"
+
+msgctxt "@action"
+msgid "Add Chart as Desktop Widget"
+msgstr "Thêm biểu đồ làm phụ kiện bàn làm việc"
+
+msgctxt "@action"
+msgid "Add Column"
+msgstr "Thêm cột"
+
+msgctxt "@action"
+msgid "Add New Page…"
+msgstr "Thêm trang mới…"
+
+msgctxt "@action"
+msgid "Add Row"
+msgstr "Thêm hàng"
+
+msgctxt "@action"
+msgid "Add Section"
+msgstr "Thêm phần"
+
+msgctxt "@action"
+msgid "Add Separator"
+msgstr "Thêm vạch ngăn"
+
+msgctxt "@action"
+msgid "Add Title"
+msgstr "Thêm tiêu đề"
+
+msgctxt "@action"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "@action"
+msgid "Collapse Sidebar"
+msgstr "Thu gọn thanh bên"
+
+msgctxt "@action"
+msgid "Configure Page…"
+msgstr "Cấu hình trang…"
+
+msgctxt "@action"
+msgid "Discard Changes"
+msgstr "Bỏ các thay đổi"
+
+msgctxt "@action"
+msgid "Edit Page"
+msgstr "Sửa trang"
+
+msgctxt "@action"
+msgid "Edit or Remove Pages…"
+msgstr "Sửa hoặc xoá trang…"
+
+msgctxt "@action"
+msgid "Expand Sidebar"
+msgstr "Mở rộng thanh bên"
+
+msgctxt "@action"
+msgid "Export Current Page…"
+msgstr "Xuất khẩu trang hiện tại…"
+
+msgctxt "@action"
+msgid "Get New Display Styles…"
+msgstr "Lấy kiểu hiển thị mới…"
+
+msgctxt "@action"
+msgid "Get New Presets…"
+msgstr "Lấy bộ định sẵn mới…"
+
+msgctxt "@action"
+msgid "Height"
+msgstr "Chiều cao"
+
+msgctxt "@action"
+msgid "Import Page…"
+msgstr "Nhập khẩu trang…"
+
+msgctxt "@action"
+msgid "Load Preset…"
+msgstr "Tải bộ định sẵn…"
+
+msgctxt "@action"
+msgid "Move"
+msgstr "Di chuyển"
+
+msgctxt "@action"
+msgid "Remove"
+msgstr "Xoá"
+
+msgctxt "@action"
+msgid "Remove Background Margins"
+msgstr "Bỏ lề nền"
+
+msgctxt "@action"
+msgid "Report Bug…"
+msgstr "Báo cáo lỗi…"
+
+msgctxt "@action"
+msgid "Save Changes"
+msgstr "Lưu các thay đổi"
+
+msgctxt "@action"
+msgid "Save Settings as Preset"
+msgstr "Lưu thiết lập thành bộ định sẵn"
+
+msgctxt "@action"
+msgid "Show Background"
+msgstr "Hiện nền"
+
+msgctxt "@action"
+msgid "Tools"
+msgstr "Công cụ"
+
+msgctxt "@action:button"
+msgid "Add"
+msgstr "Thêm"
+
+msgctxt "@action:button"
+msgid "Clear All"
+msgstr "Bỏ chọn tất cả"
+
+msgctxt "@action:button"
+msgid "Discard Changes"
+msgstr "Bỏ các thay đổi"
+
+msgctxt "@action:button"
+msgid "Fix…"
+msgstr "Sửa…"
+
+msgctxt "@action:button"
+msgid "Invert"
+msgstr "Đảo lựa chọn"
+
+msgctxt "@action:button"
+msgid "Keep Changes"
+msgstr "Giữ các thay đổi"
+
+msgctxt "@action:button"
+msgid "Load"
+msgstr "Tải"
+
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Lưu"
+
+msgctxt "@action:button"
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgctxt "@action:inmenu"
+msgid "Balanced"
+msgstr "Cân bằng"
+
+msgctxt "@action:inmenu"
+msgid "Get New Pages…"
+msgstr "Lấy trang mới…"
+
+msgctxt "@action:inmenu"
+msgid "Half Page Height"
+msgstr "Nửa chiều cao trang"
+
+msgctxt "@action:inmenu"
+msgid "Kill a Window…"
+msgstr "Buộc đóng một cửa sổ…"
+
+msgctxt "@action:inmenu"
+msgid "Maximum"
+msgstr "Tối đa"
+
+msgctxt "@action:inmenu"
+msgid "Minimum"
+msgstr "Tối thiểu"
+
+msgctxt "@action:inmenu %1 is application name"
+msgid "Launch %1"
+msgstr "Khởi chạy %1"
+
+msgctxt "@info"
+msgid "No columns matched the search"
+msgstr "Không có cột nào khớp với tìm kiếm"
+
+msgctxt "@info:placeholder"
+msgid "New Page"
+msgstr "Trang mới"
+
+msgctxt "@info:placeholder"
+msgid "No Chart"
+msgstr "Không có biểu đồ"
+
+msgctxt "@info:status"
+msgid "Name cannot be empty."
+msgstr "Tên không được để trống."
+
+msgctxt "@info:status %1 is preset name"
+msgid "Loaded preset %1."
+msgstr "Đã tải bộ định sẵn %1."
+
+msgctxt "@info:status %1 is preset name"
+msgid "Saved settings as preset %1."
+msgstr "Đã lưu thiết lập thành bộ định sẵn %1."
+
+msgctxt "@info:tooltip"
+msgid "Do not remove this page"
+msgstr "Không xoá trang này"
+
+msgctxt "@info:tooltip"
+msgid "Do not reset the page"
+msgstr "Không đặt lại trang này"
+
+msgctxt "@info:tooltip"
+msgid "Hide Page"
+msgstr "Ẩn trang"
+
+msgctxt "@info:tooltip"
+msgid "Remove this page"
+msgstr "Xoá trang này"
+
+msgctxt "@info:tooltip"
+msgid "Reset the page to its default state"
+msgstr "Đặt lại trang về trạng thái mặc định"
+
+msgctxt "@info:tooltip"
+msgid "Show Page"
+msgstr "Hiện trang"
+
+msgctxt "@info:tooltip"
+msgid "Try and use the same height across different rows."
+msgstr "Cố gắng dùng cùng một chiều cao cho các hàng khác nhau."
+
+msgctxt "@info:tooltip"
+msgid "Try to use as much height as possible."
+msgstr "Cố gắng dùng chiều cao lớn nhất có thể."
+
+msgctxt "@info:tooltip"
+msgid "Use half the height of the page."
+msgstr "Dùng một nửa chiều cao của trang."
+
+msgctxt "@info:tooltip from ContextualHelpButton"
+msgid "Process can only use the hard disk when no other process has used it very recently."
+msgstr "Tiến trình chỉ được dùng ổ cứng khi gần đây không có tiến trình nào khác dùng nó."
+
+msgctxt "@info:tooltip from ContextualHelpButton"
+msgid "Process gets immediate access to the hard disk whenever needed, regardless of what else is going on."
+msgstr "Tiến trình được truy cập ổ cứng ngay lập tức mỗi khi cần, bất kể có việc gì khác đang diễn ra."
+
+msgctxt "@info:tooltip from ContextualHelpButton"
+msgid "Process is given higher priority to access the hard disk than normal."
+msgstr "Tiến trình được ưu tiên truy cập ổ cứng cao hơn bình thường."
+
+msgctxt "@info:tooltip from ContextualHelpButton"
+msgid "Process is mildly disfavored in scheduling decisions, for CPU-intensive non-interactive processes."
+msgstr "Tiến trình bị kém ưu tiên đôi chút khi lập lịch, dành cho các tiến trình không tương tác dùng nhiều CPU."
+
+msgctxt "@info:tooltip from ContextualHelpButton"
+msgid "Process will run whenever runnable, with no timeslicing."
+msgstr "Tiến trình sẽ chạy mỗi khi có thể chạy, không chia lát thời gian."
+
+msgctxt "@info:tooltip from ContextualHelpButton"
+msgid "Process will run whenever runnable, with timeslicing."
+msgstr "Tiến trình sẽ chạy mỗi khi có thể chạy, có chia lát thời gian."
+
+msgctxt "@info:tooltip from ContextualHelpButton"
+msgid "Process' priority is based on the CPU priority."
+msgstr "Mức ưu tiên của tiến trình dựa trên mức ưu tiên CPU."
+
+msgctxt "@info:tooltip from ContextualHelpButton"
+msgid "The standard time-sharing scheduler for processes without special requirements."
+msgstr "Bộ lập lịch chia sẻ thời gian chuẩn cho các tiến trình không có yêu cầu đặc biệt."
+
+msgctxt "@info:tooltop"
+msgid "Use the minimum amount of height needed to display contents correctly."
+msgstr "Dùng chiều cao tối thiểu cần thiết để hiển thị đúng nội dung."
+
+msgctxt "@item:inlistbox"
+msgid "Disabled Columns"
+msgstr "Các cột bị tắt"
+
+msgctxt "@item:inlistbox"
+msgid "During application startup"
+msgstr "Khi ứng dụng khởi động"
+
+msgctxt "@item:inlistbox"
+msgid "Enabled Columns"
+msgstr "Các cột được bật"
+
+msgctxt "@item:inlistbox"
+msgid "Hidden"
+msgstr "Ẩn"
+
+msgctxt "@item:inlistbox"
+msgid "Large"
+msgstr "Lớn"
+
+msgctxt "@item:inlistbox"
+msgid "Line Chart"
+msgstr "Biểu đồ đường"
+
+msgctxt "@item:inlistbox"
+msgid "Line Chart (Scaled to 100%)"
+msgstr "Biểu đồ đường (co giãn về 100%)"
+
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "Không"
+
+msgctxt "@item:inlistbox"
+msgid "Small"
+msgstr "Nhỏ"
+
+msgctxt "@item:inlistbox"
+msgid "Text Only"
+msgstr "Chỉ văn bản"
+
+msgctxt "@item:inlistbox"
+msgid "Text Only (Scaled to 100%)"
+msgstr "Chỉ văn bản (co giãn về 100%)"
+
+msgctxt "@item:inlistbox"
+msgid "When needed"
+msgstr "Khi cần"
+
+msgctxt "@item:intable"
+msgid "The page will be removed"
+msgstr "Trang sẽ bị xoá"
+
+msgctxt "@item:intable"
+msgid "The page will be reset to its default state"
+msgstr "Trang sẽ được đặt lại về trạng thái mặc định"
+
+msgctxt "@label"
+msgid "Allow to run on:"
+msgstr "Cho phép chạy trên:"
+
+msgctxt "@label"
+msgid "Minimum time between updates:"
+msgstr "Thời gian tối thiểu giữa các lần cập nhật:"
+
+msgctxt "@label:listbox"
+msgid "Load this page:"
+msgstr "Tải trang này:"
+
+msgctxt "@label:listbox"
+msgid "Page Margins:"
+msgstr "Lề trang:"
+
+msgctxt "@label:listbox"
+msgid "Start with:"
+msgstr "Bắt đầu với:"
+
+msgctxt "@label:listbox"
+msgid "Use Actions From:"
+msgstr "Dùng hành động từ:"
+
+msgctxt "@label:textbox"
+msgid "Display Style"
+msgstr "Kiểu hiển thị"
+
+msgctxt "@label:textbox"
+msgid "Icon:"
+msgstr "Biểu tượng:"
+
+msgctxt "@label:textbox"
+msgid "Name:"
+msgstr "Tên:"
+
+msgctxt "@label:textbox"
+msgid "Title"
+msgstr "Tiêu đề"
+
+msgctxt "@menu"
+msgid "File"
+msgstr "Tệp"
+
+msgctxt "@menu"
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgctxt "@menu"
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgctxt "@menu"
+msgid "View"
+msgstr "Xem"
+
+msgctxt "@menu-action"
+msgid "About System Monitor"
+msgstr "Về Trình quản lý tác vụ"
+
+msgctxt "@menu-action"
+msgid "Add New Page…"
+msgstr "Thêm trang mới…"
+
+msgctxt "@menu-action"
+msgid "Collapse Sidebar"
+msgstr "Thu gọn thanh bên"
+
+msgctxt "@menu-action"
+msgid "Edit or Remove Pages…"
+msgstr "Sửa hoặc xoá trang…"
+
+msgctxt "@menu-action"
+msgid "Expand Sidebar"
+msgstr "Mở rộng thanh bên"
+
+msgctxt "@menu-action"
+msgid "Export Current Page…"
+msgstr "Xuất khẩu trang hiện tại…"
+
+msgctxt "@menu-action"
+msgid "Get New Pages…"
+msgstr "Lấy trang mới…"
+
+msgctxt "@menu-action"
+msgid "Import Page…"
+msgstr "Nhập khẩu trang…"
+
+msgctxt "@menu-action"
+msgid "Quit"
+msgstr "Thoát"
+
+msgctxt "@menu-action"
+msgid "Report Bug…"
+msgstr "Báo cáo lỗi…"
+
+msgctxt "@option:check"
+msgid "Do not ask again"
+msgstr "Không hỏi lại"
+
+msgctxt "@option:check"
+msgid "Show Title"
+msgstr "Hiện tiêu đề"
+
+msgctxt "@option:check CPU core number"
+msgid "CPU %1"
+msgstr "CPU %1"
+
+msgctxt "@option:radio for I/O scheduler mode"
+msgid "Best Effort"
+msgstr "Cố gắng tối đa"
+
+msgctxt "@option:radio for I/O scheduler mode"
+msgid "Idle"
+msgstr "Nhàn rỗi"
+
+msgctxt "@option:radio for I/O scheduler mode"
+msgid "Normal"
+msgstr "Thường"
+
+msgctxt "@option:radio for I/O scheduler mode"
+msgid "Real Time"
+msgstr "Thời gian thực"
+
+msgctxt "@option:radio for process scheduler mode"
+msgid "Batch"
+msgstr "Theo lô"
+
+msgctxt "@option:radio for process scheduler mode"
+msgid "FIFO"
+msgstr "FIFO"
+
+msgctxt "@option:radio for process scheduler mode"
+msgid "Normal"
+msgstr "Thường"
+
+msgctxt "@option:radio for process scheduler mode"
+msgid "Round robin"
+msgstr "Xoay vòng"
+
+msgctxt "@title"
+msgid "Replace Missing Sensors"
+msgstr "Thay cảm biến bị thiếu"
+
+msgctxt "@title:group"
+msgid "CPU Scheduler"
+msgstr "Bộ lập lịch CPU"
+
+msgctxt "@title:group"
+msgid "I/O Scheduler"
+msgstr "Bộ lập lịch I/O"
+
+msgctxt "@title:window"
+msgid "Import Page"
+msgstr "Nhập khẩu trang"
+
+msgctxt "@title:window"
+msgid "Load Preset"
+msgstr "Tải bộ định sẵn"
+
+msgctxt "@title:window"
+msgid "Set Affinity"
+msgstr "Chọn CPU được dùng"
+
+msgctxt "@title:window"
+msgid "Set Priority"
+msgstr "Đặt mức ưu tiên"
+
+msgctxt "@title:window %1 is face name"
+msgid "Configure %1"
+msgstr "Cấu hình %1"
+
+msgctxt "@title:window %1 is page title"
+msgid "Configure Page \"%1\""
+msgstr "Cấu hình trang \"%1\""
+
+msgctxt "@title:window %1 is the name of the page that is being exported"
+msgid "Export %1"
+msgstr "Xuất khẩu %1"
+
+msgctxt "@window:title"
+msgid "Add New Page"
+msgstr "Thêm trang mới"
+
+msgctxt "@window:title"
+msgid "Configure Columns"
+msgstr "Cấu hình cột"
+
+msgctxt "@window:title"
+msgid "Edit Pages"
+msgstr "Sửa trang"
+
+msgid "A new version of this page was installed, but you made changes to this page. The changes have been copied to %1 (Old Version)."
+msgstr "Một phiên bản mới của trang này đã được cài đặt, nhưng bạn đã thay đổi trang này. Các thay đổi đã được chép sang %1 (phiên bản cũ)."
+
+msgid "A new version of this page was installed, but you made changes to this page. Would you like to keep your changes or discard your changes and use the new version of the page?"
+msgstr "Một phiên bản mới của trang này đã được cài đặt, nhưng bạn đã thay đổi trang này. Bạn muốn giữ các thay đổi của mình hay bỏ chúng và dùng phiên bản mới của trang?"
+
+msgid "An application for monitoring system resources"
+msgstr "Ứng dụng theo dõi tài nguyên hệ thống"
+
+msgid "Arjen Hiemstra"
+msgstr "Arjen Hiemstra"
+
+msgid "David Edmundson"
+msgstr "David Edmundson"
+
+msgid "David Redondo"
+msgstr "David Redondo"
+
+msgid "Design"
+msgstr "Thiết kế"
+
+msgid "Design and Quality Assurance"
+msgstr "Thiết kế và đảm bảo chất lượng"
+
+msgid "Development"
+msgstr "Phát triển"
+
+msgctxt "Higher I/O priority"
+msgid "High priority"
+msgstr "Ưu tiên cao"
+
+msgctxt "Higher process priority"
+msgid "High priority"
+msgstr "Ưu tiên cao"
+
+msgid "Last Visited Page"
+msgstr "Trang xem gần nhất"
+
+msgctxt "Lower I/O priority"
+msgid "Low priority"
+msgstr "Ưu tiên thấp"
+
+msgctxt "Lower process priority"
+msgid "Low priority"
+msgstr "Ưu tiên thấp"
+
+msgid "Marco Martin"
+msgstr "Marco Martin"
+
+msgctxt "Name filter in file dialog"
+msgid "System Monitor page (*.page)"
+msgstr "Trang của Trình quản lý tác vụ (*.page)"
+
+msgid "Nate Graham"
+msgstr "Nate Graham"
+
+msgid "New Title"
+msgstr "Tiêu đề mới"
+
+msgid "No Limit"
+msgstr "Không giới hạn"
+
+msgid "Noah Davis"
+msgstr "Noah Davis"
+
+msgid "System Monitor"
+msgstr "Trình quản lý tác vụ"
+
+msgid "System Monitor has fallen back to software rendering because hardware acceleration is not available, and visual glitches may appear. Please check your graphics drivers."
+msgstr "Trình quản lý tác vụ đã chuyển sang kết xuất bằng phần mềm vì không có tăng tốc phần cứng, nên có thể xuất hiện lỗi hiển thị. Hãy kiểm tra trình điều khiển đồ hoạ của bạn."
+
+msgid "This page is missing some sensors and will not display correctly."
+msgstr "Trang này thiếu một số cảm biến và sẽ không hiển thị đúng."
+
+msgid "Uri Herrera"
+msgstr "Uri Herrera"
+
+msgid "© 2025 Plasma Development Team"
+msgstr "© 2025 Nhóm phát triển Plasma"

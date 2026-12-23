@@ -1,0 +1,41 @@
+# kdbusaddons6_qt: text of this KDE library, which has no vi translation of its own.
+# msgctxt is the Qt context (the class or QML file the text belongs to). Built into a
+# .qm file by build_files/translations.py; texts not listed here stay in English.
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "main"
+msgid "Application %1 could not be found using service %2 and path %3."
+msgstr "Không tìm thấy ứng dụng %1 bằng dịch vụ %2 và đường dẫn %3."
+
+msgctxt "main"
+msgid "Full service name, overrides application name provided"
+msgstr "Tên dịch vụ đầy đủ, thay cho tên ứng dụng đã cho"
+
+msgctxt "main"
+msgid "Path in the D-Bus interface to use"
+msgstr "Đường dẫn trong giao diện D-Bus cần dùng"
+
+msgctxt "main"
+msgid "Quit a D-Bus enabled application easily"
+msgstr "Thoát một ứng dụng có hỗ trợ D-Bus một cách dễ dàng"
+
+msgctxt "main"
+msgid ""
+"Quitting application %1 failed. Error reported was:\n"
+"\n"
+"     %2 : %3"
+msgstr ""
+"Không thoát được ứng dụng %1. Lỗi được báo là:\n"
+"\n"
+"     %2 : %3"
+
+msgctxt "main"
+msgid "The name of the application to quit"
+msgstr "Tên của ứng dụng cần thoát"

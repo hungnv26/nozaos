@@ -1,0 +1,871 @@
+# kwin: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 cannot mirror itself"
+msgstr "%1 không thể tự phản chiếu chính nó"
+
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 giây"
+
+msgid "&Details"
+msgstr "Chi tiết"
+
+msgid "&Hide from Screenshots and Screen Recordings"
+msgstr "Ẩn khỏi ảnh chụp và bản ghi màn hình"
+
+msgid "&Move factor:"
+msgstr "Hệ số di chuyển:"
+
+msgid "- Output dimmed"
+msgstr "- Đầu ra bị làm tối"
+
+msgid "- Output disabled"
+msgstr "- Đầu ra bị tắt"
+
+msgctxt "@action"
+msgid "Center Pointer in Focused Window"
+msgstr "Đưa con trỏ vào giữa cửa sổ đang được nhắm"
+
+msgctxt "@action"
+msgid "Center Pointer in Screen"
+msgstr "Đưa con trỏ vào giữa màn hình"
+
+msgctxt "@action Grid View and Overview are the name of KWin effects"
+msgid "Cycle through Grid View and Overview"
+msgstr "Xoay vòng qua Khung xem lưới và Tổng quan"
+
+msgctxt "@action Grid View and Overview are the name of KWin effects"
+msgid "Cycle through Overview and Grid View"
+msgstr "Xoay vòng qua Tổng quan và Khung xem lưới"
+
+msgctxt "@action Grid View is the name of a KWin effect"
+msgid "Toggle Grid View"
+msgstr "Bật/tắt Khung xem lưới"
+
+msgctxt "@action Grid view is the name of a Kwin effect"
+msgid "Toggle Grid View"
+msgstr "Bật/tắt Khung xem lưới"
+
+msgctxt "@action Overview and Grid View are the name of KWin effects"
+msgid "Cycle through Overview and Grid View"
+msgstr "Xoay vòng qua Tổng quan và Khung xem lưới"
+
+msgctxt "@action Overview is the name of a KWin effect"
+msgid "Toggle Overview"
+msgstr "Bật/tắt Tổng quan"
+
+msgctxt "@action Overview is the name of a Kwin effect"
+msgid "Toggle Overview"
+msgstr "Bật/tắt Tổng quan"
+
+msgctxt "@action shortcut"
+msgid "Disable Active Input Capture"
+msgstr "Tắt việc bắt đầu vào đang hoạt động"
+
+msgctxt "@action::button"
+msgid "Log Out Anyway"
+msgstr "Vẫn đăng xuất"
+
+msgctxt "@action:button"
+msgid "Add Virtual Desktop"
+msgstr "Thêm bàn làm việc ảo"
+
+msgctxt "@action:button"
+msgid "Cancel Logout"
+msgstr "Huỷ đăng xuất"
+
+msgctxt "@action:button"
+msgid "Configure Virtual Desktops…"
+msgstr "Cấu hình bàn làm việc ảo…"
+
+msgctxt "@action:button"
+msgid "Pick Window…"
+msgstr "Chọn cửa sổ…"
+
+msgctxt "@action:button"
+msgid "Restore Border"
+msgstr "Khôi phục viền"
+
+msgctxt "@action:button Allow control of input devices"
+msgid "Allow"
+msgstr "Cho phép"
+
+msgctxt "@action:button Deny control of input devices"
+msgid "Deny"
+msgstr "Từ chối"
+
+msgctxt "@action:button Terminate app"
+msgid "&Terminate %1"
+msgstr "Chấm dứt %1"
+
+msgctxt "@action:button Un-fullscreen"
+msgid "Undo Fullscreen"
+msgstr "Thoát toàn màn hình"
+
+msgctxt "@action:button Wait for frozen app to maybe respond again"
+msgid "&Wait Longer"
+msgstr "Chờ thêm"
+
+msgctxt "@action:button load an effect"
+msgid "Load"
+msgstr "Nạp"
+
+msgctxt "@action:button unload an effect"
+msgid "Unload"
+msgstr "Bỏ nạp"
+
+msgctxt "@info"
+msgid "<application>%1</application> is asking to control input devices"
+msgstr "<application>%1</application> đang xin điều khiển các thiết bị đầu vào"
+
+msgctxt "@info"
+msgid "<para><application>%1</application> is not responding. Do you want to terminate this application?</para><para><emphasis strong='true'>Terminating this application will close all of its windows. Any unsaved data will be lost.</emphasis></para>"
+msgstr "<para><application>%1</application> không phản hồi. Bạn có muốn chấm dứt ứng dụng này không?</para><para><emphasis strong='true'>Chấm dứt ứng dụng này sẽ đóng tất cả cửa sổ của nó. Mọi dữ liệu chưa lưu sẽ bị mất.</emphasis></para>"
+
+msgctxt "@info"
+msgid "Host name: %1"
+msgstr "Tên máy: %1"
+
+msgctxt "@info"
+msgid "Process ID: %1"
+msgstr "Mã tiến trình: %1"
+
+msgctxt "@info \"window title\" of application name is not responding."
+msgid "<para>\"%1\" of <application>%2</application> is not responding. Do you want to terminate this application?</para><para><emphasis strong='true'>Terminating this application will close all of its windows. Any unsaved data will be lost.</emphasis></para>"
+msgstr "<para>\"%1\" của <application>%2</application> không phản hồi. Bạn có muốn chấm dứt ứng dụng này không?</para><para><emphasis strong='true'>Chấm dứt ứng dụng này sẽ đóng tất cả cửa sổ của nó. Mọi dữ liệu chưa lưu sẽ bị mất.</emphasis></para>"
+
+msgctxt "@info: status"
+msgid "Graphics card “%1” (%2) was reset"
+msgstr "Bo mạch đồ hoạ “%1” (%2) đã được đặt lại"
+
+msgctxt "@info: status"
+msgid "Graphics card “%1” was reset"
+msgstr "Bo mạch đồ hoạ “%1” đã được đặt lại"
+
+msgctxt "@info:placeholder"
+msgid "No matching windows"
+msgstr "Không có cửa sổ nào khớp"
+
+msgctxt "@info:placeholder"
+msgid "No other Virtual Desktops to show"
+msgstr "Không có bàn làm việc ảo nào khác để hiện"
+
+msgctxt "@info:placeholder no entries in the task switcher"
+msgid "No open windows"
+msgstr "Không có cửa sổ nào đang mở"
+
+msgctxt "@info:tooltip"
+msgid "Identities of legacy X11 apps cannot be verified. Any app claiming to be <application>%1</application> will be able to control input devices. You can revoke this permission later on <application>System Settings</application>’ “Legacy X11 App Support” page."
+msgstr "Không thể xác minh danh tính của các ứng dụng X11 đời cũ. Bất kì ứng dụng nào tự nhận là <application>%1</application> đều sẽ điều khiển được các thiết bị đầu vào. Sau này bạn có thể thu hồi quyền này ở trang “Hỗ trợ ứng dụng X11 đời cũ” của <application>Thiết lập hệ thống</application>."
+
+msgctxt "@info:tooltip as in: 'close this window'"
+msgid "Close window"
+msgstr "Đóng cửa sổ"
+
+msgctxt "@item:inmenu never hide cursor on inactivity"
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgctxt "@label"
+msgid "Built-in Screen"
+msgstr "Màn hình tích hợp"
+
+msgctxt "@label"
+msgid "Current FPS"
+msgstr "FPS hiện tại"
+
+msgctxt "@label"
+msgid "Effects"
+msgstr "Hiệu ứng"
+
+msgctxt "@label"
+msgid "Paint Duration"
+msgstr "Thời lượng vẽ"
+
+msgctxt "@option:check, %1 is the application name. This option always allow apps claiming to be a given application name to control input devices"
+msgid "Always allow apps claiming to be %1"
+msgstr "Luôn cho phép các ứng dụng tự nhận là %1"
+
+msgctxt "@title:window"
+msgid "Not Responding"
+msgstr "Không phản hồi"
+
+msgctxt "@title:window"
+msgid "Remote Control"
+msgstr "Điều khiển từ xa"
+
+msgctxt "A hold gesture ended"
+msgid "Hold end"
+msgstr "Kết thúc giữ"
+
+msgctxt "A hold gesture got cancelled"
+msgid "Hold cancelled"
+msgstr "Đã huỷ giữ"
+
+msgctxt "A hold gesture is started"
+msgid "Hold start"
+msgstr "Bắt đầu giữ"
+
+msgid "AdaptiveSync"
+msgstr "AdaptiveSync"
+
+msgid "AdaptiveSync rule type"
+msgstr "Kiểu luật AdaptiveSync"
+
+msgid "Add Virtual Desktop"
+msgstr "Thêm bàn làm việc ảo"
+
+msgid "All"
+msgstr "Tất cả"
+
+msgid "Allow Tearing"
+msgstr "Cho phép xé hình"
+
+msgid "Alt"
+msgstr "Alt"
+
+msgid "Arrow draw modifier keys:"
+msgstr "Phím bổ trợ để vẽ mũi tên:"
+
+msgid "Built-in Screen"
+msgstr "Màn hình tích hợp"
+
+msgid "By window group"
+msgstr "Theo nhóm cửa sổ"
+
+msgid "Cannot add a custom mode with a refresh rate of zero Hz"
+msgstr "Không thể thêm một chế độ tự chọn có tần số làm tươi bằng không Hz"
+
+msgid "Cannot add a custom mode with an empty size"
+msgstr "Không thể thêm một chế độ tự chọn có kích thước trống"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Color profile is missing TRC tags"
+msgstr "Hồ sơ màu thiếu các thẻ TRC"
+
+msgid "Configure S&pecial Application Settings…"
+msgstr "Cấu hình thiết lập ứng dụng đặc biệt…"
+
+msgid "Configure Special &Window Settings…"
+msgstr "Cấu hình thiết lập cửa sổ đặc biệt…"
+
+msgid "Could not find output"
+msgstr "Không tìm thấy đầu ra"
+
+msgid "Could not find window id %1"
+msgstr "Không tìm thấy mã cửa sổ %1"
+
+msgid "Couldn't invert tone curves of ICC profile \"%1\""
+msgstr "Không đảo được các đường cong tông màu của hồ sơ ICC \"%1\""
+
+msgid ""
+"Create screen shot with left click or enter.\n"
+"Escape or right click to cancel."
+msgstr ""
+"Tạo ảnh chụp màn hình bằng cách bấm chuột trái hoặc Enter.\n"
+"Bấm Escape hoặc chuột phải để huỷ."
+
+msgid "Custom Quick Tile Window to the Bottom"
+msgstr "Lát nhanh tự chọn cửa sổ xuống dưới"
+
+msgid "Custom Quick Tile Window to the Left"
+msgstr "Lát nhanh tự chọn cửa sổ sang trái"
+
+msgid "Custom Quick Tile Window to the Right"
+msgstr "Lát nhanh tự chọn cửa sổ sang phải"
+
+msgid "Custom Quick Tile Window to the Top"
+msgstr "Lát nhanh tự chọn cửa sổ lên trên"
+
+msgid "Debug Console"
+msgstr "Bảng điều khiển gỡ lỗi"
+
+msgid "Decoration policy"
+msgstr "Chính sách trang trí"
+
+msgid "Decoration policy rule type"
+msgstr "Kiểu luật chính sách trang trí"
+
+msgid "Default Button"
+msgstr "Nút mặc định"
+
+msgid "Delay Time"
+msgstr "Thời gian trễ"
+
+msgid "Delete Virtual Desktop"
+msgstr "Xoá bàn làm việc ảo"
+
+msgid "Delta"
+msgstr "Delta"
+
+msgid "Desktop"
+msgstr "Bàn làm việc"
+
+msgid "Dialogs:"
+msgstr "Hộp thoại:"
+
+msgid "Disabling all outputs through configuration changes is not allowed"
+msgstr "Không được phép tắt tất cả đầu ra bằng cách thay đổi cấu hình"
+
+msgctxt "Display label: manufacturer + model name"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgctxt "Display label: manufacturer + model name + connector name"
+msgid "%1 %2 %3"
+msgstr "%1 %2 %3"
+
+msgctxt "Display label: manufacturer + model name + serial number"
+msgid "%1 %2 %3"
+msgstr "%1 %2 %3"
+
+msgid "Distance"
+msgstr "Khoảng cách"
+
+msgid "Do not show again"
+msgstr "Đừng hiện lại"
+
+msgid "Down"
+msgstr "Xuống"
+
+msgid "Draw with the mouse by holding modifier keys and moving the mouse"
+msgstr "Vẽ bằng chuột bằng cách giữ các phím bổ trợ và di chuyển chuột"
+
+msgid "Duration:"
+msgstr "Thời lượng:"
+
+msgid "Dwell Color"
+msgstr "Màu khi dừng chờ"
+
+msgid "Dwell Time"
+msgstr "Thời gian dừng chờ"
+
+msgid "Exclude fullscreen windows"
+msgstr "Loại trừ các cửa sổ toàn màn hình"
+
+msgid "Failed to connect PipeWire context"
+msgstr "Không kết nối được ngữ cảnh PipeWire"
+
+msgid "Failed to create PipeWire context"
+msgstr "Không tạo được ngữ cảnh PipeWire"
+
+msgid "Failed to create PipeWire stream"
+msgstr "Không tạo được luồng PipeWire"
+
+msgid "Failed to open ICC profile \"%1\""
+msgstr "Không mở được hồ sơ ICC \"%1\""
+
+msgid "Failed to start main PipeWire loop"
+msgstr "Không khởi động được vòng lặp chính của PipeWire"
+
+msgid "Filter windows…"
+msgstr "Lọc cửa sổ…"
+
+msgid "Free draw modifier keys:"
+msgstr "Phím bổ trợ để vẽ tự do:"
+
+msgid "Fullscreen windows"
+msgstr "Cửa sổ toàn màn hình"
+
+msgid "Group"
+msgstr "Nhóm"
+
+msgid "Has parent window"
+msgstr "Có cửa sổ mẹ"
+
+msgid "Has parent window match type"
+msgstr "Kiểu khớp có cửa sổ mẹ"
+
+msgid "Hide from screenshots and screen recordings"
+msgstr "Ẩn khỏi ảnh chụp và bản ghi màn hình"
+
+msgid "Hide from screenshots and screen recordings rule type"
+msgstr "Kiểu luật ẩn khỏi ảnh chụp và bản ghi màn hình"
+
+msgid "Hide pointer on inactivity:"
+msgstr "Ẩn con trỏ khi không hoạt động:"
+
+msgid "Hide pointer on typing"
+msgstr "Ẩn con trỏ khi gõ phím"
+
+msgid "Horizontal:"
+msgstr "Ngang:"
+
+msgid "ICC profile \"%1\" doesn't exist"
+msgstr "Hồ sơ ICC \"%1\" không tồn tại"
+
+msgid "ICC profile \"%1\" has unsupported connection space, only XYZ is supported"
+msgstr "Hồ sơ ICC \"%1\" có không gian kết nối không được hỗ trợ, chỉ hỗ trợ XYZ"
+
+msgid "ICC profile \"%1\" is broken, couldn't calculate its primaries"
+msgstr "Hồ sơ ICC \"%1\" bị hỏng, không tính được các màu cơ bản của nó"
+
+msgid "ICC profile \"%1\" is broken, input/output color space isn't RGB"
+msgstr "Hồ sơ ICC \"%1\" bị hỏng, không gian màu đầu vào/đầu ra không phải RGB"
+
+msgid "ICC profile \"%1\" is broken, inverting chromatic adaptation matrix failed"
+msgstr "Hồ sơ ICC \"%1\" bị hỏng, đảo ma trận thích ứng màu thất bại"
+
+msgid "ICC profile \"%1\" is broken, it has no primaries"
+msgstr "Hồ sơ ICC \"%1\" bị hỏng, nó không có màu cơ bản"
+
+msgid "ICC profile \"%1\" is broken, it has no whitepoint"
+msgstr "Hồ sơ ICC \"%1\" bị hỏng, nó không có điểm trắng"
+
+msgid "ICC profile \"%1\" is broken, its primaries are invalid"
+msgstr "Hồ sơ ICC \"%1\" bị hỏng, các màu cơ bản của nó không hợp lệ"
+
+msgid "ICC profile \"%1\" is broken, its whitepoint is invalid"
+msgstr "Hồ sơ ICC \"%1\" bị hỏng, điểm trắng của nó không hợp lệ"
+
+msgid "ICC profile \"%1\" is broken, parsing chromatic adaptation matrix failed"
+msgstr "Hồ sơ ICC \"%1\" bị hỏng, phân tích ma trận thích ứng màu thất bại"
+
+msgid "ICC profile \"%1\" is not usable for displays"
+msgstr "Hồ sơ ICC \"%1\" không dùng được cho màn hình"
+
+msgid "ICC profile \"%1\" with only BToD tags isn't supported"
+msgstr "Không hỗ trợ hồ sơ ICC \"%1\" chỉ có các thẻ BToD"
+
+msgid "Ignore &minimized windows"
+msgstr "Bỏ qua các cửa sổ đã thu nhỏ"
+
+msgid "Ignore minimized windows:"
+msgstr "Bỏ qua các cửa sổ đã thu nhỏ:"
+
+msgid "In"
+msgstr "Vào"
+
+msgid "Inactive windows:"
+msgstr "Cửa sổ không hoạt động:"
+
+msgctxt "Introductory text shown in the support information."
+msgid ""
+"KWin Support Information:\n"
+"The following information should be used when requesting support on e.g. https://discuss.kde.org.\n"
+"It provides information about the currently running instance, which options are used,\n"
+"what OpenGL driver and which effects are running.\n"
+"Please post the information provided underneath this introductory text to a paste bin service\n"
+"like https://paste.kde.org instead of pasting into support threads.\n"
+msgstr ""
+"Thông tin hỗ trợ KWin:\n"
+"Nên dùng thông tin sau đây khi yêu cầu hỗ trợ, ví dụ ở https://discuss.kde.org.\n"
+"Nó cho biết về thực thể đang chạy, các lựa chọn đang được dùng,\n"
+"trình điều khiển OpenGL nào và những hiệu ứng nào đang chạy.\n"
+"Hãy đăng thông tin nằm dưới đoạn giới thiệu này lên một dịch vụ dán văn bản\n"
+"như https://paste.kde.org thay vì dán thẳng vào các chủ đề hỗ trợ.\n"
+
+msgid "Invalid region"
+msgstr "Vùng không hợp lệ"
+
+msgid "Is Mode Switch"
+msgstr "Là nút chuyển chế độ"
+
+msgid "KDE Wayland Compositor"
+msgstr "Trình kết hợp Wayland của KDE"
+
+msgid "Keep above windows"
+msgstr "Giữ trên các cửa sổ"
+
+msgid "Keyboard shortcut:"
+msgstr "Phím tắt:"
+
+msgid "Layer"
+msgstr "Tầng"
+
+msgid "Layer rule type"
+msgstr "Kiểu luật tầng"
+
+msgid "Left"
+msgstr "Trái"
+
+msgid "Left Mouse Button Color:"
+msgstr "Màu cho nút chuột trái:"
+
+msgctxt "Left mouse button"
+msgid "Left"
+msgstr "Trái"
+
+msgid "Light"
+msgstr "Nhẹ"
+
+msgid "Load Layout…"
+msgstr "Nạp bố cục…"
+
+msgid "Lock Button"
+msgstr "Khoá nút"
+
+msgid "Meta"
+msgstr "Meta"
+
+msgid "Middle Mouse Button Color:"
+msgstr "Màu cho nút chuột giữa:"
+
+msgctxt "Middle mouse button"
+msgid "Middle"
+msgstr "Giữa"
+
+msgid "Mode"
+msgstr "Chế độ"
+
+msgid "Modifier keys:"
+msgstr "Phím bổ trợ:"
+
+msgid "More displays are enabled than are supported by the graphics card."
+msgstr "Số màn hình được bật nhiều hơn số mà bo mạch đồ hoạ hỗ trợ."
+
+msgid "Motion Threshold"
+msgstr "Ngưỡng chuyển động"
+
+msgid "Move Zoomed Area to Left"
+msgstr "Di chuyển vùng được thu phóng sang trái"
+
+msgid "Move Zoomed Area to Right"
+msgstr "Di chuyển vùng được thu phóng sang phải"
+
+msgid "Moving windows:"
+msgstr "Cửa sổ đang di chuyển:"
+
+msgid "Name of the xwayland init display that has been pre-set up"
+msgstr "Tên của bộ hiển thị khởi tạo xwayland đã được thiết lập sẵn"
+
+msgctxt "Night Light was reenabled from temporary suspension"
+msgid "Night Light Resumed"
+msgstr "Ánh sáng đêm đã bật lại"
+
+msgctxt "Night Light was temporarily disabled"
+msgid "Night Light Suspended"
+msgstr "Ánh sáng đêm đã tạm ngưng"
+
+msgid "No Windows"
+msgstr "Không có cửa sổ nào"
+
+msgctxt "Number of fingers in this hold gesture"
+msgid "Finger count"
+msgstr "Số ngón tay"
+
+msgid "One of the relevant outputs is no longer available"
+msgstr "Một trong các đầu ra liên quan không còn nữa"
+
+msgid "Organize windows in the Grid View:"
+msgstr "Sắp xếp các cửa sổ trong Khung xem lưới:"
+
+msgid "Out"
+msgstr "Ra"
+
+msgid "Position of enabled output %1 is negative (%2, %3)"
+msgstr "Vị trí của đầu ra được bật %1 là số âm (%2, %3)"
+
+msgid "Position of output %1 is way too large (%2, %3)"
+msgstr "Vị trí của đầu ra %1 quá lớn (%2, %3)"
+
+msgid "Position of output %1 is way too negative (%2, %3)"
+msgstr "Vị trí của đầu ra %1 âm quá nhiều (%2, %3)"
+
+msgid "Press right control key to grab input"
+msgstr "Bấm phím Ctrl phải để bắt đầu vào"
+
+msgid "Press right control key to grab pointer"
+msgstr "Bấm phím Ctrl phải để bắt con trỏ"
+
+msgid "Press right control to ungrab input"
+msgstr "Bấm phím Ctrl phải để nhả đầu vào"
+
+msgid "Press right control to ungrab pointer"
+msgstr "Bấm phím Ctrl phải để nhả con trỏ"
+
+msgid "Proximity"
+msgstr "Độ gần"
+
+msgid "Restore Window"
+msgstr "Phục hồi cửa sổ"
+
+msgid "Right"
+msgstr "Phải"
+
+msgid "Right Mouse Button Color:"
+msgstr "Màu cho nút chuột phải:"
+
+msgctxt "Right mouse button"
+msgid "Right"
+msgstr "Phải"
+
+msgid "Ring Count:"
+msgstr "Số vòng:"
+
+msgid "Rotation angle:"
+msgstr "Góc xoay:"
+
+msgid "Rotation edge:"
+msgstr "Cạnh xoay:"
+
+msgid "Saturation:"
+msgstr "Độ bão hoà:"
+
+msgid "Search results include filtered windows:"
+msgstr "Kết quả tìm kiếm gồm cả các cửa sổ bị lọc:"
+
+msgid ""
+"Select a position for color picking with left click or enter.\n"
+"Escape or right click to cancel."
+msgstr ""
+"Chọn một vị trí để lấy màu bằng cách bấm chuột trái hoặc Enter.\n"
+"Bấm Escape hoặc chuột phải để huỷ."
+
+msgid ""
+"Select window to screen shot with left click or enter.\n"
+"Escape or right click to cancel."
+msgstr ""
+"Chọn cửa sổ cần chụp bằng cách bấm chuột trái hoặc Enter.\n"
+"Bấm Escape hoặc chuột phải để huỷ."
+
+msgid "Set Window Short&cut…"
+msgstr "Đặt phím tắt cho cửa sổ…"
+
+msgid "Setting custom modes with too old kde-output-management-v2 protocol versions is unsupported"
+msgstr "Không hỗ trợ đặt chế độ tự chọn với các phiên bản giao thức kde-output-management-v2 quá cũ"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Show Text:"
+msgstr "Hiện văn bản:"
+
+msgid "Slider Position"
+msgstr "Vị trí thanh trượt"
+
+msgctxt "Special entry in alt+tab list for temporarily hiding all windows"
+msgid "Peek at Desktop"
+msgstr "Ngó qua bàn làm việc"
+
+msgid "Split Left/Right"
+msgstr "Chia trái/phải"
+
+msgid "Split Top/Bottom"
+msgstr "Chia trên/dưới"
+
+msgid "Tablet Pad Dial"
+msgstr "Núm xoay trên pad máy tính bảng"
+
+msgid "Tablet Tool Axis"
+msgstr "Trục công cụ máy tính bảng"
+
+msgid "Tablet Tool Proximity"
+msgstr "Độ gần công cụ máy tính bảng"
+
+msgid "Tablet Tool Tip"
+msgstr "Đầu công cụ máy tính bảng"
+
+msgid "Tearing rule type"
+msgstr "Kiểu luật xé hình"
+
+msgctxt "Temporarily disable/reenable Night Light"
+msgid "Suspend/Resume Night Light"
+msgstr "Tạm ngưng/Tiếp tục Ánh sáng đêm"
+
+msgid "Terminating %1…"
+msgstr "Đang chấm dứt %1…"
+
+msgid "The Alt key has been locked and is now active for all of the following keypresses."
+msgstr "Phím Alt đã được khoá và giờ có tác dụng với tất cả các lần bấm phím tiếp theo."
+
+msgid "The Alt key is now active."
+msgstr "Phím Alt giờ đang hoạt động."
+
+msgid "The Alt key is now inactive."
+msgstr "Phím Alt giờ không hoạt động."
+
+msgid "The AltGr key has been locked and is now active for all of the following keypresses."
+msgstr "Phím AltGr đã được khoá và giờ có tác dụng với tất cả các lần bấm phím tiếp theo."
+
+msgid "The Caps Lock key has been activated"
+msgstr "Phím Caps Lock đã được kích hoạt"
+
+msgid "The Caps Lock key is now inactive"
+msgstr "Phím Caps Lock giờ không hoạt động"
+
+msgid "The Control key has been locked and is now active for all of the following keypresses."
+msgstr "Phím Control đã được khoá và giờ có tác dụng với tất cả các lần bấm phím tiếp theo."
+
+msgid "The Control key is now active."
+msgstr "Phím Control giờ đang hoạt động."
+
+msgid "The Control key is now inactive."
+msgstr "Phím Control giờ không hoạt động."
+
+msgid "The Meta key has been locked and is now active for all of the following keypresses."
+msgstr "Phím Meta đã được khoá và giờ có tác dụng với tất cả các lần bấm phím tiếp theo."
+
+msgid "The Meta key is now active."
+msgstr "Phím Meta giờ đang hoạt động."
+
+msgid "The Meta key is now inactive."
+msgstr "Phím Meta giờ không hoạt động."
+
+msgid "The Num Lock key has been activated"
+msgstr "Phím Num Lock đã được kích hoạt"
+
+msgid "The Num Lock key is now inactive"
+msgstr "Phím Num Lock giờ không hoạt động"
+
+msgid "The Scroll Lock key has been activated"
+msgstr "Phím Scroll Lock đã được kích hoạt"
+
+msgid "The Scroll Lock key is now inactive"
+msgstr "Phím Scroll Lock giờ không hoạt động"
+
+msgid "The Shift key has been locked and is now active for all of the following keypresses."
+msgstr "Phím Shift đã được khoá và giờ có tác dụng với tất cả các lần bấm phím tiếp theo."
+
+msgid "The Shift key is now active."
+msgstr "Phím Shift giờ đang hoạt động."
+
+msgid "The Shift key is now inactive."
+msgstr "Phím Shift giờ không hoạt động."
+
+msgctxt "The code reported by the kernel"
+msgid "Keycode"
+msgstr "Mã phím"
+
+msgid "The driver rejected the output configuration: %s"
+msgstr "Trình điều khiển đã từ chối cấu hình đầu ra: %s"
+
+msgid ""
+"The following applications did not close:\n"
+"%1\n"
+"Logging out anyway in 2 minutes."
+msgstr ""
+"Các ứng dụng sau chưa đóng:\n"
+"%1\n"
+"Vẫn sẽ đăng xuất sau 2 phút nữa."
+
+msgid "The message to show (fullscreen, noborder)"
+msgstr "Thông điệp cần hiện (fullscreen, noborder)"
+
+msgctxt "The normalized V120 angle delta of a pointer axis event. V120 is a technical term and shouldn't be changed."
+msgid "Delta (V120)"
+msgstr "Delta (V120)"
+
+msgid "The session is not active"
+msgstr "Phiên không hoạt động"
+
+msgid "This rule is enabled"
+msgstr "Luật này đang bật"
+
+msgid "Tip"
+msgstr "Mẹo"
+
+msgctxt "Title of nested KWin Wayland with Wayland socket identifier as argument"
+msgid "KDE Wayland Compositor %1"
+msgstr "Trình kết hợp Wayland của KDE %1"
+
+msgid "Toggle Mouse Click Animation"
+msgstr "Bật/tắt hiệu ứng động khi bấm chuột"
+
+msgid "Toggle Present Windows (All desktops)"
+msgstr "Ẩn/hiện \"Các cửa sổ hiện thời\" (Tất cả các bàn làm việc)"
+
+msgid "Toggle “Show Compositing” effect"
+msgstr "Bật/tắt hiệu ứng “Hiện kết hợp”"
+
+msgid "Unsupported compositing type"
+msgstr "Kiểu kết hợp không được hỗ trợ"
+
+msgid "Up"
+msgstr "Lên"
+
+msgid "Vertical:"
+msgstr "Dọc:"
+
+msgid "Virtual Desktop limit reached"
+msgstr "Đã đạt giới hạn số bàn làm việc ảo"
+
+msgid "Whether or not to make windowed mode fullscreen"
+msgstr "Có làm cho chế độ cửa sổ hoá chiếm toàn màn hình hay không"
+
+msgid "Window Close Animation"
+msgstr "Hiệu ứng động khi đóng cửa sổ"
+
+msgid "Window Menu"
+msgstr "Trình đơn cửa sổ"
+
+msgid "Window Open Animation"
+msgstr "Hiệu ứng động khi mở cửa sổ"
+
+msgid "Window close scale:"
+msgstr "Tỉ lệ khi đóng cửa sổ:"
+
+msgid "Window open scale:"
+msgstr "Tỉ lệ khi mở cửa sổ:"
+
+msgid "Window tag"
+msgstr "Thẻ gắn cửa sổ"
+
+msgid "Window tag string match type"
+msgstr "Kiểu khớp chuỗi thẻ gắn cửa sổ"
+
+msgid "XWayland socket to use for Xwayland's init connections"
+msgstr "Ổ cắm XWayland dùng cho các kết nối khởi tạo của Xwayland"
+
+msgid "Xaver Hugl"
+msgstr "Xaver Hugl"
+
+msgid "Xwayland has crashed"
+msgstr "Xwayland đã gặp sự cố"
+
+msgid ""
+"You have selected to show a window in fullscreen mode.\n"
+"If the application itself does not have an option to turn the fullscreen mode off you will not be able to disable it again using the mouse."
+msgstr ""
+"Bạn đã chọn hiện một cửa sổ ở chế độ toàn màn hình.\n"
+"Nếu bản thân ứng dụng không có lựa chọn để tắt chế độ toàn màn hình, bạn sẽ không thể tắt nó bằng chuột."
+
+msgid ""
+"You have selected to show a window in fullscreen mode.\n"
+"If the application itself does not have an option to turn the fullscreen mode off you will not be able to disable it again using the mouse: use the %1 keyboard shortcut instead."
+msgstr ""
+"Bạn đã chọn hiện một cửa sổ ở chế độ toàn màn hình.\n"
+"Nếu bản thân ứng dụng không có lựa chọn để tắt chế độ toàn màn hình, bạn sẽ không thể tắt nó bằng chuột: thay vào đó hãy dùng phím tắt %1."
+
+msgid ""
+"You have selected to show a window in fullscreen mode.\n"
+"If the application itself does not have an option to turn the fullscreen mode off you will not be able to disable it again using the mouse: use the window menu instead, activated using the %1 keyboard shortcut."
+msgstr ""
+"Bạn đã chọn hiện một cửa sổ ở chế độ toàn màn hình.\n"
+"Nếu bản thân ứng dụng không có lựa chọn để tắt chế độ toàn màn hình, bạn sẽ không thể tắt nó bằng chuột: thay vào đó hãy dùng trình đơn cửa sổ, được kích hoạt bằng phím tắt %1."
+
+msgid ""
+"You have selected to show a window without its border.\n"
+"Without the border, you will not be able to enable the border again using the mouse."
+msgstr ""
+"Bạn đã chọn hiện một cửa sổ không có viền.\n"
+"Khi không có viền, bạn sẽ không thể bật lại viền bằng chuột."
+
+msgid ""
+"You have selected to show a window without its border.\n"
+"Without the border, you will not be able to enable the border again using the mouse: use the %1 keyboard shortcut instead."
+msgstr ""
+"Bạn đã chọn hiện một cửa sổ không có viền.\n"
+"Khi không có viền, bạn sẽ không thể bật lại viền bằng chuột: thay vào đó hãy dùng phím tắt %1."
+
+msgid ""
+"You have selected to show a window without its border.\n"
+"Without the border, you will not be able to enable the border again using the mouse: use the window menu instead, activated using the %1 keyboard shortcut."
+msgstr ""
+"Bạn đã chọn hiện một cửa sổ không có viền.\n"
+"Khi không có viền, bạn sẽ không thể bật lại viền bằng chuột: thay vào đó hãy dùng trình đơn cửa sổ, được kích hoạt bằng phím tắt %1."
+
+msgid "abm level is larger than the maximum (4): %1"
+msgstr "mức abm lớn hơn mức tối đa (4): %1"

@@ -200,6 +200,41 @@ type_text "curl -s --upload-file sb.txt 10.0.2.2:${PORT}/secure-boot.txt"
 monitor "sendkey ret"
 wait_for_line "${OUT}/vm/secure-boot.txt" "SecureBoot" 60 || true
 shot "secure-boot-3-terminal"
+
+# Set the whole system to Vietnamese, as the installer does for someone who
+# picks that language, with the script the checks left behind.
+type_text "sh setvi.sh"
+monitor "sendkey ret"
+sleep 3
+type_text "${TEST_PASSWORD}"
+monitor "sendkey ret"
+sleep 6
+shot "vi-0-language-set"
+stop_vm
+
+# A third start: the login screen, the desktop, the start menu and Settings
+# in Vietnamese. Screenshots only; the checks above are the pass or fail.
+sleep 5
+start_vm -drive file="${DISK}",if=virtio,format=qcow2 -serial "file:${OUT}/serial-vietnamese.log"
+sleep 100
+shot "vi-1-login"
+monitor "sendkey ret"
+sleep 2
+type_text "${TEST_PASSWORD}"
+monitor "sendkey ret"
+sleep 75
+shot "vi-2-desktop"
+monitor "sendkey meta_l"
+sleep 6
+shot "vi-3-start"
+monitor "sendkey esc"
+sleep 3
+monitor "sendkey meta_l-i"
+sleep 15
+shot "vi-4-settings"
+monitor "sendkey meta_l-e"
+sleep 12
+shot "vi-5-files"
 stop_vm
 ls -l "${OUT}" "${OUT}/vm"
 

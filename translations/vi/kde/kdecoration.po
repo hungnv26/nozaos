@@ -1,0 +1,63 @@
+# kdecoration: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info:tooltip The Name of the menu that appears when you click a window's app icon"
+msgid "Window menu"
+msgstr "Trình đơn cửa sổ"
+
+msgid "Application menu"
+msgstr "Trình đơn ứng dụng"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Context help"
+msgstr "Trợ giúp ngữ cảnh"
+
+msgid "Don't keep above other windows"
+msgstr "Không giữ trên các cửa sổ khác"
+
+msgid "Don't keep below other windows"
+msgstr "Không giữ dưới các cửa sổ khác"
+
+msgid "Hide from Screencast"
+msgstr "Ẩn khỏi bản quay màn hình"
+
+msgid "Keep above other windows"
+msgstr "Giữ trên các cửa sổ khác"
+
+msgid "Keep below other windows"
+msgstr "Giữ dưới các cửa sổ khác"
+
+msgid "Maximize"
+msgstr "Phóng to"
+
+msgid "Minimize"
+msgstr "Thu nhỏ"
+
+msgid "On all desktops"
+msgstr "Trên mọi bàn làm việc"
+
+msgid "On one desktop"
+msgstr "Trên một bàn làm việc"
+
+msgid "Restore"
+msgstr "Phục hồi"
+
+msgid "Shade"
+msgstr "Cuộn lên"
+
+msgid "The window is hidden from Screencast. Press to make it visible"
+msgstr "Cửa sổ đang được ẩn khỏi bản quay màn hình. Nhấn để hiện nó"
+
+msgid "Unshade"
+msgstr "Thả xuống"

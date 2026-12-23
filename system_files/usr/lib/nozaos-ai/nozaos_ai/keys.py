@@ -8,8 +8,11 @@ of NozaOS's own. NOZAOS_AI_KEY in the environment overrides it, for tests.
 import contextlib
 import os
 
+from .i18n import _
+
 ATTRIBUTES = {"application": "nozaos-ai", "kind": "api-key"}
-LABEL = "NozaOS Assistant: key for the AI service"
+# What the password store shows as the name of the entry.
+LABEL = _("NozaOS Assistant: key for the AI service")
 
 
 class KeyStoreError(Exception):
@@ -25,7 +28,7 @@ def _collection():
         bus = secretstorage.dbus_init()
     except Exception as error:  # every failure here means "no usable store"
         raise KeyStoreError(
-            "The password store (KDE Wallet) could not be opened, so the key was not saved."
+            _("The password store (KDE Wallet) could not be opened, so the key was not saved.")
         ) from error
     try:
         try:
@@ -34,7 +37,7 @@ def _collection():
                 collection.unlock()
         except Exception as error:
             raise KeyStoreError(
-                "The password store (KDE Wallet) could not be opened, so the key was not saved."
+                _("The password store (KDE Wallet) could not be opened, so the key was not saved.")
             ) from error
         yield collection
     finally:
@@ -69,4 +72,4 @@ def set(key):
     except KeyStoreError:
         raise
     except Exception as error:
-        raise KeyStoreError("The password store refused to save the key.") from error
+        raise KeyStoreError(_("The password store refused to save the key.")) from error

@@ -1,0 +1,189 @@
+# kcm_workspace: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Restart"
+msgstr "Khởi động lại"
+
+msgctxt "@info"
+msgid "Hold <shortcut>Shift</shortcut> to move, <shortcut>Ctrl</shortcut> to copy, and <shortcut>Shift+Ctrl</shortcut> to create a symlink. Otherwise show a dialog."
+msgstr "Giữ <shortcut>Shift</shortcut> để di chuyển, <shortcut>Ctrl</shortcut> để chép và <shortcut>Shift+Ctrl</shortcut> để tạo liên kết mềm. Nếu không thì hiện một hộp thoại."
+
+msgctxt "@info"
+msgid "Hold <shortcut>Shift</shortcut> when dropping to show other options."
+msgstr "Giữ <shortcut>Shift</shortcut> khi thả để hiện các lựa chọn khác."
+
+msgctxt "@info:status inlinemessage"
+msgid "The system must be restarted before changes to the middle-click paste setting can take effect."
+msgstr "Phải khởi động lại hệ thống thì thay đổi về thiết lập dán bằng bấm chuột giữa mới có hiệu lực."
+
+msgctxt "@info:tooltip"
+msgid "This setting enables or disables animated transitions when scrolling with a mouse wheel or the keyboard. Some applications may not honor this setting because they either do not support smooth scrolling, or have their own setting for enabling and disabling it."
+msgstr "Thiết lập này bật hoặc tắt hiệu ứng chuyển động khi cuộn bằng bánh xe chuột hoặc bàn phím. Một số ứng dụng có thể không tuân theo thiết lập này vì chúng không hỗ trợ cuộn mượt hoặc có thiết lập riêng để bật tắt tính năng đó."
+
+msgctxt "@info:usagetip"
+msgid "In Tablet Mode, the virtual keyboard will appear when needed."
+msgstr "Trong chế độ máy tính bảng, bàn phím ảo sẽ xuất hiện khi cần."
+
+msgctxt "@info:usagetip"
+msgid "Middle-click to scroll to clicked location"
+msgstr "Bấm chuột giữa để cuộn đến vị trí được bấm"
+
+msgctxt "@info:usagetip"
+msgid "Open by double-clicking instead"
+msgstr "Thay vào đó, mở bằng cách bấm đúp"
+
+msgctxt "@info:usagetip"
+msgid "Select by clicking on item's selection marker"
+msgstr "Chọn bằng cách bấm vào dấu chọn của mục"
+
+msgctxt "@info:whatsthis contextualhelpbutton tooltip"
+msgid "Allows all Plasma panel and desktop widgets to show descriptive tooltips when hovered with the pointer. This setting has no effect on the small tooltips displayed when hovering over individual buttons and other user interface elements."
+msgstr "Cho phép mọi bảng và phụ kiện bàn làm việc của Plasma hiện chú giải mô tả khi di con trỏ lên trên. Thiết lập này không ảnh hưởng đến các chú giải nhỏ hiện ra khi di lên từng nút và các thành phần giao diện người dùng khác."
+
+msgctxt "@info:whatsthis contextualhelpbutton tooltip"
+msgid "Allows all Plasma widgets to show on-screen display (OSD) popups for changes like volume and brightness level, or audio device switching."
+msgstr "Cho phép mọi phụ kiện Plasma hiện thông báo nổi trên màn hình (OSD) khi có thay đổi như mức âm lượng và độ sáng, hoặc khi chuyển thiết bị âm thanh."
+
+msgctxt "@info:whatsthis contextualhelpbutton tooltip"
+msgid "Tablet Mode will be automatically enabled whenever the system detects a touchscreen but no mouse or touchpad. For example: when a transformable laptop's keyboard is flipped around or detached."
+msgstr "Chế độ máy tính bảng sẽ tự động bật mỗi khi hệ thống phát hiện có màn hình cảm ứng mà không có chuột hay bàn cảm ứng. Ví dụ: khi bàn phím của máy tính xách tay biến hình được gập ra sau hoặc tháo rời."
+
+msgctxt "@info:whatsthis contextualhelpbutton tooltip"
+msgid "Two clicks within this duration are considered a double-click. Some applications may not honor this setting."
+msgstr "Hai lần bấm trong khoảng thời gian này được coi là một lần bấm đúp. Một số ứng dụng có thể không tuân theo thiết lập này."
+
+msgctxt "@label for checkbox, part of a complete sentence: 'Middle-click pastes selected text'"
+msgid "Middle-click:"
+msgstr "Bấm chuột giữa:"
+
+msgctxt "@label:spinbox"
+msgid "Double-click interval:"
+msgstr "Khoảng thời gian bấm đúp:"
+
+msgctxt "@option:check"
+msgid "Prefer smooth scrolling"
+msgstr "Ưu tiên cuộn mượt"
+
+msgctxt "@option:check part of a complete sentence: 'Middle click pastes selected text'"
+msgid "Pastes selected text"
+msgstr "Dán văn bản đã chọn"
+
+msgctxt "@option:radio When dragging..."
+msgid "Always ask what to do"
+msgstr "Luôn hỏi cần làm gì"
+
+msgctxt "@option:radio When dragging…"
+msgid "Move if on the same device"
+msgstr "Di chuyển nếu ở trên cùng thiết bị"
+
+msgctxt "@radio part of a complete sentence: 'Clicking in scrollbar track scrolls one page up or down'"
+msgid "Scrolls one page up or down"
+msgstr "Cuộn lên hoặc xuống một trang"
+
+msgctxt "@radio part of a complete sentence: 'Clicking in scrollbar track scrolls to the clicked location'"
+msgid "Scrolls to the clicked location"
+msgstr "Cuộn đến vị trí được bấm"
+
+msgctxt "@title:group"
+msgid "Clicking"
+msgstr "Bấm chuột"
+
+msgctxt "@title:group"
+msgid "Plasma"
+msgstr "Plasma"
+
+msgctxt "@title:group"
+msgid "Scrolling"
+msgstr "Cuộn"
+
+msgctxt "@title:group"
+msgid "Touch"
+msgstr "Cảm ứng"
+
+msgctxt "@title:group prefix radiobutton group"
+msgid "Clicking in scrollbar track:"
+msgstr "Bấm vào rãnh thanh cuộn:"
+
+msgctxt "@title:group prefix radiobutton group"
+msgid "Drag and Drop"
+msgstr "Kéo và thả"
+
+msgctxt "@title:group prefix radiobutton group"
+msgid "Enable Tablet Mode:"
+msgstr "Bật chế độ máy tính bảng:"
+
+msgctxt "@title:group prefix radiobutton group"
+msgid "When dragging files or folders:"
+msgstr "Khi kéo tệp hoặc thư mục:"
+
+msgid "Allow Plasma widgets to display large panel and widget tooltips on hover"
+msgstr "Cho phép các phụ kiện Plasma hiển thị chú giải lớn của bảng và phụ kiện khi di chuột lên"
+
+msgid "Allow Plasma widgets to display small popups for status changes such as brightness or volume"
+msgstr "Cho phép các phụ kiện Plasma hiển thị thông báo nổi nhỏ khi trạng thái thay đổi, như độ sáng hoặc âm lượng"
+
+msgctxt "As in: 'Tablet Mode is always enabled'"
+msgid "Always enabled"
+msgstr "Luôn bật"
+
+msgctxt "As in: 'Tablet Mode is automatically enabled as needed'"
+msgid "Automatically enable as needed"
+msgstr "Tự động bật khi cần"
+
+msgctxt "As in: 'Tablet Mode is never enabled'"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "As in: 'Tablet Mode is never enabled'"
+msgid "Never enabled"
+msgstr "Không bao giờ bật"
+
+msgid "Display large panel and widget tooltips"
+msgstr "Hiển thị chú giải lớn của bảng và phụ kiện"
+
+msgid "Display small popups for status changes"
+msgstr "Hiển thị thông báo nổi nhỏ khi trạng thái thay đổi"
+
+msgid "Double click interval"
+msgstr "Khoảng thời gian bấm đúp"
+
+msgid "For local files on the same device, whether dragging and dropping will perform a move operation instead of showing the options menu"
+msgstr "Với các tệp cục bộ trên cùng thiết bị, việc kéo và thả có thực hiện thao tác di chuyển thay vì hiện trình đơn lựa chọn hay không"
+
+msgctxt "Part of the sentence 'Allow Plasma to show OSD popups for status changes'"
+msgid "OSD popups for status changes"
+msgstr "Thông báo nổi OSD khi trạng thái thay đổi"
+
+msgctxt "Part of the sentence 'Allow Plasma to show panel and widget tooltips'"
+msgid "Allow Plasma to show:"
+msgstr "Cho phép Plasma hiện:"
+
+msgctxt "Part of the sentence 'Allow Plasma to show panel and widget tooltips'"
+msgid "Panel and widget tooltips"
+msgstr "Chú giải của bảng và phụ kiện"
+
+msgid "Smooth scrolling"
+msgstr "Cuộn mượt"
+
+msgctxt "Test double-click speed"
+msgid "Double-click the folder to test. If it does not change its appearance, increase double-click interval."
+msgstr "Bấm đúp vào thư mục để thử. Nếu nó không đổi diện mạo, hãy tăng khoảng thời gian bấm đúp."
+
+msgctxt "short for millisecond(s)"
+msgid "%1 ms"
+msgid_plural "%1 ms"
+msgstr[0] "%1 ms"
+
+msgctxt "short for millisecond(s)"
+msgid "ms"
+msgstr "ms"

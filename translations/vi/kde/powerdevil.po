@@ -1,0 +1,211 @@
+# powerdevil: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is vendor name, %2 is product name"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgctxt "@action:button Enter hibernation mode without waiting for the battery critical timer"
+msgid "Hibernate Now"
+msgstr "Ngủ đông ngay"
+
+msgctxt "@action:button Shut down without waiting for the battery critical timer"
+msgid "Shut Down Now"
+msgstr "Tắt máy ngay"
+
+msgctxt "@action:button Suspend to ram without waiting for the battery critical timer"
+msgid "Sleep Now"
+msgstr "Ngủ ngay"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Decrease Keyboard Brightness"
+msgstr "Giảm độ sáng bàn phím"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Decrease Screen Brightness"
+msgstr "Giảm độ sáng màn hình"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Decrease Screen Brightness by 1%"
+msgstr "Giảm độ sáng màn hình 1%"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Hibernate"
+msgstr "Ngủ đông"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Increase Keyboard Brightness"
+msgstr "Tăng độ sáng bàn phím"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Increase Screen Brightness"
+msgstr "Tăng độ sáng màn hình"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Increase Screen Brightness by 1%"
+msgstr "Tăng độ sáng màn hình 1%"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Power Off"
+msgstr "Tắt máy"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Suspend"
+msgstr "Ngủ"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Toggle Keyboard Backlight"
+msgstr "Bật/tắt đèn nền bàn phím"
+
+msgctxt "@action:inmenu Global shortcut"
+msgid "Turn Off Screen"
+msgstr "Tắt màn hình"
+
+msgctxt "@action:inmenu Global shortcut, used for long presses of the power button"
+msgid "Power Down"
+msgstr "Tắt nguồn"
+
+msgctxt "@info:credit"
+msgid "Dario Freddi"
+msgstr "Dario Freddi"
+
+msgctxt "@info:credit"
+msgid "Kai Uwe Broulik"
+msgstr "Kai Uwe Broulik"
+
+msgctxt "@info:credit"
+msgid "Maintainer"
+msgstr "Bảo trì viên"
+
+msgctxt "@info:credit"
+msgid "Previous maintainer"
+msgstr "Bảo trì viên trước đây"
+
+msgctxt "@info:credit"
+msgid "© 2015–2019 Kai Uwe Broulik"
+msgstr "© 2015–2019 Kai Uwe Broulik"
+
+msgctxt "@title"
+msgid "PowerDevil, an advanced, modular and lightweight power management daemon"
+msgstr "PowerDevil, một trình nền quản lý năng lượng nâng cao, theo mô-đun và gọn nhẹ"
+
+msgid "Activity Manager"
+msgstr "Trình quản lý hoạt động"
+
+msgid "Battery Critical (%1% Remaining)"
+msgstr "Pin ở mức nguy cấp (còn %1%)"
+
+msgid "Battery Low (%1% Remaining)"
+msgstr "Pin yếu (còn %1%)"
+
+msgid "Battery now fully charged."
+msgstr "Pin đã được sạc đầy."
+
+msgid "Bluetooth Device Battery Low (%1% Remaining)"
+msgstr "Pin thiết bị Bluetooth yếu (còn %1%)"
+
+msgctxt "Cancel timeout that will automatically put system to sleep because of low battery"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Charging Complete"
+msgstr "Sạc xong"
+
+msgctxt "Display label"
+msgid "Built-in Screen"
+msgstr "Màn hình tích hợp"
+
+msgctxt "Display label: vendor + product name"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgid "Ensure that the power cord is plugged in all the way and provides enough power."
+msgstr "Hãy đảm bảo dây nguồn được cắm chặt và cấp đủ điện."
+
+msgid "Extra Battery Added"
+msgstr "Đã thêm pin phụ"
+
+msgid "KDE Power Management System"
+msgstr "Hệ thống quản lý năng lượng KDE"
+
+msgid "Keyboard Battery Low (%1% Remaining)"
+msgstr "Pin bàn phím yếu (còn %1%)"
+
+msgid "Mouse Battery Low (%1% Remaining)"
+msgstr "Pin chuột yếu (còn %1%)"
+
+msgctxt "Name for powerdevil shortcuts category"
+msgid "Power Management"
+msgstr "Quản lý năng lượng"
+
+msgid "Phone Battery Low (%1% Remaining)"
+msgstr "Pin điện thoại yếu (còn %1%)"
+
+msgctxt "Placeholder is device name"
+msgid "The battery in “%1” is running low."
+msgstr "Pin trong “%1” sắp cạn."
+
+msgctxt "Placeholder is device name"
+msgid "The battery in “%1” is running low. Please recharge the battery."
+msgstr "Pin trong “%1” sắp cạn. Hãy sạc pin."
+
+msgid "Please save your work."
+msgstr "Hãy lưu công việc của bạn."
+
+msgid "Plug in the power cord."
+msgstr "Hãy cắm dây nguồn."
+
+msgid "Power Cord Plugged In"
+msgstr "Đã cắm dây nguồn"
+
+msgid "Replace an existing instance"
+msgstr "Thay thế một thực thể đang chạy"
+
+msgid "Running on AC Power"
+msgstr "Đang chạy bằng nguồn điện"
+
+msgid "Running on Battery Power"
+msgstr "Đang chạy bằng pin"
+
+msgid "Switch Power Profile"
+msgstr "Đổi hồ sơ năng lượng"
+
+msgctxt "The battery in an external device"
+msgid "Device Battery Low (%1% Remaining)"
+msgstr "Pin thiết bị yếu (còn %1%)"
+
+msgid "The computer will no longer go to sleep."
+msgstr "Máy tính sẽ không còn chuyển sang ngủ nữa."
+
+msgid "The power cord has been plugged in."
+msgstr "Dây nguồn đã được cắm vào."
+
+msgid "The power cord has been unplugged."
+msgstr "Dây nguồn đã được rút ra."
+
+msgid "The system will go to sleep in 60 seconds."
+msgstr "Hệ thống sẽ ngủ sau 60 giây."
+
+msgid "The system will hibernate in 60 seconds."
+msgstr "Hệ thống sẽ ngủ đông sau 60 giây."
+
+msgid "The system will no longer go to sleep."
+msgstr "Hệ thống sẽ không còn chuyển sang ngủ nữa."
+
+msgid "The system will shut down in 60 seconds."
+msgstr "Hệ thống sẽ tắt máy sau 60 giây."
+
+msgid "This activity's policies prevent screen power management"
+msgstr "Chính sách của hoạt động này ngăn việc quản lý năng lượng màn hình"
+
+msgid "This activity's policies prevent the system from going to sleep"
+msgstr "Chính sách của hoạt động này ngăn hệ thống chuyển sang ngủ"

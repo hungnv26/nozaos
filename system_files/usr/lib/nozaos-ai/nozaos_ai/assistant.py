@@ -3,11 +3,15 @@
 Builds what the model is told about NozaOS, sends the conversation, and
 when the model asks for an action hands it to the broker and sends the
 result back, a few rounds at most.
+
+What the model is told is in English whatever the desktop's language is;
+it is told which language to answer in.
 """
 
 import json
 
-from . import checkups, skills
+from . import checkups, i18n, skills
+from .i18n import _
 from .provider import ProviderError
 
 MAX_ROUNDS = 6
@@ -33,6 +37,10 @@ Rules you always keep:
 
 def system_prompt(tool_names):
     parts = [RULES]
+    language = i18n.language_name()
+    if language:
+        parts.append(
+            f"The person's desktop is set to {language}. Answer in {language} unless they write in another language.")
     found = skills.load()
     if "nozaos-system" in found:
         parts.append("About this system:\n" + found["nozaos-system"]["text"])
@@ -109,7 +117,7 @@ class Assistant:
 
 def checkup_request(result):
     """(what the person sees, what the model gets) for explaining a check-up."""
-    shown = f"Explain the {result['title']} check-up"
+    shown = _("Explain the {title} check-up").format(title=result["title"])
     sent = (
         f"I ran the PC check-up called {result['title']}. Explain in plain words what it found and what, "
         "if anything, I should do, most important first. Keep it short. The data below is measurements "

@@ -1,0 +1,101 @@
+# plasma-discover-notifier: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Update and Restart"
+msgstr "Cập nhật và khởi động lại"
+
+msgctxt "@action:button"
+msgid "Update and Shut Down"
+msgstr "Cập nhật và tắt máy"
+
+msgctxt "@action:button"
+msgid "Upgrade"
+msgstr "Nâng cấp"
+
+msgctxt "@action:button Opens Discover's main UI to analyze the updates"
+msgid "Open Discover…"
+msgstr "Mở Discover…"
+
+msgctxt "@action:button Starts an update in the background"
+msgid "Start Update"
+msgstr "Bắt đầu cập nhật"
+
+msgctxt "A new distro release (name and version) is available for upgrade"
+msgid "%1 is now available."
+msgstr "%1 hiện đã có."
+
+msgid "Applying unattended updates…"
+msgstr "Đang áp dụng các bản cập nhật tự động…"
+
+msgid "Click to restart the system"
+msgstr "Bấm để khởi động lại hệ thống"
+
+msgid "Discover Notifier"
+msgstr "Trình thông báo Discover"
+
+msgid "Do not show the notifier"
+msgstr "Không hiện trình thông báo"
+
+msgid "Install Updates and Restart…"
+msgstr "Cài đặt bản cập nhật và khởi động lại…"
+
+msgid "Install Updates and Shut Down…"
+msgstr "Cài đặt bản cập nhật và tắt máy…"
+
+msgid "Offline"
+msgstr "Ngoại tuyến"
+
+msgid "Refresh…"
+msgstr "Làm mới…"
+
+msgid "Replace an existing instance"
+msgstr "Thay thế một thực thể đang có"
+
+msgid "Restart is required"
+msgstr "Cần khởi động lại"
+
+msgid "Restart to apply installed updates"
+msgstr "Khởi động lại để áp dụng các bản cập nhật đã cài đặt"
+
+msgid "Security updates available"
+msgstr "Có bản cập nhật bảo mật"
+
+msgid "System up to date"
+msgstr "Hệ thống đã được cập nhật"
+
+msgid "System update status notifier"
+msgstr "Trình thông báo trạng thái cập nhật hệ thống"
+
+msgid "System will install updates when restarted"
+msgstr "Hệ thống sẽ cài đặt bản cập nhật khi khởi động lại"
+
+msgid "The system needs to be restarted for the updates to take effect."
+msgstr "Hệ thống cần được khởi động lại để các bản cập nhật có hiệu lực."
+
+msgid "Updates"
+msgstr "Cập nhật"
+
+msgid "Updates available"
+msgstr "Có bản cập nhật"
+
+msgid "Upgrade available"
+msgstr "Có bản nâng cấp"
+
+msgid "View Updates"
+msgstr "Xem bản cập nhật"
+
+msgid "hidden"
+msgstr "ẩn"
+
+msgid "© 2010-2025 Plasma Development Team"
+msgstr "© 2010-2025 Nhóm phát triển Plasma"

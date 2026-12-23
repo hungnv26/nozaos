@@ -1,0 +1,463 @@
+# qtbase: text of Qt itself, which has no vi translation of its own.
+# msgctxt is the Qt context (the class or QML file the text belongs to). Built into a
+# .qm file by build_files/translations.py; texts not listed here stay in English.
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "QAbstractSpinBox"
+msgid "&Select All"
+msgstr "&Chọn tất cả"
+
+msgctxt "QAbstractSpinBox"
+msgid "&Step up"
+msgstr "&Tăng một bước"
+
+msgctxt "QAbstractSpinBox"
+msgid "Step &down"
+msgstr "&Giảm một bước"
+
+msgctxt "QComboBox"
+msgid "False"
+msgstr "Sai"
+
+msgctxt "QComboBox"
+msgid "Open the combo box selection popup"
+msgstr "Mở danh sách lựa chọn"
+
+msgctxt "QComboBox"
+msgid "True"
+msgstr "Đúng"
+
+msgctxt "QDialog"
+msgid "What's This?"
+msgstr "Đây là gì?"
+
+msgctxt "QDialogButtonBox"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "QDockWidget"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "QDockWidget"
+msgid "Closes the dock widget"
+msgstr "Đóng khung neo"
+
+msgctxt "QDockWidget"
+msgid "Float"
+msgstr "Thả nổi"
+
+msgctxt "QDockWidget"
+msgid "Undocks and re-attaches the dock widget"
+msgstr "Tách khung neo ra và gắn lại"
+
+msgctxt "QErrorMessage"
+msgid "&OK"
+msgstr "&OK"
+
+msgctxt "QErrorMessage"
+msgid "&Show this message again"
+msgstr "&Hiện lại thông báo này"
+
+msgctxt "QErrorMessage"
+msgid "Critical Error:"
+msgstr "Lỗi nghiêm trọng:"
+
+msgctxt "QErrorMessage"
+msgid "Debug Message:"
+msgstr "Thông báo gỡ lỗi:"
+
+msgctxt "QErrorMessage"
+msgid "Fatal Error:"
+msgstr "Lỗi chí mạng:"
+
+msgctxt "QErrorMessage"
+msgid "Information:"
+msgstr "Thông tin:"
+
+msgctxt "QErrorMessage"
+msgid "Warning:"
+msgstr "Cảnh báo:"
+
+msgctxt "QInputDialog"
+msgid "Enter a value:"
+msgstr "Nhập một giá trị:"
+
+msgctxt "QKeySequenceEdit"
+msgid "%1, ..."
+msgstr "%1, ..."
+
+msgctxt "QKeySequenceEdit"
+msgid "Press shortcut"
+msgstr "Nhấn phím tắt"
+
+msgctxt "QLineEdit"
+msgid "&Copy"
+msgstr "&Chép"
+
+msgctxt "QLineEdit"
+msgid "&Paste"
+msgstr "&Dán"
+
+msgctxt "QLineEdit"
+msgid "&Redo"
+msgstr "&Làm lại"
+
+msgctxt "QLineEdit"
+msgid "&Undo"
+msgstr "Đả&o ngược"
+
+msgctxt "QLineEdit"
+msgid "Cu&t"
+msgstr "Cắ&t"
+
+msgctxt "QLineEdit"
+msgid "Delete"
+msgstr "Xoá"
+
+msgctxt "QLineEdit"
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgctxt "QMdiArea"
+msgid "(Untitled)"
+msgstr "(Chưa có tên)"
+
+msgctxt "QMdiSubWindow"
+msgid "&Close"
+msgstr "Đón&g"
+
+msgctxt "QMdiSubWindow"
+msgid "&Move"
+msgstr "&Di chuyển"
+
+msgctxt "QMdiSubWindow"
+msgid "&Restore"
+msgstr "&Phục hồi"
+
+msgctxt "QMdiSubWindow"
+msgid "&Size"
+msgstr "&Kích thước"
+
+msgctxt "QMdiSubWindow"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "QMdiSubWindow"
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgctxt "QMdiSubWindow"
+msgid "Ma&ximize"
+msgstr "Phón&g to"
+
+msgctxt "QMdiSubWindow"
+msgid "Maximize"
+msgstr "Phóng to"
+
+msgctxt "QMdiSubWindow"
+msgid "Menu"
+msgstr "Trình đơn"
+
+msgctxt "QMdiSubWindow"
+msgid "Mi&nimize"
+msgstr "Th&u nhỏ"
+
+msgctxt "QMdiSubWindow"
+msgid "Minimize"
+msgstr "Thu nhỏ"
+
+msgctxt "QMdiSubWindow"
+msgid "Restore"
+msgstr "Phục hồi"
+
+msgctxt "QMdiSubWindow"
+msgid "Restore Down"
+msgstr "Phục hồi xuống"
+
+msgctxt "QMdiSubWindow"
+msgid "Shade"
+msgstr "Cuộn lên"
+
+msgctxt "QMdiSubWindow"
+msgid "Stay on &Top"
+msgstr "Luôn nằm &trên cùng"
+
+msgctxt "QMdiSubWindow"
+msgid "Unshade"
+msgstr "Bỏ cuộn lên"
+
+msgctxt "QMessageBox"
+msgid "<h3>About Qt</h3><p>This program uses Qt version %1.</p>"
+msgstr "<h3>Giới thiệu Qt</h3><p>Chương trình này dùng Qt phiên bản %1.</p>"
+
+msgctxt "QMessageBox"
+msgid "About Qt"
+msgstr "Giới thiệu Qt"
+
+msgctxt "QMessageBox"
+msgid "Hide Details..."
+msgstr "Ẩn chi tiết..."
+
+msgctxt "QMessageBox"
+msgid "Show Details..."
+msgstr "Hiện chi tiết..."
+
+msgctxt "QPlatformTheme"
+msgid "&No"
+msgstr "&Không"
+
+msgctxt "QPlatformTheme"
+msgid "&Yes"
+msgstr "&Có"
+
+msgctxt "QPlatformTheme"
+msgid "Abort"
+msgstr "Huỷ bỏ"
+
+msgctxt "QPlatformTheme"
+msgid "Apply"
+msgstr "Áp dụng"
+
+msgctxt "QPlatformTheme"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "QPlatformTheme"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "QPlatformTheme"
+msgid "Discard"
+msgstr "Loại bỏ"
+
+msgctxt "QPlatformTheme"
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgctxt "QPlatformTheme"
+msgid "Ignore"
+msgstr "Bỏ qua"
+
+msgctxt "QPlatformTheme"
+msgid "N&o to All"
+msgstr "Khô&ng với tất cả"
+
+msgctxt "QPlatformTheme"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "QPlatformTheme"
+msgid "Open"
+msgstr "Mở"
+
+msgctxt "QPlatformTheme"
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgctxt "QPlatformTheme"
+msgid "Restore Defaults"
+msgstr "Khôi phục mặc định"
+
+msgctxt "QPlatformTheme"
+msgid "Retry"
+msgstr "Thử lại"
+
+msgctxt "QPlatformTheme"
+msgid "Save"
+msgstr "Lưu"
+
+msgctxt "QPlatformTheme"
+msgid "Save All"
+msgstr "Lưu tất cả"
+
+msgctxt "QPlatformTheme"
+msgid "Yes to &All"
+msgstr "Có với &tất cả"
+
+msgctxt "QProgressDialog"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "QScrollBar"
+msgid "Bottom"
+msgstr "Cuối"
+
+msgctxt "QScrollBar"
+msgid "Left edge"
+msgstr "Cạnh trái"
+
+msgctxt "QScrollBar"
+msgid "Page down"
+msgstr "Xuống một trang"
+
+msgctxt "QScrollBar"
+msgid "Page left"
+msgstr "Sang trái một trang"
+
+msgctxt "QScrollBar"
+msgid "Page right"
+msgstr "Sang phải một trang"
+
+msgctxt "QScrollBar"
+msgid "Page up"
+msgstr "Lên một trang"
+
+msgctxt "QScrollBar"
+msgid "Right edge"
+msgstr "Cạnh phải"
+
+msgctxt "QScrollBar"
+msgid "Scroll down"
+msgstr "Cuộn xuống"
+
+msgctxt "QScrollBar"
+msgid "Scroll here"
+msgstr "Cuộn đến đây"
+
+msgctxt "QScrollBar"
+msgid "Scroll left"
+msgstr "Cuộn sang trái"
+
+msgctxt "QScrollBar"
+msgid "Scroll right"
+msgstr "Cuộn sang phải"
+
+msgctxt "QScrollBar"
+msgid "Scroll up"
+msgstr "Cuộn lên"
+
+msgctxt "QScrollBar"
+msgid "Top"
+msgstr "Đầu"
+
+msgctxt "QTabBar"
+msgid "Scroll Left"
+msgstr "Cuộn sang trái"
+
+msgctxt "QTabBar"
+msgid "Scroll Right"
+msgstr "Cuộn sang phải"
+
+msgctxt "QUndoGroup"
+msgid "Redo"
+msgstr "Làm lại"
+
+msgctxt "QUndoGroup"
+msgid "Redo %1"
+msgstr "Làm lại %1"
+
+msgctxt "QUndoGroup"
+msgid "Undo"
+msgstr "Đảo ngược"
+
+msgctxt "QUndoGroup"
+msgid "Undo %1"
+msgstr "Đảo ngược %1"
+
+msgctxt "QUndoStack"
+msgid "Redo"
+msgstr "Làm lại"
+
+msgctxt "QUndoStack"
+msgid "Redo %1"
+msgstr "Làm lại %1"
+
+msgctxt "QUndoStack"
+msgid "Undo"
+msgstr "Đảo ngược"
+
+msgctxt "QUndoStack"
+msgid "Undo %1"
+msgstr "Đảo ngược %1"
+
+msgctxt "QUnicodeControlCharacterMenu"
+msgid "Insert Unicode control character"
+msgstr "Chèn ký tự điều khiển Unicode"
+
+msgctxt "QWhatsThisAction"
+msgid "What's This?"
+msgstr "Đây là gì?"
+
+msgctxt "QWidgetTextControl"
+msgid "&Copy"
+msgstr "&Chép"
+
+msgctxt "QWidgetTextControl"
+msgid "&Paste"
+msgstr "&Dán"
+
+msgctxt "QWidgetTextControl"
+msgid "&Redo"
+msgstr "&Làm lại"
+
+msgctxt "QWidgetTextControl"
+msgid "&Undo"
+msgstr "Đả&o ngược"
+
+msgctxt "QWidgetTextControl"
+msgid "Copy &Link Location"
+msgstr "Chép địa chỉ &liên kết"
+
+msgctxt "QWidgetTextControl"
+msgid "Cu&t"
+msgstr "Cắ&t"
+
+msgctxt "QWidgetTextControl"
+msgid "Delete"
+msgstr "Xoá"
+
+msgctxt "QWidgetTextControl"
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgctxt "QWizard"
+msgid "&Finish"
+msgstr "&Hoàn tất"
+
+msgctxt "QWizard"
+msgid "&Help"
+msgstr "Trợ &giúp"
+
+msgctxt "QWizard"
+msgid "&Next"
+msgstr "&Tiếp"
+
+msgctxt "QWizard"
+msgid "&Next >"
+msgstr "&Tiếp >"
+
+msgctxt "QWizard"
+msgid "< &Back"
+msgstr "< &Lùi"
+
+msgctxt "QWizard"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "QWizard"
+msgid "Commit"
+msgstr "Ghi nhận"
+
+msgctxt "QWizard"
+msgid "Continue"
+msgstr "Tiếp tục"
+
+msgctxt "QWizard"
+msgid "Done"
+msgstr "Xong"
+
+msgctxt "QWizard"
+msgid "Go Back"
+msgstr "Lùi lại"
+
+msgctxt "QWizard"
+msgid "Help"
+msgstr "Trợ giúp"

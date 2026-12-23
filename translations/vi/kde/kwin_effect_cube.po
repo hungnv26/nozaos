@@ -1,0 +1,62 @@
+# kwin_effect_cube: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Add Virtual Desktop"
+msgstr "Thêm bàn làm việc ảo"
+
+msgctxt "@info:placeholder"
+msgid "At least 3 virtual desktops are required to display the Cube, but only %1 is present"
+msgid_plural "At least 3 virtual desktops are required to display the Cube, but only %1 are present"
+msgstr[0] "Cần ít nhất 3 bàn làm việc ảo để hiển thị Khối lập phương, nhưng hiện chỉ có %1"
+
+msgid "Background:"
+msgstr "Nền:"
+
+msgid "Closer"
+msgstr "Gần hơn"
+
+msgid "Cube face displacement:"
+msgstr "Độ dịch chuyển mặt khối lập phương:"
+
+msgid "Distance:"
+msgstr "Khoảng cách:"
+
+msgid "Farther"
+msgstr "Xa hơn"
+
+msgid "Invert X"
+msgstr "Đảo trục X"
+
+msgid "Invert Y"
+msgstr "Đảo trục Y"
+
+msgid "Less"
+msgstr "Ít hơn"
+
+msgid "More"
+msgstr "Nhiều hơn"
+
+msgid "Mouse:"
+msgstr "Chuột:"
+
+msgid "Plain color:"
+msgstr "Màu trơn:"
+
+msgid "Select..."
+msgstr "Chọn..."
+
+msgid "Skybox:"
+msgstr "Hộp bầu trời:"
+
+msgid "Type path or URL..."
+msgstr "Nhập đường dẫn hoặc URL..."

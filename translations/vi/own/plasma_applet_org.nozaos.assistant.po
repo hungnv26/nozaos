@@ -1,0 +1,147 @@
+# plasma_applet_org.nozaos.assistant: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Retry"
+msgstr "Thử lại"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Open Settings > AI"
+msgstr "Mở Cài đặt > AI"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "NozaOS Assistant"
+msgstr "Trợ lý NozaOS"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "New chat"
+msgstr "Trò chuyện mới"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Settings"
+msgstr "Cài đặt"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "The AI service is not running on this PC."
+msgstr "Dịch vụ AI chưa chạy trên máy tính này."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Waiting for your answer…"
+msgstr "Đang chờ bạn trả lời…"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Thinking…"
+msgstr "Đang suy nghĩ…"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "How can I help?"
+msgstr "Tôi có thể giúp gì?"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "The assistant is not set up yet."
+msgstr "Trợ lý chưa được thiết lập."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Ask a question about this PC, or pick a check-up below."
+msgstr "Hãy hỏi về máy tính này, hoặc chọn một lượt kiểm tra bên dưới."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "It needs an AI service to answer; the PC check-ups below work without one."
+msgstr "Trợ lý cần một dịch vụ AI để trả lời; các lượt kiểm tra máy tính bên dưới vẫn dùng được khi không có dịch vụ."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "PC check-ups"
+msgstr "Kiểm tra máy tính"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Ask about this PC"
+msgstr "Hỏi về máy tính này"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Set up the assistant in Settings > AI to ask questions"
+msgstr "Hãy thiết lập trợ lý trong Cài đặt > AI để đặt câu hỏi"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Stop"
+msgstr "Dừng"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Send"
+msgstr "Gửi"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/CheckupCard.qml
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/CheckupCard.qml
+msgid "Explain this"
+msgstr "Giải thích"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/CheckupCard.qml
+msgid "To explain this, the assistant sends these facts about your PC to your AI service. Nothing has been sent yet."
+msgstr "Để giải thích, trợ lý sẽ gửi những thông tin này về máy tính của bạn đến dịch vụ AI của bạn. Chưa có gì được gửi đi."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/CheckupCard.qml
+msgid "If you agree, later check-ups are sent without asking again. You can switch this off in Settings > AI."
+msgstr "Nếu bạn đồng ý, các lượt kiểm tra sau sẽ được gửi mà không hỏi lại. Bạn có thể tắt việc này trong Cài đặt > AI."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/CheckupCard.qml
+msgid "Send to the assistant"
+msgstr "Gửi cho trợ lý"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/CheckupCard.qml
+msgid "Don't send"
+msgstr "Không gửi"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/ConfirmCard.qml
+msgid "Your password will be asked for."
+msgstr "Bạn sẽ được hỏi mật khẩu."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/ConfirmCard.qml
+msgid "Allow"
+msgstr "Cho phép"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/ConfirmCard.qml
+msgid "Don't allow"
+msgstr "Không cho phép"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/ConfirmCard.qml
+msgid "You allowed this."
+msgstr "Bạn đã cho phép việc này."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/ConfirmCard.qml
+msgid "You did not allow this."
+msgstr "Bạn đã không cho phép việc này."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/ConfirmCard.qml
+msgid "This was not answered, so it was not done."
+msgstr "Câu hỏi này không được trả lời nên việc đó không được thực hiện."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "The AI service gave an answer that could not be read."
+msgstr "Dịch vụ AI trả về một câu trả lời không đọc được."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "The assistant could not answer."
+msgstr "Trợ lý không trả lời được."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "Stopped."
+msgstr "Đã dừng."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "This check-up could not be run."
+msgstr "Không chạy được lượt kiểm tra này."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "The setting could not be saved."
+msgstr "Không lưu được thiết lập."

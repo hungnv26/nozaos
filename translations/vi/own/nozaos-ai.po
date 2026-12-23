@@ -1,0 +1,904 @@
+# nozaos-ai: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "display"
+msgstr "hiển thị"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "network"
+msgstr "mạng"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "wifi"
+msgstr "Wi-Fi"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "bluetooth"
+msgstr "Bluetooth"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "sound"
+msgstr "âm thanh"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "printers"
+msgstr "máy in"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "mouse"
+msgstr "chuột"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "touchpad"
+msgstr "bàn cảm ứng"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "keyboard"
+msgstr "bàn phím"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "shortcuts"
+msgstr "phím tắt"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "power"
+msgstr "nguồn"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "themes"
+msgstr "giao diện"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "colors"
+msgstr "màu sắc"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "wallpaper"
+msgstr "hình nền"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "fonts"
+msgstr "phông chữ"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "night light"
+msgstr "ánh sáng đêm"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "notifications"
+msgstr "thông báo"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "date and time"
+msgstr "ngày và giờ"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "language and region"
+msgstr "ngôn ngữ và khu vực"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "default apps"
+msgstr "ứng dụng mặc định"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "startup apps"
+msgstr "ứng dụng khởi động"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "users"
+msgstr "người dùng"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "screen lock"
+msgstr "khoá màn hình"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "about"
+msgstr "giới thiệu"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "update"
+msgstr "cập nhật"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "windows apps"
+msgstr "ứng dụng Windows"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "accounts"
+msgstr "tài khoản"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "gaming"
+msgstr "trò chơi"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "ai"
+msgstr "AI"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Restart the network service?"
+msgstr "Khởi động lại dịch vụ mạng?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Restarted the network service"
+msgstr "Đã khởi động lại dịch vụ mạng"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The network service could not be restarted."
+msgstr "Không thể khởi động lại dịch vụ mạng."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Restart the Bluetooth service?"
+msgstr "Khởi động lại dịch vụ Bluetooth?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Restarted the Bluetooth service"
+msgstr "Đã khởi động lại dịch vụ Bluetooth"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The Bluetooth service could not be restarted."
+msgstr "Không thể khởi động lại dịch vụ Bluetooth."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Restart the printing service?"
+msgstr "Khởi động lại dịch vụ in?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Restarted the printing service"
+msgstr "Đã khởi động lại dịch vụ in"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The printing service could not be restarted."
+msgstr "Không thể khởi động lại dịch vụ in."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "That took too long and was stopped."
+msgstr "Việc đó mất quá nhiều thời gian nên đã bị dừng."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "{command} is not available on this PC."
+msgstr "{command} không có trên máy tính này."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "No sound output was found."
+msgstr "Không tìm thấy thiết bị phát âm thanh."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/config.py
+msgid "There is no setting called {name}."
+msgstr "Không có thiết lập nào tên là {name}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The theme could not be changed."
+msgstr "Không thể đổi giao diện."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "theme can be light or dark, not {value}."
+msgstr "Thiết lập theme chỉ nhận light hoặc dark, không nhận {value}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "night_light can be on or off, not {value}."
+msgstr "Thiết lập night_light chỉ nhận on hoặc off, không nhận {value}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "mute can be on or off, not {value}."
+msgstr "Thiết lập mute chỉ nhận on hoặc off, không nhận {value}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "volume can be a number from 0 to 100, not {value}."
+msgstr "Thiết lập volume chỉ nhận một số từ 0 đến 100, không nhận {value}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The theme is {value}"
+msgstr "Đang dùng giao diện {value}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The theme is now {value} (it was {before})"
+msgstr "Đã chuyển sang giao diện {value} (trước đó là {before})"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Night Light is {value}"
+msgstr "Ánh sáng đêm đang {value}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Night Light is now {value} (it was {before})"
+msgstr "Ánh sáng đêm hiện đang {value} (trước đó {before})"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The volume is {value}"
+msgstr "Âm lượng đang là {value}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The volume is now {value} (it was {before})"
+msgstr "Âm lượng hiện là {value} (trước đó là {before})"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Mute is {value}"
+msgstr "Chế độ tắt tiếng đang {value}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Mute is now {value} (it was {before})"
+msgstr "Chế độ tắt tiếng hiện đang {value} (trước đó {before})"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "light"
+msgstr "sáng"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "dark"
+msgstr "tối"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "on"
+msgstr "bật"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "off"
+msgstr "tắt"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Switch to the dark theme?"
+msgstr "Chuyển sang giao diện tối?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Switch to the light theme?"
+msgstr "Chuyển sang giao diện sáng?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Changes the colours of windows, the taskbar and apps."
+msgstr "Thay đổi màu của cửa sổ, thanh tác vụ và ứng dụng."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Turn Night Light on?"
+msgstr "Bật Ánh sáng đêm?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Turn Night Light off?"
+msgstr "Tắt Ánh sáng đêm?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Night Light makes the screen warmer in the evening."
+msgstr "Ánh sáng đêm làm màn hình ấm màu hơn vào buổi tối."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Set the volume to {value}%?"
+msgstr "Đặt âm lượng thành {value}%?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Turn mute on?"
+msgstr "Tắt tiếng máy tính?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Turn mute off?"
+msgstr "Bật lại tiếng máy tính?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "No app name was given."
+msgstr "Chưa có tên ứng dụng."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "No installed app is called {name}. The Store can install apps."
+msgstr "Không có ứng dụng đã cài đặt nào tên là {name}. Bạn có thể cài đặt ứng dụng từ Cửa hàng."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "More than one app matches: {names}."
+msgstr "Có nhiều ứng dụng trùng khớp: {names}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Opened {name}"
+msgstr "Đã mở {name}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Pages that can be opened: {pages}."
+msgstr "Các trang có thể mở: {pages}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Opened Settings at {page}"
+msgstr "Đã mở Cài đặt ở trang {page}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The name to look for has to be at least two letters."
+msgstr "Tên cần tìm phải có ít nhất hai ký tự."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "No file with {query} in its name was found in the home folder."
+msgstr "Không tìm thấy tệp nào có {query} trong tên ở thư mục nhà."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Check-ups: {names}."
+msgstr "Các lượt kiểm tra: {names}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Skills: {names}."
+msgstr "Các hướng dẫn: {names}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "This PC does not use NozaOS system updates."
+msgstr "Máy tính này không dùng bản cập nhật hệ thống của NozaOS."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "An update is already being downloaded, or it could not be started."
+msgstr "Một bản cập nhật đang được tải về, hoặc không thể bắt đầu tải."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The update is downloading in the background. It starts the next time the PC restarts."
+msgstr "Bản cập nhật đang được tải về trong nền. Nó sẽ có hiệu lực ở lần khởi động lại máy tính tới."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Only these can be restarted: {names}."
+msgstr "Chỉ có thể khởi động lại: {names}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "It was not allowed: the password was not given."
+msgstr "Không được phép: mật khẩu chưa được nhập."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Connections that use it drop for a few seconds."
+msgstr "Các kết nối dùng dịch vụ này sẽ bị ngắt trong vài giây."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Download system updates now?"
+msgstr "Tải về bản cập nhật hệ thống ngay bây giờ?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "They are installed next to the running system and start the next time the PC restarts."
+msgstr "Bản cập nhật được cài đặt bên cạnh hệ thống đang chạy và có hiệu lực ở lần khởi động lại máy tính tới."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/assistant.py
+msgid "Explain the {title} check-up"
+msgstr "Giải thích lượt kiểm tra {title}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "The arguments have to be a set of named values."
+msgstr "Các đối số phải là một tập giá trị có tên."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "There is no argument called {name}."
+msgstr "Không có đối số nào tên là {name}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "The argument {name} is missing."
+msgstr "Thiếu đối số {name}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "The argument {name} has to be text."
+msgstr "Đối số {name} phải là văn bản."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "The argument {name} is too long."
+msgstr "Đối số {name} quá dài."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "{name} has to be one of: {choices}."
+msgstr "{name} phải là một trong: {choices}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "not on the list of actions"
+msgstr "không có trong danh sách hành động"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "not done"
+msgstr "không thực hiện"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "failed: {problem}"
+msgstr "thất bại: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "There is nothing to undo."
+msgstr "Không có gì để hoàn tác."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "That change can no longer be undone."
+msgstr "Thay đổi đó không còn hoàn tác được nữa."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "It could not be undone: {problem}"
+msgstr "Không thể hoàn tác: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/broker.py
+msgid "Undone: {result}"
+msgstr "Đã hoàn tác: {result}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "{program} crashed twice in the last week."
+msgstr "{program} đã bị lỗi 2 lần trong tuần qua."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "{program} crashed once in the last week."
+msgid_plural "{program} crashed {n} times in the last week."
+msgstr[0] "{program} đã bị lỗi {n} lần trong tuần qua."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Memory is almost full: {free} of {total} is free."
+msgstr "Bộ nhớ sắp đầy: còn trống {free} trên {total}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Close programs you are not using. The largest now: {names}."
+msgstr "Hãy đóng các chương trình bạn không dùng. Đang chiếm nhiều nhất: {names}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Memory is getting tight: {free} of {total} is free."
+msgstr "Bộ nhớ đang dần đầy: còn trống {free} trên {total}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The PC is using a lot of swap, which is slower than real memory."
+msgstr "Máy tính đang dùng nhiều bộ nhớ hoán đổi (swap), chậm hơn bộ nhớ thật."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Closing large programs or restarting the PC frees it."
+msgstr "Đóng các chương trình lớn hoặc khởi động lại máy tính sẽ giải phóng phần bộ nhớ này."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "{program} is keeping the processor busy ({percent}%)."
+msgstr "{program} đang chiếm nhiều bộ xử lý ({percent}%)."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "If it stays like that and you do not need it, close it from Task Manager."
+msgstr "Nếu tình trạng này kéo dài và bạn không cần chương trình đó, hãy đóng nó từ Trình quản lý tác vụ."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The processor has had more work than it can do for the last 15 minutes."
+msgstr "Trong 15 phút qua, bộ xử lý phải làm nhiều việc hơn mức nó đáp ứng được."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Task Manager shows which programs are responsible."
+msgstr "Trình quản lý tác vụ cho biết chương trình nào gây ra việc này."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The PC has been running for {days} days."
+msgstr "Máy tính đã chạy liên tục {days} ngày."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "A restart clears memory and finishes waiting updates."
+msgstr "Khởi động lại sẽ dọn bộ nhớ và hoàn tất các bản cập nhật đang chờ."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Memory and processor look fine right now."
+msgstr "Bộ nhớ và bộ xử lý hiện đều ổn."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Slow PC"
+msgstr "Máy chậm"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Wi-Fi and network"
+msgstr "Wi-Fi và mạng"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The network cannot be checked on this PC."
+msgstr "Không thể kiểm tra mạng trên máy tính này."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "No network adapter was found."
+msgstr "Không tìm thấy bộ điều hợp mạng nào."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "A driver may be missing for this PC's Wi-Fi."
+msgstr "Có thể thiếu trình điều khiển cho Wi-Fi của máy tính này."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Wi-Fi is switched off."
+msgstr "Wi-Fi đang tắt."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Switch it on from the network icon on the taskbar."
+msgstr "Hãy bật Wi-Fi từ biểu tượng mạng trên thanh tác vụ."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The PC is not connected to any network."
+msgstr "Máy tính chưa kết nối với mạng nào."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Choose a network from the network icon on the taskbar."
+msgstr "Hãy chọn một mạng từ biểu tượng mạng trên thanh tác vụ."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Connected to {names}, but the router does not answer."
+msgstr "Đã kết nối với {names}, nhưng router không phản hồi."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Switch Wi-Fi off and on, then restart the router."
+msgstr "Hãy tắt rồi bật lại Wi-Fi, sau đó khởi động lại router."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Connected to {names}, but the internet cannot be reached."
+msgstr "Đã kết nối với {names}, nhưng không vào được Internet."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The router or the internet provider may be down; other devices will show the same."
+msgstr "Router hoặc nhà cung cấp Internet có thể đang gặp sự cố; các thiết bị khác cũng sẽ bị như vậy."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "{names} wants you to sign in on a web page first."
+msgstr "{names} yêu cầu bạn đăng nhập trên một trang web trước."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Open the browser; the sign-in page should appear."
+msgstr "Hãy mở trình duyệt; trang đăng nhập sẽ hiện ra."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Connected to {names} and the internet is reachable."
+msgstr "Đã kết nối với {names} và vào được Internet."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The Wi-Fi signal is weak ({signal}%)."
+msgstr "Tín hiệu Wi-Fi yếu ({signal}%)."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Moving closer to the router helps."
+msgstr "Hãy đưa máy tính lại gần router hơn."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The disk is almost full: {free} free of {total}."
+msgstr "Đĩa sắp đầy: còn trống {free} trên {total}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Empty the Recycle Bin and remove large files you no longer need."
+msgstr "Hãy dọn sạch Thùng rác và xoá các tệp lớn bạn không còn cần."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The disk is filling up: {free} free of {total}."
+msgstr "Đĩa đang dần đầy: còn trống {free} trên {total}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "There is plenty of room: {free} free of {total}."
+msgstr "Đĩa còn nhiều chỗ: trống {free} trên {total}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The Recycle Bin holds {size}."
+msgstr "Thùng rác đang chứa {size}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Emptying it frees that space."
+msgstr "Dọn sạch Thùng rác sẽ giải phóng dung lượng đó."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The largest folder in your home is {folder} ({size})."
+msgstr "Thư mục lớn nhất trong thư mục nhà của bạn là {folder} ({size})."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Disk space"
+msgstr "Dung lượng đĩa"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "No program has crashed in the last week."
+msgstr "Không có chương trình nào bị lỗi trong tuần qua."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "If it keeps happening, check for updates in Settings > NozaOS Update and in the Store."
+msgstr "Nếu vẫn tiếp diễn, hãy kiểm tra bản cập nhật trong Cài đặt > Cập nhật NozaOS và trong Cửa hàng."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Crashed apps"
+msgstr "Ứng dụng bị lỗi"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The update status could not be read."
+msgstr "Không đọc được trạng thái cập nhật."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "An update is downloaded and starts the next time you restart."
+msgstr "Một bản cập nhật đã được tải về và sẽ có hiệu lực ở lần khởi động lại tới."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Restart when it suits you. Settings > NozaOS Update can do it."
+msgstr "Hãy khởi động lại khi thuận tiện. Bạn có thể làm việc đó trong Cài đặt > Cập nhật NozaOS."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "The system is up to date as far as it has checked."
+msgstr "Theo lần kiểm tra gần nhất, hệ thống đã là bản mới nhất."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Automatic updates are switched off."
+msgstr "Cập nhật tự động đang tắt."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Settings > NozaOS Update checks by hand."
+msgstr "Bạn có thể tự kiểm tra trong Cài đặt > Cập nhật NozaOS."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Updates"
+msgstr "Cập nhật"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Looks at memory, the processor and which programs are busiest."
+msgstr "Xem bộ nhớ, bộ xử lý và những chương trình đang chạy nặng nhất."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Looks at the connection, the router and the internet."
+msgstr "Xem kết nối, router và Internet."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Looks at free space and what takes the most room."
+msgstr "Xem dung lượng còn trống và những gì chiếm nhiều chỗ nhất."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Lists programs that crashed in the last week."
+msgstr "Liệt kê các chương trình bị lỗi trong tuần qua."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Says which version is in use and whether an update is waiting."
+msgstr "Cho biết phiên bản đang dùng và có bản cập nhật nào đang chờ không."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "OK"
+msgstr "OK"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Note"
+msgstr "Lưu ý"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+msgid "Problem"
+msgstr "Vấn đề"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid ""
+"nozaos-ai [--direct] COMMAND\n"
+"\n"
+"  status                 what is set up\n"
+"  set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME\n"
+"                         share_checkups=yes|no  allow_actions=yes|no\n"
+"  set-key                save the key for the service (asked for, not shown)\n"
+"  test                   check that the service answers\n"
+"  models                 list the models the service offers\n"
+"  ask \"QUESTION\"         ask the assistant\n"
+"  checkups               list the PC check-ups\n"
+"  checkup NAME           run one (no model needed)\n"
+"  explain NAME           run a check-up and have the assistant explain it\n"
+"  activity               what the assistant did or was refused\n"
+"  undo                   put back the last change it made\n"
+"  skills                 list the guides the assistant can read\n"
+"  serve                  run the service (started by the desktop itself)\n"
+msgstr ""
+"nozaos-ai [--direct] LỆNH\n"
+"\n"
+"  status                 những gì đã được thiết lập\n"
+"  set TÊN=GIÁ_TRỊ ...    kind=off|online|network  url=ĐỊA_CHỈ  model=TÊN\n"
+"                         share_checkups=yes|no  allow_actions=yes|no\n"
+"  set-key                lưu khoá của dịch vụ (được hỏi, không hiện ra)\n"
+"  test                   kiểm tra xem dịch vụ có trả lời không\n"
+"  models                 liệt kê các mô hình mà dịch vụ cung cấp\n"
+"  ask \"CÂU HỎI\"          hỏi trợ lý\n"
+"  checkups               liệt kê các lượt kiểm tra máy tính\n"
+"  checkup TÊN            chạy một lượt kiểm tra (không cần mô hình)\n"
+"  explain TÊN            chạy một lượt kiểm tra và nhờ trợ lý giải thích\n"
+"  activity               những việc trợ lý đã làm hoặc bị từ chối\n"
+"  undo                   hoàn tác thay đổi gần nhất của trợ lý\n"
+"  skills                 liệt kê các hướng dẫn mà trợ lý có thể đọc\n"
+"  serve                  chạy dịch vụ (hệ thống tự khởi động dịch vụ này)\n"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Allow? [y/N] "
+msgstr "Cho phép? [y/N] "
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Check-ups: {names}"
+msgstr "Các lượt kiểm tra: {names}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "The AI service could not be reached. Try: nozaos-ai --direct {command}"
+msgstr "Không kết nối được với dịch vụ trợ lý. Hãy thử: nozaos-ai --direct {command}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "yes"
+msgstr "có"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "no"
+msgstr "không"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "The assistant is off. Nothing is sent anywhere."
+msgstr "Trợ lý đang tắt. Không có gì được gửi đi đâu cả."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "(no address yet)"
+msgstr "(chưa có địa chỉ)"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Answers come from an online service: {address}"
+msgstr "Câu trả lời đến từ một dịch vụ trực tuyến: {address}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Answers come from another computer on the network: {address}"
+msgstr "Câu trả lời đến từ một máy tính khác trong mạng: {address}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Model: {model}"
+msgstr "Mô hình: {model}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "(none chosen)"
+msgstr "(chưa chọn)"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Key saved: {answer}"
+msgstr "Đã lưu khoá: {answer}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Ready: {answer}"
+msgstr "Sẵn sàng: {answer}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Check-up findings may be sent: {answer}"
+msgstr "Cho phép gửi kết quả kiểm tra: {answer}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Actions allowed: {answer}"
+msgstr "Cho phép hành động: {answer}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Write {item} as NAME=VALUE."
+msgstr "Hãy viết {item} theo dạng TÊN=GIÁ_TRỊ."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Key (empty removes it): "
+msgstr "Khoá (để trống để xoá): "
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Write the question in quotes: nozaos-ai ask \"...\""
+msgstr "Hãy viết câu hỏi trong dấu ngoặc kép: nozaos-ai ask \"...\""
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Which check-up?"
+msgstr "Lượt kiểm tra nào?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/config.py
+msgid "The value for {name} is of the wrong kind."
+msgstr "Giá trị của {name} không đúng kiểu."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/config.py
+msgid "The kind has to be off, online or network."
+msgstr "Thiết lập kind phải là off, online hoặc network."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/config.py
+msgid "An online service has to have an address that starts with https://, so that what you send is encrypted."
+msgstr "Địa chỉ của dịch vụ trực tuyến phải bắt đầu bằng https://, để những gì bạn gửi được mã hoá."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "The assistant is not set up yet. Open Settings > AI and choose where its answers come from."
+msgstr "Trợ lý chưa được thiết lập. Hãy mở Cài đặt > AI và chọn nơi cung cấp câu trả lời."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "The settings were not understood."
+msgstr "Không hiểu được các thiết lập."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "Saved."
+msgstr "Đã lưu."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "The key is saved in the password store."
+msgstr "Khoá đã được lưu trong kho mật khẩu."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "The key was removed."
+msgstr "Đã xoá khoá."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "Something went wrong inside the assistant ({error})."
+msgstr "Đã xảy ra lỗi bên trong trợ lý ({error})."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "The assistant is switched off."
+msgstr "Trợ lý đang tắt."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "Fill in the address first."
+msgstr "Hãy điền địa chỉ trước."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "No answer after 20 seconds. If the model is still starting on the other side, try again in a moment."
+msgstr "Không có câu trả lời sau 20 giây. Nếu mô hình ở phía bên kia vẫn đang khởi động, hãy thử lại sau giây lát."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "The service did not answer in time."
+msgstr "Dịch vụ không trả lời kịp."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "There is nothing to answer."
+msgstr "Không có gì để trả lời."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "The model gave an empty answer."
+msgstr "Mô hình trả về câu trả lời trống."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "That answer is no longer available."
+msgstr "Câu trả lời đó không còn nữa."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "There is no check-up with that name."
+msgstr "Không có lượt kiểm tra nào có tên đó."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "Sending check-up findings to the assistant is switched off."
+msgstr "Việc gửi kết quả kiểm tra cho trợ lý đang tắt."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/keys.py
+msgid "NozaOS Assistant: key for the AI service"
+msgstr "Trợ lý NozaOS: khoá của dịch vụ AI"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/keys.py
+msgid "The password store (KDE Wallet) could not be opened, so the key was not saved."
+msgstr "Không mở được kho mật khẩu (ví KDE) nên khoá chưa được lưu."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/keys.py
+msgid "The password store refused to save the key."
+msgstr "Kho mật khẩu từ chối lưu khoá."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "That address is not written the way an address should be."
+msgstr "Địa chỉ đó viết không đúng dạng."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "There is no address to connect to yet."
+msgstr "Chưa có địa chỉ để kết nối."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "{host} points to another address. Put the service's real address in Settings > AI."
+msgstr "{host} chuyển hướng sang một địa chỉ khác. Hãy nhập địa chỉ thật của dịch vụ trong Cài đặt > AI."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "The service did not accept the key."
+msgstr "Dịch vụ không chấp nhận khoá."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "{host} answered, but not as an AI service. Check the address and the model name."
+msgstr "{host} có phản hồi, nhưng không phải là dịch vụ AI. Hãy kiểm tra địa chỉ và tên mô hình."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "The service says it is busy or the account's limit is reached. Try again later."
+msgstr "Dịch vụ báo đang bận hoặc tài khoản đã hết hạn mức. Hãy thử lại sau."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "The service answered with error {code}."
+msgstr "Dịch vụ trả về lỗi {code}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "Could not reach {host}. Check the address and the network connection."
+msgstr "Không kết nối được với {host}. Hãy kiểm tra địa chỉ và kết nối mạng."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "The service stopped answering part of the way through. Try again."
+msgstr "Dịch vụ ngừng trả lời giữa chừng. Hãy thử lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "The address answered, but not as an AI service."
+msgstr "Địa chỉ này có phản hồi, nhưng không phải là dịch vụ AI."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "Connected, but there is no model called {model} there."
+msgstr "Đã kết nối, nhưng ở đó không có mô hình nào tên là {model}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "Connected. Now choose a model."
+msgstr "Đã kết nối. Bây giờ hãy chọn một mô hình."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "Connected, but the model gave an empty answer."
+msgstr "Đã kết nối, nhưng mô hình trả về câu trả lời trống."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "It works: {model} answered."
+msgstr "Hoạt động tốt: {model} đã trả lời."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/service.py
+msgid "Something went wrong inside the assistant."
+msgstr "Đã xảy ra lỗi bên trong trợ lý."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/service.py
+msgid "The AI service is already running."
+msgstr "Dịch vụ trợ lý đang chạy rồi."

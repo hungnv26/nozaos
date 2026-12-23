@@ -1,0 +1,46 @@
+# kcm_desktoptheme: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete system-installed Plasma styles"
+msgstr "Không thể xoá các kiểu cách Plasma do hệ thống cài đặt"
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete the active Plasma style"
+msgstr "Không thể xoá kiểu cách Plasma đang dùng"
+
+msgctxt "@info:tooltip"
+msgid "Don’t delete this Plasma style"
+msgstr "Đừng xoá kiểu cách Plasma này"
+
+msgctxt "@info:tooltip"
+msgid "Remove Plasma style"
+msgstr "Xoá kiểu cách Plasma"
+
+msgctxt "@item:inlistbox filters displayed themes"
+msgid "All themes"
+msgstr "Mọi chủ đề"
+
+msgctxt "@item:inlistbox filters displayed themes"
+msgid "Color scheme compatible"
+msgstr "Tương thích với quy hoạch màu"
+
+msgctxt "@item:inlistbox filters displayed themes"
+msgid "Dark themes"
+msgstr "Chủ đề tối"
+
+msgctxt "@item:inlistbox filters displayed themes"
+msgid "Light themes"
+msgstr "Chủ đề sáng"
+
+msgid "Get New…"
+msgstr "Lấy mới…"

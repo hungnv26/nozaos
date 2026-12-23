@@ -1,0 +1,41 @@
+# plasma-keyboard: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@label Name of the diacritics overlay trigger"
+msgid "Diacritics (Long Press)"
+msgstr "Dấu phụ (nhấn giữ)"
+
+msgctxt "@label Name of the emoji overlay trigger"
+msgid "Emoji (Prefix Search)"
+msgstr "Hình biểu cảm (tìm theo tiền tố)"
+
+msgctxt "@label Name of the text expansion overlay trigger"
+msgid "Text Expansion"
+msgstr "Mở rộng văn bản"
+
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+msgid "An on-screen keyboard for Plasma"
+msgstr "Một bàn phím trên màn hình cho Plasma"
+
+msgid "Author"
+msgstr "Tác giả"
+
+msgid "Copyright 2024, Aleix Pol Gonzalez"
+msgstr "Bản quyền 2024, Aleix Pol Gonzalez"
+
+msgid "Plasma Keyboard"
+msgstr "Bàn phím Plasma"
+
+msgid "Settings"
+msgstr "Thiết lập"

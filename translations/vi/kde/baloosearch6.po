@@ -1,0 +1,120 @@
+# baloosearch6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 is not a valid directory"
+msgstr "%1 không phải là một thư mục hợp lệ"
+
+msgctxt "'listProperties' table header"
+msgid "File Property Name                     Description"
+msgstr "Tên thuộc tính tệp                     Mô tả"
+
+msgctxt "'listProperties' table header"
+msgid "Metadata Property Name                 Description"
+msgstr "Tên thuộc tính siêu dữ liệu            Mô tả"
+
+msgctxt "'listScopes' table header"
+msgid "<searchScope>   Description"
+msgstr "<searchScope>   Mô tả"
+
+msgctxt "'listTypes' table header"
+msgid "<typeString>     Description"
+msgstr "<typeString>     Mô tả"
+
+msgid "A tool to search through the files indexed by Baloo"
+msgstr "Công cụ tìm kiếm trong các tệp đã được Baloo đánh chỉ mục"
+
+msgid "Baloo Search"
+msgstr "Tìm kiếm Baloo"
+
+msgid ""
+"ERROR: Invalid \"type\" value, supported values:\n"
+msgstr ""
+"LỖI: giá trị \"type\" không hợp lệ, các giá trị được hỗ trợ:\n"
+
+msgid "Elapsed: %1 msecs"
+msgstr "Đã qua: %1 mili giây"
+
+msgid "Limit search to specified directory"
+msgstr "Giới hạn tìm kiếm trong thư mục đã chỉ định"
+
+msgid ""
+"List of words to query for.\n"
+"Each query may be single value, or a value prefixed with a property name.\n"
+"Queries may be nested, and grouped with parentheses.\n"
+"\n"
+"\n"
+"Example:\n"
+"baloosearch6 -t image 'width<=2000 (filename:png OR filename:jpeg OR filename:jpg)'"
+msgstr ""
+"Danh sách các từ cần truy vấn.\n"
+"Mỗi truy vấn có thể là một giá trị đơn, hoặc một giá trị có tên thuộc tính đứng trước.\n"
+"Các truy vấn có thể lồng nhau, và được nhóm lại bằng dấu ngoặc đơn.\n"
+"\n"
+"\n"
+"Ví dụ:\n"
+"baloosearch6 -t image 'width<=2000 (filename:png OR filename:jpeg OR filename:jpg)'"
+
+msgid "Offset from which to start the search"
+msgstr "Vị trí bắt đầu tìm kiếm"
+
+msgid "Scope used to look for matches"
+msgstr "Phạm vi dùng để tìm kết quả khớp"
+
+msgid "Show document IDs"
+msgstr "Hiện mã tài liệu"
+
+msgid "Show property names supported in query."
+msgstr "Hiện các tên thuộc tính được hỗ trợ trong truy vấn."
+
+msgid "Show supported <searchScope> values"
+msgstr "Hiện các giá trị <searchScope> được hỗ trợ"
+
+msgid "Show supported <typeString> values"
+msgstr "Hiện các giá trị <typeString> được hỗ trợ"
+
+msgid "Sorting criteria"
+msgstr "Tiêu chí sắp xếp"
+
+msgid "The maximum number of results"
+msgstr "Số kết quả tối đa"
+
+msgid "Type of data to be searched"
+msgstr "Kiểu dữ liệu cần tìm"
+
+msgid "Using canonical path '%1' for '%2'"
+msgstr "Dùng đường dẫn chính tắc '%1' cho '%2'"
+
+msgid "Vishesh Handa"
+msgstr "Vishesh Handa"
+
+msgctxt "option value name"
+msgid "directory"
+msgstr "thư mục"
+
+msgctxt "option value name"
+msgid "limit"
+msgstr "giới hạn"
+
+msgctxt "option value name"
+msgid "offset"
+msgstr "vị trí"
+
+msgctxt "option value name"
+msgid "searchScope"
+msgstr "searchScope"
+
+msgctxt "option value name"
+msgid "typeString"
+msgstr "typeString"
+
+msgid "query [(|AND|OR) query ...]"
+msgstr "truy vấn [(|AND|OR) truy vấn ...]"

@@ -1,0 +1,71 @@
+# kio6_gdrive: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 isn't a known GDrive account"
+msgstr "%1 không phải là tài khoản GDrive đã biết"
+
+msgctxt "@info"
+msgid "You can now manage the Google Drive files of your <emphasis strong='true'>%1</emphasis> account."
+msgstr "Giờ bạn có thể quản lý các tệp Google Drive của tài khoản <emphasis strong='true'>%1</emphasis>."
+
+msgid "Can't delete Shared Drives root."
+msgstr "Không thể xoá gốc của Bộ nhớ dùng chung."
+
+msgid "Configure Accounts"
+msgstr "Cấu hình tài khoản"
+
+msgid "Copy URL to clipboard"
+msgstr "Chép URL vào bảng nháp"
+
+msgid "Expired or missing access tokens for account %1"
+msgstr "Mã truy cập của tài khoản %1 đã hết hạn hoặc bị thiếu"
+
+msgid "G&oogle Drive"
+msgstr "Google Drive"
+
+msgid "Google Drive"
+msgstr "Google Drive"
+
+msgid "New Online Account"
+msgstr "Tài khoản trực tuyến mới"
+
+msgid "No account configured"
+msgstr "Chưa cấu hình tài khoản nào"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Open in browser"
+msgstr "Mở trong trình duyệt"
+
+msgid "Select an account:"
+msgstr "Chọn một tài khoản:"
+
+msgid "Shared Drives"
+msgstr "Bộ nhớ dùng chung"
+
+msgid "There are no Google Drive accounts enabled. Please add at least one."
+msgstr "Chưa bật tài khoản Google Drive nào. Hãy thêm ít nhất một tài khoản."
+
+msgid "Unknown error"
+msgstr "Lỗi không rõ"
+
+msgid "Upload to folder:"
+msgstr "Tải lên thư mục:"
+
+msgctxt "folder containing gdrive files shared with me"
+msgid "Shared With Me"
+msgstr "Được chia sẻ với tôi"
+
+msgctxt "login in a new google account"
+msgid "New account"
+msgstr "Tài khoản mới"

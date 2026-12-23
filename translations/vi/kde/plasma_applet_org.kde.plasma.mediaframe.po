@@ -1,0 +1,39 @@
+# plasma_applet_org.kde.plasma.mediaframe: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button opens settings dialog"
+msgid "Choose media…"
+msgstr "Chọn phương tiện…"
+
+msgctxt "@action:button tooltip on icon-only button"
+msgid "Remove path"
+msgstr "Xoá đường dẫn"
+
+msgctxt "@info placeholdermessage explanation"
+msgid "Add files or folders to display them in the widget."
+msgstr "Thêm tệp hoặc thư mục để hiển thị chúng trong phụ kiện."
+
+msgctxt "@info placeholdermessage if no media loaded"
+msgid "No media selected"
+msgstr "Chưa chọn phương tiện nào"
+
+msgctxt "@info placeholdermessage if no paths set"
+msgid "No media configured"
+msgstr "Chưa cấu hình phương tiện nào"
+
+msgctxt "@title"
+msgid "Behavior"
+msgstr "Ứng xử"
+
+msgctxt "@title"
+msgid "Media"
+msgstr "Phương tiện"

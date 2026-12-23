@@ -116,6 +116,23 @@ What is sent to the service you chose: what you type, and what the assistant loo
 answer it. A check-up's findings are sent only after you have seen them and agreed. The
 two switches in **Settings > AI** turn off explaining check-ups and turn off actions.
 
+## Vietnamese (Tiếng Việt)
+
+This guide in Vietnamese: [user-guide.vi.md](user-guide.vi.md).
+
+- **The whole PC in Vietnamese:** choose Tiếng Việt at the installer's first step. The
+  login screen, the desktop and NozaOS's own apps then start in Vietnamese.
+- **One account in Vietnamese, later:** Settings > Time & language > Region & Language,
+  set the language, then sign out and in. The login screen stays in the PC's language.
+- **Typing:** an account in Vietnamese gets Telex typing (Unikey) switched on at its
+  first sign-in: `tieengs Vieetj` gives "tiếng Việt". **Ctrl+Space** switches between
+  Vietnamese and plain typing. VNI and other choices are in Settings > Time & language >
+  Input Method, in Unikey's settings. On an account in English, switch it on yourself in
+  Settings > Keyboard > Virtual Keyboard: choose Fcitx 5.
+- **Still in English:** the names of some Settings pages, and parts of apps that their
+  makers have not translated. Folder names in your home folder follow the language the
+  account was created in.
+
 ## Updates
 
 NozaOS looks for updates every day and downloads them in the background. An update

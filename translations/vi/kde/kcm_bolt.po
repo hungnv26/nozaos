@@ -1,0 +1,112 @@
+# kcm_bolt: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@option:check"
+msgid "Enable Thunderbolt subsystem"
+msgstr "Bật hệ thống con Thunderbolt"
+
+msgctxt "@option:check Enable Thunderbolt subsystem"
+msgid "Enable"
+msgstr "Bật"
+
+msgid "Authorization Error"
+msgstr "Lỗi cấp phép"
+
+msgid "Authorize"
+msgstr "Cấp phép"
+
+msgid "Authorized at:"
+msgstr "Cấp phép lúc:"
+
+msgid "Authorizing"
+msgstr "Đang cấp phép"
+
+msgid "Authorizing…"
+msgstr "Đang cấp phép…"
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Connected & Authorized"
+msgstr "Đã kết nối và được cấp phép"
+
+msgid "Connected at:"
+msgstr "Kết nối lúc:"
+
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+msgid "Disconnected"
+msgstr "Đã ngắt kết nối"
+
+msgid "Enrolled at:"
+msgstr "Đăng ký lúc:"
+
+msgid "Error changing device trust: <b>%1</b>: %2"
+msgstr "Lỗi khi đổi mức tin cậy của thiết bị: <b>%1</b>: %2"
+
+msgid "Failed to enroll device <b>%1</b>: %2"
+msgstr "Đăng ký thiết bị <b>%1</b> thất bại: %2"
+
+msgid "Follow your system manufacturer's guide to enable Thunderbolt support"
+msgstr "Hãy làm theo hướng dẫn của nhà sản xuất hệ thống để bật hỗ trợ Thunderbolt"
+
+msgid "Hint: an untrusted device needs to be manually authorized each time it is connected to the computer."
+msgstr "Gợi ý: thiết bị không tin cậy cần được cấp phép thủ công mỗi lần nó được kết nối với máy tính."
+
+msgid "Hint: trusted device will be automatically authorized the next time it is connected to the computer."
+msgstr "Gợi ý: thiết bị tin cậy sẽ tự động được cấp phép vào lần tới nó được kết nối với máy tính."
+
+msgid "If the device supports Thunderbolt, try plugging in a Thunderbolt device"
+msgstr "Nếu thiết bị hỗ trợ Thunderbolt, hãy thử cắm một thiết bị Thunderbolt vào"
+
+msgid "No"
+msgstr "Không"
+
+msgid "No Thunderbolt devices connected"
+msgstr "Không có thiết bị Thunderbolt nào được kết nối"
+
+msgid "Plug in a Thunderbolt device"
+msgstr "Hãy cắm một thiết bị Thunderbolt vào"
+
+msgid "Reduced Functionality"
+msgstr "Chức năng bị hạn chế"
+
+msgid "Revoke Trust"
+msgstr "Thu hồi tin cậy"
+
+msgid "Status:"
+msgstr "Trạng thái:"
+
+msgid "Thunderbolt subsystem is disabled or unavailable"
+msgstr "Hệ thống con Thunderbolt bị tắt hoặc không khả dụng"
+
+msgid "Thunderbolt support has been disabled in BIOS"
+msgstr "Hỗ trợ Thunderbolt đã bị tắt trong BIOS"
+
+msgid "Trust this Device"
+msgstr "Tin cậy thiết bị này"
+
+msgid "Trusted"
+msgstr "Tin cậy"
+
+msgid "Trusted:"
+msgstr "Tin cậy:"
+
+msgid "UID:"
+msgstr "UID:"
+
+msgid "Vendor:"
+msgstr "Nhà cung cấp:"
+
+msgid "Yes"
+msgstr "Có"

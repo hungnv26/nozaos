@@ -2,6 +2,8 @@
 # and logo in place of KDE's.
 [Desktop Entry]
 Name=Welcome to NozaOS. It is built to feel familiar if you come from Windows: the Start menu and taskbar are at the bottom, Settings is laid out the way you know, and many Windows apps and games run here too. The next pages show what is where.
+Name[vi]=Chào mừng bạn đến với NozaOS. Hệ thống được làm để quen thuộc với người chuyển từ Windows sang: menu Bắt đầu và thanh tác vụ nằm ở phía dưới, Cài đặt được sắp xếp theo cách bạn đã biết, và nhiều ứng dụng, trò chơi Windows cũng chạy được ở đây. Các trang tiếp theo cho biết thứ gì nằm ở đâu.
 Icon=nozaos-logo-icon
 Comment=NozaOS
+Comment[vi]=NozaOS
 URL=https://github.com/hungnv26/nozaos

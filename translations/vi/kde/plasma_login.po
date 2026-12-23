@@ -1,0 +1,77 @@
+# plasma_login: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+msgctxt "@item:inmenu %1 is the localised name of a desktop session, %2 is the index of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@item:inmenu %1 is the localised name of a desktop session, %2 is the index of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+msgctxt "@item:inmenu %1 is the localised name of a desktop session, %2 is the index of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "Đổi bố cục"
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock đang bật"
+
+msgid "Desktop Session: %1"
+msgstr "Phiên làm việc: %1"
+
+msgctxt "For switching to a username and password prompt"
+msgid "Other…"
+msgstr "Khác…"
+
+msgid "List Users"
+msgstr "Liệt kê người dùng"
+
+msgid "Log In"
+msgstr "Đăng nhập"
+
+msgid "Login Failed"
+msgstr "Đăng nhập thất bại"
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "Restart"
+msgstr "Khởi động lại"
+
+msgid "Shut Down"
+msgstr "Tắt máy"
+
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "Ngủ"
+
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "Ngủ đông"
+
+msgid "Type in Username and Password"
+msgstr "Nhập tên người dùng và mật khẩu"
+
+msgid "Username"
+msgstr "Tên người dùng"

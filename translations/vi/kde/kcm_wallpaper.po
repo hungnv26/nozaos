@@ -1,0 +1,27 @@
+# kcm_wallpaper: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Get New Plugins…"
+msgstr "Lấy phần cài cắm mới…"
+
+msgctxt "@label:listbox"
+msgid "Wallpaper type:"
+msgstr "Kiểu hình nền:"
+
+msgctxt "@option:check Set the wallpaper for all screens"
+msgid "Set for all screens"
+msgstr "Đặt cho tất cả màn hình"
+
+msgctxt "@title:window"
+msgid "Wallpaper"
+msgstr "Hình nền"

@@ -1,0 +1,439 @@
+# processcore: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info:tooltip"
+msgid "This is an approximation of the amount of swap memory this process is using."
+msgstr "Đây là ước lượng dung lượng bộ nhớ tráo đổi mà tiến trình này đang dùng."
+
+msgctxt "@info:tooltip"
+msgid "This is an approximation of the real amount of physical memory that this process is using. It is calculated by dividing this process' shared memory usage by the number of processes sharing that memory, then adding this process' private memory. This value may not be available for certain processes."
+msgstr "Đây là ước lượng dung lượng bộ nhớ vật lý thực mà tiến trình này đang dùng. Nó được tính bằng cách chia lượng bộ nhớ dùng chung của tiến trình này cho số tiến trình cùng dùng chung bộ nhớ đó, rồi cộng với bộ nhớ riêng của tiến trình này. Giá trị này có thể không có đối với một số tiến trình."
+
+msgctxt "@info:tooltip"
+msgid "This is an approximation of the real amount of physical memory that this process is using. It will use the Proportional Memory Usage if available, the Private Memory Usage if that has a value, and the Resident Memory Usage otherwise."
+msgstr "Đây là ước lượng dung lượng bộ nhớ vật lý thực mà tiến trình này đang dùng. Nó sẽ dùng Lượng dùng bộ nhớ theo tỉ lệ nếu có, Lượng dùng bộ nhớ riêng nếu mục đó có giá trị, còn không thì dùng Lượng dùng bộ nhớ thường trú."
+
+msgctxt "@title"
+msgid "Desktop ID"
+msgstr "Mã bàn làm việc"
+
+msgctxt "@title"
+msgid "Download"
+msgstr "Tải về"
+
+msgctxt "@title"
+msgid "Download Speed"
+msgstr "Tốc độ tải về"
+
+msgctxt "@title"
+msgid "Icon"
+msgstr "Biểu tượng"
+
+msgctxt "@title"
+msgid "Name"
+msgstr "Tên"
+
+msgctxt "@title"
+msgid "Upload"
+msgstr "Tải lên"
+
+msgctxt "@title"
+msgid "Upload Speed"
+msgstr "Tốc độ tải lên"
+
+msgctxt "@title %1 is GPU number"
+msgid "GPU %1"
+msgstr "GPU %1"
+
+msgctxt "@title %1 is vendor name"
+msgid "%1 GPU"
+msgstr "GPU %1"
+
+msgctxt "@title:column"
+msgid "Memory"
+msgstr "Bộ nhớ"
+
+msgctxt "@title:column"
+msgid "Memory Usage"
+msgstr "Lượng dùng bộ nhớ"
+
+msgctxt "@title:column"
+msgid "Proportional"
+msgstr "Theo tỉ lệ"
+
+msgctxt "@title:column"
+msgid "Proportional Memory Usage"
+msgstr "Lượng dùng bộ nhớ theo tỉ lệ"
+
+msgctxt "@title:column"
+msgid "Swap"
+msgstr "Tráo đổi"
+
+msgctxt "@title:column"
+msgid "Swap Usage"
+msgstr "Lượng dùng bộ nhớ tráo đổi"
+
+msgid "An unknown error occurred."
+msgstr "Đã xảy ra lỗi không rõ."
+
+msgid "An unspecified error occurred."
+msgstr "Đã xảy ra lỗi không xác định."
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "Can Login"
+msgstr "Có thể đăng nhập"
+
+msgid "Command"
+msgstr "Lệnh"
+
+msgid "Disk Read Rate"
+msgstr "Tốc độ đọc đĩa"
+
+msgid "Disk Write Rate"
+msgstr "Tốc độ ghi đĩa"
+
+msgid "Displays which GPU the process is using"
+msgstr "Hiển thị GPU mà tiến trình đang dùng"
+
+msgid "EUID"
+msgstr "EUID"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "GPU Memory"
+msgstr "Bộ nhớ GPU"
+
+msgid "GPU Usage"
+msgstr "Lượng dùng GPU"
+
+msgid "Group CPU"
+msgstr "CPU của nhóm"
+
+msgid "Group System CPU Usage"
+msgstr "Lượng dùng CPU hệ thống của nhóm"
+
+msgid "Group Total CPU Usage"
+msgstr "Tổng lượng dùng CPU của nhóm"
+
+msgid "Group User CPU Usage"
+msgstr "Lượng dùng CPU người dùng của nhóm"
+
+msgid "IO Characters Actually Read"
+msgstr "Số ký tự vào ra thực sự đã đọc"
+
+msgid "IO Characters Read"
+msgstr "Số ký tự vào ra đã đọc"
+
+msgid "IO Characters Read Rate"
+msgstr "Tốc độ đọc ký tự vào ra"
+
+msgid "IO Characters Written"
+msgstr "Số ký tự vào ra đã ghi"
+
+msgid "IO Characters Written Rate"
+msgstr "Tốc độ ghi ký tự vào ra"
+
+msgid "IO Nice Level"
+msgstr "Mức nice vào ra"
+
+msgid "IO Priority Class"
+msgstr "Lớp ưu tiên vào ra"
+
+msgid "IO Read Syscalls"
+msgstr "Số lời gọi hệ thống đọc vào ra"
+
+msgid "IO Read Syscalls Rate"
+msgstr "Tốc độ lời gọi hệ thống đọc vào ra"
+
+msgid "IO Write Syscalls"
+msgstr "Số lời gọi hệ thống ghi vào ra"
+
+msgid "IO Write Syscalls Rate"
+msgstr "Tốc độ lời gọi hệ thống ghi vào ra"
+
+msgid "Insufficient permissions."
+msgstr "Không đủ quyền."
+
+msgid "Login"
+msgstr "Đăng nhập"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Nice Level"
+msgstr "Mức nice"
+
+msgid "No matching process was found."
+msgstr "Không tìm thấy tiến trình nào khớp."
+
+msgid "Not supported on the current system."
+msgstr "Không được hỗ trợ trên hệ thống hiện tại."
+
+msgid "PID"
+msgstr "PID"
+
+msgid "Parent PID"
+msgstr "PID cha"
+
+msgctxt "Priority Class"
+msgid "Best Effort"
+msgstr "Nỗ lực tối đa"
+
+msgctxt "Priority Class"
+msgid "Idle"
+msgstr "Rảnh"
+
+msgctxt "Priority Class"
+msgid "None"
+msgstr "Không"
+
+msgctxt "Priority Class"
+msgid "Real Time"
+msgstr "Thời gian thực"
+
+msgctxt "Priority Class"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "Private"
+msgstr "Riêng"
+
+msgid "Private Memory Usage"
+msgstr "Lượng dùng bộ nhớ riêng"
+
+msgctxt "Process Niceness"
+msgid "High priority"
+msgstr "Ưu tiên cao"
+
+msgctxt "Process Niceness"
+msgid "Low priority"
+msgstr "Ưu tiên thấp"
+
+msgctxt "Process Niceness"
+msgid "Normal"
+msgstr "Thường"
+
+msgctxt "Process Niceness"
+msgid "Very high priority"
+msgstr "Ưu tiên rất cao"
+
+msgctxt "Process Niceness"
+msgid "Very low priority"
+msgstr "Ưu tiên rất thấp"
+
+msgid "Read"
+msgstr "Đọc"
+
+msgid "Resident"
+msgstr "Thường trú"
+
+msgid "Resident Memory Usage"
+msgstr "Lượng dùng bộ nhớ thường trú"
+
+msgid "Scheduler"
+msgstr "Bộ lập lịch"
+
+msgctxt "Scheduler"
+msgid "Batch"
+msgstr "Theo lô"
+
+msgctxt "Scheduler"
+msgid "FIFO"
+msgstr "FIFO"
+
+msgctxt "Scheduler"
+msgid "Idle"
+msgstr "Rảnh"
+
+msgctxt "Scheduler"
+msgid "Interactive"
+msgstr "Tương tác"
+
+msgctxt "Scheduler"
+msgid "Round Robin"
+msgstr "Xoay vòng"
+
+msgid "Shared"
+msgstr "Dùng chung"
+
+msgid "Shared Memory Usage"
+msgstr "Lượng dùng bộ nhớ dùng chung"
+
+msgid "Start Time"
+msgstr "Thời gian bắt đầu"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Success"
+msgstr "Thành công"
+
+msgid "System CPU"
+msgstr "CPU hệ thống"
+
+msgid "System CPU Usage"
+msgstr "Lượng dùng CPU hệ thống"
+
+msgid "System Time"
+msgstr "Thời gian hệ thống"
+
+msgid "The amount of system CPU used by this process and all its children."
+msgstr "Lượng CPU hệ thống được dùng bởi tiến trình này và tất cả các tiến trình con của nó."
+
+msgid "The amount of userspace CPU used by this process and all its children."
+msgstr "Lượng CPU không gian người dùng được dùng bởi tiến trình này và tất cả các tiến trình con của nó."
+
+msgid "The command with which this process was launched."
+msgstr "Lệnh đã dùng để khởi chạy tiến trình này."
+
+msgid "The controlling terminal on which this process is running."
+msgstr "Thiết bị cuối điều khiển mà tiến trình này đang chạy trên đó."
+
+msgid "The current total CPU usage of the process."
+msgstr "Tổng lượng dùng CPU hiện tại của tiến trình."
+
+msgid "The priority with which this process is being run. For the normal scheduler, this ranges from 19 (very nice, least priority) to -19 (top priority)."
+msgstr "Độ ưu tiên mà tiến trình này đang chạy. Với bộ lập lịch thường, giá trị này từ 19 (rất nhường nhịn, ưu tiên thấp nhất) đến -19 (ưu tiên cao nhất)."
+
+msgid "The process name."
+msgstr "Tên tiến trình."
+
+msgid "The rate of data being read from disk."
+msgstr "Tốc độ đọc dữ liệu từ đĩa."
+
+msgid "The rate of data being written to the disk."
+msgstr "Tốc độ ghi dữ liệu vào đĩa."
+
+msgid "The read rate for all of a process' IO, including disk cache and other nonphysical IO."
+msgstr "Tốc độ đọc của mọi thao tác vào ra của tiến trình, gồm cả bộ đệm đĩa và các thao tác vào ra phi vật lý khác."
+
+msgid "The total amount of CPU used by this process and all its children."
+msgstr "Tổng lượng CPU được dùng bởi tiến trình này và tất cả các tiến trình con của nó."
+
+msgid "The total user and system time that this process has been running for"
+msgstr "Tổng thời gian người dùng và hệ thống mà tiến trình này đã chạy"
+
+msgid "The unique Process ID that identifies this process."
+msgstr "Mã tiến trình duy nhất để nhận diện tiến trình này."
+
+msgid "The user cancelled."
+msgstr "Người dùng đã huỷ."
+
+msgid "The user who owns this process."
+msgstr "Người dùng sở hữu tiến trình này."
+
+msgid "The write rate for all of a process' IO, including disk cache and other nonphysical IO."
+msgstr "Tốc độ ghi của mọi thao tác vào ra của tiến trình, gồm cả bộ đệm đĩa và các thao tác vào ra phi vật lý khác."
+
+msgid "This is approximately the amount of real physical memory that this process's shared libraries are using. This memory is shared among all processes that use this library."
+msgstr "Đây là xấp xỉ lượng bộ nhớ vật lý thực mà các thư viện dùng chung của tiến trình này đang dùng. Bộ nhớ này được dùng chung giữa mọi tiến trình dùng thư viện đó."
+
+msgid "This is the amount of physical memory that this process is using and includes the amount of memory used by shared libraries."
+msgstr "Đây là lượng bộ nhớ vật lý mà tiến trình này đang dùng, gồm cả lượng bộ nhớ do các thư viện dùng chung sử dụng."
+
+msgid "This is the amount of physical memory that this process is using by itself, and approximates the Private memory usage of the process. It does not include any swapped out memory, nor the code size of its shared libraries."
+msgstr "Đây là lượng bộ nhớ vật lý mà riêng tiến trình này đang dùng, xấp xỉ lượng dùng bộ nhớ riêng của tiến trình. Nó không gồm bộ nhớ đã bị tráo đổi ra, cũng không gồm kích thước mã của các thư viện dùng chung."
+
+msgid "This is the amount of virtual memory space that the process is using, included shared libraries, graphics memory, files on disk, and so on. This number is almost meaningless."
+msgstr "Đây là lượng không gian bộ nhớ ảo mà tiến trình đang dùng, gồm cả thư viện dùng chung, bộ nhớ đồ hoạ, tệp trên đĩa, v.v. Con số này gần như vô nghĩa."
+
+msgid "Threads"
+msgstr "Luồng"
+
+msgid "Time"
+msgstr "Thời gian"
+
+msgid "Total CPU Usage"
+msgstr "Tổng lượng dùng CPU"
+
+msgid "Total Time"
+msgstr "Tổng thời gian"
+
+msgid "Tracer Pid"
+msgstr "PID trình theo vết"
+
+msgid "UID"
+msgstr "UID"
+
+msgid "User CPU"
+msgstr "CPU người dùng"
+
+msgid "User CPU Usage"
+msgstr "Lượng dùng CPU người dùng"
+
+msgid "User Time"
+msgstr "Thời gian người dùng"
+
+msgid "Username"
+msgstr "Tên người dùng"
+
+msgid "VM Size"
+msgstr "Kích thước bộ nhớ ảo"
+
+msgid "Write"
+msgstr "Ghi"
+
+msgid "egid"
+msgstr "egid"
+
+msgid "fsgid"
+msgstr "fsgid"
+
+msgid "fsuid"
+msgstr "fsuid"
+
+msgid "gid"
+msgstr "gid"
+
+msgctxt "process status"
+msgid "disk sleep"
+msgstr "đang chờ đĩa"
+
+msgctxt "process status"
+msgid "finished"
+msgstr "đã kết thúc"
+
+msgctxt "process status"
+msgid "paging"
+msgstr "đang phân trang"
+
+msgctxt "process status"
+msgid "running"
+msgstr "đang chạy"
+
+msgctxt "process status"
+msgid "sleeping"
+msgstr "đang ngủ"
+
+msgctxt "process status"
+msgid "stopped"
+msgstr "đã dừng"
+
+msgctxt "process status"
+msgid "unknown"
+msgstr "không rõ"
+
+msgctxt "process status"
+msgid "zombie"
+msgstr "xác sống"
+
+msgid "sgid"
+msgstr "sgid"
+
+msgid "suid"
+msgstr "suid"
+
+msgid "tty"
+msgstr "tty"

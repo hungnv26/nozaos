@@ -1,0 +1,798 @@
+# plasma_shell_org.kde.plasma.desktop: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt " @info:other accessible for badge indicating new widget"
+msgid "Recently installed"
+msgstr "Mới cài đặt gần đây"
+
+msgctxt "%1 is a boot loader entry"
+msgid "When restarted, the computer will switch to %1."
+msgstr "Khi khởi động lại, máy tính sẽ chuyển sang %1."
+
+msgid "&Cancel"
+msgstr "Huỷ"
+
+msgid "&Hibernate"
+msgstr "Ngủ đông"
+
+msgid "&Hibernate Now"
+msgstr "Ngủ đông ngay"
+
+msgid "&Log Out"
+msgstr "Đăng xuất"
+
+msgid "&Log Out Now"
+msgstr "Đăng xuất ngay"
+
+msgid "&Restart"
+msgstr "Khởi động lại"
+
+msgid "&Restart Now"
+msgstr "Khởi động lại ngay"
+
+msgid "&Shut Down"
+msgstr "Tắt máy"
+
+msgid "&Shut Down Now"
+msgstr "Tắt máy ngay"
+
+msgctxt "@action shows when dragging file over item"
+msgid ""
+"Move to\n"
+"this activity"
+msgstr ""
+"Chuyển đến\n"
+"Hoạt động này"
+
+msgctxt "@action shows when dragging file over item"
+msgid ""
+"Show also\n"
+"in this activity"
+msgstr ""
+"Hiện cả\n"
+"ở Hoạt động này"
+
+msgctxt "@action:button"
+msgid "&Hibernate"
+msgstr "Ngủ đông"
+
+msgctxt "@action:button"
+msgid "Add Action"
+msgstr "Thêm hành động"
+
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Áp dụng"
+
+msgctxt "@action:button"
+msgid "Apply Now"
+msgstr "Áp dụng ngay"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action:button"
+msgid "Copy to Clipboard"
+msgstr "Chép vào bảng nháp"
+
+msgctxt "@action:button"
+msgid "Exit Edit Mode"
+msgstr "Thoát khỏi chế độ sửa"
+
+msgctxt "@action:button"
+msgid "Get New Plugins…"
+msgstr "Lấy phần cài cắm mới…"
+
+msgctxt "@action:button"
+msgid "Get New Widgets…"
+msgstr "Lấy phụ kiện mới…"
+
+msgctxt "@action:button"
+msgid "More"
+msgstr "Thêm"
+
+msgctxt "@action:button"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "@action:button"
+msgid "Read License"
+msgstr "Đọc giấy phép"
+
+msgctxt "@action:button"
+msgid "Remove all instances"
+msgstr "Xoá tất cả các bản đang chạy"
+
+msgctxt "@action:button"
+msgid "Slee&p"
+msgstr "Ngủ"
+
+msgctxt "@action:button"
+msgid "Switch &User"
+msgstr "Đổi người dùng"
+
+msgctxt "@action:button Accessible only"
+msgid "Next track"
+msgstr "Bài sau"
+
+msgctxt "@action:button Accessible only"
+msgid "Play or Pause media"
+msgstr "Phát hoặc tạm dừng phương tiện"
+
+msgctxt "@action:button Accessible only"
+msgid "Previous track"
+msgstr "Bài trước"
+
+msgctxt "@action:button Clone the panel"
+msgid "Clone Panel"
+msgstr "Nhân bản bảng"
+
+msgctxt "@action:button Close the panel configuration window"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "@action:button Close the panel configuration window and exit edit mode"
+msgid "Exit Edit Mode"
+msgstr "Thoát khỏi chế độ sửa"
+
+msgctxt "@action:button Close window"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "@action:button Delete the panel"
+msgid "Delete Panel"
+msgstr "Xoá bảng"
+
+msgctxt "@action:button Keep short"
+msgid "Install Updates and Restart"
+msgstr "Cài bản cập nhật và khởi động lại"
+
+msgctxt "@action:button Keep short"
+msgid "Install Updates and Shut Down"
+msgstr "Cài bản cập nhật và tắt máy"
+
+msgctxt "@action:button The word 'new' refers to widgets"
+msgid "Get New…"
+msgstr "Lấy mới…"
+
+msgctxt "@action:button accessible description, %1 number of instances %2 is widget name"
+msgid "Remove running instance of widget %2"
+msgid_plural "Remove all %1 running instances of widget %2"
+msgstr[0] "Xoá tất cả %1 bản đang chạy của phụ kiện %2"
+
+msgctxt "@action:button accessible for close button"
+msgid "Close Widget Explorer"
+msgstr "Đóng trình duyệt phụ kiện"
+
+msgctxt "@action:button accessible name"
+msgid "Focus Shortcut Setter"
+msgstr "Nút đặt phím tắt lấy tiêu điểm"
+
+msgctxt "@action:button accessible only"
+msgid "Unlock"
+msgstr "Mở khoá"
+
+msgctxt "@action:button accessible only, %1 is widget name"
+msgid "Add %1"
+msgstr "Thêm %1"
+
+msgctxt "@action:button accessible only, %1 is widget name"
+msgid "Cancel pending uninstallation for widget %1"
+msgstr "Huỷ việc gỡ bỏ đang chờ của phụ kiện %1"
+
+msgctxt "@action:button accessible only, %1 is widget name"
+msgid "Mark widget %1 for uninstallation. Requires confirmation"
+msgstr "Đánh dấu phụ kiện %1 để gỡ bỏ. Cần xác nhận"
+
+msgctxt "@action:button active state for button recording mouse input"
+msgid "Input Here"
+msgstr "Nhập vào đây"
+
+msgctxt "@action:button icononly for tooltip & accessible %1 is url"
+msgid "Open website %1"
+msgstr "Mở trang web %1"
+
+msgctxt "@action:button inactive state for button recording mouse input"
+msgid "Add Action"
+msgstr "Thêm hành động"
+
+msgctxt "@action:button label of button to open a menu that lets you add widgets or spacers"
+msgid "Add New"
+msgstr "Thêm mới"
+
+msgctxt "@action:button like listbox, switches category to all widgets"
+msgid "All Widgets"
+msgstr "Tất cả phụ kiện"
+
+msgctxt "@action:button no-password unlock"
+msgid "Unlock"
+msgstr "Mở khoá"
+
+msgctxt "@action:button opens Activity kcm"
+msgid "Create activity…"
+msgstr "Tạo Hoạt động…"
+
+msgctxt "@action:button opens dialog"
+msgid "View Error Details…"
+msgstr "Xem chi tiết lỗi…"
+
+msgctxt "@action:button set keyboard shortcut for"
+msgid "Activate widget as if clicked:"
+msgstr "Kích hoạt phụ kiện như khi được bấm:"
+
+msgctxt "@action:button tooltip and accessible cancel uninstall widget"
+msgid "Cancel Uninstallation"
+msgstr "Huỷ gỡ bỏ"
+
+msgctxt "@action:button tooltip and accessible uninstall widget"
+msgid "Mark for Uninstallation"
+msgstr "Đánh dấu để gỡ bỏ"
+
+msgctxt "@action:button tooltip only"
+msgid "Categories"
+msgstr "Danh mục"
+
+msgctxt "@action:button tooltip only"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgctxt "@action:button tooltip only, close panel"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "@action:button tooltip only, opens kcm"
+msgid "Configure Activities"
+msgstr "Cấu hình Hoạt động"
+
+msgctxt "@action:button tooltip only, opens kcm showing the indicated activity"
+msgid "Configure Activity “%1”"
+msgstr "Cấu hình Hoạt động “%1”"
+
+msgctxt "@action:button uninstall widgets in widget explorer"
+msgid "Uninstall (%1 Widget)"
+msgid_plural "Uninstall (%1 Widgets)"
+msgstr[0] "Gỡ bỏ (%1 phụ kiện)"
+
+msgctxt "@action:button urlbutton"
+msgid "Report an issue"
+msgstr "Báo cáo vấn đề"
+
+msgctxt "@action:inmenu"
+msgid "Move to Screen %1"
+msgstr "Chuyển đến màn hình %1"
+
+msgctxt "@action:inmenu"
+msgid "Remove Desktop"
+msgstr "Xoá bàn làm việc"
+
+msgctxt "@action:inmenu"
+msgid "Remove Panel"
+msgstr "Xoá bảng"
+
+msgctxt "@action:inmenu"
+msgid "Swap with Desktop on Screen %1"
+msgstr "Hoán đổi với bàn làm việc trên màn hình %1"
+
+msgctxt "@action:menu add a margins separator"
+msgid "Margins Separator"
+msgstr "Vạch ngăn lề"
+
+msgctxt "@action:menu add a spacer"
+msgid "Spacer"
+msgstr "Khoảng trống"
+
+msgctxt "@action:menu add a widget"
+msgid "Widgets…"
+msgstr "Phụ kiện…"
+
+msgctxt "@info"
+msgid "Layout changes must be applied before other changes can be made"
+msgstr "Phải áp dụng các thay đổi bố cục trước khi có thể thực hiện thay đổi khác"
+
+msgctxt "@info % is screen name"
+msgid "%1 (primary)"
+msgstr "%1 (chính)"
+
+msgctxt "@info placeholdermessage"
+msgid "No widgets available"
+msgstr "Không có phụ kiện nào"
+
+msgctxt "@info placeholdermessage"
+msgid "No widgets matched the search terms"
+msgstr "Không có phụ kiện nào khớp với từ khoá tìm kiếm"
+
+msgctxt "@info:other accessible for badge showing applet count"
+msgid "%1 widget active"
+msgid_plural "%1 widgets active"
+msgstr[0] "%1 phụ kiện đang hoạt động"
+
+msgctxt "@info:placeholder in text field"
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgctxt "@info:status"
+msgid "Caps Lock is on"
+msgstr "Caps Lock đang bật"
+
+msgctxt "@info:status"
+msgid "No media playing"
+msgstr "Không có phương tiện nào đang phát"
+
+msgctxt "@info:status"
+msgid "No title"
+msgstr "Không có tiêu đề"
+
+msgctxt "@info:status"
+msgid "Slow Keys are enabled"
+msgstr "Phím chậm đang bật"
+
+msgctxt "@info:status"
+msgid "This authentication method is not functioning correctly. Please try another method, and check your system configuration."
+msgstr "Phương thức xác thực này đang hoạt động không đúng. Hãy thử phương thức khác và kiểm tra cấu hình hệ thống của bạn."
+
+msgctxt "@info:status"
+msgid "Unlocking failed"
+msgstr "Mở khoá thất bại"
+
+msgctxt "@info:status currently active activity"
+msgid "Currently being used"
+msgstr "Đang được dùng"
+
+msgctxt "@info:status inlinemessage"
+msgid "Layout changes have been restricted by the system administrator"
+msgstr "Việc thay đổi bố cục đã bị quản trị viên hệ thống hạn chế"
+
+msgctxt "@info:tooltip"
+msgid "Press this keyboard shortcut to move focus to the Panel"
+msgstr "Nhấn phím tắt này để chuyển tiêu điểm đến bảng"
+
+msgctxt "@info:tooltip"
+msgid "The current Plasma style does not support opacity options."
+msgstr "Kiểu cách Plasma hiện tại không hỗ trợ các lựa chọn độ mờ đục."
+
+msgctxt "@info:tooltip"
+msgid "Unsupported Widget"
+msgstr "Phụ kiện không được hỗ trợ"
+
+msgctxt "@info:tooltip for button"
+msgid "Close Panel Settings window and exit Edit Mode"
+msgstr "Đóng cửa sổ thiết lập bảng và thoát khỏi chế độ sửa"
+
+msgctxt "@info:tooltip for button"
+msgid "Create a new panel with the same settings and applets"
+msgstr "Tạo một bảng mới với cùng thiết lập và tiểu ứng dụng"
+
+msgctxt "@info:tooltip for button"
+msgid "Remove this panel; this action can be undone"
+msgstr "Xoá bảng này; hành động này có thể hoàn tác"
+
+msgctxt "@info:tooltip slider handle"
+msgid "Double-click to reset."
+msgstr "Bấm đúp để đặt lại."
+
+msgctxt "@info:tooltip slider handle"
+msgid "Drag to change maximum height."
+msgstr "Kéo để đổi chiều cao tối đa."
+
+msgctxt "@info:tooltip slider handle"
+msgid "Drag to change maximum width."
+msgstr "Kéo để đổi chiều rộng tối đa."
+
+msgctxt "@info:tooltip slider handle"
+msgid "Drag to change minimum height."
+msgstr "Kéo để đổi chiều cao tối thiểu."
+
+msgctxt "@info:tooltip slider handle"
+msgid "Drag to change minimum width."
+msgstr "Kéo để đổi chiều rộng tối thiểu."
+
+msgctxt "@info:tooltip slider handle"
+msgid ""
+"Drag to change position on this screen edge.\n"
+"Double-click to reset."
+msgstr ""
+"Kéo để đổi vị trí trên cạnh màn hình này.\n"
+"Bấm đúp để đặt lại."
+
+msgctxt "@info:usagetip"
+msgid "(or scan your fingerprint on the reader)"
+msgstr "(hoặc quét vân tay của bạn trên đầu đọc)"
+
+msgctxt "@info:usagetip"
+msgid "(or scan your smartcard)"
+msgstr "(hoặc quét thẻ thông minh của bạn)"
+
+msgctxt "@info:usagetip"
+msgid "You can drag Panels and Desktops around to move them to different screens."
+msgstr "Bạn có thể kéo các bảng và bàn làm việc để chuyển chúng sang màn hình khác."
+
+msgctxt "@info:whatsthis Accessible description for button"
+msgid "Button to set the shortcut for the panel to gain focus"
+msgstr "Nút đặt phím tắt để bảng nhận tiêu điểm"
+
+msgctxt "@info:whatsthis Accessible description for panel widget %1"
+msgid "Open %1"
+msgstr "Mở %1"
+
+msgctxt "@info:whatsthis Accessible description for sidebar entries opening configuration page"
+msgid "Open configuration page"
+msgstr "Mở trang cấu hình"
+
+msgctxt "@info:whatsthis Accessible name"
+msgid "Panel Focus Indicator"
+msgstr "Chỉ báo tiêu điểm của bảng"
+
+msgctxt "@item:inlistbox"
+msgid "Adaptive"
+msgstr "Thích ứng"
+
+msgctxt "@item:inlistbox"
+msgid "Always visible"
+msgstr "Luôn hiện"
+
+msgctxt "@item:inlistbox"
+msgid "Auto hide"
+msgstr "Tự động ẩn"
+
+msgctxt "@item:inlistbox"
+msgid "Bottom"
+msgstr "Dưới"
+
+msgctxt "@item:inlistbox"
+msgid "Center"
+msgstr "Giữa"
+
+msgctxt "@item:inlistbox"
+msgid "Dodge windows"
+msgstr "Né cửa sổ"
+
+msgctxt "@item:inlistbox"
+msgid "Left"
+msgstr "Trái"
+
+msgctxt "@item:inlistbox"
+msgid "Opaque"
+msgstr "Đục"
+
+msgctxt "@item:inlistbox"
+msgid "Right"
+msgstr "Phải"
+
+msgctxt "@item:inlistbox"
+msgid "Top"
+msgstr "Trên"
+
+msgctxt "@item:inlistbox"
+msgid "Translucent"
+msgstr "Trong mờ"
+
+msgctxt "@item:inlistbox"
+msgid "Windows go below"
+msgstr "Cửa sổ nằm bên dưới"
+
+msgctxt "@item:inlistbox Option to disable floating panels or applets"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "@item:inlistbox Option to make only panel applets always float"
+msgid "Applets only"
+msgstr "Chỉ tiểu ứng dụng"
+
+msgctxt "@item:inlistbox Option to make panel and applets floating"
+msgid "Panel and applets"
+msgstr "Bảng và tiểu ứng dụng"
+
+msgctxt "@item:inlistbox panel fills the full height of the display"
+msgid "Fill height"
+msgstr "Lấp đầy chiều cao"
+
+msgctxt "@item:inlistbox panel fills the full width of the display"
+msgid "Fill width"
+msgstr "Lấp đầy chiều rộng"
+
+msgctxt "@item:inlistbox panel is just big enough to fit its content"
+msgid "Fit content"
+msgstr "Vừa nội dung"
+
+msgctxt "@item:inlistbox panel size"
+msgid "Custom"
+msgstr "Tự chọn"
+
+msgctxt "@label %1 is the short SPDX text for the license"
+msgid "License: %1"
+msgstr "Giấy phép: %1"
+
+msgctxt "@label dialog body"
+msgid "The current page has unsaved changes. Apply the changes or discard them?"
+msgstr "Trang hiện tại có các thay đổi chưa lưu. Áp dụng hay bỏ các thay đổi đó?"
+
+msgctxt "@label for shortcuts"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "@label for shortcuts"
+msgid "Back-Button"
+msgstr "Nút lùi"
+
+msgctxt "@label for shortcuts"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgctxt "@label for shortcuts"
+msgid "Forward-Button"
+msgstr "Nút tiến"
+
+msgctxt "@label for shortcuts"
+msgid "Horizontal-Scroll"
+msgstr "Cuộn ngang"
+
+msgctxt "@label for shortcuts"
+msgid "Left-Button"
+msgstr "Nút trái"
+
+msgctxt "@label for shortcuts"
+msgid "Meta"
+msgstr "Meta"
+
+msgctxt "@label for shortcuts"
+msgid "Middle-Button"
+msgstr "Nút giữa"
+
+msgctxt "@label for shortcuts"
+msgid "Right-Button"
+msgstr "Nút phải"
+
+msgctxt "@label for shortcuts"
+msgid "Shift"
+msgstr "Shift"
+
+msgctxt "@label for shortcuts"
+msgid "Vertical-Scroll"
+msgstr "Cuộn dọc"
+
+msgctxt "@label panel screen edge"
+msgid "Bottom"
+msgstr "Dưới"
+
+msgctxt "@label panel screen edge"
+msgid "Left"
+msgstr "Trái"
+
+msgctxt "@label panel screen edge"
+msgid "Right"
+msgstr "Phải"
+
+msgctxt "@label panel screen edge"
+msgid "Top"
+msgstr "Trên"
+
+msgctxt "@label:listbox"
+msgid "Layout:"
+msgstr "Bố cục:"
+
+msgctxt "@label:listbox"
+msgid "Wallpaper type:"
+msgstr "Kiểu hình nền:"
+
+msgctxt "@label:spinbox"
+msgid "Panel Height:"
+msgstr "Chiều cao bảng:"
+
+msgctxt "@label:spinbox"
+msgid "Panel Width:"
+msgstr "Chiều rộng bảng:"
+
+msgctxt "@label:textbox accessible"
+msgid "Search through widgets"
+msgstr "Tìm trong các phụ kiện"
+
+msgctxt "@option:check"
+msgid "Show under unlocking prompt"
+msgstr "Hiện bên dưới lời nhắc mở khoá"
+
+msgctxt "@option:radio"
+msgid "Always show clock"
+msgstr "Luôn hiện đồng hồ"
+
+msgctxt "@option:radio"
+msgid "Never show clock"
+msgstr "Không bao giờ hiện đồng hồ"
+
+msgctxt "@option:radio"
+msgid "Show clock only on unlocking prompt"
+msgstr "Chỉ hiện đồng hồ ở lời nhắc mở khoá"
+
+msgctxt "@option:radio Clock always shown"
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgctxt "@option:radio Clock never shown"
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgctxt "@option:radio Clock shown only while unlock prompt is visible"
+msgid "On unlocking prompt"
+msgstr "Ở lời nhắc mở khoá"
+
+msgctxt "@title license information"
+msgid "Copyright"
+msgstr "Bản quyền"
+
+msgctxt "@title: group"
+msgid "Show clock:"
+msgstr "Hiện đồng hồ:"
+
+msgctxt "@title: group UI controls for playback of multimedia content"
+msgid "Media controls:"
+msgstr "Điều khiển phương tiện:"
+
+msgctxt "@title:group"
+msgid "Alignment"
+msgstr "Căn chỉnh"
+
+msgctxt "@title:group"
+msgid "Authors"
+msgstr "Tác giả"
+
+msgctxt "@title:group"
+msgid "Credits"
+msgstr "Ghi công"
+
+msgctxt "@title:group"
+msgid "Get Help"
+msgstr "Nhận trợ giúp"
+
+msgctxt "@title:group"
+msgid "Opacity"
+msgstr "Độ mờ đục"
+
+msgctxt "@title:group"
+msgid "Position"
+msgstr "Vị trí"
+
+msgctxt "@title:group"
+msgid "Translators"
+msgstr "Người dịch"
+
+msgctxt "@title:group"
+msgid "Visibility"
+msgstr "Hiển thị"
+
+msgctxt "@title:group"
+msgid "Website"
+msgstr "Trang web"
+
+msgctxt "@title:group Degree of floatingness of panel and applets"
+msgid "Floating"
+msgstr "Nổi"
+
+msgctxt "@title:group for About dialog page"
+msgid "About"
+msgstr "Thông tin"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "Keyboard Shortcuts"
+msgstr "Phím tắt"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "Mouse Actions"
+msgstr "Hành động chuột"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "Wallpaper"
+msgstr "Hình nền"
+
+msgctxt "@title:group for widget grid"
+msgid "Widgets"
+msgstr "Phụ kiện"
+
+msgctxt "@title:group panel height"
+msgid "Height"
+msgstr "Chiều cao"
+
+msgctxt "@title:group panel width"
+msgid "Width"
+msgstr "Chiều rộng"
+
+msgctxt "@title:group shortcut that moves focus to the panel"
+msgid "Focus shortcut:"
+msgstr "Phím tắt lấy tiêu điểm:"
+
+msgctxt "@title:window"
+msgid "Activities"
+msgstr "Hoạt động"
+
+msgctxt "@title:window"
+msgid "Manage Panels and Desktops"
+msgstr "Quản lý bảng và bàn làm việc"
+
+msgctxt "@title:window"
+msgid "Panel Settings"
+msgstr "Thiết lập bảng"
+
+msgctxt "@title:window About this widget"
+msgid "About"
+msgstr "Thông tin"
+
+msgctxt "@title:window dialog title"
+msgid "Apply Settings"
+msgstr "Áp dụng thiết lập"
+
+msgctxt "@title:window for configuration page"
+msgid "Shortcuts"
+msgstr "Phím tắt"
+
+msgctxt "@title:window for widget alternatives explorer"
+msgid "Alternative Widgets"
+msgstr "Phụ kiện thay thế"
+
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "Đổi bố cục"
+
+msgctxt "Button to show/hide virtual keyboard"
+msgid "Virtual Keyboard"
+msgstr "Bàn phím ảo"
+
+msgid "Installing software updates and restarting in 1 second"
+msgid_plural "Installing software updates and restarting in %1 seconds"
+msgstr[0] "Sẽ cài bản cập nhật phần mềm và khởi động lại sau %1 giây"
+
+msgid "Installing software updates and shutting down in 1 second"
+msgid_plural "Installing software updates and shutting down in %1 seconds"
+msgstr[0] "Sẽ cài bản cập nhật phần mềm và tắt máy sau %1 giây"
+
+msgid "Logging out in 1 second"
+msgid_plural "Logging out in %1 seconds"
+msgstr[0] "Sẽ đăng xuất sau %1 giây"
+
+msgid "One other user is currently logged in. If the computer is shut down or restarted, that user may lose work."
+msgid_plural "%1 other users are currently logged in. If the computer is shut down or restarted, those users may lose work."
+msgstr[0] "%1 người dùng khác hiện đang đăng nhập. Nếu máy tính bị tắt hoặc khởi động lại, những người dùng đó có thể mất dữ liệu đang làm."
+
+msgid "Restarting in 1 second"
+msgid_plural "Restarting in %1 seconds"
+msgstr[0] "Sẽ khởi động lại sau %1 giây"
+
+msgid "Shutting down in 1 second"
+msgid_plural "Shutting down in %1 seconds"
+msgstr[0] "Sẽ tắt máy sau %1 giây"
+
+msgctxt "Suspend to RAM"
+msgid "Slee&p"
+msgstr "Ngủ"
+
+msgctxt "Suspend to RAM"
+msgid "Slee&p Now"
+msgstr "Ngủ ngay"
+
+msgctxt "Text displayed on top of newly-installed widgets"
+msgid "New!"
+msgstr "Mới!"
+
+msgid "When restarted, the computer will enter UEFI firmware settings."
+msgstr "Khi khởi động lại, máy tính sẽ vào thiết lập phần sụn UEFI."
+
+msgid "When restarted, the computer will enter the boot loader menu."
+msgstr "Khi khởi động lại, máy tính sẽ vào trình đơn của trình nạp khởi động."
+
+msgid "When restarted, the computer will enter the firmware setup screen."
+msgstr "Khi khởi động lại, máy tính sẽ vào màn hình cài đặt phần sụn."
+
+msgctxt "action:button"
+msgid "Set Position…"
+msgstr "Đặt vị trí…"
+
+msgctxt "plasma_shell_org.kde.plasma.desktop"
+msgid "Send an email to %1"
+msgstr "Gửi thư điện tử đến %1"

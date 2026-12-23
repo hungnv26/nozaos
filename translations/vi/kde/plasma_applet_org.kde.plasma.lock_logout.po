@@ -1,0 +1,33 @@
+# plasma_applet_org.kde.plasma.lock_logout: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info:tooltip"
+msgid "Show logout screen"
+msgstr "Hiện màn hình đăng xuất"
+
+msgid "Log out"
+msgstr "Đăng xuất"
+
+msgid "Log out, turn off, or restart the computer"
+msgstr "Đăng xuất, tắt hoặc khởi động lại máy tính"
+
+msgid "Restart"
+msgstr "Khởi động lại"
+
+msgid "Shut down"
+msgstr "Tắt máy"
+
+msgid "Switch user…"
+msgstr "Đổi người dùng…"
+
+msgid "Unavailable"
+msgstr "Không khả dụng"

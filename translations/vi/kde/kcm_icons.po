@@ -1,0 +1,30 @@
+# kcm_icons: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete system-installed icon themes"
+msgstr "Không thể xoá các chủ đề biểu tượng do hệ thống cài đặt"
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete the active icon theme"
+msgstr "Không thể xoá chủ đề biểu tượng đang dùng"
+
+msgctxt "@info:tooltip"
+msgid "Don’t delete this icon theme"
+msgstr "Không xoá chủ đề biểu tượng này"
+
+msgctxt "@info:tooltip"
+msgid "Remove icon theme"
+msgstr "Xoá chủ đề biểu tượng"
+
+msgid "Get New…"
+msgstr "Lấy mới…"

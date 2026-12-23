@@ -1,9 +1,13 @@
 [Desktop Entry]
 Type=Application
 Name=Windows apps
+Name[vi]=Ứng dụng Windows
 GenericName=Windows Software
+GenericName[vi]=Phần mềm Windows
 Comment=Install and run Windows apps and games
+Comment[vi]=Cài đặt và chạy ứng dụng, trò chơi Windows
 Icon=nozaos-windows-apps
 Exec=nozaos-windows-apps
 Categories=System;Emulator;
 Keywords=windows;exe;msi;wine;bottles;
+Keywords[vi]=windows;exe;msi;wine;bottles;phần mềm;

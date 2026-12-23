@@ -1,0 +1,1305 @@
+# kcalc: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid ""
+"\n"
+"\tKCalc can compute with many more digits than the number that\n"
+"\tfits on the display. This setting gives the maximum number of\n"
+"\tdigits displayed, before KCalc starts using scientific notation,\n"
+"\ti.e. notation of the type 2.34e12.\n"
+"      "
+msgstr ""
+"\n"
+"\tKCalc có thể tính toán với nhiều chữ số hơn hẳn số chữ số vừa trên màn hiển thị. Thiết lập này đặt số chữ số tối đa được hiển thị trước khi KCalc bắt đầu dùng ký hiệu khoa học, tức là cách viết kiểu 2.34e12.\n"
+"      "
+
+msgid ""
+"\n"
+"            For easier reading it's possible to visually group the individual digits into pairs\n"
+"            for example instead of 10111001 you can display 1011 1001, by setting the setting to\n"
+"            4, thus inserting a whitespace after every 4th digit.\n"
+"        "
+msgstr ""
+"\n"
+"            Để dễ đọc hơn, có thể gom các chữ số thành từng nhóm khi hiển thị, ví dụ thay vì 10111001 bạn có thể hiển thị 1011 1001 bằng cách đặt thiết lập này thành 4, tức là chèn một khoảng trắng sau mỗi 4 chữ số.\n"
+"        "
+
+msgid ""
+"\n"
+"            For easier reading it's possible to visually group the individual digits into pairs\n"
+"            for example instead of 42140213 you can display 4214 0213, by setting the setting to\n"
+"            4, thus inserting a whitespace after every 4th digit.\n"
+"        "
+msgstr ""
+"\n"
+"            Để dễ đọc hơn, có thể gom các chữ số thành từng nhóm khi hiển thị, ví dụ thay vì 42140213 bạn có thể hiển thị 4214 0213 bằng cách đặt thiết lập này thành 4, tức là chèn một khoảng trắng sau mỗi 4 chữ số.\n"
+"        "
+
+msgid ""
+"\n"
+"            For easier reading it's possible to visually group the individual digits into pairs\n"
+"            for example instead of AF1C42 you can display AF 1C 42, by setting the setting to\n"
+"            2, thus inserting a whitespace after every 2nd digit.\n"
+"        "
+msgstr ""
+"\n"
+"            Để dễ đọc hơn, có thể gom các chữ số thành từng nhóm khi hiển thị, ví dụ thay vì AF1C42 bạn có thể hiển thị AF 1C 42 bằng cách đặt thiết lập này thành 2, tức là chèn một khoảng trắng sau mỗi 2 chữ số.\n"
+"        "
+
+msgid ""
+"\n"
+"        Select to use Two's Complement notation for Binary, Octal\n"
+"        and Hexidecimal numbers. This is a common notation to represent\n"
+"        negative numbers in computers.\n"
+"      "
+msgstr ""
+"\n"
+"        Chọn để dùng cách biểu diễn bù hai cho các số nhị phân, bát phân và thập lục phân. Đây là cách biểu diễn số âm phổ biến trong máy tính.\n"
+"      "
+
+msgid "%"
+msgstr "%"
+
+msgid "&Background:"
+msgstr "Nền:"
+
+msgid "&Beep on error"
+msgstr "Kêu bíp khi có lỗi"
+
+msgid "&Button font:"
+msgstr "Phông chữ của nút:"
+
+msgid "&Constants"
+msgstr "Hằng số"
+
+msgid "&Constants:"
+msgstr "Hằng số:"
+
+msgid "&Deg"
+msgstr "Deg"
+
+msgid "&Display font:"
+msgstr "Phông chữ của màn hiển thị:"
+
+msgid "&Foreground:"
+msgstr "Tiền cảnh:"
+
+msgid "&Functions:"
+msgstr "Hàm:"
+
+msgid "&Grad"
+msgstr "Grad"
+
+msgid "&History font:"
+msgstr "Phông chữ của lịch sử:"
+
+msgid "&Maximum number of digits:"
+msgstr "Số chữ số tối đa:"
+
+msgid "&Memory:"
+msgstr "Bộ nhớ:"
+
+msgid "&Numbers:"
+msgstr "Số:"
+
+msgid "&Rad"
+msgstr "Rad"
+
+msgid "&Settings"
+msgstr "Thiết lập"
+
+msgctxt "( calculator button"
+msgid "("
+msgstr "("
+
+msgctxt ") calculator button"
+msgid ")"
+msgstr ")"
+
+msgctxt "+ calculator button"
+msgid "+"
+msgstr "+"
+
+msgid "+/−"
+msgstr "+/−"
+
+msgctxt "- calculator button"
+msgid "−"
+msgstr "−"
+
+msgctxt ". calculator button"
+msgid "."
+msgstr ","
+
+msgid "0"
+msgstr "0"
+
+msgid "1"
+msgstr "1"
+
+msgid "1/X"
+msgstr "1/X"
+
+msgid "10 to the power of x"
+msgstr "10 luỹ thừa x"
+
+msgctxt "10 to the power of x"
+msgid "10<sup>x</sup>"
+msgstr "10<sup>x</sup>"
+
+msgid "2"
+msgstr "2"
+
+msgid "3"
+msgstr "3"
+
+msgid "4"
+msgstr "4"
+
+msgid "5"
+msgstr "5"
+
+msgid "6"
+msgstr "6"
+
+msgid "7"
+msgstr "7"
+
+msgid "8"
+msgstr "8"
+
+msgid "9"
+msgstr "9"
+
+msgctxt "= calculator button"
+msgid "="
+msgstr "="
+
+msgctxt "@action:inmenu"
+msgid "&Copy"
+msgstr "Chép"
+
+msgctxt "@info:tooltip"
+msgid "Bit %1 = %2"
+msgstr "Bit %1 = %2"
+
+msgctxt "@label accessibility description of the calculation result display"
+msgid "Result Display"
+msgstr "Màn hiển thị kết quả"
+
+msgid "A"
+msgstr "A"
+
+msgid "A very simple mode where only the basic calculator buttons are shown"
+msgstr "Một chế độ rất đơn giản, chỉ hiện các nút máy tính cơ bản"
+
+msgid "AC"
+msgstr "AC"
+
+msgid "AND"
+msgstr "AND"
+
+msgid "Aaron J. Seigo"
+msgstr "Aaron J. Seigo"
+
+msgid "Add"
+msgstr "Cộng"
+
+msgid "Add display to memory"
+msgstr "Cộng số đang hiển thị vào bộ nhớ"
+
+msgctxt "Add display to memory"
+msgid "M+"
+msgstr "M+"
+
+msgid "Add to memory"
+msgstr "Cộng vào bộ nhớ"
+
+msgid "All clear"
+msgstr "Xoá tất cả"
+
+msgid "Arc cosine"
+msgstr "Arc cosin"
+
+msgctxt "Arc cosine"
+msgid "acos"
+msgstr "acos"
+
+msgid "Arc sine"
+msgstr "Arc sin"
+
+msgctxt "Arc sine"
+msgid "asin"
+msgstr "asin"
+
+msgid "Arc tangent"
+msgstr "Arc tang"
+
+msgctxt "Arc tangent"
+msgid "atan"
+msgstr "atan"
+
+msgid "Atomic && Nuclear"
+msgstr "Nguyên tử && hạt nhân"
+
+msgid "Atomic Mass Unit"
+msgstr "Đơn vị khối lượng nguyên tử"
+
+msgid "Avogadro's Number"
+msgstr "Số Avogadro"
+
+msgid "B"
+msgstr "B"
+
+msgid "BIN"
+msgstr "BIN"
+
+msgid "Background"
+msgstr "Nền"
+
+msgid "Backspace"
+msgstr "Backspace"
+
+msgid "Bernd Johannes Wuebben"
+msgstr "Bernd Johannes Wuebben"
+
+msgid "Binary"
+msgstr "Nhị phân"
+
+msgid "Binary figures will be separated by a whitespace after every Xth digit."
+msgstr "Các chữ số nhị phân sẽ được tách bằng một khoảng trắng sau mỗi X chữ số."
+
+msgctxt "Binary indicator in status bar"
+msgid "BIN"
+msgstr "BIN"
+
+msgctxt "Binary numeral system"
+msgid "Bin"
+msgstr "Bin"
+
+msgid "Bitwise AND"
+msgstr "AND theo bit"
+
+msgid "Bitwise OR"
+msgstr "OR theo bit"
+
+msgid "Bitwise XOR"
+msgstr "XOR theo bit"
+
+msgid "Boltzmann Constant"
+msgstr "Hằng số Boltzmann"
+
+msgid "Button & Display Colors"
+msgstr "Màu nút và màn hiển thị"
+
+msgid "Button Colors"
+msgstr "Màu nút"
+
+msgid "C"
+msgstr "C"
+
+msgid "C1"
+msgstr "C1"
+
+msgid "C2"
+msgstr "C2"
+
+msgid "C3"
+msgstr "C3"
+
+msgid "C4"
+msgstr "C4"
+
+msgid "C5"
+msgstr "C5"
+
+msgid "C6"
+msgstr "C6"
+
+msgid "CSt"
+msgstr "CSt"
+
+msgid "Change sign"
+msgstr "Đổi dấu"
+
+msgid "Charles Samuels"
+msgstr "Charles Samuels"
+
+msgid "Choose From List"
+msgstr "Chọn từ danh sách"
+
+msgid "Chris Howells"
+msgstr "Chris Howells"
+
+msgid "Clear"
+msgstr "Xoá"
+
+msgid "Clear all"
+msgstr "Xoá tất cả"
+
+msgid "Clear data store"
+msgstr "Xoá kho dữ liệu"
+
+msgid "Click on a Bit to toggle it."
+msgstr "Bấm vào một bit để bật/tắt nó."
+
+msgid "Close parenthesis"
+msgstr "Đóng ngoặc"
+
+msgid "Cmp"
+msgstr "Cmp"
+
+msgid "Colors"
+msgstr "Màu"
+
+msgid "Constants"
+msgstr "Hằng số"
+
+msgid "Constants &Buttons"
+msgstr "Nút hằng số"
+
+msgid ""
+"Copyright © 2008-2013, Evan Teran\n"
+"Copyright © 2000-2026, The KDE Team\n"
+"Copyright © 2003-2005, Klaus Niederkrüger\n"
+"Copyright © 1996-2000, Bernd Johannes Wuebben"
+msgstr ""
+"Bản quyền © 2008-2013, Evan Teran\n"
+"Bản quyền © 2000-2026, Nhóm KDE\n"
+"Bản quyền © 2003-2005, Klaus Niederkrüger\n"
+"Bản quyền © 1996-2000, Bernd Johannes Wuebben"
+
+msgid "Cos"
+msgstr "Cos"
+
+msgid "Cosine"
+msgstr "Cosin"
+
+msgctxt "Cosine"
+msgid "cos"
+msgstr "cos"
+
+msgid "Ctrl+2"
+msgstr "Ctrl+2"
+
+msgid "Cube root"
+msgstr "Căn bậc ba"
+
+msgid "D"
+msgstr "D"
+
+msgid "DAT ["
+msgstr "DAT ["
+
+msgid "DEC"
+msgstr "DEC"
+
+msgid "DEG"
+msgstr "DEG"
+
+msgid "Dat"
+msgstr "Dat"
+
+msgid "David Johnson"
+msgstr "David Johnson"
+
+msgid "Dec"
+msgstr "Dec"
+
+msgctxt "Decimal indicator in status bar"
+msgid "DEC"
+msgstr "DEC"
+
+msgctxt "Decimal numeral system"
+msgid "Dec"
+msgstr "Dec"
+
+msgid "Decimal point"
+msgstr "Dấu thập phân"
+
+msgid "Define Constants"
+msgstr "Định nghĩa hằng số"
+
+msgctxt "Degree indicator in status bar"
+msgid "DEG"
+msgstr "DEG"
+
+msgid "Degrees, radians or grads"
+msgstr "Độ, radian hoặc grad"
+
+msgid "Delete last data item"
+msgstr "Xoá mục dữ liệu cuối cùng"
+
+msgctxt "Delete last data item"
+msgid "CDat"
+msgstr "CDat"
+
+msgid "Display Colors"
+msgstr "Màu màn hiển thị"
+
+msgid "Divide"
+msgstr "Chia"
+
+msgid "Division"
+msgstr "Phép chia"
+
+msgid "E"
+msgstr "E"
+
+msgid "EXP"
+msgstr "EXP"
+
+msgid "Earth Acceleration"
+msgstr "Gia tốc trọng trường Trái Đất"
+
+msgid "Easy Calculator Mode"
+msgstr "Chế độ máy tính đơn giản"
+
+msgid "Eight"
+msgstr "Tám"
+
+msgid "Electromagnetism"
+msgstr "Điện từ học"
+
+msgid "Elementary Charge"
+msgstr "Điện tích nguyên tố"
+
+msgid "Enter data"
+msgstr "Nhập dữ liệu"
+
+msgctxt "Enter data"
+msgid "Dat"
+msgstr "Dat"
+
+msgid "Equals"
+msgstr "Bằng"
+
+msgid "Espen Sand"
+msgstr "Espen Sand"
+
+msgid "Euler Number"
+msgstr "Số Euler"
+
+msgid "Evan Teran"
+msgstr "Evan Teran"
+
+msgid "Exponent"
+msgstr "Số mũ"
+
+msgid "Exponential function"
+msgstr "Hàm mũ"
+
+msgctxt "Exponential function"
+msgid "e<sup>x</sup>"
+msgstr "e<sup>x</sup>"
+
+msgid "F"
+msgstr "F"
+
+msgid "Factorial"
+msgstr "Giai thừa"
+
+msgctxt "Factorial"
+msgid "x!"
+msgstr "x!"
+
+msgid "Fine-Structure Constant"
+msgstr "Hằng số cấu trúc tinh tế"
+
+msgid "Five"
+msgstr "Năm"
+
+msgid "Follow system color scheme"
+msgstr "Theo quy hoạch màu hệ thống"
+
+msgid "Fonts"
+msgstr "Phông chữ"
+
+msgid "Force to show calculation results in scientific notation."
+msgstr "Buộc hiện kết quả tính toán theo ký hiệu khoa học."
+
+msgid "Foreground"
+msgstr "Tiền cảnh"
+
+msgid "Four"
+msgstr "Bốn"
+
+msgid "GRA"
+msgstr "GRA"
+
+msgid "Gabriel Barrantes"
+msgstr "Gabriel Barrantes"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "General Settings"
+msgstr "Thiết lập chung"
+
+msgid "Golden Ratio"
+msgstr "Tỉ lệ vàng"
+
+msgctxt "Grad indicator in status bar"
+msgid "GRA"
+msgstr "GRA"
+
+msgid "Gravitation"
+msgstr "Hấp dẫn"
+
+msgid "Gravitational Constant"
+msgstr "Hằng số hấp dẫn"
+
+msgid "Group digits"
+msgstr "Nhóm chữ số"
+
+msgid "Grouping"
+msgstr "Nhóm chữ số"
+
+msgid "H"
+msgstr "H"
+
+msgid "HEX"
+msgstr "HEX"
+
+msgid "He&xadecimals:"
+msgstr "Thập lục phân:"
+
+msgid "Hexadecimal"
+msgstr "Thập lục phân"
+
+msgid "Hexadecimal figures will be separated by a whitespace after every Xth digit."
+msgstr "Các chữ số thập lục phân sẽ được tách bằng một khoảng trắng sau mỗi X chữ số."
+
+msgctxt "Hexadecimal indicator in status bar"
+msgid "HEX"
+msgstr "HEX"
+
+msgctxt "Hexadecimal numeral system"
+msgid "Hex"
+msgstr "Hex"
+
+msgid "Hyp"
+msgstr "Hyp"
+
+msgid "Hyperbolic cosine"
+msgstr "Cosin hyperbol"
+
+msgctxt "Hyperbolic cosine"
+msgid "cosh"
+msgstr "cosh"
+
+msgid "Hyperbolic mode"
+msgstr "Chế độ hyperbol"
+
+msgid "Hyperbolic sine"
+msgstr "Sin hyperbol"
+
+msgctxt "Hyperbolic sine"
+msgid "sinh"
+msgstr "sinh"
+
+msgid "Hyperbolic tangent"
+msgstr "Tang hyperbol"
+
+msgctxt "Hyperbolic tangent"
+msgid "tanh"
+msgstr "tanh"
+
+msgid "Imaginary Unit"
+msgstr "Đơn vị ảo"
+
+msgid "Imaginary unit"
+msgstr "Đơn vị ảo"
+
+msgctxt "Imaginary unit"
+msgid "i"
+msgstr "i"
+
+msgid "Impedance of Vacuum"
+msgstr "Trở kháng chân không"
+
+msgid "Integer division"
+msgstr "Phép chia lấy phần nguyên"
+
+msgctxt "Integer division"
+msgid "IntDiv"
+msgstr "IntDiv"
+
+msgid "Inverse hyperbolic cosine"
+msgstr "Cosin hyperbol ngược"
+
+msgctxt "Inverse hyperbolic cosine"
+msgid "acosh"
+msgstr "acosh"
+
+msgid "Inverse hyperbolic sine"
+msgstr "Sin hyperbol ngược"
+
+msgctxt "Inverse hyperbolic sine"
+msgid "asinh"
+msgstr "asinh"
+
+msgid "Inverse hyperbolic tangent"
+msgstr "Tang hyperbol ngược"
+
+msgctxt "Inverse hyperbolic tangent"
+msgid "atanh"
+msgstr "atanh"
+
+msgid "KCalc"
+msgstr "KCalc"
+
+msgid "KCalc can compute with many more digits than the number that fits on the display. This setting gives the maximum number of digits displayed, before KCalc starts using scientific notation, i.e. notation of the type 2.34e12."
+msgstr "KCalc có thể tính toán với nhiều chữ số hơn hẳn số chữ số vừa trên màn hiển thị. Thiết lập này đặt số chữ số tối đa được hiển thị trước khi KCalc bắt đầu dùng ký hiệu khoa học, tức là cách viết kiểu 2.34e12."
+
+msgid "KDE Calculator"
+msgstr "Máy tính KDE"
+
+msgid "Klaus Niederkrüger"
+msgstr "Klaus Niederkrüger"
+
+msgid "L"
+msgstr "L"
+
+msgid "Last stat data erased"
+msgstr "Đã xoá dữ liệu thống kê cuối cùng"
+
+msgid "Left bit shift"
+msgstr "Dịch bit sang trái"
+
+msgid "Light Speed"
+msgstr "Tốc độ ánh sáng"
+
+msgid "List of user programmable constants"
+msgstr "Danh sách các hằng số người dùng tự đặt được"
+
+msgid "Ln"
+msgstr "Ln"
+
+msgid "Log"
+msgstr "Log"
+
+msgid "Logarithm to base 10"
+msgstr "Logarit cơ số 10"
+
+msgctxt "Logarithm to base 10"
+msgid "log"
+msgstr "log"
+
+msgid "Lsh"
+msgstr "Lsh"
+
+msgid "M+"
+msgstr "M+"
+
+msgid "MC"
+msgstr "MC"
+
+msgid "MR"
+msgstr "MR"
+
+msgid "MS"
+msgstr "MS"
+
+msgid "Maintainer"
+msgstr "Bảo trì viên"
+
+msgid "Mathematics"
+msgstr "Toán học"
+
+msgid "Maximum number of digits displayed"
+msgstr "Số chữ số tối đa được hiển thị"
+
+msgid "Maximum number of digits displayed."
+msgstr "Số chữ số tối đa được hiển thị."
+
+msgid "Mea"
+msgstr "Mea"
+
+msgid "Mean"
+msgstr "Trung bình"
+
+msgctxt "Mean"
+msgid "Mea"
+msgstr "Mea"
+
+msgid "Mean = "
+msgstr "Trung bình = "
+
+msgid "Med"
+msgstr "Med"
+
+msgid "Median"
+msgstr "Trung vị"
+
+msgid "Median ="
+msgstr "Trung vị ="
+
+msgid "Median = "
+msgstr "Trung vị = "
+
+msgid "Memory clear"
+msgstr "Xoá bộ nhớ"
+
+msgctxt "Memory cleared"
+msgid "M cleared"
+msgstr "Đã xoá M"
+
+msgctxt "Memory indicator in status bar"
+msgid "M"
+msgstr "M"
+
+msgid "Memory recall"
+msgstr "Gọi lại bộ nhớ"
+
+msgid "Memory store"
+msgstr "Lưu vào bộ nhớ"
+
+msgid "Michel Marti"
+msgstr "Michel Marti"
+
+msgid "Minus"
+msgstr "Trừ"
+
+msgid "Misc"
+msgstr "Khác"
+
+msgid "Mod"
+msgstr "Mod"
+
+msgid "Mode with additional statistics buttons and optional constants buttons"
+msgstr "Chế độ có thêm các nút thống kê và các nút hằng số tuỳ chọn"
+
+msgid "Mode with logic buttons and selectable base. Optional bit edit available."
+msgstr "Chế độ có các nút logic và cơ số chọn được. Có thể dùng thêm phần sửa bit."
+
+msgid "Mode with science buttons and optional constants buttons"
+msgstr "Chế độ có các nút khoa học và các nút hằng số tuỳ chọn"
+
+msgid "Modulo"
+msgstr "Chia lấy dư"
+
+msgctxt "Modulo"
+msgid "mod"
+msgstr "mod"
+
+msgid "Molar Gas Constant"
+msgstr "Hằng số khí mol"
+
+msgid "Multiplication"
+msgstr "Phép nhân"
+
+msgid "Multiply"
+msgstr "Nhân"
+
+msgid "N"
+msgstr "N"
+
+msgctxt "Name of the user programmable constant"
+msgid "C1"
+msgstr "C1"
+
+msgctxt "Name of the user programmable constant"
+msgid "C2"
+msgstr "C2"
+
+msgctxt "Name of the user programmable constant"
+msgid "C3"
+msgstr "C3"
+
+msgctxt "Name of the user programmable constant"
+msgid "C4"
+msgstr "C4"
+
+msgctxt "Name of the user programmable constant"
+msgid "C5"
+msgstr "C5"
+
+msgctxt "Name of the user programmable constant"
+msgid "C6"
+msgstr "C6"
+
+msgid "Name of the user programmable constants."
+msgstr "Tên của các hằng số người dùng tự đặt được."
+
+msgid "Natural log"
+msgstr "Logarit tự nhiên"
+
+msgctxt "Natural log"
+msgid "ln"
+msgstr "ln"
+
+msgid "New Name for Constant"
+msgstr "Tên mới cho hằng số"
+
+msgid "New name:"
+msgstr "Tên mới:"
+
+msgid "Niklas Freund"
+msgstr "Niklas Freund"
+
+msgid "Nine"
+msgstr "Chín"
+
+msgctxt "Normal button functions are active"
+msgid "NORM"
+msgstr "NORM"
+
+msgid "Number of data entered"
+msgstr "Số dữ liệu đã nhập"
+
+msgctxt "Number of data entered"
+msgid "N"
+msgstr "N"
+
+msgid "Number of data entered ="
+msgstr "Số dữ liệu đã nhập ="
+
+msgid "Number of data entered = "
+msgstr "Số dữ liệu đã nhập = "
+
+msgid "Number of fixed decimal digits"
+msgstr "Số chữ số thập phân cố định"
+
+msgid "Number of fixed decimal digits."
+msgstr "Số chữ số thập phân cố định."
+
+msgid "Numeral System Mode"
+msgstr "Chế độ hệ đếm"
+
+msgid "Numeric base"
+msgstr "Cơ số"
+
+msgid "O&perations:"
+msgstr "Phép toán:"
+
+msgid "OCT"
+msgstr "OCT"
+
+msgid "OR"
+msgstr "OR"
+
+msgid "Octal"
+msgstr "Bát phân"
+
+msgid "Octal figures will be separated by a whitespace after every Xth digit."
+msgstr "Các chữ số bát phân sẽ được tách bằng một khoảng trắng sau mỗi X chữ số."
+
+msgctxt "Octal indicator in status bar"
+msgid "OCT"
+msgstr "OCT"
+
+msgctxt "Octal numeral system"
+msgid "Oct"
+msgstr "Oct"
+
+msgid "One"
+msgstr "Một"
+
+msgid "One's complement"
+msgstr "Bù một"
+
+msgid "Open parenthesis"
+msgstr "Mở ngoặc"
+
+msgid "Percent"
+msgstr "Phần trăm"
+
+msgid "Percentage"
+msgstr "Phần trăm"
+
+msgid "Permeability of Vacuum"
+msgstr "Độ từ thẩm chân không"
+
+msgid "Permittivity of Vacuum"
+msgstr "Hằng số điện môi chân không"
+
+msgid "Pi"
+msgstr "Pi"
+
+msgid "Planck's Constant"
+msgstr "Hằng số Planck"
+
+msgid "Plus"
+msgstr "Cộng"
+
+msgid "Polar complex"
+msgstr "Số phức dạng cực"
+
+msgctxt "Polar complex"
+msgid "∠"
+msgstr "∠"
+
+msgid "Precision"
+msgstr "Độ chính xác"
+
+msgid "Predefined"
+msgstr "Định sẵn"
+
+msgid "R"
+msgstr "R"
+
+msgid "RAD"
+msgstr "RAD"
+
+msgctxt "Radian indicator in status bar"
+msgid "RAD"
+msgstr "RAD"
+
+msgid "Reciprocal"
+msgstr "Nghịch đảo"
+
+msgctxt "Reciprocal"
+msgid "1/x"
+msgstr "1/x"
+
+msgid "René Mérou"
+msgstr "René Mérou"
+
+msgid "Result"
+msgstr "Kết quả"
+
+msgid "Result Display"
+msgstr "Màn hiển thị kết quả"
+
+msgid "Return"
+msgstr "Return"
+
+msgid "Right bit shift"
+msgstr "Dịch bit sang phải"
+
+msgid "Rsh"
+msgstr "Rsh"
+
+msgid "S"
+msgstr "S"
+
+msgid "SD"
+msgstr "SD"
+
+msgid "Sample standard deviation"
+msgstr "Độ lệch chuẩn mẫu"
+
+msgid "Science Calculator Mode"
+msgstr "Chế độ máy tính khoa học"
+
+msgid "Science Mode"
+msgstr "Chế độ khoa học"
+
+msgid "Second button function"
+msgstr "Chức năng thứ hai của nút"
+
+msgctxt "Second button functions are active"
+msgid "SHIFT"
+msgstr "SHIFT"
+
+msgctxt "Second function mode"
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Select to use Two's Complement notation for Binary, Octal and Hexidecimal numbers. This is a common notation to represent negative numbers for non-decimal numbers in computers."
+msgstr "Chọn để dùng cách biểu diễn bù hai cho các số nhị phân, bát phân và thập lục phân. Đây là cách biểu diễn số âm phổ biến cho các số không thập phân trong máy tính."
+
+msgid "Set &decimal precision"
+msgstr "Đặt độ chính xác thập phân"
+
+msgid "Set Name"
+msgstr "Đặt tên"
+
+msgid "Seven"
+msgstr "Bảy"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Show &History"
+msgstr "Hiện lịch sử"
+
+msgid "Show &result in window title"
+msgstr "Hiện kết quả trên tiêu đề cửa sổ"
+
+msgid "Show B&it Edit"
+msgstr "Hiện phần sửa bit"
+
+msgctxt "Show calculation result on the output display always in scientific notation"
+msgid "Force scientific notation"
+msgstr "Buộc dùng ký hiệu khoa học"
+
+msgid "Simple Mode"
+msgstr "Chế độ đơn giản"
+
+msgid "Sin"
+msgstr "Sin"
+
+msgid "Sine"
+msgstr "Sin"
+
+msgctxt "Sine"
+msgid "sin"
+msgstr "sin"
+
+msgid "Six"
+msgstr "Sáu"
+
+msgid "Square"
+msgstr "Bình phương"
+
+msgctxt "Square"
+msgid "x<sup>2</sup>"
+msgstr "x<sup>2</sup>"
+
+msgid "Square root"
+msgstr "Căn bậc hai"
+
+msgctxt "Square root"
+msgid "&radic;x"
+msgstr "&radic;x"
+
+msgid "St&atistic functions:"
+msgstr "Hàm thống kê:"
+
+msgid "Standard deviation"
+msgstr "Độ lệch chuẩn"
+
+msgid "Stat mem cleared"
+msgstr "Đã xoá bộ nhớ thống kê"
+
+msgid "Statistic Calculator Mode"
+msgstr "Chế độ máy tính thống kê"
+
+msgid "Statistic Mode"
+msgstr "Chế độ thống kê"
+
+msgid "Stefan-Boltzmann Constant"
+msgstr "Hằng số Stefan-Boltzmann"
+
+msgid "Subtract"
+msgstr "Trừ"
+
+msgid "Subtract from memory"
+msgstr "Trừ khỏi bộ nhớ"
+
+msgctxt "Subtract from memory"
+msgid "M−"
+msgstr "M−"
+
+msgid "Sum of all data items"
+msgstr "Tổng tất cả các mục dữ liệu"
+
+msgid "Sum of all data items ="
+msgstr "Tổng tất cả các mục dữ liệu ="
+
+msgid "Sum of all data items squared"
+msgstr "Tổng bình phương tất cả các mục dữ liệu"
+
+msgid "Sum of squares ="
+msgstr "Tổng bình phương ="
+
+msgid "Switch base"
+msgstr "Đổi cơ số"
+
+msgid "T"
+msgstr "T"
+
+msgid "Tan"
+msgstr "Tan"
+
+msgid "Tangent"
+msgstr "Tang"
+
+msgctxt "Tangent"
+msgid "tan"
+msgstr "tan"
+
+msgid "The background color of the display."
+msgstr "Màu nền của màn hiển thị."
+
+msgid "The color of constants buttons."
+msgstr "Màu của các nút hằng số."
+
+msgid "The color of constants fonts."
+msgstr "Màu chữ của các nút hằng số."
+
+msgid "The color of function buttons."
+msgstr "Màu của các nút hàm."
+
+msgid "The color of function fonts."
+msgstr "Màu chữ của các nút hàm."
+
+msgid "The color of hex buttons."
+msgstr "Màu của các nút thập lục phân."
+
+msgid "The color of hex fonts."
+msgstr "Màu chữ của các nút thập lục phân."
+
+msgid "The color of memory buttons."
+msgstr "Màu của các nút bộ nhớ."
+
+msgid "The color of memory fonts."
+msgstr "Màu chữ của các nút bộ nhớ."
+
+msgid "The color of number buttons."
+msgstr "Màu của các nút số."
+
+msgid "The color of number fonts."
+msgstr "Màu chữ của các nút số."
+
+msgid "The color of operation buttons."
+msgstr "Màu của các nút phép toán."
+
+msgid "The color of operation font."
+msgstr "Màu chữ của các nút phép toán."
+
+msgid "The color of statistical buttons."
+msgstr "Màu của các nút thống kê."
+
+msgid "The color of statistical fonts."
+msgstr "Màu chữ của các nút thống kê."
+
+msgid "The font to use for the buttons"
+msgstr "Phông chữ dùng cho các nút"
+
+msgid "The font to use for the buttons."
+msgstr "Phông chữ dùng cho các nút."
+
+msgid "The font to use in the display"
+msgstr "Phông chữ dùng trên màn hiển thị"
+
+msgid "The font to use in the display."
+msgstr "Phông chữ dùng trên màn hiển thị."
+
+msgid "The font to use in the history"
+msgstr "Phông chữ dùng trong lịch sử"
+
+msgid "The font to use in the history."
+msgstr "Phông chữ dùng trong lịch sử."
+
+msgid "The foreground color of the display."
+msgstr "Màu tiền cảnh của màn hiển thị."
+
+msgid "Thermodynamics"
+msgstr "Nhiệt động lực học"
+
+msgid "Third power"
+msgstr "Luỹ thừa ba"
+
+msgid "Three"
+msgstr "Ba"
+
+msgid "Two"
+msgstr "Hai"
+
+msgid "Two's complement"
+msgstr "Bù hai"
+
+msgid "Whether to beep on error"
+msgstr "Có kêu bíp khi có lỗi hay không"
+
+msgid "Whether to beep on error."
+msgstr "Có kêu bíp khi có lỗi hay không."
+
+msgid "Whether to group digits"
+msgstr "Có nhóm chữ số hay không"
+
+msgid "Whether to group digits."
+msgstr "Có nhóm chữ số hay không."
+
+msgid "Whether to show constant buttons."
+msgstr "Có hiện các nút hằng số hay không."
+
+msgid "Whether to show the bit edit widget."
+msgstr "Có hiện phần sửa bit hay không."
+
+msgid "Whether to show the history window."
+msgstr "Có hiện cửa sổ lịch sử hay không."
+
+msgid "Whether to show the result in the window title"
+msgstr "Có hiện kết quả trên tiêu đề cửa sổ hay không"
+
+msgid "Whether to show the result in the window title."
+msgstr "Có hiện kết quả trên tiêu đề cửa sổ hay không."
+
+msgid "Whether to use Two's Complement for non-decimal numbers"
+msgstr "Có dùng bù hai cho các số không thập phân hay không"
+
+msgid "Whether to use Two's Complement for non-decimal numbers."
+msgstr "Có dùng bù hai cho các số không thập phân hay không."
+
+msgid "Whether to use fixed decimal places"
+msgstr "Có dùng số chữ số thập phân cố định hay không"
+
+msgid "Whether to use fixed decimal places."
+msgstr "Có dùng số chữ số thập phân cố định hay không."
+
+msgid "Write display data into memory"
+msgstr "Ghi số đang hiển thị vào bộ nhớ"
+
+msgctxt "Write display data into memory"
+msgid "Store"
+msgstr "Lưu"
+
+msgid "XOR"
+msgstr "XOR"
+
+msgid "Zero"
+msgstr "Không"
+
+msgid "] = "
+msgstr "] = "
+
+msgid "i"
+msgstr "i"
+
+msgid "n Choose m"
+msgstr "Tổ hợp chập m của n"
+
+msgctxt "n Choose m"
+msgid "nCm"
+msgstr "nCm"
+
+msgid "pow"
+msgstr "pow"
+
+msgid "sqrt"
+msgstr "sqrt"
+
+msgid "x to the power of 1/y"
+msgstr "x luỹ thừa 1/y"
+
+msgctxt "x to the power of 1/y"
+msgid "x<sup>1/y</sup>"
+msgstr "x<sup>1/y</sup>"
+
+msgid "x to the power of y"
+msgstr "x luỹ thừa y"
+
+msgctxt "x to the power of y"
+msgid "x<sup>y</sup>"
+msgstr "x<sup>y</sup>"
+
+msgid "x!"
+msgstr "x!"
+
+msgid "x2"
+msgstr "x2"
+
+msgid "×"
+msgstr "×"
+
+msgid "÷"
+msgstr "÷"
+
+msgid "←"
+msgstr "←"

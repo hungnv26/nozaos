@@ -1,0 +1,149 @@
+# plasma_applet_org.kde.plasma.battery: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Configure Power Management…"
+msgstr "Cấu hình quản lý nguồn điện…"
+
+msgctxt "@action:button Block sleep and screen locking after inactivity"
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Tự chặn việc ngủ và khoá màn hình"
+
+msgctxt "@action:button Prevent an app from blocking automatic sleep and screen locking after inactivity"
+msgid "Unblock"
+msgstr "Bỏ chặn"
+
+msgctxt "@action:button Undo preventing an app from blocking automatic sleep and screen locking after inactivity"
+msgid "Allow"
+msgstr "Cho phép"
+
+msgctxt "@info Battery percentage is unknown"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgctxt "@info:status"
+msgid "Battery level unknown"
+msgstr "Không rõ mức pin"
+
+msgctxt "@label accessible - the sentence about higher energy consumption must be included (EU regulations)"
+msgid "You have manually blocked automatic sleep and screen locking. This will result in higher energy consumption."
+msgstr "Bạn đã tự chặn việc tự động ngủ và khoá màn hình. Việc này sẽ làm tiêu thụ năng lượng nhiều hơn."
+
+msgctxt "@label corresponding to Manually Block Sleep and Screen Locking toggle"
+msgid "This will result in higher energy consumption."
+msgstr "Việc này sẽ làm tiêu thụ năng lượng nhiều hơn."
+
+msgctxt "@title:group"
+msgid "Sleep and Screen Locking after Inactivity"
+msgstr "Ngủ và khoá màn hình sau khi không hoạt động"
+
+msgctxt "An application's reason for inhibiting sleep and/or screen locking"
+msgid "Unknown reason."
+msgstr "Không rõ lý do."
+
+msgctxt "Application (1) with reason (2) has been prevented from blocking this inactivity behavior. The user can choose to allow it again."
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 muốn chặn việc khoá màn hình. (%2)"
+
+msgctxt "Application (1) with reason (2) has been prevented from blocking this inactivity behavior. The user can choose to allow it again."
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 muốn chặn việc ngủ và khoá màn hình. (%2)"
+
+msgctxt "Application (1) with reason (2) has been prevented from blocking this inactivity behavior. The user can choose to allow it again."
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 muốn chặn việc ngủ. (%2)"
+
+msgctxt "Application (1) with reason (2) is currently blocking this inactivity behavior, in addition to the user's manual block switch."
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 cũng đang chặn việc khoá màn hình. (%2)"
+
+msgctxt "Application (1) with reason (2) is currently blocking this inactivity behavior, in addition to the user's manual block switch."
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 cũng đang chặn việc ngủ và khoá màn hình. (%2)"
+
+msgctxt "Application (1) with reason (2) is currently blocking this inactivity behavior, in addition to the user's manual block switch."
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 cũng đang chặn việc ngủ. (%2)"
+
+msgctxt "Application (1) with reason (2) is currently blocking this inactivity behavior, the user can choose to unblock it."
+msgid "%1 is blocking screen locking. (%2)"
+msgstr "%1 đang chặn việc khoá màn hình. (%2)"
+
+msgctxt "Application (1) with reason (2) is currently blocking this inactivity behavior, the user can choose to unblock it."
+msgid "%1 is blocking sleep and screen locking. (%2)"
+msgstr "%1 đang chặn việc ngủ và khoá màn hình. (%2)"
+
+msgctxt "Application (1) with reason (2) is currently blocking this inactivity behavior, the user can choose to unblock it."
+msgid "%1 is blocking sleep. (%2)"
+msgstr "%1 đang chặn việc ngủ. (%2)"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Tự động ngủ và khoá màn hình đang tắt; bấm giữa để bật lại"
+
+msgid "Battery is not present in the bay"
+msgstr "Không có pin trong khay"
+
+msgid "Failed to block automatic sleep and screen locking"
+msgstr "Chặn việc tự động ngủ và khoá màn hình thất bại"
+
+msgid "Failed to unblock automatic sleep and screen locking"
+msgstr "Bỏ chặn việc tự động ngủ và khoá màn hình thất bại"
+
+msgid "Middle-click to disable automatic sleep and screen locking"
+msgstr "Bấm giữa để tắt tự động ngủ và khoá màn hình"
+
+msgid "Power & Battery"
+msgstr "Nguồn điện và pin"
+
+msgctxt "Power profile"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "Power profile"
+msgid "Not available"
+msgstr "Không khả dụng"
+
+msgid "Power profiles are not supported on your device."
+msgstr "Thiết bị của bạn không hỗ trợ hồ sơ nguồn điện."
+
+msgid "Power profiles may be supported on your device.<nl/>Try installing the <command>power-profiles-daemon</command> package using your distribution's package manager and restarting the system."
+msgstr "Thiết bị của bạn có thể hỗ trợ hồ sơ nguồn điện.<nl/>Hãy thử cài đặt gói <command>power-profiles-daemon</command> bằng trình quản lý gói của bản phân phối rồi khởi động lại hệ thống."
+
+msgid "System is in Balanced Power mode; scroll to change"
+msgstr "Hệ thống đang ở chế độ Cân bằng; cuộn để thay đổi"
+
+msgid "System is in Performance mode; scroll to change"
+msgstr "Hệ thống đang ở chế độ Hiệu năng; cuộn để thay đổi"
+
+msgid "System is in Power Save mode; scroll to change"
+msgstr "Hệ thống đang ở chế độ Tiết kiệm điện; cuộn để thay đổi"
+
+msgid "The TLP service automatically controls power profiles"
+msgstr "Dịch vụ TLP tự động điều khiển các hồ sơ nguồn điện"
+
+msgid "The battery applet has enabled suppressing sleep and screen locking"
+msgstr "Tiểu ứng dụng pin đã bật việc ngăn ngủ và khoá màn hình"
+
+msgctxt "accessible-only status text"
+msgid "Automatic sleep and screen locking are currently blocked."
+msgstr "Tự động ngủ và khoá màn hình hiện đang bị chặn."
+
+msgctxt "accessible-only status text"
+msgid "Screen locking is currently blocked. Sleep is automatic after inactivity."
+msgstr "Khoá màn hình hiện đang bị chặn. Máy tự động ngủ sau khi không hoạt động."
+
+msgctxt "accessible-only status text"
+msgid "Sleep and screen locking are automatic after inactivity."
+msgstr "Máy tự động ngủ và khoá màn hình sau khi không hoạt động."
+
+msgctxt "accessible-only status text"
+msgid "Sleep is currently blocked. Screen locking is automatic after inactivity."
+msgstr "Việc ngủ hiện đang bị chặn. Màn hình tự động khoá sau khi không hoạt động."

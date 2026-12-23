@@ -1,0 +1,1515 @@
+# spectacle: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%"
+msgstr "%"
+
+msgctxt "%1 is an error message"
+msgid "QImageWriter cannot write image: %1"
+msgstr "QImageWriter không thể ghi ảnh: %1"
+
+msgctxt "%1 is the filename"
+msgid "A recording was saved as '%1' to your Videos folder."
+msgstr "Một bản quay màn hình đã được lưu thành '%1' vào thư mục Phim của bạn."
+
+msgctxt "%1 is the filename"
+msgid "A screenshot was saved as '%1' to your Pictures folder."
+msgstr "Một ảnh chụp màn hình đã được lưu thành '%1' vào thư mục Ảnh của bạn."
+
+msgctxt "%1 is the filename, %2 the path to the save location"
+msgid "A recording was saved as '%1' to '%2' and the file path of the recording has been saved to your clipboard."
+msgstr "Một bản quay màn hình đã được lưu thành '%1' vào '%2' và đường dẫn tệp của bản quay đã được lưu vào bảng nháp."
+
+msgctxt "%1 is the filename, %2 the path to the save location"
+msgid "A recording was saved as '%1' to '%2'."
+msgstr "Một bản quay màn hình đã được lưu thành '%1' vào '%2'."
+
+msgctxt "%1 is the filename, %2 the path to the save location"
+msgid "A screenshot was saved as '%1' to '%2' and the file path of the screenshot has been saved to your clipboard."
+msgstr "Một ảnh chụp màn hình đã được lưu thành '%1' vào '%2' và đường dẫn tệp của ảnh chụp đã được lưu vào bảng nháp."
+
+msgctxt "%1 is the filename, %2 the path to the save location"
+msgid "A screenshot was saved as '%1' to '%2'."
+msgstr "Một ảnh chụp màn hình đã được lưu thành '%1' vào '%2'."
+
+msgctxt "%2 font family %1 font point size"
+msgid "%2 %1pt"
+msgid_plural "%2 %1pts"
+msgstr[0] "%2 %1pt"
+
+msgctxt "%2 font family, %3 font style name, %1 font point size"
+msgid "%2 %3 %1pt"
+msgid_plural "%2 %3 %1pts"
+msgstr[0] "%2 %3 %1pt"
+
+msgctxt "0 second delay"
+msgid "No Delay"
+msgstr "Không trễ"
+
+msgctxt "@action"
+msgid "Copy"
+msgstr "Chép"
+
+msgctxt "@action"
+msgid "Copy Location"
+msgstr "Chép địa điểm"
+
+msgctxt "@action"
+msgid "Export"
+msgstr "Xuất"
+
+msgctxt "@action"
+msgid "Extract Text"
+msgstr "Trích xuất văn bản"
+
+msgctxt "@action"
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgctxt "@action"
+msgid "Options"
+msgstr "Lựa chọn"
+
+msgctxt "@action"
+msgid "Save"
+msgstr "Lưu"
+
+msgctxt "@action"
+msgid "Save As…"
+msgstr "Lưu thành…"
+
+msgctxt "@action accept selection"
+msgid "Accept"
+msgstr "Chấp nhận"
+
+msgctxt "@action cancel selection"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action edit screenshot"
+msgid "Edit…"
+msgstr "Sửa…"
+
+msgctxt "@action global shortcut"
+msgid "Capture Active Window"
+msgstr "Chụp cửa sổ hiện hoạt"
+
+msgctxt "@action global shortcut"
+msgid "Capture Current Monitor"
+msgstr "Chụp màn hình hiện tại"
+
+msgctxt "@action global shortcut"
+msgid "Capture Entire Desktop"
+msgstr "Chụp toàn bộ bàn làm việc"
+
+msgctxt "@action global shortcut"
+msgid "Capture Rectangular Region"
+msgstr "Chụp vùng chữ nhật"
+
+msgctxt "@action global shortcut"
+msgid "Capture Selected Window"
+msgstr "Chụp cửa sổ được chọn"
+
+msgctxt "@action global shortcut"
+msgid "Capture Window Under Cursor"
+msgstr "Chụp cửa sổ dưới con trỏ"
+
+msgctxt "@action global shortcut"
+msgid "Launch Spectacle"
+msgstr "Mở Spectacle"
+
+msgctxt "@action global shortcut"
+msgid "Launch Spectacle without capturing"
+msgstr "Mở Spectacle mà không chụp"
+
+msgctxt "@action global shortcut"
+msgid "Start/Stop Region Recording"
+msgstr "Bắt đầu/dừng quay một vùng"
+
+msgctxt "@action global shortcut"
+msgid "Start/Stop Screen Recording"
+msgstr "Bắt đầu/dừng quay màn hình"
+
+msgctxt "@action global shortcut"
+msgid "Start/Stop Window Recording"
+msgstr "Bắt đầu/dừng quay cửa sổ"
+
+msgctxt "@action in capture mode section"
+msgid "Active Window"
+msgstr "Cửa sổ hiện hoạt"
+
+msgctxt "@action in capture mode section"
+msgid "All Screens"
+msgstr "Tất cả màn hình"
+
+msgctxt "@action in capture mode section"
+msgid "All Screens (Scaled to same size)"
+msgstr "Tất cả màn hình (co về cùng kích thước)"
+
+msgctxt "@action in capture mode section"
+msgid "Current Screen"
+msgstr "Màn hình hiện tại"
+
+msgctxt "@action in capture mode section"
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+msgctxt "@action in capture mode section"
+msgid "Rectangular Region"
+msgstr "Vùng chữ nhật"
+
+msgctxt "@action in capture mode section"
+msgid "Select Window"
+msgstr "Chọn cửa sổ"
+
+msgctxt "@action in capture mode section"
+msgid "Window Under Cursor"
+msgstr "Cửa sổ dưới con trỏ"
+
+msgctxt "@action select new recording mode"
+msgid "New Recording"
+msgstr "Bản quay mới"
+
+msgctxt "@action select new screenshot mode"
+msgid "New Screenshot"
+msgstr "Ảnh chụp màn hình mới"
+
+msgctxt "@action start recording"
+msgid "Record"
+msgstr "Quay"
+
+msgctxt "@action:button"
+msgid "Copy to Clipboard"
+msgstr "Chép vào bảng nháp"
+
+msgctxt "@action:button"
+msgid "Open Containing Folder"
+msgstr "Mở thư mục chứa"
+
+msgctxt "@action:button"
+msgid "Open in Text Editor"
+msgstr "Mở trong trình soạn văn bản"
+
+msgctxt "@action:button close inline notification"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "@action:button open screenshot in other application"
+msgid "Other Application…"
+msgstr "Ứng dụng khác…"
+
+msgctxt "@action:intoolbar arrow line tool"
+msgid "Arrow"
+msgstr "Mũi tên"
+
+msgctxt "@action:intoolbar blur tool"
+msgid "Blur"
+msgstr "Làm mờ"
+
+msgctxt "@action:intoolbar crop image tool"
+msgid "Crop"
+msgstr "Xén"
+
+msgctxt "@action:intoolbar ellipse tool"
+msgid "Ellipse"
+msgstr "Hình elip"
+
+msgctxt "@action:intoolbar freehand line tool"
+msgid "Freehand"
+msgstr "Vẽ tự do"
+
+msgctxt "@action:intoolbar highlighter line tool"
+msgid "Highlighter"
+msgstr "Bút tô sáng"
+
+msgctxt "@action:intoolbar no tool, to allow dragging"
+msgid "None"
+msgstr "Không"
+
+msgctxt "@action:intoolbar number stamp tool"
+msgid "Number"
+msgstr "Số"
+
+msgctxt "@action:intoolbar pixelate tool"
+msgid "Pixelate"
+msgstr "Làm vỡ hạt"
+
+msgctxt "@action:intoolbar rectangle tool"
+msgid "Rectangle"
+msgstr "Hình chữ nhật"
+
+msgctxt "@action:intoolbar select annotation tool"
+msgid "Select"
+msgstr "Chọn"
+
+msgctxt "@action:intoolbar straight line tool"
+msgid "Line"
+msgstr "Đường thẳng"
+
+msgctxt "@action:intoolbar text tool"
+msgid "Text"
+msgstr "Văn bản"
+
+msgctxt "@action:menu"
+msgid "Extract Text by Language"
+msgstr "Trích xuất văn bản theo ngôn ngữ"
+
+msgctxt "@info"
+msgid "<filename>%1</filename>"
+msgstr "<filename>%1</filename>"
+
+msgctxt "@info"
+msgid "An error occurred while attempting to record the screen."
+msgstr "Đã xảy ra lỗi khi thử quay màn hình."
+
+msgctxt "@info"
+msgid "An error occurred while taking a screenshot."
+msgstr "Đã xảy ra lỗi khi chụp màn hình."
+
+msgctxt "@info"
+msgid "Cannot save screenshot because creating the directory failed:<nl/><filename>%1</filename>"
+msgstr "Không thể lưu ảnh chụp màn hình vì tạo thư mục thất bại:<nl/><filename>%1</filename>"
+
+msgctxt "@info"
+msgid "Cannot save screenshot because creating the remote directory failed:<nl/><filename>%1</filename>"
+msgstr "Không thể lưu ảnh chụp màn hình vì tạo thư mục từ xa thất bại:<nl/><filename>%1</filename>"
+
+msgctxt "@info"
+msgid "Code found: %1"
+msgstr "Tìm thấy mã: %1"
+
+msgctxt "@info"
+msgid "Could not open file descriptor for reading KWin screenshot."
+msgstr "Không thể mở bộ mô tả tệp để đọc ảnh chụp màn hình của KWin."
+
+msgctxt "@info"
+msgid "Extracting text from image..."
+msgstr "Đang trích xuất văn bản từ ảnh..."
+
+msgctxt "@info"
+msgid "Found QR code with binary content."
+msgstr "Tìm thấy mã QR có nội dung nhị phân."
+
+msgctxt "@info"
+msgid "KWin Screencasting is not available."
+msgstr "Tính năng quay màn hình của KWin không khả dụng."
+
+msgctxt "@info"
+msgid "No screenshot available."
+msgstr "Không có ảnh chụp màn hình nào."
+
+msgctxt "@info"
+msgid "No text found in the image"
+msgstr "Không tìm thấy văn bản nào trong ảnh"
+
+msgctxt "@info"
+msgid "OCR is not available."
+msgstr "OCR không khả dụng."
+
+msgctxt "@info"
+msgid "Please select a region before extracting text"
+msgstr "Hãy chọn một vùng trước khi trích xuất văn bản"
+
+msgctxt "@info"
+msgid ""
+"Potentially relevant information:\n"
+"%1"
+msgstr ""
+"Thông tin có thể liên quan:\n"
+"%1"
+
+msgctxt "@info"
+msgid "Screen recording is not available on X11."
+msgstr "Tính năng quay màn hình không khả dụng trên X11."
+
+msgctxt "@info"
+msgid "Text extraction completed"
+msgstr "Đã trích xuất xong văn bản"
+
+msgctxt "@info"
+msgid "Text extraction failed"
+msgstr "Trích xuất văn bản thất bại"
+
+msgctxt "@info"
+msgid "The screenshot has been copied to the clipboard."
+msgstr "Ảnh chụp màn hình đã được chép vào bảng nháp."
+
+msgctxt "@info"
+msgid "The screenshot has been saved as <link url=\"%1\">%2</link> and its location has been copied to clipboard"
+msgstr "Ảnh chụp màn hình đã được lưu thành <link url=\"%1\">%2</link> và địa điểm của nó đã được chép vào bảng nháp"
+
+msgctxt "@info"
+msgid "The screenshot was copied to the clipboard and saved as <link url=\"%1\">%2</link>"
+msgstr "Ảnh chụp màn hình đã được chép vào bảng nháp và lưu thành <link url=\"%1\">%2</link>"
+
+msgctxt "@info"
+msgid "The screenshot was saved as <link url=\"%1\">%2</link>"
+msgstr "Ảnh chụp màn hình đã được lưu thành <link url=\"%1\">%2</link>"
+
+msgctxt "@info"
+msgid "The selected video format does not support audio."
+msgstr "Định dạng phim đã chọn không hỗ trợ âm thanh."
+
+msgctxt "@info"
+msgid "The stream closed because a screen containing the target region changed in a way that disrupted the recording."
+msgstr "Luồng đã đóng vì một màn hình chứa vùng đích đã thay đổi theo cách làm gián đoạn việc quay."
+
+msgctxt "@info"
+msgid "The stream closed because the target screen changed in a way that disrupted the recording."
+msgstr "Luồng đã đóng vì màn hình đích đã thay đổi theo cách làm gián đoạn việc quay."
+
+msgctxt "@info"
+msgid "The stream closed because the target window changed in a way that disrupted the recording."
+msgstr "Luồng đã đóng vì cửa sổ đích đã thay đổi theo cách làm gián đoạn việc quay."
+
+msgctxt "@info"
+msgid "The video has been saved as <link url=\"%1\">%2</link> and its location has been copied to clipboard"
+msgstr "Phim đã được lưu thành <link url=\"%1\">%2</link> và địa điểm của nó đã được chép vào bảng nháp"
+
+msgctxt "@info"
+msgid "The video location has been copied to the clipboard."
+msgstr "Địa điểm của phim đã được chép vào bảng nháp."
+
+msgctxt "@info"
+msgid "The video was saved as <link url=\"%1\">%2</link>"
+msgstr "Phim đã được lưu thành <link url=\"%1\">%2</link>"
+
+msgctxt "@info"
+msgid "Unsupported KWin screenshot type metadata: %1"
+msgstr "Siêu dữ liệu kiểu ảnh chụp màn hình KWin không được hỗ trợ: %1"
+
+msgctxt "@info The variables are language names, e.g. 'English and German'"
+msgid "%1 and %2"
+msgstr "%1 và %2"
+
+msgctxt "@info basic crop tool explanation"
+msgid "Click and drag to make a selection."
+msgstr "Bấm và kéo để tạo vùng chọn."
+
+msgctxt "@info crop tool explanation"
+msgid ""
+"Click and drag to make a selection.\n"
+"Double click the selection to accept and crop.\n"
+"Right click to clear the selection."
+msgstr ""
+"Bấm và kéo để tạo vùng chọn.\n"
+"Bấm đúp vào vùng chọn để chấp nhận và xén.\n"
+"Bấm chuột phải để xoá vùng chọn."
+
+msgctxt "@info, %1 is a file format like 'png', 'jpg'"
+msgid "Bad format for KWin screenshot: %1"
+msgstr "Định dạng sai cho ảnh chụp màn hình KWin: %1"
+
+msgctxt "@info, %1 is a file path"
+msgid "Unable to save recording. Could not move file to location: %1"
+msgstr "Không thể lưu bản quay. Không chuyển được tệp tới địa điểm: %1"
+
+msgctxt "@info, %1 is an error code"
+msgid "pipe2() failed for KWin screenshot: %1"
+msgstr "pipe2() thất bại cho ảnh chụp màn hình KWin: %1"
+
+msgctxt "@info, %1 is an error message"
+msgid ""
+"KWin screenshot request failed:\n"
+"%1"
+msgstr ""
+"Yêu cầu chụp màn hình của KWin thất bại:\n"
+"%1"
+
+msgctxt "@info, %1 is the error message"
+msgid "There was a problem sharing the image: %1"
+msgstr "Đã có vấn đề khi chia sẻ ảnh: %1"
+
+msgctxt "@info, %1 is the height"
+msgid "Bad height for KWin screenshot: %1"
+msgstr "Chiều cao sai cho ảnh chụp màn hình KWin: %1"
+
+msgctxt "@info, %1 is the width"
+msgid "Bad width for KWin screenshot: %1"
+msgstr "Chiều rộng sai cho ảnh chụp màn hình KWin: %1"
+
+msgctxt "@info:notification"
+msgid "Text copied to clipboard.<nl/>Languages used: %1"
+msgstr "Đã chép văn bản vào bảng nháp.<nl/>Ngôn ngữ đã dùng: %1"
+
+msgctxt "@info:notification title"
+msgid "Text Extracted"
+msgstr "Đã trích xuất văn bản"
+
+msgctxt "@info:shell"
+msgid "%1 is not a valid mode for --record"
+msgstr "%1 không phải là chế độ hợp lệ cho --record"
+
+msgctxt "@info:shell"
+msgid "--scaled is only allowed together with -f/--fullscreen and will be ignored"
+msgstr "--scaled chỉ được dùng cùng với -f/--fullscreen và sẽ bị bỏ qua"
+
+msgctxt "@info:shell"
+msgid "Failed to export video: Output file URL must be a valid URL with a file name"
+msgstr "Xuất phim thất bại: URL tệp đầu ra phải là một URL hợp lệ có tên tệp"
+
+msgctxt "@info:shell"
+msgid "Failed to export video: Temporary file URL must be an existing local file"
+msgstr "Xuất phim thất bại: URL tệp tạm phải là một tệp cục bộ có sẵn"
+
+msgctxt "@info:shell"
+msgid "Failed to record: File URL is not a local file"
+msgstr "Quay thất bại: URL tệp không phải là tệp cục bộ"
+
+msgctxt "@info:shell"
+msgid "Failed to select screen: No screen contained the mouse cursor position"
+msgstr "Chọn màn hình thất bại: Không màn hình nào chứa vị trí con trỏ chuột"
+
+msgctxt "@info:shell"
+msgid "Failed to select window: No window found"
+msgstr "Chọn cửa sổ thất bại: Không tìm thấy cửa sổ nào"
+
+msgctxt "@info:shell"
+msgid "Screen recording canceled"
+msgstr "Đã huỷ quay màn hình"
+
+msgctxt "@info:shell"
+msgid "Window recording canceled"
+msgstr "Đã huỷ quay cửa sổ"
+
+msgctxt "@info:shell, %1 is a directory path"
+msgid "Failed to record: Unable to create folder (%1)"
+msgstr "Quay thất bại: Không thể tạo thư mục (%1)"
+
+msgctxt "@info:shell, %1 is an error message"
+msgid "Failed to select screen: %1"
+msgstr "Chọn màn hình thất bại: %1"
+
+msgctxt "@info:shell, %1 is an error message"
+msgid "Failed to select window: %1"
+msgstr "Chọn cửa sổ thất bại: %1"
+
+msgctxt "@info:shell, %1 is the output file URL"
+msgid "Failed to record: Output file URL is not a local file (%1)"
+msgstr "Quay thất bại: URL tệp đầu ra không phải là tệp cục bộ (%1)"
+
+msgctxt "@info:shell, %1 is the temporary URL"
+msgid "Failed to record: Temporary file URL is not a local file (%1)"
+msgstr "Quay thất bại: URL tệp tạm không phải là tệp cục bộ (%1)"
+
+msgctxt "@info:tooltip"
+msgid ""
+"Capture only the current pop-up window (like a menu, tooltip etc).\n"
+"If disabled, the pop-up is captured along with the parent window"
+msgstr ""
+"Chỉ chụp cửa sổ bật lên hiện tại (như trình đơn, chú giải, v.v.).\n"
+"Nếu tắt, cửa sổ bật lên được chụp cùng với cửa sổ cha"
+
+msgctxt "@info:tooltip"
+msgid "Include audio from the default microphone in the recording"
+msgstr "Đưa âm thanh từ micrô mặc định vào bản quay"
+
+msgctxt "@info:tooltip"
+msgid "Include audio from the default microphone in the recording."
+msgstr "Đưa âm thanh từ micrô mặc định vào bản quay."
+
+msgctxt "@info:tooltip"
+msgid "Include the audio that is currently playing on the system in the recording"
+msgstr "Đưa âm thanh đang phát trên hệ thống vào bản quay"
+
+msgctxt "@info:tooltip"
+msgid "Include the audio that is currently playing on the system in the recording."
+msgstr "Đưa âm thanh đang phát trên hệ thống vào bản quay."
+
+msgctxt "@info:tooltip"
+msgid "Quit Spectacle after manually saving or copying the image"
+msgstr "Thoát Spectacle sau khi tự lưu hoặc chép ảnh"
+
+msgctxt "@info:tooltip"
+msgid "Shift: Snap to 45 degree increments"
+msgstr "Shift: Bắt dính theo từng bước 45 độ"
+
+msgctxt "@info:tooltip"
+msgid ""
+"Shift: Snap to diagonal movements\n"
+"Control: Resize from center"
+msgstr ""
+"Shift: Bắt dính theo đường chéo\n"
+"Control: Đổi kích thước từ tâm"
+
+msgctxt "@info:tooltip"
+msgid "Shift: Snap to straight lines"
+msgstr "Shift: Bắt dính theo đường thẳng"
+
+msgctxt "@info:tooltip"
+msgid "Show the mouse cursor in the recording"
+msgstr "Hiện con trỏ chuột trong bản quay"
+
+msgctxt "@info:tooltip"
+msgid "Show the mouse cursor in the screen recording."
+msgstr "Hiện con trỏ chuột trong bản quay màn hình."
+
+msgctxt "@info:tooltip"
+msgid "Show the mouse cursor in the screenshot image"
+msgstr "Hiện con trỏ chuột trong ảnh chụp màn hình"
+
+msgctxt "@info:tooltip"
+msgid "Show the window shadow"
+msgstr "Hiện bóng cửa sổ"
+
+msgctxt "@info:tooltip"
+msgid "Show the window title bar, the minimize/maximize/close buttons, and the window border"
+msgstr "Hiện thanh tiêu đề cửa sổ, các nút thu nhỏ/phóng to/đóng và viền cửa sổ"
+
+msgctxt "@info:tooltip"
+msgid "The strength of the effect."
+msgstr "Cường độ của hiệu ứng."
+
+msgctxt "@info:tooltip"
+msgid "This feature is not supported on the current platform"
+msgstr "Tính năng này không được hỗ trợ trên nền tảng hiện tại"
+
+msgctxt "@info:tooltip subtitle for recording tray icon"
+msgid ""
+"Time recorded: %1\n"
+"Click to finish recording"
+msgstr ""
+"Thời gian đã quay: %1\n"
+"Bấm để kết thúc quay"
+
+msgctxt "@info:tooltip subtitle for rendering tray icon"
+msgid ""
+"Time recorded: %1\n"
+"Click to stop rendering early (this will lose data)"
+msgstr ""
+"Thời gian đã quay: %1\n"
+"Bấm để dừng kết xuất sớm (sẽ mất dữ liệu)"
+
+msgctxt "@info:tooltip title for recording tray icon"
+msgid "Spectacle is Recording"
+msgstr "Spectacle đang quay"
+
+msgctxt "@info:tooltip title for recording tray icon"
+msgid "Spectacle is Recording with Sound"
+msgstr "Spectacle đang quay có âm thanh"
+
+msgctxt "@info:tooltip title for rendering tray icon"
+msgid "Spectacle is Finishing the Recording"
+msgstr "Spectacle đang hoàn tất bản quay"
+
+msgctxt "@item 0 delay special value"
+msgid "No Delay"
+msgstr "Không trễ"
+
+msgctxt "@item recording mode"
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+msgctxt "@item recording mode"
+msgid "Rectangular Region"
+msgstr "Vùng chữ nhật"
+
+msgctxt "@item recording mode"
+msgid "Window"
+msgstr "Cửa sổ"
+
+msgctxt "@item:inlistbox"
+msgid "Orientation and Script Detection"
+msgstr "Phát hiện hướng và hệ chữ viết"
+
+msgctxt "@item:inlistbox Container/encoder"
+msgid "Animated WebP (better than GIF)"
+msgstr "WebP động (tốt hơn GIF)"
+
+msgctxt "@item:inlistbox Container/encoder"
+msgid "GIF (compatible, but inefficient)"
+msgstr "GIF (tương thích nhưng kém hiệu quả)"
+
+msgctxt "@item:inlistbox Container/encoder"
+msgid "MP4/H.264"
+msgstr "MP4/H.264"
+
+msgctxt "@item:inlistbox Container/encoder"
+msgid "WebM/VP9"
+msgstr "WebM/VP9"
+
+msgctxt "@label:slider strength of effect"
+msgid "Strength:"
+msgstr "Cường độ:"
+
+msgctxt "@label:spinbox"
+msgid "Delay:"
+msgstr "Độ trễ:"
+
+msgctxt "@option:check"
+msgid "Capture On Click"
+msgstr "Chụp khi bấm"
+
+msgctxt "@option:check"
+msgid "Capture the current pop-up only"
+msgstr "Chỉ chụp cửa sổ bật lên hiện tại"
+
+msgctxt "@option:check"
+msgid "Include mouse pointer"
+msgstr "Gồm cả con trỏ chuột"
+
+msgctxt "@option:check"
+msgid "Include window shadow"
+msgstr "Gồm cả bóng cửa sổ"
+
+msgctxt "@option:check"
+msgid "Include window titlebar and borders"
+msgstr "Gồm cả thanh tiêu đề và viền cửa sổ"
+
+msgctxt "@option:check"
+msgid "Quit after manual Save or Copy"
+msgstr "Thoát sau khi tự lưu hoặc chép"
+
+msgctxt "@option:check"
+msgid "Record microphone"
+msgstr "Thu âm micrô"
+
+msgctxt "@option:check"
+msgid "Record system audio"
+msgstr "Thu âm thanh hệ thống"
+
+msgctxt "@option:check for recordings"
+msgid "Include mouse pointer"
+msgstr "Gồm cả con trỏ chuột"
+
+msgctxt "@option:check for recordings"
+msgid "Record microphone"
+msgstr "Thu âm micrô"
+
+msgctxt "@option:check for recordings"
+msgid "Record system audio"
+msgstr "Thu âm thanh hệ thống"
+
+msgctxt "@option:check for screenshots"
+msgid "Include mouse pointer"
+msgstr "Gồm cả con trỏ chuột"
+
+msgctxt "@title:group"
+msgid "Make a Recording:"
+msgstr "Quay màn hình:"
+
+msgctxt "@title:group"
+msgid "Options"
+msgstr "Lựa chọn"
+
+msgctxt "@title:group"
+msgid "Screenshot Settings"
+msgstr "Thiết lập chụp màn hình"
+
+msgctxt "@title:group"
+msgid "Take a Screenshot:"
+msgstr "Chụp màn hình:"
+
+msgctxt "@title:menu"
+msgid "Export"
+msgstr "Xuất"
+
+msgctxt "@title:menu"
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgctxt "@title:menu"
+msgid "Recording Modes"
+msgstr "Chế độ quay"
+
+msgctxt "@title:menu"
+msgid "Recording Settings"
+msgstr "Thiết lập quay"
+
+msgctxt "@title:menu"
+msgid "Screenshot Modes"
+msgstr "Chế độ chụp màn hình"
+
+msgctxt "@title:menu"
+msgid "Screenshot Settings"
+msgstr "Thiết lập chụp màn hình"
+
+msgctxt "@title:tab"
+msgid "Recording"
+msgstr "Quay màn hình"
+
+msgctxt "@title:tab"
+msgid "Screenshot"
+msgstr "Chụp màn hình"
+
+msgctxt "@title:window"
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 giây"
+
+msgctxt "@title:window Unsaved Screenshot"
+msgid "Unsaved"
+msgstr "Chưa lưu"
+
+msgid "A screenshot was saved to your clipboard."
+msgstr "Một ảnh chụp màn hình đã được lưu vào bảng nháp."
+
+msgid "Accept on click-and-release"
+msgstr "Chấp nhận khi bấm rồi thả"
+
+msgid "Accept region selection on click-and-release"
+msgstr "Chấp nhận vùng chọn khi bấm rồi thả"
+
+msgid "After taking a screenshot:"
+msgstr "Sau khi chụp màn hình:"
+
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgid "Annotate"
+msgstr "Chú thích"
+
+msgid "Cancel (%1 second)"
+msgid_plural "Cancel (%1 seconds)"
+msgstr[0] "Huỷ (%1 giây)"
+
+msgid "Cancel:"
+msgstr "Huỷ:"
+
+msgid "Cannot save an empty screenshot image."
+msgstr "Không thể lưu ảnh chụp màn hình trống."
+
+msgid "Cannot save screenshot. Error while opening file."
+msgstr "Không thể lưu ảnh chụp màn hình. Lỗi khi mở tệp."
+
+msgid "Cannot save screenshot. Error while writing file."
+msgstr "Không thể lưu ảnh chụp màn hình. Lỗi khi ghi tệp."
+
+msgid "Cannot save screenshot. Error while writing temporary local file."
+msgstr "Không thể lưu ảnh chụp màn hình. Lỗi khi ghi tệp tạm cục bộ."
+
+msgid "Cannot save screenshot. The save filename is invalid."
+msgstr "Không thể lưu ảnh chụp màn hình. Tên tệp lưu không hợp lệ."
+
+msgid "Capture a rectangular region of the screen"
+msgstr "Chụp một vùng chữ nhật của màn hình"
+
+msgid "Capture on click"
+msgstr "Chụp khi bấm"
+
+msgid "Capture only the current pop-up window (like a menu, tooltip etc) when taking a screenshot of a window. If disabled, the pop-up is captured along with the parent window."
+msgstr "Chỉ chụp cửa sổ bật lên hiện tại (như trình đơn, chú giải, v.v.) khi chụp một cửa sổ. Nếu tắt, cửa sổ bật lên được chụp cùng với cửa sổ cha."
+
+msgid "Capture the active window"
+msgstr "Chụp cửa sổ hiện hoạt"
+
+msgid "Capture the current monitor"
+msgstr "Chụp màn hình hiện tại"
+
+msgid "Capture the current pop-up only"
+msgstr "Chỉ chụp cửa sổ bật lên hiện tại"
+
+msgid "Capture the entire desktop (default)"
+msgstr "Chụp toàn bộ bàn làm việc (mặc định)"
+
+msgid "Capture the window currently under the cursor, excluding parents of pop-up menus"
+msgstr "Chụp cửa sổ đang ở dưới con trỏ, không gồm cửa sổ cha của các trình đơn bật lên"
+
+msgid "Capture the window currently under the cursor, including parents of pop-up menus"
+msgstr "Chụp cửa sổ đang ở dưới con trỏ, gồm cả cửa sổ cha của các trình đơn bật lên"
+
+msgid "Clipboard action which should be executed after the screenshot is taken"
+msgstr "Hành động với bảng nháp cần thực hiện sau khi chụp màn hình"
+
+msgid "Close after extraction (skips auto-save)"
+msgstr "Đóng sau khi trích xuất (bỏ qua tự động lưu)"
+
+msgid "Compression Quality:"
+msgstr "Chất lượng nén:"
+
+msgid "Compression quality for lossy file formats"
+msgstr "Chất lượng nén cho các định dạng tệp nén mất dữ liệu"
+
+msgid "Configure Spectacle…"
+msgstr "Cấu hình Spectacle…"
+
+msgid "Copy file location to clipboard"
+msgstr "Chép địa điểm tệp vào bảng nháp"
+
+msgid "Copy image to clipboard"
+msgstr "Chép ảnh vào bảng nháp"
+
+msgid "Create new selection rectangle:"
+msgstr "Tạo hình chữ nhật chọn mới:"
+
+msgctxt "Decimal number of seconds"
+msgid " seconds"
+msgstr " giây"
+
+msgctxt "Decimal number of seconds"
+msgid "%1 seconds"
+msgstr "%1 giây"
+
+msgid "Default filename"
+msgstr "Tên tệp mặc định"
+
+msgid "Default languages for OCR text recognition"
+msgstr "Ngôn ngữ mặc định cho nhận dạng văn bản OCR"
+
+msgid "Default save image format"
+msgstr "Định dạng lưu ảnh mặc định"
+
+msgid "Default video format"
+msgstr "Định dạng phim mặc định"
+
+msgid "Delay"
+msgstr "Độ trễ"
+
+msgid "Delay:"
+msgstr "Độ trễ:"
+
+msgid "Do not copy anything"
+msgstr "Không chép gì cả"
+
+msgid "Do not take a screenshot automatically"
+msgstr "Không tự động chụp màn hình"
+
+msgid "Filename:"
+msgstr "Tên tệp:"
+
+msgid "Fill Color"
+msgstr "Màu tô"
+
+msgid "Fill:"
+msgstr "Tô:"
+
+msgid "Finish recording"
+msgstr "Kết thúc quay"
+
+msgid "Font Color"
+msgstr "Màu chữ"
+
+msgid "Font:"
+msgstr "Phông chữ:"
+
+msgid "For lossy image formats like JPEG"
+msgstr "Cho các định dạng ảnh nén mất dữ liệu như JPEG"
+
+msgid "General:"
+msgstr "Chung:"
+
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgid "Image Zoom"
+msgstr "Thu phóng ảnh"
+
+msgid "In background mode, copy screenshot file path to clipboard"
+msgstr "Ở chế độ nền, chép đường dẫn tệp ảnh chụp màn hình vào bảng nháp"
+
+msgid "In background mode, copy screenshot image to clipboard, unless -o is also used."
+msgstr "Ở chế độ nền, chép ảnh chụp màn hình vào bảng nháp, trừ khi cũng dùng -o."
+
+msgid "In background mode, delay before taking the shot (in milliseconds)"
+msgstr "Ở chế độ nền, độ trễ trước khi chụp (tính bằng mili giây)"
+
+msgid "In background mode, do not pop up a notification when the screenshot is taken"
+msgstr "Ở chế độ nền, không hiện thông báo khi chụp màn hình xong"
+
+msgid "In background mode, exclude decorations in the screenshot"
+msgstr "Ở chế độ nền, không gồm phần trang trí cửa sổ trong ảnh chụp màn hình"
+
+msgid "In background mode, exclude shadows in the screenshot"
+msgstr "Ở chế độ nền, không gồm bóng trong ảnh chụp màn hình"
+
+msgid "In background mode, include pointer in the screenshot"
+msgstr "Ở chế độ nền, gồm cả con trỏ trong ảnh chụp màn hình"
+
+msgid "In background mode, save image to specified file"
+msgstr "Ở chế độ nền, lưu ảnh vào tệp đã chỉ định"
+
+msgid "Include mouse pointer"
+msgstr "Gồm cả con trỏ chuột"
+
+msgid "Include window shadow"
+msgstr "Gồm cả bóng cửa sổ"
+
+msgid "Include window titlebar and borders"
+msgstr "Gồm cả thanh tiêu đề và viền cửa sổ"
+
+msgctxt "Integer number of seconds"
+msgid " second"
+msgid_plural " seconds"
+msgstr[0] " giây"
+
+msgctxt "Integer number of seconds"
+msgid "%2 second"
+msgid_plural "%2 seconds"
+msgstr[0] "%2 giây"
+
+msgid "KDE Screenshot Utility"
+msgstr "Tiện ích chụp màn hình của KDE"
+
+msgctxt "Keyboard action"
+msgid "+ Shift: Magnifier"
+msgstr "+ Shift: Kính lúp"
+
+msgctxt "Keyboard action"
+msgid "+ Shift: Move in 1 pixel steps"
+msgstr "+ Shift: Di chuyển từng bước 1 điểm ảnh"
+
+msgctxt "Keyboard action"
+msgid "+ Shift: Resize in 1 pixel steps"
+msgstr "+ Shift: Đổi kích thước từng bước 1 điểm ảnh"
+
+msgctxt "Keyboard action"
+msgid "Arrow keys"
+msgstr "Các phím mũi tên"
+
+msgctxt "Keyboard action"
+msgid "Arrow keys + Alt"
+msgstr "Các phím mũi tên + Alt"
+
+msgctxt "Keyboard action"
+msgid "Enter"
+msgstr "Enter"
+
+msgctxt "Keyboard action"
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Languages for OCR:"
+msgstr "Ngôn ngữ cho OCR:"
+
+msgid "Last path used for \"save as\" action"
+msgstr "Đường dẫn dùng lần cuối cho hành động \"lưu thành\""
+
+msgid "Launch Spectacle without taking a screenshot"
+msgstr "Mở Spectacle mà không chụp màn hình"
+
+msgid "Math/Equation Detection"
+msgstr "Phát hiện công thức toán/phương trình"
+
+msgctxt "Mouse action"
+msgid "Double-click"
+msgstr "Bấm đúp"
+
+msgctxt "Mouse action"
+msgid "Drag handles"
+msgstr "Kéo các tay nắm"
+
+msgctxt "Mouse action"
+msgid "Drag inside selection rectangle"
+msgstr "Kéo bên trong hình chữ nhật chọn"
+
+msgctxt "Mouse action"
+msgid "Drag outside selection rectangle"
+msgstr "Kéo bên ngoài hình chữ nhật chọn"
+
+msgctxt "Mouse action"
+msgid "Release left-click"
+msgstr "Thả nút chuột trái"
+
+msgctxt "Mouse action"
+msgid "Right-click"
+msgstr "Bấm chuột phải"
+
+msgid "Move selection rectangle:"
+msgstr "Di chuyển hình chữ nhật chọn:"
+
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "New Screenshot"
+msgstr "Ảnh chụp màn hình mới"
+
+msgid "No OCR language data available."
+msgstr "Không có dữ liệu ngôn ngữ OCR nào."
+
+msgid "Number for number annotations"
+msgstr "Số cho các chú thích dạng số"
+
+msgid "Number:"
+msgstr "Số:"
+
+msgid "OCR engine is initializing…"
+msgstr "Bộ máy OCR đang khởi tạo…"
+
+msgid "OCR engine is not available."
+msgstr "Bộ máy OCR không khả dụng."
+
+msgid "OCR functionality is not available"
+msgstr "Chức năng OCR không khả dụng"
+
+msgid "OCR is not available. Please install Tesseract OCR."
+msgstr "OCR không khả dụng. Hãy cài đặt Tesseract OCR."
+
+msgid "On Wayland, Spectacle requires KDE Plasma's KWin compositor, which does not seem to be available. Use Spectacle on KDE Plasma, or use a different screenshot tool."
+msgstr "Trên Wayland, Spectacle cần trình kết hợp KWin của KDE Plasma, nhưng có vẻ nó không khả dụng. Hãy dùng Spectacle trên KDE Plasma, hoặc dùng một công cụ chụp màn hình khác."
+
+msgid "Only capture the current pop up menu"
+msgstr "Chỉ chụp trình đơn bật lên hiện tại"
+
+msgid "Open Default Screenshots Folder"
+msgstr "Mở thư mục ảnh chụp màn hình mặc định"
+
+msgid "Open a new Spectacle window"
+msgstr "Mở một cửa sổ Spectacle mới"
+
+msgid "Open and edit existing screenshot file"
+msgstr "Mở và sửa tệp ảnh chụp màn hình có sẵn"
+
+msgctxt "Open the screenshot we just saved"
+msgid "Open"
+msgstr "Mở"
+
+msgid "Orientation and Script Detection"
+msgstr "Phát hiện hướng và hệ chữ viết"
+
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "Play"
+msgstr "Phát"
+
+msgid ""
+"Please install the required packages:\n"
+"• tesseract\n"
+"• tesseract language data (e.g., tesseract-ocr-eng for English)"
+msgstr ""
+"Hãy cài đặt các gói cần thiết:\n"
+"• tesseract\n"
+"• dữ liệu ngôn ngữ của tesseract (ví dụ tesseract-ocr-eng cho tiếng Anh)"
+
+msgid "Press screenshot key to:"
+msgstr "Bấm phím chụp màn hình để:"
+
+msgctxt "Preview of the user configured filename"
+msgid "Preview:"
+msgstr "Xem thử:"
+
+msgid "Printing failed. The printer failed to initialize."
+msgstr "In thất bại. Máy in không khởi tạo được."
+
+msgid "Quit Spectacle after manually saving or copying the image."
+msgstr "Thoát Spectacle sau khi tự lưu hoặc chép ảnh."
+
+msgid "Quit after manual Save or Copy"
+msgstr "Thoát sau khi tự lưu hoặc chép"
+
+msgid "Quit after saving or copying an image"
+msgstr "Thoát sau khi lưu hoặc chép ảnh"
+
+msgid ""
+"Record the screen using the given mode. Modes:\n"
+"- r, region\n"
+"- s, screen\n"
+"- w, window"
+msgstr ""
+"Quay màn hình theo chế độ đã cho. Các chế độ:\n"
+"- r, region\n"
+"- s, screen\n"
+"- w, window"
+
+msgid "Recording Settings"
+msgstr "Thiết lập quay"
+
+msgctxt "Recording in progress, %1 is the length of the recording so far"
+msgid ""
+"Recording:\n"
+"%1"
+msgstr ""
+"Đang quay:\n"
+"%1"
+
+msgid "Rectangular Region Selection"
+msgstr "Chọn vùng chữ nhật"
+
+msgid "Redo"
+msgstr "Làm lại"
+
+msgid "Remember selected area:"
+msgstr "Nhớ vùng đã chọn:"
+
+msgid "Remember the last rectangular region"
+msgstr "Nhớ vùng chữ nhật lần trước"
+
+msgid "Reset selection:"
+msgstr "Đặt lại vùng chọn:"
+
+msgid "Resize selection rectangle:"
+msgstr "Đổi kích thước hình chữ nhật chọn:"
+
+msgid "Return focus to Spectacle"
+msgstr "Trả tiêu điểm về Spectacle"
+
+msgid "Save &Location:"
+msgstr "Địa điểm lưu:"
+
+msgid "Save Location:"
+msgstr "Địa điểm lưu:"
+
+msgid "Save file to default folder"
+msgstr "Lưu tệp vào thư mục mặc định"
+
+msgid "Save screenshot automatically after it is taken"
+msgstr "Tự động lưu ảnh chụp màn hình sau khi chụp"
+
+msgctxt "Settings category"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "Settings category"
+msgid "Image Saving"
+msgstr "Lưu ảnh"
+
+msgctxt "Settings category"
+msgid "Shortcuts"
+msgstr "Phím tắt"
+
+msgctxt "Settings category"
+msgid "Video Saving"
+msgstr "Lưu phim"
+
+msgid "Shadow"
+msgstr "Bóng"
+
+msgid "Share"
+msgstr "Chia sẻ"
+
+msgid "Shortcuts"
+msgstr "Phím tắt"
+
+msgid "Show magnifier:"
+msgstr "Hiện kính lúp:"
+
+msgid "Show the mouse cursor in the screenshot image."
+msgstr "Hiện con trỏ chuột trong ảnh chụp màn hình."
+
+msgid "Show the window shadow when taking a screenshot of a window."
+msgstr "Hiện bóng cửa sổ khi chụp một cửa sổ."
+
+msgid "Show the window title bar and border when taking a screenshot of a window."
+msgstr "Hiện thanh tiêu đề và viền cửa sổ khi chụp một cửa sổ."
+
+msgctxt "Size, width×height"
+msgid "%1×%2"
+msgstr "%1×%2"
+
+msgid "Spectacle"
+msgstr "Spectacle"
+
+msgid "Spectacle will close after text extraction and automatic saving will be skipped."
+msgstr "Spectacle sẽ đóng sau khi trích xuất văn bản và việc tự động lưu sẽ bị bỏ qua."
+
+msgid "Start in DBus-Activation mode"
+msgstr "Khởi động ở chế độ kích hoạt qua DBus"
+
+msgid "Start in GUI mode (default)"
+msgstr "Khởi động ở chế độ giao diện đồ hoạ (mặc định)"
+
+msgid "Starts a new GUI instance of spectacle without registering to DBus"
+msgstr "Khởi động một thực thể giao diện đồ hoạ mới của spectacle mà không đăng ký với DBus"
+
+msgid "Stroke Color"
+msgstr "Màu nét"
+
+msgid "Stroke Width"
+msgstr "Độ rộng nét"
+
+msgid "Stroke:"
+msgstr "Nét:"
+
+msgid "Take Screenshot:"
+msgstr "Chụp màn hình:"
+
+msgid "Take a new Screenshot"
+msgstr "Chụp ảnh màn hình mới"
+
+msgid "Take a new screenshot"
+msgstr "Chụp ảnh màn hình mới"
+
+msgid "Take a screenshot and exit without showing the GUI"
+msgstr "Chụp màn hình rồi thoát mà không hiện giao diện đồ hoạ"
+
+msgid "Take full screen screenshot"
+msgstr "Chụp toàn màn hình"
+
+msgid "Take rectangular screenshot"
+msgstr "Chụp vùng chữ nhật"
+
+msgid "Take screenshot on click"
+msgstr "Chụp màn hình khi bấm"
+
+msgid "Text Recognition (OCR)"
+msgstr "Nhận dạng văn bản (OCR)"
+
+msgid "Text extraction:"
+msgstr "Trích xuất văn bản:"
+
+msgid "The filename template used when saving screencasts"
+msgstr "Mẫu tên tệp dùng khi lưu bản quay màn hình"
+
+msgid "The filename template used when saving screenshots"
+msgstr "Mẫu tên tệp dùng khi lưu ảnh chụp màn hình"
+
+msgid "The last used region the user selected"
+msgstr "Vùng người dùng đã chọn lần trước"
+
+msgid "The path of the file saved last"
+msgstr "Đường dẫn của tệp được lưu lần cuối"
+
+msgid "To save to a sub-folder"
+msgstr "Để lưu vào một thư mục con"
+
+msgid "Unable to save image. Could not upload file to remote location."
+msgstr "Không thể lưu ảnh. Không tải được tệp lên địa điểm từ xa."
+
+msgid "Undo"
+msgstr "Đảo ngược"
+
+msgid "Until Spectacle is closed"
+msgstr "Cho đến khi đóng Spectacle"
+
+msgid "Use last-used capture mode"
+msgstr "Dùng chế độ chụp đã dùng lần trước"
+
+msgid "Use light background"
+msgstr "Dùng nền sáng"
+
+msgid "Wait for a click before taking screenshot. Invalidates delay"
+msgstr "Chờ một lần bấm chuột trước khi chụp màn hình. Vô hiệu hoá độ trễ"
+
+msgid "Wait for a mouse click before capturing the screenshot image."
+msgstr "Chờ một lần bấm chuột trước khi chụp ảnh màn hình."
+
+msgid "What should happen if print key is pressed when Spectacle is already running"
+msgstr "Điều gì sẽ xảy ra nếu bấm phím Print khi Spectacle đang chạy"
+
+msgid "What to do when Spectacle is launched"
+msgstr "Làm gì khi Spectacle được mở"
+
+msgid "When launching Spectacle:"
+msgstr "Khi mở Spectacle:"
+
+msgid "When used with -f/--fullscreen, capture all screens scaled to the same size"
+msgstr "Khi dùng với -f/--fullscreen, chụp tất cả màn hình và co về cùng kích thước"
+
+msgid "Whether microphone audio is included in the recording"
+msgstr "Có đưa âm thanh micrô vào bản quay hay không"
+
+msgid "Whether system audio is included in the recording"
+msgstr "Có đưa âm thanh hệ thống vào bản quay hay không"
+
+msgid "Whether the mouse cursor is included in the screenshot"
+msgstr "Có gồm con trỏ chuột trong ảnh chụp màn hình hay không"
+
+msgid "Whether the mouse cursor is included in the video"
+msgstr "Có gồm con trỏ chuột trong phim hay không"
+
+msgid "Whether the screenshot should be captured after selecting the region and releasing the mouse"
+msgstr "Có chụp màn hình ngay sau khi chọn vùng và thả chuột hay không"
+
+msgid "Whether the window decorations are included in the screenshot"
+msgstr "Có gồm phần trang trí cửa sổ trong ảnh chụp màn hình hay không"
+
+msgid "Whether the window shadow is included in the screenshot"
+msgstr "Có gồm bóng cửa sổ trong ảnh chụp màn hình hay không"
+
+msgid "Whether to use a light color mask in the region selection dialog"
+msgstr "Có dùng mặt nạ màu sáng trong hộp thoại chọn vùng hay không"
+
+msgid "While Spectacle is running"
+msgstr "Khi Spectacle đang chạy"
+
+msgid "While holding Shift"
+msgstr "Khi giữ Shift"
+
+msgid "You can use the following placeholders in the filename, which will be replaced with actual text when the file is saved:"
+msgstr "Bạn có thể dùng các chỗ giữ sau trong tên tệp, chúng sẽ được thay bằng văn bản thực khi tệp được lưu:"
+
+msgid "Zoom:"
+msgstr "Thu phóng:"
+
+msgctxt "filename placeholder description"
+msgid "AM/PM"
+msgstr "AM/PM"
+
+msgctxt "filename placeholder description"
+msgid "AM/PM or am/pm (localized)"
+msgstr "AM/PM hoặc am/pm (theo ngôn ngữ)"
+
+msgctxt "filename placeholder description"
+msgid "Day (01–31)"
+msgstr "Ngày (01–31)"
+
+msgctxt "filename placeholder description"
+msgid "Day (1–31)"
+msgstr "Ngày (1–31)"
+
+msgctxt "filename placeholder description"
+msgid "Day (long name)"
+msgstr "Ngày (tên đầy đủ)"
+
+msgctxt "filename placeholder description"
+msgid "Day (short name)"
+msgstr "Ngày (tên viết tắt)"
+
+msgctxt "filename placeholder description"
+msgid "Hour (00–23)"
+msgstr "Giờ (00–23)"
+
+msgctxt "filename placeholder description"
+msgid "Hour (01–12)"
+msgstr "Giờ (01–12)"
+
+msgctxt "filename placeholder description"
+msgid "Hour (0–23)"
+msgstr "Giờ (0–23)"
+
+msgctxt "filename placeholder description"
+msgid "Hour (1–12)"
+msgstr "Giờ (1–12)"
+
+msgctxt "filename placeholder description"
+msgid "Millisecond (000–999)"
+msgstr "Mili giây (000–999)"
+
+msgctxt "filename placeholder description"
+msgid "Millisecond (0–999)"
+msgstr "Mili giây (0–999)"
+
+msgctxt "filename placeholder description"
+msgid "Minute (00–59)"
+msgstr "Phút (00–59)"
+
+msgctxt "filename placeholder description"
+msgid "Minute (0–59)"
+msgstr "Phút (0–59)"
+
+msgctxt "filename placeholder description"
+msgid "Month (01–12)"
+msgstr "Tháng (01–12)"
+
+msgctxt "filename placeholder description"
+msgid "Month (1–12)"
+msgstr "Tháng (1–12)"
+
+msgctxt "filename placeholder description"
+msgid "Month (long name)"
+msgstr "Tháng (tên đầy đủ)"
+
+msgctxt "filename placeholder description"
+msgid "Month (short name)"
+msgstr "Tháng (tên viết tắt)"
+
+msgctxt "filename placeholder description"
+msgid "Second (00–59)"
+msgstr "Giây (00–59)"
+
+msgctxt "filename placeholder description"
+msgid "Second (0–59)"
+msgstr "Giây (0–59)"
+
+msgctxt "filename placeholder description"
+msgid "Seconds since the Unix epoch"
+msgstr "Số giây kể từ mốc thời gian Unix"
+
+msgctxt "filename placeholder description"
+msgid "Sequential numbering, padded by inserting additional '#' characters"
+msgstr "Đánh số tuần tự, đệm bằng cách chèn thêm các ký tự '#'"
+
+msgctxt "filename placeholder description"
+msgid "Timezone (long name)"
+msgstr "Múi giờ (tên đầy đủ)"
+
+msgctxt "filename placeholder description"
+msgid "Timezone (short name)"
+msgstr "Múi giờ (tên viết tắt)"
+
+msgctxt "filename placeholder description"
+msgid "Timezone offset (±0000)"
+msgstr "Độ lệch múi giờ (±0000)"
+
+msgctxt "filename placeholder description"
+msgid "Timezone offset (±00:00)"
+msgstr "Độ lệch múi giờ (±00:00)"
+
+msgctxt "filename placeholder description"
+msgid "Window Title"
+msgstr "Tiêu đề cửa sổ"
+
+msgctxt "filename placeholder description"
+msgid "Year (2 digit)"
+msgstr "Năm (2 chữ số)"
+
+msgctxt "filename placeholder description"
+msgid "Year (4 digit)"
+msgstr "Năm (4 chữ số)"
+
+msgctxt "filename placeholder description"
+msgid "am/pm"
+msgstr "am/pm"
+
+msgctxt "missing webp support notification message"
+msgid "Please install Qt Image Formats to get animated system tray icons for Spectacle, and then report this packaging issue to your distributor."
+msgstr "Hãy cài đặt Qt Image Formats để có biểu tượng khay hệ thống động cho Spectacle, rồi báo cáo vấn đề đóng gói này cho nhà phân phối của bạn."
+
+msgctxt "missing webp support notification title"
+msgid "WebP support is missing."
+msgstr "Thiếu hỗ trợ WebP."
+
+msgctxt "part of default image filename template"
+msgid "Screenshot"
+msgstr "Ảnh chụp màn hình"
+
+msgctxt "part of default video filename template"
+msgid "Screencast"
+msgstr "Bản quay màn hình"
+
+msgctxt "px: pixels"
+msgid "%1px"
+msgid_plural "%1px"
+msgstr[0] "%1px"
+
+msgctxt "recording notification message"
+msgid "Please wait"
+msgstr "Vui lòng chờ"
+
+msgctxt "recording notification message with shortcut"
+msgid "To finish the recording, click the pulsing red System Tray icon or press <shortcut>%1</shortcut>."
+msgstr "Để kết thúc quay, hãy bấm biểu tượng màu đỏ đang nhấp nháy ở khay hệ thống hoặc bấm <shortcut>%1</shortcut>."
+
+msgctxt "recording notification message without shortcut"
+msgid "To finish the recording, click the pulsing red System Tray icon."
+msgstr "Để kết thúc quay, hãy bấm biểu tượng màu đỏ đang nhấp nháy ở khay hệ thống."
+
+msgctxt "recording notification title"
+msgid "Spectacle is Finishing the Recording"
+msgstr "Spectacle đang hoàn tất bản quay"
+
+msgctxt "recording notification title"
+msgid "Spectacle is Recording"
+msgstr "Spectacle đang quay"
+
+msgctxt "recording notification title"
+msgid "Spectacle is Recording with Sound"
+msgstr "Spectacle đang quay có âm thanh"
+
+msgctxt "show fewer filename placeholder templates"
+msgid "Show Fewer"
+msgstr "Hiện ít hơn"
+
+msgctxt "show more filename placeholder templates"
+msgid "Show More"
+msgstr "Hiện thêm"
+
+msgctxt "translatable folder name"
+msgid "Screencasts"
+msgstr "Bản quay màn hình"
+
+msgctxt "translatable folder name"
+msgid "Screenshots"
+msgstr "Ảnh chụp màn hình"
+
+msgid "© 2015 Boudhayan Gupta"
+msgstr "© 2015 Boudhayan Gupta"

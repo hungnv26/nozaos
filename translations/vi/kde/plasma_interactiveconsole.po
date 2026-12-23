@@ -1,0 +1,55 @@
+# plasma_interactiveconsole: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Execute"
+msgstr "Thực thi"
+
+msgid "Desktop Shell Scripting Console"
+msgstr "Bảng điều khiển kịch bản vỏ bàn làm việc"
+
+msgid "Editor"
+msgstr "Trình soạn thảo"
+
+msgid "Executing script at %1"
+msgstr "Đang thực thi kịch bản tại %1"
+
+msgid "Load"
+msgstr "Tải"
+
+msgid "Open Script File"
+msgstr "Mở tệp kịch bản"
+
+msgid "Output"
+msgstr "Đầu ra"
+
+msgid "Runtime: %1ms"
+msgstr "Thời gian chạy: %1ms"
+
+msgid "Save Script File"
+msgstr "Lưu tệp kịch bản"
+
+msgid "Templates"
+msgstr "Mẫu"
+
+msgctxt "Toolbar Button to switch to KWin Scripting Mode"
+msgid "KWin"
+msgstr "KWin"
+
+msgctxt "Toolbar Button to switch to Plasma Scripting Mode"
+msgid "Plasma"
+msgstr "Plasma"
+
+msgid "Unable to load script file <b>%1</b>"
+msgstr "Không tải được tệp kịch bản <b>%1</b>"
+
+msgid "Use"
+msgstr "Dùng"

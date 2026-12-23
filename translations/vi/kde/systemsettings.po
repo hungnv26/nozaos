@@ -1,0 +1,30 @@
+# systemsettings: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button go back"
+msgid "Back"
+msgstr "Lùi"
+
+msgctxt "@info:whatsthis"
+msgid "Scrollable area"
+msgstr "Vùng cuộn được"
+
+msgctxt "@option:check the pages being referred to here are System Settings KCMs"
+msgid "Show Inapplicable Pages"
+msgstr "Hiện các trang không áp dụng được"
+
+msgid ""
+"The current page has unsaved changes.\n"
+"Apply the changes or discard them?"
+msgstr ""
+"Trang hiện tại có thay đổi chưa lưu.\n"
+"Áp dụng các thay đổi hay loại bỏ chúng?"

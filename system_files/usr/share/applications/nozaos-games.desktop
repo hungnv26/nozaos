@@ -1,9 +1,13 @@
 [Desktop Entry]
 Type=Application
 Name=Games
+Name[vi]=Trò chơi
 GenericName=Games Store and Launcher
+GenericName[vi]=Cửa hàng và trình khởi chạy trò chơi
 Comment=Play games, including many made for Windows
+Comment[vi]=Chơi trò chơi, gồm cả nhiều trò chơi làm cho Windows
 Icon=applications-games
 Exec=nozaos-games
 Categories=Game;
 Keywords=games;steam;proton;play;
+Keywords[vi]=trò chơi;game;chơi;steam;

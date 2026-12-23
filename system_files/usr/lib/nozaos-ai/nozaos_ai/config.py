@@ -7,6 +7,8 @@ import json
 import os
 import pathlib
 
+from .i18n import _
+
 KINDS = ("off", "online", "network")
 
 DEFAULTS = {
@@ -67,16 +69,16 @@ def update(changes):
     for name, value in changes.items():
         # A refused change returns what is really stored, not the half-made copy.
         if name not in DEFAULTS:
-            return load(), f"There is no setting called {name}."
+            return load(), _("There is no setting called {name}.").format(name=name)
         if not isinstance(value, type(DEFAULTS[name])):
-            return load(), f"The value for {name} is of the wrong kind."
+            return load(), _("The value for {name} is of the wrong kind.").format(name=name)
         settings[name] = value
     if settings["kind"] not in KINDS:
-        return load(), "The kind has to be off, online or network."
+        return load(), _("The kind has to be off, online or network.")
     settings["url"] = settings["url"].strip()
     settings["model"] = settings["model"].strip()
     if settings["kind"] == "online" and settings["url"] and not settings["url"].lower().startswith("https://"):
-        return load(), "An online service has to have an address that starts with https://, so that what you send is encrypted."
+        return load(), _("An online service has to have an address that starts with https://, so that what you send is encrypted.")
     return save(settings), ""
 
 

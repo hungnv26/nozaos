@@ -1,0 +1,32 @@
+# freespacenotifier: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%"
+msgstr "%"
+
+msgid "And when free space is under:"
+msgstr "Và khi dung lượng trống dưới:"
+
+msgid "Minimum percentage free space before user starts being notified."
+msgstr "Tỉ lệ phần trăm dung lượng trống tối thiểu trước khi người dùng bắt đầu được thông báo."
+
+msgid "The system will notify you if the free space drops below the specified MiB and the specified percentage of available space."
+msgstr "Hệ thống sẽ thông báo cho bạn nếu dung lượng trống giảm xuống dưới số MiB đã chỉ định và dưới tỉ lệ phần trăm đã chỉ định của dung lượng khả dụng."
+
+msgid "Your %1 partition is running out of disk space; %2 MiB of space remaining (%3%)."
+msgstr "Phân vùng %1 của bạn sắp hết dung lượng đĩa; còn lại %2 MiB (%3%)."
+
+msgid "Your Home folder is running out of disk space; %1 MiB of space remaining (%2%)."
+msgstr "Thư mục Nhà của bạn sắp hết dung lượng đĩa; còn lại %1 MiB (%2%)."
+
+msgid "Your Root partition is running out of disk space; %1 MiB of space remaining (%2%)."
+msgstr "Phân vùng Gốc của bạn sắp hết dung lượng đĩa; còn lại %1 MiB (%2%)."

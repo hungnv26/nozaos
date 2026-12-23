@@ -1,0 +1,447 @@
+# plasma_applet_org.kde.plasma.taskmanager: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "'k' is a suffix for 'thousand'; keep to one character or else the badge could overflow!"
+msgid "%1k"
+msgstr "%1k"
+
+msgctxt "'k' is a suffix for 'thousand'; keep to one character or else the badge could overflow!"
+msgid "9k+"
+msgstr "9k+"
+
+msgctxt "@action:inmenu"
+msgid "&Close"
+msgstr "Đóng"
+
+msgctxt "@action:inmenu"
+msgid "&Close All"
+msgstr "Đóng tất cả"
+
+msgctxt "@action:inmenu"
+msgid "&Hide from Screencast"
+msgstr "Ẩn khỏi bản ghi màn hình"
+
+msgctxt "@action:inmenu"
+msgid "&No Titlebar and Frame"
+msgstr "Không thanh tiêu đề và khung"
+
+msgctxt "@info"
+msgid "If you're using this setting to work around an application that demands attention too often, first look for a setting in the app to disable that behavior. If you don't find one, consider reporting this as a bug to the app's developer."
+msgstr "Nếu bạn dùng thiết lập này để đối phó với một ứng dụng đòi chú ý quá thường xuyên, trước hết hãy tìm trong ứng dụng đó một thiết lập để tắt hành vi này. Nếu không thấy, hãy cân nhắc báo cáo đây là lỗi cho nhà phát triển ứng dụng."
+
+msgctxt "@info displayed as InlineMessage"
+msgid "The compositor does not support displaying windows side by side, so a textual list will be displayed instead."
+msgstr "Trình kết hợp không hỗ trợ hiển thị các cửa sổ cạnh nhau, nên một danh sách dạng chữ sẽ được hiển thị thay thế."
+
+msgctxt "@info:tooltip Close this window"
+msgid "Close window"
+msgstr "Đóng cửa sổ"
+
+msgctxt "@info:usagetip %1 task name"
+msgid "Activate %1"
+msgstr "Kích hoạt %1"
+
+msgctxt "@item:inlistbox Completes the sentence 'Clicking grouped task cycles through tasks' "
+msgid "Cycles through tasks"
+msgstr "Chuyển lần lượt qua các tác vụ"
+
+msgctxt "@item:inlistbox Completes the sentence 'Clicking grouped task shows large window previews' "
+msgid "Shows large window previews"
+msgstr "Hiện xem thử cửa sổ cỡ lớn"
+
+msgctxt "@item:inlistbox Completes the sentence 'Clicking grouped task shows small window previews' "
+msgid "Shows small window previews"
+msgstr "Hiện xem thử cửa sổ cỡ nhỏ"
+
+msgctxt "@item:inlistbox Completes the sentence 'Clicking grouped task shows textual list' "
+msgid "Shows textual list"
+msgstr "Hiện danh sách dạng chữ"
+
+msgctxt "@item:inlistbox Part of a sentence: 'Middle-clicking any task brings it to the current virtual desktop'"
+msgid "Brings it to the current virtual desktop"
+msgstr "Đưa nó đến bàn làm việc ảo hiện tại"
+
+msgctxt "@item:inlistbox Part of a sentence: 'Middle-clicking any task closes window or group'"
+msgid "Closes window or group"
+msgstr "Đóng cửa sổ hoặc nhóm"
+
+msgctxt "@item:inlistbox Part of a sentence: 'Middle-clicking any task does nothing'"
+msgid "Does nothing"
+msgstr "Không làm gì"
+
+msgctxt "@item:inlistbox Part of a sentence: 'Middle-clicking any task minimizes/restores window or group'"
+msgid "Minimizes/Restores window or group"
+msgstr "Thu nhỏ/khôi phục cửa sổ hoặc nhóm"
+
+msgctxt "@item:inlistbox Part of a sentence: 'Middle-clicking any task opens a new window'"
+msgid "Opens a new window"
+msgstr "Mở một cửa sổ mới"
+
+msgctxt "@item:inlistbox Part of a sentence: 'Middle-clicking any task toggles grouping'"
+msgid "Toggles grouping"
+msgstr "Bật/tắt gom nhóm"
+
+msgctxt "@item:inlistbox Part of a sentence: 'Scrolling behavior adjusts the hovered task’s volume'"
+msgid "Adjusts the hovered task’s volume"
+msgstr "Chỉnh âm lượng của tác vụ dưới con trỏ"
+
+msgctxt "@item:inlistbox Part of a sentence: 'Scrolling behavior cycles through all tasks'"
+msgid "Cycles through all tasks"
+msgstr "Chuyển lần lượt qua tất cả tác vụ"
+
+msgctxt "@item:inlistbox Part of a sentence: 'Scrolling behavior cycles through the hovered task's windows'"
+msgid "Cycles through the hovered task’s windows"
+msgstr "Chuyển lần lượt qua các cửa sổ của tác vụ dưới con trỏ"
+
+msgctxt "@item:inlistbox Part of a sentence: 'Scrolling behavior does nothing'"
+msgid "Does nothing"
+msgstr "Không làm gì"
+
+msgctxt "@item:inlistbox how to group tasks"
+msgid "By program name"
+msgstr "Theo tên chương trình"
+
+msgctxt "@item:inlistbox how to group tasks"
+msgid "Do not group"
+msgstr "Không gom nhóm"
+
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Medium"
+msgstr "Vừa"
+
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Narrow"
+msgstr "Hẹp"
+
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Wide"
+msgstr "Rộng"
+
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "Alphabetically"
+msgstr "Theo bảng chữ cái"
+
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "By activity"
+msgstr "Theo Hoạt động"
+
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "By desktop"
+msgstr "Theo bàn làm việc"
+
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "By horizontal window position"
+msgstr "Theo vị trí ngang của cửa sổ"
+
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "Do not sort"
+msgstr "Không sắp xếp"
+
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "Manually"
+msgstr "Thủ công"
+
+msgctxt "@label for checkbox Part of a sentence: 'Clicking active task minimizes the task'"
+msgid "Clicking active task:"
+msgstr "Khi bấm tác vụ đang hoạt động:"
+
+msgctxt "@label for checkbox group, completes sentence like: … from current screen"
+msgid "Show only tasks:"
+msgstr "Chỉ hiện các tác vụ:"
+
+msgctxt "@label for checkbox, completes sentence: … unhide if window wants attention"
+msgid "When panel is hidden:"
+msgstr "Khi bảng bị ẩn:"
+
+msgctxt "@label for radio button group, completes sentence: … when panel is low on space etc."
+msgid "Use multi-column view:"
+msgstr "Dùng khung xem nhiều cột:"
+
+msgctxt "@label for radio button group, completes sentence: … when panel is low on space etc."
+msgid "Use multi-row view:"
+msgstr "Dùng khung xem nhiều hàng:"
+
+msgctxt "@label for radiobutton group completes sentence like: … on the bottom"
+msgid "New tasks appear:"
+msgstr "Tác vụ mới xuất hiện:"
+
+msgctxt "@label for several checkboxes"
+msgid "General:"
+msgstr "Chung:"
+
+msgctxt "@label:listbox"
+msgid "Maximum task width:"
+msgstr "Độ rộng tác vụ tối đa:"
+
+msgctxt "@label:listbox"
+msgid "Spacing between icons:"
+msgstr "Khoảng cách giữa các biểu tượng:"
+
+msgctxt "@label:listbox Part of a sentence: 'Scrolling behavior does nothing/cycles through tasks/cycles through the selected task's windows/adjusts the hovered task’s volume''"
+msgid "Scrolling behavior:"
+msgstr "Khi cuộn chuột:"
+
+msgctxt "@label:listbox completes sentence like: … cycles through tasks"
+msgid "Clicking grouped task:"
+msgstr "Khi bấm tác vụ đã gom nhóm:"
+
+msgctxt "@label:listbox completes sentence like: … does nothing"
+msgid "Middle-clicking any task:"
+msgstr "Khi bấm giữa vào một tác vụ bất kì:"
+
+msgctxt "@label:listbox how to group tasks"
+msgid "Group:"
+msgstr "Gom nhóm:"
+
+msgctxt "@label:listbox sort tasks in grouped task"
+msgid "Sort:"
+msgstr "Sắp xếp:"
+
+msgctxt "@label:spinbox maximum number of columns for tasks"
+msgid "Maximum columns:"
+msgstr "Số cột tối đa:"
+
+msgctxt "@label:spinbox maximum number of rows for tasks"
+msgid "Maximum rows:"
+msgstr "Số hàng tối đa:"
+
+msgctxt "@option:check Part of a sentence: 'Clicking active task minimizes the task'"
+msgid "Minimizes the task"
+msgstr "Thu nhỏ tác vụ"
+
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "On the bottom"
+msgstr "Ở dưới"
+
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "On the top"
+msgstr "Ở trên"
+
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "To the left"
+msgstr "Bên trái"
+
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "To the right"
+msgstr "Bên phải"
+
+msgctxt "@option:check completes sentence: When panel is hidden"
+msgid "Unhide when a window wants attention"
+msgstr "Hiện lại khi một cửa sổ cần chú ý"
+
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "From the current activity"
+msgstr "Từ Hoạt động hiện tại"
+
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "From the current desktop"
+msgstr "Từ bàn làm việc hiện tại"
+
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "From the current screen"
+msgstr "Từ màn hình hiện tại"
+
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "That are minimized"
+msgstr "Đang thu nhỏ"
+
+msgctxt "@option:check configure task sorting"
+msgid "Keep launchers separate"
+msgstr "Giữ các mục khởi chạy tách riêng"
+
+msgctxt "@option:check for icons-and-text task manager"
+msgid "Hide launchers after application startup"
+msgstr "Ẩn mục khởi chạy sau khi ứng dụng khởi động"
+
+msgctxt "@option:check grouped task"
+msgid "Combine into single button"
+msgstr "Gộp thành một nút"
+
+msgctxt "@option:check grouped task"
+msgid "Group only when the Task Manager is full"
+msgstr "Chỉ gom nhóm khi thanh tác vụ đầy"
+
+msgctxt "@option:check inmenu"
+msgid "Allow this program to be grouped"
+msgstr "Cho phép chương trình này được gom nhóm"
+
+msgctxt "@option:check inmenu, no separate unmute action"
+msgid "Mute"
+msgstr "Tắt tiếng"
+
+msgctxt "@option:check mouse wheel task cycling"
+msgid "Skip minimized tasks"
+msgstr "Bỏ qua các tác vụ đã thu nhỏ"
+
+msgctxt "@option:check section General"
+msgid "Fill free space on panel"
+msgstr "Lấp đầy chỗ trống trên bảng"
+
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over previews"
+msgstr "Ẩn các cửa sổ khác khi đảo chuột trên phần xem thử"
+
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over tooltips"
+msgstr "Ẩn các cửa sổ khác khi đảo chuột trên chú giải"
+
+msgctxt "@option:check section General"
+msgid "Mute task when clicking indicator"
+msgstr "Tắt tiếng tác vụ khi bấm vào chỉ báo"
+
+msgctxt "@option:check section General"
+msgid "Show an indicator when a task is playing audio"
+msgstr "Hiện chỉ báo khi một tác vụ đang phát âm thanh"
+
+msgctxt "@option:check section General"
+msgid "Show media and volume controls in tooltip"
+msgstr "Hiện điều khiển phương tiện và âm lượng trong chú giải"
+
+msgctxt "@option:check section General"
+msgid "Show small window previews when hovering over tasks"
+msgstr "Hiện xem thử cửa sổ cỡ nhỏ khi đảo chuột trên tác vụ"
+
+msgctxt "@option:radio Never use multi-column view for Task Manager"
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "Always when panel is thick enough"
+msgstr "Luôn luôn khi bảng đủ dày"
+
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "When panel is low on space and thick enough"
+msgstr "Khi bảng thiếu chỗ và đủ dày"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "Appearance"
+msgstr "Diện mạo"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "Behavior"
+msgstr "Ứng xử"
+
+msgctxt "@title:group for section of menu items"
+msgid "Actions"
+msgstr "Hành động"
+
+msgctxt "@title:group for section of menu items"
+msgid "Places"
+msgstr "Địa điểm"
+
+msgctxt "@title:group for section of menu items"
+msgid "Recent Files"
+msgstr "Tệp gần đây"
+
+msgid "Activate Next Task Manager Entry"
+msgstr "Kích hoạt mục kế tiếp trên thanh tác vụ"
+
+msgid "Activate Previous Task Manager Entry"
+msgstr "Kích hoạt mục liền trước trên thanh tác vụ"
+
+msgid "Activate Task Manager Entry %1"
+msgstr "Kích hoạt mục %1 trên thanh tác vụ"
+
+msgid "Move Active Task Manager Entry Backward"
+msgstr "Chuyển mục đang hoạt động trên thanh tác vụ lùi lại"
+
+msgid "Move Active Task Manager Entry Forward"
+msgstr "Chuyển mục đang hoạt động trên thanh tác vụ tiến lên"
+
+msgctxt "Show all user Places"
+msgid "%1 more Place…"
+msgid_plural "%1 more Places…"
+msgstr[0] "%1 địa điểm nữa…"
+
+msgctxt "action:inmenu"
+msgid "&All Desktops"
+msgstr "Tất cả các bàn làm việc"
+
+msgctxt "action:inmenu"
+msgid "&Fullscreen"
+msgstr "Toàn màn hình"
+
+msgctxt "action:inmenu"
+msgid "&Move"
+msgstr "Di chuyển"
+
+msgctxt "action:inmenu"
+msgid "&New Desktop"
+msgstr "Bàn làm việc mới"
+
+msgctxt "action:inmenu"
+msgid "&Pin to Task Manager"
+msgstr "Ghim vào thanh tác vụ"
+
+msgctxt "action:inmenu"
+msgid "Add To Current Activity"
+msgstr "Thêm vào Hoạt động hiện tại"
+
+msgctxt "action:inmenu"
+msgid "All Activities"
+msgstr "Tất cả các Hoạt động"
+
+msgctxt "action:inmenu"
+msgid "Keep &Above Others"
+msgstr "Giữ ở trên các cửa sổ khác"
+
+msgctxt "action:inmenu"
+msgid "Keep &Below Others"
+msgstr "Giữ ở dưới các cửa sổ khác"
+
+msgctxt "action:inmenu"
+msgid "Ma&ximize"
+msgstr "Phóng to"
+
+msgctxt "action:inmenu"
+msgid "Mi&nimize"
+msgstr "Thu nhỏ"
+
+msgctxt "action:inmenu"
+msgid "Move &To Current Desktop"
+msgstr "Chuyển đến bàn làm việc hiện tại"
+
+msgctxt "action:inmenu"
+msgid "Move to %1"
+msgstr "Chuyển đến %1"
+
+msgctxt "action:inmenu"
+msgid "Move to &Desktop"
+msgstr "Chuyển đến bàn làm việc"
+
+msgctxt "action:inmenu"
+msgid "On All Activities"
+msgstr "Ở tất cả các Hoạt động"
+
+msgctxt "action:inmenu"
+msgid "On The Current Activity"
+msgstr "Ở Hoạt động hiện tại"
+
+msgctxt "action:inmenu"
+msgid "Open New Window"
+msgstr "Mở cửa sổ mới"
+
+msgctxt "action:inmenu"
+msgid "Re&size"
+msgstr "Đổi cỡ"
+
+msgctxt "action:inmenu"
+msgid "Show in &Activities"
+msgstr "Hiện trong các Hoạt động"
+
+msgctxt "action:inmenu"
+msgid "Unpin from Task Manager"
+msgstr "Bỏ ghim khỏi thanh tác vụ"
+
+msgctxt "item:inmenu opens submenu"
+msgid "More"
+msgstr "Thêm"

@@ -1,0 +1,50 @@
+# kcm_nozaos_accounts: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. settings_pages/accounts/ui/main.qml
+msgid "Signed in as %1"
+msgstr "Đã đăng nhập với tên %1"
+
+#. settings_pages/accounts/ui/main.qml
+msgid "Your info and other people"
+msgstr "Thông tin của bạn và người khác"
+
+#. settings_pages/accounts/ui/main.qml
+msgid "Change your name, picture or password, and add or remove accounts for other people."
+msgstr "Đổi tên, ảnh hoặc mật khẩu của bạn, thêm hoặc xoá tài khoản cho người khác."
+
+#. settings_pages/accounts/ui/main.qml
+msgid "Open"
+msgstr "Mở"
+
+#. settings_pages/accounts/ui/main.qml
+msgid "Sign-in screen"
+msgstr "Màn hình đăng nhập"
+
+#. settings_pages/accounts/ui/main.qml
+msgid "What the screen you sign in on looks like, and whether an account signs in by itself."
+msgstr "Diện mạo của màn hình đăng nhập, và việc có tài khoản nào tự động đăng nhập hay không."
+
+#. settings_pages/accounts/ui/main.qml
+msgid "Locking"
+msgstr "Khoá màn hình"
+
+#. settings_pages/accounts/ui/main.qml
+msgid "When the screen locks by itself, and the key that locks it (Win+L)."
+msgstr "Khi nào màn hình tự khoá, và phím tắt để khoá (Win+L)."
+
+#. settings_pages/accounts/ui/main.qml
+msgid "Online accounts"
+msgstr "Tài khoản trực tuyến"
+
+#. settings_pages/accounts/ui/main.qml
+msgid "Accounts with online services that apps on this PC can use."
+msgstr "Tài khoản ở các dịch vụ trực tuyến mà ứng dụng trên máy tính này có thể dùng."

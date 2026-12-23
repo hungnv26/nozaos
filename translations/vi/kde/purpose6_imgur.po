@@ -1,0 +1,23 @@
+# purpose6_imgur: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Imgur Upload"
+msgstr "Tải lên Imgur"
+
+msgid "The shared image link (<a href=\"%1\">%1</a>) has been copied to the clipboard.<br><br>If you would like to remove the uploaded image, visit <a href=\"%2\">%2</a>"
+msgstr "Liên kết ảnh đã chia sẻ (<a href=\"%1\">%1</a>) đã được chép vào bảng nháp.<br><br>Nếu bạn muốn xoá ảnh đã tải lên, hãy truy cập <a href=\"%2\">%2</a>"
+
+msgid "Upload failed: %1"
+msgstr "Tải lên thất bại: %1"
+
+msgid "Uploading files to imgur..."
+msgstr "Đang tải tệp lên imgur..."

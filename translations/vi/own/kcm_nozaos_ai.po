@@ -1,0 +1,259 @@
+# kcm_nozaos_ai: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Saved."
+msgstr "Đã lưu."
+
+#. settings_pages/ai/ui/main.qml
+msgid "No answer came in time. The model may still be starting: try again in a minute."
+msgstr "Chưa có câu trả lời sau thời gian chờ. Có thể mô hình vẫn đang khởi động: hãy thử lại sau một phút."
+
+#. settings_pages/ai/ui/main.qml
+msgid "The service did not list any models. Type the model's name instead."
+msgstr "Dịch vụ không liệt kê mô hình nào. Hãy tự nhập tên mô hình."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Found one model. Choose it in the Model list."
+msgid_plural "Found %1 models. Choose one in the Model list, then press Save."
+msgstr[0] "Tìm thấy %1 mô hình. Hãy chọn một mô hình trong danh sách, rồi bấm Lưu."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Run a PC check-up"
+msgstr "Chạy một lượt kiểm tra máy tính"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Find files"
+msgstr "Tìm tệp"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Read a setting"
+msgstr "Đọc một thiết lập"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Read a guide"
+msgstr "Đọc một hướng dẫn"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Open an app"
+msgstr "Mở một ứng dụng"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Open a Settings page"
+msgstr "Mở một trang Cài đặt"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Change a setting"
+msgstr "Đổi một thiết lập"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Download updates"
+msgstr "Tải bản cập nhật về"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Restart a system service"
+msgstr "Khởi động lại một dịch vụ hệ thống"
+
+#. settings_pages/ai/ui/main.qml
+msgid "%1: %2"
+msgstr "%1: %2"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Allowed"
+msgstr "Đã cho phép"
+
+#. settings_pages/ai/ui/main.qml
+msgid "You said yes"
+msgstr "Bạn đã đồng ý"
+
+#. settings_pages/ai/ui/main.qml
+msgid "You said no"
+msgstr "Bạn đã từ chối"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Refused"
+msgstr "Đã từ chối"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Nobody answered"
+msgstr "Không ai trả lời"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Put back"
+msgstr "Đã hoàn tác"
+
+#. settings_pages/ai/ui/main.qml
+msgid "The AI service is not running on this PC."
+msgstr "Dịch vụ AI chưa chạy trên máy tính này."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Nothing is sent anywhere. If it is still not running after another try, restart the PC."
+msgstr "Không có gì được gửi đi đâu cả. Nếu thử lại mà dịch vụ vẫn chưa chạy, hãy khởi động lại máy tính."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Retry"
+msgstr "Thử lại"
+
+#. settings_pages/ai/ui/main.qml
+msgid "The assistant is off"
+msgstr "Trợ lý đang tắt"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Ready: %1 at %2"
+msgstr "Sẵn sàng: %1 tại %2"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Not finished: fill in the address"
+msgstr "Chưa xong: hãy điền địa chỉ"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Not finished: choose a model"
+msgstr "Chưa xong: hãy chọn một mô hình"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Nothing is sent anywhere. The PC check-ups work without it."
+msgstr "Không có gì được gửi đi đâu cả. Các lượt kiểm tra máy tính vẫn dùng được khi không có trợ lý."
+
+#. settings_pages/ai/ui/main.qml
+msgid "The assistant cannot answer until this is filled in and saved."
+msgstr "Trợ lý chưa thể trả lời cho đến khi mục này được điền và lưu."
+
+#. settings_pages/ai/ui/main.qml
+msgid "The test got an answer."
+msgstr "Lần kiểm tra thử đã nhận được câu trả lời."
+
+#. settings_pages/ai/ui/main.qml
+msgid "The last test did not get an answer."
+msgstr "Lần kiểm tra thử gần nhất không nhận được câu trả lời."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Press Test to see whether it answers."
+msgstr "Bấm Kiểm tra thử để xem có nhận được câu trả lời không."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Where the assistant's answers come from"
+msgstr "Câu trả lời của trợ lý đến từ đâu"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Off"
+msgstr "Tắt"
+
+#. settings_pages/ai/ui/main.qml
+msgid "There is no assistant, and nothing is sent anywhere."
+msgstr "Không có trợ lý, và không có gì được gửi đi đâu cả."
+
+#. settings_pages/ai/ui/main.qml
+msgid "An online service"
+msgstr "Một dịch vụ trực tuyến"
+
+#. settings_pages/ai/ui/main.qml
+msgid "A service on the internet that you have an account with. It gives you an address, a key and the names of its models."
+msgstr "Một dịch vụ trên internet mà bạn có tài khoản. Dịch vụ đó cho bạn một địa chỉ, một khoá và tên các mô hình của nó."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Another computer on my network"
+msgstr "Một máy tính khác trong mạng của tôi"
+
+#. settings_pages/ai/ui/main.qml
+msgid "A computer at home or at work that runs a model and shares it with this PC."
+msgstr "Một máy tính ở nhà hoặc ở chỗ làm đang chạy một mô hình và chia sẻ nó với máy tính này."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Save"
+msgstr "Lưu"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Test"
+msgstr "Kiểm tra thử"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Asking for an answer. This can take a little while."
+msgstr "Đang chờ câu trả lời. Việc này có thể mất một lúc."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Asking which models there are…"
+msgstr "Đang hỏi xem có những mô hình nào…"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Privacy"
+msgstr "Quyền riêng tư"
+
+#. settings_pages/ai/ui/main.qml
+msgid "What you ask, and what the assistant looks up to answer, is sent to the service you chose above. Nothing is sent while the assistant is off."
+msgstr "Những gì bạn hỏi, và những gì trợ lý tra cứu để trả lời, được gửi đến dịch vụ bạn chọn ở trên. Không có gì được gửi đi khi trợ lý đang tắt."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Let the assistant explain PC check-ups (sends the check-up's findings to the service)"
+msgstr "Cho trợ lý giải thích các lượt kiểm tra máy tính (gửi kết quả kiểm tra đến dịch vụ)"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Let the assistant open apps, change settings and find files (it asks before any change)"
+msgstr "Cho trợ lý mở ứng dụng, đổi thiết lập và tìm tệp (trợ lý sẽ hỏi trước mỗi thay đổi)"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Recent activity"
+msgstr "Hoạt động gần đây"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Undo last change"
+msgstr "Hoàn tác thay đổi gần nhất"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Nothing yet. What the assistant does on this PC, and what it was not allowed to do, is listed here."
+msgstr "Chưa có gì. Những việc trợ lý làm trên máy tính này, và những việc nó không được phép làm, sẽ được liệt kê ở đây."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Address:"
+msgstr "Địa chỉ:"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Address"
+msgstr "Địa chỉ"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Key, if it asks for one:"
+msgstr "Khoá, nếu dịch vụ yêu cầu:"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Key:"
+msgstr "Khoá:"
+
+#. settings_pages/ai/ui/main.qml
+msgid "A key is saved"
+msgstr "Đã lưu một khoá"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Leave empty if it has none"
+msgstr "Để trống nếu không có"
+
+#. settings_pages/ai/ui/main.qml
+msgid "The key the service gave you"
+msgstr "Khoá mà dịch vụ cấp cho bạn"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Key"
+msgstr "Khoá"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove key"
+msgstr "Xoá khoá"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Model:"
+msgstr "Mô hình:"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Model"
+msgstr "Mô hình"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Find models"
+msgstr "Tìm mô hình"

@@ -1,0 +1,232 @@
+# plasmashellprivateplugin: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 event"
+msgid_plural "%1 events"
+msgstr[0] "%1 sự kiện"
+
+msgctxt "%1 is the name of an applet, %2 is an error message"
+msgid "Installing the package %1 failed: %2."
+msgstr "Cài đặt gói %1 thất bại: %2."
+
+msgctxt "@action:button"
+msgid "Hide On-Screen Keyboard"
+msgstr "Ẩn bàn phím ảo"
+
+msgctxt "@action:button"
+msgid "Show On-Screen Keyboard"
+msgstr "Hiện bàn phím ảo"
+
+msgctxt "@action:button"
+msgid "Zoom in"
+msgstr "Phóng to"
+
+msgctxt "@action:button"
+msgid "Zoom out"
+msgstr "Thu nhỏ"
+
+msgctxt "@info"
+msgid "The currently selected time zone is not available for visualization on this map"
+msgstr "Múi giờ đang chọn không thể hiển thị trên bản đồ này"
+
+msgctxt "@info:tooltip"
+msgid "Keep Open"
+msgstr "Giữ mở"
+
+msgctxt "@item:inmenu used in the widget filter. Filter widgets that can be un-installed from the system, which are usually installed by the user to a local place."
+msgid "User-installed"
+msgstr "Do người dùng cài đặt"
+
+msgctxt "@item:inmenu used in the widget filter. Filter widgets that can were recently installed."
+msgid "Recently installed"
+msgstr "Mới cài đặt gần đây"
+
+msgctxt "@label:listbox In the context of time zone selection"
+msgid "Region:"
+msgstr "Vùng:"
+
+msgctxt "@label:listbox In the context of time zone selection"
+msgid "Time zone:"
+msgstr "Múi giờ:"
+
+msgctxt "@title:window"
+msgid "Get New Widgets"
+msgstr "Lấy phụ kiện mới"
+
+msgid "Battery"
+msgstr "Pin"
+
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "Đổi bố cục"
+
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgid "Days"
+msgstr "Ngày"
+
+msgctxt "Format: month year"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgid "Months"
+msgstr "Tháng"
+
+msgid "Next Decade"
+msgstr "Thập kỷ sau"
+
+msgid "Next Month"
+msgstr "Tháng sau"
+
+msgid "Next Year"
+msgstr "Năm sau"
+
+msgid "No events"
+msgstr "Không có sự kiện"
+
+msgctxt "Placeholder for empty time zone combobox selector"
+msgid "Choose…"
+msgstr "Chọn…"
+
+msgctxt "Placeholder is the battery number"
+msgid "Battery %1"
+msgstr "Pin %1"
+
+msgid "Previous Decade"
+msgstr "Thập kỷ trước"
+
+msgid "Previous Month"
+msgstr "Tháng trước"
+
+msgid "Previous Year"
+msgstr "Năm trước"
+
+msgid "Reset calendar to today"
+msgstr "Đặt lịch về hôm nay"
+
+msgctxt "Reset calendar to today"
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "This widget was written for Plasma %1 and is not compatible with Plasma %2. Please contact the widget's author for an updated version."
+msgstr "Phụ kiện này được viết cho Plasma %1 và không tương thích với Plasma %2. Hãy liên hệ tác giả của phụ kiện để có phiên bản cập nhật."
+
+msgid "This widget was written for Plasma %1 and is not compatible with Plasma %2. Please update Plasma in order to use the widget."
+msgstr "Phụ kiện này được viết cho Plasma %1 và không tương thích với Plasma %2. Hãy cập nhật Plasma để dùng phụ kiện này."
+
+msgid "This widget was written for Plasma %1 and is not compatible with the older version of Plasma installed on this system. Please update Plasma in order to use the widget."
+msgstr "Phụ kiện này được viết cho Plasma %1 và không tương thích với phiên bản Plasma cũ hơn đang cài trên hệ thống này. Hãy cập nhật Plasma để dùng phụ kiện này."
+
+msgid "This widget was written for an unknown older version of Plasma and is not compatible with Plasma %1. Please contact the widget's author for an updated version."
+msgstr "Phụ kiện này được viết cho một phiên bản Plasma cũ hơn không rõ và không tương thích với Plasma %1. Hãy liên hệ tác giả của phụ kiện để có phiên bản cập nhật."
+
+msgid "Timezone location selector"
+msgstr "Bộ chọn địa điểm múi giờ"
+
+msgid "Timezone region selector"
+msgstr "Bộ chọn vùng múi giờ"
+
+msgid "Years"
+msgstr "Năm"
+
+msgctxt "applet category"
+msgid "Accessibility"
+msgstr "Hỗ trợ truy cập"
+
+msgctxt "applet category"
+msgid "Application Launchers"
+msgstr "Trình khởi chạy ứng dụng"
+
+msgctxt "applet category"
+msgid "Astronomy"
+msgstr "Thiên văn"
+
+msgctxt "applet category"
+msgid "Clipboard"
+msgstr "Bảng nháp"
+
+msgctxt "applet category"
+msgid "Date and Time"
+msgstr "Ngày và giờ"
+
+msgctxt "applet category"
+msgid "Development Tools"
+msgstr "Công cụ phát triển"
+
+msgctxt "applet category"
+msgid "Education"
+msgstr "Giáo dục"
+
+msgctxt "applet category"
+msgid "Environment and Weather"
+msgstr "Môi trường và thời tiết"
+
+msgctxt "applet category"
+msgid "Examples"
+msgstr "Ví dụ"
+
+msgctxt "applet category"
+msgid "File System"
+msgstr "Hệ thống tệp"
+
+msgctxt "applet category"
+msgid "Fun and Games"
+msgstr "Giải trí và trò chơi"
+
+msgctxt "applet category"
+msgid "Graphics"
+msgstr "Đồ hoạ"
+
+msgctxt "applet category"
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgctxt "applet category"
+msgid "Mapping"
+msgstr "Bản đồ"
+
+msgctxt "applet category"
+msgid "Miscellaneous"
+msgstr "Hỗn hợp"
+
+msgctxt "applet category"
+msgid "Multimedia"
+msgstr "Đa phương tiện"
+
+msgctxt "applet category"
+msgid "Online Services"
+msgstr "Dịch vụ trực tuyến"
+
+msgctxt "applet category"
+msgid "Personal Information"
+msgstr "Thông tin cá nhân"
+
+msgctxt "applet category"
+msgid "Productivity"
+msgstr "Năng suất"
+
+msgctxt "applet category"
+msgid "System Information"
+msgstr "Thông tin hệ thống"
+
+msgctxt "applet category"
+msgid "Tasks"
+msgstr "Tác vụ"
+
+msgctxt "applet category"
+msgid "Utilities"
+msgstr "Tiện ích"
+
+msgctxt "applet category"
+msgid "Windows and Tasks"
+msgstr "Cửa sổ và tác vụ"

@@ -1,0 +1,35 @@
+# plasmawindowed: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Arguments to pass to the plasmoid."
+msgstr "Các đối số truyền cho plasmoid."
+
+msgid "Close %1"
+msgstr "Đóng %1"
+
+msgid "Enable QML Javascript debugger"
+msgstr "Bật trình gỡ lỗi JavaScript của QML"
+
+msgid "Force loading the given shell plugin"
+msgstr "Ép tải phần cài cắm hệ vỏ đã cho"
+
+msgid "Internal, for testing"
+msgstr "Nội bộ, để kiểm thử"
+
+msgid "Makes the plasmoid stay alive in the Notification Area, even when the window is closed."
+msgstr "Giữ cho plasmoid tiếp tục chạy trong khu vực thông báo, ngay cả khi cửa sổ đã đóng."
+
+msgid "Plasma Windowed"
+msgstr "Plasma dạng cửa sổ"
+
+msgid "The applet to open."
+msgstr "Phụ kiện cần mở."

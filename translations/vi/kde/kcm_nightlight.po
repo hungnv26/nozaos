@@ -1,0 +1,51 @@
+# kcm_nightlight: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button Configure day-night cycle times"
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgctxt "@info"
+msgid "The blue light filter makes the colors on the screen warmer."
+msgstr "Bộ lọc ánh sáng xanh làm cho màu trên màn hình ấm hơn."
+
+msgctxt "@item:inlistbox switching times"
+msgid "Always off"
+msgstr "Luôn tắt"
+
+msgctxt "@item:inlistbox switching times"
+msgid "Always on"
+msgstr "Luôn bật"
+
+msgctxt "@item:inlistbox switching times"
+msgid "Sunrise and sunset"
+msgstr "Bình minh và hoàng hôn"
+
+msgctxt "@label:listbox Night Light modes"
+msgid "Switching times:"
+msgstr "Thời điểm chuyển:"
+
+msgctxt "@label:slider"
+msgid "Day light temperature:"
+msgstr "Nhiệt độ màu ban ngày:"
+
+msgctxt "@label:slider"
+msgid "Night light temperature:"
+msgstr "Nhiệt độ màu ban đêm:"
+
+msgctxt "Color temperature in Kelvin"
+msgid "%1 K"
+msgstr "%1 K"
+
+msgctxt "Night colour blue-ish; no blue light filter activated"
+msgid "Cool (no filter)"
+msgstr "Lạnh (không lọc)"

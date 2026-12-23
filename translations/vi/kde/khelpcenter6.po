@@ -1,0 +1,24 @@
+# khelpcenter6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "(c) 1999-2023, The KHelpCenter developers"
+msgstr "(c) 1999-2023, Các nhà phát triển KHelpCenter"
+
+msgctxt "@title:window"
+msgid "Print Document"
+msgstr "In tài liệu"
+
+msgid "Could not generate print preview."
+msgstr "Không tạo được bản xem thử trước khi in."
+
+msgid "Save Page"
+msgstr "Lưu trang"

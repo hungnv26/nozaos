@@ -1,0 +1,288 @@
+# kcm_keys: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Cancel Export"
+msgstr "Huỷ xuất khẩu"
+
+msgctxt "@action:button"
+msgid "Choose…"
+msgstr "Chọn…"
+
+msgctxt "@action:button"
+msgid "Expand to configure shortcuts"
+msgstr "Mở rộng để cấu hình phím tắt"
+
+msgctxt "@action:button"
+msgid "Reassign"
+msgstr "Gán lại"
+
+msgctxt "@action:button"
+msgid "Select File…"
+msgstr "Chọn tệp…"
+
+msgctxt "@action:button"
+msgid "Undo"
+msgstr "Đảo ngược"
+
+msgctxt "@action:button"
+msgid "Undo deleting shortcuts"
+msgstr "Đảo ngược việc xoá phím tắt"
+
+msgctxt "@action:button"
+msgid "Undo deletion"
+msgstr "Đảo ngược việc xoá"
+
+msgctxt "@action:button %1 is the name of a custom command"
+msgid "Edit command for %1"
+msgstr "Sửa lệnh cho %1"
+
+msgctxt "@action:button %1 is the name of a shortcut category"
+msgid "Remove all shortcuts for %1"
+msgstr "Xoá tất cả phím tắt của %1"
+
+msgctxt "@action:button Add custom shortcut"
+msgid "Add…"
+msgstr "Thêm…"
+
+msgctxt "@action:button Add new shortcut"
+msgid "Add New"
+msgstr "Thêm mới"
+
+msgctxt "@action:button Collapse shortcuts view"
+msgid "Collapse"
+msgstr "Thu gọn"
+
+msgctxt "@action:button Export shortcut scheme"
+msgid "Export"
+msgstr "Xuất khẩu"
+
+msgctxt "@action:button Export shortcut scheme"
+msgid "Export…"
+msgstr "Xuất khẩu…"
+
+msgctxt "@action:button Import shortcut scheme"
+msgid "Import…"
+msgstr "Nhập khẩu…"
+
+msgctxt "@action:button accessible"
+msgid "Add command"
+msgstr "Thêm lệnh"
+
+msgctxt "@action:button accessible"
+msgid "Add custom shortcut"
+msgstr "Thêm phím tắt tự chọn"
+
+msgctxt "@action:button accessible"
+msgid "Add shortcut scheme"
+msgstr "Thêm quy hoạch phím tắt"
+
+msgctxt "@action:button accessible"
+msgid "Cancel capturing shortcut"
+msgstr "Huỷ việc bắt phím tắt"
+
+msgctxt "@action:button accessible"
+msgid "Choose script file"
+msgstr "Chọn tệp kịch bản"
+
+msgctxt "@action:button accessible"
+msgid "Delete shortcut"
+msgstr "Xoá phím tắt"
+
+msgctxt "@action:button accessible"
+msgid "Export shortcut scheme"
+msgstr "Xuất khẩu quy hoạch phím tắt"
+
+msgctxt "@action:button accessible"
+msgid "Import shortcut scheme"
+msgstr "Nhập khẩu quy hoạch phím tắt"
+
+msgctxt "@action:button accessible"
+msgid "Save command"
+msgstr "Lưu lệnh"
+
+msgctxt "@action:button accessible"
+msgid "Select shortcut scheme file"
+msgstr "Chọn tệp quy hoạch phím tắt"
+
+msgctxt "@action:button import shortcut scheme"
+msgid "Import"
+msgstr "Nhập khẩu"
+
+msgctxt "@action:button in dialog, add entry as new custom command"
+msgid "Add"
+msgstr "Thêm"
+
+msgctxt "@action:button in dialog, save changes to custom command"
+msgid "Save"
+msgstr "Lưu"
+
+msgctxt "@action:menu End of the sentence 'Add New Application…'"
+msgid "Application…"
+msgstr "Ứng dụng…"
+
+msgctxt "@action:menu End of the sentence 'Add New Command or Script…'"
+msgid "Command or Script…"
+msgstr "Lệnh hoặc kịch bản…"
+
+msgctxt "@action:menu accessible"
+msgid "Add new application"
+msgstr "Thêm ứng dụng mới"
+
+msgctxt "@action:menu accessible"
+msgid "Add new command or script"
+msgstr "Thêm lệnh hoặc kịch bản mới"
+
+msgctxt "@info"
+msgid "Shortcut <shortcut>%1</shortcut> is already assigned to action <interface>%2</interface> of <application>%3</application>.<nl/><nl/>Reassign it to action <interface>%4</interface> of <application>%5</application>?"
+msgstr "Phím tắt <shortcut>%1</shortcut> đã được gán cho hành động <interface>%2</interface> của <application>%3</application>.<nl/><nl/>Gán lại nó cho hành động <interface>%4</interface> của <application>%5</application>?"
+
+msgctxt "@info"
+msgid "These shortcuts will be deleted when changes are applied."
+msgstr "Các phím tắt này sẽ bị xoá khi các thay đổi được áp dụng."
+
+msgctxt "@info %2 is the name of a category inside the 'Common Actions' section"
+msgid "Shortcut <shortcut>%1</shortcut> is already assigned to the common %2 action <interface>%3</interface>.<nl/><nl/>Re-assign it to %4?"
+msgstr "Phím tắt <shortcut>%1</shortcut> đã được gán cho hành động thông dụng <interface>%3</interface> thuộc nhóm %2.<nl/><nl/>Gán lại nó cho %4?"
+
+msgctxt "@info:placeholder"
+msgid "Enter name here"
+msgstr "Nhập tên vào đây"
+
+msgctxt "@info:status"
+msgid "No active shortcuts"
+msgstr "Không có phím tắt nào đang hoạt động"
+
+msgctxt "@info:status inlinemessage"
+msgid "Cannot export scheme while there are unsaved changes"
+msgstr "Không thể xuất khẩu quy hoạch khi còn thay đổi chưa lưu"
+
+msgctxt "@info:status placeholdermessage"
+msgid "No items matched the search terms"
+msgstr "Không có mục nào khớp với từ khoá tìm kiếm"
+
+msgctxt "@info:usagetip"
+msgid "Enter a command or choose a script file:"
+msgstr "Nhập một lệnh hoặc chọn một tệp kịch bản:"
+
+msgctxt "@info:usagetip"
+msgid "Select the components below that should be included in the exported scheme"
+msgstr "Chọn các thành phần bên dưới cần đưa vào quy hoạch được xuất khẩu"
+
+msgctxt "@info:usagetip placeholdermessage"
+msgid "Select an item from the list to view its shortcuts here"
+msgstr "Chọn một mục trong danh sách để xem các phím tắt của nó ở đây"
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Default shortcut %1 is disabled."
+msgstr "Phím tắt mặc định %1 đang tắt."
+
+msgctxt "@info:whatsthis accessible name"
+msgid "Default shortcut %1 is enabled."
+msgstr "Phím tắt mặc định %1 đang bật."
+
+msgctxt "@info:whatsthis accessible name %1 is shortcut label (not sequence)"
+msgid "Editing shortcut: %1"
+msgstr "Đang sửa phím tắt: %1"
+
+msgctxt "@item:inlistbox regarding 'shortcut schemes'"
+msgid "Custom Scheme"
+msgstr "Quy hoạch tự chọn"
+
+msgctxt "@item:intable"
+msgid "Plasma Workspace"
+msgstr "Không gian làm việc Plasma"
+
+msgctxt "@item:intable"
+msgid "Window Management"
+msgstr "Quản lý cửa sổ"
+
+msgctxt "@label for shortcut with no default bindings"
+msgid "No default shortcuts"
+msgstr "Không có phím tắt mặc định"
+
+msgctxt "@label:listbox regarding 'shortcut schemes'"
+msgid "Select the scheme to import:"
+msgstr "Chọn quy hoạch để nhập khẩu:"
+
+msgctxt "@label:textbox A shell command"
+msgid "Command:"
+msgstr "Lệnh:"
+
+msgctxt "@label:textbox accessible"
+msgid "Command"
+msgstr "Lệnh"
+
+msgctxt "@label:textfield Human-readable name given to a shell command"
+msgid "Name:"
+msgstr "Tên:"
+
+msgctxt "@option:check accessible export shortcuts %1 is application/group name"
+msgid "Export %1"
+msgstr "Xuất khẩu %1"
+
+msgctxt "@title:column"
+msgid "Custom shortcuts"
+msgstr "Phím tắt tự chọn"
+
+msgctxt "@title:column %1 decides if singular or plural will be used"
+msgid "Default shortcut"
+msgid_plural "Default shortcuts"
+msgstr[0] "Phím tắt mặc định"
+
+msgctxt "@title:group Launch app"
+msgid "Launch"
+msgstr "Khởi chạy"
+
+msgctxt "@title:group list section name"
+msgid "Applications"
+msgstr "Ứng dụng"
+
+msgctxt "@title:group list section name"
+msgid "Commands"
+msgstr "Lệnh"
+
+msgctxt "@title:group list section name"
+msgid "Common Actions"
+msgstr "Hành động thông dụng"
+
+msgctxt "@title:group list section name"
+msgid "System Services"
+msgstr "Dịch vụ hệ thống"
+
+msgctxt "@title:window"
+msgid "Choose Script File"
+msgstr "Chọn tệp kịch bản"
+
+msgctxt "@title:window"
+msgid "Resolve Shortcut Conflict"
+msgstr "Giải quyết xung đột phím tắt"
+
+msgctxt "@title:window dialog"
+msgid "Add Command"
+msgstr "Thêm lệnh"
+
+msgctxt "@title:window dialog"
+msgid "Edit Command"
+msgstr "Sửa lệnh"
+
+msgctxt "@title:window dialog"
+msgid "Export Shortcut Scheme"
+msgstr "Xuất khẩu quy hoạch phím tắt"
+
+msgctxt "@title:window dialog"
+msgid "Import Shortcut Scheme"
+msgstr "Nhập khẩu quy hoạch phím tắt"
+
+msgctxt "Filename filters for file dialog. Do not translate any of the filename extensions"
+msgid "Script files (.sh, .bash, .zsh, etc.) (*.*sh)"
+msgstr "Tệp kịch bản (.sh, .bash, .zsh, v.v.) (*.*sh)"

@@ -1,0 +1,509 @@
+# print-manager: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "'%1' has been added, please check its driver"
+msgstr "Đã thêm '%1', hãy kiểm tra trình điều khiển của nó"
+
+msgid "'%1' has been added, using the '%2' driver"
+msgstr "Đã thêm '%1', dùng trình điều khiển '%2'"
+
+msgid "'%1' is ready for printing."
+msgstr "'%1' đã sẵn sàng in."
+
+msgid "(C) 2010-2018 Daniel Nicoletti"
+msgstr "(C) 2010-2018 Daniel Nicoletti"
+
+msgctxt "@action:button Prompt to resume printer"
+msgid "Resume Printer"
+msgstr "Tiếp tục máy in"
+
+msgctxt "@action:button check printer ink levels"
+msgid "Check Levels…"
+msgstr "Kiểm tra mức mực…"
+
+msgctxt "@info"
+msgid "Failed to configure class: "
+msgstr "Không cấu hình được lớp: "
+
+msgctxt "@info"
+msgid "Failed to configure printer: "
+msgstr "Không cấu hình được máy in: "
+
+msgctxt "@info"
+msgid "Failed to get server settings: %1"
+msgstr "Không lấy được thiết lập máy chủ: %1"
+
+msgctxt "@info"
+msgid "Fatal Save Server Settings: (%1): %2"
+msgstr "Lỗi nghiêm trọng khi lưu thiết lập máy chủ: (%1): %2"
+
+msgctxt "@info"
+msgid ""
+"Install Error (package: %1)\n"
+"Check authentication credentials and make sure PackageKit is installed properly."
+msgstr ""
+"Lỗi cài đặt (gói: %1)\n"
+"Hãy kiểm tra thông tin xác thực và đảm bảo PackageKit được cài đặt đúng."
+
+msgctxt "@info"
+msgid "Server Settings Not Saved: (%1): %2"
+msgstr "Thiết lập máy chủ chưa được lưu: (%1): %2"
+
+msgctxt "@info:credit"
+msgid "Developer"
+msgstr "Nhà phát triển"
+
+msgctxt "@info:credit"
+msgid "Manage printer job queues"
+msgstr "Quản lý hàng đợi tác vụ in"
+
+msgctxt "@info:credit"
+msgid "Mike Noe"
+msgstr "Mike Noe"
+
+msgctxt "@info:credit"
+msgid "Plasma Print Queue Manager"
+msgstr "Trình quản lý hàng đợi in của Plasma"
+
+msgctxt "@info:progress The job name (%1) and the printer name (%2)"
+msgid "Processing\t%1 [%2]"
+msgstr "Đang xử lý\t%1 [%2]"
+
+msgctxt "@info:status"
+msgid "The printer is paused or stopped."
+msgstr "Máy in đang tạm dừng hoặc đã dừng."
+
+msgctxt "@info:status %1 is the reason message for the status"
+msgid ""
+"%1\n"
+"The print job will complete when the printer becomes available."
+msgstr ""
+"%1\n"
+"Tác vụ in sẽ hoàn tất khi máy in sẵn sàng."
+
+msgctxt "@info:status The processing detail message (%1), the job name (%2) and the printer name (%3)"
+msgid "%1\t%2 [%3]"
+msgstr "%1\t%2 [%3]"
+
+msgctxt "@info:tooltip"
+msgid "%1 network printer via DNS-SD"
+msgstr "Máy in mạng %1 qua DNS-SD"
+
+msgctxt "@info:tooltip"
+msgid "A printer connected to a USB port"
+msgstr "Máy in kết nối với một cổng USB"
+
+msgctxt "@info:tooltip"
+msgid "A printer connected to the parallel port"
+msgstr "Máy in kết nối với cổng song song"
+
+msgctxt "@info:tooltip"
+msgid "A printer connected via Bluetooth"
+msgstr "Máy in kết nối qua Bluetooth"
+
+msgctxt "@info:tooltip"
+msgid "HPLIP software driving a fax machine, or the fax function of a multi-function device"
+msgstr "Phần mềm HPLIP điều khiển một máy fax, hoặc chức năng fax của một thiết bị đa năng"
+
+msgctxt "@info:tooltip"
+msgid "HPLIP software driving a printer, or the printer function of a multi-function device"
+msgstr "Phần mềm HPLIP điều khiển một máy in, hoặc chức năng in của một thiết bị đa năng"
+
+msgctxt "@info:tooltip"
+msgid "IPP Network printer via IPP"
+msgstr "Máy in mạng IPP qua IPP"
+
+msgctxt "@info:tooltip"
+msgid "Local printer detected by the Hardware Abstraction Layer (HAL)"
+msgstr "Máy in cục bộ được phát hiện bởi Tầng trừu tượng phần cứng (HAL)"
+
+msgctxt "@info:tooltip"
+msgid "Network printer via DNS-SD"
+msgstr "Máy in mạng qua DNS-SD"
+
+msgctxt "@info:tooltip"
+msgid "Remote CUPS printer via DNS-SD"
+msgstr "Máy in CUPS từ xa qua DNS-SD"
+
+msgctxt "@info:usagetip The name and type of the ink cartridge"
+msgid "%1 (%2) appears to be empty."
+msgstr "%1 (%2) có vẻ đã hết."
+
+msgctxt "@info:usagetip The name and type of the ink cartridge and percent ink remaining"
+msgid "%1 (%2) appears to be low (%3% remaining)."
+msgstr "%1 (%2) có vẻ sắp hết (còn %3%)."
+
+msgctxt "@info:usagetip The name, type, and percentage full of the waste receptacle"
+msgid "%1 (%2) is almost full (%3%)"
+msgstr "%1 (%2) gần đầy (%3%)"
+
+msgctxt "@item"
+msgid "Discovered Network Printers"
+msgstr "Máy in mạng đã phát hiện"
+
+msgctxt "@item"
+msgid "Local Printers"
+msgstr "Máy in cục bộ"
+
+msgctxt "@item"
+msgid "Manual Config"
+msgstr "Cấu hình thủ công"
+
+msgctxt "@item"
+msgid "Other Network Printers"
+msgstr "Máy in mạng khác"
+
+msgctxt "@list:item"
+msgid "Driverless"
+msgstr "Không cần trình điều khiển"
+
+msgctxt "@list:item"
+msgid "IPP Everywhere™"
+msgstr "IPP Everywhere™"
+
+msgctxt "@list:item"
+msgid "PPD File"
+msgstr "Tệp PPD"
+
+msgid "A CUPS connection requires authentication: \"%1\""
+msgstr "Một kết nối CUPS cần xác thực: \"%1\""
+
+msgid "A&llow these users to print"
+msgstr "Cho phép những người dùng này in"
+
+msgid "Abort job"
+msgstr "Huỷ bỏ tác vụ"
+
+msgid "Aborted"
+msgstr "Đã huỷ bỏ"
+
+msgid "Add Printer…"
+msgstr "Thêm máy in…"
+
+msgid "Add a new printer"
+msgstr "Thêm máy in mới"
+
+msgid "Add a new printer group"
+msgstr "Thêm nhóm máy in mới"
+
+msgid "Allowed Users"
+msgstr "Người dùng được phép"
+
+msgid "AppSocket/HP JetDirect"
+msgstr "AppSocket/HP JetDirect"
+
+msgid "AppSocket/JetDirect network printer via DNS-SD"
+msgstr "Máy in mạng AppSocket/JetDirect qua DNS-SD"
+
+msgid "Authenticated"
+msgstr "Có xác thực"
+
+msgid "Banners"
+msgstr "Trang biểu ngữ"
+
+msgid "Banners, Policies and Allowed Users"
+msgstr "Trang biểu ngữ, chính sách và người dùng được phép"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Canceled"
+msgstr "Đã huỷ"
+
+msgid "Check driver"
+msgstr "Kiểm tra trình điều khiển"
+
+msgid "Classified"
+msgstr "Đã phân loại"
+
+msgid "Clean Print Heads"
+msgstr "Làm sạch đầu in"
+
+msgid "Completed"
+msgstr "Đã hoàn tất"
+
+msgid "Confidential"
+msgstr "Mật"
+
+msgid "Configure"
+msgstr "Cấu hình"
+
+msgid "Configure Printer"
+msgstr "Cấu hình máy in"
+
+msgid "Configure a printer"
+msgstr "Cấu hình một máy in"
+
+msgid "ConfigurePrinter"
+msgstr "Cấu hình máy in"
+
+msgid "Created"
+msgstr "Đã tạo"
+
+msgid "Default"
+msgstr "Mặc định"
+
+msgid "Empty ppd model"
+msgstr "Mô hình PPD trống"
+
+msgid "Ending Banner:"
+msgstr "Trang biểu ngữ cuối:"
+
+msgid "Enter an username and a password to complete the task"
+msgstr "Nhập tên người dùng và mật khẩu để hoàn tất tác vụ"
+
+msgid "Enter credentials to print from <b>%1</b>"
+msgstr "Nhập thông tin đăng nhập để in từ <b>%1</b>"
+
+msgid "Error Policy:"
+msgstr "Chính sách lỗi:"
+
+msgid "Failed to get a list of devices: '%1'"
+msgstr "Không lấy được danh sách thiết bị: '%1'"
+
+msgid "Failed to group devices: '%1'"
+msgstr "Không nhóm được các thiết bị: '%1'"
+
+msgid "Failed to invoke method: %1"
+msgstr "Không gọi được phương thức: %1"
+
+msgid "Fax - HP Linux Imaging and Printing (HPLIP)"
+msgstr "Fax - HP Linux Imaging and Printing (HPLIP)"
+
+msgid "From Hostname"
+msgstr "Từ tên máy"
+
+msgid "HP Linux Imaging and Printing (HPLIP)"
+msgstr "HP Linux Imaging and Printing (HPLIP)"
+
+msgid "HTTP"
+msgstr "HTTP"
+
+msgid "Hardware Abstraction Layer (HAL)"
+msgstr "Tầng trừu tượng phần cứng (HAL)"
+
+msgid "IPP"
+msgstr "IPP"
+
+msgid "IPP %1"
+msgstr "IPP %1"
+
+msgid "IPP network printer via DNS-SD"
+msgstr "Máy in mạng IPP qua DNS-SD"
+
+msgid "Idle"
+msgstr "Rảnh"
+
+msgid "Idle - '%1'"
+msgstr "Rảnh - '%1'"
+
+msgid "Idle, rejecting jobs"
+msgstr "Rảnh, đang từ chối tác vụ"
+
+msgid "Idle, rejecting jobs - '%1'"
+msgstr "Rảnh, đang từ chối tác vụ - '%1'"
+
+msgid "In use"
+msgstr "Đang dùng"
+
+msgid "In use - '%1'"
+msgstr "Đang dùng - '%1'"
+
+msgid "LPD network printer via DNS-SD"
+msgstr "Máy in mạng LPD qua DNS-SD"
+
+msgid "LPD/LPR queue"
+msgstr "Hàng đợi LPD/LPR"
+
+msgid "LPD/LPR queue %1"
+msgstr "Hàng đợi LPD/LPR %1"
+
+msgid "Media Settings"
+msgstr "Thiết lập giấy in"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Network printer via DNS-SD"
+msgstr "Máy in mạng qua DNS-SD"
+
+msgid "None"
+msgstr "Không"
+
+msgid "Not found"
+msgstr "Không tìm thấy"
+
+msgid "On hold"
+msgstr "Đang giữ lại"
+
+msgid "Operation Policy:"
+msgstr "Chính sách thao tác:"
+
+msgid "Pages"
+msgstr "Trang"
+
+msgid "Parallel Port"
+msgstr "Cổng song song"
+
+msgid "Paused"
+msgstr "Đã tạm dừng"
+
+msgid "Paused - '%1'"
+msgstr "Đã tạm dừng - '%1'"
+
+msgid "Paused, rejecting jobs"
+msgstr "Đã tạm dừng, đang từ chối tác vụ"
+
+msgid "Paused, rejecting jobs - '%1'"
+msgstr "Đã tạm dừng, đang từ chối tác vụ - '%1'"
+
+msgid "Pending"
+msgstr "Đang chờ"
+
+msgid "Policies"
+msgstr "Chính sách"
+
+msgid "Port to Qt 5 / Plasma 5"
+msgstr "Chuyển sang Qt 5 / Plasma 5"
+
+msgid "Port to Qt 6 / Plasma 6"
+msgstr "Chuyển sang Qt 6 / Plasma 6"
+
+msgid "Pre&vent these users from printing "
+msgstr "Ngăn những người dùng này in "
+
+msgid "Print Self-Test Page"
+msgstr "In trang tự kiểm tra"
+
+msgid "Print service is unavailable"
+msgstr "Dịch vụ in không khả dụng"
+
+msgid "Print test page"
+msgstr "In trang thử"
+
+msgid "Printer"
+msgstr "Máy in"
+
+msgid "Printer driver not found for %1"
+msgstr "Không tìm thấy trình điều khiển máy in cho %1"
+
+msgid "Printer driver not found for %1 %2"
+msgstr "Không tìm thấy trình điều khiển máy in cho %1 %2"
+
+msgid "Printer driver not found for this printer"
+msgstr "Không tìm thấy trình điều khiển cho máy in này"
+
+msgid "Printer queue was not created"
+msgstr "Hàng đợi máy in chưa được tạo"
+
+msgid "Printer to be configured"
+msgstr "Máy in cần cấu hình"
+
+msgid "Printers"
+msgstr "Máy in"
+
+msgid "Processed"
+msgstr "Đã xử lý"
+
+msgid "Query Printer for Default Options"
+msgstr "Truy vấn máy in để lấy các lựa chọn mặc định"
+
+msgid "Remote CUPS printer via DNS-SD"
+msgstr "Máy in CUPS từ xa qua DNS-SD"
+
+msgid "Retry current job"
+msgstr "Thử lại tác vụ hiện tại"
+
+msgid "Retry job"
+msgstr "Thử lại tác vụ"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Secret"
+msgstr "Bí mật"
+
+msgid "Serial Port"
+msgstr "Cổng nối tiếp"
+
+msgid "Set Default Options"
+msgstr "Đặt các lựa chọn mặc định"
+
+msgid "Show printer queue"
+msgstr "Hiện hàng đợi máy in"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Standard"
+msgstr "Chuẩn"
+
+msgid "Starting Banner:"
+msgstr "Trang biểu ngữ đầu:"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Status Message"
+msgstr "Thông điệp trạng thái"
+
+msgid "Stop printer"
+msgstr "Dừng máy in"
+
+msgid "Stopped"
+msgstr "Đã dừng"
+
+msgid "Test Page"
+msgstr "Trang thử"
+
+msgid "The New Printer might have a driver problem"
+msgstr "Máy in mới có thể gặp vấn đề về trình điều khiển"
+
+msgid "The New Printer was added"
+msgstr "Đã thêm máy in mới"
+
+msgid ""
+"The current page has changes.\n"
+"Do you want to save them?"
+msgstr ""
+"Trang hiện tại có thay đổi.\n"
+"Bạn có muốn lưu chúng không?"
+
+msgid "Topsecret"
+msgstr "Tuyệt mật"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "Unable to send command to printer driver!"
+msgstr "Không thể gửi lệnh tới trình điều khiển máy in!"
+
+msgid "Unclassified"
+msgstr "Chưa phân loại"
+
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "Unknown - '%1'"
+msgstr "Không rõ - '%1'"
+
+msgid "User"
+msgstr "Người dùng"
+
+msgid "Windows Printer via SAMBA"
+msgstr "Máy in Windows qua SAMBA"
+
+msgid "Wrong username or password"
+msgstr "Sai tên người dùng hoặc mật khẩu"
+
+msgid "© KDE Community"
+msgstr "© Cộng đồng KDE"

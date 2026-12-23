@@ -124,6 +124,29 @@ There is one key, used for whichever kind is chosen. `SetKey` does not return th
 state: call `GetSettings` again for `has_key`. `Test` and `Models` use the saved
 settings, so save before calling them.
 
+## Languages
+
+Every text the core returns for a person to read is in the desktop's language: `message`
+and `error`, the `title` and `about` of a check-up, the `text` and `advice` of a finding,
+the `title` and `detail` of a question, `notes`, and `result` in the activity log. Show
+them as they are; there is nothing to translate on the caller's side. An activity entry
+keeps the language it was written in.
+
+Names that code compares stay the same in every language: check-up names (`slow_pc`),
+`level`, `kind`, `decision`, the names of actions and settings and their values (`dark`,
+`on`), and the names inside `facts`.
+
+The core reads the language once, when it starts, from `LANGUAGE`, `LC_ALL`,
+`LC_MESSAGES` and `LANG`, the way gettext does. Its translations are
+`translations/<language>/own/nozaos-ai.po` in the repo, installed as
+`/usr/share/locale/<language>/LC_MESSAGES/nozaos-ai.mo`; a text with no translation, or a
+language with no file, comes out in English. `nozaos_ai/i18n.py` says how to mark a text
+in the code.
+
+What the model is told (its rules, the descriptions of actions, the skills) is English
+in every language. On a desktop that is not in English the model is also told which
+language that is and to answer in it, unless the person writes in another one.
+
 ## The command
 
 `nozaos-ai` does the same from a terminal: `status`, `set`, `set-key`, `test`, `models`,

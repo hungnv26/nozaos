@@ -1,0 +1,671 @@
+# xdg-desktop-portal-kde: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is a number of elided icon entries"
+msgid "+%1"
+msgstr "+%1"
+
+msgctxt "%1 is the application name"
+msgid "Virtual Output (shared with %1)"
+msgstr "Đầu ra ảo (chia sẻ với %1)"
+
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 giây"
+
+msgid ", "
+msgstr ", "
+
+msgctxt "@action"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action accept dialog and create launcher"
+msgid "Create"
+msgstr "Tạo"
+
+msgctxt "@action edit launcher name/icon"
+msgid "Edit Info…"
+msgstr "Sửa thông tin…"
+
+msgctxt "@action:button"
+msgid "Choose Other…"
+msgstr "Chọn cái khác…"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Mở"
+
+msgctxt "@action:button"
+msgid "See Other Shortcuts…"
+msgstr "Xem các phím tắt khác…"
+
+msgctxt "@action:button"
+msgid "Share"
+msgstr "Chia sẻ"
+
+msgctxt "@action:button"
+msgid "Take Screenshot"
+msgstr "Chụp màn hình"
+
+msgctxt "@action:button Allow the application to access devices"
+msgid "Allow"
+msgstr "Cho phép"
+
+msgctxt "@action:button Allow the application to change the wallpaper"
+msgid "Allow"
+msgstr "Cho phép"
+
+msgctxt "@action:button Allow the application to gain extra privileges"
+msgid "Allow"
+msgstr "Cho phép"
+
+msgctxt "@action:button Allow the application to keep running with no open windows"
+msgid "Allow"
+msgstr "Cho phép"
+
+msgctxt "@action:button Allow the application to monitor input"
+msgid "Allow"
+msgstr "Cho phép"
+
+msgctxt "@action:button Allow the application to use the screenshot"
+msgid "Allow"
+msgstr "Cho phép"
+
+msgctxt "@action:button Deny the applicatinon's request to change the wallpaper"
+msgid "Deny"
+msgstr "Từ chối"
+
+msgctxt "@action:button Deny the application gaining extra privileges"
+msgid "Deny"
+msgstr "Từ chối"
+
+msgctxt "@action:button Deny the application's request to access devices"
+msgid "Deny"
+msgstr "Từ chối"
+
+msgctxt "@action:button Deny the application's request to monitor input"
+msgid "Deny"
+msgstr "Từ chối"
+
+msgctxt "@action:button Deny the application's request to take a screenshot"
+msgid "Deny"
+msgstr "Từ chối"
+
+msgctxt "@action:button Don't allow the application to keep running without any open windows"
+msgid "Deny"
+msgstr "Từ chối"
+
+msgctxt "@action:button Don't allow the application to keep running without any open windows"
+msgid "Deny Anyway"
+msgstr "Vẫn từ chối"
+
+msgctxt "@action:inmenu stops screen/window sharing"
+msgid "End"
+msgstr "Kết thúc"
+
+msgctxt "@info"
+msgid "%1"
+msgstr "%1"
+
+msgctxt "@info"
+msgid "%1 is exercising remote control privileges:"
+msgstr "%1 đang sử dụng quyền điều khiển từ xa:"
+
+msgctxt "@info"
+msgid "%1 will be able to take over the pointer and keyboard in the future."
+msgstr "%1 sẽ có thể chiếm quyền điều khiển con trỏ và bàn phím trong tương lai."
+
+msgctxt "@info"
+msgid "%1 will be able to:"
+msgstr "%1 sẽ có thể:"
+
+msgctxt "@info"
+msgid "%1<nl/><emphasis>Default app for this file type</emphasis>"
+msgstr "%1<nl/><emphasis>Ứng dụng mặc định cho kiểu tệp này</emphasis>"
+
+msgctxt "@info"
+msgid "%1<nl/><emphasis>Last used app for this file type</emphasis>"
+msgstr "%1<nl/><emphasis>Ứng dụng dùng lần trước cho kiểu tệp này</emphasis>"
+
+msgctxt "@info"
+msgid "A launcher to open the following application will appear in application launchers:"
+msgstr "Một lối tắt để mở ứng dụng sau sẽ xuất hiện trong các trình khởi chạy ứng dụng:"
+
+msgctxt "@info"
+msgid "A launcher to open the following website will appear in application launchers:"
+msgstr "Một lối tắt để mở trang web sau sẽ xuất hiện trong các trình khởi chạy ứng dụng:"
+
+msgctxt "@info"
+msgid "Allow %1 to gain remote control privileges?"
+msgstr "Cho phép %1 có quyền điều khiển từ xa?"
+
+msgctxt "@info"
+msgid "Allow an unidentifiable application to access the following device?"
+msgid_plural "Allow an unidentifiable application to access the following devices?"
+msgstr[0] "Cho phép một ứng dụng không xác định được truy cập các thiết bị sau?"
+
+msgctxt "@info"
+msgid "Allow an unidentifiable application to change desktop and lock screen wallpapers?"
+msgstr "Cho phép một ứng dụng không xác định được đổi hình nền của bàn làm việc và màn hình khoá?"
+
+msgctxt "@info"
+msgid "Allow an unidentifiable application to change the desktop wallpaper?"
+msgstr "Cho phép một ứng dụng không xác định được đổi hình nền của bàn làm việc?"
+
+msgctxt "@info"
+msgid "Allow an unidentifiable application to change the lock screen wallpaper?"
+msgstr "Cho phép một ứng dụng không xác định được đổi hình nền của màn hình khoá?"
+
+msgctxt "@info"
+msgid "Allow an unidentifiable application to gain remote control privileges?"
+msgstr "Cho phép một ứng dụng không xác định được có quyền điều khiển từ xa?"
+
+msgctxt "@info"
+msgid "Allow an unidentifiable application to take a screenshot?"
+msgstr "Cho phép một ứng dụng không xác định được chụp màn hình?"
+
+msgctxt "@info"
+msgid "An unidentifiable application has taken over the pointer and keyboard. Press <shortcut>%1</shortcut> to stop this."
+msgstr "Một ứng dụng không xác định được đã chiếm quyền điều khiển con trỏ và bàn phím. Bấm <shortcut>%1</shortcut> để dừng việc này."
+
+msgctxt "@info"
+msgid "An unidentifiable application is exercising remote control privileges:"
+msgstr "Một ứng dụng không xác định được đang sử dụng quyền điều khiển từ xa:"
+
+msgctxt "@info"
+msgid "An unidentifiable application wants to register the following shortcut."
+msgid_plural "An unidentifiable application wants to register the following %1 shortcuts."
+msgstr[0] "Một ứng dụng không xác định được muốn đăng ký %1 phím tắt sau."
+
+msgctxt "@info"
+msgid "An unidentifiable application wants to take over the pointer and keyboard."
+msgstr "Một ứng dụng không xác định được muốn chiếm quyền điều khiển con trỏ và bàn phím."
+
+msgctxt "@info"
+msgid "An unidentifiable application will be able to take over the pointer and keyboard in the future."
+msgstr "Một ứng dụng không xác định được sẽ có thể chiếm quyền điều khiển con trỏ và bàn phím trong tương lai."
+
+msgctxt "@info"
+msgid "Choose an application to open <filename>%1</filename>"
+msgstr "Chọn một ứng dụng để mở <filename>%1</filename>"
+
+msgctxt "@info"
+msgid "Create Application Launcher?"
+msgstr "Tạo lối tắt ứng dụng?"
+
+msgctxt "@info"
+msgid "Create Web Application Launcher?"
+msgstr "Tạo lối tắt ứng dụng web?"
+
+msgctxt "@info"
+msgid "Create a virtual screen, then share"
+msgstr "Tạo một màn hình ảo rồi chia sẻ"
+
+msgctxt "@info"
+msgid "Crops a specific area of your screens"
+msgstr "Cắt lấy một vùng cụ thể trên các màn hình của bạn"
+
+msgctxt "@info"
+msgid "No installed applications can open <filename>%1</filename>"
+msgstr "Không ứng dụng đã cài nào mở được <filename>%1</filename>"
+
+msgctxt "@info"
+msgid "Open with <command>%1</command>?"
+msgstr "Mở bằng <command>%1</command>?"
+
+msgctxt "@info"
+msgid "Share the entire workspace across all screens"
+msgstr "Chia sẻ toàn bộ không gian làm việc trên tất cả màn hình"
+
+msgctxt "@info"
+msgid "The application <application>%1</application> tried to start a remote desktop session, but remote desktop is not available in X11 sessions. Please switch to a Wayland session and try again."
+msgstr "Ứng dụng <application>%1</application> đã thử bắt đầu một phiên màn hình từ xa, nhưng màn hình từ xa không khả dụng trong phiên X11. Hãy chuyển sang phiên Wayland rồi thử lại."
+
+msgctxt "@info"
+msgid "The application <application>%1</application> tried to start a remote desktop session, but remote desktop is not available on this system. Please ensure you are running a Wayland session with a compatible window manager such as KWin."
+msgstr "Ứng dụng <application>%1</application> đã thử bắt đầu một phiên màn hình từ xa, nhưng màn hình từ xa không khả dụng trên hệ thống này. Hãy đảm bảo bạn đang chạy phiên Wayland với một trình quản lý cửa sổ tương thích như KWin."
+
+msgctxt "@info"
+msgid "The application <application>%1</application> tried to start a screen sharing session but screen sharing is not available in X11 sessions. Please switch to a Wayland session and try again."
+msgstr "Ứng dụng <application>%1</application> đã thử bắt đầu một phiên chia sẻ màn hình, nhưng chia sẻ màn hình không khả dụng trong phiên X11. Hãy chuyển sang phiên Wayland rồi thử lại."
+
+msgctxt "@info"
+msgid "The application <application>%1</application> tried to start a screen sharing session but screen sharing is not available on this system. Please ensure you are running a Wayland session with a compatible window manager such as KWin."
+msgstr "Ứng dụng <application>%1</application> đã thử bắt đầu một phiên chia sẻ màn hình, nhưng chia sẻ màn hình không khả dụng trên hệ thống này. Hãy đảm bảo bạn đang chạy phiên Wayland với một trình quản lý cửa sổ tương thích như KWin."
+
+msgctxt "@info"
+msgid "The application will be able to:"
+msgstr "Ứng dụng sẽ có thể:"
+
+msgctxt "@info %1 is the application name"
+msgid "Allow %1 to change desktop and lock screen wallpapers?"
+msgstr "Cho phép %1 đổi hình nền của bàn làm việc và màn hình khoá?"
+
+msgctxt "@info %1 is the application name"
+msgid "Allow %1 to change the desktop wallpaper?"
+msgstr "Cho phép %1 đổi hình nền của bàn làm việc?"
+
+msgctxt "@info %1 is the application name"
+msgid "Allow %1 to change the lock screen wallpaper?"
+msgstr "Cho phép %1 đổi hình nền của màn hình khoá?"
+
+msgctxt "@info %1 is the name of an application"
+msgid "%1 wants to remain running when it has no visible windows. If you deny this request, the application will quit when its last window is closed."
+msgstr "%1 muốn tiếp tục chạy khi không còn cửa sổ nào hiển thị. Nếu bạn từ chối yêu cầu này, ứng dụng sẽ thoát khi cửa sổ cuối cùng của nó được đóng."
+
+msgctxt "@info %1 is the name of an application"
+msgid "Allow %1 to take a screenshot?"
+msgstr "Cho phép %1 chụp màn hình?"
+
+msgctxt "@info %1 is the name of an application"
+msgid "This will force %1 to quit when its last window is closed. This could cause data loss if the application has any unsaved changes when it happens."
+msgstr "Việc này sẽ buộc %1 thoát khi cửa sổ cuối cùng của nó được đóng. Có thể gây mất dữ liệu nếu lúc đó ứng dụng có thay đổi chưa lưu."
+
+msgctxt "@info %1 is the name of the application"
+msgid "%1 has taken over the pointer and keyboard. Press <shortcut>%2</shortcut> to stop this."
+msgstr "%1 đã chiếm quyền điều khiển con trỏ và bàn phím. Bấm <shortcut>%2</shortcut> để dừng việc này."
+
+msgctxt "@info %1 is the name of the application"
+msgid "%1 wants take over the pointer and keyboard."
+msgstr "%1 muốn chiếm quyền điều khiển con trỏ và bàn phím."
+
+msgctxt "@info %2 is the name of the application"
+msgid "%2 wants to register the following shortcut:"
+msgid_plural "%2 wants to register the following %1 shortcuts:"
+msgstr[0] "%2 muốn đăng ký %1 phím tắt sau:"
+
+msgctxt "@info %2 is the name of the application"
+msgid "Allow %2 to access the following device?"
+msgid_plural "Allow %2 to access the following devices?"
+msgstr[0] "Cho phép %2 truy cập các thiết bị sau?"
+
+msgctxt "@info As in, 'an application is exercising privileges to access to see what’s on the screen'. '-' is Markdown, do not translate"
+msgid ""
+"\n"
+" - See what’s on the screen"
+msgstr ""
+"\n"
+" - Xem những gì trên màn hình"
+
+msgctxt "@info As in, 'an application is exercising privileges to control input devices'. '-' is Markdown, do not translate"
+msgid ""
+"\n"
+" - Move the pointer and type keystrokes"
+msgstr ""
+"\n"
+" - Di chuyển con trỏ và gõ phím"
+
+msgctxt "@info As in, 'an application requested access to control input devices'. '-' is Markdown, do not translate"
+msgid ""
+"\n"
+" - Move the pointer and type keystrokes"
+msgstr ""
+"\n"
+" - Di chuyển con trỏ và gõ phím"
+
+msgctxt "@info As in, 'an application requested access to see what’s on the screen'. '-' is Markdown, do not translate"
+msgid ""
+"\n"
+" - See what’s on the screen"
+msgstr ""
+"\n"
+" - Xem những gì trên màn hình"
+
+msgctxt "@info:status"
+msgid "No windows open"
+msgstr "Không có cửa sổ nào đang mở"
+
+msgctxt "@info:tooltip"
+msgid "The shortcut is already assigned to the <interface>%1</interface> standard action."
+msgstr "Phím tắt đã được gán cho hành động chuẩn <interface>%1</interface>."
+
+msgctxt "@info:tooltip"
+msgid "The shortcut is already assigned to the action <interface>%1</interface> of <application>%2</application>. Re-enter it here to override that action."
+msgstr "Phím tắt đã được gán cho hành động <interface>%1</interface> của <application>%2</application>. Nhập lại nó ở đây để ghi đè hành động đó."
+
+msgctxt "@info:tooltip"
+msgid "View other shortcuts registered by this application"
+msgstr "Xem các phím tắt khác mà ứng dụng này đã đăng ký"
+
+msgctxt "@info:tooltip %1 is a list of actions"
+msgid "The shortcut is assigned to multiple actions (<interface>%1</interface>)"
+msgstr "Phím tắt được gán cho nhiều hành động (<interface>%1</interface>)"
+
+msgctxt "@info:tooltip %1 the app that receives the screencast"
+msgid "Sharing contents to %1"
+msgstr "Đang chia sẻ nội dung cho %1"
+
+msgctxt "@info:usagetip"
+msgid "Only allow if you know which application made the request."
+msgstr "Chỉ cho phép nếu bạn biết ứng dụng nào đã gửi yêu cầu."
+
+msgctxt "@info:usagetip"
+msgid "Only share anything if you know which application made the request."
+msgstr "Chỉ chia sẻ nếu bạn biết ứng dụng nào đã gửi yêu cầu."
+
+msgctxt "@info:usagetip"
+msgid "The application will be able to see your username, full name, and profile picture.<nl/><nl/>Reason: “%1”"
+msgstr "Ứng dụng sẽ có thể xem tên người dùng, họ tên và ảnh hồ sơ của bạn.<nl/><nl/>Lý do: “%1”"
+
+msgctxt "@info:usagetip"
+msgid "The application will be able to see your username, full name, and profile picture.<nl/><nl/>The application did not provide a reason."
+msgstr "Ứng dụng sẽ có thể xem tên người dùng, họ tên và ảnh hồ sơ của bạn.<nl/><nl/>Ứng dụng không đưa ra lý do."
+
+msgctxt "@info:usagetip"
+msgid "While the application is capturing input, you will not be able to move the pointer yourself or type on the keyboard."
+msgstr "Trong khi ứng dụng đang thu thao tác nhập, bạn sẽ không thể tự di chuyển con trỏ hay gõ bàn phím."
+
+msgctxt "@info:usagetip"
+msgid "While the application is capturing input, you will not be able to move the pointer yourself or type on the keyboard.<nl/><nl/>Only allow if you know which application made the request."
+msgstr "Trong khi ứng dụng đang thu thao tác nhập, bạn sẽ không thể tự di chuyển con trỏ hay gõ bàn phím.<nl/><nl/>Chỉ cho phép nếu bạn biết ứng dụng nào đã gửi yêu cầu."
+
+msgctxt "@label name of a launcher/application"
+msgid "Name"
+msgstr "Tên"
+
+msgctxt "@label separator line label between screen selection and window selection"
+msgid "Windows"
+msgstr "Cửa sổ"
+
+msgctxt "@label:listbox size of a screen, width($1) x height($2"
+msgid "Resolution:"
+msgstr "Độ phân giải:"
+
+msgctxt "@option:check"
+msgid "Allow the application to do this without asking next time"
+msgstr "Cho phép ứng dụng làm việc này mà không hỏi vào lần sau"
+
+msgctxt "@option:check"
+msgid "Do not close when command exits"
+msgstr "Không đóng khi lệnh thoát"
+
+msgctxt "@option:check"
+msgid "Run in terminal"
+msgstr "Chạy trong dòng lệnh"
+
+msgctxt "@option:check %1 is description of a file type, like 'PNG image'"
+msgid "Set as default app to open %1 files"
+msgstr "Đặt làm ứng dụng mặc định để mở tệp %1"
+
+msgctxt "@option:check Refers to the on-screen 'mouse pointer'"
+msgid "Include pointer"
+msgstr "Gồm cả con trỏ"
+
+msgctxt "@title"
+msgid "Share user info with %1?"
+msgstr "Chia sẻ thông tin người dùng với %1?"
+
+msgctxt "@title %1 refers to a screen name"
+msgid "Share “%1”"
+msgstr "Chia sẻ “%1”"
+
+msgctxt "@title Something asked to create a launcher for an app or a website"
+msgid "Launcher Requested"
+msgstr "Yêu cầu tạo lối tắt"
+
+msgctxt "@title title of a dialog to confirm whether to allow an application to remain running with no visible windows"
+msgid "Deny Background Usage?"
+msgstr "Từ chối chạy nền?"
+
+msgctxt "@title:nofication"
+msgid "Input Capture Approved"
+msgstr "Đã chấp thuận thu thao tác nhập"
+
+msgctxt "@title:notification"
+msgid "Input Capture Started"
+msgstr "Đã bắt đầu thu thao tác nhập"
+
+msgctxt "@title:window"
+msgid "Choose Application"
+msgstr "Chọn ứng dụng"
+
+msgctxt "@title:window"
+msgid "Device Access Requested"
+msgstr "Yêu cầu truy cập thiết bị"
+
+msgctxt "@title:window"
+msgid "Global Shortcuts Requested"
+msgstr "Yêu cầu phím tắt toàn cục"
+
+msgctxt "@title:window"
+msgid "Input Capture Requested"
+msgstr "Yêu cầu thu thao tác nhập"
+
+msgctxt "@title:window"
+msgid "Remote Desktop Not Available"
+msgstr "Màn hình từ xa không khả dụng"
+
+msgctxt "@title:window"
+msgid "Screen Sharing Not Available"
+msgstr "Chia sẻ màn hình không khả dụng"
+
+msgctxt "@title:window"
+msgid "Screen Sharing Requested"
+msgstr "Yêu cầu chia sẻ màn hình"
+
+msgctxt "@title:window"
+msgid "Screenshot Requested"
+msgstr "Yêu cầu chụp màn hình"
+
+msgctxt "@title:window"
+msgid "User Information Requested"
+msgstr "Yêu cầu thông tin người dùng"
+
+msgctxt "@title:window"
+msgid "Wallpaper Change Requested"
+msgstr "Yêu cầu đổi hình nền"
+
+msgctxt "@title:window title of notification about input systems taken over"
+msgid "Remote Control Started"
+msgstr "Đã bắt đầu điều khiển từ xa"
+
+msgid "Active Window"
+msgstr "Cửa sổ hiện hoạt"
+
+msgid "Area:"
+msgstr "Vùng:"
+
+msgid "Background Activity"
+msgstr "Hoạt động nền"
+
+msgid "Cancel:"
+msgstr "Huỷ:"
+
+msgid "Capture Mode"
+msgstr "Chế độ chụp"
+
+msgid "Choose a screen to share with %1:"
+msgstr "Chọn một màn hình để chia sẻ với %1:"
+
+msgid "Choose a screen to share with an unidentifiable application:"
+msgstr "Chọn một màn hình để chia sẻ với một ứng dụng không xác định được:"
+
+msgid "Choose a window to share with %1:"
+msgstr "Chọn một cửa sổ để chia sẻ với %1:"
+
+msgid "Choose a window to share with an unidentifiable application:"
+msgstr "Chọn một cửa sổ để chia sẻ với một ứng dụng không xác định được:"
+
+msgid "Choose screens to share with %1:"
+msgstr "Chọn các màn hình để chia sẻ với %1:"
+
+msgid "Choose screens to share with an unidentifiable application:"
+msgstr "Chọn các màn hình để chia sẻ với một ứng dụng không xác định được:"
+
+msgid "Choose what to share with %1:"
+msgstr "Chọn thứ cần chia sẻ với %1:"
+
+msgid "Choose what to share with an unidentifiable application:"
+msgstr "Chọn thứ cần chia sẻ với một ứng dụng không xác định được:"
+
+msgid "Choose windows to share with %1:"
+msgstr "Chọn các cửa sổ để chia sẻ với %1:"
+
+msgid "Choose windows to share with an unidentifiable application:"
+msgstr "Chọn các cửa sổ để chia sẻ với một ứng dụng không xác định được:"
+
+msgid "Clear selection:"
+msgstr "Xoá vùng chọn:"
+
+msgid "Content Options"
+msgstr "Lựa chọn nội dung"
+
+msgid "Create Folder"
+msgstr "Tạo thư mục"
+
+msgid "Create New Folder"
+msgstr "Tạo thư mục mới"
+
+msgid "Create a new virtual display to share with %1:"
+msgstr "Tạo một màn hình ảo mới để chia sẻ với %1:"
+
+msgid "Create a new virtual display to share with an unidentifiable application:"
+msgstr "Tạo một màn hình ảo mới để chia sẻ với một ứng dụng không xác định được:"
+
+msgid "Create selection:"
+msgstr "Tạo vùng chọn:"
+
+msgid "Current Screen"
+msgstr "Màn hình hiện tại"
+
+msgid "Delay:"
+msgstr "Độ trễ:"
+
+msgctxt "Do not disturb mode is enabled because..."
+msgid "Screen sharing in progress"
+msgstr "Đang chia sẻ màn hình"
+
+msgid "Failed to start screencasting"
+msgstr "Không bắt đầu chia sẻ màn hình được"
+
+msgid "File name"
+msgstr "Tên tệp"
+
+msgid "Filter Filetype"
+msgstr "Lọc kiểu tệp"
+
+msgctxt "Find some more apps that can open this content using the Discover app store"
+msgid "Find More in Discover…"
+msgstr "Tìm thêm trong Discover…"
+
+msgid "Folder name"
+msgstr "Tên thư mục"
+
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+msgid "Include window borders"
+msgstr "Gồm cả viền cửa sổ"
+
+msgctxt "Keyboard action"
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Laptop screen"
+msgstr "Màn hình máy tính xách tay"
+
+msgctxt "Mouse action"
+msgid "Left-click and drag"
+msgstr "Bấm chuột trái và kéo"
+
+msgctxt "Mouse action"
+msgid "Release left-click"
+msgstr "Thả nút chuột trái"
+
+msgctxt "Mouse action"
+msgid "Right-click"
+msgstr "Bấm chuột phải"
+
+msgid "No matches"
+msgstr "Không có kết quả khớp"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Open File"
+msgstr "Mở tệp"
+
+msgid "Remote desktop"
+msgstr "Màn hình từ xa"
+
+msgid "Request device access"
+msgstr "Yêu cầu truy cập thiết bị"
+
+msgctxt "SNI title that indicates there's a process remotely controlling the system"
+msgid "Remote Control"
+msgstr "Điều khiển từ xa"
+
+msgctxt "SNI title that indicates there's a process seeing our windows or screens"
+msgid "Screen casting"
+msgstr "Chia sẻ màn hình"
+
+msgid "Save File"
+msgstr "Lưu tệp"
+
+msgid "Select"
+msgstr "Chọn"
+
+msgid "Select Folder"
+msgstr "Chọn thư mục"
+
+msgid "Share"
+msgstr "Chia sẻ"
+
+msgid "Share full Workspace"
+msgstr "Chia sẻ toàn bộ không gian làm việc"
+
+msgid "Share region"
+msgstr "Chia sẻ vùng"
+
+msgid "Share this screen with %1?"
+msgstr "Chia sẻ màn hình này với %1?"
+
+msgid "Share this screen with an unidentifiable application?"
+msgstr "Chia sẻ màn hình này với một ứng dụng không xác định được?"
+
+msgid "Share this window with %1?"
+msgstr "Chia sẻ cửa sổ này với %1?"
+
+msgid "Share this window with an unidentifiable application?"
+msgstr "Chia sẻ cửa sổ này với một ứng dụng không xác định được?"
+
+msgid "Share virtual screen"
+msgstr "Chia sẻ màn hình ảo"
+
+msgid "Show All Installed Applications"
+msgstr "Hiện tất cả ứng dụng đã cài đặt"
+
+msgid "Show Hidden Files"
+msgstr "Hiện tệp ẩn"
+
+msgid "Start streaming:"
+msgstr "Bắt đầu truyền phát:"
+
+msgctxt "Title of the dialog that requests remote input privileges"
+msgid "Remote Control Requested"
+msgstr "Yêu cầu điều khiển từ xa"
+
+msgid "Virtual Output"
+msgstr "Đầu ra ảo"
+
+msgctxt "count of files to open"
+msgid "%1 files"
+msgstr "%1 tệp"
+
+msgctxt "placeholder text for searchfield"
+msgid "Search…"
+msgstr "Tìm kiếm…"
+
+msgctxt "size of a screen, width($1) x height($2)"
+msgid "%1 × %2"
+msgstr "%1 × %2"

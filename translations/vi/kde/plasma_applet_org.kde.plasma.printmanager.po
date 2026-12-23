@@ -1,0 +1,66 @@
+# plasma_applet_org.kde.plasma.printmanager: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Configure Printers…"
+msgstr "Cấu hình máy in…"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Configure Printer…"
+msgstr "Cấu hình máy in…"
+
+msgid "No matches"
+msgstr "Không mục nào khớp"
+
+msgid "No printers have been configured or discovered"
+msgstr "Chưa có máy in nào được cấu hình hay tìm thấy"
+
+msgctxt "Number of active print jobs"
+msgid "%1"
+msgstr "%1"
+
+msgctxt "Number of additional print jobs"
+msgid "%1 more job"
+msgid_plural "%1 more jobs"
+msgstr[0] "%1 công việc nữa"
+
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "Print queue is empty"
+msgstr "Hàng đợi in trống"
+
+msgid "Printer Groups"
+msgstr "Nhóm máy in"
+
+msgid "Printers"
+msgstr "Máy in"
+
+msgctxt "Printing document name with printer name"
+msgid "Printing %1 with %2"
+msgstr "Đang in %1 bằng %2"
+
+msgctxt "Printing with printer name"
+msgid "Printing with %1"
+msgstr "Đang in bằng %1"
+
+msgid "Resume"
+msgstr "Tiếp tục"
+
+msgid "There is one print job in the queue"
+msgid_plural "There are %1 print jobs in the queue"
+msgstr[0] "Có %1 công việc in trong hàng đợi"
+
+msgid "View Print Queue"
+msgstr "Xem hàng đợi in"

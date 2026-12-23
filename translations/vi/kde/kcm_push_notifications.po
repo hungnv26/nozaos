@@ -1,0 +1,126 @@
+# kcm_push_notifications: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is an application name"
+msgid "Are you sure you want to unregister '%1'?"
+msgstr "Bạn có chắc muốn huỷ đăng ký '%1'?"
+
+msgid "<b>Idle</b><br>There are no applications using push notifications."
+msgstr "<b>Rỗi</b><br>Không có ứng dụng nào dùng thông báo đẩy."
+
+msgid "<b>Offline</b><br>Could not authenticate at the server (%1)."
+msgstr "<b>Ngoại tuyến</b><br>Không xác thực được với máy chủ (%1)."
+
+msgid "<b>Offline</b><br>Could not authenticate at the server."
+msgstr "<b>Ngoại tuyến</b><br>Không xác thực được với máy chủ."
+
+msgid "<b>Offline</b><br>Network connection to the server could not be established (%1)."
+msgstr "<b>Ngoại tuyến</b><br>Không thiết lập được kết nối mạng đến máy chủ (%1)."
+
+msgid "<b>Offline</b><br>Network connection to the server could not be established."
+msgstr "<b>Ngoại tuyến</b><br>Không thiết lập được kết nối mạng đến máy chủ."
+
+msgid "<b>Offline</b><br>Push notifications are not set up yet."
+msgstr "<b>Ngoại tuyến</b><br>Thông báo đẩy chưa được thiết lập."
+
+msgid "<b>Online</b><br>Connected to the push notification server and operational."
+msgstr "<b>Trực tuyến</b><br>Đã kết nối đến máy chủ thông báo đẩy và đang hoạt động."
+
+msgctxt "@action:button"
+msgid "Test"
+msgstr "Thử"
+
+msgctxt "@title:window"
+msgid "Unregister Application"
+msgstr "Huỷ đăng ký ứng dụng"
+
+msgid "Applications"
+msgstr "Ứng dụng"
+
+msgid "Authenticate"
+msgstr "Xác thực"
+
+msgid "Authentication method:"
+msgstr "Phương thức xác thực:"
+
+msgid "Client token:"
+msgstr "Token máy khách:"
+
+msgid "Could not obtain push notification endpoint."
+msgstr "Không lấy được điểm cuối thông báo đẩy."
+
+msgid "Note that ntfy.sh is rate-limiting applications. It will therefore not work with applications with a larger amount of users, such as public Matrix or Mastodon instances."
+msgstr "Lưu ý rằng ntfy.sh có giới hạn tần suất đối với các ứng dụng. Do đó nó sẽ không hoạt động với các ứng dụng có lượng người dùng lớn, như các máy chủ Matrix hay Mastodon công cộng."
+
+msgid "Password:"
+msgstr "Mật khẩu:"
+
+msgid "Push notification self-test."
+msgstr "Tự kiểm tra thông báo đẩy."
+
+msgid "Push notification test failed."
+msgstr "Thử thông báo đẩy thất bại."
+
+msgid "Push notifications are working correctly."
+msgstr "Thông báo đẩy đang hoạt động đúng."
+
+msgid "Push provider:"
+msgstr "Nhà cung cấp dịch vụ đẩy:"
+
+msgid "Received notification does not have the expected content."
+msgstr "Thông báo nhận được không có nội dung như mong đợi."
+
+msgid "Registering with push server…"
+msgstr "Đang đăng ký với máy chủ đẩy…"
+
+msgid "Sending push notification…"
+msgstr "Đang gửi thông báo đẩy…"
+
+msgid "The operation timed out."
+msgstr "Thao tác đã quá thời gian chờ."
+
+msgid "There is a 3rd party push notification service running. Push notifications are available, but cannot be configured here."
+msgstr "Có một dịch vụ thông báo đẩy của bên thứ ba đang chạy. Thông báo đẩy khả dụng, nhưng không thể cấu hình ở đây."
+
+msgid "There is no push notification service running!"
+msgstr "Không có dịch vụ thông báo đẩy nào đang chạy!"
+
+msgid "URL:"
+msgstr "URL:"
+
+msgid "Unregister application from push notifications"
+msgstr "Huỷ đăng ký ứng dụng khỏi thông báo đẩy"
+
+msgid "User name:"
+msgstr "Tên người dùng:"
+
+msgid "Username:"
+msgstr "Tên người dùng:"
+
+msgid "Waiting to receive push notification…"
+msgstr "Đang chờ nhận thông báo đẩy…"
+
+msgctxt "authentication method"
+msgid "None"
+msgstr "Không"
+
+msgctxt "authentication method"
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgctxt "authentication method"
+msgid "Token"
+msgstr "Token"
+
+msgctxt "authentication token"
+msgid "Token:"
+msgstr "Token:"

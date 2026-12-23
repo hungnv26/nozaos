@@ -1,10 +1,13 @@
 {
     "KPlugin": {
         "Description": "The assistant: where its answers come from, and what it may do",
+        "Description[vi]": "Trợ lý: câu trả lời đến từ đâu, và trợ lý được phép làm gì",
         "Icon": "preferences-desktop-feedback",
-        "Name": "AI"
+        "Name": "AI",
+        "Name[vi]": "AI"
     },
     "X-KDE-Keywords": "ai,assistant,chat,model,provider,api key,key,ollama,privacy,artificial intelligence",
+    "X-KDE-Keywords[vi]": "ai,trợ lý,trò chuyện,mô hình,dịch vụ,khoá,ollama,quyền riêng tư,trí tuệ nhân tạo",
     "X-KDE-System-Settings-Parent-Category": "nozaos-ai",
     "X-KDE-Weight": 10
 }

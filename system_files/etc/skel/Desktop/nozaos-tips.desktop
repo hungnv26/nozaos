@@ -1,6 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=NozaOS Tips
+Name[vi]=Mẹo dùng NozaOS
 Comment=Find your way around NozaOS
+Comment[vi]=Làm quen với NozaOS
 Icon=nozaos-tips
 Exec=plasma-welcome

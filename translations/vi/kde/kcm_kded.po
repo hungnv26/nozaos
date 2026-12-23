@@ -1,0 +1,86 @@
+# kcm_kded: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Start Service"
+msgstr "Chạy dịch vụ"
+
+msgctxt "@action:button"
+msgid "Stop Service"
+msgstr "Dừng dịch vụ"
+
+msgctxt "@action:button %1 service name"
+msgid "Disable automatically loading %1 on startup"
+msgstr "Tắt tự động nạp %1 khi khởi động"
+
+msgctxt "@action:button %1 service name"
+msgid "Enable automatically loading %1 on startup"
+msgstr "Bật tự động nạp %1 khi khởi động"
+
+msgctxt "@action:button %1 service name"
+msgid "Start %1"
+msgstr "Chạy %1"
+
+msgctxt "@action:button %1 service name"
+msgid "Stop %1"
+msgstr "Dừng %1"
+
+msgctxt "@info"
+msgid "If you're disabling something here to work around an issue, please <link url='%1'>submit a bug report about it as well.</link>"
+msgstr "Nếu bạn tắt thứ gì đó ở đây để tránh một trục trặc, hãy <link url='%1'>gửi thêm một báo cáo lỗi về nó.</link>"
+
+msgctxt "@info:status"
+msgid "Not running"
+msgstr "Không chạy"
+
+msgctxt "@info:status"
+msgid "Running"
+msgstr "Đang chạy"
+
+msgctxt "@info:status inlinemessage"
+msgid "Some services disable themselves again when manually started if they are not useful in the current environment."
+msgstr "Một số dịch vụ tự tắt lại khi được chạy thủ công nếu chúng không hữu ích trong môi trường hiện tại."
+
+msgctxt "@info:status inlinemessage"
+msgid "Some services were automatically started/stopped when the background services manager (kded6) was restarted to apply your changes."
+msgstr "Một số dịch vụ đã được tự động chạy/dừng khi trình quản lý dịch vụ nền (kded6) được khởi động lại để áp dụng các thay đổi của bạn."
+
+msgctxt "@info:status inlinemessage"
+msgid "The background services manager (kded6) is currently not running. Make sure it is installed correctly."
+msgstr "Trình quản lý dịch vụ nền (kded6) hiện không chạy. Hãy đảm bảo nó được cài đặt đúng."
+
+msgctxt "@info:whatsthis Accessible description"
+msgid "Toggle automatically loading this service on startup"
+msgstr "Bật/tắt tự động nạp dịch vụ này khi khởi động"
+
+msgctxt "@item:inlistbox"
+msgid "All Services"
+msgstr "Tất cả dịch vụ"
+
+msgctxt "@item:inlistbox List not running services"
+msgid "Not Running"
+msgstr "Không chạy"
+
+msgctxt "@item:inlistbox List running services"
+msgid "Running"
+msgstr "Đang chạy"
+
+msgctxt "@title:group list section"
+msgid "Load-on-Demand Services"
+msgstr "Dịch vụ nạp theo yêu cầu"
+
+msgctxt "@title:group list section"
+msgid "Startup Services"
+msgstr "Dịch vụ khởi động"
+
+msgid "Failed to notify KDE Service Manager (kded6) of saved changed: %1"
+msgstr "Không thông báo được cho Trình quản lý dịch vụ KDE (kded6) về các thay đổi đã lưu: %1"

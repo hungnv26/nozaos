@@ -147,11 +147,12 @@ The installer on the ISO is Fedora's (Anaconda). The ISO builder makes it from F
 
 - `disk_config/iso.toml` holds what the installer asks and what it does after copying the files: it points the new system at the signed image for updates, switches time sync on and has the PC's clock read as UTC.
 - `tools/write-usb.sh` writes the ISO to a USB stick from a Mac and checks the copy.
+- `translations/` holds the interface in other languages (Vietnamese so far): NozaOS's own text, the parts of KDE's programs that KDE has not translated, and the NozaOS names. `build_files/translations.py` builds them into the image; `tools/translations.py` checks them and keeps them in step with the programs. `translations/vi/WORDS.md` is the word list.
 - `installer/product/` is the installer's NozaOS look. `.github/scripts/add-installer-branding.sh` packs it and the logo into `images/product.img` on the ISO, which the installer lays over itself when it starts.
 
 ## Trying it
 
-People who only want to install NozaOS should read [docs/user-guide.md](docs/user-guide.md).
+People who only want to install NozaOS should read [docs/user-guide.md](docs/user-guide.md). The same guide in Vietnamese: [docs/user-guide.vi.md](docs/user-guide.vi.md).
 
 Build an installer ISO by running the **Installer ISO** workflow from the Actions tab. The ISO and its checksum are attached to the finished run as the `nozaos-installer-iso` artifact. Write the ISO to a USB stick of 16 GB or more, with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or balenaEtcher, and boot a 64-bit Intel or AMD PC from it. Installing erases the disk you choose.
 

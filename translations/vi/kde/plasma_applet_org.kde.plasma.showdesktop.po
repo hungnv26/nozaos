@@ -1,0 +1,31 @@
+# plasma_applet_org.kde.plasma.showdesktop: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button shown as tooltip and @action:inmenu"
+msgid "Minimize All Windows"
+msgstr "Thu nhỏ tất cả cửa sổ"
+
+msgctxt "@action:button shown as tooltip and @action:inmenu"
+msgid "Restore Windows"
+msgstr "Khôi phục các cửa sổ"
+
+msgctxt "@info:tooltip shown as subtitle"
+msgid "Restores the previously minimized windows"
+msgstr "Khôi phục các cửa sổ đã thu nhỏ trước đó"
+
+msgctxt "@info:tooltip shown as subtitle"
+msgid "Shows the Desktop by minimizing all windows"
+msgstr "Hiện bàn làm việc bằng cách thu nhỏ tất cả cửa sổ"
+
+msgctxt "@label Accessible name"
+msgid "Minimize All Applet Active Indicator"
+msgstr "Chỉ báo đang hoạt động của tiểu ứng dụng Thu nhỏ tất cả"

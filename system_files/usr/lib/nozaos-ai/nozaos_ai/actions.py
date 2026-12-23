@@ -20,6 +20,7 @@ import subprocess
 import time
 
 from . import checkups, skills
+from .i18n import _, language
 
 HELPER = "/usr/libexec/nozaos-ai-helper"
 
@@ -58,10 +59,57 @@ SETTINGS_PAGES = {
     "ai": "kcm_nozaos_ai",
 }
 
+# What each page is called in the sentence that says it was opened.
+PAGE_WORDS = {
+    "display": _("display"),
+    "network": _("network"),
+    "wifi": _("wifi"),
+    "bluetooth": _("bluetooth"),
+    "sound": _("sound"),
+    "printers": _("printers"),
+    "mouse": _("mouse"),
+    "touchpad": _("touchpad"),
+    "keyboard": _("keyboard"),
+    "shortcuts": _("shortcuts"),
+    "power": _("power"),
+    "themes": _("themes"),
+    "colors": _("colors"),
+    "wallpaper": _("wallpaper"),
+    "fonts": _("fonts"),
+    "night_light": _("night light"),
+    "notifications": _("notifications"),
+    "date_and_time": _("date and time"),
+    "language_and_region": _("language and region"),
+    "default_apps": _("default apps"),
+    "startup_apps": _("startup apps"),
+    "users": _("users"),
+    "screen_lock": _("screen lock"),
+    "about": _("about"),
+    "update": _("update"),
+    "windows_apps": _("windows apps"),
+    "accounts": _("accounts"),
+    "gaming": _("gaming"),
+    "ai": _("ai"),
+}
+
+# The services that can be restarted, and what is said about each: the
+# question before, the result, and the result when it did not work.
 SERVICES = {
-    "NetworkManager": "the network service",
-    "bluetooth": "the Bluetooth service",
-    "cups": "the printing service",
+    "NetworkManager": (
+        _("Restart the network service?"),
+        _("Restarted the network service"),
+        _("The network service could not be restarted."),
+    ),
+    "bluetooth": (
+        _("Restart the Bluetooth service?"),
+        _("Restarted the Bluetooth service"),
+        _("The Bluetooth service could not be restarted."),
+    ),
+    "cups": (
+        _("Restart the printing service?"),
+        _("Restarted the printing service"),
+        _("The printing service could not be restarted."),
+    ),
 }
 
 
@@ -73,9 +121,9 @@ def _run(command, timeout=15):
     try:
         done = subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
     except subprocess.TimeoutExpired as error:
-        raise ActionError("That took too long and was stopped.") from error
+        raise ActionError(_("That took too long and was stopped.")) from error
     except OSError as error:
-        raise ActionError(f"{command[0]} is not available on this PC.") from error
+        raise ActionError(_("{command} is not available on this PC.").format(command=command[0])) from error
     return done
 
 
@@ -85,7 +133,7 @@ def _start(command):
         subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, start_new_session=True)
     except OSError as error:
-        raise ActionError(f"{command[0]} is not available on this PC.") from error
+        raise ActionError(_("{command} is not available on this PC.").format(command=command[0])) from error
 
 
 # -- settings ---------------------------------------------------------------
@@ -102,18 +150,18 @@ def _read_setting(name):
     if name in ("volume", "mute"):
         words = _run(["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"]).stdout.split()
         if len(words) < 2:
-            raise ActionError("No sound output was found.")
+            raise ActionError(_("No sound output was found."))
         if name == "mute":
             return "on" if "[MUTED]" in words else "off"
         return str(round(float(words[1]) * 100))
-    raise ActionError(f"There is no setting called {name}.")
+    raise ActionError(_("There is no setting called {name}.").format(name=name))
 
 
 def _write_setting(name, value):
     if name == "theme":
         done = _run(["plasma-apply-lookandfeel", "--apply", THEMES[value]], timeout=40)
         if done.returncode != 0:
-            raise ActionError("The theme could not be changed.")
+            raise ActionError(_("The theme could not be changed."))
     elif name == "night_light":
         _run(["kwriteconfig6", "--file", "kwinrc", "--group", "NightColor", "--key", "Active", "true" if value == "on" else "false"])
         # Tells the window manager to read its settings again; it keeps running.
@@ -132,16 +180,39 @@ def _check_setting_value(name, value):
         return value
     if name == "volume" and value.isdigit() and 0 <= int(value) <= 100:
         return value
-    allowed = {"theme": "light or dark", "night_light": "on or off", "mute": "on or off", "volume": "a number from 0 to 100"}
-    raise ActionError(f"{name} can be {allowed.get(name, 'nothing')}, not {value}.")
+    # The names and values here are the ones the model has to send, so a
+    # translation keeps them as they are.
+    allowed = {
+        "theme": _("theme can be light or dark, not {value}."),
+        "night_light": _("night_light can be on or off, not {value}."),
+        "mute": _("mute can be on or off, not {value}."),
+        "volume": _("volume can be a number from 0 to 100, not {value}."),
+    }
+    if name not in allowed:
+        raise ActionError(_("There is no setting called {name}.").format(name=name))
+    raise ActionError(allowed[name].format(value=value))
 
 
-SETTING_WORDS = {"theme": "the theme", "night_light": "Night Light", "volume": "the volume", "mute": "mute"}
+# What is said about each setting: when it is read, and after a change.
+SETTING_WORDS = {
+    "theme": (_("The theme is {value}"), _("The theme is now {value} (it was {before})")),
+    "night_light": (_("Night Light is {value}"), _("Night Light is now {value} (it was {before})")),
+    "volume": (_("The volume is {value}"), _("The volume is now {value} (it was {before})")),
+    "mute": (_("Mute is {value}"), _("Mute is now {value} (it was {before})")),
+}
+
+# The values of settings as words in those sentences. A number, or a theme
+# that is neither of NozaOS's two, is shown as it is.
+VALUE_WORDS = {"light": _("light"), "dark": _("dark"), "on": _("on"), "off": _("off")}
+
+
+def _words(value):
+    return VALUE_WORDS.get(value, value)
 
 
 def get_setting(arguments):
-    words = SETTING_WORDS[arguments["name"]]
-    return f"{words[0].upper()}{words[1:]} is {_read_setting(arguments['name'])}", None
+    name = arguments["name"]
+    return SETTING_WORDS[name][0].format(value=_words(_read_setting(name))), None
 
 
 def set_setting(arguments):
@@ -150,20 +221,21 @@ def set_setting(arguments):
     before = _read_setting(name)
     _write_setting(name, value)
     undo = {"action": "set_setting", "arguments": {"name": name, "value": before}} if before != value else None
-    words = SETTING_WORDS[name]
-    return f"{words[0].upper()}{words[1:]} is now {value} (it was {before})", undo
+    return SETTING_WORDS[name][1].format(value=_words(value), before=_words(before)), undo
 
 
 def ask_set_setting(arguments):
     name = arguments["name"]
     value = _check_setting_value(name, arguments["value"])
     if name == "theme":
-        return f"Switch to the {value} theme?", "Changes the colours of windows, the taskbar and apps."
+        title = _("Switch to the dark theme?") if value == "dark" else _("Switch to the light theme?")
+        return title, _("Changes the colours of windows, the taskbar and apps.")
     if name == "night_light":
-        return f"Turn Night Light {value}?", "Night Light makes the screen warmer in the evening."
+        title = _("Turn Night Light on?") if value == "on" else _("Turn Night Light off?")
+        return title, _("Night Light makes the screen warmer in the evening.")
     if name == "volume":
-        return f"Set the volume to {value}%?", ""
-    return f"Turn mute {value}?", ""
+        return _("Set the volume to {value}%?").format(value=value), ""
+    return (_("Turn mute on?") if value == "on" else _("Turn mute off?")), ""
 
 
 # -- apps and Settings pages ---------------------------------------------------
@@ -178,25 +250,45 @@ def _app_folders():
     ]
 
 
+def _entry(path):
+    """The [Desktop Entry] part of a .desktop file, or None."""
+    parser = configparser.RawConfigParser(strict=False, interpolation=None)
+    parser.optionxform = str
+    try:
+        parser.read(path, encoding="utf-8")
+        return parser["Desktop Entry"]
+    except (configparser.Error, KeyError, OSError, UnicodeDecodeError):
+        return None
+
+
+def _local_name(entry):
+    """An app's name in the desktop's language; empty on an English desktop
+    and for an app with no name in that language."""
+    if entry is None or language() == "en":
+        return ""
+    return entry.get(f"Name[{language()}]", "").strip()
+
+
 def installed_apps():
-    """{name shown in the start menu: path of its .desktop file}"""
+    """{name: path of its .desktop file}. An app is listed under its English
+    name and, on a desktop in another language, under its name in that
+    language too, so that "Files" and "Tệp" both find it."""
     apps = {}
     for folder in _app_folders():
         if not folder.is_dir():
             continue
         for path in sorted(folder.glob("*.desktop")):
-            parser = configparser.RawConfigParser(strict=False, interpolation=None)
-            parser.optionxform = str
-            try:
-                parser.read(path, encoding="utf-8")
-                entry = parser["Desktop Entry"]
-            except (configparser.Error, KeyError, OSError, UnicodeDecodeError):
+            entry = _entry(path)
+            if entry is None:
                 continue
             if entry.get("Type", "Application") != "Application" or entry.get("NoDisplay", "false").lower() == "true":
                 continue
             name = entry.get("Name", "").strip()
             if name and name not in apps:
                 apps[name] = str(path)
+                local = _local_name(entry)
+                if local:
+                    apps.setdefault(local, str(path))
     return apps
 
 
@@ -204,37 +296,40 @@ def _find_app(wanted):
     apps = installed_apps()
     wanted = wanted.strip().lower()
     if not wanted:
-        raise ActionError("No app name was given.")
+        raise ActionError(_("No app name was given."))
     exact = [name for name in apps if name.lower() == wanted]
     partial = [name for name in apps if wanted in name.lower()]
     matches = exact or partial
     if not matches:
-        raise ActionError(f"No installed app is called {wanted}. The Store can install apps.")
-    if len(matches) > 1 and not exact:
-        raise ActionError("More than one app matches: " + ", ".join(sorted(matches)[:8]) + ".")
-    return matches[0], apps[matches[0]]
+        raise ActionError(_("No installed app is called {name}. The Store can install apps.").format(name=wanted))
+    # Two names of one app are one match.
+    if len({apps[name] for name in matches}) > 1 and not exact:
+        raise ActionError(_("More than one app matches: {names}.").format(names=", ".join(sorted(matches)[:8])))
+    path = apps[matches[0]]
+    # Named the way the start menu names it.
+    return _local_name(_entry(path)) or matches[0], path
 
 
 def open_app(arguments):
     name, path = _find_app(arguments["name"])
     # Started with no arguments at all, exactly as from the start menu.
     _start(["gio", "launch", path])
-    return f"Opened {name}", None
+    return _("Opened {name}").format(name=name), None
 
 
 def open_settings_page(arguments):
     page = arguments["page"]
     if page not in SETTINGS_PAGES:
-        raise ActionError("Pages that can be opened: " + ", ".join(sorted(SETTINGS_PAGES)) + ".")
+        raise ActionError(_("Pages that can be opened: {pages}.").format(pages=", ".join(sorted(SETTINGS_PAGES))))
     _start(["systemsettings", SETTINGS_PAGES[page]])
-    return f"Opened Settings at {page.replace('_', ' ')}", None
+    return _("Opened Settings at {page}").format(page=PAGE_WORDS.get(page, page.replace("_", " "))), None
 
 
 # -- files -------------------------------------------------------------------
 def find_files(arguments):
     query = arguments["query"].strip().lower()
     if len(query) < 2:
-        raise ActionError("The name to look for has to be at least two letters.")
+        raise ActionError(_("The name to look for has to be at least two letters."))
     home = os.path.expanduser("~")
     found, deadline = [], time.monotonic() + 6
     for folder, subfolders, files in os.walk(home):
@@ -246,7 +341,7 @@ def find_files(arguments):
         if len(found) >= 20 or time.monotonic() > deadline:
             break
     if not found:
-        return f"No file with {query} in its name was found in the home folder.", None
+        return _("No file with {query} in its name was found in the home folder.").format(query=query), None
     return "\n".join(found[:20]), None
 
 
@@ -255,7 +350,7 @@ def run_checkup(arguments):
     try:
         result = checkups.run_checkup(arguments["name"])
     except KeyError as error:
-        raise ActionError("Check-ups: " + ", ".join(checkups.CHECKUPS) + ".") from error
+        raise ActionError(_("Check-ups: {names}.").format(names=", ".join(checkups.CHECKUPS))) from error
     import json
     return json.dumps({"findings": result["findings"], "facts": result["facts"]}), None
 
@@ -263,31 +358,45 @@ def run_checkup(arguments):
 def read_skill(arguments):
     found = skills.load()
     if arguments["name"] not in found:
-        raise ActionError("Skills: " + ", ".join(sorted(found)) + ".")
+        raise ActionError(_("Skills: {names}.").format(names=", ".join(sorted(found))))
     return found[arguments["name"]]["text"], None
 
 
 # -- updates and services ------------------------------------------------------------
 def install_updates(_arguments):
     if not shutil.which("rpm-ostree"):
-        raise ActionError("This PC does not use NozaOS system updates.")
+        raise ActionError(_("This PC does not use NozaOS system updates."))
     # Runs on its own, since a download can take many minutes.
     done = _run(["systemd-run", "--user", "--collect", "--unit", "nozaos-ai-update", "rpm-ostree", "upgrade"])
     if done.returncode != 0:
-        raise ActionError("An update is already being downloaded, or it could not be started.")
-    return "The update is downloading in the background. It starts the next time the PC restarts.", None
+        raise ActionError(_("An update is already being downloaded, or it could not be started."))
+    return _("The update is downloading in the background. It starts the next time the PC restarts."), None
+
+
+def _service_words(name):
+    if name not in SERVICES:
+        raise ActionError(_("Only these can be restarted: {names}.").format(names=", ".join(SERVICES)))
+    return SERVICES[name]
 
 
 def restart_service(arguments):
     name = arguments["name"]
-    if name not in SERVICES:
-        raise ActionError("Only these can be restarted: " + ", ".join(SERVICES) + ".")
+    _question, restarted, not_restarted = _service_words(name)
     done = _run(["pkexec", HELPER, "restart-service", name], timeout=150)
     if done.returncode in (126, 127):
-        raise ActionError("It was not allowed: the password was not given.")
+        raise ActionError(_("It was not allowed: the password was not given."))
     if done.returncode != 0:
-        raise ActionError(f"{SERVICES[name].capitalize()} could not be restarted.")
-    return f"Restarted {SERVICES[name]}", None
+        raise ActionError(not_restarted)
+    return restarted, None
+
+
+def ask_restart_service(arguments):
+    return _service_words(arguments["name"])[0], _("Connections that use it drop for a few seconds.")
+
+
+def ask_install_updates(_arguments):
+    return (_("Download system updates now?"),
+            _("They are installed next to the running system and start the next time the PC restarts."))
 
 
 def _string(description, choices=None):
@@ -333,11 +442,8 @@ ACTIONS = {
         {"name": _string("Which setting.", SETTING_WORDS), "value": _string("The new value.")}, set_setting, ask=ask_set_setting),
     "install_updates": _action(
         "change", "Download waiting system updates. They start at the next restart. The user is asked first.",
-        {}, install_updates,
-        ask=lambda _arguments: ("Download system updates now?", "They are installed next to the running system and start the next time the PC restarts.")),
+        {}, install_updates, ask=ask_install_updates),
     "restart_service": _action(
         "admin", "Restart a system service that has stopped working. The user is asked first and has to give their password.",
-        {"name": _string("Which service.", SERVICES)}, restart_service,
-        ask=lambda arguments: (f"Restart {SERVICES.get(arguments['name'], arguments['name'])}?",
-                               "Connections that use it drop for a few seconds.")),
+        {"name": _string("Which service.", SERVICES)}, restart_service, ask=ask_restart_service),
 }

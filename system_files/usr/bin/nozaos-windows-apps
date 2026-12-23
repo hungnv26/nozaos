@@ -5,12 +5,16 @@
 
 BOTTLES="com.usebottles.bottles"
 
+# Text in the desktop's language (translations/ in the repo); English when
+# there is no translation.
+t() { gettext -d nozaos -- "$1"; }
+
 if flatpak info "${BOTTLES}" > /dev/null 2>&1; then
     exec flatpak run "${BOTTLES}" "$@"
 fi
 
-if kdialog --title "Windows apps" --icon nozaos-windows-apps \
-    --yesno "Bottles, the app that runs Windows software, is not installed yet.\n\nOpen its page in the Store to install it?" \
-    --yes-label "Open the Store" --no-label "Not now"; then
+if kdialog --title "$(t "Windows apps")" --icon nozaos-windows-apps \
+    --yesno "$(t "Bottles, the app that runs Windows software, is not installed yet.\n\nOpen its page in the Store to install it?")" \
+    --yes-label "$(t "Open the Store")" --no-label "$(t "Not now")"; then
     exec xdg-open "appstream://${BOTTLES}"
 fi

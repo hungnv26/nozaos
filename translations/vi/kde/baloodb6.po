@@ -1,0 +1,102 @@
+# baloodb6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid ""
+"\n"
+"\n"
+"Commands:\n"
+"    %1"
+msgstr ""
+"\n"
+"\n"
+"Các lệnh:\n"
+"    %1"
+
+msgid "(c) 2018, Michael Heidelbach"
+msgstr "(c) 2018, Michael Heidelbach"
+
+msgid "Act only on item on mounted devices"
+msgstr "Chỉ thao tác với các mục trên những thiết bị đã gắn kết"
+
+msgid "Baloo Database Sanitizer"
+msgstr "Trình dọn dẹp cơ sở dữ liệu Baloo"
+
+msgid "Baloo Index could not be opened"
+msgstr "Không mở được chỉ mục Baloo"
+
+msgctxt "Command"
+msgid ""
+"A regular expression applied to the URL of database items\n"
+"Example: %1"
+msgstr ""
+"Một biểu thức chính quy áp dụng cho URL của các mục trong cơ sở dữ liệu\n"
+"Ví dụ: %1"
+
+msgid "Elapsed: %1 secs"
+msgstr "Đã qua: %1 giây"
+
+msgid ""
+"Filter by device id.\n"
+"0 (default) does not filter and everything is printed.\n"
+"Positive numbers are including filters printing only the mentioned device id.\n"
+"Negative numbers are excluding filters printing everything but the mentioned device id.\n"
+"May be given multiple times."
+msgstr ""
+"Lọc theo mã thiết bị.\n"
+"0 (mặc định) không lọc và mọi thứ đều được in ra.\n"
+"Số dương là bộ lọc bao gồm, chỉ in ra mã thiết bị được nêu.\n"
+"Số âm là bộ lọc loại trừ, in ra mọi thứ trừ mã thiết bị được nêu.\n"
+"Có thể đưa ra nhiều lần."
+
+msgid "List database contents. Use a regular expression as argument to filter output"
+msgstr "Liệt kê nội dung cơ sở dữ liệu. Dùng một biểu thức chính quy làm đối số để lọc đầu ra"
+
+msgid "List devices"
+msgstr "Liệt kê thiết bị"
+
+msgid ""
+"List only inaccessible entries.\n"
+"Only applies to \"%1\""
+msgstr ""
+"Chỉ liệt kê các mục không truy cập được.\n"
+"Chỉ áp dụng cho \"%1\""
+
+msgid "Listing database contents..."
+msgstr "Đang liệt kê nội dung cơ sở dữ liệu..."
+
+msgid "Maintainer"
+msgstr "Bảo trì viên"
+
+msgid "Michael Heidelbach"
+msgstr "Michael Heidelbach"
+
+msgid ""
+"Print results of a cleaning operation, but do not change anything.\n"
+"Only applies to \"%1\" command"
+msgstr ""
+"In ra kết quả của thao tác dọn dẹp, nhưng không thay đổi gì.\n"
+"Chỉ áp dụng cho lệnh \"%1\""
+
+msgid "Remove stale database entries"
+msgstr "Xoá các mục cũ trong cơ sở dữ liệu"
+
+msgid "Removing stale database contents..."
+msgstr "Đang xoá nội dung cũ trong cơ sở dữ liệu..."
+
+msgid "The Baloo Database Lister & Sanitizer"
+msgstr "Trình liệt kê và dọn dẹp cơ sở dữ liệu Baloo"
+
+msgid "The command to execute"
+msgstr "Lệnh cần thực thi"
+
+msgid "integer"
+msgstr "số nguyên"

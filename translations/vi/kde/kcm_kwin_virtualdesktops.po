@@ -1,0 +1,38 @@
+# kcm_kwin_virtualdesktops: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Add Desktop"
+msgstr "Thêm bàn làm việc"
+
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgctxt "@info:tooltip"
+msgid "Apply new name"
+msgstr "Áp dụng tên mới"
+
+msgctxt "@info:tooltip"
+msgid "Cancel rename"
+msgstr "Huỷ đổi tên"
+
+msgctxt "@label/rich"
+msgid "%1"
+msgstr "%1"
+
+msgctxt "@text:label Number of rows, label associated to a number input field"
+msgid "Rows:"
+msgstr "Hàng:"
+
+msgid "Switch desktops independently for each screen"
+msgstr "Chuyển bàn làm việc độc lập cho từng màn hình"

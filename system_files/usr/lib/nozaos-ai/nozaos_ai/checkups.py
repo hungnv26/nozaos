@@ -17,6 +17,8 @@ import subprocess
 import threading
 import time
 
+from .i18n import _, ngettext
+
 OK, NOTE, PROBLEM = "ok", "note", "problem"
 
 
@@ -76,8 +78,13 @@ def names_resolve(name="fedoraproject.org", seconds=4):
     return bool(answer and answer[0])
 
 
-def times(count):
-    return {1: "once", 2: "twice"}.get(count, f"{count} times")
+def crashed(program, count):
+    """The sentence that says how often a program crashed."""
+    if count == 2:
+        return _("{program} crashed twice in the last week.").format(program=program)
+    return ngettext(
+        "{program} crashed once in the last week.", "{program} crashed {n} times in the last week.", count
+    ).format(program=program, n=count)
 
 
 def finding(level, text, advice=""):
@@ -148,7 +155,7 @@ def slow_pc():
 
     memory = {}
     for line in read("/proc/meminfo").splitlines():
-        name, _, rest = line.partition(":")
+        name, _colon, rest = line.partition(":")
         if rest.strip().endswith("kB"):
             memory[name] = int(rest.split()[0]) * 1024
     total, available = memory.get("MemTotal", 0), memory.get("MemAvailable", 0)
@@ -172,38 +179,42 @@ def slow_pc():
     if total and available / total < 0.10:
         names = ", ".join(entry["program"] for entry in hungry[:3])
         findings.append(finding(
-            PROBLEM, f"Memory is almost full: {gigabytes(available)} of {gigabytes(total)} is free.",
-            f"Close programs you are not using. The largest now: {names}."))
+            PROBLEM,
+            _("Memory is almost full: {free} of {total} is free.").format(free=gigabytes(available), total=gigabytes(total)),
+            _("Close programs you are not using. The largest now: {names}.").format(names=names)))
     elif total and available / total < 0.25:
-        findings.append(finding(NOTE, f"Memory is getting tight: {gigabytes(available)} of {gigabytes(total)} is free."))
+        findings.append(finding(
+            NOTE, _("Memory is getting tight: {free} of {total} is free.").format(free=gigabytes(available), total=gigabytes(total))))
     if swap_total and (swap_total - swap_free) / swap_total > 0.5:
         findings.append(finding(
-            NOTE, "The PC is using a lot of swap, which is slower than real memory.",
-            "Closing large programs or restarting the PC frees it."))
+            NOTE, _("The PC is using a lot of swap, which is slower than real memory."),
+            _("Closing large programs or restarting the PC frees it.")))
     for entry in busy:
         if entry["processor_percent"] >= 80:
             findings.append(finding(
-                NOTE, f"{entry['program']} is keeping the processor busy ({entry['processor_percent']:.0f}%).",
-                "If it stays like that and you do not need it, close it from Task Manager."))
+                NOTE,
+                _("{program} is keeping the processor busy ({percent}%).").format(
+                    program=entry["program"], percent=f"{entry['processor_percent']:.0f}"),
+                _("If it stays like that and you do not need it, close it from Task Manager.")))
     if load and float(load[2]) > cores * 1.5:
         findings.append(finding(
-            NOTE, "The processor has had more work than it can do for the last 15 minutes.",
-            "Task Manager shows which programs are responsible."))
+            NOTE, _("The processor has had more work than it can do for the last 15 minutes."),
+            _("Task Manager shows which programs are responsible.")))
     if facts.get("days_since_restart", 0) > 14:
         findings.append(finding(
-            NOTE, f"The PC has been running for {facts['days_since_restart']:.0f} days.",
-            "A restart clears memory and finishes waiting updates."))
+            NOTE, _("The PC has been running for {days} days.").format(days=f"{facts['days_since_restart']:.0f}"),
+            _("A restart clears memory and finishes waiting updates.")))
     if not findings:
-        findings.append(finding(OK, "Memory and processor look fine right now."))
-    return {"name": "slow_pc", "title": "Slow PC", "findings": findings, "facts": facts}
+        findings.append(finding(OK, _("Memory and processor look fine right now.")))
+    return {"name": "slow_pc", "title": _("Slow PC"), "findings": findings, "facts": facts}
 
 
 # -- Wi-Fi and network ------------------------------------------------------
 def wifi():
     facts, findings = {}, []
     if not shutil.which("nmcli"):
-        return {"name": "wifi", "title": "Wi-Fi and network", "facts": facts,
-                "findings": [finding(NOTE, "The network cannot be checked on this PC.")]}
+        return {"name": "wifi", "title": _("Wi-Fi and network"), "facts": facts,
+                "findings": [finding(NOTE, _("The network cannot be checked on this PC."))]}
     devices = []
     for line in run(["nmcli", "-t", "-f", "DEVICE,TYPE,STATE,CONNECTION", "device"]).splitlines():
         parts = nmcli_fields(line, 4)
@@ -229,27 +240,29 @@ def wifi():
     wifi_devices = [entry for entry in devices if entry["type"] == "wifi"]
     connected = [entry for entry in devices if entry["state"] == "connected"]
     if not devices:
-        findings.append(finding(PROBLEM, "No network adapter was found.", "A driver may be missing for this PC's Wi-Fi."))
+        findings.append(finding(PROBLEM, _("No network adapter was found."), _("A driver may be missing for this PC's Wi-Fi.")))
     elif wifi_devices and not facts["wifi_switched_on"]:
-        findings.append(finding(PROBLEM, "Wi-Fi is switched off.", "Switch it on from the network icon on the taskbar."))
+        findings.append(finding(PROBLEM, _("Wi-Fi is switched off."), _("Switch it on from the network icon on the taskbar.")))
     elif not connected:
-        findings.append(finding(PROBLEM, "The PC is not connected to any network.", "Choose a network from the network icon on the taskbar."))
+        findings.append(finding(
+            PROBLEM, _("The PC is not connected to any network."), _("Choose a network from the network icon on the taskbar.")))
     else:
         names = ", ".join(entry["network"] for entry in connected)
         if gateway and facts.get("router_answers") is False:
-            findings.append(finding(PROBLEM, f"Connected to {names}, but the router does not answer.",
-                                    "Switch Wi-Fi off and on, then restart the router."))
+            findings.append(finding(PROBLEM, _("Connected to {names}, but the router does not answer.").format(names=names),
+                                    _("Switch Wi-Fi off and on, then restart the router.")))
         elif not facts["names_resolve"] or facts["internet_reachable"] in ("none", "limited"):
-            findings.append(finding(PROBLEM, f"Connected to {names}, but the internet cannot be reached.",
-                                    "The router or the internet provider may be down; other devices will show the same."))
+            findings.append(finding(PROBLEM, _("Connected to {names}, but the internet cannot be reached.").format(names=names),
+                                    _("The router or the internet provider may be down; other devices will show the same.")))
         elif facts["internet_reachable"] == "portal":
-            findings.append(finding(NOTE, f"{names} wants you to sign in on a web page first.", "Open the browser; the sign-in page should appear."))
+            findings.append(finding(NOTE, _("{names} wants you to sign in on a web page first.").format(names=names),
+                                    _("Open the browser; the sign-in page should appear.")))
         else:
-            findings.append(finding(OK, f"Connected to {names} and the internet is reachable."))
+            findings.append(finding(OK, _("Connected to {names} and the internet is reachable.").format(names=names)))
         signal = facts.get("wifi_signal_percent")
         if signal is not None and signal < 35:
-            findings.append(finding(NOTE, f"The Wi-Fi signal is weak ({signal}%).", "Moving closer to the router helps."))
-    return {"name": "wifi", "title": "Wi-Fi and network", "findings": findings, "facts": facts}
+            findings.append(finding(NOTE, _("The Wi-Fi signal is weak ({signal}%).").format(signal=signal), _("Moving closer to the router helps.")))
+    return {"name": "wifi", "title": _("Wi-Fi and network"), "findings": findings, "facts": facts}
 
 
 # -- disk space ---------------------------------------------------------------
@@ -266,7 +279,7 @@ def disk():
         facts["disk_free_percent"] = round(usage.free * 100 / usage.total)
     folders = []
     for line in run(["du", "-x", "-d", "1", "-B1", home], timeout=10).splitlines():
-        size, _, path = line.partition("\t")
+        size, _tab, path = line.partition("\t")
         if path and path != home and size.isdigit():
             folders.append((int(size), os.path.basename(path)))
     folders.sort(reverse=True)
@@ -279,18 +292,21 @@ def disk():
 
     if usage:
         free_percent = usage.free * 100 / usage.total
+        free, total = gigabytes(usage.free), gigabytes(usage.total)
         if free_percent < 10:
-            findings.append(finding(PROBLEM, f"The disk is almost full: {gigabytes(usage.free)} free of {gigabytes(usage.total)}.",
-                                    "Empty the Recycle Bin and remove large files you no longer need."))
+            findings.append(finding(PROBLEM, _("The disk is almost full: {free} free of {total}.").format(free=free, total=total),
+                                    _("Empty the Recycle Bin and remove large files you no longer need.")))
         elif free_percent < 20:
-            findings.append(finding(NOTE, f"The disk is filling up: {gigabytes(usage.free)} free of {gigabytes(usage.total)}."))
+            findings.append(finding(NOTE, _("The disk is filling up: {free} free of {total}.").format(free=free, total=total)))
         else:
-            findings.append(finding(OK, f"There is plenty of room: {gigabytes(usage.free)} free of {gigabytes(usage.total)}."))
+            findings.append(finding(OK, _("There is plenty of room: {free} free of {total}.").format(free=free, total=total)))
     if trash > 1024 ** 3:
-        findings.append(finding(NOTE, f"The Recycle Bin holds {gigabytes(trash)}.", "Emptying it frees that space."))
+        findings.append(finding(NOTE, _("The Recycle Bin holds {size}.").format(size=gigabytes(trash)),
+                                _("Emptying it frees that space.")))
     if folders and folders[0][0] > 5 * 1024 ** 3:
-        findings.append(finding(NOTE, f"The largest folder in your home is {folders[0][1]} ({gigabytes(folders[0][0])})."))
-    return {"name": "disk", "title": "Disk space", "findings": findings, "facts": facts}
+        findings.append(finding(NOTE, _("The largest folder in your home is {folder} ({size}).").format(
+            folder=folders[0][1], size=gigabytes(folders[0][0]))))
+    return {"name": "disk", "title": _("Disk space"), "findings": findings, "facts": facts}
 
 
 # -- crashed apps -------------------------------------------------------------
@@ -312,13 +328,13 @@ def crashes():
         for program in sorted(counts, key=counts.get, reverse=True)
     ]
     if not counts:
-        findings.append(finding(OK, "No program has crashed in the last week."))
+        findings.append(finding(OK, _("No program has crashed in the last week.")))
     for program in sorted(counts, key=counts.get, reverse=True)[:5]:
         level = PROBLEM if counts[program] >= 3 else NOTE
         findings.append(finding(
-            level, f"{program} crashed {times(counts[program])} in the last week.",
-            "If it keeps happening, check for updates in Settings > NozaOS Update and in the Store." if level == PROBLEM else ""))
-    return {"name": "crashes", "title": "Crashed apps", "findings": findings, "facts": facts}
+            level, crashed(program, counts[program]),
+            _("If it keeps happening, check for updates in Settings > NozaOS Update and in the Store.") if level == PROBLEM else ""))
+    return {"name": "crashes", "title": _("Crashed apps"), "findings": findings, "facts": facts}
 
 
 # -- updates ------------------------------------------------------------------
@@ -345,28 +361,28 @@ def updates():
     facts["automatic_updates"] = timer == "enabled"
 
     if not deployments:
-        findings.append(finding(NOTE, "The update status could not be read."))
+        findings.append(finding(NOTE, _("The update status could not be read.")))
     elif staged:
-        findings.append(finding(NOTE, "An update is downloaded and starts the next time you restart.",
-                                "Restart when it suits you. Settings > NozaOS Update can do it."))
+        findings.append(finding(NOTE, _("An update is downloaded and starts the next time you restart."),
+                                _("Restart when it suits you. Settings > NozaOS Update can do it.")))
     else:
-        findings.append(finding(OK, "The system is up to date as far as it has checked."))
+        findings.append(finding(OK, _("The system is up to date as far as it has checked.")))
     if deployments and not facts["automatic_updates"]:
-        findings.append(finding(NOTE, "Automatic updates are switched off.", "Settings > NozaOS Update checks by hand."))
-    return {"name": "updates", "title": "Updates", "findings": findings, "facts": facts}
+        findings.append(finding(NOTE, _("Automatic updates are switched off."), _("Settings > NozaOS Update checks by hand.")))
+    return {"name": "updates", "title": _("Updates"), "findings": findings, "facts": facts}
 
 
 CHECKUPS = {
-    "slow_pc": ("Slow PC", "Looks at memory, the processor and which programs are busiest.", slow_pc),
-    "wifi": ("Wi-Fi and network", "Looks at the connection, the router and the internet.", wifi),
-    "disk": ("Disk space", "Looks at free space and what takes the most room.", disk),
-    "crashes": ("Crashed apps", "Lists programs that crashed in the last week.", crashes),
-    "updates": ("Updates", "Says which version is in use and whether an update is waiting.", updates),
+    "slow_pc": (_("Slow PC"), _("Looks at memory, the processor and which programs are busiest."), slow_pc),
+    "wifi": (_("Wi-Fi and network"), _("Looks at the connection, the router and the internet."), wifi),
+    "disk": (_("Disk space"), _("Looks at free space and what takes the most room."), disk),
+    "crashes": (_("Crashed apps"), _("Lists programs that crashed in the last week."), crashes),
+    "updates": (_("Updates"), _("Says which version is in use and whether an update is waiting."), updates),
 }
 
 
 def available():
-    return [{"name": name, "title": title, "about": about} for name, (title, about, _) in CHECKUPS.items()]
+    return [{"name": name, "title": title, "about": about} for name, (title, about, _work) in CHECKUPS.items()]
 
 
 def run_checkup(name):
@@ -377,10 +393,10 @@ def run_checkup(name):
 
 def as_text(result):
     """The findings in plain words, for a terminal or for someone without a model."""
-    marks = {OK: "OK", NOTE: "Note", PROBLEM: "Problem"}
+    marks = {OK: _("OK"), NOTE: _("Note"), PROBLEM: _("Problem")}
     lines = [result["title"]]
     for entry in result["findings"]:
-        lines.append(f"  {marks.get(entry['level'], 'Note')}: {entry['text']}")
+        lines.append(f"  {marks.get(entry['level'], marks[NOTE])}: {entry['text']}")
         if entry.get("advice"):
             lines.append(f"      {entry['advice']}")
     return "\n".join(lines)

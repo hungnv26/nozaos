@@ -1,0 +1,330 @@
+# bluedevil: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is the name of a Bluetooth device"
+msgid "Incoming file from device “%1”"
+msgstr "Tệp đến từ thiết bị “%1”"
+
+msgid "(c) 2010, UFO Coders"
+msgstr "(c) 2010, UFO Coders"
+
+msgid "0000"
+msgstr "0000"
+
+msgid "1234"
+msgstr "1234"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action:button"
+msgid "Forget Device"
+msgstr "Quên thiết bị"
+
+msgctxt "@info:status %1 error message"
+msgid "Failed to start org.bluez.obex service: %1"
+msgstr "Không khởi động được dịch vụ org.bluez.obex: %1"
+
+msgctxt "@label %1 is the name of a Bluetooth device"
+msgid "Access request from device “%1”"
+msgstr "Yêu cầu truy cập từ thiết bị “%1”"
+
+msgctxt "@label %1 is the name of a Bluetooth device"
+msgid "PIN for device “%1”"
+msgstr "Mã PIN cho thiết bị “%1”"
+
+msgctxt "@label %1 is the name of a Bluetooth device"
+msgid "Verify PIN for device “%1”"
+msgstr "Xác minh mã PIN cho thiết bị “%1”"
+
+msgctxt "@title job"
+msgid "Receiving file"
+msgstr "Đang nhận tệp"
+
+msgctxt "Action to enable Bluetooth adapter"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "Action to finish the wizard"
+msgid "Finish"
+msgstr "Hoàn tất"
+
+msgctxt "Action to fix a problem"
+msgid "Fix it"
+msgstr "Sửa lỗi"
+
+msgctxt "Action to go to the next page on the wizard"
+msgid "Next"
+msgstr "Tiếp"
+
+msgctxt "Action to make Bluetooth adapter pairable"
+msgid "Make Pairable"
+msgstr "Cho phép ghép nối"
+
+msgctxt "Action to turn on Bluetooth adapter"
+msgid "Turn On"
+msgstr "Bật"
+
+msgid "Add Bluetooth Device"
+msgstr "Thêm thiết bị Bluetooth"
+
+msgid "Are you sure you want to forget \"%1\"?"
+msgstr "Bạn có chắc muốn quên \"%1\" không?"
+
+msgid "Bluetooth Daemon"
+msgstr "Trình nền Bluetooth"
+
+msgid "Bluetooth File Transfer"
+msgstr "Truyền tệp qua Bluetooth"
+
+msgid "Bluetooth is disabled."
+msgstr "Bluetooth đang tắt."
+
+msgid "Bluetooth transfer failed"
+msgstr "Truyền qua Bluetooth thất bại"
+
+msgid "Browse Files"
+msgstr "Duyệt tệp"
+
+msgctxt "Button offered when the wizard fail. This button will restart the wizard"
+msgid "Restart the wizard"
+msgstr "Chạy lại trình hướng dẫn"
+
+msgctxt "Button that closes the wizard"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "Button to accept the incoming file transfer and download it in the default download directory"
+msgid "Accept"
+msgstr "Chấp nhận"
+
+msgctxt "Button to authorize a bluetooth remote device to connect"
+msgid "Authorize Only"
+msgstr "Chỉ cho phép"
+
+msgctxt "Button to trust a bluetooth remote device and authorize it to connect"
+msgid "Trust and Authorize"
+msgstr "Tin cậy và cho phép"
+
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Connecting to %1…"
+msgstr "Đang kết nối đến %1…"
+
+msgctxt "Connecting to a Bluetooth device"
+msgid "Connecting to %1…"
+msgstr "Đang kết nối đến %1…"
+
+msgid "Connecting to the device"
+msgstr "Đang kết nối đến thiết bị"
+
+msgctxt "Deny access to a remote bluetooth device"
+msgid "Deny"
+msgstr "Từ chối"
+
+msgctxt "Deny the incoming file transfer"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Does not match"
+msgstr "Không khớp"
+
+msgid "External memory"
+msgstr "Bộ nhớ ngoài"
+
+msgctxt "File transfer destination"
+msgid "To"
+msgstr "Đến"
+
+msgctxt "File transfer origin"
+msgid "From"
+msgstr "Từ"
+
+msgid "Files to be sent."
+msgstr "Các tệp cần gửi."
+
+msgid "Forget this Device?"
+msgstr "Quên thiết bị này?"
+
+msgid "Maintainer"
+msgstr "Bảo trì viên"
+
+msgid "Manual PIN:"
+msgstr "Mã PIN nhập tay:"
+
+msgid "Matches"
+msgstr "Khớp"
+
+msgid "No Bluetooth adapters have been found."
+msgstr "Không tìm thấy bộ điều hợp Bluetooth nào."
+
+msgctxt "Notification button to know if the pin is correct or not"
+msgid "PIN correct"
+msgstr "Mã PIN đúng"
+
+msgctxt "Notification button to say that the PIN is wrong"
+msgid "PIN incorrect"
+msgstr "Mã PIN sai"
+
+msgctxt "Notification button which once clicked, a dialog to introduce the PIN will be shown"
+msgid "Introduce PIN"
+msgstr "Nhập mã PIN"
+
+msgid "Obexd service is not running."
+msgstr "Dịch vụ obexd không chạy."
+
+msgid "Open file…"
+msgstr "Mở tệp…"
+
+msgid "Option to determine the bluetooth state at launch"
+msgstr "Lựa chọn để xác định trạng thái Bluetooth khi khởi chạy"
+
+msgid "PIN:"
+msgstr "Mã PIN:"
+
+msgid "Phone memory"
+msgstr "Bộ nhớ điện thoại"
+
+msgctxt "Placeholder is device name"
+msgid "The device '%1' has been set up and can now be used."
+msgstr "Thiết bị '%1' đã được thiết lập và giờ có thể dùng được."
+
+msgid "Please introduce the PIN in your device when it appears"
+msgstr "Hãy nhập mã PIN vào thiết bị của bạn khi nó hiện ra"
+
+msgid "Please introduce the PIN in your keyboard when it appears and press Enter"
+msgstr "Hãy nhập mã PIN trên bàn phím của bạn khi nó hiện ra rồi nhấn Enter"
+
+msgid "Please, confirm that the PIN displayed on %1 matches the wizard one."
+msgstr "Hãy xác nhận rằng mã PIN hiển thị trên %1 khớp với mã trong trình hướng dẫn."
+
+msgid "Previous Maintainer"
+msgstr "Bảo trì viên trước đây"
+
+msgid "Received Files"
+msgstr "Tệp đã nhận"
+
+msgid "Retrieving information from remote device…"
+msgstr "Đang lấy thông tin từ thiết bị ở xa…"
+
+msgid "Retrieving services…"
+msgstr "Đang lấy danh sách dịch vụ…"
+
+msgid "Save received files to:"
+msgstr "Lưu các tệp đã nhận vào:"
+
+msgid "Saving file failed"
+msgstr "Lưu tệp thất bại"
+
+msgid "Scanning for new devices…"
+msgstr "Đang dò tìm thiết bị mới…"
+
+msgid "Scanning…"
+msgstr "Đang dò tìm…"
+
+msgid "Search…"
+msgstr "Tìm kiếm…"
+
+msgid "Select a device"
+msgstr "Chọn một thiết bị"
+
+msgid "Select a device from the list:"
+msgstr "Chọn một thiết bị trong danh sách:"
+
+msgid "Select one or more files:"
+msgstr "Chọn một hoặc nhiều tệp:"
+
+msgid "Selected files: <b>%1</b>"
+msgstr "Các tệp đã chọn: <b>%1</b>"
+
+msgid "Send File"
+msgstr "Gửi tệp"
+
+msgid "Send Files"
+msgstr "Gửi tệp"
+
+msgctxt "Send files to a Bluetooth device"
+msgid "Send to %1"
+msgstr "Gửi đến %1"
+
+msgid "Sending file over Bluetooth"
+msgstr "Đang gửi tệp qua Bluetooth"
+
+msgid "Setup Finished"
+msgstr "Thiết lập hoàn tất"
+
+msgctxt "Show a notification asking to authorize or deny access to this computer from Bluetooth.The %1 is the name of the bluetooth device"
+msgid "%1 is requesting access to this computer"
+msgstr "%1 đang yêu cầu truy cập máy tính này"
+
+msgctxt "Show a notification asking to authorize or deny an incoming file transfer to this computer from a Bluetooth device."
+msgid "%1 is sending you the file %2"
+msgstr "%1 đang gửi cho bạn tệp %2"
+
+msgid "Show unnamed devices"
+msgstr "Hiện các thiết bị không tên"
+
+msgctxt "Shown in a dialog which asks to introduce a PIN that will be used to pair a Bluetooth device,%1 is the name of the Bluetooth device"
+msgid "In order to pair this computer with %1, you have to enter a PIN. Please do it below."
+msgstr "Để ghép nối máy tính này với %1, bạn phải nhập một mã PIN. Hãy nhập ở bên dưới."
+
+msgctxt "Shown in a notification to announce that a PIN is needed to accomplish a pair action,%1 is the name of the bluetooth device"
+msgid "PIN needed to pair with %1"
+msgstr "Cần mã PIN để ghép nối với %1"
+
+msgctxt "Shown in the caption of a dialog where the user introduce the PIN"
+msgid "Introduce PIN"
+msgstr "Nhập mã PIN"
+
+msgid "Specify receiving device by MAC address."
+msgstr "Chỉ định thiết bị nhận bằng địa chỉ MAC."
+
+msgid "Specify receiving device by UBI path."
+msgstr "Chỉ định thiết bị nhận bằng đường dẫn UBI."
+
+msgid "The connection to %1 has failed: %2"
+msgstr "Kết nối đến %1 đã thất bại: %2"
+
+msgid "The device has been set up and can now be used."
+msgstr "Thiết bị đã được thiết lập và giờ có thể dùng được."
+
+msgid "The setup of %1 has failed"
+msgstr "Thiết lập %1 đã thất bại"
+
+msgctxt "The text is shown in a notification to know if the PIN is correct,%1 is the remote bluetooth device and %2 is the pin"
+msgid "%1 is asking if the PIN is correct: %2"
+msgstr "%1 đang hỏi mã PIN có đúng không: %2"
+
+msgid "This address is unavailable."
+msgstr "Địa chỉ này không khả dụng."
+
+msgid "This should not happen"
+msgstr "Điều này lẽ ra không xảy ra"
+
+msgctxt "This string is shown when the wizard fail"
+msgid "The connection to the device has failed: %1"
+msgstr "Kết nối đến thiết bị đã thất bại: %1"
+
+msgctxt "This string is shown when the wizard fail"
+msgid "The setup of the device has failed"
+msgstr "Thiết lập thiết bị đã thất bại"
+
+msgid "Whether allow to modify shared files"
+msgstr "Có cho phép sửa đổi các tệp được chia sẻ hay không"
+
+msgid "Your Bluetooth adapter is not pairable."
+msgstr "Bộ điều hợp Bluetooth của bạn không cho phép ghép nối."
+
+msgid "Your Bluetooth adapter is powered off."
+msgstr "Bộ điều hợp Bluetooth của bạn đang tắt nguồn."

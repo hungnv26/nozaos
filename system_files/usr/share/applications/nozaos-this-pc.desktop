@@ -1,9 +1,12 @@
 [Desktop Entry]
 Type=Application
 Name=This PC
+Name[vi]=Máy tính này
 Comment=The folders and drives on this computer
+Comment[vi]=Các thư mục và ổ đĩa trên máy tính này
 Icon=computer
 Exec=nozaos-this-pc
 Categories=System;FileTools;
 Keywords=drives;disks;storage;computer;usb;
+Keywords[vi]=ổ đĩa;đĩa;lưu trữ;máy tính;usb;
 StartupWMClass=plasmawindowed

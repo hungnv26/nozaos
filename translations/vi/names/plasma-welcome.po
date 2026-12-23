@@ -1,0 +1,14 @@
+# plasma-welcome: the NozaOS names of this KDE program's things, in vi.
+# They win over KDE's own translation. Made by: tools/make-app-names.py
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "@title"
+msgid "Welcome Center"
+msgstr "Mẹo dùng NozaOS"
+
+msgctxt "@action:inmenu"
+msgid "About Welcome Center"
+msgstr "Giới thiệu Mẹo dùng NozaOS"

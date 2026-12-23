@@ -1,0 +1,166 @@
+# plasma_applet_org.kde.plasma.networkmanagement: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Configure Network Connections…"
+msgstr "Cấu hình kết nối mạng…"
+
+msgctxt "@action:button"
+msgid "Log in"
+msgstr "Đăng nhập"
+
+msgctxt "@action:button"
+msgid "Return to Network Connections"
+msgstr "Quay lại Kết nối mạng"
+
+msgctxt "@action:button"
+msgid "Scan Wi-Fi QR Code"
+msgstr "Quét mã QR Wi-Fi"
+
+msgctxt "@info"
+msgid "Disable airplane mode<nl/><nl/>This will enable Wi-Fi and Bluetooth"
+msgstr "Tắt chế độ máy bay<nl/><nl/>Việc này sẽ bật Wi-Fi và Bluetooth"
+
+msgctxt "@info"
+msgid "Enable airplane mode<nl/><nl/>This will disable Wi-Fi and Bluetooth"
+msgstr "Bật chế độ máy bay<nl/><nl/>Việc này sẽ tắt Wi-Fi và Bluetooth"
+
+msgctxt "@info:placeholder"
+msgid "Turn off airplane mode to search for networks"
+msgstr "Tắt chế độ máy bay để tìm mạng"
+
+msgctxt "@info:placeholder"
+msgid "Turn on Wi-Fi or mobile data to search for networks"
+msgstr "Bật Wi-Fi hoặc dữ liệu di động để tìm mạng"
+
+msgctxt "@info:placeholder"
+msgid "Turn on Wi-Fi to search for networks"
+msgstr "Bật Wi-Fi để tìm mạng"
+
+msgctxt "@info:placeholder"
+msgid "Turn on mobile data to search for networks"
+msgstr "Bật dữ liệu di động để tìm mạng"
+
+msgctxt "@info:tooltip"
+msgid "Cannot create a hotspot because Wi-Fi is disabled."
+msgstr "Không tạo được điểm phát sóng vì Wi-Fi đang tắt."
+
+msgctxt "@info:tooltip"
+msgid "Cannot create a hotspot because all wireless radios are in use. Disconnect from the current Wi-Fi network or connect another wireless radio."
+msgstr "Không tạo được điểm phát sóng vì tất cả các bộ thu phát không dây đều đang được dùng. Hãy ngắt kết nối khỏi mạng Wi-Fi hiện tại hoặc cắm thêm một bộ thu phát không dây khác."
+
+msgctxt "@info:tooltip"
+msgid "Create Hotspot"
+msgstr "Tạo điểm phát sóng"
+
+msgctxt "@info:tooltip"
+msgid "Current download speed is %1 kibibytes per second; current upload speed is %2 kibibytes per second"
+msgstr "Tốc độ tải về hiện tại là %1 kibibyte mỗi giây; tốc độ tải lên hiện tại là %2 kibibyte mỗi giây"
+
+msgctxt "@info:tooltip"
+msgid "Disable Hotspot"
+msgstr "Tắt điểm phát sóng"
+
+msgctxt "@info:tooltip"
+msgid "Install QRCA Barcode Scanner to scan for a QR Code that connects to a Wi-Fi network"
+msgstr "Cài đặt trình quét mã vạch QRCA để quét mã QR kết nối vào mạng Wi-Fi"
+
+msgctxt "@info:tooltip"
+msgid "Middle-click to turn off Airplane Mode"
+msgstr "Bấm giữa để tắt chế độ máy bay"
+
+msgctxt "@info:tooltip"
+msgid "Middle-click to turn on Airplane Mode"
+msgstr "Bấm giữa để bật chế độ máy bay"
+
+msgctxt "@info:tooltip"
+msgid "Scan QR Code to connect to a Wi-Fi network"
+msgstr "Quét mã QR để kết nối vào mạng Wi-Fi"
+
+msgid "Airplane mode is enabled"
+msgstr "Chế độ máy bay đang bật"
+
+msgid "Configure network connections…"
+msgstr "Cấu hình kết nối mạng…"
+
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgid "Connect"
+msgstr "Kết nối"
+
+msgid "Copy"
+msgstr "Chép"
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+msgctxt "Download and upload rates in some unit per second"
+msgid "↓ %1/s, ↑ %2/s"
+msgstr "↓ %1/s, ↑ %2/s"
+
+msgid "Enable Airplane Mode"
+msgstr "Bật chế độ máy bay"
+
+msgid "Enable Mobile Data"
+msgstr "Bật dữ liệu di động"
+
+msgid "Enable Wi-Fi"
+msgstr "Bật Wi-Fi"
+
+msgid "Enable mobile data"
+msgstr "Bật dữ liệu di động"
+
+msgid "Hotspot"
+msgstr "Điểm phát sóng"
+
+msgid "Looking for Wi-Fi networks"
+msgstr "Đang tìm mạng Wi-Fi"
+
+msgid "Mobile data is deactivated"
+msgstr "Dữ liệu di động đang tắt"
+
+msgid "Networks"
+msgstr "Mạng"
+
+msgid "No available connections"
+msgstr "Không có kết nối nào"
+
+msgid "No matches"
+msgstr "Không mục nào khớp"
+
+msgid "Open Network Login Page…"
+msgstr "Mở trang đăng nhập mạng…"
+
+msgid "Scan this QR code with another device to connect to the \"%1\" network."
+msgstr "Quét mã QR này bằng thiết bị khác để kết nối vào mạng \"%1\"."
+
+msgctxt "Share Wi-Fi network's password or QR code"
+msgid "Share"
+msgstr "Chia sẻ"
+
+msgid "Speed"
+msgstr "Tốc độ"
+
+msgid "Wi-Fi and mobile data are deactivated"
+msgstr "Wi-Fi và dữ liệu di động đang tắt"
+
+msgid "Wi-Fi is deactivated"
+msgstr "Wi-Fi đang tắt"
+
+msgid "Wi-Fi password:"
+msgstr "Mật khẩu Wi-Fi:"
+
+msgid "You need to log in to this network"
+msgstr "Bạn cần đăng nhập vào mạng này"

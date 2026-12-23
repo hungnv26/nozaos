@@ -1,0 +1,371 @@
+# balooctl6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 is already in the list of exclude folders"
+msgstr "%1 đã có trong danh sách thư mục loại trừ"
+
+msgid "%1 is already in the list of include folders"
+msgstr "%1 đã có trong danh sách thư mục bao gồm"
+
+msgid "%1 is in the list of exclude folders"
+msgstr "%1 nằm trong danh sách thư mục loại trừ"
+
+msgid "%1 is in the list of include folders"
+msgstr "%1 nằm trong danh sách thư mục bao gồm"
+
+msgid "%1 is not in list of exclude filters"
+msgstr "%1 không có trong danh sách bộ lọc loại trừ"
+
+msgid "%1 is not in list of exclude mimetypes"
+msgstr "%1 không có trong danh sách kiểu MIME loại trừ"
+
+msgid "%1 is not in the list of exclude folders"
+msgstr "%1 không có trong danh sách thư mục loại trừ"
+
+msgid "%1 is not in the list of include folders"
+msgstr "%1 không có trong danh sách thư mục bao gồm"
+
+msgid ""
+"A filter must be provided\n"
+msgstr ""
+"Phải đưa ra một bộ lọc\n"
+
+msgid ""
+"A folder must be provided\n"
+msgstr ""
+"Phải đưa ra một thư mục\n"
+
+msgid ""
+"A mimetype must be provided\n"
+msgstr ""
+"Phải đưa ra một kiểu MIME\n"
+
+msgid ""
+"A value must be provided\n"
+msgstr ""
+"Phải đưa ra một giá trị\n"
+
+msgid "Add a value to config parameter"
+msgstr "Thêm một giá trị vào tham số cấu hình"
+
+msgid ""
+"Baloo File Indexer is not running\n"
+msgstr ""
+"Trình đánh chỉ mục tệp Baloo không chạy\n"
+
+msgid ""
+"Baloo File Indexer is running\n"
+msgstr ""
+"Trình đánh chỉ mục tệp Baloo đang chạy\n"
+
+msgid ""
+"Baloo Index could not be opened\n"
+msgstr ""
+"Không mở được chỉ mục Baloo\n"
+
+msgid ""
+"Baloo is currently disabled. To enable, please run %1\n"
+msgstr ""
+"Baloo hiện đang bị tắt. Để bật, hãy chạy %1\n"
+
+msgid "Basic Indexing: Disabled"
+msgstr "Đánh chỉ mục cơ bản: bị tắt"
+
+msgid "Basic Indexing: Done"
+msgstr "Đánh chỉ mục cơ bản: xong"
+
+msgid "Basic Indexing: Scheduled"
+msgstr "Đánh chỉ mục cơ bản: đã lên lịch"
+
+msgid "CLI interface for monitoring Baloo"
+msgstr "Giao diện dòng lệnh để giám sát Baloo"
+
+msgid "Check for any unindexed files and index them"
+msgstr "Tìm các tệp chưa được đánh chỉ mục và đánh chỉ mục chúng"
+
+msgid ""
+"Config parameter could not be found\n"
+msgstr ""
+"Không tìm thấy tham số cấu hình\n"
+
+msgid "Content Indexing: Done"
+msgstr "Đánh chỉ mục nội dung: xong"
+
+msgid "Content Indexing: Failed"
+msgstr "Đánh chỉ mục nội dung: thất bại"
+
+msgid "Content Indexing: Scheduled"
+msgstr "Đánh chỉ mục nội dung: đã lên lịch"
+
+msgid "Controls if Baloo indexes file content"
+msgstr "Điều khiển việc Baloo có đánh chỉ mục nội dung tệp hay không"
+
+msgid "Controls if Baloo indexes hidden files and folders"
+msgstr "Điều khiển việc Baloo có đánh chỉ mục các tệp và thư mục ẩn hay không"
+
+msgid "Current size of index is %1"
+msgstr "Kích thước hiện tại của chỉ mục là %1"
+
+msgid "Disable the file indexer"
+msgstr "Tắt trình đánh chỉ mục tệp"
+
+msgid "Display files which could not be indexed"
+msgstr "Hiển thị các tệp không đánh chỉ mục được"
+
+msgid "Display the disk space used by index"
+msgstr "Hiển thị dung lượng đĩa mà chỉ mục đang dùng"
+
+msgid "Display this help menu"
+msgstr "Hiển thị trình đơn trợ giúp này"
+
+msgid "Enable the file indexer"
+msgstr "Bật trình đánh chỉ mục tệp"
+
+msgid ""
+"Exclude filter is already in the list\n"
+msgstr ""
+"Bộ lọc loại trừ đã có trong danh sách\n"
+
+msgid ""
+"Exclude mimetype is already in the list\n"
+msgstr ""
+"Kiểu MIME loại trừ đã có trong danh sách\n"
+
+msgid "File ignored"
+msgstr "Tệp bị bỏ qua"
+
+msgctxt "File index failed"
+msgid "Failed to extract metadata/content"
+msgstr "Không trích xuất được siêu dữ liệu/nội dung"
+
+msgctxt "File index failed"
+msgid "File not found"
+msgstr "Không tìm thấy tệp"
+
+msgctxt "File index skipped"
+msgid "File path ignored"
+msgstr "Đường dẫn tệp bị bỏ qua"
+
+msgctxt "File index skipped"
+msgid "File too large"
+msgstr "Tệp quá lớn"
+
+msgctxt "File index skipped"
+msgid "File type ignored"
+msgstr "Kiểu tệp bị bỏ qua"
+
+msgctxt "File index skipped"
+msgid "File type not supported"
+msgstr "Kiểu tệp không được hỗ trợ"
+
+msgctxt "File index suceeded"
+msgid "Ok"
+msgstr "OK"
+
+msgid ""
+"File indexer is running\n"
+msgstr ""
+"Trình đánh chỉ mục tệp đang chạy\n"
+
+msgid "File: %1"
+msgstr "Tệp: %1"
+
+msgid "Files failed to index: %1"
+msgstr "Số tệp đánh chỉ mục thất bại: %1"
+
+msgid "Files waiting for content indexing: %1"
+msgstr "Số tệp đang chờ đánh chỉ mục nội dung: %1"
+
+msgid "Forget the specified files"
+msgstr "Quên các tệp đã chỉ định"
+
+msgctxt "Format to use for status command, %1|%2|%3 are option values, %4 is a CLI command"
+msgid ""
+"Output format <%1|%2|%3>.\n"
+"The default format is \"%1\".\n"
+"Only applies to \"%4\""
+msgstr ""
+"Định dạng đầu ra <%1|%2|%3>.\n"
+"Định dạng mặc định là \"%1\".\n"
+"Chỉ áp dụng cho \"%4\""
+
+msgid "Ignoring non-existent file %1"
+msgstr "Bỏ qua tệp không tồn tại %1"
+
+msgid "Ignoring symlink/special file %1"
+msgstr "Bỏ qua liên kết mềm/tệp đặc biệt %1"
+
+msgid "Immediately clear entries from the index"
+msgstr "Xoá ngay các mục khỏi chỉ mục"
+
+msgid "Immediately index files"
+msgstr "Đánh chỉ mục tệp ngay"
+
+msgid ""
+"Index does not exist yet\n"
+msgstr ""
+"Chỉ mục chưa tồn tại\n"
+
+msgid "Index the specified files"
+msgstr "Đánh chỉ mục các tệp đã chỉ định"
+
+msgid "Indexer state: %1"
+msgstr "Trạng thái trình đánh chỉ mục: %1"
+
+msgid ""
+"Invalid value\n"
+msgstr ""
+"Giá trị không hợp lệ\n"
+
+msgid "Manipulate the Baloo configuration"
+msgstr "Thao tác với cấu hình của Baloo"
+
+msgid "Modify the Baloo configuration"
+msgstr "Sửa đổi cấu hình của Baloo"
+
+msgid "Monitor the file indexer"
+msgstr "Giám sát trình đánh chỉ mục tệp"
+
+msgid ""
+"Output format \"%1\" is invalid, use one of:\n"
+msgstr ""
+"Định dạng đầu ra \"%1\" không hợp lệ, hãy dùng một trong số:\n"
+
+msgid ""
+"Path does not exist\n"
+msgstr ""
+"Đường dẫn không tồn tại\n"
+
+msgid ""
+"Path is not a directory\n"
+msgstr ""
+"Đường dẫn không phải là một thư mục\n"
+
+msgid ""
+"Possible Commands:\n"
+msgstr ""
+"Các lệnh có thể dùng:\n"
+
+msgid ""
+"Press Ctrl+C to stop monitoring\n"
+msgstr ""
+"Nhấn Ctrl+C để dừng giám sát\n"
+
+msgid ""
+"Press ctrl+c to stop monitoring\n"
+msgstr ""
+"Nhấn Ctrl+C để dừng giám sát\n"
+
+msgid "Print the status of the Indexer"
+msgstr "In ra trạng thái của trình đánh chỉ mục"
+
+msgid "Print the status of the indexer"
+msgstr "In ra trạng thái của trình đánh chỉ mục"
+
+msgid "Remove a value from a config parameter"
+msgstr "Xoá một giá trị khỏi tham số cấu hình"
+
+msgid "Remove the complete DB, and restart the daemon if enabled"
+msgstr "Xoá toàn bộ cơ sở dữ liệu, và khởi động lại trình nền nếu nó được bật"
+
+msgid "Remove the index database"
+msgstr "Xoá cơ sở dữ liệu chỉ mục"
+
+msgid "Resume the file indexer"
+msgstr "Tiếp tục trình đánh chỉ mục tệp"
+
+msgid "Set the value of a config parameter"
+msgstr "Đặt giá trị của một tham số cấu hình"
+
+msgid "Show the value of a config parameter"
+msgstr "Hiện giá trị của một tham số cấu hình"
+
+msgid "Suspend the file indexer"
+msgstr "Tạm ngưng trình đánh chỉ mục tệp"
+
+msgid "The command to execute"
+msgstr "Lệnh cần thực thi"
+
+msgid ""
+"The config command can be used to manipulate the Baloo Configuration\n"
+msgstr ""
+"Lệnh config có thể dùng để thao tác với cấu hình của Baloo\n"
+
+msgid ""
+"The following configuration options may be listed:\n"
+"\n"
+msgstr ""
+"Có thể liệt kê các lựa chọn cấu hình sau:\n"
+"\n"
+
+msgid ""
+"The following configuration options may be modified:\n"
+"\n"
+msgstr ""
+"Có thể sửa đổi các lựa chọn cấu hình sau:\n"
+"\n"
+
+msgid "The list of filters which are used to exclude files"
+msgstr "Danh sách các bộ lọc dùng để loại trừ tệp"
+
+msgid "The list of folders which Baloo indexes"
+msgstr "Danh sách các thư mục mà Baloo đánh chỉ mục"
+
+msgid "The list of folders which Baloo will never index"
+msgstr "Danh sách các thư mục mà Baloo sẽ không bao giờ đánh chỉ mục"
+
+msgid "The list of mimetypes which are used to exclude files"
+msgstr "Danh sách các kiểu MIME dùng để loại trừ tệp"
+
+msgid "Total files indexed: %1"
+msgstr "Tổng số tệp đã đánh chỉ mục: %1"
+
+msgctxt "Unknown index result code"
+msgid "<unknown> [%1]"
+msgstr "<unknown> [%1]"
+
+msgid ""
+"Usage: balooctl config <command>\n"
+"\n"
+msgstr ""
+"Cách dùng: balooctl config <command>\n"
+"\n"
+
+msgid "Vishesh Handa"
+msgstr "Vishesh Handa"
+
+msgid ""
+"Waiting for file indexer to start\n"
+msgstr ""
+"Đang chờ trình đánh chỉ mục tệp khởi động\n"
+
+msgid "balooctl"
+msgstr "balooctl"
+
+msgctxt "bullet list item with output format"
+msgid ""
+"- %1\n"
+msgstr ""
+"- %1\n"
+
+msgctxt "currently indexed file"
+msgid "Indexing: %1"
+msgstr "Đang đánh chỉ mục: %1"
+
+msgid "format"
+msgstr "định dạng"
+
+msgctxt "index result"
+msgid ""
+": %1\n"
+msgstr ""
+": %1\n"

@@ -1,0 +1,31 @@
+# ksmserver: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info:status"
+msgid "Session is exiting"
+msgstr "Phiên đang thoát"
+
+msgctxt "@label an unknown executable is using resources"
+msgid "[unknown]"
+msgstr "[không rõ]"
+
+msgctxt "@label notification; %1 is a list of executables"
+msgid ""
+"Unable to manage some apps because the system's session management resources are exhausted. Here are the top three consumers of session resources:\n"
+"%1"
+msgstr ""
+"Không thể quản lý một số ứng dụng vì tài nguyên quản lý phiên của hệ thống đã cạn. Đây là ba chương trình dùng nhiều tài nguyên phiên nhất:\n"
+"%1"
+
+msgctxt "@label notification; %1 is an executable name"
+msgid "Unable to restore <application>%1</application> because it is broken and has exhausted the system's session restoration resources. Please report this to the app's developers."
+msgstr "Không thể khôi phục <application>%1</application> vì nó bị hỏng và đã dùng cạn tài nguyên khôi phục phiên của hệ thống. Hãy báo việc này cho nhà phát triển ứng dụng."

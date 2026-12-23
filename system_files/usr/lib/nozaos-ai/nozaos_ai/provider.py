@@ -14,6 +14,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from .i18n import _
+
 
 class ProviderError(Exception):
     """Something went wrong talking to the model. The message is for the user."""
@@ -30,9 +32,9 @@ def normalise_url(url):
         parts = urllib.parse.urlsplit(url)
         parts.port  # reading it is what checks that the port is a number
     except ValueError as error:
-        raise ProviderError("That address is not written the way an address should be.") from error
+        raise ProviderError(_("That address is not written the way an address should be.")) from error
     if not parts.hostname or " " in url:
-        raise ProviderError("That address is not written the way an address should be.")
+        raise ProviderError(_("That address is not written the way an address should be."))
     if parts.path in ("", "/"):
         url = url.rstrip("/") + "/v1"
     return url
@@ -110,7 +112,7 @@ class Provider:
     # -- plumbing ---------------------------------------------------------
     def _request(self, path, body=None):
         if not self.url:
-            raise ProviderError(self.problem or "There is no address to connect to yet.")
+            raise ProviderError(self.problem or _("There is no address to connect to yet."))
         headers = {"Accept": "application/json", "User-Agent": "nozaos-ai"}
         data = None
         if body is not None:
@@ -129,7 +131,7 @@ class Provider:
             if 300 <= error.code < 400:
                 error.close()
                 raise ProviderError(
-                    f"{host} points to another address. Put the service's real address in Settings > AI."
+                    _("{host} points to another address. Put the service's real address in Settings > AI.").format(host=host)
                 ) from error
             try:
                 answer = json.loads(error.read().decode("utf-8", "replace"))
@@ -140,21 +142,21 @@ class Provider:
             finally:
                 error.close()
             if error.code in (401, 403):
-                raise ProviderError("The service did not accept the key.") from error
+                raise ProviderError(_("The service did not accept the key.")) from error
             if error.code == 404:
                 raise ProviderError(
-                    detail or f"{host} answered, but not as an AI service. Check the address and the model name."
+                    detail or _("{host} answered, but not as an AI service. Check the address and the model name.").format(host=host)
                 ) from error
             if error.code == 429:
-                raise ProviderError("The service says it is busy or the account's limit is reached. Try again later.") from error
-            raise ProviderError(detail or f"The service answered with error {error.code}.") from error
+                raise ProviderError(_("The service says it is busy or the account's limit is reached. Try again later.")) from error
+            raise ProviderError(detail or _("The service answered with error {code}.").format(code=error.code)) from error
         except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as error:
             # OSError covers time-outs and refused or dropped connections.
-            raise ProviderError(f"Could not reach {host}. Check the address and the network connection.") from error
+            raise ProviderError(_("Could not reach {host}. Check the address and the network connection.").format(host=host)) from error
 
     @staticmethod
     def _went_quiet(error):
-        return ProviderError("The service stopped answering part of the way through. Try again.")
+        return ProviderError(_("The service stopped answering part of the way through. Try again."))
 
     def _lines(self, response):
         """The answer line by line; a connection that dies becomes a ProviderError."""
@@ -170,11 +172,11 @@ class Provider:
             try:
                 answer = json.loads(response.read().decode("utf-8", "replace"))
             except ValueError as error:
-                raise ProviderError("The address answered, but not as an AI service.") from error
+                raise ProviderError(_("The address answered, but not as an AI service.")) from error
             except (OSError, http.client.HTTPException) as error:
                 raise self._went_quiet(error) from error
         if not isinstance(answer, dict):
-            raise ProviderError("The address answered, but not as an AI service.")
+            raise ProviderError(_("The address answered, but not as an AI service."))
         return sorted(entry.get("id", "") for entry in answer.get("data", []) if entry.get("id"))
 
     def chat(self, messages, tools=None, on_text=None, cancel=None):
@@ -242,7 +244,7 @@ class Provider:
                 try:
                     answer = json.loads("".join(whole))
                 except ValueError as error:
-                    raise ProviderError("The address answered, but not as an AI service.") from error
+                    raise ProviderError(_("The address answered, but not as an AI service.")) from error
                 for choice in answer.get("choices") or []:
                     take(choice.get("message") or {})
         rest = shown.finish()
@@ -271,10 +273,10 @@ class Provider:
         """Checks address, key and model. Returns a sentence for the user."""
         names = self.models()
         if self.model and names and self.model not in names:
-            raise ProviderError(f"Connected, but there is no model called {self.model} there.")
+            raise ProviderError(_("Connected, but there is no model called {model} there.").format(model=self.model))
         if not self.model:
-            raise ProviderError("Connected. Now choose a model.")
+            raise ProviderError(_("Connected. Now choose a model."))
         answer = self.chat([{"role": "user", "content": "Reply with the single word: ready"}])
         if not answer["content"]:
-            raise ProviderError("Connected, but the model gave an empty answer.")
-        return f"It works: {self.model} answered."
+            raise ProviderError(_("Connected, but the model gave an empty answer."))
+        return _("It works: {model} answered.").format(model=self.model)

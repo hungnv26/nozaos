@@ -1,0 +1,58 @@
+# kcm_landingpage: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Change global theme"
+msgstr "Đổi chủ đề toàn cục"
+
+msgctxt "@info:tooltip 1 is the name of a light global theme, 2 is the name of a dark global theme"
+msgid "Use “%1” during the day and “%2” at night"
+msgstr "Dùng “%1” vào ban ngày và “%2” vào ban đêm"
+
+msgctxt "@info:usagetip"
+msgid "Open by double-clicking instead"
+msgstr "Mở bằng cách bấm đúp"
+
+msgctxt "@info:usagetip"
+msgid "Select by clicking on item's selection marker"
+msgstr "Chọn bằng cách bấm vào dấu chọn của mục"
+
+msgctxt "@label accessible"
+msgid "Global theme"
+msgstr "Chủ đề toàn cục"
+
+msgctxt "@title:group for grid of buttons opening kcms"
+msgid "Most used pages:"
+msgstr "Trang hay dùng nhất:"
+
+msgctxt "@title:group for light/dark quick switch"
+msgid "Theme:"
+msgstr "Chủ đề:"
+
+msgctxt "@title:group translate as short as possible"
+msgid "More appearance settings:"
+msgstr "Thiết lập diện mạo khác:"
+
+msgctxt "@title:group translate as short as possible"
+msgid "More behavior settings:"
+msgstr "Thiết lập hành vi khác:"
+
+msgctxt "@title:slider"
+msgid "Animation speed:"
+msgstr "Tốc độ hiệu ứng động:"
+
+msgctxt "Switch between dark and light look and feel packages automatically"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Switch the look and feel package depending on time of day"
+msgstr "Chuyển gói nhìn và cảm tuỳ theo thời gian trong ngày"

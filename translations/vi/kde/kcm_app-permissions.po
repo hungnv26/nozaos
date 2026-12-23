@@ -1,0 +1,384 @@
+# kcm_app-permissions: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is a list of things formed from above"
+msgid "Capture input from: %1"
+msgstr "Thu đầu vào từ: %1"
+
+msgctxt "%1 is a list of things formed from above"
+msgid "Control %1"
+msgstr "Điều khiển %1"
+
+msgctxt "%1 is the position of the screen"
+msgid "A disconnected Screen at %1"
+msgstr "Một màn hình đã ngắt kết nối tại %1"
+
+msgctxt "%1 is the title of a window, %2 the name of an application"
+msgid "Window \"%1\" of %2"
+msgstr "Cửa sổ \"%1\" của %2"
+
+msgctxt "@action:button"
+msgid "Manage %1 Session"
+msgid_plural "Manage %1 Sessions"
+msgstr[0] "Quản lý %1 phiên"
+
+msgctxt "@action:button"
+msgid "Revoke"
+msgstr "Thu hồi"
+
+msgctxt "@action:button in section header"
+msgid "Add New…"
+msgstr "Thêm mới…"
+
+msgctxt "@action:button in section header"
+msgid "Hide advanced permissions"
+msgstr "Ẩn các quyền nâng cao"
+
+msgctxt "@action:button in section header"
+msgid "Show advanced permissions"
+msgstr "Hiện các quyền nâng cao"
+
+msgctxt "@action:button revoke all screencasting/screen sharing sessions"
+msgid "Revoke All"
+msgstr "Thu hồi tất cả"
+
+msgctxt "@action:intoolbar"
+msgid "Manage Flatpak Settings"
+msgstr "Quản lý thiết lập Flatpak"
+
+msgctxt "@info accessible.description for list"
+msgid "ID %1"
+msgstr "ID %1"
+
+msgctxt "@info dialog main text"
+msgid "The permissions of application %1 have been changed. Do you want to apply these changes or discard them?"
+msgstr "Các quyền của ứng dụng %1 đã bị thay đổi. Bạn muốn áp dụng các thay đổi này hay bỏ chúng đi?"
+
+msgctxt "@info:placeholder"
+msgid "Select an application from the list to view its permissions here"
+msgstr "Chọn một ứng dụng trong danh sách để xem các quyền của nó ở đây"
+
+msgctxt "@info:tooltip"
+msgid "Allows the application to activate game mode if you are using it on your system."
+msgstr "Cho phép ứng dụng kích hoạt chế độ trò chơi nếu bạn đang dùng chế độ đó trên hệ thống."
+
+msgctxt "@item:inlistbox"
+msgid "Allow"
+msgstr "Cho phép"
+
+msgctxt "@item:inlistbox"
+msgid "Always Ask"
+msgstr "Luôn hỏi"
+
+msgctxt "@item:inlistbox"
+msgid "Ask Once"
+msgstr "Hỏi một lần"
+
+msgctxt "@item:inlistbox"
+msgid "Deny"
+msgstr "Từ chối"
+
+msgctxt "@item:inlistbox location accuracy"
+msgid "City"
+msgstr "Thành phố"
+
+msgctxt "@item:inlistbox location accuracy"
+msgid "Country"
+msgstr "Quốc gia"
+
+msgctxt "@item:inlistbox location accuracy"
+msgid "Deny"
+msgstr "Từ chối"
+
+msgctxt "@item:inlistbox location accuracy"
+msgid "Exact"
+msgstr "Chính xác"
+
+msgctxt "@item:inlistbox location accuracy"
+msgid "Neighborhood"
+msgstr "Khu phố"
+
+msgctxt "@item:inlistbox location accuracy"
+msgid "Street"
+msgstr "Đường phố"
+
+msgctxt "@label"
+msgid "Capture pointer & keyboard input:"
+msgstr "Thu đầu vào từ con trỏ và bàn phím:"
+
+msgctxt "@label"
+msgid "Screen sharing:"
+msgstr "Chia sẻ màn hình:"
+
+msgctxt "@label 'Remote control' like in xdg-desktop-portal-kde remotedesktopdialog.cpp"
+msgid " Remote control:"
+msgstr " Điều khiển từ xa:"
+
+msgctxt "@label:group"
+msgid "General:"
+msgstr "Chung:"
+
+msgctxt "@label:listbox"
+msgid "Location accuracy:"
+msgstr "Độ chính xác vị trí:"
+
+msgctxt "@label:listbox"
+msgid "Set desktop and lock screen background:"
+msgstr "Đặt hình nền bàn làm việc và màn hình khoá:"
+
+msgctxt "@label:listbox"
+msgid "Take screenshots:"
+msgstr "Chụp ảnh màn hình:"
+
+msgctxt "@label:textbox name of environment variable"
+msgid "Name:"
+msgstr "Tên:"
+
+msgctxt "@label:textbox value of environment variable"
+msgid "Value:"
+msgstr "Giá trị:"
+
+msgctxt "@option:check"
+msgid "Activate game mode"
+msgstr "Kích hoạt chế độ trò chơi"
+
+msgctxt "@option:check"
+msgid "Block automatic sleep and screen locking"
+msgstr "Chặn tự động ngủ và khoá màn hình"
+
+msgctxt "@option:check"
+msgid "Control pointer & keyboard, and share screen with other apps without asking"
+msgstr "Điều khiển con trỏ và bàn phím, và chia sẻ màn hình với ứng dụng khác mà không hỏi"
+
+msgctxt "@option:check"
+msgid "Gain higher process priority"
+msgstr "Nhận mức ưu tiên tiến trình cao hơn"
+
+msgctxt "@option:check"
+msgid "Send notifications"
+msgstr "Gửi thông báo"
+
+msgctxt "@title:group"
+msgid "Camera access:"
+msgstr "Truy cập máy ảnh:"
+
+msgctxt "@title:window"
+msgid "Apply Permissions"
+msgstr "Áp dụng quyền"
+
+msgctxt "@title:window %1 is the name of the application"
+msgid "%1 – Flatpak Settings"
+msgstr "%1 – Thiết lập Flatpak"
+
+msgctxt "@title:window %1 is the name of the application"
+msgid "%1 – Input Capture Sessions"
+msgstr "%1 – Phiên thu đầu vào"
+
+msgctxt "@title:window %1 is the name of the application"
+msgid "%1 – Remote Desktop Sessions"
+msgstr "%1 – Phiên máy tính từ xa"
+
+msgctxt "@title:window %1 is the name of the application"
+msgid "%1 – Screencast Sessions"
+msgstr "%1 – Phiên ghi hình màn hình"
+
+msgid "Add Filesystem Path Permission"
+msgstr "Thêm quyền đường dẫn hệ thống tệp"
+
+msgid "Add Session Bus Permission"
+msgstr "Thêm quyền bus phiên"
+
+msgid "Add System Bus Permission"
+msgstr "Thêm quyền bus hệ thống"
+
+msgid "Add a new environment variable"
+msgstr "Thêm một biến môi trường mới"
+
+msgid "Add a new filesystem path"
+msgstr "Thêm một đường dẫn hệ thống tệp mới"
+
+msgid "Add a new session bus"
+msgstr "Thêm một bus phiên mới"
+
+msgid "Add a new system bus"
+msgstr "Thêm một bus hệ thống mới"
+
+msgid "Advanced Permissions"
+msgstr "Quyền nâng cao"
+
+msgid "All system configurations"
+msgstr "Mọi cấu hình hệ thống"
+
+msgid "All system files"
+msgstr "Mọi tệp hệ thống"
+
+msgid "All system libraries, executables and binaries"
+msgstr "Mọi thư viện, tệp thực thi và tệp nhị phân của hệ thống"
+
+msgid "All user files"
+msgstr "Mọi tệp của người dùng"
+
+msgid "Basic Permissions"
+msgstr "Quyền cơ bản"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Canbus socket access"
+msgstr "Truy cập socket CAN bus"
+
+msgid "Device Access"
+msgstr "Truy cập thiết bị"
+
+msgid "Device access"
+msgstr "Truy cập thiết bị"
+
+msgid "Direct graphic rendering"
+msgstr "Kết xuất đồ hoạ trực tiếp"
+
+msgid "Enter filesystem path:"
+msgstr "Nhập đường dẫn hệ thống tệp:"
+
+msgid "Enter session bus name:"
+msgstr "Nhập tên bus phiên:"
+
+msgid "Enter system bus name:"
+msgstr "Nhập tên bus hệ thống:"
+
+msgid "Environment"
+msgstr "Môi trường"
+
+msgid "Fallback to X11 windowing system"
+msgstr "Dự phòng về hệ thống cửa sổ X11"
+
+msgid "Features Allowed"
+msgstr "Tính năng được phép"
+
+msgid "Filesystem Access"
+msgstr "Truy cập hệ thống tệp"
+
+msgid "Host dev/shm"
+msgstr "dev/shm của hệ thống chủ"
+
+msgid "Inter-process communication"
+msgstr "Liên lạc giữa các tiến trình"
+
+msgid "Internet connection"
+msgstr "Kết nối Internet"
+
+msgid "Kernel-based Virtual Machine access"
+msgstr "Truy cập máy ảo dựa trên nhân (KVM)"
+
+msgid "None"
+msgstr "Không"
+
+msgid "OFF"
+msgstr "TẮT"
+
+msgctxt "Part of a list of things"
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+msgctxt "Part of a list of things"
+msgid "Mouse"
+msgstr "Chuột"
+
+msgctxt "Part of a list of things"
+msgid "Touchscreen"
+msgstr "Màn hình cảm ứng"
+
+msgid "Print system access"
+msgstr "Truy cập hệ thống in"
+
+msgid "Pulseaudio sound server"
+msgstr "Trình phục vụ âm thanh PulseAudio"
+
+msgid "Region at (%1,%2) with size %3x%4"
+msgstr "Vùng tại (%1,%2) với kích thước %3x%4"
+
+msgid "Remote login access"
+msgstr "Truy cập đăng nhập từ xa"
+
+msgid "Run multiarch/multilib binaries"
+msgstr "Chạy tệp nhị phân multiarch/multilib"
+
+msgid "Session Bus Policy"
+msgstr "Chính sách bus phiên"
+
+msgid "Session bus access"
+msgstr "Truy cập bus phiên"
+
+msgid "Set Environment Variable"
+msgstr "Đặt biến môi trường"
+
+msgid "Share dev/shm across all instances of an app per user ID"
+msgstr "Chia sẻ dev/shm giữa mọi thực thể của một ứng dụng theo từng mã người dùng"
+
+msgid "Smart card access"
+msgstr "Truy cập thẻ thông minh"
+
+msgid "Sockets"
+msgstr "Socket"
+
+msgid "Subsystems Shared"
+msgstr "Hệ thống con được chia sẻ"
+
+msgid "System Bus Policy"
+msgstr "Chính sách bus hệ thống"
+
+msgid "System bus access"
+msgstr "Truy cập bus hệ thống"
+
+msgid "System calls by development tools"
+msgstr "Lời gọi hệ thống của các công cụ phát triển"
+
+msgid "The entire Workspace"
+msgstr "Toàn bộ không gian làm việc"
+
+msgid "Virtual Screen"
+msgstr "Màn hình ảo"
+
+msgid "Wayland windowing system"
+msgstr "Hệ thống cửa sổ Wayland"
+
+msgid "X11 windowing system"
+msgstr "Hệ thống cửa sổ X11"
+
+msgctxt "action:button accessible"
+msgid "Add New File System Permission"
+msgstr "Thêm quyền hệ thống tệp mới"
+
+msgid "create"
+msgstr "tạo"
+
+msgctxt "not an action but the ability to do so"
+msgid "Control the Clipboard"
+msgstr "Điều khiển bảng nháp"
+
+msgctxt "not an action but the ability to do so"
+msgid "Record the Screen"
+msgstr "Ghi hình màn hình"
+
+msgid "own"
+msgstr "sở hữu"
+
+msgid "read-only"
+msgstr "chỉ đọc"
+
+msgid "read/write"
+msgstr "đọc/ghi"
+
+msgid "see"
+msgstr "thấy"
+
+msgid "talk"
+msgstr "giao tiếp"

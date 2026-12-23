@@ -1,0 +1,260 @@
+# kcm_krdpserver: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Add New User Account…"
+msgstr "Thêm tài khoản người dùng mới…"
+
+msgctxt "@action:button"
+msgid "Add New…"
+msgstr "Thêm mới…"
+
+msgctxt "@action:button"
+msgid "Choose certificate file…"
+msgstr "Chọn tệp chứng chỉ…"
+
+msgctxt "@action:button"
+msgid "Choose certificate key file…"
+msgstr "Chọn tệp khoá chứng chỉ…"
+
+msgctxt "@action:button"
+msgid "Copy Address to Clipboard"
+msgstr "Chép địa chỉ vào bảng nháp"
+
+msgctxt "@action:button"
+msgid "Modify user…"
+msgstr "Sửa người dùng…"
+
+msgctxt "@action:button"
+msgid "Remove user…"
+msgstr "Xoá người dùng…"
+
+msgctxt "@info"
+msgid "Are you sure you want to discard following user: %1?"
+msgstr "Bạn có chắc muốn loại bỏ người dùng sau: %1?"
+
+msgctxt "@info"
+msgid "Received following error with password keychain: %1"
+msgstr "Nhận được lỗi sau từ chùm khoá mật khẩu: %1"
+
+msgctxt "@info"
+msgid "Username already exists!"
+msgstr "Tên người dùng đã tồn tại!"
+
+msgctxt "@info:placeholder"
+msgid "Add at least one user account to enable remote login"
+msgstr "Thêm ít nhất một tài khoản người dùng để bật đăng nhập từ xa"
+
+msgctxt "@info:placeholder"
+msgid "Click <interface>Add New…</interface> to add one"
+msgstr "Bấm <interface>Thêm mới…</interface> để thêm"
+
+msgctxt "@info:placeholder"
+msgid "Enter certificate key path…"
+msgstr "Nhập đường dẫn khoá chứng chỉ…"
+
+msgctxt "@info:placeholder"
+msgid "Enter certificate path…"
+msgstr "Nhập đường dẫn chứng chỉ…"
+
+msgctxt "@info:status"
+msgid "Error message from the RDP server:<nl/>%1"
+msgstr "Thông báo lỗi từ máy chủ RDP:<nl/>%1"
+
+msgctxt "@info:status"
+msgid "Generating certificates automatically has failed!"
+msgstr "Tự động tạo chứng chỉ thất bại!"
+
+msgctxt "@info:status"
+msgid "Remote desktop cannot be enabled because your system does not support H264 video encoding. Please contact your distribution regarding how to enable it."
+msgstr "Không thể bật bàn làm việc từ xa vì hệ thống của bạn không hỗ trợ mã hoá video H264. Hãy liên hệ với bản phân phối của bạn về cách bật nó."
+
+msgctxt "@info:status"
+msgid "Restart the server to apply changed settings. This may disconnect active connections."
+msgstr "Khởi động lại máy chủ để áp dụng các thiết lập đã thay đổi. Việc này có thể ngắt các kết nối đang hoạt động."
+
+msgctxt "@info:status"
+msgid "Systemd not found. krdpserver will require manual activation."
+msgstr "Không tìm thấy systemd. krdpserver sẽ cần được kích hoạt thủ công."
+
+msgctxt "@info:usagetip"
+msgid "Connect to this device at any of the following addresses:"
+msgstr "Kết nối đến thiết bị này ở bất kì địa chỉ nào sau đây:"
+
+msgctxt "@info:usagetip"
+msgid "Displays will be locked, and the remote user will see a virtual screen."
+msgstr "Các màn hình sẽ bị khoá, và người dùng từ xa sẽ thấy một màn hình ảo."
+
+msgctxt "@info:usagetip used as a subtitle for a title+subtitle list item"
+msgid "Log in with your system password"
+msgstr "Đăng nhập bằng mật khẩu hệ thống của bạn"
+
+msgctxt "@label:button"
+msgid "Save"
+msgstr "Lưu"
+
+msgctxt "@label:textbox"
+msgid "Password:"
+msgstr "Mật khẩu:"
+
+msgctxt "@label:textbox"
+msgid "Username:"
+msgstr "Tên người dùng:"
+
+msgctxt "@option:check"
+msgid "Enable RDP Server"
+msgstr "Bật máy chủ RDP"
+
+msgctxt "@option:check Enable RDP server"
+msgid "Enable RDP server"
+msgstr "Bật máy chủ RDP"
+
+msgctxt "@title"
+msgid "Allowed users"
+msgstr "Người dùng được phép"
+
+msgctxt "@title:group"
+msgid "Other Users"
+msgstr "Người dùng khác"
+
+msgctxt "@title:group"
+msgid "Remote Desktop Access"
+msgstr "Truy cập bàn làm việc từ xa"
+
+msgctxt "@title:group"
+msgid "Security Certificates"
+msgstr "Chứng chỉ bảo mật"
+
+msgctxt "@title:group"
+msgid "Server Settings"
+msgstr "Thiết lập máy chủ"
+
+msgctxt "@title:group"
+msgid "System Users"
+msgstr "Người dùng hệ thống"
+
+msgctxt "@title:window"
+msgid "Add new user"
+msgstr "Thêm người dùng mới"
+
+msgctxt "@title:window"
+msgid "Discard user?"
+msgstr "Loại bỏ người dùng?"
+
+msgctxt "@title:window"
+msgid "Keychain error"
+msgstr "Lỗi chùm khoá"
+
+msgctxt "@title:window"
+msgid "Modify user"
+msgstr "Sửa người dùng"
+
+msgctxt "@title:window"
+msgid "Select certificate file"
+msgstr "Chọn tệp chứng chỉ"
+
+msgctxt "@title:window"
+msgid "Select certificate key file"
+msgstr "Chọn tệp khoá chứng chỉ"
+
+msgid "Adjust the video quality at runtime based on the client's network conditions, up to Quality."
+msgstr "Điều chỉnh chất lượng video trong lúc chạy dựa trên tình trạng mạng của máy khách, tối đa đến mức Chất lượng."
+
+msgctxt "Animation speed"
+msgid "Quality"
+msgstr "Chất lượng"
+
+msgctxt "Animation speed"
+msgid "Responsiveness"
+msgstr "Độ phản hồi"
+
+msgid "Are certificates autogenerated during server start"
+msgstr "Chứng chỉ có được tự động tạo khi máy chủ khởi động hay không"
+
+msgid "Automatically adjust quality for network conditions"
+msgstr "Tự động điều chỉnh chất lượng theo tình trạng mạng"
+
+msgid "Autostart the server on login"
+msgstr "Tự khởi động máy chủ khi đăng nhập"
+
+msgid "Certificate key path:"
+msgstr "Đường dẫn khoá chứng chỉ:"
+
+msgid "Certificate path:"
+msgstr "Đường dẫn chứng chỉ:"
+
+msgid "Connect to this device at any of the following addresses:"
+msgstr "Kết nối đến thiết bị này ở bất kì địa chỉ nào sau đây:"
+
+msgid "Disable the host monitors and create virtual screens for exclusive session use by a remote user"
+msgstr "Tắt các màn hình của máy chủ và tạo các màn hình ảo dành riêng cho phiên của người dùng từ xa"
+
+msgid "Enable exclusive mode"
+msgstr "Bật chế độ độc quyền"
+
+msgid "Hostname:"
+msgstr "Tên máy:"
+
+msgid "Listening port:"
+msgstr "Cổng lắng nghe:"
+
+msgid "Opens a file picker for the certificate file"
+msgstr "Mở trình chọn tệp cho tệp chứng chỉ"
+
+msgid "Opens a file picker for the certificate key file"
+msgstr "Mở trình chọn tệp cho tệp khoá chứng chỉ"
+
+msgid "Operating mode:"
+msgstr "Chế độ hoạt động:"
+
+msgid "Quality:"
+msgstr "Chất lượng:"
+
+msgid "Restart Server"
+msgstr "Khởi động lại máy chủ"
+
+msgid "The certificate to use for TLS connections"
+msgstr "Chứng chỉ dùng cho các kết nối TLS"
+
+msgid "The key that matches the TLS certificate"
+msgstr "Khoá khớp với chứng chỉ TLS"
+
+msgid "The port the server listens on"
+msgstr "Cổng mà máy chủ lắng nghe"
+
+msgid "The quality of the video stream. The maximum quality when AdaptiveQuality is enabled."
+msgstr "Chất lượng của luồng video. Là chất lượng tối đa khi AdaptiveQuality được bật."
+
+msgid "Users allowed to login, passwords are stored in KWallet"
+msgstr "Những người dùng được phép đăng nhập, mật khẩu được lưu trong KWallet"
+
+msgid "Users listed below can log into this device remotely using apps that support the “RDP” protocol."
+msgstr "Những người dùng liệt kê bên dưới có thể đăng nhập vào thiết bị này từ xa bằng các ứng dụng hỗ trợ giao thức “RDP”."
+
+msgid "Whether the current user can log in via PAM"
+msgstr "Người dùng hiện tại có thể đăng nhập qua PAM hay không"
+
+msgctxt "part of a sentence: 'Generate certificates [automatically]'"
+msgid "Generate certificates:"
+msgstr "Tạo chứng chỉ:"
+
+msgctxt "part of a sentence: 'Start server [automatically on login]'"
+msgid "Start server:"
+msgstr "Khởi động máy chủ:"
+
+msgctxt "part of a sentence: 'Start server automatically on login'"
+msgid "Automatically on login"
+msgstr "Tự động khi đăng nhập"
+
+msgctxt "part of a sentence: '[Generate certificates] automatically'"
+msgid "Automatically"
+msgstr "Tự động"

@@ -1,0 +1,94 @@
+# kcm_nozaos_windowsapps: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Choose a Windows program or installer"
+msgstr "Chọn một chương trình hoặc trình cài đặt Windows"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Windows programs (*.exe *.msi)"
+msgstr "Chương trình Windows (*.exe *.msi)"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "All files (*)"
+msgstr "Tất cả tệp (*)"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Windows apps"
+msgstr "Ứng dụng Windows"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Windows apps can run on this PC"
+msgstr "Máy tính này chạy được ứng dụng Windows"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Windows apps cannot run on this PC yet"
+msgstr "Máy tính này chưa chạy được ứng dụng Windows"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Wine %1 is installed. Double-click a .exe or .msi file to run it."
+msgstr "Wine %1 đã được cài đặt. Bấm đúp vào tệp .exe hoặc .msi để chạy."
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Wine, the part that runs them, was not found."
+msgstr "Không tìm thấy Wine, phần dùng để chạy chúng."
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Bottles, the app that manages them, is installed."
+msgstr "Bottles, ứng dụng quản lý chúng, đã được cài đặt."
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Bottles, the app that manages them, is not installed yet. NozaOS installs it in the background on a new PC; it is also in the Store."
+msgstr "Bottles, ứng dụng quản lý chúng, chưa được cài đặt. NozaOS tự cài nó trong nền trên máy tính mới; nó cũng có trong Cửa hàng."
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Manage Windows apps"
+msgstr "Quản lý ứng dụng Windows"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Open Bottles to install apps and games, keep them apart from each other, and change how each one runs."
+msgstr "Mở Bottles để cài ứng dụng và trò chơi, giữ chúng tách biệt nhau và thay đổi cách chạy của từng cái."
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Open"
+msgstr "Mở"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Get it from the Store"
+msgstr "Tải từ Cửa hàng"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Run a program or installer"
+msgstr "Chạy một chương trình hoặc trình cài đặt"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Choose a .exe or .msi file, for example a setup program from your Downloads folder."
+msgstr "Chọn một tệp .exe hoặc .msi, ví dụ một chương trình cài đặt trong thư mục Tải về của bạn."
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Choose a file…"
+msgstr "Chọn tệp…"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "What opens .exe files"
+msgstr "Tệp .exe mở bằng gì"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Windows programs open with Wine. This can be changed under Default apps."
+msgstr "Chương trình Windows mở bằng Wine. Có thể đổi ở mục Ứng dụng mặc định."
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Default apps"
+msgstr "Ứng dụng mặc định"
+
+#. settings_pages/windowsapps/ui/main.qml
+msgid "Not every Windows program works. Many apps and games do; some do not, among them games with anti-cheat that runs inside Windows itself, and some recent versions of large office and design suites."
+msgstr "Không phải chương trình Windows nào cũng chạy được. Nhiều ứng dụng và trò chơi chạy được; một số thì không, trong đó có trò chơi có phần chống gian lận chạy bên trong chính Windows và một số phiên bản mới của các bộ phần mềm văn phòng, thiết kế lớn."

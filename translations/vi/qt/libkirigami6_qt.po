@@ -1,0 +1,223 @@
+# libkirigami6_qt: text of this KDE library, which has no vi translation of its own.
+# msgctxt is the Qt context (the class or QML file the text belongs to). Built into a
+# .qm file by build_files/translations.py; texts not listed here stay in English.
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info:tooltip %1 is a keyboard shorcut"
+msgid "Trigger this action with %1"
+msgstr "Kích hoạt hành động này bằng %1"
+
+msgctxt "AboutItem"
+msgid "Authors"
+msgstr "Tác giả"
+
+msgctxt "AboutItem"
+msgid "Copyright"
+msgstr "Bản quyền"
+
+msgctxt "AboutItem"
+msgid "Credits"
+msgstr "Ghi công"
+
+msgctxt "AboutItem"
+msgid "Donate"
+msgstr "Quyên góp"
+
+msgctxt "AboutItem"
+msgid "Get Involved"
+msgstr "Tham gia"
+
+msgctxt "AboutItem"
+msgid "Homepage"
+msgstr "Trang chủ"
+
+msgctxt "AboutItem"
+msgid "Libraries in use"
+msgstr "Thư viện đang dùng"
+
+msgctxt "AboutItem"
+msgid "License"
+msgstr "Giấy phép"
+
+msgctxt "AboutItem"
+msgid "Report a bug"
+msgstr "Báo lỗi"
+
+msgctxt "AboutItem"
+msgid "Send an email to %1"
+msgstr "Gửi thư điện tử cho %1"
+
+msgctxt "AboutItem"
+msgid "Show author photos"
+msgstr "Hiện ảnh tác giả"
+
+msgctxt "AboutItem"
+msgid "Translators"
+msgstr "Người dịch"
+
+msgctxt "AboutItem"
+msgid "Visit %1's KDE Store page"
+msgstr "Xem trang KDE Store của %1"
+
+msgctxt "AboutPage"
+msgid "About %1"
+msgstr "Giới thiệu %1"
+
+msgctxt "AbstractApplicationWindow"
+msgid "Quit"
+msgstr "Thoát"
+
+msgctxt "ActionToolBar"
+msgid "More Actions"
+msgstr "Hành động khác"
+
+msgctxt "Chip"
+msgid "Remove"
+msgstr "Xoá"
+
+msgctxt "ContextualHelpButton"
+msgid "Show Contextual Help"
+msgstr "Hiện trợ giúp theo ngữ cảnh"
+
+msgctxt "DialogHeaderTopContent"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "GlobalDrawer"
+msgid "Back"
+msgstr "Lùi"
+
+msgctxt "GlobalDrawer"
+msgid "Close Sidebar"
+msgstr "Đóng thanh bên"
+
+msgctxt "GlobalDrawer"
+msgid "Open Sidebar"
+msgstr "Mở thanh bên"
+
+msgctxt "HandleButton"
+msgid "Close menu"
+msgstr "Đóng trình đơn"
+
+msgctxt "HandleButton"
+msgid "Open menu"
+msgstr "Mở trình đơn"
+
+msgctxt "InlineMessage"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "InlineMessage"
+msgid "Error"
+msgstr "Lỗi"
+
+msgctxt "InlineMessage"
+msgid "Note"
+msgstr "Ghi chú"
+
+msgctxt "InlineMessage"
+msgid "Success"
+msgstr "Thành công"
+
+msgctxt "InlineMessage"
+msgid "Warning"
+msgstr "Cảnh báo"
+
+msgctxt "Kirigami::Platform::Settings"
+msgid "KDE Frameworks %1"
+msgstr "KDE Frameworks %1"
+
+msgctxt "Kirigami::Platform::Settings"
+msgid "Qt %2 (built against %3)"
+msgstr "Qt %2 (xây dựng trên %3)"
+
+msgctxt "Kirigami::Platform::Settings"
+msgid "The %1 windowing system"
+msgstr "Hệ thống cửa sổ %1"
+
+msgctxt "ListItemDragHandle"
+msgid "Arrow Up/Down keys to move"
+msgstr "Dùng phím mũi tên lên/xuống để di chuyển"
+
+msgctxt "ListItemDragHandle"
+msgid "Press Space to start reordering this item"
+msgstr "Nhấn phím cách để bắt đầu sắp xếp lại mục này"
+
+msgctxt "ListItemDragHandle"
+msgid "Reorder"
+msgstr "Sắp xếp lại"
+
+msgctxt "LoadingPlaceholder"
+msgid "Loading…"
+msgstr "Đang tải…"
+
+msgctxt "NavigationButtons"
+msgid "Navigate Back"
+msgstr "Lùi"
+
+msgctxt "NavigationButtons"
+msgid "Navigate Forward"
+msgstr "Tiến"
+
+msgctxt "OverlayDrawer"
+msgid "Close drawer"
+msgstr "Đóng ngăn kéo"
+
+msgctxt "OverlayDrawer"
+msgid "Open drawer"
+msgstr "Mở ngăn kéo"
+
+msgctxt "OverlaySheet"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "PasswordField"
+msgid "Hide Password"
+msgstr "Ẩn mật khẩu"
+
+msgctxt "PasswordField"
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgctxt "PasswordField"
+msgid "Show Password"
+msgstr "Hiện mật khẩu"
+
+msgctxt "SearchField"
+msgid "Clear search"
+msgstr "Xoá nội dung tìm kiếm"
+
+msgctxt "SearchField"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgctxt "SearchField"
+msgid "Search…"
+msgstr "Tìm kiếm…"
+
+msgctxt "SelectableLabel"
+msgid "Copy"
+msgstr "Chép"
+
+msgctxt "SelectableLabel"
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgctxt "UrlButton"
+msgid "Copy Link to Clipboard"
+msgstr "Chép liên kết vào bảng nháp"
+
+msgctxt "UrlButton"
+msgid "Open link"
+msgstr "Mở liên kết"
+
+msgctxt "UrlButton"
+msgid "Open link %1"
+msgstr "Mở liên kết %1"

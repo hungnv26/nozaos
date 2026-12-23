@@ -1,0 +1,348 @@
+# plasmavault-kde: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is the name of the Plasma Vault to unlock"
+msgid "Unlock '%1' Plasma Vault"
+msgstr "Mở khoá kho bảo mật Plasma '%1'"
+
+msgid ""
+"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
+"<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\n"
+"p, li { white-space: pre-wrap; }\n"
+"</style></head><body style=\" font-family:'hlv'; font-size:9pt; font-weight:400; font-style:normal;\">\n"
+"<p style=\"-qt-paragraph-type:empty; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><br /></p></body></html>"
+msgstr ""
+"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
+"<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\n"
+"p, li { white-space: pre-wrap; }\n"
+"</style></head><body style=\" font-family:'hlv'; font-size:9pt; font-weight:400; font-style:normal;\">\n"
+"<p style=\"-qt-paragraph-type:empty; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><br /></p></body></html>"
+
+msgctxt "@action Action to mount a vault"
+msgid "Unlock this Plasma Vault"
+msgstr "Mở khoá kho bảo mật Plasma này"
+
+msgctxt "@action Action to unmount a vault"
+msgid "Lock this Plasma Vault"
+msgstr "Khoá kho bảo mật Plasma này"
+
+msgctxt "@title:window"
+msgid "Create a New Vault"
+msgstr "Tạo kho bảo mật mới"
+
+msgctxt "@title:window"
+msgid "Import an Existing Vault"
+msgstr "Nhập kho bảo mật có sẵn"
+
+msgid "Advanced"
+msgstr "Nâng cao"
+
+msgid "Are you sure you want to delete this vault"
+msgstr "Bạn có chắc muốn xoá kho bảo mật này không"
+
+msgid "Backend:"
+msgstr "Hậu phương:"
+
+msgid "Cannot create the mount point"
+msgstr "Không thể tạo điểm gắn kết"
+
+msgid "Cannot delete the vault; there are other vaults with overlapping paths."
+msgstr "Không thể xoá kho bảo mật; có các kho bảo mật khác với đường dẫn chồng lấn."
+
+msgid "Cannot unlock an unknown vault."
+msgstr "Không thể mở khoá một kho bảo mật không rõ."
+
+msgid "Cannot write gocryptfs.conf inside cipher directory, check your permissions."
+msgstr "Không thể ghi gocryptfs.conf vào thư mục mã hoá, hãy kiểm tra quyền của bạn."
+
+msgid "Change"
+msgstr "Thay đổi"
+
+msgid "Choose the encryption system you want to use for this vault:"
+msgstr "Chọn hệ thống mã hoá bạn muốn dùng cho kho bảo mật này:"
+
+msgid "Choose the used cipher:"
+msgstr "Chọn thuật toán mã hoá được dùng:"
+
+msgid ""
+"Command output:\n"
+"%1\n"
+"\n"
+"Error output: %2"
+msgstr ""
+"Đầu ra của lệnh:\n"
+"%1\n"
+"\n"
+"Đầu ra lỗi: %2"
+
+msgid "Configure"
+msgstr "Cấu hình"
+
+msgid "Configure Vault…"
+msgstr "Cấu hình kho bảo mật…"
+
+msgid "Configured backend cannot be instantiated: %1"
+msgstr "Không thể khởi tạo hậu phương đã cấu hình: %1"
+
+msgid "Configured backend does not exist: %1"
+msgstr "Hậu phương đã cấu hình không tồn tại: %1"
+
+msgid "Correct version found"
+msgstr "Tìm thấy đúng phiên bản"
+
+msgid "Create"
+msgstr "Tạo"
+
+msgid "Create a New Vault…"
+msgstr "Tạo kho bảo mật mới…"
+
+msgid "CryFS"
+msgstr "CryFS"
+
+msgid "Delete"
+msgstr "Xoá"
+
+msgid "Delete operation cancelled"
+msgstr "Đã huỷ thao tác xoá"
+
+msgid "Delete this vault"
+msgstr "Xoá kho bảo mật này"
+
+msgid "Details…"
+msgstr "Chi tiết…"
+
+msgid "Device is already open"
+msgstr "Thiết bị đã được mở"
+
+msgid "Device is not open"
+msgstr "Thiết bị chưa được mở"
+
+msgid "Dialog"
+msgstr "Hộp thoại"
+
+msgid "Do not show this notice again"
+msgstr "Không hiện lại thông báo này"
+
+msgid "EncFS"
+msgstr "EncFS"
+
+msgid "Encrypted data location"
+msgstr "Địa điểm dữ liệu mã hoá"
+
+msgid "Error deleting vault"
+msgstr "Lỗi xoá kho bảo mật"
+
+msgid "Error details"
+msgstr "Chi tiết lỗi"
+
+msgid "Failed to create directories, check your permissions"
+msgstr "Không tạo được thư mục, hãy kiểm tra quyền của bạn"
+
+msgid "Failed to execute"
+msgstr "Không thực thi được"
+
+msgid "Failed to fetch the list of applications using this vault"
+msgstr "Không lấy được danh sách ứng dụng đang dùng kho bảo mật này"
+
+msgid "Failed to unlock: %1"
+msgstr "Không mở khoá được: %1"
+
+msgid "Forcefully Lock Vault"
+msgstr "Buộc khoá kho bảo mật"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "Go offline while this vault is open (switch off networking and bluetooth)"
+msgstr "Ngắt mạng trong khi kho bảo mật này đang mở (tắt mạng và Bluetooth)"
+
+msgid "If you limit this vault only to certain activities, it will be shown in the applet only when you are in those activities. Furthermore, when you switch to an activity it should not be available in, it will automatically be locked."
+msgstr "Nếu bạn giới hạn kho bảo mật này cho một số hoạt động nhất định, nó sẽ chỉ hiện trong phụ kiện khi bạn ở trong các hoạt động đó. Ngoài ra, khi bạn chuyển sang một hoạt động mà nó không được phép có mặt, nó sẽ tự động bị khoá."
+
+msgid "Import"
+msgstr "Nhập"
+
+msgid "Limit to the selected activities:"
+msgstr "Giới hạn trong các hoạt động đã chọn:"
+
+msgid "Lock Vault"
+msgstr "Khoá kho bảo mật"
+
+msgid "Lock the vault"
+msgstr "Khoá kho bảo mật"
+
+msgid "Mind that there is no way to recover a forgotten password. If you forget the password, your data is as good as gone."
+msgstr "Lưu ý rằng không có cách nào khôi phục mật khẩu đã quên. Nếu bạn quên mật khẩu, dữ liệu của bạn coi như mất."
+
+msgid "Mount point"
+msgstr "Điểm gắn kết"
+
+msgid "Mount point is not specified"
+msgstr "Chưa chỉ định điểm gắn kết"
+
+msgid "Mount point:"
+msgstr "Điểm gắn kết:"
+
+msgid "Next"
+msgstr "Tiếp"
+
+msgid "No Vaults have been set up"
+msgstr "Chưa có kho bảo mật nào được thiết lập"
+
+msgid "Password:"
+msgstr "Mật khẩu:"
+
+msgid "Please enter the password to unlock this vault:"
+msgstr "Hãy nhập mật khẩu để mở khoá kho bảo mật này:"
+
+msgid "Please type in the name of the vault to confirm:"
+msgstr "Hãy gõ tên của kho bảo mật để xác nhận:"
+
+msgid "Previous"
+msgstr "Trước"
+
+msgid "Show in File Manager"
+msgstr "Hiện trong trình quản lý tệp"
+
+msgid "The cipher directory is not empty, cannot initialise the vault."
+msgstr "Thư mục mã hoá không trống, không thể khởi tạo kho bảo mật."
+
+msgid "The installed version of cryfs is too old to unlock this vault."
+msgstr "Phiên bản cryfs đã cài quá cũ để mở khoá kho bảo mật này."
+
+msgid "The mount point directory is not empty; refusing to unlock the vault"
+msgstr "Thư mục điểm gắn kết không trống; từ chối mở khoá kho bảo mật"
+
+msgid "The password is empty, cannot initialise the vault."
+msgstr "Mật khẩu trống, không thể khởi tạo kho bảo mật."
+
+msgid "The specified backend is not available"
+msgstr "Hậu phương đã chỉ định không khả dụng"
+
+msgid "The specified directory is empty"
+msgstr "Thư mục đã chỉ định trống"
+
+msgid "The specified directory is not empty"
+msgstr "Thư mục đã chỉ định không trống"
+
+msgid "The specified path does not exist"
+msgstr "Đường dẫn đã chỉ định không tồn tại"
+
+msgid "The vault configuration can only be changed while it is locked."
+msgstr "Chỉ có thể thay đổi cấu hình kho bảo mật khi nó đang khoá."
+
+msgid "The vault is unknown; cannot dismantle it."
+msgstr "Kho bảo mật không rõ; không thể gỡ bỏ nó."
+
+msgid "The vault is unknown; cannot lock it."
+msgstr "Kho bảo mật không rõ; không thể khoá nó."
+
+msgid "The vault needs to be upgraded before it can be unlocked with this version of cryfs"
+msgstr "Kho bảo mật cần được nâng cấp trước khi có thể mở khoá bằng phiên bản cryfs này"
+
+msgid "This action <b>cannot</b> be undone. This will permanently delete the selected vault!"
+msgstr "Hành động này <b>không thể</b> đảo ngược. Kho bảo mật đã chọn sẽ bị xoá vĩnh viễn!"
+
+msgid "This device is already registered. Cannot recreate it."
+msgstr "Thiết bị này đã được đăng ký. Không thể tạo lại."
+
+msgid "This device is not initialized. Cannot import it."
+msgstr "Thiết bị này chưa được khởi tạo. Không thể nhập."
+
+msgid "This directory already contains encrypted data"
+msgstr "Thư mục này đã chứa dữ liệu mã hoá"
+
+msgid "This directory doesn't contain encrypted data"
+msgstr "Thư mục này không chứa dữ liệu mã hoá"
+
+msgid ""
+"This operation will irreversibly delete the following:\n"
+"%1\n"
+"%2"
+msgstr ""
+"Thao tác này sẽ xoá vĩnh viễn những thứ sau:\n"
+"%1\n"
+"%2"
+
+msgid ""
+"This vault was created with an older version of cryfs and needs to be upgraded.\n"
+"\n"
+"Mind that this process is irreversible and the vault will no longer work with older versions of cryfs.\n"
+"\n"
+"Do you want to perform the upgrade now?"
+msgstr ""
+"Kho bảo mật này được tạo bằng một phiên bản cryfs cũ hơn và cần được nâng cấp.\n"
+"\n"
+"Lưu ý rằng quá trình này không thể đảo ngược và kho bảo mật sẽ không còn hoạt động với các phiên bản cryfs cũ hơn.\n"
+"\n"
+"Bạn có muốn nâng cấp ngay bây giờ không?"
+
+msgid "Unable to detect the version"
+msgstr "Không thể phát hiện phiên bản"
+
+msgid "Unable to detect the version, the version string is invalid"
+msgstr "Không thể phát hiện phiên bản, chuỗi phiên bản không hợp lệ"
+
+msgid "Unable to lock the vault because an application is using it"
+msgstr "Không thể khoá kho bảo mật vì có ứng dụng đang dùng nó"
+
+msgid "Unable to lock the vault because it is being used by %1"
+msgstr "Không thể khoá kho bảo mật vì nó đang được %1 dùng"
+
+msgid "Unable to perform the operation"
+msgstr "Không thể thực hiện thao tác"
+
+msgid "Unable to perform the operation (error code %1)."
+msgstr "Không thể thực hiện thao tác (mã lỗi %1)."
+
+msgid "Unknown device"
+msgstr "Thiết bị không rõ"
+
+msgid "Unknown error; unable to create the backend."
+msgstr "Lỗi không rõ; không thể tạo hậu phương."
+
+msgid "Unlock Vault"
+msgstr "Mở khoá kho bảo mật"
+
+msgid "Unlock and Open"
+msgstr "Mở khoá và mở"
+
+msgid "Upgrade the vault?"
+msgstr "Nâng cấp kho bảo mật?"
+
+msgid "Use the default cipher"
+msgstr "Dùng thuật toán mã hoá mặc định"
+
+msgid "Vaul&t name:"
+msgstr "Tên kho bảo mật:"
+
+msgid "Wrong version installed. The required version is %1.%2"
+msgstr "Cài sai phiên bản. Phiên bản cần có là %1.%2"
+
+msgid "Wrong version installed. The required version is %1.%2.%3"
+msgstr "Cài sai phiên bản. Phiên bản cần có là %1.%2.%3"
+
+msgid "You entered the wrong password"
+msgstr "Bạn đã nhập sai mật khẩu"
+
+msgid "You need to select an empty directory for the mount point"
+msgstr "Bạn cần chọn một thư mục trống làm điểm gắn kết"
+
+msgid "You need to select empty directories for the encrypted storage and for the mount point"
+msgstr "Bạn cần chọn các thư mục trống cho nơi lưu dữ liệu mã hoá và cho điểm gắn kết"
+
+msgctxt "formatting the message for a command, as in encfs: not found"
+msgid "%1: %2"
+msgstr "%1: %2"
+
+msgid "gocryptfs"
+msgstr "gocryptfs"

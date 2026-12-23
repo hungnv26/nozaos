@@ -1,0 +1,23 @@
+# plasma_applet_org.kde.plasma.binaryclock: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@option:check"
+msgid "Active lights"
+msgstr "Đèn đang sáng"
+
+msgctxt "@option:check"
+msgid "Inactive lights"
+msgstr "Đèn đang tắt"
+
+msgctxt "@title:group The things being potentially shown are lights and seconds"
+msgid "Show:"
+msgstr "Hiện:"

@@ -40,7 +40,7 @@ fi
 
 step "Python"
 export PYTHONPYCACHEPREFIX="${TMPDIR:-/tmp}/nozaos-lint-pycache"
-for file in tools/*.py .github/scripts/*.py tests/ai/*.py \
+for file in tools/*.py build_files/*.py .github/scripts/*.py tests/ai/*.py tests/translations/*.py \
     system_files/usr/lib/nozaos-ai/nozaos_ai/*.py; do
     [[ -e "${file}" ]] || continue
     python3 -m py_compile "${file}" || bad "${file} does not compile"
@@ -53,6 +53,16 @@ step "AI core (unit tests)"
 # Python from leaving __pycache__ folders in system_files/.
 PYTHONPATH=system_files/usr/lib/nozaos-ai python3 -m unittest discover -s tests/ai -v ||
     bad "the AI core's unit tests failed"
+
+step "Translations"
+# The tools first (plain unittest), then the translations themselves: every
+# .po file reads cleanly, every text has a translation with its placeholders
+# and tags intact, and NozaOS's own programs, launchers and Settings pages
+# have no text left in English only.
+python3 -m unittest discover -s tests/translations ||
+    bad "the translation tools' tests failed"
+python3 tools/translations.py check | tail -n 40
+[[ "${PIPESTATUS[0]}" -eq 0 ]] || bad "a translation is missing or damaged; see above"
 
 step "JSON, TOML, XML and SVG are well formed"
 python3 - << 'PY' || bad "a data file does not parse"
@@ -111,7 +121,7 @@ fi
 
 step "Generated artwork matches its generators"
 work="$(mktemp -d)"
-cp -a system_files tools "${work}/"
+cp -a system_files tools translations "${work}/"
 (
     cd "${work}" || exit 1
     for generator in tools/make-*.py; do
@@ -121,6 +131,10 @@ cp -a system_files tools "${work}/"
 if ! diff -r --no-dereference system_files "${work}/system_files" > "${work}/diff.txt"; then
     head -n 20 "${work}/diff.txt"
     bad "files under system_files/ differ from what the tools/make-*.py scripts write; run them and commit"
+fi
+if ! diff -r translations "${work}/translations" > "${work}/diff.txt"; then
+    head -n 20 "${work}/diff.txt"
+    bad "files under translations/ differ from what tools/make-app-names.py writes; run it and commit"
 fi
 rm -rf "${work}"
 

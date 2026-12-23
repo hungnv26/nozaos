@@ -1,0 +1,86 @@
+# kcm_regionandlang: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is a list of package names, %2 is the error explanation"
+msgid "Failed to install language packages (%1): %2"
+msgstr "Cài đặt các gói ngôn ngữ thất bại (%1): %2"
+
+msgctxt "@info:placeholder"
+msgid "This system does not include settings for “%1”"
+msgstr "Hệ thống này không có thiết lập cho “%1”"
+
+msgctxt "@info:placeholder"
+msgid "This system does not include “%1”"
+msgstr "Hệ thống này không có “%1”"
+
+msgctxt "@info:title"
+msgid "Data and Storage Sizes"
+msgstr "Kích thước dữ liệu và lưu trữ"
+
+msgctxt "@info:usagetip"
+msgid "Learn how to help <link url='%1'>translate KDE software into your language</link>."
+msgstr "Tìm hiểu cách giúp <link url='%1'>dịch phần mềm KDE sang ngôn ngữ của bạn</link>."
+
+msgctxt "@info:usagetip"
+msgid "Try searching for a nearby region."
+msgstr "Hãy thử tìm một vùng lân cận."
+
+msgctxt "@item:intable Friendly name for the C locale"
+msgid "ISO C Standard"
+msgstr "Chuẩn ISO C"
+
+msgctxt "@title:window"
+msgid "Data and Storage Sizes"
+msgstr "Kích thước dữ liệu và lưu trữ"
+
+msgctxt "Binary dialect IEC description"
+msgid "Binary -  Kibibytes (KiB), Mebibytes (MiB), Gibibytes (GiB)"
+msgstr "Nhị phân -  Kibibyte (KiB), Mebibyte (MiB), Gibibyte (GiB)"
+
+msgctxt "Binary dialect IEC, with single in parentheses"
+msgid "International Electrotechnical Commission (IEC)"
+msgstr "Uỷ ban Kỹ thuật điện Quốc tế (IEC)"
+
+msgctxt "Binary dialect JEDEC description"
+msgid "Binary - Kilobytes (KB), Megabytes (MB), Gigabytes (GB)"
+msgstr "Nhị phân - Kilobyte (KB), Megabyte (MB), Gigabyte (GB)"
+
+msgctxt "Binary dialect JEDEC, with single in parentheses"
+msgid "Joint Electron Device Engineering Council (JEDEC)"
+msgstr "Hội đồng Kỹ thuật Thiết bị Điện tử Liên hợp (JEDEC)"
+
+msgctxt "Binary dialect Metric description"
+msgid "Decimal - Kilobytes (kB), Megabytes (MB), Gigabytes (GB)"
+msgstr "Thập phân - Kilobyte (kB), Megabyte (MB), Gigabyte (GB)"
+
+msgctxt "Binary dialect Metric, with origin in parentheses"
+msgid "Metric system (SI)"
+msgstr "Hệ mét (SI)"
+
+msgid "Putting any other languages below English will cause undesired behavior in some applications. If you would like to use your system in English, remove all other languages."
+msgstr "Đặt bất kì ngôn ngữ nào khác bên dưới tiếng Anh sẽ gây ra hành vi không mong muốn trong một số ứng dụng. Nếu bạn muốn dùng hệ thống bằng tiếng Anh, hãy bỏ tất cả các ngôn ngữ khác."
+
+msgctxt "the arg is the output of failed check-language-support call"
+msgid "check-language-support failed, output: %1 %2"
+msgstr "check-language-support thất bại, đầu ra: %1 %2"
+
+msgctxt "the prefix for IECBinaryDialect, %1 is an example for 1 KiB"
+msgid "KiB, MiB, GiB; %1"
+msgstr "KiB, MiB, GiB; %1"
+
+msgctxt "the prefix for JEDECBinaryDialect, %1 is an example for 1 KB"
+msgid "KB, MB, GB; %1"
+msgstr "KB, MB, GB; %1"
+
+msgctxt "the prefix for MetricBinaryDialect, %1 is an example for 1 kB"
+msgid "kB, MB, GB; %1"
+msgstr "kB, MB, GB; %1"

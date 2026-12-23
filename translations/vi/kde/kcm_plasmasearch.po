@@ -1,0 +1,57 @@
+# kcm_plasmasearch: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button in toolbar"
+msgid "Configure KRunner…"
+msgstr "Cấu hình KRunner…"
+
+msgctxt "@action:button in toolbar"
+msgid "Get New Plugins…"
+msgstr "Lấy phần cài cắm mới…"
+
+msgctxt "@action:button, icononly"
+msgid "Add to favorites"
+msgstr "Thêm vào ưa thích"
+
+msgctxt "@action:button, icononly"
+msgid "Remove from favorites"
+msgstr "Xoá khỏi ưa thích"
+
+msgctxt "@info"
+msgid "Failed to remove file %1:<nl/>%2"
+msgstr "Xoá tệp %1 thất bại:<nl/>%2"
+
+msgctxt "@info"
+msgid "This plugin executes the following command for starting the \"%1\" service:<nl/>%2"
+msgstr "Phần cài cắm này thực thi lệnh sau để khởi động dịch vụ \"%1\":<nl/>%2"
+
+msgctxt "@info:shell"
+msgid "Command to execute: install or uninstall"
+msgstr "Lệnh cần thực thi: install hoặc uninstall"
+
+msgctxt "@info:shell"
+msgid "Do not show a visual confirmation dialog"
+msgstr "Không hiện hộp thoại xác nhận"
+
+msgctxt "@info:shell"
+msgid "Path to archive or extracted folder"
+msgstr "Đường dẫn đến kho trữ hoặc thư mục đã giải nén"
+
+msgctxt "@info:usagetip"
+msgid "Enable or disable plugins (used in KRunner, Application Launcher, and the Overview effect). Mark plugins as favorites and arrange them in order you want to prioritize them."
+msgstr "Bật hoặc tắt các phần cài cắm (được dùng trong KRunner, Trình khởi chạy ứng dụng và hiệu ứng Tổng quan). Đánh dấu các phần cài cắm là ưa thích và sắp xếp chúng theo thứ tự ưu tiên bạn muốn."
+
+msgid "Failed to copy file %1 to %2"
+msgstr "Chép tệp %1 sang %2 thất bại"
+
+msgid "Favorite Plugins"
+msgstr "Phần cài cắm ưa thích"

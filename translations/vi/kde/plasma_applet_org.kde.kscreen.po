@@ -1,0 +1,45 @@
+# plasma_applet_org.kde.kscreen: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Configure Display Settings…"
+msgstr "Cấu hình thiết lập hiển thị…"
+
+msgid "Enable Presentation Mode"
+msgstr "Bật chế độ trình chiếu"
+
+msgid "Presentation mode is enabled"
+msgstr "Chế độ trình chiếu đang bật"
+
+msgid "Screen Layout"
+msgstr "Bố cục màn hình"
+
+msgctxt "Some Application and n others enforce presentation mode"
+msgid "%2 and %1 other application are enforcing presentation mode."
+msgid_plural "%2 and %1 other applications are enforcing presentation mode."
+msgstr[0] "%2 và %1 ứng dụng khác đang buộc dùng chế độ trình chiếu."
+
+msgctxt "Some Application enforce presentation mode"
+msgid "%1 is enforcing presentation mode."
+msgstr "%1 đang buộc dùng chế độ trình chiếu."
+
+msgctxt "Some Application enforce presentation mode: Reason provided by the app"
+msgid "%1 is enforcing presentation mode: %2"
+msgstr "%1 đang buộc dùng chế độ trình chiếu: %2"
+
+msgid "This will prevent your screen and computer from turning off automatically."
+msgstr "Việc này sẽ ngăn màn hình và máy tính của bạn tự động tắt."
+
+msgid "User enabled presentation mode"
+msgstr "Người dùng đã bật chế độ trình chiếu"
+
+msgid "You can only apply a different screen layout when there is more than one display device plugged in."
+msgstr "Bạn chỉ có thể áp dụng bố cục màn hình khác khi có nhiều hơn một thiết bị hiển thị được cắm vào."

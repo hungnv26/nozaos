@@ -97,6 +97,24 @@ type_text "curl -s 10.0.2.2:${PORT}/vm-checks.sh | bash -s installed"
 monitor "sendkey ret"
 if ! wait_for_line "${OUT}/vm/results.txt" "DONE" 900; then
     echo "The checks inside the installed system did not report back in time." >&2
+    # Whatever kept the desktop from coming up, the reason is in the system's
+    # log. Fetch it from a text console, which needs no graphics.
+    shot "installed-4-no-results"
+    monitor "sendkey ctrl-alt-f3"
+    sleep 6
+    type_text "tester"
+    monitor "sendkey ret"
+    sleep 3
+    type_text "${TEST_PASSWORD}"
+    monitor "sendkey ret"
+    sleep 6
+    type_text "journalctl -b -p 5 | tail -n 4000 | tee j.txt | wc -l"
+    monitor "sendkey ret"
+    sleep 20
+    type_text "curl -s -T j.txt 10.0.2.2:${PORT}/journal-console.txt"
+    monitor "sendkey ret"
+    wait_for_line "${OUT}/vm/journal-console.txt" "" 60 || true
+    shot "installed-5-text-console"
 fi
 sleep 3
 shot "installed-4-checks"

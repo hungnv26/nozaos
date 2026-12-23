@@ -1,0 +1,33 @@
+# kded_bolt: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 unauthorized Thunderbolt device was detected. Do you want to authorize it?"
+msgid_plural "%1 unauthorized Thunderbolt devices were detected. Do you want to authorize them?"
+msgstr[0] "Phát hiện %1 thiết bị Thunderbolt chưa được cấp phép. Bạn có muốn cấp phép cho chúng không?"
+
+msgid "Authorize Now"
+msgstr "Cấp phép ngay"
+
+msgid "Authorize Permanently"
+msgstr "Cấp phép vĩnh viễn"
+
+msgid "Failed to authorize Thunderbolt device <b>%1</b>: %2"
+msgstr "Không cấp phép được cho thiết bị Thunderbolt <b>%1</b>: %2"
+
+msgid "New Thunderbolt Device Detected"
+msgstr "Phát hiện thiết bị Thunderbolt mới"
+
+msgid "Thunderbolt Device Authorization Error"
+msgstr "Lỗi cấp phép thiết bị Thunderbolt"
+
+msgid "Unauthorized Thunderbolt device <b>%1</b> was detected. Do you want to authorize it?"
+msgstr "Phát hiện thiết bị Thunderbolt <b>%1</b> chưa được cấp phép. Bạn có muốn cấp phép cho nó không?"

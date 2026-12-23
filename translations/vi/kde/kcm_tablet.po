@@ -1,0 +1,486 @@
+# kcm_tablet: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "% of maximum pen pressure"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "% of minimum pen pressure"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "'Mode' is the mode the stylus is in, pen (absolute) or mouse (relative)"
+msgid "Mode:"
+msgstr "Chế độ:"
+
+msgctxt "0% or zero pen pressure"
+msgid "0%"
+msgstr "0%"
+
+msgctxt "100% or maximum pen pressure"
+msgid "100%"
+msgstr "100%"
+
+msgctxt "@action:button"
+msgid "Application-defined"
+msgstr "Do ứng dụng xác định"
+
+msgctxt "@action:button"
+msgid "Calibrate from Scratch"
+msgstr "Cân chỉnh từ đầu"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "@action:button"
+msgid "Left mouse button"
+msgstr "Nút chuột trái"
+
+msgctxt "@action:button"
+msgid "Middle mouse button"
+msgstr "Nút chuột giữa"
+
+msgctxt "@action:button"
+msgid "Pen Button %1"
+msgstr "Nút bút %1"
+
+msgctxt "@action:button"
+msgid "Refine Existing Calibration"
+msgstr "Tinh chỉnh cân chỉnh hiện có"
+
+msgctxt "@action:button"
+msgid "Reset Custom Calibration"
+msgstr "Đặt lại cân chỉnh tự chọn"
+
+msgctxt "@action:button"
+msgid "Reset and Try Again"
+msgstr "Đặt lại và thử lại"
+
+msgctxt "@action:button"
+msgid "Resize the screen area"
+msgstr "Đổi cỡ vùng màn hình"
+
+msgctxt "@action:button"
+msgid "Resize the tablet area"
+msgstr "Đổi cỡ vùng bảng vẽ"
+
+msgctxt "@action:button"
+msgid "Right mouse button"
+msgstr "Nút chuột phải"
+
+msgctxt "@action:button"
+msgid "Scroll wheel"
+msgstr "Bánh xe cuộn"
+
+msgctxt "@action:button Calibrate the pen display"
+msgid "Calibrate"
+msgstr "Cân chỉnh"
+
+msgctxt "@action:button Calibration in progress"
+msgid "Calibration in Progress"
+msgstr "Đang cân chỉnh"
+
+msgctxt "@action:button Pen display doesn't support calibration"
+msgid "Calibration Not Supported"
+msgstr "Không hỗ trợ cân chỉnh"
+
+msgctxt "@action:button There is no keybinding"
+msgid "None"
+msgstr "Không"
+
+msgctxt "@action:button There is no keybindings"
+msgid "None"
+msgstr "Không"
+
+msgctxt "@action:button This action is disabled"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "@action:button Two keybinds for a dial, up & down"
+msgid "%1 && %2"
+msgstr "%1 && %2"
+
+msgctxt "@action:inmenu Left mouse click"
+msgid "Left-click"
+msgstr "Bấm trái"
+
+msgctxt "@action:inmenu Middle mouse click"
+msgid "Middle-click"
+msgstr "Bấm giữa"
+
+msgctxt "@action:inmenu Right mouse click"
+msgid "Right-click"
+msgstr "Bấm phải"
+
+msgctxt "@action:inmenu Stylus button"
+msgid "Button 1"
+msgstr "Nút 1"
+
+msgctxt "@action:inmenu Stylus button"
+msgid "Button 2"
+msgstr "Nút 2"
+
+msgctxt "@action:inmenu Stylus button"
+msgid "Button 3"
+msgstr "Nút 3"
+
+msgctxt "@info"
+msgid "%1: (%2 px, %3 px)"
+msgstr "%1: (%2 px, %3 px)"
+
+msgctxt "@info"
+msgid "Act like a scroll wheel on a mouse."
+msgstr "Hoạt động như bánh xe cuộn của chuột."
+
+msgctxt "@info"
+msgid "Applied center correction (%1 px, %2 px). Retap the targets to redo the correction."
+msgstr "Đã áp dụng hiệu chỉnh tâm (%1 px, %2 px). Chạm lại vào các đích để làm lại việc hiệu chỉnh."
+
+msgctxt "@info"
+msgid ""
+"Calibration is completed and saved.\n"
+"\n"
+"Tap the center target once to fine-tune alignment. You can retap the other targets to verify the result."
+msgstr ""
+"Việc cân chỉnh đã hoàn tất và được lưu.\n"
+"\n"
+"Chạm vào đích ở giữa một lần để tinh chỉnh độ căn khớp. Bạn có thể chạm lại vào các đích khác để kiểm tra kết quả."
+
+msgctxt "@info"
+msgid ""
+"Offset Correction:\n"
+"%1"
+msgstr ""
+"Hiệu chỉnh độ lệch:\n"
+"%1"
+
+msgctxt "@info"
+msgid "Pressure above or below the threshold will be clamped, and this becomes the new effective range."
+msgstr "Áp lực trên hoặc dưới ngưỡng sẽ bị cắt, và đây trở thành khoảng hiệu dụng mới."
+
+msgctxt "@info"
+msgid "Tap the center of each target."
+msgstr "Chạm vào tâm của từng đích."
+
+msgctxt "@info"
+msgid "Tap the targets again to confirm the new calibration.<nl/><nl/><emphasis strong='true'>Will revert to default calibration in %1 second unless further action is taken.</emphasis>"
+msgid_plural "Tap the targets again to confirm the new calibration.<nl/><nl/><emphasis strong='true'>Will revert to default calibration in %1 seconds unless further action is taken.</emphasis>"
+msgstr[0] "Chạm lại vào các đích để xác nhận cân chỉnh mới.<nl/><nl/><emphasis strong='true'>Sẽ hoàn nguyên về cân chỉnh mặc định sau %1 giây nếu không có thao tác nào khác.</emphasis>"
+
+msgctxt "@info"
+msgid "Tells the device to accommodate left-handed users. Effects will vary by device, but often it reverses the pad buttonsʼ functionality so the tablet can be used upside-down."
+msgstr "Yêu cầu thiết bị thích ứng với người dùng thuận tay trái. Hiệu quả sẽ khác nhau tuỳ thiết bị, nhưng thường thì nó đảo ngược chức năng các nút của bảng vẽ để có thể dùng bảng vẽ theo chiều lộn ngược."
+
+msgctxt "@info"
+msgid "This button is disabled and will not do anything."
+msgstr "Nút này đang tắt và sẽ không làm gì cả."
+
+msgctxt "@info"
+msgid "This curve controls the relationship between the pressure on the stylus and the pressure values received by applications."
+msgstr "Đường cong này điều khiển mối quan hệ giữa áp lực lên bút và các giá trị áp lực mà ứng dụng nhận được."
+
+msgctxt "@info"
+msgid "This device is managed by a user-space driver that you installed. Use that driver to configure the tablet instead of using the settings here, unless specifically instructed otherwise."
+msgstr "Thiết bị này được quản lý bởi một trình điều khiển không gian người dùng mà bạn đã cài đặt. Hãy dùng trình điều khiển đó để cấu hình bảng vẽ thay vì dùng các thiết lập ở đây, trừ khi được hướng dẫn cụ thể là làm khác đi."
+
+msgctxt "@info"
+msgid "This tablet button is forwarded to the focused application, which can decide how to handle it."
+msgstr "Nút bảng vẽ này được chuyển tiếp đến ứng dụng đang được nhắm, ứng dụng đó có thể quyết định cách xử lý."
+
+msgctxt "@info"
+msgid "You have manually calibrated this tablet. If it's no longer working correctly, try resetting this first."
+msgstr "Bạn đã cân chỉnh bảng vẽ này thủ công. Nếu nó không còn hoạt động đúng, trước tiên hãy thử đặt lại cân chỉnh này."
+
+msgctxt "@info %1 is the 'pad button %1' or 'pen button 1/2/3' strings"
+msgid "Choose what action will be taken when pressing %1:"
+msgstr "Chọn hành động sẽ được thực hiện khi nhấn %1:"
+
+msgctxt "@info %1 is the 'pad button %1' or 'pen button 1/2/3' strings"
+msgid "Choose what action will be taken when rotating %1:"
+msgstr "Chọn hành động sẽ được thực hiện khi xoay %1:"
+
+msgctxt "@info Meant to be inserted into an existing sentence like 'configuring pad button 0'"
+msgid "pad button %1"
+msgstr "nút bảng vẽ %1"
+
+msgctxt "@info Meant to be inserted into an existing sentence like 'configuring pad button 0'"
+msgid "pad dial %1"
+msgstr "núm xoay bảng vẽ %1"
+
+msgctxt "@info Meant to be inserted into an existing sentence like 'configuring pad ring/dial 0'"
+msgid "pad ring/dial %1"
+msgstr "vòng/núm xoay bảng vẽ %1"
+
+msgctxt "@info Meant to be inserted into an existing sentence like 'configuring pen button X'"
+msgid "pen button %1"
+msgstr "nút bút %1"
+
+msgctxt "@info Name used in the diagnostic log"
+msgid "Bottom-left"
+msgstr "Dưới trái"
+
+msgctxt "@info Name used in the diagnostic log"
+msgid "Bottom-right"
+msgstr "Dưới phải"
+
+msgctxt "@info Name used in the diagnostic log"
+msgid "Center"
+msgstr "Giữa"
+
+msgctxt "@info Name used in the diagnostic log"
+msgid "Top-left"
+msgstr "Trên trái"
+
+msgctxt "@info Name used in the diagnostic log"
+msgid "Top-right"
+msgstr "Trên phải"
+
+msgctxt "@info placeholdermessage main text"
+msgid "No pad inputs found"
+msgstr "Không tìm thấy đầu vào nào của bảng vẽ"
+
+msgctxt "@info placeholdermessage text"
+msgid "No drawing tablets found"
+msgstr "Không tìm thấy bảng vẽ nào"
+
+msgctxt "@info:usagetip placeholdermessage explanation"
+msgid "Connect a drawing tablet"
+msgstr "Hãy kết nối một bảng vẽ"
+
+msgctxt "@info:usagetip placeholdermessage explanation"
+msgid "No buttons or other inputs were detected. This could mean the driver for this device is missing."
+msgstr "Không phát hiện được nút hay đầu vào nào khác. Điều này có thể có nghĩa là thiếu trình điều khiển cho thiết bị này."
+
+msgctxt "@info:whatsthis Accessible description"
+msgid "Moving the pen on the surface moves the cursor relative to where it was, like a mouse"
+msgstr "Di chuyển bút trên bề mặt sẽ di chuyển con trỏ so với vị trí trước đó của nó, giống như chuột"
+
+msgctxt "@info:whatsthis Accessible description"
+msgid "The cursor follows where you touch the pen on the surface"
+msgstr "Con trỏ đi theo vị trí bạn chạm bút lên bề mặt"
+
+msgctxt "@item:inlistbox Keep aspect ratio and fit within the screen"
+msgid "Keep Aspect Ratio and Fit"
+msgstr "Giữ tỉ lệ khung và làm vừa"
+
+msgctxt "@item:inlistbox Map to portion of the screen"
+msgid "Map to Portion"
+msgstr "Ánh xạ đến một phần"
+
+msgctxt "@item:inlistbox Stretch and fill to the screen"
+msgid "Stretch and Fill"
+msgstr "Kéo giãn và lấp đầy"
+
+msgctxt "@label for graphics tablet button config, % is number of button"
+msgid "Pad button %1:"
+msgstr "Nút bảng vẽ %1:"
+
+msgctxt "@label for graphics tablet ring config, % is number of dial"
+msgid "Pad dial %1:"
+msgstr "Núm xoay bảng vẽ %1:"
+
+msgctxt "@label for graphics tablet ring config, % is number of ring"
+msgid "Pad ring %1:"
+msgstr "Vòng xoay bảng vẽ %1:"
+
+msgctxt "@label prefix for checkbox"
+msgid "Left-handed mode:"
+msgstr "Chế độ thuận tay trái:"
+
+msgctxt "@label prefix for configuring Keybind to send when dial/ring is turned downwards"
+msgid "Counterclockwise:"
+msgstr "Ngược chiều kim đồng hồ:"
+
+msgctxt "@label prefix for configuring Keybind to send when dial/ring is turned upwards"
+msgid "Clockwise:"
+msgstr "Theo chiều kim đồng hồ:"
+
+msgctxt "@label prefix for pen pressure curve config"
+msgid "Pen Pressure:"
+msgstr "Áp lực bút:"
+
+msgctxt "@label substitute for unavailable orientation change"
+msgid "Not Applicable"
+msgstr "Không áp dụng"
+
+msgctxt "@label:listbox"
+msgid "Map to screen:"
+msgstr "Ánh xạ đến màn hình:"
+
+msgctxt "@label:listbox"
+msgid "Mapped Area:"
+msgstr "Vùng được ánh xạ:"
+
+msgctxt "@label:listbox"
+msgid "Orientation:"
+msgstr "Hướng:"
+
+msgctxt "@label:slider Speed for how often this dial/ring should emit key events"
+msgid "Speed:"
+msgstr "Tốc độ:"
+
+msgctxt "@option:check Enable left-handed mode"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "@option:check The alt modifier on the keyboard"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "@option:check The ctrl modifier on the keyboard"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgctxt "@option:check The meta modifier on the keyboard"
+msgid "Meta"
+msgstr "Meta"
+
+msgctxt "@option:check The shift modifier on the keyboard"
+msgid "Shift"
+msgstr "Shift"
+
+msgctxt "@option:radio Disable this action"
+msgid "Do nothing"
+msgstr "Không làm gì"
+
+msgctxt "@option:radio Mouse mode, or like using the tablet like a giant touchpad"
+msgid "Mouse"
+msgstr "Chuột"
+
+msgctxt "@option:radio Pen mode, where the point on the screen is always where you touch the stylus"
+msgid "Pen"
+msgstr "Bút"
+
+msgctxt "@option:radio Set this action to a keyboard type"
+msgid "Send keyboard key"
+msgstr "Gửi phím bàn phím"
+
+msgctxt "@option:radio Set this action to a mouse type"
+msgid "Send mouse button click"
+msgstr "Gửi lượt bấm nút chuột"
+
+msgctxt "@option:radio Set this action to a pen button type"
+msgid "Send pen button"
+msgstr "Gửi nút bút"
+
+msgctxt "@option:radio Set this action to a scroll wheel type type"
+msgid "Act as scroll wheel"
+msgstr "Hoạt động như bánh xe cuộn"
+
+msgctxt "@option:radio Set this action to a up/down keyboard type"
+msgid "Send keyboard keys"
+msgstr "Gửi các phím bàn phím"
+
+msgctxt "@option:radio Set this action to an application-defined type"
+msgid "Defer to application"
+msgstr "Nhường cho ứng dụng"
+
+msgctxt "@title"
+msgid "Pen Calibration"
+msgstr "Cân chỉnh bút"
+
+msgctxt "@title"
+msgid "Tablet Tester"
+msgstr "Trình thử bảng vẽ"
+
+msgctxt "@title Select the action for the tablet button"
+msgid "Select Button Action"
+msgstr "Chọn hành động của nút"
+
+msgctxt "@title Select the action for the tablet dial"
+msgid "Select Dial/Ring Action"
+msgstr "Chọn hành động của núm/vòng xoay"
+
+msgctxt "@title:tab"
+msgid "Display"
+msgstr "Màn hình"
+
+msgctxt "@title:tab"
+msgid "Pad"
+msgstr "Bảng vẽ"
+
+msgctxt "@title:tab"
+msgid "Pen"
+msgstr "Bút"
+
+msgctxt "A tablet pad's button has been pressed B=[the button number]"
+msgid "Pad button press B=%1"
+msgstr "Nhấn nút bảng vẽ B=%1"
+
+msgctxt "A tablet pad's button has been released B=[the button number]"
+msgid "Pad button release B=%1"
+msgstr "Thả nút bảng vẽ B=%1"
+
+msgctxt "A tablet pad's dial has moved, V120 here refers to 'Value 120' which is a technical term that should be kept as is"
+msgid "Pad dial moved V120=%1"
+msgstr "Núm xoay bảng vẽ đã xoay V120=%1"
+
+msgctxt "A tablet stylus has 'released' or was lifted from the surface X=[x position] Y=[y position]"
+msgid "Stylus release X=%1 Y=%2"
+msgstr "Nhấc bút X=%1 Y=%2"
+
+msgctxt "A tablet stylus has moved over the surface X=[x position] Y=[y position] P=[pressure] TX=[tilt x] TY=[tilt y]"
+msgid "Stylus move X=%1 Y=%2 P=%3% TX=%4 TY=%5"
+msgstr "Di chuyển bút X=%1 Y=%2 P=%3% TX=%4 TY=%5"
+
+msgctxt "A tablet stylus was pressed onto the surface X=[x position] Y=[y position]"
+msgid "Stylus press X=%1 Y=%2"
+msgstr "Nhấn bút X=%1 Y=%2"
+
+msgid "All Screens"
+msgstr "Tất cả màn hình"
+
+msgctxt "Clear the tablet tester event log"
+msgid "Clear"
+msgstr "Làm trống"
+
+msgid "Default"
+msgstr "Mặc định"
+
+msgid "Follow the Current Screen"
+msgstr "Theo màn hình hiện tại"
+
+msgctxt "Pen pressure range"
+msgid "Pressure Range:"
+msgstr "Khoảng áp lực:"
+
+msgctxt "Stylus pen button"
+msgid "Pen button %1:"
+msgstr "Nút bút %1:"
+
+msgid "Sync with mouse cursor"
+msgstr "Đồng bộ với con trỏ chuột"
+
+msgctxt "Tests tablet functionality like the pen"
+msgid "Test Tablet…"
+msgstr "Thử bảng vẽ…"
+
+msgctxt "The tablet tester legend which is shown on start-up"
+msgid ""
+"## Legend:\n"
+"# X, Y - event coordinate\n"
+"# P - pressure\n"
+"# TX,TY - tilt\n"
+msgstr ""
+"## Chú giải:\n"
+"# X, Y - toạ độ sự kiện\n"
+"# P - áp lực\n"
+"# TX,TY - độ nghiêng\n"
+
+msgctxt "tablet area position - size"
+msgid "%1%,%2% - %3%×%4%"
+msgstr "%1%,%2% - %3%×%4%"

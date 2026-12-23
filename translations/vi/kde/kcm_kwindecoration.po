@@ -1,0 +1,81 @@
+# kcm_kwindecoration: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is the name of a border size"
+msgid "Theme default (%1)"
+msgstr "Mặc định của chủ đề (%1)"
+
+msgctxt "@action:button as in, \"Get New Window Decorations\""
+msgid "Get New…"
+msgstr "Lấy mới…"
+
+msgctxt "@info:tooltip"
+msgid "To enable this option, add the \"Hide from Screenshots and Screen Recordings\" button to the titlebar first"
+msgstr "Để bật lựa chọn này, trước tiên hãy thêm nút \"Ẩn khỏi ảnh chụp và bản ghi màn hình\" vào thanh tiêu đề"
+
+msgctxt "@info:tooltip"
+msgid "When unchecked the button only appears if the window is hidden from screenshots and screen recordings"
+msgstr "Khi không được chọn, nút chỉ xuất hiện nếu cửa sổ đang bị ẩn khỏi ảnh chụp và bản ghi màn hình"
+
+msgctxt "@option:check"
+msgid "Always show \"Hide from Screenshots and Screen Recordings\" button"
+msgstr "Luôn hiện nút \"Ẩn khỏi ảnh chụp và bản ghi màn hình\""
+
+msgid "Edit %1 Theme…"
+msgstr "Sửa chủ đề %1…"
+
+msgid "Hide from screenshots and screen recordings"
+msgstr "Ẩn khỏi ảnh chụp và bản ghi màn hình"
+
+msgid "Huge window borders"
+msgstr "Viền cửa sổ khổng lồ"
+
+msgid "Large window borders"
+msgstr "Viền cửa sổ lớn"
+
+msgid "No side window borders"
+msgstr "Không có viền cửa sổ hai bên"
+
+msgid "No window borders"
+msgstr "Không có viền cửa sổ"
+
+msgid "Normal window borders"
+msgstr "Viền cửa sổ thường"
+
+msgid "Oversized window borders"
+msgstr "Viền cửa sổ quá khổ"
+
+msgid "Spacer"
+msgstr "Khoảng đệm"
+
+msgid "Successfully applied the pointer theme %1 to your current Plasma session"
+msgstr "Đã áp dụng thành công chủ đề con trỏ %1 cho phiên Plasma hiện tại của bạn"
+
+msgid "Tiny window borders"
+msgstr "Viền cửa sổ tí hon"
+
+msgid "Very huge window borders"
+msgstr "Viền cửa sổ rất khổng lồ"
+
+msgid "Very large window borders"
+msgstr "Viền cửa sổ rất lớn"
+
+msgid "Window menu"
+msgstr "Trình đơn cửa sổ"
+
+msgctxt "checkbox label"
+msgid "Close windows by double clicking the window menu button"
+msgstr "Đóng cửa sổ bằng cách bấm đúp vào nút trình đơn cửa sổ"
+
+msgctxt "popup tip"
+msgid "Click and hold on the window menu button to show the menu."
+msgstr "Bấm và giữ nút trình đơn cửa sổ để hiện trình đơn."

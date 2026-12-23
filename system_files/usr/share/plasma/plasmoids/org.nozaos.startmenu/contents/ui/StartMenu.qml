@@ -38,7 +38,11 @@ FocusScope {
     // Where the pointer was last seen; see pointerMoved().
     property point lastPointer
     property bool pointerSeen: false
-    readonly property bool searching: searchField.text.length > 0
+    // What is in the search field, with the word still being put together by
+    // an input method (Vietnamese Telex, for one): "text" alone lags a word
+    // behind for someone typing that way.
+    readonly property string typed: searchField.displayText
+    readonly property bool searching: typed.length > 0
     readonly property string view: searching ? "results" : showAllApps ? "apps" : "home"
     // The list the arrow keys act on, if the visible view has one.
     readonly property ListView activeList: view === "results" ? resultsList : view === "apps" ? appsList : null
@@ -111,7 +115,7 @@ FocusScope {
     Binding {
         target: menu.launcher.runnerModel
         property: "query"
-        value: searchField.text
+        value: menu.typed
     }
 
     KCoreAddons.KUser {

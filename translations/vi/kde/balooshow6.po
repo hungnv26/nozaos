@@ -1,0 +1,69 @@
+# balooshow6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 Terms: %2"
+msgstr "%1 từ: %2"
+
+msgid "%1: Failed to parse inode number"
+msgstr "%1: không phân tích được số inode"
+
+msgid "%1: No index information found"
+msgstr "%1: không tìm thấy thông tin chỉ mục"
+
+msgid "%1: Not a valid url or document id"
+msgstr "%1: không phải URL hay mã tài liệu hợp lệ"
+
+msgid "(c) 2012, Vishesh Handa"
+msgstr "(c) 2012, Vishesh Handa"
+
+msgid "Arguments are interpreted as inode numbers (requires -d)"
+msgstr "Các đối số được hiểu là số inode (cần -d)"
+
+msgid "Baloo Show"
+msgstr "Trình hiển thị Baloo"
+
+msgid "Device id for the files"
+msgstr "Mã thiết bị của các tệp"
+
+msgid "Error: -i requires specifying a device (-d <deviceId>)"
+msgstr "Lỗi: -i cần chỉ định một thiết bị (-d <deviceId>)"
+
+msgid "File Name Terms: %1"
+msgstr "Các từ trong tên tệp: %1"
+
+msgid "Internal Info"
+msgstr "Thông tin nội bộ"
+
+msgid "Plain Text Terms: %1"
+msgstr "Các từ văn bản thuần: %1"
+
+msgctxt "Prefix string for internal errors"
+msgid "Internal Error - %1"
+msgstr "Lỗi nội bộ - %1"
+
+msgid "Print internal info"
+msgstr "In ra thông tin nội bộ"
+
+msgid "Property Terms: %1"
+msgstr "Các từ thuộc tính: %1"
+
+msgid "The Baloo data Viewer - A debugging tool"
+msgstr "Trình xem dữ liệu Baloo - một công cụ gỡ lỗi"
+
+msgid "The Baloo index could not be opened. Please run \"%1\" to see if Baloo is enabled and working."
+msgstr "Không mở được chỉ mục Baloo. Hãy chạy \"%1\" để xem Baloo có được bật và hoạt động không."
+
+msgid "The document IDs of the Baloo DB and the filesystem are different:"
+msgstr "Mã tài liệu trong cơ sở dữ liệu Baloo và trong hệ thống tệp khác nhau:"
+
+msgid "Urls, document ids or inodes of the files"
+msgstr "URL, mã tài liệu hoặc inode của các tệp"

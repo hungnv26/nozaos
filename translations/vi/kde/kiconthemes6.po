@@ -1,0 +1,23 @@
+# kiconthemes6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@item:inmenu All icons"
+msgid "All"
+msgstr "Tất cả"
+
+msgctxt "@item:inmenu Hide symbolic icons"
+msgid "No Symbolic"
+msgstr "Không gồm biểu tượng tượng trưng"
+
+msgctxt "@item:inmenu Show only symbolic icons"
+msgid "Only Symbolic"
+msgstr "Chỉ biểu tượng tượng trưng"

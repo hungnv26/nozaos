@@ -1,0 +1,33 @@
+# plasma_runner_powerdevil: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "Note this is a KRunner keyword"
+msgid "hybrid"
+msgstr "lai"
+
+msgctxt "Note this is a KRunner keyword"
+msgid "hybrid sleep"
+msgstr "ngu lai"
+
+msgctxt "Note this is a KRunner keyword; 'power' as in 'power saving mode'"
+msgid "power"
+msgstr "nguon dien"
+
+msgid "Sleep now and fall back to hibernate"
+msgstr "Ngủ ngay rồi chuyển sang ngủ đông"
+
+msgid "Sleeps now and falls back to hibernate"
+msgstr "Cho máy ngủ ngay rồi chuyển sang ngủ đông"
+
+msgctxt "Suspend to both RAM and disk"
+msgid "Hybrid sleep"
+msgstr "Ngủ lai"

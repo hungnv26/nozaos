@@ -1,0 +1,35 @@
+# plasma_engine_weather: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "Separator between forecast conditions that follow a temporal sequence (ex. \"Rain then Sunny\")"
+msgid " then "
+msgstr " rồi "
+
+msgctxt "weahter forecast"
+msgid "Showers And Thunderstorms"
+msgstr "Mưa rào và dông"
+
+msgctxt "weather condition"
+msgid "Mostly Clear"
+msgstr "Gần như trong"
+
+msgctxt "weather forecast"
+msgid "Chance Showers And Thunderstorms"
+msgstr "Có thể có mưa rào và dông"
+
+msgctxt "weather forecast"
+msgid "Showers And Thunderstorms Likely"
+msgstr "Nhiều khả năng có mưa rào và dông"
+
+msgctxt "weather forecast"
+msgid "Slight Chance Showers And Thunderstorms"
+msgstr "Ít khả năng có mưa rào và dông"

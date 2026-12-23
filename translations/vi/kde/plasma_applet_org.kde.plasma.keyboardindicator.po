@@ -1,0 +1,41 @@
+# plasma_applet_org.kde.plasma.keyboardindicator: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Alt Gr is latched"
+msgstr "Alt Gr đang được chốt"
+
+msgid "Alt Gr is locked"
+msgstr "Alt Gr đang bị khoá"
+
+msgid "Alt is latched"
+msgstr "Alt đang được chốt"
+
+msgid "Alt is locked"
+msgstr "Alt đang bị khoá"
+
+msgid "Control is latched"
+msgstr "Control đang được chốt"
+
+msgid "Control is locked"
+msgstr "Control đang bị khoá"
+
+msgid "Meta is latched"
+msgstr "Meta đang được chốt"
+
+msgid "Meta is locked"
+msgstr "Meta đang bị khoá"
+
+msgid "Shift is latched"
+msgstr "Shift đang được chốt"
+
+msgid "Shift is locked"
+msgstr "Shift đang bị khoá"

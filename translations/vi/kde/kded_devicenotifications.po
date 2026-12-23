@@ -1,0 +1,45 @@
+# kded_devicenotifications: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 has been connected."
+msgstr "%1 đã được kết nối."
+
+msgid "%1 has been disconnected."
+msgstr "%1 đã bị ngắt kết nối."
+
+msgctxt "@title:notifications"
+msgid "Display Detected"
+msgstr "Phát hiện màn hình"
+
+msgctxt "@title:notifications"
+msgid "Display Removed"
+msgstr "Màn hình đã bị tháo"
+
+msgctxt "@title:notifications"
+msgid "USB Device Detected"
+msgstr "Phát hiện thiết bị USB"
+
+msgctxt "@title:notifications"
+msgid "USB Device Removed"
+msgstr "Thiết bị USB đã bị tháo"
+
+msgid "A USB device has been connected."
+msgstr "Một thiết bị USB đã được kết nối."
+
+msgid "A USB device has been disconnected."
+msgstr "Một thiết bị USB đã bị ngắt kết nối."
+
+msgid "A display has been connected."
+msgstr "Một màn hình đã được kết nối."
+
+msgid "A display has been disconnected."
+msgstr "Một màn hình đã bị ngắt kết nối."

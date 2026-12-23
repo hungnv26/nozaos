@@ -1,0 +1,29 @@
+# plasma_runner_colors: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "CMYK: %1%, %2%, %3%, %4%"
+msgstr "CMYK: %1%, %2%, %3%, %4%"
+
+msgid "Displays the value of :q: as a color when :q: is a hexadecimal color (e.g. #FF00FF) or an SVG named color."
+msgstr "Hiển thị giá trị của :q: dưới dạng màu khi :q: là một màu thập lục phân (vd. #FF00FF) hoặc một màu có tên của SVG."
+
+msgid "Displays the value of :q: as a color when :q: is an RGB color triplet (e.g. 255,255,255)."
+msgstr "Hiển thị giá trị của :q: dưới dạng màu khi :q: là một bộ ba màu RGB (vd. 255,255,255)."
+
+msgid "Displays the value of :q: as a color with alpha channel when :q: is an RGBA color quadruplet (e.g. 255,255,255,255)."
+msgstr "Hiển thị giá trị của :q: dưới dạng màu có kênh alpha khi :q: là một bộ bốn màu RGBA (vd. 255,255,255,255)."
+
+msgid "RGB: %1, %2, %3"
+msgstr "RGB: %1, %2, %3"
+
+msgid "RGBA: %1, %2, %3, %4"
+msgstr "RGBA: %1, %2, %3, %4"

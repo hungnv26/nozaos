@@ -1,0 +1,66 @@
+# kcm_kwallet: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@title:group"
+msgid "Automatic Wallet Selection"
+msgstr "Tự động chọn ví"
+
+msgctxt "@title:group"
+msgid "Close Behavior"
+msgstr "Hành vi đóng"
+
+msgctxt "@title:group"
+msgid "Secret Service"
+msgstr "Secret Service"
+
+msgctxt "@title:group"
+msgid "Wallet Manager"
+msgstr "Trình quản lý ví"
+
+msgid "Choose a name for the new wallet:"
+msgstr "Chọn tên cho ví mới:"
+
+msgid "Close wallet when unused for:"
+msgstr "Đóng ví khi không dùng trong:"
+
+msgid "Default Wallet:"
+msgstr "Ví mặc định:"
+
+msgid "Enable the KDE wallet subsystem"
+msgstr "Bật hệ thống con ví KDE"
+
+msgid "Failed to create auth action"
+msgstr "Tạo hành động xác thực thất bại"
+
+msgid "Failed to save settings: Permission denied"
+msgstr "Lưu thiết lập thất bại: Không đủ quyền"
+
+msgid "New…"
+msgstr "Mới…"
+
+msgid "Show icon in system tray"
+msgstr "Hiện biểu tượng trong khay hệ thống"
+
+msgid "Use KWallet for Secret Service Interface"
+msgstr "Dùng KWallet cho giao diện Secret Service"
+
+msgid "Use different default wallet for local passwords"
+msgstr "Dùng ví mặc định khác cho các mật khẩu cục bộ"
+
+msgctxt "short for minute(s)"
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] "%1 phút"
+
+msgctxt "short for minute(s)"
+msgid "min"
+msgstr "phút"

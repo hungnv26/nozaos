@@ -1,0 +1,585 @@
+# kcm_access: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action button accessible only"
+msgid "Choose audio file"
+msgstr "Chọn tệp âm thanh"
+
+msgctxt "@action:button"
+msgid "Configure Notifications…"
+msgstr "Cấu hình thông báo…"
+
+msgctxt "@action:button"
+msgid "Configure Shortcuts…"
+msgstr "Cấu hình phím tắt…"
+
+msgctxt "@action:button"
+msgid "Launch Orca Screen Reader Configuration…"
+msgstr "Mở cấu hình trình đọc màn hình Orca…"
+
+msgctxt "@action:button icononly tooltip"
+msgid "Choose audio file for the system bell"
+msgstr "Chọn tệp âm thanh cho chuông hệ thống"
+
+msgctxt "@info"
+msgid "Adjusted colors:"
+msgstr "Màu sau khi chỉnh:"
+
+msgctxt "@info"
+msgid "If you have trouble with certain colors on the screen, these filters can change them into other colors."
+msgstr "Nếu bạn khó nhìn một số màu trên màn hình, các bộ lọc này có thể đổi chúng thành màu khác."
+
+msgctxt "@info Placeholder message explanation"
+msgid "Please install it, then close and reopen this window"
+msgstr "Hãy cài đặt nó, rồi đóng và mở lại cửa sổ này"
+
+msgctxt "@info Placeholder message title"
+msgid "The Orca Screen Reader is not installed"
+msgstr "Trình đọc màn hình Orca chưa được cài đặt"
+
+msgctxt "@info:tooltip"
+msgid "Automatically click when pointer remains still for a set amount of time."
+msgstr "Tự động bấm khi con trỏ đứng yên trong một khoảng thời gian đã đặt."
+
+msgctxt "@info:tooltip"
+msgid "For a key to be accepted, it has to be held until the set amount of time. Useful if you accidentally type more than one key at a time or have difficulty pressing the key you want the first time."
+msgstr "Để một phím được chấp nhận, phải giữ phím đó đủ khoảng thời gian đã đặt. Hữu ích nếu bạn hay vô tình gõ nhiều phím cùng lúc hoặc khó nhấn đúng phím mình muốn ngay lần đầu."
+
+msgctxt "@info:tooltip"
+msgid "Ignore rapid, repeated keypresses of the same key. Useful if you have hand tremors that cause you to press a key multiple times when you only intend to press once."
+msgstr "Bỏ qua những lần nhấn nhanh, lặp lại của cùng một phím. Hữu ích nếu bạn bị run tay khiến một phím bị nhấn nhiều lần khi bạn chỉ định nhấn một lần."
+
+msgctxt "@info:tooltip"
+msgid "Modifier keys like Ctrl, Shift, Alt, and the Meta/Super/Windows key act as though they “stick in place” and no longer need to be held down when typing a keyboard shortcut."
+msgstr "Các phím bổ trợ như Ctrl, Shift, Alt và phím Meta/Super/Windows hoạt động như thể chúng “dính tại chỗ”, không cần giữ nữa khi gõ một phím tắt."
+
+msgctxt "@info:tooltip"
+msgid "Pressing a modifier key twice will keep it in active state until pressed again."
+msgstr "Nhấn một phím bổ trợ hai lần sẽ giữ nó ở trạng thái hoạt động cho đến khi nhấn lại."
+
+msgctxt "@info:tooltip"
+msgid "The locking keys are Caps Lock, Num Lock, and Scroll Lock."
+msgstr "Các phím khoá là Caps Lock, Num Lock và Scroll Lock."
+
+msgctxt "@info:tooltip"
+msgid "The numpad key <shortcut>5</shortcut> functions as a mouse click, toggled by <shortcut>/</shortcut> for middle click, <shortcut>*</shortcut> for right click and <shortcut>NumLock</shortcut> for left click. The keys <shortcut>2</shortcut>, <shortcut>4</shortcut>, <shortcut>6</shortcut>, and <shortcut>8</shortcut> allow for cardinal movement (down, left, right, and up). The keys <shortcut>1</shortcut>, <shortcut>3</shortcut>, <shortcut>7</shortcut>, and <shortcut>9</shortcut> allow for diagonal movement."
+msgstr "Phím <shortcut>5</shortcut> trên bàn phím số có chức năng bấm chuột, chuyển bằng <shortcut>/</shortcut> để bấm giữa, <shortcut>*</shortcut> để bấm phải và <shortcut>NumLock</shortcut> để bấm trái. Các phím <shortcut>2</shortcut>, <shortcut>4</shortcut>, <shortcut>6</shortcut> và <shortcut>8</shortcut> để di chuyển theo bốn hướng chính (xuống, trái, phải và lên). Các phím <shortcut>1</shortcut>, <shortcut>3</shortcut>, <shortcut>7</shortcut> và <shortcut>9</shortcut> để di chuyển chéo."
+
+msgctxt "@info:usagetip accessible description for button"
+msgid "Opens dialog"
+msgstr "Mở hộp thoại"
+
+msgctxt "@item:inlistbox"
+msgid "Centered"
+msgstr "Ở giữa"
+
+msgctxt "@item:inlistbox"
+msgid "Centered (Strict)"
+msgstr "Ở giữa (chặt chẽ)"
+
+msgctxt "@item:inlistbox"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "@item:inlistbox"
+msgid "Pointer pushes zoom area at screen edges"
+msgstr "Con trỏ đẩy vùng thu phóng ở các cạnh màn hình"
+
+msgctxt "@item:inlistbox"
+msgid "Pointer stays centered on-screen, even near screen edges"
+msgstr "Con trỏ luôn ở giữa màn hình, kể cả khi gần cạnh màn hình"
+
+msgctxt "@item:inlistbox"
+msgid "Pointer stays centered on-screen, except near screen edges"
+msgstr "Con trỏ luôn ở giữa màn hình, trừ khi gần cạnh màn hình"
+
+msgctxt "@item:inlistbox"
+msgid "Proportional"
+msgstr "Theo tỉ lệ"
+
+msgctxt "@item:inlistbox"
+msgid "Push"
+msgstr "Đẩy"
+
+msgctxt "@item:inlistbox"
+msgid "Zoom area doesn't follow pointer"
+msgstr "Vùng thu phóng không theo con trỏ"
+
+msgctxt "@item:inlistbox"
+msgid "Zoom area moves in sync with pointer"
+msgstr "Vùng thu phóng di chuyển đồng bộ với con trỏ"
+
+msgctxt "@label"
+msgid "Click when pointer remains still:"
+msgstr "Bấm khi con trỏ đứng yên:"
+
+msgctxt "@label"
+msgid "Intensity:"
+msgstr "Cường độ:"
+
+msgctxt "@label"
+msgid "Invert:"
+msgstr "Đảo màu:"
+
+msgctxt "@label"
+msgid "Scroll gesture modifier keys:"
+msgstr "Phím bổ trợ cho cử chỉ cuộn:"
+
+msgctxt "@label"
+msgid "Shake pointer to find it:"
+msgstr "Lắc con trỏ để tìm nó:"
+
+msgctxt "@label Hint for invert effect enable button"
+msgid "Use shortcuts to toggle inverting display and window colors"
+msgstr "Dùng phím tắt để bật/tắt đảo màu màn hình và cửa sổ"
+
+msgctxt "@label Hint for scroll gestures"
+msgid "Scroll while modifier keys are pressed to zoom"
+msgstr "Cuộn trong khi nhấn các phím bổ trợ để thu phóng"
+
+msgctxt "@label Intense color blindness correction intensity"
+msgid "Intense"
+msgstr "Mạnh"
+
+msgctxt "@label Large pointer size"
+msgid "Large"
+msgstr "Lớn"
+
+msgctxt "@label Mild color blindness correction intensity"
+msgid "Mild"
+msgstr "Nhẹ"
+
+msgctxt "@label Normal pointer size"
+msgid "Normal"
+msgstr "Thường"
+
+msgctxt "@label Pointer magnification level"
+msgid "Magnification:"
+msgstr "Độ phóng đại:"
+
+msgctxt "@label prefix for checkbox"
+msgid "Audible bell:"
+msgstr "Chuông âm thanh:"
+
+msgctxt "@label prefix for checkbox"
+msgid "Visual bell:"
+msgstr "Chuông khả thị:"
+
+msgctxt "@label, followed by 'full screen' or 'magnify region'"
+msgid "Zoom:"
+msgstr "Thu phóng:"
+
+msgctxt "@label:button Dwell clicker dwell color"
+msgid "Dwell Color:"
+msgstr "Màu khi dừng:"
+
+msgctxt "@label:listbox"
+msgid "Pointer tracking:"
+msgstr "Bám theo con trỏ:"
+
+msgctxt "@label:listbox Difficulty seeing any of the following colors on the screen"
+msgid "Problematic colors:"
+msgstr "Màu khó nhìn:"
+
+msgctxt "@label:spinbox"
+msgid "Acceleration delay:"
+msgstr "Độ trễ tăng tốc:"
+
+msgctxt "@label:spinbox"
+msgid "Acceleration time:"
+msgstr "Thời gian tăng tốc:"
+
+msgctxt "@label:spinbox"
+msgid "Height:"
+msgstr "Chiều cao:"
+
+msgctxt "@label:spinbox"
+msgid "Maximum speed:"
+msgstr "Tốc độ tối đa:"
+
+msgctxt "@label:spinbox"
+msgid "Pointer acceleration:"
+msgstr "Gia tốc con trỏ:"
+
+msgctxt "@label:spinbox"
+msgid "Repeat interval:"
+msgstr "Khoảng lặp lại:"
+
+msgctxt "@label:spinbox"
+msgid "Show pixel grid at zoom level:"
+msgstr "Hiện lưới điểm ảnh ở mức thu phóng:"
+
+msgctxt "@label:spinbox"
+msgid "Width:"
+msgstr "Chiều rộng:"
+
+msgctxt "@label:spinbox"
+msgid "Zoom factor:"
+msgstr "Hệ số thu phóng:"
+
+msgctxt "@label:spinbox Bounce keys delay"
+msgid "Delay:"
+msgstr "Độ trễ:"
+
+msgctxt "@label:spinbox Dwell clicker delay time"
+msgid "Delay Time:"
+msgstr "Thời gian trễ:"
+
+msgctxt "@label:spinbox Dwell clicker dwell time"
+msgid "Dwell Time:"
+msgstr "Thời gian dừng:"
+
+msgctxt "@label:spinbox Slow keys Delay"
+msgid "Delay:"
+msgstr "Độ trễ:"
+
+msgctxt "@label:spinbox Slow keys Delay"
+msgid "Motion Threshold:"
+msgstr "Ngưỡng chuyển động:"
+
+msgctxt "@label:valuesuffix %1 is bounce keys delay"
+msgid "%1 ms"
+msgid_plural "%1 ms"
+msgstr[0] "%1 ms"
+
+msgctxt "@label:valuesuffix %1 is slow keys delay"
+msgid "%1 ms"
+msgid_plural "%1 ms"
+msgstr[0] "%1 ms"
+
+msgctxt "@label:valuesuffix %1 is the delay time"
+msgid "%1 ms"
+msgid_plural "%1 ms"
+msgstr[0] "%1 ms"
+
+msgctxt "@label:valuesuffix %1 is the dwell time"
+msgid "%1 ms"
+msgid_plural "%1 ms"
+msgstr[0] "%1 ms"
+
+msgctxt "@label:valuesuffix %1 is the motion threshold"
+msgid "%1 px"
+msgid_plural "%1 px"
+msgstr[0] "%1 px"
+
+msgctxt "@label:valuesuffix %1 is visible bell duration"
+msgid "%1 ms"
+msgid_plural "%1 ms"
+msgstr[0] "%1 ms"
+
+msgctxt "@label:valuesuffix acceleration delay spinbox %1 is value"
+msgid "%1 ms"
+msgid_plural "%1 ms"
+msgstr[0] "%1 ms"
+
+msgctxt "@label:valuesuffix repeat interval spinbox %1 is value"
+msgid "%1 ms"
+msgid_plural "%1 ms"
+msgstr[0] "%1 ms"
+
+msgctxt "@label:valuesuffix short for millisecond(s)"
+msgid "ms"
+msgid_plural "ms"
+msgstr[0] "ms"
+
+msgctxt "@label:valuesuffix short for pixel(s)"
+msgid "px"
+msgid_plural "px"
+msgstr[0] "px"
+
+msgctxt "@option"
+msgid "All (grayscale mode)"
+msgstr "Tất cả (chế độ thang xám)"
+
+msgctxt "@option"
+msgid "Green & purple (Deuteranopia)"
+msgstr "Lục và tím (Deuteranopia)"
+
+msgctxt "@option"
+msgid "Red & purple (Protanopia)"
+msgstr "Đỏ và tím (Protanopia)"
+
+msgctxt "@option"
+msgid "Yellow, green & purple (Tritanopia)"
+msgstr "Vàng, lục và tím (Tritanopia)"
+
+msgctxt "@option check, Enable color blindness correction effect"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "@option check, Enable dwell clicker effect"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "@option check, Enable invert effect"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "@option check, Enable shake pointer effect"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "@option:check"
+msgid "Disable when two keys are held down"
+msgstr "Tắt khi hai phím được giữ cùng lúc"
+
+msgctxt "@option:check"
+msgid "Enable Screen Reader"
+msgstr "Bật trình đọc màn hình"
+
+msgctxt "@option:check"
+msgid "Enable text caret tracking"
+msgstr "Bật bám theo con nháy văn bản"
+
+msgctxt "@option:check"
+msgid "Lock sticky keys"
+msgstr "Khoá phím dính"
+
+msgctxt "@option:check"
+msgid "Ring system bell when locking keys are used"
+msgstr "Rung chuông hệ thống khi dùng các phím khoá"
+
+msgctxt "@option:check"
+msgid "Ring system bell when modifier keys are used"
+msgstr "Rung chuông hệ thống khi dùng các phím bổ trợ"
+
+msgctxt "@option:check"
+msgid "Sharpen screen content while zoomed in"
+msgstr "Làm sắc nét nội dung màn hình khi phóng to"
+
+msgctxt "@option:check"
+msgid "Show notification when modifier or locking keys are used"
+msgstr "Hiện thông báo khi dùng các phím bổ trợ hoặc phím khoá"
+
+msgctxt "@option:check"
+msgid "Sticky keys:"
+msgstr "Phím dính:"
+
+msgctxt "@option:check"
+msgid "Use number pad to move pointer:"
+msgstr "Dùng bàn phím số để di chuyển con trỏ:"
+
+msgctxt "@option:check Bounce keys enable"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "@option:check Enable mouse navigation"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "@option:check Enable slow keys"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "@option:check Enable sticky keys"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "@option:check Enable visual bell"
+msgid "Enable"
+msgstr "Bật"
+
+msgctxt "@option:check Feedback options:"
+msgid "Feedback:"
+msgstr "Phản hồi:"
+
+msgctxt "@option:check Use system bell when a key is accepted"
+msgid "when any key is &accepted"
+msgstr "khi có phím được chấp nhận"
+
+msgctxt "@option:check Use system bell when a key is pressed"
+msgid "when any key is &pressed"
+msgstr "khi có phím được nhấn"
+
+msgctxt "@option:check Use system bell when a key is rejected"
+msgid "when any key is &rejected"
+msgstr "khi có phím bị từ chối"
+
+msgctxt "@option:check for bounce keys"
+msgid "Ring system bell when rejected"
+msgstr "Rung chuông hệ thống khi bị từ chối"
+
+msgctxt "@option:check, disable zoom/magnify effect"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "@option:check, enable magnify effect, following 'Zoom:'"
+msgid "Magnify region"
+msgstr "Phóng đại một vùng"
+
+msgctxt "@option:check, enable zoom effect, following 'Zoom:'"
+msgid "Full screen"
+msgstr "Toàn màn hình"
+
+msgctxt "@option:radio Flash screen when a system bell is rung"
+msgid "Flash screen"
+msgstr "Nháy màn hình"
+
+msgctxt "@option:radio Invert screen colors when a system bell is rung"
+msgid "Invert screen colors"
+msgstr "Đảo màu màn hình"
+
+msgctxt "@title Category name in sidebar"
+msgid "Color Blindness Correction"
+msgstr "Hiệu chỉnh mù màu"
+
+msgctxt "@title Category name in sidebar"
+msgid "Dwell Clicker"
+msgstr "Tự bấm khi dừng chuột"
+
+msgctxt "@title Category name in sidebar"
+msgid "Keyboard Filters"
+msgstr "Bộ lọc bàn phím"
+
+msgctxt "@title Category name in sidebar"
+msgid "Modifier Keys"
+msgstr "Phím bổ trợ"
+
+msgctxt "@title Category name in sidebar"
+msgid "Mouse Navigation"
+msgstr "Điều hướng chuột"
+
+msgctxt "@title Category name in sidebar"
+msgid "Screen Reader"
+msgstr "Trình đọc màn hình"
+
+msgctxt "@title Category name in sidebar"
+msgid "System Bell"
+msgstr "Chuông hệ thống"
+
+msgctxt "@title Category name in sidebar"
+msgid "Zoom & Magnifier"
+msgstr "Thu phóng và kính lúp"
+
+msgctxt "@title Category name in sidebar, for inverting screen colors"
+msgid "Invert"
+msgstr "Đảo màu"
+
+msgctxt "@title Category name in sidebar, shake pointer to find it"
+msgid "Shake Pointer"
+msgstr "Lắc con trỏ"
+
+msgctxt "@title:group for color rectangles"
+msgid "Blues:"
+msgstr "Các màu lam:"
+
+msgctxt "@title:group for color rectangles"
+msgid "Greens:"
+msgstr "Các màu lục:"
+
+msgctxt "@title:group for color rectangles"
+msgid "Purples:"
+msgstr "Các màu tím:"
+
+msgctxt "@title:group for color rectangles"
+msgid "Reds:"
+msgstr "Các màu đỏ:"
+
+msgctxt "@title:group prefix"
+msgid "Bounce keys:"
+msgstr "Phím nảy:"
+
+msgctxt "@title:group prefix"
+msgid "Slow keys:"
+msgstr "Phím chậm:"
+
+msgctxt "@title:group prefix for checkbox group"
+msgid "Ring system bell:"
+msgstr "Rung chuông hệ thống:"
+
+msgctxt "@title:window dialog"
+msgid "Please choose an audio file"
+msgstr "Hãy chọn một tệp âm thanh"
+
+msgid "Color of the Visual Bell"
+msgstr "Màu của chuông khả thị"
+
+msgid "Delay Time"
+msgstr "Thời gian trễ"
+
+msgid "Duration of the Visual Bell"
+msgstr "Thời lượng của chuông khả thị"
+
+msgid "Dwell Color"
+msgstr "Màu khi dừng"
+
+msgid "Dwell Time"
+msgstr "Thời gian dừng"
+
+msgid "KWin"
+msgstr "KWin"
+
+msgid "Magnification"
+msgstr "Độ phóng đại"
+
+msgid "Motion Threshold"
+msgstr "Ngưỡng chuyển động"
+
+msgid "Move Down"
+msgstr "Di chuyển xuống"
+
+msgid "Move Left"
+msgstr "Di chuyển sang trái"
+
+msgid "Move Mouse to Center"
+msgstr "Chuyển chuột về giữa"
+
+msgid "Move Mouse to Focus"
+msgstr "Chuyển chuột đến chỗ được nhắm"
+
+msgid "Move Right"
+msgstr "Di chuyển sang phải"
+
+msgid "Move Up"
+msgstr "Di chuyển lên"
+
+msgctxt "Name filters in a file dialog. Do not translate `(*.ogg *.oga *.wav)`"
+msgid "ogg, oga, and wav audio files (*.ogg *.oga *.wav)"
+msgstr "Tệp âm thanh ogg, oga và wav (*.ogg *.oga *.wav)"
+
+msgid "Toggle Invert Effect"
+msgstr "Bật/tắt hiệu ứng đảo"
+
+msgid "Toggle Invert Effect on Window"
+msgstr "Bật/tắt hiệu ứng đảo cho cửa sổ"
+
+msgid "Whether Colorblindness Correction is enabled"
+msgstr "Có bật Hiệu chỉnh mù màu hay không"
+
+msgid "Whether Dwell Clicker is enabled"
+msgstr "Có bật Tự bấm khi dừng chuột hay không"
+
+msgid "Whether Shake Pointer is enabled"
+msgstr "Có bật Lắc con trỏ hay không"
+
+msgid "Whether the Invert effect is enabled"
+msgstr "Có bật hiệu ứng Đảo màu hay không"
+
+msgid "Whether the Magnifier effect is enabled"
+msgstr "Có bật hiệu ứng Kính lúp hay không"
+
+msgid "Whether the Zoom effect is enabled"
+msgstr "Có bật hiệu ứng Thu phóng hay không"
+
+msgctxt "short for millisecond(s)"
+msgid "ms"
+msgid_plural "ms"
+msgstr[0] "ms"
+
+msgctxt "short for pixel(s)"
+msgid "%1 px"
+msgid_plural "%1 px"
+msgstr[0] "%1 px"
+
+msgctxt "short for pixel(s)"
+msgid "px"
+msgstr "px"

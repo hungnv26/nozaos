@@ -1,0 +1,582 @@
+# kcm_powerdevilprofilesconfig: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@accessible:name:button"
+msgid "Choose run conditions for command or script"
+msgstr "Chọn điều kiện chạy cho lệnh hoặc kịch bản"
+
+msgctxt "@accessible:name:combobox"
+msgid "Action performed at critical battery level"
+msgstr "Hành động được thực hiện khi pin ở mức nguy cấp"
+
+msgctxt "@accessible:name:combobox"
+msgid "Action to perform when the laptop lid is closed"
+msgstr "Hành động cần thực hiện khi gập màn hình máy tính xách tay"
+
+msgctxt "@accessible:name:combobox"
+msgid "Action to perform when the power button is pressed"
+msgstr "Hành động cần thực hiện khi nút nguồn được nhấn"
+
+msgctxt "@accessible:name:combobox"
+msgid "Action to perform when the system is idle"
+msgstr "Hành động cần thực hiện khi hệ thống rỗi"
+
+msgctxt "@accessible:name:combobox"
+msgid "When sleeping, enter this power-save mode"
+msgstr "Khi ngủ, vào chế độ tiết kiệm điện này"
+
+msgctxt "@accessible:name:combobox Power Save, Balanced or Performance profile - same options as in the Battery applet"
+msgid "Switch to power profile"
+msgstr "Chuyển sang hồ sơ nguồn điện"
+
+msgctxt "@accessible:name:spinbox"
+msgid "Critical battery level"
+msgstr "Mức pin nguy cấp"
+
+msgctxt "@accessible:name:spinbox"
+msgid "Duration of inactivity before the command or script runs"
+msgstr "Khoảng thời gian không hoạt động trước khi lệnh hoặc kịch bản chạy"
+
+msgctxt "@accessible:name:spinbox"
+msgid "Low battery level"
+msgstr "Mức pin yếu"
+
+msgctxt "@accessible:name:spinbox"
+msgid "Low battery level for peripheral devices"
+msgstr "Mức pin yếu cho các thiết bị ngoại vi"
+
+msgctxt "@accessible:name:textfield"
+msgid "Command or script when inactive"
+msgstr "Lệnh hoặc kịch bản khi không hoạt động"
+
+msgctxt "@action:button"
+msgid "Configure Advanced &Settings…"
+msgstr "Cấu hình thiết lập nâng cao…"
+
+msgctxt "@action:button opens file picker"
+msgid "Choose script file"
+msgstr "Chọn tệp kịch bản"
+
+msgctxt "@action:button opens file picker"
+msgid "Choose…"
+msgstr "Chọn…"
+
+msgctxt "@info"
+msgid "Regularly charging the battery close to 100%, or fully discharging it, may accelerate deterioration of battery health. By limiting the maximum battery charge, you can help extend the battery lifespan."
+msgstr "Thường xuyên sạc pin đến gần 100%, hoặc dùng cạn pin hoàn toàn, có thể làm pin chai nhanh hơn. Bằng cách giới hạn mức sạc pin tối đa, bạn có thể giúp kéo dài tuổi thọ của pin."
+
+msgctxt "@info:placeholder"
+msgid "Enter command or script file"
+msgstr "Nhập lệnh hoặc tệp kịch bản"
+
+msgctxt "@info:status"
+msgid "Disabling automatic suspend will result in higher energy consumption."
+msgstr "Tắt việc tự động tạm ngưng sẽ làm tăng mức tiêu thụ năng lượng."
+
+msgctxt "@info:status"
+msgid "The action you had previously configured for reaching the critical battery level is now unsupported on your system. Please select a different one."
+msgstr "Hành động mà bạn đã cấu hình trước đây cho lúc pin xuống đến mức nguy cấp hiện không còn được hỗ trợ trên hệ thống của bạn. Hãy chọn một hành động khác."
+
+msgctxt "@info:status"
+msgid "The action you had previously configured for when the lid is closed is now unsupported on your system. Please select a different one."
+msgstr "Hành động mà bạn đã cấu hình trước đây cho lúc gập màn hình hiện không còn được hỗ trợ trên hệ thống của bạn. Hãy chọn một hành động khác."
+
+msgctxt "@info:status"
+msgid "The action you had previously configured for when the power button is pressed is now unsupported on your system. Please select a different one."
+msgstr "Hành động mà bạn đã cấu hình trước đây cho lúc nút nguồn được nhấn hiện không còn được hỗ trợ trên hệ thống của bạn. Hãy chọn một hành động khác."
+
+msgctxt "@info:status"
+msgid "The action you had previously configured to happen when inactive is now unsupported on your system. Please select a different one."
+msgstr "Hành động mà bạn đã cấu hình trước đây cho lúc không hoạt động hiện không còn được hỗ trợ trên hệ thống của bạn. Hãy chọn một hành động khác."
+
+msgctxt "@info:status"
+msgid "The screen will not be dimmed because it is configured to turn off sooner."
+msgstr "Màn hình sẽ không được làm tối vì nó được cấu hình để tắt sớm hơn."
+
+msgctxt "@info:status"
+msgid "The sleep mode you had previously configured is now unsupported on your system. Please select a different one."
+msgstr "Chế độ ngủ mà bạn đã cấu hình trước đây hiện không còn được hỗ trợ trên hệ thống của bạn. Hãy chọn một chế độ khác."
+
+msgctxt "@info:status"
+msgid "You might have to disconnect and re-connect the power source to start charging the battery again."
+msgstr "Bạn có thể phải ngắt rồi kết nối lại nguồn điện để pin bắt đầu sạc lại."
+
+msgctxt "@info:status A long duration until suspend/shutdown"
+msgid "A long duration will result in higher energy consumption."
+msgstr "Khoảng thời gian dài sẽ làm tăng mức tiêu thụ năng lượng."
+
+msgctxt "@info:whatsthis"
+msgid "The battery charge for peripheral devices will be considered low when it reaches this level."
+msgstr "Mức sạc pin của các thiết bị ngoại vi sẽ được coi là yếu khi xuống đến mức này."
+
+msgctxt "@info:whatsthis"
+msgid "The battery charge will be considered critical when it drops to this level. After a brief warning, the system will automatically suspend or shut down, according to the configured critical battery level action."
+msgstr "Mức sạc pin sẽ được coi là nguy cấp khi xuống đến mức này. Sau một cảnh báo ngắn, hệ thống sẽ tự động tạm ngưng hoặc tắt máy, tuỳ theo hành động đã cấu hình cho mức pin nguy cấp."
+
+msgctxt "@info:whatsthis"
+msgid "The battery charge will be considered low when it drops to this level. Settings for low battery will be used instead of regular battery settings."
+msgstr "Mức sạc pin sẽ được coi là yếu khi xuống đến mức này. Các thiết lập cho pin yếu sẽ được dùng thay cho các thiết lập pin thông thường."
+
+msgctxt "@label:button"
+msgid "Related pages:"
+msgstr "Trang liên quan:"
+
+msgctxt "@label:button"
+msgid "Run command or script:"
+msgstr "Chạy lệnh hoặc kịch bản:"
+
+msgctxt "@label:checkbox"
+msgid "&Battery protection:"
+msgstr "Bảo vệ pin:"
+
+msgctxt "@label:checkbox"
+msgid "&Media playback:"
+msgstr "Phát phương tiện:"
+
+msgctxt "@label:combobox After X minutes"
+msgid "&Turn off screen:"
+msgstr "Tắt màn hình:"
+
+msgctxt "@label:combobox Dim screen after X minutes"
+msgid "Di&m automatically:"
+msgstr "Tự động làm tối:"
+
+msgctxt "@label:combobox Power Save, Balanced or Performance profile - same options as in the Battery applet"
+msgid "Switch to po&wer profile:"
+msgstr "Chuyển sang hồ sơ nguồn điện:"
+
+msgctxt "@label:combobox Power action such as sleep/hibernate that will be executed when the critical battery level is reached"
+msgid "A&t critical level:"
+msgstr "Ở mức nguy cấp:"
+
+msgctxt "@label:combobox Sleep mode selection - suspend to memory, disk or both"
+msgid "When sleeping, enter:"
+msgstr "Khi ngủ, vào chế độ:"
+
+msgctxt "@label:combobox Suspend action such as sleep/hibernate to perform when the power button is pressed"
+msgid "When &power button pressed:"
+msgstr "Khi nhấn nút nguồn:"
+
+msgctxt "@label:combobox Suspend action such as sleep/hibernate to perform when the power button is pressed"
+msgid "When laptop &lid closed:"
+msgstr "Khi gập màn hình máy tính xách tay:"
+
+msgctxt "@label:combobox Suspend action such as sleep/hibernate to perform when the system is idle"
+msgid "When &inactive:"
+msgstr "Khi không hoạt động:"
+
+msgctxt "@label:slider Brightness level"
+msgid "Change key&board brightness:"
+msgstr "Đổi độ sáng bàn phím:"
+
+msgctxt "@label:slider Brightness level"
+msgid "Change scr&een brightness:"
+msgstr "Đổi độ sáng màn hình:"
+
+msgctxt "@label:spinbox After X minutes"
+msgid "Run command or script after:"
+msgstr "Chạy lệnh hoặc kịch bản sau:"
+
+msgctxt "@label:spinbox After X minutes"
+msgid "Turn off screen after:"
+msgstr "Tắt màn hình sau:"
+
+msgctxt "@label:spinbox After X minutes"
+msgid "When locked, turn off screen after:"
+msgstr "Khi đã khoá, tắt màn hình sau:"
+
+msgctxt "@label:spinbox Battery will start charging again when this charge percentage is reached, after having hit the stop-charging threshold earlier"
+msgid "Start charging once &below:"
+msgstr "Bắt đầu sạc khi xuống dưới:"
+
+msgctxt "@label:spinbox Battery will stop charging when this charge percentage is reached"
+msgid "&Stop charging at:"
+msgstr "Dừng sạc ở:"
+
+msgctxt "@label:spinbox Critical battery level percentage for the main power supply battery"
+msgid "Cr&itical level:"
+msgstr "Mức nguy cấp:"
+
+msgctxt "@label:spinbox Dim screen after X minutes"
+msgid "Di&m automatically after:"
+msgstr "Tự động làm tối sau:"
+
+msgctxt "@label:spinbox Low battery level percentage for peripheral devices"
+msgid "Low level for peripheral d&evices:"
+msgstr "Mức yếu cho thiết bị ngoại vi:"
+
+msgctxt "@label:spinbox Low battery level percentage for the main power supply battery"
+msgid "&Low level:"
+msgstr "Mức yếu:"
+
+msgctxt "@label:textbox accessible"
+msgid "Enter command or choose script file"
+msgstr "Nhập lệnh hoặc chọn tệp kịch bản"
+
+msgctxt "@label:textfield Command or script to run"
+msgid "When i&nactive:"
+msgstr "Khi không hoạt động:"
+
+msgctxt "@label:textfield Command or script to run for power state (On AC Power, On Battery, ...)"
+msgid "When e&ntering \"%1\" state:"
+msgstr "Khi vào trạng thái \"%1\":"
+
+msgctxt "@label:textfield Command or script to run for power state (On AC Power, On Battery, ...)"
+msgid "When e&xiting \"%1\" state:"
+msgstr "Khi ra khỏi trạng thái \"%1\":"
+
+msgctxt "@label:textfield for power state (On AC Power, On Battery, ...)"
+msgid "Command or script when entering \"%1\" state"
+msgstr "Lệnh hoặc kịch bản khi vào trạng thái \"%1\""
+
+msgctxt "@label:textfield for power state (On AC Power, On Battery, ...)"
+msgid "Command or script when exiting \"%1\" state"
+msgstr "Lệnh hoặc kịch bản khi ra khỏi trạng thái \"%1\""
+
+msgctxt "@option:combobox"
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 phút"
+
+msgctxt "@option:combobox"
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 giây"
+
+msgctxt "@option:combobox"
+msgid "After %1 minute"
+msgid_plural "After %1 minutes"
+msgstr[0] "Sau %1 phút"
+
+msgctxt "@option:combobox"
+msgid "After %1 second"
+msgid_plural "After %1 seconds"
+msgstr[0] "Sau %1 giây"
+
+msgctxt "@option:combobox"
+msgid "Run after %1 minute"
+msgid_plural "Run after %1 minutes"
+msgstr[0] "Chạy sau %1 phút"
+
+msgctxt "@option:combobox"
+msgid "Run after %1 second"
+msgid_plural "Run after %1 seconds"
+msgstr[0] "Chạy sau %1 giây"
+
+msgctxt "@option:combobox Choose a custom value outside the list of preset values"
+msgid "Custom…"
+msgstr "Tự chọn…"
+
+msgctxt "@option:combobox Choose a custom value outside the list of preset values (caution: watch for string length)"
+msgid "Custom…"
+msgstr "Tự chọn…"
+
+msgctxt "@option:combobox Dim screen automatically"
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgctxt "@option:combobox Power profile"
+msgid "Balanced"
+msgstr "Cân bằng"
+
+msgctxt "@option:combobox Power profile"
+msgid "Performance"
+msgstr "Hiệu năng"
+
+msgctxt "@option:combobox Power profile"
+msgid "Power Save"
+msgstr "Tiết kiệm điện"
+
+msgctxt "@option:combobox Turn off screen (caution: watch for string length)"
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 phút"
+
+msgctxt "@option:combobox Turn off screen (caution: watch for string length)"
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 giây"
+
+msgctxt "@option:combobox Turn off screen (caution: watch for string length)"
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgctxt "@option:combobox Turn off screen (caution: watch for string length)"
+msgid "When locked: %1 minute"
+msgid_plural "When locked: %1 minutes"
+msgstr[0] "Khi đã khoá: %1 phút"
+
+msgctxt "@option:combobox Turn off screen (caution: watch for string length)"
+msgid "When locked: %1 second"
+msgid_plural "When locked: %1 seconds"
+msgstr[0] "Khi đã khoá: %1 giây"
+
+msgctxt "@option:combobox Turn off screen (caution: watch for string length)"
+msgid "When locked: Immediately"
+msgstr "Khi đã khoá: Ngay lập tức"
+
+msgctxt "@option:combobox Turn off screen after X minutes regardless of lock screen (caution: watch for string length)"
+msgid "When locked and unlocked"
+msgstr "Khi đã khoá và chưa khoá"
+
+msgctxt "@text:action:menu Command or script to run"
+msgid "When inactive"
+msgstr "Khi không hoạt động"
+
+msgctxt "@text:action:menu Command or script to run for power state (On AC Power, On Battery, ...)"
+msgid "When entering \"%1\" state"
+msgstr "Khi vào trạng thái \"%1\""
+
+msgctxt "@text:action:menu Command or script to run for power state (On AC Power, On Battery, ...)"
+msgid "When exiting \"%1\" state"
+msgstr "Khi ra khỏi trạng thái \"%1\""
+
+msgctxt "@text:button Determine what will trigger a command or script to run in this power state"
+msgid "Choose run conditions"
+msgstr "Chọn điều kiện chạy"
+
+msgctxt "@text:button Name of KCM"
+msgid "Activities"
+msgstr "Hoạt động"
+
+msgctxt "@text:button Name of KCM"
+msgid "Desktop Session"
+msgstr "Phiên bàn làm việc"
+
+msgctxt "@text:button Name of KCM"
+msgid "Screen Locking"
+msgstr "Khoá màn hình"
+
+msgctxt "@text:button Name of KCM, plus Power Management notification category"
+msgid "Notifications: Power Management"
+msgstr "Thông báo: Quản lý nguồn điện"
+
+msgctxt "@text:button Name of KCM, plus Power Management shortcut category"
+msgid "Shortcuts: Power Management"
+msgstr "Phím tắt: Quản lý nguồn điện"
+
+msgctxt "@text:checkbox"
+msgid "Limit the maximum battery charge"
+msgstr "Giới hạn mức sạc pin tối đa"
+
+msgctxt "@text:checkbox"
+msgid "Pause media players when suspending"
+msgstr "Tạm dừng các trình phát phương tiện khi tạm ngưng"
+
+msgctxt "@text:checkbox Trigger laptop lid action even when an external monitor is connected"
+msgid "Even when an external monitor is connected"
+msgstr "Ngay cả khi có màn hình ngoài được kết nối"
+
+msgctxt "@text:placeholdermessage"
+msgid "Power Management settings could not be loaded"
+msgstr "Không tải được thiết lập quản lý nguồn điện"
+
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "days"
+msgstr "ngày"
+
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "hours"
+msgstr "giờ"
+
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "milliseconds"
+msgstr "mili giây"
+
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "minutes"
+msgstr "phút"
+
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "months"
+msgstr "tháng"
+
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "seconds"
+msgstr "giây"
+
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "weeks"
+msgstr "tuần"
+
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "years"
+msgstr "năm"
+
+msgctxt "@title"
+msgid "Advanced Power Settings"
+msgstr "Thiết lập nguồn điện nâng cao"
+
+msgctxt "@title:group"
+msgid "Battery Levels"
+msgstr "Mức pin"
+
+msgctxt "@title:group"
+msgid "Charge Limit"
+msgstr "Giới hạn sạc"
+
+msgctxt "@title:group"
+msgid "Display and Brightness"
+msgstr "Hiển thị và độ sáng"
+
+msgctxt "@title:group"
+msgid "Other Settings"
+msgstr "Thiết lập khác"
+
+msgctxt "@title:group"
+msgid "Suspend Session"
+msgstr "Tạm ngưng phiên"
+
+msgctxt "@title:group Miscellaneous power management settings that didn't fit elsewhere"
+msgid "Other Settings"
+msgstr "Thiết lập khác"
+
+msgctxt "@title:window"
+msgid "Choose script file"
+msgstr "Chọn tệp kịch bản"
+
+msgctxt "@title:window"
+msgid "Custom Duration"
+msgstr "Khoảng thời gian tự chọn"
+
+msgid "Do nothing"
+msgstr "Không làm gì"
+
+msgid "Hibernate"
+msgstr "Ngủ đông"
+
+msgid "Hybrid sleep"
+msgstr "Ngủ lai"
+
+msgid "Leave unchanged"
+msgstr "Giữ nguyên"
+
+msgid "Lock screen"
+msgstr "Khoá màn hình"
+
+msgid "On AC Power"
+msgstr "Khi cắm điện"
+
+msgid "On Battery"
+msgstr "Khi dùng pin"
+
+msgid "On Low Battery"
+msgstr "Khi pin yếu"
+
+msgid "Open \"Activities\" settings page"
+msgstr "Mở trang thiết lập \"Hoạt động\""
+
+msgid "Open \"Desktop Session\" settings page"
+msgstr "Mở trang thiết lập \"Phiên bàn làm việc\""
+
+msgid "Open \"Notifications\" settings page, \"Power Management\" section"
+msgstr "Mở trang thiết lập \"Thông báo\", phần \"Quản lý nguồn điện\""
+
+msgid "Open \"Screen Locking\" settings page"
+msgstr "Mở trang thiết lập \"Khoá màn hình\""
+
+msgid "Open \"Shortcuts\" settings page, \"Power Management\" section"
+msgstr "Mở trang thiết lập \"Phím tắt\", phần \"Quản lý nguồn điện\""
+
+msgctxt "Percentage value example, used for formatting battery levels in the power management settings"
+msgid "10%"
+msgstr "10%"
+
+msgctxt "Percentage value example, used for formatting brightness levels in the power management settings"
+msgid "10%"
+msgstr "10%"
+
+msgid "Perform laptop lid action even when an external monitor is connected"
+msgstr "Thực hiện hành động gập màn hình ngay cả khi có màn hình ngoài được kết nối"
+
+msgctxt "Power down the computer"
+msgid "Shut down"
+msgstr "Tắt máy"
+
+msgid "Show logout screen"
+msgstr "Hiện màn hình đăng xuất"
+
+msgid "Standby, then hibernate"
+msgstr "Chờ, rồi ngủ đông"
+
+msgctxt "Subtitle description for 'Hybrid sleep' sleep option"
+msgid "Save session to both memory and disk"
+msgstr "Lưu phiên vào cả bộ nhớ và đĩa"
+
+msgctxt "Subtitle description for 'Standby' sleep option"
+msgid "Save session to memory"
+msgstr "Lưu phiên vào bộ nhớ"
+
+msgctxt "Subtitle description for 'Standby, then hibernate' sleep option"
+msgid "Switch to hibernation after a period of inactivity"
+msgstr "Chuyển sang ngủ đông sau một khoảng thời gian không hoạt động"
+
+msgctxt "Subtitle description for 'Standby, then hibernate' sleep option"
+msgid "Switch to hibernation when battery runs low"
+msgstr "Chuyển sang ngủ đông khi pin sắp cạn"
+
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "Ngủ"
+
+msgctxt "Suspend to RAM"
+msgid "Standby"
+msgstr "Chờ"
+
+msgid "The Power Management Service appears not to be running."
+msgstr "Dịch vụ quản lý nguồn điện có vẻ đang không chạy."
+
+msgctxt "The unit of the time input field"
+msgid "day"
+msgid_plural "days"
+msgstr[0] "ngày"
+
+msgctxt "The unit of the time input field"
+msgid "hour"
+msgid_plural "hours"
+msgstr[0] "giờ"
+
+msgctxt "The unit of the time input field"
+msgid "millisecond"
+msgid_plural "milliseconds"
+msgstr[0] "mili giây"
+
+msgctxt "The unit of the time input field"
+msgid "minute"
+msgid_plural "minutes"
+msgstr[0] "phút"
+
+msgctxt "The unit of the time input field"
+msgid "month"
+msgid_plural "months"
+msgstr[0] "tháng"
+
+msgctxt "The unit of the time input field"
+msgid "second"
+msgid_plural "seconds"
+msgstr[0] "giây"
+
+msgctxt "The unit of the time input field"
+msgid "week"
+msgid_plural "weeks"
+msgstr[0] "tuần"
+
+msgctxt "The unit of the time input field"
+msgid "year"
+msgid_plural "years"
+msgstr[0] "năm"
+
+msgid "Toggle screen on/off"
+msgstr "Bật/tắt màn hình"
+
+msgid "Turn off screen"
+msgstr "Tắt màn hình"

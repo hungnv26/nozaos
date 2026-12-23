@@ -1,0 +1,95 @@
+# kcmmouse: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Configure Extra Buttons…"
+msgstr "Cấu hình các nút bổ sung…"
+
+msgctxt "@action:button"
+msgid "Press a mouse button"
+msgstr "Nhấn một nút chuột"
+
+msgctxt "@info:tooltip from ContextualHelpButton"
+msgid "Activating this setting increases click latency by 50ms. The extra delay is needed to correctly detect simultaneous left and right button presses."
+msgstr "Bật thiết lập này làm độ trễ bấm chuột tăng thêm 50ms. Khoảng trễ thêm này cần có để nhận biết đúng việc nhấn đồng thời nút trái và nút phải."
+
+msgctxt "@info:whatsthis ContextualHelpButton tooltip"
+msgid "This will interfere with applications that use middle-button drag, such as some image editors, document viewers, or video games. It may be used on any device, but is intended primarily as a substitute for scroll wheels on devices that do not have any."
+msgstr "Việc này sẽ gây trở ngại cho các ứng dụng dùng thao tác kéo bằng nút giữa, như một số trình sửa ảnh, trình xem tài liệu hay trò chơi điện tử. Có thể dùng trên bất kì thiết bị nào, nhưng chủ yếu là để thay cho bánh xe cuộn trên các thiết bị không có bánh xe."
+
+msgctxt "@info:whatsthis ContextualHelpButton tooltip"
+msgid "This will interfere with middle-clicks in general; middle-click twice when you want the application to receive a single middle-click. This includes middle-click dragging."
+msgstr "Việc này sẽ gây trở ngại cho thao tác bấm chuột giữa nói chung; hãy bấm chuột giữa hai lần khi bạn muốn ứng dụng nhận một lần bấm chuột giữa. Điều này bao gồm cả thao tác kéo bằng nút giữa."
+
+msgctxt "@info:whatsthis ContextualHelpButton tooltip"
+msgid "When enabled, pointer travel distance increases with faster movement speed."
+msgstr "Khi bật, quãng đường con trỏ đi được sẽ tăng lên khi di chuyển nhanh hơn."
+
+msgctxt "@label:slider and @label:spinbox"
+msgid "Pointer speed:"
+msgstr "Tốc độ con trỏ:"
+
+msgctxt "@label:slider and @label:spinbox"
+msgid "Scrolling speed:"
+msgstr "Tốc độ cuộn:"
+
+msgctxt "@option:check"
+msgid "Enable pointer acceleration"
+msgstr "Bật gia tốc con trỏ"
+
+msgctxt "@option:check"
+msgid "Invert scroll direction"
+msgstr "Đảo hướng cuộn"
+
+msgctxt "@option:check"
+msgid "Scroll when moving the pointer"
+msgstr "Cuộn khi di chuyển con trỏ"
+
+msgctxt "@option:check 'both' refers to the left and right buttons'"
+msgid "Press both simultaneously to middle-click"
+msgstr "Nhấn cả hai cùng lúc để bấm chuột giữa"
+
+msgctxt "@option:check Left and right buttons"
+msgid "Swap (left-handed mode)"
+msgstr "Hoán đổi (chế độ thuận tay trái)"
+
+msgctxt "@option:check enable this mouse device"
+msgid "Enable device"
+msgstr "Bật thiết bị"
+
+msgctxt "@option:radio"
+msgid "after clicking the middle button"
+msgstr "sau khi bấm nút giữa"
+
+msgctxt "@option:radio"
+msgid "while pressing the middle button"
+msgstr "trong khi nhấn giữ nút giữa"
+
+msgctxt "@title"
+msgid "Extra Mouse Buttons"
+msgstr "Các nút chuột bổ sung"
+
+msgctxt "@title:group"
+msgid "General:"
+msgstr "Chung:"
+
+msgctxt "@title:group"
+msgid "Left and right buttons:"
+msgstr "Nút trái và nút phải:"
+
+msgctxt "@title:group"
+msgid "Scrolling:"
+msgstr "Cuộn:"
+
+msgctxt "@title:listbox select device"
+msgid "Device:"
+msgstr "Thiết bị:"

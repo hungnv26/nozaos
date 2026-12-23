@@ -1,0 +1,75 @@
+# kcm_kwintabbox: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " ms"
+msgstr " ms"
+
+msgid "Active screen"
+msgstr "Màn hình hoạt động"
+
+msgid "Delay before the window list appears"
+msgstr "Độ trễ trước khi danh sách cửa sổ xuất hiện"
+
+msgid "Delay:"
+msgstr "Độ trễ:"
+
+msgid "Enable the window list effect"
+msgstr "Bật hiệu ứng danh sách cửa sổ"
+
+msgid "Get New Task Switcher Styles…"
+msgstr "Lấy kiểu cách trình chuyển tác vụ mới…"
+
+msgid "Include \"Peek at Desktop\" entry"
+msgstr "Bao gồm mục \"Ngó qua bàn làm việc\""
+
+msgid "Launch an interactive preview for a tabbox switcher"
+msgstr "Khởi chạy bản xem thử tương tác cho một trình chuyển tabbox"
+
+msgid "Path to the Window Switcher QML main file"
+msgstr "Đường dẫn đến tệp QML chính của trình chuyển cửa sổ"
+
+msgid "Peek at Desktop"
+msgstr "Ngó qua bàn làm việc"
+
+msgid "Primary screen"
+msgstr "Màn hình chính"
+
+msgid "Select which screen the task switcher should be displayed on."
+msgstr "Chọn màn hình mà trình chuyển tác vụ sẽ được hiển thị trên đó."
+
+msgid "Show also a thumbnail for the desktop"
+msgstr "Hiện cả hình nhỏ cho bàn làm việc"
+
+msgid "Show on screen:"
+msgstr "Hiện trên màn hình:"
+
+msgctxt "The name of KDE's System Settings app in this language, if translated"
+msgid "System Settings"
+msgstr "Thiết lập hệ thống"
+
+msgctxt "The name of KDE's email client in this language, if translated"
+msgid "KMail"
+msgstr "KMail"
+
+msgctxt "The name of KDE's file manager in this language, if translated"
+msgid "Dolphin"
+msgstr "Dolphin"
+
+msgctxt "The name of KDE's web browser in this language, if translated"
+msgid "Konqueror"
+msgstr "Konqueror"
+
+msgid "The time in milliseconds to wait before showing the task switcher."
+msgstr "Thời gian chờ, tính bằng mili giây, trước khi hiện trình chuyển tác vụ."
+
+msgid "or"
+msgstr "hoặc"

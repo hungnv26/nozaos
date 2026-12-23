@@ -1,0 +1,244 @@
+# kcm_bluetooth: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1%"
+msgstr "%1%"
+
+msgid "%1% Battery"
+msgstr "Pin %1%"
+
+msgctxt "@action: button as in, 'enable Bluetooth'"
+msgid "Enabled"
+msgstr "Bật"
+
+msgctxt "@action:button %1 is the name of a Bluetooth device"
+msgid "Forget \"%1\""
+msgstr "Quên \"%1\""
+
+msgctxt "@action:button Forget the Bluetooth device"
+msgid "Forget"
+msgstr "Quên"
+
+msgctxt "@info"
+msgid "Click <interface>Pair Device…</interface> to pair some"
+msgstr "Bấm <interface>Ghép đôi thiết bị…</interface> để ghép đôi"
+
+msgctxt "@info:tooltip"
+msgid "Enable Bluetooth"
+msgstr "Bật Bluetooth"
+
+msgctxt "@label/rich"
+msgid "%1"
+msgstr "%1"
+
+msgid "Accept for trusted devices"
+msgstr "Chấp nhận với thiết bị tin cậy"
+
+msgid "Adapter:"
+msgstr "Bộ điều hợp:"
+
+msgid "Address:"
+msgstr "Địa chỉ:"
+
+msgid "Always accept"
+msgstr "Luôn chấp nhận"
+
+msgid "Ask for confirmation"
+msgstr "Hỏi xác nhận"
+
+msgid "Audio"
+msgstr "Âm thanh"
+
+msgid "Battery:"
+msgstr "Pin:"
+
+msgid "Blocked"
+msgstr "Bị chặn"
+
+msgid "Bluetooth is disabled"
+msgstr "Bluetooth đang tắt"
+
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgid "Connect"
+msgstr "Kết nối"
+
+msgid "Connect an external Bluetooth adapter"
+msgstr "Hãy kết nối một bộ điều hợp Bluetooth gắn ngoài"
+
+msgid "Device:"
+msgstr "Thiết bị:"
+
+msgctxt "DeviceName Network (Service)"
+msgid "%1 Network (%2)"
+msgstr "Mạng %1 (%2)"
+
+msgid "Disable Bluetooth"
+msgstr "Tắt Bluetooth"
+
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+msgid "Enable"
+msgstr "Bật"
+
+msgid "Enable Bluetooth"
+msgstr "Bật Bluetooth"
+
+msgid "Enabled:"
+msgstr "Bật:"
+
+msgid "File transfer"
+msgstr "Truyền tệp"
+
+msgid "Input"
+msgstr "Đầu vào"
+
+msgctxt "List separator"
+msgid ", "
+msgstr ", "
+
+msgid "Name:"
+msgstr "Tên:"
+
+msgid "Network"
+msgstr "Mạng"
+
+msgid "No Bluetooth adapters found"
+msgstr "Không tìm thấy bộ điều hợp Bluetooth nào"
+
+msgid "No devices paired"
+msgstr "Chưa ghép đôi thiết bị nào"
+
+msgid "On login:"
+msgstr "Khi đăng nhập:"
+
+msgid "Other"
+msgstr "Khác"
+
+msgid "Pair Device…"
+msgstr "Ghép đôi thiết bị…"
+
+msgid "Restore previous status"
+msgstr "Khôi phục trạng thái trước đó"
+
+msgid "Save files in:"
+msgstr "Lưu tệp vào:"
+
+msgid "Select folder"
+msgstr "Chọn thư mục"
+
+msgid "Send File"
+msgstr "Gửi tệp"
+
+msgid "Send file"
+msgstr "Gửi tệp"
+
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgid "Setup DUN Network…"
+msgstr "Thiết lập mạng DUN…"
+
+msgid "Setup NAP Network…"
+msgstr "Thiết lập mạng NAP…"
+
+msgctxt "This device is a Camera"
+msgid "Camera"
+msgstr "Máy ảnh"
+
+msgctxt "This device is a Computer"
+msgid "Computer"
+msgstr "Máy tính"
+
+msgctxt "This device is a Game controller"
+msgid "Game controller"
+msgstr "Tay cầm chơi game"
+
+msgctxt "This device is a Graphics Tablet (input device)"
+msgid "Tablet"
+msgstr "Bảng vẽ"
+
+msgctxt "This device is a Headphones"
+msgid "Headphones"
+msgstr "Tai nghe"
+
+msgctxt "This device is a Headset"
+msgid "Headset"
+msgstr "Tai nghe có micrô"
+
+msgctxt "This device is a Health device"
+msgid "Health"
+msgstr "Sức khoẻ"
+
+msgctxt "This device is a Keyboard"
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+msgctxt "This device is a Modem"
+msgid "Modem"
+msgstr "Modem"
+
+msgctxt "This device is a Mouse"
+msgid "Mouse"
+msgstr "Chuột"
+
+msgctxt "This device is a Peripheral device"
+msgid "Peripheral"
+msgstr "Thiết bị ngoại vi"
+
+msgctxt "This device is a Phone"
+msgid "Phone"
+msgstr "Điện thoại"
+
+msgctxt "This device is a Printer"
+msgid "Printer"
+msgstr "Máy in"
+
+msgctxt "This device is a Toy"
+msgid "Toy"
+msgstr "Đồ chơi"
+
+msgctxt "This device is a Wearable"
+msgid "Wearable"
+msgstr "Thiết bị đeo"
+
+msgctxt "This device is an Audio/Video device"
+msgid "Multimedia"
+msgstr "Đa phương tiện"
+
+msgctxt "This device is an Imaging device (printer, scanner, camera, display, …)"
+msgid "Imaging"
+msgstr "Thiết bị hình ảnh"
+
+msgctxt "This device is of type Network"
+msgid "Network"
+msgstr "Mạng"
+
+msgid "Trusted"
+msgstr "Tin cậy"
+
+msgid "Type:"
+msgstr "Kiểu:"
+
+msgid "Unblock the device first to be able to connect to it"
+msgstr "Hãy bỏ chặn thiết bị trước để có thể kết nối với nó"
+
+msgid "Visible:"
+msgstr "Hiển thị với thiết bị khác:"
+
+msgid "When enabled, all incoming connections from this device will be rejected."
+msgstr "Khi bật, mọi kết nối đến từ thiết bị này sẽ bị từ chối."
+
+msgid "When receiving files:"
+msgstr "Khi nhận tệp:"

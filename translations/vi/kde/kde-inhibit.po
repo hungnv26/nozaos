@@ -1,0 +1,33 @@
+# kde-inhibit: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Command with arguments to run"
+msgstr "Lệnh cần chạy, kèm các đối số"
+
+msgid "Inhibit colour correction (night mode)"
+msgstr "Chặn việc chỉnh màu (chế độ đêm)"
+
+msgid "Inhibit notifications (Do not disturb)"
+msgstr "Chặn thông báo (Không làm phiền)"
+
+msgid "Inhibit power management"
+msgstr "Chặn quản lý năng lượng"
+
+msgid "Inhibit screensaver"
+msgstr "Chặn trình bảo vệ màn hình"
+
+msgid "Inhibit various desktop functions whilst a command runs"
+msgstr "Chặn một số chức năng của màn hình làm việc trong khi một lệnh đang chạy"
+
+msgctxt "Script as in shell script"
+msgid "Running Script"
+msgstr "Đang chạy tập lệnh"

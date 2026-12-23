@@ -1,0 +1,66 @@
+# kcm_activities: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is an activity name"
+msgid "Do you want to delete activity '%1'?"
+msgstr "Bạn có muốn xoá Hoạt động '%1' không?"
+
+msgctxt "@action:button Create new Activity"
+msgid "Create New…"
+msgstr "Tạo mới…"
+
+msgctxt "@action:button as in, 'save changes'"
+msgid "Save"
+msgstr "Lưu"
+
+msgctxt "@action:button in dialog confirms deletion"
+msgid "Delete Activity"
+msgstr "Xoá Hoạt động"
+
+msgctxt "@label prefix for keyboard shortcut input button"
+msgid "Shortcut for switching:"
+msgstr "Phím tắt để chuyển đổi:"
+
+msgctxt "@label:chooser"
+msgid "Icon:"
+msgstr "Biểu tượng:"
+
+msgctxt "@label:textbox"
+msgid "Description:"
+msgstr "Mô tả:"
+
+msgctxt "@label:textbox"
+msgid "Name:"
+msgstr "Tên:"
+
+msgctxt "@option:check While on activity, allow"
+msgid "Automatically shutting down or sleeping"
+msgstr "Tự động tắt máy hoặc ngủ"
+
+msgctxt "@option:check While on activity, allow"
+msgid "Automatically turning off the screen"
+msgstr "Tự động tắt màn hình"
+
+msgctxt "@option:check While on activity, allow"
+msgid "Tracking file and app use"
+msgstr "Theo dõi việc dùng tệp và ứng dụng"
+
+msgctxt "@title:group for checkbox group"
+msgid "While on this activity, allow:"
+msgstr "Khi ở Hoạt động này, cho phép:"
+
+msgctxt "@title:window"
+msgid "Activity Settings for %1"
+msgstr "Thiết lập Hoạt động cho %1"
+
+msgid "Activity Manager"
+msgstr "Trình quản lý Hoạt động"

@@ -1,0 +1,172 @@
+# ksysguard_face_org.kde.ksysguard.processtable: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action"
+msgid "Configure Columns…"
+msgstr "Cấu hình cột…"
+
+msgctxt "@action"
+msgid "Display as List"
+msgstr "Hiển thị dạng danh sách"
+
+msgctxt "@action"
+msgid "Display as Tree"
+msgstr "Hiển thị dạng cây"
+
+msgctxt "@action"
+msgid "End Process"
+msgstr "Kết thúc tiến trình"
+
+msgctxt "@action"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgctxt "@action %1 is view type"
+msgid "Show: %1"
+msgstr "Hiện: %1"
+
+msgctxt "@action:button"
+msgid "End Process"
+msgid_plural "End Processes"
+msgstr[0] "Kết thúc tiến trình"
+
+msgctxt "@action:button"
+msgid "Forcibly End Process"
+msgid_plural "Forcibly End Processes"
+msgstr[0] "Buộc kết thúc tiến trình"
+
+msgctxt "@action:inmenu"
+msgid "Configure Columns…"
+msgstr "Cấu hình cột…"
+
+msgctxt "@action:inmenu"
+msgid "Copy Current Column"
+msgstr "Chép cột hiện tại"
+
+msgctxt "@action:inmenu"
+msgid "End Process"
+msgid_plural "End %1 Processes"
+msgstr[0] "Kết thúc %1 tiến trình"
+
+msgctxt "@action:inmenu"
+msgid "Send Signal"
+msgstr "Gửi tín hiệu"
+
+msgctxt "@action:inmenu"
+msgid "Set affinity…"
+msgstr "Đặt gắn kết CPU…"
+
+msgctxt "@action:inmenu"
+msgid "Set priority…"
+msgstr "Đặt độ ưu tiên…"
+
+msgctxt "@action:inmenu  Send Signal"
+msgid "Terminate (TERM)"
+msgstr "Chấm dứt (TERM)"
+
+msgctxt "@action:inmenu  Send Signal"
+msgid "User 2 (USR2)"
+msgstr "Người dùng 2 (USR2)"
+
+msgctxt "@action:inmenu Send Signal"
+msgid "Continue (CONT)"
+msgstr "Tiếp tục (CONT)"
+
+msgctxt "@action:inmenu Send Signal"
+msgid "Hangup (HUP)"
+msgstr "Ngắt kết nối (HUP)"
+
+msgctxt "@action:inmenu Send Signal"
+msgid "Interrupt (INT)"
+msgstr "Ngắt (INT)"
+
+msgctxt "@action:inmenu Send Signal"
+msgid "Kill (KILL)"
+msgstr "Diệt (KILL)"
+
+msgctxt "@action:inmenu Send Signal"
+msgid "Suspend (STOP)"
+msgstr "Tạm ngưng (STOP)"
+
+msgctxt "@action:inmenu Send Signal"
+msgid "User 1 (USR1)"
+msgstr "Người dùng 1 (USR1)"
+
+msgctxt "@action:inmenu hide column"
+msgid "Hide"
+msgstr "Ẩn"
+
+msgctxt "@item:inlistbox"
+msgid "All processes"
+msgstr "Tất cả tiến trình"
+
+msgctxt "@item:inlistbox"
+msgid "Own processes"
+msgstr "Tiến trình của mình"
+
+msgctxt "@item:inlistbox"
+msgid "System processes"
+msgstr "Tiến trình hệ thống"
+
+msgctxt "@item:inlistbox"
+msgid "User processes"
+msgstr "Tiến trình người dùng"
+
+msgctxt "@item:inmenu"
+msgid "All Processes"
+msgstr "Tất cả tiến trình"
+
+msgctxt "@item:inmenu"
+msgid "Own Processes"
+msgstr "Tiến trình của mình"
+
+msgctxt "@item:inmenu"
+msgid "System Processes"
+msgstr "Tiến trình hệ thống"
+
+msgctxt "@item:inmenu"
+msgid "User Processes"
+msgstr "Tiến trình người dùng"
+
+msgctxt "@item:intable %1 is process id, %2 is user name"
+msgid "Process ID %1, owned by %2"
+msgstr "Mã tiến trình %1, thuộc về %2"
+
+msgctxt "@label:listbox"
+msgid "By default show:"
+msgstr "Mặc định hiện:"
+
+msgctxt "@option:check"
+msgid "Confirm ending processes"
+msgstr "Xác nhận khi kết thúc tiến trình"
+
+msgctxt "@option:check"
+msgid "Show toolbar"
+msgstr "Hiện thanh công cụ"
+
+msgctxt "@title:window"
+msgid "End Process"
+msgid_plural "End %1 Processes"
+msgstr[0] "Kết thúc %1 tiến trình"
+
+msgctxt "@title:window"
+msgid "Forcibly End Process"
+msgid_plural "Forcibly End %1 Processes"
+msgstr[0] "Buộc kết thúc %1 tiến trình"
+
+msgid "End this process? Unsaved work may be lost."
+msgid_plural "End these %1 processes? Unsaved work may be lost."
+msgstr[0] "Kết thúc %1 tiến trình này? Công việc chưa lưu có thể bị mất."
+
+msgid "Forcibly end (SIGKILL) this process? Unsaved work may be lost."
+msgid_plural "Forcibly end (SIGKILL) these %1 processes? Unsaved work may be lost."
+msgstr[0] "Buộc kết thúc (SIGKILL) %1 tiến trình này? Công việc chưa lưu có thể bị mất."

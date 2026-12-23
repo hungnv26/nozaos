@@ -1,0 +1,54 @@
+# plasma_engine_devicenotifications: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "A device can now be safely removed"
+msgstr "Giờ đã có thể rút một thiết bị một cách an toàn"
+
+msgid "Could not eject this disc."
+msgstr "Không rút được đĩa này."
+
+msgid "Could not mount this device as it is busy."
+msgstr "Không gắn kết được thiết bị này vì nó đang bận."
+
+msgid "Could not mount this device."
+msgstr "Không gắn kết được thiết bị này."
+
+msgid "Device Status"
+msgstr "Trạng thái thiết bị"
+
+msgid "One or more files on this device are open within an application."
+msgstr "Một hoặc nhiều tệp trên thiết bị này đang được mở trong một ứng dụng."
+
+msgid "One or more files on this device are opened in application \"%2\"."
+msgid_plural "One or more files on this device are opened in following applications: %2."
+msgstr[0] "Một hoặc nhiều tệp trên thiết bị này đang được mở trong các ứng dụng sau: %2."
+
+msgctxt "Remove is less technical for unmount"
+msgid "Could not remove this device."
+msgstr "Không rút được thiết bị này."
+
+msgctxt "Remove is less technical for unmount"
+msgid "You are not authorized to remove this device."
+msgstr "Bạn không có quyền rút thiết bị này."
+
+msgid "This device can now be safely removed."
+msgstr "Giờ đã có thể rút thiết bị này một cách an toàn."
+
+msgid "You are not authorized to eject this disc."
+msgstr "Bạn không có quyền rút đĩa này."
+
+msgid "You are not authorized to mount this device."
+msgstr "Bạn không có quyền gắn kết thiết bị này."
+
+msgctxt "separator in list of apps blocking device unmount"
+msgid ", "
+msgstr ", "

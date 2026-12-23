@@ -1,0 +1,390 @@
+# kcm_pulseaudio: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action"
+msgid "Report Bug"
+msgstr "Báo cáo lỗi"
+
+msgctxt "@action apply currently editing test"
+msgid "Apply"
+msgstr "Áp dụng"
+
+msgctxt "@action reset device name to default"
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgctxt "@action retry connecting to pulseaudio"
+msgid "Retry"
+msgstr "Thử lại"
+
+msgctxt "@action save changes"
+msgid "Save"
+msgstr "Lưu"
+
+msgctxt "@info"
+msgid "Saving changes will restart audio services. Apps playing audio will experience interruptions and may need to be restarted."
+msgstr "Lưu các thay đổi sẽ khởi động lại các dịch vụ âm thanh. Các ứng dụng đang phát âm thanh sẽ bị gián đoạn và có thể cần được khởi động lại."
+
+msgctxt "@info %1 is an error string produced by an external component, and probably untranslated"
+msgid "The PulseAudio audio subsystem was unable to play a test sound, and reported the following error:<nl/><nl/>“%1”<nl/><nl/>Restart the system and try again."
+msgstr "Hệ thống con âm thanh PulseAudio không phát được âm thanh thử, và đã báo lỗi sau:<nl/><nl/>“%1”<nl/><nl/>Hãy khởi động lại hệ thống và thử lại."
+
+msgctxt "@info %1 is an error string produced by an external component, and probably untranslated"
+msgid "The PulseAudio audio subsystem was unable to record sound, and reported the following error:<nl/><nl/>“%1”<nl/><nl/>Restart the system and try again."
+msgstr "Hệ thống con âm thanh PulseAudio không ghi được âm thanh, và đã báo lỗi sau:<nl/><nl/>“%1”<nl/><nl/>Hãy khởi động lại hệ thống và thử lại."
+
+msgctxt "@info error %1 is a list of device identifiers"
+msgid "Failed to handle devices: %1."
+msgstr "Xử lý các thiết bị thất bại: %1."
+
+msgctxt "@info error %1 is a path"
+msgid "Failed to create directory: %1."
+msgstr "Tạo thư mục thất bại: %1."
+
+msgctxt "@info error %1 is a path"
+msgid "Failed to open file for writing: %1."
+msgstr "Mở tệp để ghi thất bại: %1."
+
+msgctxt "@info reconnecting to pulseaudio"
+msgid "Trying to reconnect…"
+msgstr "Đang thử kết nối lại…"
+
+msgctxt "@info:status"
+msgid "Couldn’t connect to playback stream: %1"
+msgstr "Không kết nối được đến luồng phát: %1"
+
+msgctxt "@info:status"
+msgid "Couldn’t connect to recording stream: %1."
+msgstr "Không kết nối được đến luồng ghi: %1."
+
+msgctxt "@info:status"
+msgid "Couldn’t create a playback stream."
+msgstr "Không tạo được luồng phát."
+
+msgctxt "@info:status"
+msgid "Couldn’t create a recording stream."
+msgstr "Không tạo được luồng ghi."
+
+msgctxt "@info:status"
+msgid "PulseAudio context is not ready."
+msgstr "Ngữ cảnh PulseAudio chưa sẵn sàng."
+
+msgctxt "@info:status error message"
+msgid "Changes have not been applied.<nl/>Failed to restart wireplumber.service. The command crashed."
+msgstr "Các thay đổi chưa được áp dụng.<nl/>Khởi động lại wireplumber.service thất bại. Lệnh đã bị sập."
+
+msgctxt "@info:status error message %1 is an integer exit code"
+msgid "Changes have not been applied.<nl/>Failed to restart wireplumber.service. The command terminated with code: %1."
+msgstr "Các thay đổi chưa được áp dụng.<nl/>Khởi động lại wireplumber.service thất bại. Lệnh đã kết thúc với mã: %1."
+
+msgctxt "@info:status reloading the backing data"
+msgid "Reloading"
+msgstr "Đang tải lại"
+
+msgctxt "@label"
+msgid "Connection to the Sound Service Lost"
+msgstr "Mất kết nối đến dịch vụ âm thanh"
+
+msgctxt "@label"
+msgid "Profile:"
+msgstr "Hồ sơ:"
+
+msgctxt "@label placeholder text when we don't know the default value of a device yet"
+msgid "DEFAULT"
+msgstr "MẶC ĐỊNH"
+
+msgctxt "@label/rich"
+msgid "%1"
+msgstr "%1"
+
+msgctxt "@label/rich place holder text, %1 is a device name"
+msgid "%1 (click 'Save' to apply)"
+msgstr "%1 (bấm 'Lưu' để áp dụng)"
+
+msgctxt "@title rename audio devices"
+msgid "Rename Devices"
+msgstr "Đổi tên thiết bị"
+
+msgid "Add virtual output device for simultaneous output on all local sound cards"
+msgstr "Thêm thiết bị đầu ra ảo để phát đồng thời trên tất cả các cạc âm thanh cục bộ"
+
+msgctxt "App %1 is using mic with name %2"
+msgid "%1 is using the microphone (%2)"
+msgstr "%1 đang dùng micrô (%2)"
+
+msgctxt "App is using mic"
+msgid "%1 is using the microphone"
+msgstr "%1 đang dùng micrô"
+
+msgid "Audio Volume"
+msgstr "Âm lượng"
+
+msgid "Audio volume"
+msgstr "Âm lượng"
+
+msgid "Automatically switch all running streams when a new output becomes available"
+msgstr "Tự động chuyển tất cả các luồng đang chạy khi có đầu ra mới"
+
+msgctxt "Button to start microphone playing in test mode"
+msgid "Play"
+msgstr "Phát"
+
+msgctxt "Button to start microphone recording in test mode"
+msgid "Record"
+msgstr "Ghi"
+
+msgctxt "Button to stop microphone playing in test mode"
+msgid "Stop"
+msgstr "Dừng"
+
+msgctxt "Button to stop microphone recording in test mode"
+msgid "Stop"
+msgstr "Dừng"
+
+msgid "Click on any speaker to test sound"
+msgstr "Bấm vào loa bất kì để thử âm thanh"
+
+msgid "Configure Volume Controls…"
+msgstr "Cấu hình điều khiển âm lượng…"
+
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgid "Decrease Microphone Volume"
+msgstr "Giảm âm lượng micrô"
+
+msgid "Decrease Volume"
+msgstr "Giảm âm lượng"
+
+msgid "Decrease Volume by 1%"
+msgstr "Giảm âm lượng 1%"
+
+msgid "Default output device"
+msgstr "Thiết bị đầu ra mặc định"
+
+msgctxt "Device name (Battery percent)"
+msgid "%1 (%2% Battery)"
+msgstr "%1 (pin %2%)"
+
+msgid "Device name not found"
+msgstr "Không tìm thấy tên thiết bị"
+
+msgid "Front Center"
+msgstr "Trước giữa"
+
+msgid "Front Left"
+msgstr "Trước trái"
+
+msgid "Front Right"
+msgstr "Trước phải"
+
+msgctxt "Heading for a list of device profiles (5.1 surround sound, stereo, speakers only, ...)"
+msgid "Profiles"
+msgstr "Hồ sơ"
+
+msgctxt "Heading for a list of ports of a device (for example built-in laptop speakers or a plug for headphones)"
+msgid "Ports"
+msgstr "Cổng"
+
+msgctxt "Heading for a list of possible input devices (built-in microphone, headset, ...) to choose"
+msgid "Record audio using"
+msgstr "Ghi âm thanh bằng"
+
+msgctxt "Heading for a list of possible output devices (speakers, headphones, ...) to choose"
+msgid "Play audio using"
+msgstr "Phát âm thanh bằng"
+
+msgid "Inactive Cards"
+msgstr "Cạc bất hoạt"
+
+msgid "Increase Microphone Volume"
+msgstr "Tăng âm lượng micrô"
+
+msgid "Increase Volume"
+msgstr "Tăng âm lượng"
+
+msgid "Increase Volume by 1%"
+msgstr "Tăng âm lượng 1%"
+
+msgctxt "Label above the microphone sensitivity slider in test overlay"
+msgid "Sensitivity"
+msgstr "Độ nhạy"
+
+msgctxt "Label above the microphone volume meter in test overlay"
+msgid "Volume level"
+msgstr "Mức âm lượng"
+
+msgctxt "Label showing current microphone input level percentage in test mode"
+msgid "%1 %"
+msgstr "%1 %"
+
+msgctxt "List of apps is using mic"
+msgid "%1 are using the microphone"
+msgstr "%1 đang dùng micrô"
+
+msgid "Microphone"
+msgstr "Micrô"
+
+msgid "Microphone Muted"
+msgstr "Micrô đã tắt tiếng"
+
+msgctxt "Microphone name: is currently muted (osd, keep short)"
+msgid "%1: Muted"
+msgstr "%1: Đã tắt tiếng"
+
+msgid "Microphone sensitivity"
+msgstr "Độ nhạy micrô"
+
+msgctxt "Microphone unmuted only while holding the key"
+msgid "Push to talk"
+msgstr "Bấm để nói"
+
+msgid "Mono"
+msgstr "Mono"
+
+msgid "Mute"
+msgstr "Tắt tiếng"
+
+msgid "Mute Microphone"
+msgstr "Tắt tiếng micrô"
+
+msgctxt "Mute audio stream"
+msgid "Mute %1"
+msgstr "Tắt tiếng %1"
+
+msgid "Mute state"
+msgstr "Trạng thái tắt tiếng"
+
+msgid "No output device"
+msgstr "Không có thiết bị đầu ra"
+
+msgid "No such device"
+msgstr "Không có thiết bị như vậy"
+
+msgid "Notification Sounds"
+msgstr "Âm thanh thông báo"
+
+msgctxt "Perform an audio test of the device"
+msgid "Test"
+msgstr "Thử"
+
+msgctxt "Perform an audio test of the device"
+msgid "Test…"
+msgstr "Thử…"
+
+msgctxt "Placeholder is channel name"
+msgid "%1:"
+msgstr "%1:"
+
+msgid "Play all audio via this device"
+msgstr "Phát tất cả âm thanh qua thiết bị này"
+
+msgid "Play audio feedback for changes to:"
+msgstr "Phát âm thanh phản hồi khi thay đổi:"
+
+msgid "Playback Devices"
+msgstr "Thiết bị phát"
+
+msgid "Playback Streams"
+msgstr "Luồng phát"
+
+msgctxt "Port is unavailable"
+msgid "%1 (unavailable)"
+msgstr "%1 (không khả dụng)"
+
+msgctxt "Port is unplugged"
+msgid "%1 (unplugged)"
+msgstr "%1 (đã rút)"
+
+msgid "Port:"
+msgstr "Cổng:"
+
+msgctxt "Push to talk button depressed, microphone unmuted"
+msgid "Speak…"
+msgstr "Hãy nói…"
+
+msgid "Raise maximum volume"
+msgstr "Nâng âm lượng tối đa"
+
+msgid "Rear Left"
+msgstr "Sau trái"
+
+msgid "Rear Right"
+msgstr "Sau phải"
+
+msgid "Record all audio via this device"
+msgstr "Ghi tất cả âm thanh qua thiết bị này"
+
+msgid "Recording Devices"
+msgstr "Thiết bị ghi"
+
+msgid "Recording Streams"
+msgstr "Luồng ghi"
+
+msgid "Rename Devices…"
+msgstr "Đổi tên thiết bị…"
+
+msgid "Requires %1 PulseAudio module"
+msgstr "Cần mô-đun PulseAudio %1"
+
+msgid "Show Inactive Devices"
+msgstr "Hiện các thiết bị bất hoạt"
+
+msgid "Show OSD popups for changes to:"
+msgstr "Hiện ô hiện nổi khi thay đổi:"
+
+msgctxt "Show OSD when"
+msgid "Application starts using muted microphone"
+msgstr "Ứng dụng bắt đầu dùng micrô đang tắt tiếng"
+
+msgctxt "Show OSD when"
+msgid "Push to talk"
+msgstr "Bấm để nói"
+
+msgctxt "Show audio channels (e.g. to control left/right audio balance"
+msgid "Show Channels"
+msgstr "Hiện các kênh"
+
+msgid "Side Left"
+msgstr "Bên trái"
+
+msgid "Side Right"
+msgstr "Bên phải"
+
+msgid "Subwoofer"
+msgstr "Loa siêu trầm"
+
+msgctxt "Unmute audio stream"
+msgid "Unmute %1"
+msgstr "Bỏ tắt tiếng %1"
+
+msgid "Volume Controls"
+msgstr "Điều khiển âm lượng"
+
+msgid "Volume change step:"
+msgstr "Bước thay đổi âm lượng:"
+
+msgctxt "label of stream items"
+msgid "%1: %2"
+msgstr "%1: %2"
+
+msgctxt "list separator"
+msgid ", "
+msgstr ", "
+
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100%"
+
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1%"

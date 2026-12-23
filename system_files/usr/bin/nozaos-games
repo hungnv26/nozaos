@@ -6,12 +6,16 @@
 
 STEAM="com.valvesoftware.Steam"
 
+# Text in the desktop's language (translations/ in the repo); English when
+# there is no translation.
+t() { gettext -d nozaos -- "$1"; }
+
 if flatpak info "${STEAM}" > /dev/null 2>&1; then
     exec flatpak run "${STEAM}" "$@"
 fi
 
-if kdialog --title "Games" --icon applications-games \
-    --yesno "Steam, the games store and launcher, is not installed yet. It runs many Windows games on NozaOS.\n\nGames whose anti-cheat runs inside Windows itself will not work.\n\nOpen Steam's page in the Store to install it?" \
-    --yes-label "Open the Store" --no-label "Not now"; then
+if kdialog --title "$(t "Games")" --icon applications-games \
+    --yesno "$(t "Steam, the games store and launcher, is not installed yet. It runs many Windows games on NozaOS.\n\nGames whose anti-cheat runs inside Windows itself will not work.\n\nOpen Steam's page in the Store to install it?")" \
+    --yes-label "$(t "Open the Store")" --no-label "$(t "Not now")"; then
     exec xdg-open "appstream://${STEAM}"
 fi

@@ -1,0 +1,1693 @@
+# dolphin: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Window Color Scheme"
+msgstr "Bảng màu cửa sổ"
+
+msgctxt "@accessible rating"
+msgid "%1 and a half stars"
+msgid_plural "%1 and a half stars"
+msgstr[0] "%1 sao rưỡi"
+
+msgctxt "@accessible rating"
+msgid "%1 star"
+msgid_plural "%1 stars"
+msgstr[0] "%1 sao"
+
+msgctxt "@action"
+msgid "Create File…"
+msgstr "Tạo tệp…"
+
+msgctxt "@action"
+msgid "Create Folder…"
+msgstr "Tạo thư mục…"
+
+msgctxt "@action"
+msgid "Create Subfolder…"
+msgstr "Tạo thư mục con…"
+
+msgctxt "@action"
+msgid "Create missing folder"
+msgstr "Tạo thư mục bị thiếu"
+
+msgctxt "@action"
+msgid "Open as File"
+msgstr "Mở như tệp"
+
+msgctxt "@action Split view name in configuration dialogs"
+msgid "Split View"
+msgstr "Khung xem chia đôi"
+
+msgctxt "@action Split view name in configuration dialogs"
+msgid "Split View: Close Left Pane"
+msgstr "Khung xem chia đôi: đóng khung bên trái"
+
+msgctxt "@action Split view name in configuration dialogs"
+msgid "Split View: Close Right Pane"
+msgstr "Khung xem chia đôi: đóng khung bên phải"
+
+msgctxt "@action open a submenu with additional entries"
+msgid "Other"
+msgstr "Khác"
+
+msgctxt "@action:button"
+msgid "Download Services…"
+msgstr "Tải về dịch vụ…"
+
+msgctxt "@action:button"
+msgid "I Understand and Accept These Risks"
+msgstr "Tôi hiểu và chấp nhận các rủi ro này"
+
+msgctxt "@action:button"
+msgid "Install Filelight…"
+msgstr "Cài đặt Filelight…"
+
+msgctxt "@action:button"
+msgid "Install KFind…"
+msgstr "Cài đặt KFind…"
+
+msgctxt "@action:button"
+msgid "Open KDE Connect"
+msgstr "Mở KDE Connect"
+
+msgctxt "@action:button"
+msgid "Open with %1"
+msgstr "Mở bằng %1"
+
+msgctxt "@action:button"
+msgid "Remove Filter"
+msgstr "Bỏ bộ lọc"
+
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgctxt "@action:button"
+msgid "Shortcuts…"
+msgstr "Phím tắt…"
+
+msgctxt "@action:button %1 is software name"
+msgid "Configure %1…"
+msgstr "Cấu hình %1…"
+
+msgctxt "@action:button 1 is KFind app name"
+msgid "Open %1"
+msgstr "Mở %1"
+
+msgctxt "@action:button Choose font"
+msgid "Choose…"
+msgstr "Chọn…"
+
+msgctxt "@action:button Finish/Stop/Done acting as an admin"
+msgid "Finish"
+msgstr "Kết thúc"
+
+msgctxt "@action:button Required tags for search results: None"
+msgid "None"
+msgstr "Không"
+
+msgctxt "@action:button for changing search options"
+msgid "Filter"
+msgstr "Lọc"
+
+msgctxt "@action:button shown after acting as admin ended"
+msgid "Act as Administrator Again"
+msgstr "Dùng lại quyền quản trị viên"
+
+msgctxt "@action:inmenu"
+msgid "Act as Administrator"
+msgstr "Dùng quyền quản trị viên"
+
+msgctxt "@action:inmenu"
+msgid "Close Tabs to the Left"
+msgstr "Đóng các thẻ bên trái"
+
+msgctxt "@action:inmenu"
+msgid "Close Tabs to the Right"
+msgstr "Đóng các thẻ bên phải"
+
+msgctxt "@action:inmenu"
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgctxt "@action:inmenu"
+msgid "Copy to Other View"
+msgstr "Chép sang khung xem kia"
+
+msgctxt "@action:inmenu"
+msgid "Copy to Other View…"
+msgstr "Chép sang khung xem kia…"
+
+msgctxt "@action:inmenu"
+msgid "Focus Other View"
+msgstr "Nhắm vào khung xem kia"
+
+msgctxt "@action:inmenu"
+msgid "Follow Directory Switch"
+msgstr "Theo việc đổi thư mục"
+
+msgctxt "@action:inmenu"
+msgid "Go to Last Tab"
+msgstr "Đi đến thẻ cuối"
+
+msgctxt "@action:inmenu"
+msgid "Go to Next Tab"
+msgstr "Đi đến thẻ sau"
+
+msgctxt "@action:inmenu"
+msgid "Go to Previous Tab"
+msgstr "Đi đến thẻ trước"
+
+msgctxt "@action:inmenu"
+msgid "Go to Tab %1"
+msgstr "Đi đến thẻ %1"
+
+msgctxt "@action:inmenu"
+msgid "Hide"
+msgstr "Ẩn"
+
+msgctxt "@action:inmenu"
+msgid "Last Tab"
+msgstr "Thẻ cuối"
+
+msgctxt "@action:inmenu"
+msgid "Move to New Folder…"
+msgstr "Chuyển vào thư mục mới…"
+
+msgctxt "@action:inmenu"
+msgid "Move to Other View"
+msgstr "Chuyển sang khung xem kia"
+
+msgctxt "@action:inmenu"
+msgid "Move to Other View…"
+msgstr "Chuyển sang khung xem kia…"
+
+msgctxt "@action:inmenu"
+msgid "Open in Split View"
+msgstr "Mở trong khung xem chia đôi"
+
+msgctxt "@action:inmenu"
+msgid "Pin Tab"
+msgstr "Ghim thẻ"
+
+msgctxt "@action:inmenu"
+msgid "Rename Tab"
+msgstr "Đổi tên thẻ"
+
+msgctxt "@action:inmenu"
+msgid "Rename…"
+msgstr "Đổi tên…"
+
+msgctxt "@action:inmenu"
+msgid "Restore to Defaults"
+msgstr "Khôi phục về mặc định"
+
+msgctxt "@action:inmenu"
+msgid "Show item on hover"
+msgstr "Hiện mục khi đảo chuột"
+
+msgctxt "@action:inmenu"
+msgid "Unhide"
+msgstr "Ngừng ẩn"
+
+msgctxt "@action:inmenu"
+msgid "Unpin Tab"
+msgstr "Bỏ ghim thẻ"
+
+msgctxt "@action:inmenu"
+msgid "Zoom"
+msgstr "Thu phóng"
+
+msgctxt "@action:inmenu Edit"
+msgid "&Edit File Type…"
+msgstr "Sửa kiểu tệp…"
+
+msgctxt "@action:inmenu Edit"
+msgid "Copy to Other View"
+msgstr "Chép sang khung xem kia"
+
+msgctxt "@action:inmenu Edit"
+msgid "Move to Other View"
+msgstr "Chuyển sang khung xem kia"
+
+msgctxt "@action:inmenu Edit"
+msgid "Select Items Matching…"
+msgstr "Chọn các mục khớp…"
+
+msgctxt "@action:inmenu Edit"
+msgid "Unselect Items Matching…"
+msgstr "Bỏ chọn các mục khớp…"
+
+msgctxt "@action:inmenu Group By"
+msgid "None"
+msgstr "Không"
+
+msgctxt "@action:inmenu Group By"
+msgid "Same as Sort"
+msgstr "Giống cách sắp xếp"
+
+msgctxt "@action:inmenu Restore the selected files that are in the trash to the place they lived at the moment they were trashed. Minimize the length of this string if possible."
+msgid "Restore to Former Location"
+msgid_plural "Restore to Former Locations"
+msgstr[0] "Khôi phục về chỗ cũ"
+
+msgctxt "@action:inmenu Shortcut, middle click to trigger menu item, keep short"
+msgid "Middle Click"
+msgstr "Bấm giữa"
+
+msgctxt "@action:inmenu Shortcut, shift + middle click to trigger menu item, keep short"
+msgid "Shift+Middle Click"
+msgstr "Shift+Bấm giữa"
+
+msgctxt "@action:inmenu Tools"
+msgid "Filter…"
+msgstr "Lọc…"
+
+msgctxt "@action:inmenu Tools"
+msgid "Find File…"
+msgstr "Tìm tệp…"
+
+msgctxt "@action:inmenu Tools"
+msgid "Manage Disk Space Usage"
+msgstr "Quản lý dung lượng đĩa đã dùng"
+
+msgctxt "@action:inmenu View"
+msgid "Adjust View Display Style…"
+msgstr "Chỉnh kiểu cách hiển thị khung xem…"
+
+msgctxt "@action:inmenu View"
+msgid "Defocus Places Panel"
+msgstr "Bỏ nhắm khỏi bảng \"Địa điểm\""
+
+msgctxt "@action:inmenu View"
+msgid "Defocus Terminal Panel"
+msgstr "Bỏ nhắm khỏi bảng \"Dòng lệnh\""
+
+msgctxt "@action:inmenu View"
+msgid "Focus Places Panel"
+msgstr "Nhắm vào bảng \"Địa điểm\""
+
+msgctxt "@action:inmenu View"
+msgid "Group By"
+msgstr "Nhóm theo"
+
+msgctxt "@action:inmenu View Mode"
+msgid "Columns"
+msgstr "Cột"
+
+msgctxt "@action:inmenu View refer here to split view"
+msgid "Close Left View"
+msgstr "Đóng khung xem bên trái"
+
+msgctxt "@action:inmenu View refer here to split view"
+msgid "Close Right View"
+msgstr "Đóng khung xem bên phải"
+
+msgctxt "@action:intoolbar"
+msgid "Change View Mode"
+msgstr "Đổi chế độ xem"
+
+msgctxt "@action:intoolbar"
+msgid "View Settings"
+msgstr "Thiết lập xem"
+
+msgctxt "@action:intoolbar"
+msgid "Zoom"
+msgstr "Thu phóng"
+
+msgctxt "@action:intoolbar Move left split view to a new window"
+msgid "Pop out Left View"
+msgstr "Tách khung xem bên trái"
+
+msgctxt "@action:intoolbar Move right split view to a new window"
+msgid "Pop out Right View"
+msgstr "Tách khung xem bên phải"
+
+msgctxt "@action:intoolbar Move view in focus to a new window"
+msgid "Pop out"
+msgstr "Tách ra"
+
+msgctxt "@action:intoolbar Splits both views into separate tabs"
+msgid "Split View To Tabs"
+msgstr "Tách khung xem chia đôi thành các thẻ"
+
+msgctxt "@info"
+msgid "<application>Filelight</application> installed successfully."
+msgstr "Đã cài đặt <application>Filelight</application> thành công."
+
+msgctxt "@info"
+msgid "<application>KFind</application> installed successfully."
+msgstr "Đã cài đặt <application>KFind</application> thành công."
+
+msgctxt "@info"
+msgid "<para>Creating <emphasis>previews</emphasis> for remote folders is very intensive in terms of network resource usage.</para><para>Disable this if navigating remote folders in Dolphin is slow or when accessing storage over metered connections.</para>"
+msgstr "<para>Việc tạo <emphasis>hình xem thử</emphasis> cho các thư mục ở xa tốn rất nhiều tài nguyên mạng.</para><para>Hãy tắt mục này nếu việc duyệt thư mục ở xa trong Dolphin bị chậm hoặc khi truy cập kho lưu trữ qua kết nối có đo lường.</para>"
+
+msgctxt "@info"
+msgid "<para>Make use of your administrator rights in Dolphin:<numberedlist><numbereditem>Navigate to the file or folder you want to change.</numbereditem><numbereditem>Activate the \"%1\" action either under <interface>Open Menu|More|View</interface> or <interface>Menu Bar|View</interface>.<nl/>Default shortcut: <shortcut>%2</shortcut></numbereditem><numbereditem>After authorization you can manage files as an administrator.</numbereditem></numberedlist></para>"
+msgstr "<para>Dùng quyền quản trị viên của bạn trong Dolphin:<numberedlist><numbereditem>Đi đến tệp hoặc thư mục bạn muốn thay đổi.</numbereditem><numbereditem>Kích hoạt hành động \"%1\" trong <interface>Mở trình đơn|Thêm|Xem</interface> hoặc <interface>Thanh trình đơn|Xem</interface>.<nl/>Phím tắt mặc định: <shortcut>%2</shortcut></numbereditem><numbereditem>Sau khi được cấp quyền, bạn có thể quản lý tệp với tư cách quản trị viên.</numbereditem></numberedlist></para>"
+
+msgctxt "@info"
+msgid "<para>You are about to use administrator privileges. While acting as an administrator you can change or replace any file or folder on this system. This includes items which are critical for this system to function.</para><para>You are able to <emphasis>delete every users' data</emphasis> on this computer and to <emphasis>break this installation beyond repair.</emphasis> Adding just one letter in a folder or file name or its contents can render a system <emphasis>unbootable.</emphasis></para><para>There is probably not going to be another warning even if you are about to break this system.</para><para>You might want to <emphasis>backup files and folders</emphasis> before proceeding.</para>"
+msgstr "<para>Bạn sắp dùng đặc quyền quản trị viên. Khi làm việc với tư cách quản trị viên, bạn có thể thay đổi hoặc thay thế bất kì tệp hay thư mục nào trên hệ thống này. Trong đó có cả những mục thiết yếu để hệ thống hoạt động.</para><para>Bạn có thể <emphasis>xoá dữ liệu của mọi người dùng</emphasis> trên máy tính này và <emphasis>làm hỏng bản cài đặt này đến mức không sửa được.</emphasis> Chỉ cần thêm một chữ cái vào tên hay nội dung của một thư mục hoặc tệp cũng có thể khiến hệ thống <emphasis>không khởi động được.</emphasis></para><para>Nhiều khả năng sẽ không có thêm cảnh báo nào nữa, kể cả khi bạn sắp làm hỏng hệ thống này.</para><para>Bạn nên <emphasis>sao lưu các tệp và thư mục</emphasis> trước khi tiếp tục.</para>"
+
+msgctxt "@info"
+msgid "<title>Selection Mode</title><para>Select files or folders to manage or manipulate them.<list><item>Press on a file or folder to select it.</item><item>Press on an already selected file or folder to deselect it.</item><item>Pressing an empty area does <emphasis>not</emphasis> clear the selection.</item><item>Selection rectangles (created by dragging from an empty area) invert the selection status of items within.</item><item>Moving with <shortcut>arrow keys</shortcut> does <emphasis>not</emphasis> change the selection.</item><item>Pressing <shortcut>%1</shortcut>, <shortcut>%2</shortcut>, or <shortcut>%3</shortcut> toggles the selection.</item></list></para><para>The available action buttons at the bottom change depending on the current selection.</para>"
+msgstr "<title>Chế độ chọn</title><para>Chọn các tệp hoặc thư mục để quản lý hoặc thao tác với chúng.<list><item>Nhấn vào một tệp hoặc thư mục để chọn nó.</item><item>Nhấn vào một tệp hoặc thư mục đã được chọn để bỏ chọn nó.</item><item>Nhấn vào vùng trống <emphasis>không</emphasis> xoá phần chọn.</item><item>Khung chọn hình chữ nhật (tạo bằng cách kéo từ một vùng trống) đảo trạng thái chọn của các mục bên trong.</item><item>Di chuyển bằng <shortcut>các phím mũi tên</shortcut> <emphasis>không</emphasis> làm thay đổi phần chọn.</item><item>Nhấn <shortcut>%1</shortcut>, <shortcut>%2</shortcut> hoặc <shortcut>%3</shortcut> sẽ bật/tắt việc chọn.</item></list></para><para>Các nút hành động ở phía dưới thay đổi tuỳ theo phần đang chọn.</para>"
+
+msgctxt "@info"
+msgid "Administrator authorization has expired."
+msgstr "Quyền quản trị viên đã hết hạn."
+
+msgctxt "@info"
+msgid "Authorization required to enter this folder."
+msgstr "Cần được cấp quyền để vào thư mục này."
+
+msgctxt "@info"
+msgid "Cannot copy to other view: No files selected."
+msgstr "Không thể chép sang khung xem kia: chưa chọn tệp nào."
+
+msgctxt "@info"
+msgid "Cannot copy to other view: The other view already contains these items."
+msgstr "Không thể chép sang khung xem kia: khung xem kia đã có các mục này."
+
+msgctxt "@info"
+msgid "Cannot copy to other view: You do not have permission to write into the destination folder."
+msgstr "Không thể chép sang khung xem kia: bạn không có quyền ghi vào thư mục đích."
+
+msgctxt "@info"
+msgid "Cannot create new file: You do not have permission to create items in this folder."
+msgstr "Không thể tạo tệp mới: bạn không có quyền tạo mục trong thư mục này."
+
+msgctxt "@info"
+msgid "Cannot create new folder: You do not have permission to create items in this folder."
+msgstr "Không thể tạo thư mục mới: bạn không có quyền tạo mục trong thư mục này."
+
+msgctxt "@info"
+msgid "Cannot create new subfolder: Select a single folder you can write to."
+msgstr "Không thể tạo thư mục con mới: hãy chọn một thư mục duy nhất mà bạn ghi được."
+
+msgctxt "@info"
+msgid "Cannot cut: You do not have permission to move items from this folder."
+msgstr "Không thể cắt: bạn không có quyền chuyển các mục khỏi thư mục này."
+
+msgctxt "@info"
+msgid "Cannot delete: You do not have permission to remove items from this folder."
+msgstr "Không thể xoá: bạn không có quyền xoá các mục khỏi thư mục này."
+
+msgctxt "@info"
+msgid "Cannot duplicate here: You do not have permission to create items in this folder."
+msgstr "Không thể nhân đôi tại đây: bạn không có quyền tạo mục trong thư mục này."
+
+msgctxt "@info"
+msgid "Cannot move to other view: No files selected."
+msgstr "Không thể chuyển sang khung xem kia: chưa chọn tệp nào."
+
+msgctxt "@info"
+msgid "Cannot move to other view: The other view already contains these items."
+msgstr "Không thể chuyển sang khung xem kia: khung xem kia đã có các mục này."
+
+msgctxt "@info"
+msgid "Cannot move to other view: You do not have permission to move items from this folder."
+msgstr "Không thể chuyển sang khung xem kia: bạn không có quyền chuyển các mục khỏi thư mục này."
+
+msgctxt "@info"
+msgid "Cannot move to other view: You do not have permission to write into the destination folder."
+msgstr "Không thể chuyển sang khung xem kia: bạn không có quyền ghi vào thư mục đích."
+
+msgctxt "@info"
+msgid "Cannot paste: The clipboard is empty."
+msgstr "Không thể dán: bảng nháp đang trống."
+
+msgctxt "@info"
+msgid "Cannot paste: You do not have permission to write into this folder."
+msgstr "Không thể dán: bạn không có quyền ghi vào thư mục này."
+
+msgctxt "@info"
+msgid "Cannot rename: You do not have permission to rename items in this folder."
+msgstr "Không thể đổi tên: bạn không có quyền đổi tên các mục trong thư mục này."
+
+msgctxt "@info"
+msgid "Close Tab"
+msgstr "Đóng thẻ"
+
+msgctxt "@info"
+msgid "Columns view mode"
+msgstr "Chế độ xem cột"
+
+msgctxt "@info"
+msgid "Dolphin will add file system metadata to folders you change view properties for. If that is not possible, a hidden .directory file is created instead."
+msgstr "Dolphin sẽ thêm siêu dữ liệu hệ thống tệp vào những thư mục mà bạn thay đổi thuộc tính xem. Nếu không làm được, một tệp ẩn .directory sẽ được tạo thay thế."
+
+msgctxt "@info"
+msgid "Double-click triggers"
+msgstr "Bấm đúp sẽ kích hoạt"
+
+msgctxt "@info"
+msgid "Panel settings are also available through their context menu. Open it by pressing the right mouse button on a panel."
+msgstr "Thiết lập của các bảng cũng có trong trình đơn ngữ cảnh của chúng. Mở nó bằng cách nhấn nút chuột phải trên một bảng."
+
+msgctxt "@info"
+msgid "Searching…"
+msgstr "Đang tìm kiếm…"
+
+msgctxt "@info"
+msgid "Some font styles are reserved by Dolphin and may be overridden."
+msgstr "Một số kiểu phông chữ được Dolphin dành riêng và có thể bị ghi đè."
+
+msgctxt "@info"
+msgid "Some special views like search, recent files, or trash will still use a custom display style."
+msgstr "Một số khung xem đặc biệt như tìm kiếm, tệp gần đây hay thùng rác vẫn sẽ dùng kiểu cách hiển thị riêng."
+
+msgctxt "@info"
+msgid "Trying to open a file as a folder: <filename>%1</filename>"
+msgstr "Đang thử mở một tệp như một thư mục: <filename>%1</filename>"
+
+msgctxt "@info"
+msgid "When closing a split view"
+msgstr "Khi đóng một khung xem chia đôi"
+
+msgctxt "@info"
+msgid "hidden"
+msgstr "ẩn"
+
+msgctxt "@info %1 is error code"
+msgid "Installation exited without reporting success. (%1)"
+msgstr "Việc cài đặt đã thoát mà không báo thành công. (%1)"
+
+msgctxt "@info 1 states that the folder is empty and sometimes why, 2 is the full filesystem path"
+msgid "%1 at location %2"
+msgstr "%1 tại địa điểm %2"
+
+msgctxt "@info View refer here to split view"
+msgid "Close Left View"
+msgstr "Đóng khung xem bên trái"
+
+msgctxt "@info View refer here to split view"
+msgid "Close Right View"
+msgstr "Đóng khung xem bên phải"
+
+msgctxt "@info View refer here to split view"
+msgid "Move left split view to a new window"
+msgstr "Chuyển khung xem chia đôi bên trái sang một cửa sổ mới"
+
+msgctxt "@info View refer here to split view"
+msgid "Move right split view to a new window"
+msgstr "Chuyển khung xem chia đôi bên phải sang một cửa sổ mới"
+
+msgctxt "@info about a search tool"
+msgid "<para><application>%1</application> uses a database for searching. The database is created by indexing your files in the background based on how <application>%1</application> is configured.<list><item><application>%1</application> provides results extremely quickly.</item><item>Allows searching for file types, dates, tags, etc.</item><item>Only searches in indexed folders. Configure which folders should be indexed in <application>System Settings</application>.</item><item>When the searched locations contain links to other files or folders, those will not be searched or show up in search results.</item><item>Hidden files and folders and their contents might also not be searched depending on how <application>%1</application> is configured.</item></list></para>"
+msgstr "<para><application>%1</application> dùng một cơ sở dữ liệu để tìm kiếm. Cơ sở dữ liệu này được tạo bằng cách đánh chỉ mục các tệp của bạn ở chế độ nền, tuỳ theo cách <application>%1</application> được cấu hình.<list><item><application>%1</application> cho kết quả cực kì nhanh.</item><item>Cho phép tìm theo kiểu tệp, ngày, thẻ gắn, v.v.</item><item>Chỉ tìm trong các thư mục đã đánh chỉ mục. Cấu hình những thư mục cần đánh chỉ mục trong <application>Thiết lập hệ thống</application>.</item><item>Khi các địa điểm được tìm có chứa liên kết đến tệp hoặc thư mục khác, những thứ đó sẽ không được tìm và không xuất hiện trong kết quả tìm kiếm.</item><item>Các tệp và thư mục ẩn cùng nội dung của chúng cũng có thể không được tìm, tuỳ theo cách <application>%1</application> được cấu hình.</item></list></para>"
+
+msgctxt "@info about a search tool"
+msgid "<para>For searching in file contents <application>%1</application> attempts to use third-party search tools if they are available on this system and are expected to lead to better or faster results. <application>ripgrep</application> and <application>ripgrep-all</application> might improve your search experience if they are installed. <application>ripgrep-all</application> in particular enables searches in more file types (e.g. pdf, docx, sqlite, jpg, movie subtitles (mkv, mp4)).</para><para>The manner in which these search tools are invoked can be configured by editing a script file. Copy it from <filename>%2</filename> to <filename>%3</filename> before modifying your copy. If any issues arise, delete your copy <filename>%3</filename> to revert your changes.</para>"
+msgstr "<para>Để tìm trong nội dung tệp, <application>%1</application> thử dùng các công cụ tìm kiếm của bên thứ ba nếu chúng có trên hệ thống này và được cho là sẽ cho kết quả tốt hơn hoặc nhanh hơn. <application>ripgrep</application> và <application>ripgrep-all</application> có thể cải thiện trải nghiệm tìm kiếm của bạn nếu chúng được cài đặt. Riêng <application>ripgrep-all</application> cho phép tìm trong nhiều kiểu tệp hơn (ví dụ pdf, docx, sqlite, jpg, phụ đề phim (mkv, mp4)).</para><para>Cách gọi các công cụ tìm kiếm này có thể được cấu hình bằng việc sửa một tệp kịch bản. Hãy chép nó từ <filename>%2</filename> sang <filename>%3</filename> rồi mới sửa bản sao của bạn. Nếu có vấn đề gì phát sinh, hãy xoá bản sao <filename>%3</filename> để huỷ các thay đổi của bạn.</para>"
+
+msgctxt "@info accessibility enumeration, %1 is property, %2 is value"
+msgid ", %1 %2"
+msgstr ", %1 %2"
+
+msgctxt "@info accessibility, 1 is path"
+msgid "in a grid layout in location %1"
+msgstr "trong bố cục lưới tại địa điểm %1"
+
+msgctxt "@info accessibility, 1 is path"
+msgid "in a grid layout in selection mode in location %1"
+msgstr "trong bố cục lưới ở chế độ chọn tại địa điểm %1"
+
+msgctxt "@info accessibility, 1 is path"
+msgid "in location %1"
+msgstr "tại địa điểm %1"
+
+msgctxt "@info accessibility, 1 is path"
+msgid "in selection mode in location %1"
+msgstr "ở chế độ chọn tại địa điểm %1"
+
+msgctxt "@info accessibility, 2 is path"
+msgid "%1 selected item in a grid layout in location %2"
+msgid_plural "%1 selected items in a grid layout in location %2"
+msgstr[0] "%1 mục được chọn trong bố cục lưới tại địa điểm %2"
+
+msgctxt "@info accessibility, 2 is path"
+msgid "%1 selected item in a grid layout in selection mode in location %2"
+msgid_plural "%1 selected items in a grid layout in selection mode in location %2"
+msgstr[0] "%1 mục được chọn trong bố cục lưới ở chế độ chọn tại địa điểm %2"
+
+msgctxt "@info accessibility, 2 is path"
+msgid "%1 selected item in location %2"
+msgid_plural "%1 selected items in location %2"
+msgstr[0] "%1 mục được chọn tại địa điểm %2"
+
+msgctxt "@info accessibility, 2 is path"
+msgid "%1 selected item in selection mode in location %2"
+msgid_plural "%1 selected items in selection mode in location %2"
+msgstr[0] "%1 mục được chọn ở chế độ chọn tại địa điểm %2"
+
+msgctxt "@info enumeration saying this is a link to $1, %1 is mimeType"
+msgid ", link to %1 at %2"
+msgstr ", liên kết đến %1 tại %2"
+
+msgctxt "@info enumeration, %1 is mimeType"
+msgid ", %1"
+msgstr ", %1"
+
+msgctxt "@info label above the view explaining the state"
+msgid "Acting as an Administrator — Be careful!"
+msgstr "Đang dùng quyền quản trị viên — Hãy cẩn thận!"
+
+msgctxt "@info label above the view explaining the state, keep short"
+msgid "Acting as Admin"
+msgstr "Đang dùng quyền quản trị"
+
+msgctxt "@info make a warning paragraph bold before other paragraphs"
+msgid "<b>%1</b>"
+msgstr "<b>%1</b>"
+
+msgctxt "@info:credit"
+msgid "Maintainer (2012–2014) and developer"
+msgstr "Bảo trì viên (2012–2014) và nhà phát triển"
+
+msgctxt "@info:credit"
+msgid "Maintainer (2014–2018) and developer"
+msgstr "Bảo trì viên (2014–2018) và nhà phát triển"
+
+msgctxt "@info:credit"
+msgid "Maintainer (2018–2021) and developer"
+msgstr "Bảo trì viên (2018–2021) và nhà phát triển"
+
+msgctxt "@info:credit"
+msgid "Maintainer and developer (2006–2012)"
+msgstr "Bảo trì viên và nhà phát triển (2006–2012)"
+
+msgctxt "@info:credit"
+msgid "Yuma Kakei"
+msgstr "Yuma Kakei"
+
+msgctxt "@info:credit"
+msgid "© 2006–%1 The Dolphin Developers"
+msgstr "© 2006–%1 Các nhà phát triển Dolphin"
+
+msgctxt "@info:placeholder"
+msgid "Enter home location path"
+msgstr "Nhập đường dẫn địa điểm nhà"
+
+msgctxt "@info:placeholder"
+msgid "Search in file contents…"
+msgstr "Tìm trong nội dung tệp…"
+
+msgctxt "@info:placeholder for terminal command"
+msgid "Command…"
+msgstr "Lệnh…"
+
+msgctxt "@info:progress"
+msgid "Loading folder…"
+msgstr "Đang tải thư mục…"
+
+msgctxt "@info:progress"
+msgid "Sorting…"
+msgstr "Đang sắp xếp…"
+
+msgctxt "@info:shell"
+msgid "<application>Dolphin</application> requires <application>%1</application> to manage system-controlled files, but it is not installed.<nl/>Press %2 to install <application>%1</application> or %3 to cancel."
+msgstr "<application>Dolphin</application> cần <application>%1</application> để quản lý các tệp do hệ thống kiểm soát, nhưng nó chưa được cài đặt.<nl/>Nhấn %2 để cài đặt <application>%1</application> hoặc %3 để huỷ."
+
+msgctxt "@info:shell"
+msgid "Set up Dolphin for administrative tasks."
+msgstr "Thiết lập Dolphin cho các tác vụ quản trị."
+
+msgctxt "@info:shell %1 is a terminal command"
+msgid "Running <application>Dolphin</application> with <command>sudo</command> is discouraged. Please run <icode>%1</icode> instead."
+msgstr "Không nên chạy <application>Dolphin</application> bằng <command>sudo</command>. Thay vào đó hãy chạy <icode>%1</icode>."
+
+msgctxt "@info:shell %1 is package name, %2 is error message, %3 is error e.g. 'ErrorNoNetwork'"
+msgid "Installing <application>%1</application> failed: %2 (%3)<nl/>Please try installing <application>%1</application> manually instead."
+msgstr "Cài đặt <application>%1</application> thất bại: %2 (%3)<nl/>Thay vào đó hãy thử cài đặt <application>%1</application> bằng tay."
+
+msgctxt "@info:shell about system packages"
+msgid "Could not find package %1."
+msgstr "Không tìm thấy gói %1."
+
+msgctxt "@info:status"
+msgid "0 folders, 0 files"
+msgstr "0 thư mục, 0 tệp"
+
+msgctxt "@info:status"
+msgid "1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 tệp"
+
+msgctxt "@info:status"
+msgid "1 file selected"
+msgid_plural "%1 files selected"
+msgstr[0] "Đã chọn %1 tệp"
+
+msgctxt "@info:status"
+msgid "1 folder"
+msgid_plural "%1 folders"
+msgstr[0] "%1 thư mục"
+
+msgctxt "@info:status"
+msgid "1 folder selected"
+msgid_plural "%1 folders selected"
+msgstr[0] "Đã chọn %1 thư mục"
+
+msgctxt "@info:status"
+msgid "Installing Filelight…"
+msgstr "Đang cài đặt Filelight…"
+
+msgctxt "@info:status"
+msgid "Installing KFind"
+msgstr "Đang cài đặt KFind"
+
+msgctxt "@info:status"
+msgid "Invalid protocol '%1'"
+msgstr "Giao thức không hợp lệ '%1'"
+
+msgctxt "@info:status"
+msgid "Updating version information…"
+msgstr "Đang cập nhật thông tin phiên bản…"
+
+msgctxt "@info:tooltip"
+msgid "<para>Searching in <filename>%1</filename> using <application>%2</application> is currently not possible because <application>%2</application> is configured to never create a search index of that location.</para>"
+msgstr "<para>Hiện không thể tìm trong <filename>%1</filename> bằng <application>%2</application> vì <application>%2</application> được cấu hình để không bao giờ tạo chỉ mục tìm kiếm cho địa điểm đó.</para>"
+
+msgctxt "@info:tooltip"
+msgid "<para>Searching through file contents using <application>%1</application> is currently not possible because <application>%1</application> is configured to never create a search index for file contents.</para>"
+msgstr "<para>Hiện không thể tìm trong nội dung tệp bằng <application>%1</application> vì <application>%1</application> được cấu hình để không bao giờ tạo chỉ mục tìm kiếm cho nội dung tệp.</para>"
+
+msgctxt "@info:tooltip"
+msgid "Create the folder at this path and open it"
+msgstr "Tạo thư mục tại đường dẫn này và mở nó"
+
+msgctxt "@info:tooltip"
+msgid "Determines if current working directory must be kept in sync with terminal whenever directory is changed."
+msgstr "Xác định xem thư mục làm việc hiện tại có phải luôn đồng bộ với dòng lệnh mỗi khi đổi thư mục hay không."
+
+msgctxt "@info:tooltip"
+msgid "File Search indexes only file names. Enable indexing of file content in System Settings to see this information."
+msgstr "Tìm kiếm tệp chỉ đánh chỉ mục tên tệp. Hãy bật đánh chỉ mục nội dung tệp trong Thiết lập hệ thống để xem thông tin này."
+
+msgctxt "@info:tooltip"
+msgid "File Search is disabled. Enable it in System Settings to see this information."
+msgstr "Tìm kiếm tệp đang bị tắt. Hãy bật nó trong Thiết lập hệ thống để xem thông tin này."
+
+msgctxt "@info:tooltip"
+msgid "Finish acting as an administrator"
+msgstr "Kết thúc việc dùng quyền quản trị viên"
+
+msgctxt "@info:tooltip"
+msgid "Limit the search to <filename>%1</filename> and its subfolders."
+msgstr "Giới hạn tìm kiếm trong <filename>%1</filename> và các thư mục con của nó."
+
+msgctxt "@info:tooltip"
+msgid "Match case"
+msgstr "Phân biệt hoa/thường"
+
+msgctxt "@info:tooltip"
+msgid "Move keyboard focus to and from the Places panel."
+msgstr "Chuyển nhắm của bàn phím đến và đi khỏi bảng \"Địa điểm\"."
+
+msgctxt "@info:tooltip"
+msgid "Move keyboard focus to and from the Terminal panel."
+msgstr "Chuyển nhắm của bàn phím đến và đi khỏi bảng \"Dòng lệnh\"."
+
+msgctxt "@info:tooltip"
+msgid "Move keyboard focus to the inactive view."
+msgstr "Chuyển nhắm của bàn phím đến khung xem không hoạt động."
+
+msgctxt "@info:tooltip"
+msgid "Open a new tab"
+msgstr "Mở một thẻ mới"
+
+msgctxt "@info:tooltip"
+msgid "Places the items closer together, so that more of them fit in a row."
+msgstr "Đặt các mục gần nhau hơn, để một hàng chứa được nhiều mục hơn."
+
+msgctxt "@info:tooltip"
+msgid "Refresh view"
+msgstr "Cập nhật khung xem"
+
+msgctxt "@info:tooltip"
+msgid "Search all directories from the root up."
+msgstr "Tìm trong mọi thư mục, bắt đầu từ thư mục gốc."
+
+msgctxt "@info:tooltip"
+msgid "Search all indexed locations.<nl/><nl/>Configure which locations are indexed in <interface>System Settings|Workspace|Search</interface>."
+msgstr "Tìm trong mọi địa điểm đã đánh chỉ mục.<nl/><nl/>Cấu hình các địa điểm được đánh chỉ mục trong <interface>Thiết lập hệ thống|Không gian làm việc|Tìm kiếm</interface>."
+
+msgctxt "@info:tooltip"
+msgid "Start the folder tree of the Folders panel at your home folder while you are inside it."
+msgstr "Bắt đầu cây thư mục của bảng \"Thư mục\" từ thư mục nhà của bạn khi bạn đang ở trong đó."
+
+msgctxt "@info:tooltip"
+msgid "This folder is not indexed by File Search."
+msgstr "Thư mục này không được Tìm kiếm tệp đánh chỉ mục."
+
+msgctxt "@info:tooltip"
+msgid "This information comes from File Search, which this version of Dolphin was built without."
+msgstr "Thông tin này đến từ Tìm kiếm tệp, mà phiên bản Dolphin này được dựng không kèm theo nó."
+
+msgctxt "@info:tooltip"
+msgid "You do not have permission to create the folder"
+msgstr "Bạn không có quyền tạo thư mục này"
+
+msgctxt "@info:tooltip %1 are the file patterns for mimetype application/x-trash"
+msgid "Backup files are the files whose mime-type is application/x-trash, patterns: %1"
+msgstr "Tệp sao lưu là các tệp có kiểu MIME là application/x-trash, mẫu: %1"
+
+msgctxt "@info:tooltip for the free disk space button"
+msgid ""
+"%1 free out of %2 (%3% used)\n"
+"Press to manage disk space usage."
+msgstr ""
+"Còn trống %1 trên tổng %2 (đã dùng %3%)\n"
+"Nhấn để quản lý dung lượng đĩa đã dùng."
+
+msgctxt "@info:tooltip of a 'locked' symbol in url navigator"
+msgid "This folder is not writable for you."
+msgstr "Bạn không ghi được vào thư mục này."
+
+msgctxt "@info:whatsthis"
+msgid "<para>This is the <emphasis>terminal</emphasis> panel. It behaves like a normal terminal but will match the location of the folder view so you can navigate using either.</para><para>The terminal panel is not needed for basic computer usage but can be useful for advanced tasks. To learn more about terminals use the help features in a standalone terminal application like Konsole.</para>"
+msgstr "<para>Đây là bảng <emphasis>dòng lệnh</emphasis>. Nó hoạt động như một trình dòng lệnh bình thường nhưng sẽ khớp với địa điểm của khung xem thư mục, nên bạn có thể di chuyển bằng cái nào cũng được.</para><para>Bảng dòng lệnh không cần cho việc dùng máy tính cơ bản nhưng có thể hữu ích cho các tác vụ nâng cao. Để tìm hiểu thêm về dòng lệnh, hãy dùng các tính năng trợ giúp trong một ứng dụng dòng lệnh độc lập như Konsole.</para>"
+
+msgctxt "@info:whatsthis"
+msgid "<para>This opens <emphasis>terminal</emphasis> applications for the selected items' locations.</para><para>To learn more about terminals use the help features in the terminal application.</para>"
+msgstr "<para>Hành động này mở các ứng dụng <emphasis>dòng lệnh</emphasis> tại địa điểm của các mục đã chọn.</para><para>Để tìm hiểu thêm về dòng lệnh, hãy dùng các tính năng trợ giúp trong ứng dụng dòng lệnh.</para>"
+
+msgctxt "@info:whatsthis"
+msgid "<para>This opens a <emphasis>terminal</emphasis> application for the viewed location.</para><para>To learn more about terminals use the help features in the terminal application.</para>"
+msgstr "<para>Hành động này mở một ứng dụng <emphasis>dòng lệnh</emphasis> tại địa điểm đang xem.</para><para>Để tìm hiểu thêm về dòng lệnh, hãy dùng các tính năng trợ giúp trong ứng dụng dòng lệnh.</para>"
+
+msgctxt "@info:whatsthis"
+msgid "<para>This switches between having a <emphasis>Menubar</emphasis> and having an <interface>%1</interface> button. Both contain mostly the same actions and configuration options.</para><para>The Menubar takes up more space but allows for fast and organized access to all actions an application has to offer.</para><para>The %1 button is simpler and small which makes triggering advanced actions more time consuming.</para>"
+msgstr "<para>Mục này chuyển đổi giữa việc dùng <emphasis>Thanh trình đơn</emphasis> và dùng nút <interface>%1</interface>. Cả hai chứa hầu hết các hành động và lựa chọn cấu hình giống nhau.</para><para>Thanh trình đơn chiếm nhiều chỗ hơn nhưng cho phép truy cập nhanh và có tổ chức đến mọi hành động mà ứng dụng cung cấp.</para><para>Nút %1 đơn giản và nhỏ hơn, khiến việc kích hoạt các hành động nâng cao tốn nhiều thời gian hơn.</para>"
+
+msgctxt "@info:whatsthis"
+msgid "<para>This toggles the <emphasis>terminal</emphasis> panel at the bottom of the window.<nl/>The location in the terminal will always match the folder view so you can navigate using either.</para><para>The terminal panel is not needed for basic computer usage but can be useful for advanced tasks. To learn more about terminals use the help features in a standalone terminal application like Konsole.</para>"
+msgstr "<para>Hành động này bật/tắt bảng <emphasis>dòng lệnh</emphasis> ở phía dưới cửa sổ.<nl/>Địa điểm trong dòng lệnh sẽ luôn khớp với khung xem thư mục, nên bạn có thể di chuyển bằng cái nào cũng được.</para><para>Bảng dòng lệnh không cần cho việc dùng máy tính cơ bản nhưng có thể hữu ích cho các tác vụ nâng cao. Để tìm hiểu thêm về dòng lệnh, hãy dùng các tính năng trợ giúp trong một ứng dụng dòng lệnh độc lập như Konsole.</para>"
+
+msgctxt "@info:whatsthis"
+msgid "<para>When this is enabled and the current folder is in your home folder, the Folders panel shows only your home folder and the folders inside it. The root folder and the other drives are not shown in the panel then.</para><para>Outside your home folder, the panel shows all folders, starting from the root folder.</para>"
+msgstr "<para>Khi mục này được bật và thư mục hiện tại nằm trong thư mục nhà của bạn, bảng \"Thư mục\" chỉ hiện thư mục nhà của bạn và các thư mục bên trong nó. Khi đó thư mục gốc và các ổ đĩa khác không được hiện trong bảng.</para><para>Bên ngoài thư mục nhà của bạn, bảng hiện mọi thư mục, bắt đầu từ thư mục gốc.</para>"
+
+msgctxt "@info:whatsthis"
+msgid "<para>When this is enabled, <emphasis>hidden</emphasis> files and folders are visible. They will be displayed semi-transparent.</para><para>Hidden items only differ from normal ones in that their name starts with a dot (\".\"). Typically, there is no need for users to access them, which is why they are hidden.</para><para>Items can also be hidden if their names are listed in a text file named \".hidden\". Files with the \"application/x-trash\" MIME type, such as backup files, can also be hidden by enabling that setting in Configure Dolphin > View > General.</para>"
+msgstr "<para>Khi mục này được bật, các tệp và thư mục <emphasis>ẩn</emphasis> sẽ nhìn thấy được. Chúng được hiển thị bán trong suốt.</para><para>Các mục ẩn chỉ khác các mục bình thường ở chỗ tên của chúng bắt đầu bằng một dấu chấm (\".\"). Thông thường người dùng không cần truy cập chúng, đó là lý do chúng bị ẩn.</para><para>Các mục cũng có thể bị ẩn nếu tên của chúng được liệt kê trong một tệp văn bản tên là \".hidden\". Các tệp có kiểu MIME \"application/x-trash\", như tệp sao lưu, cũng có thể được ẩn bằng cách bật thiết lập đó trong Cấu hình Dolphin > Xem > Chung.</para>"
+
+msgctxt "@info:whatsthis"
+msgid "Go to your <filename>Home</filename> folder.<nl/>Every user account has their own <filename>Home</filename> that contains their personal files, as well as hidden folders for their applications' data and configuration files."
+msgstr "Đi đến thư mục <filename>Nhà</filename> của bạn.<nl/>Mỗi tài khoản người dùng có một thư mục <filename>Nhà</filename> riêng chứa các tệp cá nhân của họ, cùng các thư mục ẩn chứa dữ liệu và tệp cấu hình của các ứng dụng."
+
+msgctxt "@info:whatsthis"
+msgid "If the view has been split, this will move both views to tabs and close split view."
+msgstr "Nếu khung xem đã được chia đôi, hành động này sẽ chuyển cả hai khung xem thành các thẻ và đóng khung xem chia đôi."
+
+msgctxt "@info:whatsthis"
+msgid "If the view has been split, this will pop the view in focus out into a new window."
+msgstr "Nếu khung xem đã được chia đôi, hành động này sẽ tách khung xem đang được nhắm ra một cửa sổ mới."
+
+msgctxt "@info:whatsthis"
+msgid "This closes the currently viewed tab. If no more tabs are left, this closes the whole window instead."
+msgstr "Hành động này đóng thẻ đang xem. Nếu không còn thẻ nào thì sẽ đóng cả cửa sổ."
+
+msgctxt "@info:whatsthis"
+msgid "This deletes the items in your current selection permanently. They cannot be recovered by normal means."
+msgstr "Hành động này xoá vĩnh viễn các mục bạn đang chọn. Không thể khôi phục chúng bằng cách thông thường."
+
+msgctxt "@info:whatsthis"
+msgid "This displays all places in the places panel that have been hidden. They will appear semi-transparent and allow you to uncheck their \"Hide\" property."
+msgstr "Hành động này hiển thị mọi địa điểm đã bị ẩn trong bảng \"Địa điểm\". Chúng sẽ hiện ra bán trong suốt và cho phép bạn bỏ đánh dấu thuộc tính \"Ẩn\" của chúng."
+
+msgctxt "@info:whatsthis"
+msgid "This groups files and folders by a chosen attribute. \"None\" disables grouping. \"Same as Sort\" groups by the active sort criterion."
+msgstr "Hành động này nhóm các tệp và thư mục theo một thuộc tính được chọn. \"Không\" tắt việc nhóm. \"Giống cách sắp xếp\" nhóm theo tiêu chí sắp xếp đang dùng."
+
+msgctxt "@info:whatsthis"
+msgid "This moves the items in your current selection to the <filename>Trash</filename>.<nl/>The trash is a temporary storage location where items can be deleted later if disk space is needed."
+msgstr "Hành động này chuyển các mục bạn đang chọn vào <filename>Thùng rác</filename>.<nl/>Thùng rác là nơi chứa tạm thời, các mục trong đó có thể được xoá sau nếu cần thêm dung lượng đĩa."
+
+msgctxt "@info:whatsthis"
+msgid "This opens a new <emphasis>Tab</emphasis> with the current location.<nl/>Tabs allow you to quickly switch between multiple locations and views within this window. You can drag and drop items between tabs."
+msgstr "Hành động này mở một <emphasis>thẻ</emphasis> mới với địa điểm hiện tại.<nl/>Các thẻ cho phép bạn chuyển nhanh giữa nhiều địa điểm và khung xem trong cửa sổ này. Bạn có thể kéo thả các mục giữa các thẻ."
+
+msgctxt "@info:whatsthis"
+msgid "This opens a new window just like this one with the current location.<nl/>You can drag and drop items between windows."
+msgstr "Hành động này mở một cửa sổ mới giống hệt cửa sổ này với địa điểm hiện tại.<nl/>Bạn có thể kéo thả các mục giữa các cửa sổ."
+
+msgctxt "@info:whatsthis"
+msgid "This opens the <emphasis>Filter Bar</emphasis> at the bottom of the window.<nl/> There you can enter text to filter the files and folders currently displayed. Only those that contain the text in their name will be kept in view."
+msgstr "Hành động này mở <emphasis>thanh lọc</emphasis> ở phía dưới cửa sổ.<nl/> Ở đó bạn có thể nhập văn bản để lọc các tệp và thư mục đang hiển thị. Chỉ những mục có chứa văn bản đó trong tên mới được giữ lại trong khung xem."
+
+msgctxt "@info:whatsthis"
+msgid "This option controls the style of the view. Currently supported values include icons (0), details (1), compact (2) and columns (3) views."
+msgstr "Lựa chọn này điều khiển kiểu của khung xem. Các giá trị hiện được hỗ trợ gồm khung xem biểu tượng (0), chi tiết (1), gọn (2) và cột (3)."
+
+msgctxt "@info:whatsthis"
+msgid "This option defines which attribute items are grouped by when grouped sorting is enabled. An empty value means the grouping criterion follows the sort criterion."
+msgstr "Lựa chọn này chỉ ra các mục được nhóm theo thuộc tính nào khi bật sắp xếp thành nhóm. Giá trị trống nghĩa là tiêu chí nhóm đi theo tiêu chí sắp xếp."
+
+msgctxt "@info:whatsthis"
+msgid "This redoes the last change you undid.<nl/>Such changes include <interface>creating</interface>, <interface>renaming</interface> and <interface>moving</interface> files or folders to a different location or to the <filename>Trash</filename>.<nl/>Any changes that cannot be undone will ask for your confirmation beforehand."
+msgstr "Hành động này làm lại thay đổi cuối cùng mà bạn đã đảo ngược.<nl/>Các thay đổi đó gồm <interface>tạo</interface>, <interface>đổi tên</interface> và <interface>chuyển</interface> tệp hoặc thư mục đến một địa điểm khác hoặc vào <filename>Thùng rác</filename>.<nl/>Mọi thay đổi không thể đảo ngược đều sẽ hỏi bạn xác nhận trước."
+
+msgctxt "@info:whatsthis"
+msgid "This renames the items in your current selection.<nl/>Renaming multiple items at once results in their new names differing only in a number."
+msgstr "Hành động này đổi tên các mục bạn đang chọn.<nl/>Đổi tên nhiều mục cùng lúc sẽ cho ra các tên mới chỉ khác nhau ở một con số."
+
+msgctxt "@info:whatsthis"
+msgid "This undoes the last change you made to files or folders.<nl/>Such changes include <interface>creating</interface>, <interface>renaming</interface> and <interface>moving</interface> them to a different location or to the <filename>Trash</filename>. <nl/>Any changes that cannot be undone will ask for your confirmation beforehand."
+msgstr "Hành động này đảo ngược thay đổi cuối cùng bạn đã thực hiện với tệp hoặc thư mục.<nl/>Các thay đổi đó gồm <interface>tạo</interface>, <interface>đổi tên</interface> và <interface>chuyển</interface> chúng đến một địa điểm khác hoặc vào <filename>Thùng rác</filename>. <nl/>Mọi thay đổi không thể đảo ngược đều sẽ hỏi bạn xác nhận trước."
+
+msgctxt "@info:whatsthis"
+msgid "Zoom level of the folder."
+msgstr "Cấp độ thu phóng của thư mục."
+
+msgctxt "@info:whatsthis Columns view mode"
+msgid "<para>This switches to a columns view mode (Miller Columns). Each directory level is shown in its own column, cascading horizontally from left to right.</para><para>Selecting a folder opens its contents in the next column to the right.</para>"
+msgstr "<para>Hành động này chuyển sang chế độ xem cột (cột Miller). Mỗi cấp thư mục được hiện trong một cột riêng, nối tiếp nhau theo chiều ngang từ trái sang phải.</para><para>Chọn một thư mục sẽ mở nội dung của nó trong cột kế tiếp bên phải.</para>"
+
+msgctxt "@info:whatsthis Compact view mode"
+msgid "<para>This switches to a compact view mode that lists the folders and files in columns with the names beside the icons.</para><para>This helps to give you an overview in folders with many items.</para>"
+msgstr "<para>Hành động này chuyển sang chế độ xem gọn, liệt kê các thư mục và tệp theo cột với tên nằm cạnh biểu tượng.</para><para>Chế độ này giúp bạn có cái nhìn tổng quan trong những thư mục có nhiều mục.</para>"
+
+msgctxt "@info:whatsthis Copy"
+msgid "This copies the selected items from the view in focus to the other view. (Only available while in Split View mode.)"
+msgstr "Hành động này chép các mục đã chọn từ khung xem đang được nhắm sang khung xem kia. (Chỉ dùng được khi ở chế độ khung xem chia đôi.)"
+
+msgctxt "@info:whatsthis Details view mode"
+msgid "<para>This switches to a list view mode that focuses on folder and file details.</para><para>Click on a detail in the column header to sort the items by it. Click again to sort the other way around. To select which details should be displayed click the header with the right mouse button.</para><para>You can view the contents of a folder without leaving the current location by clicking the region to the left of it. This way you can view the contents of multiple folders in the same list.</para>"
+msgstr "<para>Hành động này chuyển sang chế độ xem danh sách, tập trung vào chi tiết của thư mục và tệp.</para><para>Bấm vào một chi tiết ở tiêu đề cột để sắp xếp các mục theo nó. Bấm lần nữa để sắp xếp theo chiều ngược lại. Để chọn những chi tiết cần hiển thị, hãy bấm vào tiêu đề bằng nút chuột phải.</para><para>Bạn có thể xem nội dung của một thư mục mà không rời khỏi địa điểm hiện tại bằng cách bấm vào vùng bên trái của nó. Bằng cách này bạn có thể xem nội dung của nhiều thư mục trong cùng một danh sách.</para>"
+
+msgctxt "@info:whatsthis Move"
+msgid "This moves the selected items from the view in focus to the other view. (Only available while in Split View mode.)"
+msgstr "Hành động này chuyển các mục đã chọn từ khung xem đang được nhắm sang khung xem kia. (Chỉ dùng được khi ở chế độ khung xem chia đôi.)"
+
+msgctxt "@info:whatsthis View Mode Toolbutton"
+msgid "This cycles through all view modes."
+msgstr "Hành động này lần lượt chuyển qua tất cả các chế độ xem."
+
+msgctxt "@info:whatsthis View Settings Toolbutton"
+msgid "This cycles through all view modes. The dropdown menu contains various view-related actions."
+msgstr "Hành động này lần lượt chuyển qua tất cả các chế độ xem. Trình đơn thả xuống chứa nhiều hành động liên quan đến khung xem."
+
+msgctxt "@info:whatsthis find"
+msgid "<para>This helps you find files and folders by opening a <emphasis>search bar</emphasis>. There you can enter search terms and specify settings to find the items you are looking for.</para>"
+msgstr "<para>Hành động này giúp bạn tìm tệp và thư mục bằng cách mở một <emphasis>thanh tìm kiếm</emphasis>. Ở đó bạn có thể nhập từ khoá tìm kiếm và chỉ định các thiết lập để tìm những mục bạn cần.</para>"
+
+msgctxt "@info:whatsthis invert"
+msgid "This selects all items that you have currently <emphasis>not</emphasis> selected instead."
+msgstr "Hành động này chuyển sang chọn tất cả các mục mà hiện bạn <emphasis>chưa</emphasis> chọn."
+
+msgctxt "@info:whatsthis refresh"
+msgid "<para>This refreshes the folder view.</para><para>If the contents of this folder have changed, refreshing will re-scan this folder and show you a newly-updated view of the files and folders contained here.</para><para>If the view is split, this refreshes the one that is currently in focus.</para>"
+msgstr "<para>Hành động này cập nhật khung xem thư mục.</para><para>Nếu nội dung của thư mục này đã thay đổi, việc cập nhật sẽ quét lại thư mục và cho bạn thấy khung xem mới nhất của các tệp và thư mục ở đây.</para><para>Nếu khung xem được chia đôi, hành động này cập nhật khung đang được nhắm.</para>"
+
+msgctxt "@info:whatsthis search bar"
+msgid "<para>This helps you find files and folders.<list><item>Enter a <emphasis>search term</emphasis> in the input field.</item><item>Decide where to search by pressing the location buttons below the search field. “Here” refers to the location that was open prior to starting a search, so navigating to a different location first can narrow down the search.</item><item>Press the “%1” button to further refine the manner of searching or the results.</item><item>Press the “Save” icon to add the current search configuration to the <emphasis>Places panel</emphasis>.</item></list></para>"
+msgstr "<para>Phần này giúp bạn tìm tệp và thư mục.<list><item>Nhập một <emphasis>từ khoá tìm kiếm</emphasis> vào ô nhập.</item><item>Quyết định nơi tìm bằng cách nhấn các nút địa điểm bên dưới ô tìm kiếm. “Tại đây” chỉ địa điểm đang mở trước khi bắt đầu tìm, nên việc đi đến một địa điểm khác trước có thể thu hẹp phạm vi tìm kiếm.</item><item>Nhấn nút “%1” để tinh chỉnh thêm cách tìm hoặc kết quả.</item><item>Nhấn biểu tượng “Lưu” để thêm cấu hình tìm kiếm hiện tại vào <emphasis>bảng Địa điểm</emphasis>.</item></list></para>"
+
+msgctxt "@info:whatsthis split"
+msgid "<para>This presents a second view side-by-side with the current view, so you can see the contents of two folders at once and easily move items between them.</para><para>The view that is not \"in focus\" will be dimmed. </para>Click this button again to close one of the views."
+msgstr "<para>Hành động này hiện một khung xem thứ hai nằm cạnh khung xem hiện tại, để bạn có thể xem nội dung của hai thư mục cùng lúc và dễ dàng chuyển các mục giữa chúng.</para><para>Khung xem không \"được nhắm\" sẽ bị làm mờ. </para>Bấm nút này lần nữa để đóng một trong hai khung xem."
+
+msgctxt "@item:inlistbox"
+msgid "Columns"
+msgstr "Cột"
+
+msgctxt "@item:inlistbox"
+msgid "Custom Command"
+msgstr "Lệnh tự chọn"
+
+msgctxt "@item:inlistbox"
+msgid "Glob Pattern"
+msgstr "Mẫu glob"
+
+msgctxt "@item:inlistbox"
+msgid "Nothing"
+msgstr "Không gì cả"
+
+msgctxt "@item:inlistbox"
+msgid "Plain Text"
+msgstr "Văn bản thuần"
+
+msgctxt "@item:inlistbox"
+msgid "Regular Expression"
+msgstr "Biểu thức chính quy"
+
+msgctxt "@item:inlistbox 5 star rating, has a star icon in front"
+msgid "5"
+msgstr "5"
+
+msgctxt "@item:inlistbox Column width"
+msgid "Adjust to content"
+msgstr "Chỉnh theo nội dung"
+
+msgctxt "@item:inlistbox Column width"
+msgid "Fixed"
+msgstr "Cố định"
+
+msgctxt "@item:intable, Heading of a list of fields"
+msgid "Show Field"
+msgstr "Hiện trường"
+
+msgctxt "@item:intable, Heading of a list of fields and grouping options"
+msgid "Grouping"
+msgstr "Nhóm"
+
+msgctxt "@item:intable, Heading of a list of fields and sorting options"
+msgid "Sorting"
+msgstr "Sắp xếp"
+
+msgctxt "@item:tooltip"
+msgid "Built-in dolphin"
+msgstr "Tích hợp trong Dolphin"
+
+msgctxt "@label"
+msgid "Audio Codec"
+msgstr "Bộ mã hoá âm thanh"
+
+msgctxt "@label"
+msgid "Color Space"
+msgstr "Không gian màu"
+
+msgctxt "@label"
+msgid "Folder Name"
+msgstr "Tên thư mục"
+
+msgctxt "@label"
+msgid "Group files by"
+msgstr "Nhóm tệp theo"
+
+msgctxt "@label"
+msgid "Other folder icon options"
+msgstr "Lựa chọn biểu tượng thư mục khác"
+
+msgctxt "@label"
+msgid "Pixel Format"
+msgstr "Định dạng điểm ảnh"
+
+msgctxt "@label"
+msgid "Use {path} to get the path of the current folder. Example: dolphin {path}"
+msgstr "Dùng {path} để lấy đường dẫn của thư mục hiện tại. Ví dụ: dolphin {path}"
+
+msgctxt "@label"
+msgid "Video Codec"
+msgstr "Bộ mã hoá phim"
+
+msgctxt "@label"
+msgid "View mode changed once by dynamic view"
+msgstr "Chế độ xem đã được khung xem động đổi một lần"
+
+msgctxt "@label"
+msgid "Zoom Level"
+msgstr "Cấp độ thu phóng"
+
+msgctxt "@label %1 is a folder icon name (Red, Music...) etc"
+msgid "Set folder icon to %1"
+msgstr "Đặt biểu tượng thư mục thành %1"
+
+msgctxt "@label above 'Install KFind'/'Open KFind' button"
+msgid "For more advanced searches:"
+msgstr "Để tìm kiếm nâng cao hơn:"
+
+msgctxt "@label as in default folder color"
+msgid "Blue"
+msgstr "Lam"
+
+msgctxt "@label as in default folder color"
+msgid "Bookmark"
+msgstr "Dấu nhớ"
+
+msgctxt "@label as in default folder color"
+msgid "Brown"
+msgstr "Nâu"
+
+msgctxt "@label as in default folder color"
+msgid "Cloud"
+msgstr "Đám mây"
+
+msgctxt "@label as in default folder color"
+msgid "Compressed"
+msgstr "Nén"
+
+msgctxt "@label as in default folder color"
+msgid "Cyan"
+msgstr "Lục lam"
+
+msgctxt "@label as in default folder color"
+msgid "Development"
+msgstr "Phát triển"
+
+msgctxt "@label as in default folder color"
+msgid "Games"
+msgstr "Trò chơi"
+
+msgctxt "@label as in default folder color"
+msgid "Green"
+msgstr "Lục"
+
+msgctxt "@label as in default folder color"
+msgid "Grey"
+msgstr "Xám"
+
+msgctxt "@label as in default folder color"
+msgid "Important"
+msgstr "Quan trọng"
+
+msgctxt "@label as in default folder color"
+msgid "Mail"
+msgstr "Thư"
+
+msgctxt "@label as in default folder color"
+msgid "Music"
+msgstr "Nhạc"
+
+msgctxt "@label as in default folder color"
+msgid "Orange"
+msgstr "Cam"
+
+msgctxt "@label as in default folder color"
+msgid "Print"
+msgstr "In"
+
+msgctxt "@label as in default folder color"
+msgid "Red"
+msgstr "Đỏ"
+
+msgctxt "@label as in default folder color"
+msgid "Temporary"
+msgstr "Tạm thời"
+
+msgctxt "@label as in default folder color"
+msgid "Violet"
+msgstr "Tím"
+
+msgctxt "@label as in default folder color"
+msgid "Yellow"
+msgstr "Vàng"
+
+msgctxt "@label: as in default folder icon"
+msgid "Default"
+msgstr "Mặc định"
+
+msgctxt "@label:checkbox"
+msgid "Folders Panel:"
+msgstr "Bảng \"Thư mục\":"
+
+msgctxt "@label:checkbox"
+msgid "Information Panel:"
+msgstr "Bảng \"Thông tin\":"
+
+msgctxt "@label:checkbox"
+msgid "Opening Folders:"
+msgstr "Mở thư mục:"
+
+msgctxt "@label:checkbox"
+msgid "Spacing:"
+msgstr "Khoảng cách:"
+
+msgctxt "@label:checkbox"
+msgid "Tab width:"
+msgstr "Chiều rộng thẻ:"
+
+msgctxt "@label:checkbox"
+msgid "Window:"
+msgstr "Cửa sổ:"
+
+msgctxt "@label:listbox"
+msgid "Column width:"
+msgstr "Chiều rộng cột:"
+
+msgctxt "@label:spinbox"
+msgid "Show previews for"
+msgstr "Hiện xem thử cho"
+
+msgctxt "@label:textbox"
+msgid "Search…"
+msgstr "Tìm kiếm…"
+
+msgctxt "@option:check"
+msgid "Always show tab bar"
+msgstr "Luôn hiện thanh thẻ"
+
+msgctxt "@option:check"
+msgid "Auto-play media files"
+msgstr "Tự động phát tệp phương tiện"
+
+msgctxt "@option:check"
+msgid "Browse compressed files as folders"
+msgstr "Duyệt tệp nén như thư mục"
+
+msgctxt "@option:check"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "@option:check"
+msgid "Do not warn me about these risks again"
+msgstr "Đừng cảnh báo tôi về các rủi ro này nữa"
+
+msgctxt "@option:check"
+msgid "Limit to home directory when inside it"
+msgstr "Giới hạn trong thư mục nhà khi đang ở trong đó"
+
+msgctxt "@option:check"
+msgid "Show close button on tabs"
+msgstr "Hiện nút đóng trên các thẻ"
+
+msgctxt "@option:check"
+msgid "Show item information on hover"
+msgstr "Hiện thông tin của mục khi đảo chuột"
+
+msgctxt "@option:check"
+msgid "Show item on hover"
+msgstr "Hiện mục khi đảo chuột"
+
+msgctxt "@option:check"
+msgid "Show previews"
+msgstr "Hiện xem thử"
+
+msgctxt "@option:check"
+msgid "Show previews for folders"
+msgstr "Hiện xem thử cho thư mục"
+
+msgctxt "@option:check"
+msgid "Use &condensed date, for example '%1'"
+msgstr "Dùng ngày rút gọn, ví dụ '%1'"
+
+msgctxt "@option:check"
+msgid "Use &long date, for example '%1'"
+msgstr "Dùng ngày đầy đủ, ví dụ '%1'"
+
+msgctxt "@option:check Ask for confirmation in Dolphin when"
+msgid "Opening many folders at once"
+msgstr "Mở nhiều thư mục cùng lúc"
+
+msgctxt "@option:check Ask for confirmation in Dolphin when"
+msgid "Opening many terminals at once"
+msgstr "Mở nhiều dòng lệnh cùng lúc"
+
+msgctxt "@option:check Ask for confirmation in Dolphin when"
+msgid "Switching to act as an administrator"
+msgstr "Chuyển sang dùng quyền quản trị viên"
+
+msgctxt "@option:check Ask for confirmation when"
+msgid "Renaming a file or folder will hide it"
+msgstr "Việc đổi tên tệp hoặc thư mục sẽ làm nó bị ẩn"
+
+msgctxt "@option:check Ask for confirmation when"
+msgid "Renaming a file will change its type"
+msgstr "Việc đổi tên tệp sẽ làm đổi kiểu của nó"
+
+msgctxt "@option:check Icons view item spacing"
+msgid "Compact"
+msgstr "Gọn"
+
+msgctxt "@option:check Opening Folders"
+msgid "Keep a single Dolphin window, opening new folders in tabs"
+msgstr "Chỉ giữ một cửa sổ Dolphin, mở thư mục mới trong các thẻ"
+
+msgctxt "@option:check Startup Settings"
+msgid "Open new windows in split view mode"
+msgstr "Mở cửa sổ mới ở chế độ khung xem chia đôi"
+
+msgctxt "@option:check Window Startup Settings"
+msgid "Show filter bar"
+msgstr "Hiện thanh lọc"
+
+msgctxt "@option:radio"
+msgid "Full width"
+msgstr "Toàn bộ chiều rộng"
+
+msgctxt "@option:radio"
+msgid "Show home location on startup"
+msgstr "Hiện địa điểm nhà khi khởi động"
+
+msgctxt "@option:radio"
+msgid "Small"
+msgstr "Nhỏ"
+
+msgctxt "@option:radio Long file names"
+msgid "Elide at the end (e.g. ’Some very long….txt')"
+msgstr "Lược bớt ở cuối (vd. ’Một tên rất dài….txt')"
+
+msgctxt "@option:radio Long file names"
+msgid "Elide in the middle (e.g. ’Some very… name.txt')"
+msgstr "Lược bớt ở giữa (vd. ’Một tên rất… dài.txt')"
+
+msgctxt "@option:radio Search in:"
+msgid "File contents"
+msgstr "Nội dung tệp"
+
+msgctxt "@option:radio Search in:"
+msgid "File names"
+msgstr "Tên tệp"
+
+msgctxt "@option:radio Search in:"
+msgid "File names and contents"
+msgstr "Tên và nội dung tệp"
+
+msgctxt "@option:radio Show on startup"
+msgid "Folders, tabs, and window state from last time"
+msgstr "Thư mục, thẻ và trạng thái cửa sổ từ lần trước"
+
+msgctxt "@option:radio size as in tab width"
+msgid "Tab width adapts to folder name"
+msgstr "Chiều rộng thẻ thay đổi theo tên thư mục"
+
+msgctxt "@option:radio size as in tab width"
+msgid "Tabs all have the same fixed width"
+msgstr "Mọi thẻ có cùng chiều rộng cố định"
+
+msgctxt "@option:radio width as in tab width"
+msgid "Tabs span the available width"
+msgstr "Các thẻ trải hết chiều rộng hiện có"
+
+msgctxt "@title"
+msgid "<para>Install additional software to view disk usage statistics<nl/>and identify big files and folders.</para>"
+msgstr "<para>Cài đặt thêm phần mềm để xem thống kê dung lượng đĩa đã dùng<nl/>và tìm ra các tệp và thư mục lớn.</para>"
+
+msgctxt "@title"
+msgid "Free Up Disk Space"
+msgstr "Giải phóng dung lượng đĩa"
+
+msgctxt "@title of a search results page for items of a specified type. %1 is a file type e.g. 'Document', 'Folder'. %2 is a folder name"
+msgid "%1 search results in %2"
+msgstr "Kết quả tìm kiếm %1 trong %2"
+
+msgctxt "@title of a search results page with items matching pre-defined conditions"
+msgid "Search results"
+msgstr "Kết quả tìm kiếm"
+
+msgctxt "@title of a search results page with items matching pre-defined conditions. %1 is a folder name"
+msgid "Search results in %1"
+msgstr "Kết quả tìm kiếm trong %1"
+
+msgctxt "@title of a search results page. %1 and %2 are tags e.g. 'important'"
+msgid "Search items tagged “%1” and “%2”"
+msgstr "Tìm các mục được gắn thẻ “%1” và “%2”"
+
+msgctxt "@title of a search results page. %1 and %2 are tags e.g. 'important'. %3 is a folder name"
+msgid "Search items tagged “%1” and “%2” in %3"
+msgstr "Tìm các mục được gắn thẻ “%1” và “%2” trong %3"
+
+msgctxt "@title of a search results page. %1 is a tag e.g. 'important'"
+msgid "Search items tagged “%1”"
+msgstr "Tìm các mục được gắn thẻ “%1”"
+
+msgctxt "@title of a search results page. %1 is a tag e.g. 'important'. %2 is a folder name"
+msgid "Search items tagged “%1” in %2"
+msgstr "Tìm các mục được gắn thẻ “%1” trong %2"
+
+msgctxt "@title of a search results page. %1 is the search term a user entered"
+msgid "Files containing “%1”"
+msgstr "Tệp chứa “%1”"
+
+msgctxt "@title of a search results page. %1 is the search term a user entered"
+msgid "Search results for “%1”"
+msgstr "Kết quả tìm kiếm cho “%1”"
+
+msgctxt "@title of a search results page. %1 is the search term a user entered, %2 is a folder name"
+msgid "Files containing “%1” in %2"
+msgstr "Tệp chứa “%1” trong %2"
+
+msgctxt "@title of a search results page. %1 is the search term a user entered, %2 is a folder name"
+msgid "Search results for “%1” in %2"
+msgstr "Kết quả tìm kiếm cho “%1” trong %2"
+
+msgctxt "@title of a search. %1 is file type"
+msgid "%1 search results"
+msgstr "Kết quả tìm kiếm %1"
+
+msgctxt "@title:group"
+msgid "Ask for confirmation in KDE applications when:"
+msgstr "Yêu cầu xác nhận trong các ứng dụng KDE khi:"
+
+msgctxt "@title:group"
+msgid "Background: "
+msgstr "Nền: "
+
+msgctxt "@title:group"
+msgid "Browsing: "
+msgstr "Duyệt: "
+
+msgctxt "@title:group"
+msgid "Context Menu Actions"
+msgstr "Hành động trong trình đơn ngữ cảnh"
+
+msgctxt "@title:group"
+msgid "Display style: "
+msgstr "Kiểu hiển thị: "
+
+msgctxt "@title:group"
+msgid "Folder size:"
+msgstr "Kích thước thư mục:"
+
+msgctxt "@title:group"
+msgid "Local storage:"
+msgstr "Kho lưu trữ cục bộ:"
+
+msgctxt "@title:group"
+msgid "Long file names:"
+msgstr "Tên tệp dài:"
+
+msgctxt "@title:group"
+msgid "Remote storage:"
+msgstr "Kho lưu trữ ở xa:"
+
+msgctxt "@title:group"
+msgid "Search in:"
+msgstr "Tìm trong:"
+
+msgctxt "@title:group"
+msgid "Search using:"
+msgstr "Tìm bằng:"
+
+msgctxt "@title:group"
+msgid "Status Bar:"
+msgstr "Thanh trạng thái:"
+
+msgctxt "@title:group"
+msgid "Tab style: "
+msgstr "Kiểu thẻ: "
+
+msgctxt "@title:group"
+msgid "View"
+msgstr "Xem"
+
+msgctxt "@title:group Interface settings"
+msgid "Interface"
+msgstr "Giao diện"
+
+msgctxt "@title:group for filtering files based on their type"
+msgid "File Type:"
+msgstr "Kiểu tệp:"
+
+msgctxt "@title:group for filtering files by modified date"
+msgid "Modified since:"
+msgstr "Sửa đổi từ:"
+
+msgctxt "@title:group for selecting a minimum rating of search results"
+msgid "Rating:"
+msgstr "Đánh giá:"
+
+msgctxt "@title:group for selecting required tags for search results"
+msgid "Tags:"
+msgstr "Thẻ gắn:"
+
+msgctxt "@title:tab"
+msgid "Columns"
+msgstr "Cột"
+
+msgctxt "@title:tab Folders & Tabs settings"
+msgid "Folders && Tabs"
+msgstr "Thư mục && thẻ"
+
+msgctxt "@title:tab General View settings"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "@title:tab Panels settings"
+msgid "Panels"
+msgstr "Bảng"
+
+msgctxt "@title:tab Status & Location bars settings"
+msgid "Status && Location bars"
+msgstr "Thanh trạng thái && thanh địa điểm"
+
+msgctxt "@title:tab how file items columns are displayed"
+msgid "Content Display"
+msgstr "Hiển thị nội dung"
+
+msgctxt "@title:window"
+msgid "Change File Type"
+msgstr "Đổi kiểu tệp"
+
+msgctxt "@title:window"
+msgid "How to Administrate"
+msgstr "Cách dùng quyền quản trị"
+
+msgctxt "@title:window"
+msgid "Risks of Acting as an Administrator"
+msgstr "Rủi ro khi dùng quyền quản trị viên"
+
+msgctxt "@title:window for text input"
+msgid "Rename Tab"
+msgstr "Đổi tên thẻ"
+
+msgctxt "Accessible description for combobox with actions of double click view background setting"
+msgid "Action to trigger when double clicking view background"
+msgstr "Hành động kích hoạt khi bấm đúp vào nền khung xem"
+
+msgctxt "Accessible description for custom command text field of double click view background setting"
+msgid "Enter custom command to trigger when double clicking view background"
+msgstr "Nhập lệnh tự chọn để kích hoạt khi bấm đúp vào nền khung xem"
+
+msgid "Adjust column width to its content"
+msgstr "Chỉnh chiều rộng cột theo nội dung của nó"
+
+msgid "Also hide files with application/x-trash mimetype"
+msgstr "Ẩn cả các tệp có kiểu MIME application/x-trash"
+
+msgid "Ask for confirmation when opening many folders at once."
+msgstr "Yêu cầu xác nhận khi mở nhiều thư mục cùng lúc."
+
+msgid "Ask for confirmation when opening many terminals at once."
+msgstr "Yêu cầu xác nhận khi mở nhiều dòng lệnh cùng lúc."
+
+msgid "Ask for confirmation when renaming file changes its type."
+msgstr "Yêu cầu xác nhận khi việc đổi tên tệp làm đổi kiểu của nó."
+
+msgid "Close split view"
+msgstr "Đóng khung xem chia đôi"
+
+msgid "Close the active pane"
+msgstr "Đóng khung đang hoạt động"
+
+msgid "Close the inactive pane"
+msgstr "Đóng khung không hoạt động"
+
+msgid "Close the right pane"
+msgstr "Đóng khung bên phải"
+
+msgid "Custom Action"
+msgstr "Hành động tự chọn"
+
+msgid "Disk Usage Statistics - all devices"
+msgstr "Thống kê dung lượng đĩa đã dùng - mọi thiết bị"
+
+msgid "Disk Usage Statistics - current device"
+msgstr "Thống kê dung lượng đĩa đã dùng - thiết bị hiện tại"
+
+msgid "Disk Usage Statistics - current folder"
+msgstr "Thống kê dung lượng đĩa đã dùng - thư mục hiện tại"
+
+msgid "Do not show any directory size"
+msgstr "Không hiện kích thước thư mục nào"
+
+msgid "Eliding Mode"
+msgstr "Chế độ lược bớt"
+
+msgid "Enable dynamic view"
+msgstr "Bật khung xem động"
+
+msgid "File Indexing"
+msgstr "Đánh chỉ mục tệp"
+
+msgid "Filter…"
+msgstr "Lọc…"
+
+msgid "How we display the size of directories"
+msgstr "Cách hiển thị kích thước của thư mục"
+
+msgid "Invalid expression"
+msgstr "Biểu thức không hợp lệ"
+
+msgid "KDiskFree"
+msgstr "KDiskFree"
+
+msgid "Left side padding"
+msgstr "Khoảng đệm bên trái"
+
+msgid "Loading…"
+msgstr "Đang tải…"
+
+msgid "Location bar:"
+msgstr "Thanh địa điểm:"
+
+msgid "Maximum number of visible columns before scrolling"
+msgstr "Số cột nhìn thấy tối đa trước khi phải cuộn"
+
+msgid "Minimum column width in pixels"
+msgstr "Chiều rộng cột tối thiểu, tính bằng điểm ảnh"
+
+msgid "Minimum width in pixels of a column adjusted to its content"
+msgstr "Chiều rộng tối thiểu, tính bằng điểm ảnh, của một cột được chỉnh theo nội dung"
+
+msgid "New tab name:"
+msgstr "Tên thẻ mới:"
+
+msgid "No KDE Connect devices found"
+msgstr "Không tìm thấy thiết bị KDE Connect nào"
+
+msgid "No storage found on this device"
+msgstr "Không tìm thấy kho lưu trữ nào trên thiết bị này"
+
+msgid "Place the items closer together"
+msgstr "Đặt các mục gần nhau hơn"
+
+msgid "Place two views side by side"
+msgstr "Đặt hai khung xem cạnh nhau"
+
+msgid "Rename single items inline"
+msgstr "Đổi tên từng mục ngay tại chỗ"
+
+msgid "Renaming multiple items is always done with a dialog window."
+msgstr "Việc đổi tên nhiều mục luôn được thực hiện bằng một cửa sổ hộp thoại."
+
+msgid "Right side padding"
+msgstr "Khoảng đệm bên phải"
+
+msgid "SearchTool"
+msgstr "Công cụ tìm kiếm"
+
+msgid "Search…"
+msgstr "Tìm kiếm…"
+
+msgid "Select Action"
+msgstr "Chọn hành động"
+
+msgid "Should tabs have close buttons"
+msgstr "Các thẻ có nên có nút đóng hay không"
+
+msgid "Should the tab bar always be shown, even when there is only one tab"
+msgstr "Có nên luôn hiện thanh thẻ hay không, kể cả khi chỉ có một thẻ"
+
+msgid "Show 'Copy to other split view' in context menu."
+msgstr "Hiện 'Chép sang khung xem kia' trong trình đơn ngữ cảnh."
+
+msgid "Show 'Move to other split view' in context menu."
+msgstr "Hiện 'Chuyển sang khung xem kia' trong trình đơn ngữ cảnh."
+
+msgid "Show 'Open In Split View' in context menu."
+msgstr "Hiện 'Mở trong khung xem chia đôi' trong trình đơn ngữ cảnh."
+
+msgid "Show item information on hover"
+msgstr "Hiện thông tin của mục khi đảo chuột"
+
+msgid "Show item on hover"
+msgstr "Hiện mục khi đảo chuột"
+
+msgid "Show the content count"
+msgstr "Hiện số lượng nội dung"
+
+msgid "Show the content size"
+msgstr "Hiện kích thước nội dung"
+
+msgid "Simple search"
+msgstr "Tìm kiếm đơn giản"
+
+msgid "Statusbar"
+msgstr "Thanh trạng thái"
+
+msgid "Tab style"
+msgstr "Kiểu thẻ"
+
+msgid ""
+"This will change the file type from \"%1\" to \"%2\".\n"
+"The file's content won't change but applications may no longer recognize it.\n"
+"Do you still want to rename it?"
+msgstr ""
+"Việc này sẽ đổi kiểu tệp từ \"%1\" thành \"%2\".\n"
+"Nội dung của tệp không thay đổi nhưng các ứng dụng có thể không còn nhận ra nó.\n"
+"Bạn vẫn muốn đổi tên nó chứ?"
+
+msgid ""
+"This will make the file type unknown.\n"
+"The file's content won't change but applications may no longer recognize it.\n"
+"Do you still want to rename it?"
+msgstr ""
+"Việc này sẽ làm kiểu tệp trở thành không rõ.\n"
+"Nội dung của tệp không thay đổi nhưng các ứng dụng có thể không còn nhận ra nó.\n"
+"Bạn vẫn muốn đổi tên nó chứ?"
+
+msgctxt "accessibility announcement"
+msgid "Selection mode disabled"
+msgstr "Đã tắt chế độ chọn"
+
+msgctxt "accessibility announcement"
+msgid "Selection mode enabled"
+msgstr "Đã bật chế độ chọn"
+
+msgctxt "accessible name of Dolphin's view container"
+msgid "Location View"
+msgstr "Khung xem địa điểm"
+
+msgctxt "action:button search everywhere"
+msgid "Everywhere"
+msgstr "Mọi nơi"
+
+msgctxt "action:button search from here"
+msgid "Here"
+msgstr "Tại đây"
+
+msgctxt "e.g. 'Show previews for [files of any size]'"
+msgid "files of any size"
+msgstr "tệp có kích thước bất kì"
+
+msgctxt "e.g. 'Show previews for [no file]'"
+msgid "no file"
+msgstr "không tệp nào"
+
+msgctxt "info:tooltip"
+msgid "Restore View Settings to Default Values"
+msgstr "Khôi phục thiết lập xem về giá trị mặc định"
+
+msgctxt "list separator for file tags e.g. all images tagged 'family & party & 2025'"
+msgid " && "
+msgstr " && "
+
+msgctxt "option:check"
+msgid "Also hide backup files while hiding hidden files"
+msgstr "Ẩn cả tệp sao lưu khi ẩn các tệp ẩn"
+
+msgctxt "option:check"
+msgid "Rename single items inline"
+msgstr "Đổi tên từng mục ngay tại chỗ"
+
+msgctxt "option:check"
+msgid "Use icons view mode for locations which mostly contain media files"
+msgstr "Dùng chế độ xem biểu tượng cho các địa điểm chứa chủ yếu là tệp phương tiện"
+
+msgctxt "option:radio"
+msgid "Show no size"
+msgstr "Không hiện kích thước"
+
+msgctxt "option:radio"
+msgid "Show number of items"
+msgstr "Hiện số mục"
+
+msgctxt "option:radio"
+msgid "Show size of contents, up to "
+msgstr "Hiện kích thước nội dung, tối đa "
+
+msgctxt "tag-format-pattern <numbereditem> rich"
+msgid "<li>%1</li>"
+msgstr "<li>%1</li>"
+
+msgctxt "tag-format-pattern <numberedlist> rich"
+msgid "<ol>%1</ol>"
+msgstr "<ol>%1</ol>"
+
+msgctxt "used as a prefix in a spinbox showing e.g. 'Show previews for [files below 3 MiB]'"
+msgid "files below "
+msgstr "tệp dưới "

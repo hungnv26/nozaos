@@ -311,6 +311,104 @@ check "The update policy requires a signature on NozaOS images" policy_names_key
 check "The published image's signature is accepted" signature_accepted
 check "The image is refused when checked against another key" wrong_key_refused
 
+### Vietnamese (section 11 of the change plan)
+# The test account is in English. These start single programs in Vietnamese,
+# the way an account that chose Vietnamese gets the whole desktop.
+in_vietnamese() { LANGUAGE=vi LANG=vi_VN.UTF-8 "$@"; }
+says() {
+    local program="$1" text="$2" wanted="$3" got
+    got="$(in_vietnamese gettext -d "${program}" -- "${text}")"
+    [[ "${got}" == "${wanted}" ]] || { echo "${program}: '${text}' comes out as '${got}', expected '${wanted}'"; return 1; }
+}
+# What the session's start-up script makes of a system set to a language.
+language_order_for() {
+    (
+        unset LANGUAGE LC_ALL LC_MESSAGES
+        LANG="$1"
+        # As for an account that has chosen nothing itself yet.
+        XDG_CONFIG_HOME="$(mktemp -d)"
+        export XDG_CONFIG_HOME
+        # shellcheck source=system_files/etc/xdg/plasma-workspace/env/nozaos-language.sh
+        . /etc/xdg/plasma-workspace/env/nozaos-language.sh
+        [[ "${LANGUAGE:-}" == "$2" ]] || { echo "LANG=$1 gives LANGUAGE='${LANGUAGE:-}', expected '$2'"; exit 1; }
+    )
+}
+language_follows_choice() {
+    language_order_for vi_VN.UTF-8 "" && language_order_for en_US.UTF-8 "en@nozaos:en_US" &&
+        language_order_for en_GB.UTF-8 "en@nozaos:en_GB:en_US"
+}
+vietnamese_texts() {
+    says dolphin "Dolphin" "Tệp" && says kcm_nozaos_ai "Saved." "Đã lưu." &&
+        says plasma_applet_org.nozaos.startmenu "Pinned" "Đã ghim" && says nozaos "Not now" "Để sau" &&
+        says nozaos-ai "Disk space" "Dung lượng đĩa"
+}
+# Texts in Qt's own format (the search box, the menu of a text field) are
+# checked by reading the files the build wrote.
+vietnamese_qt_texts() {
+    python3 - << 'PY'
+import sys
+for path, text in (("/usr/share/locale/vi/LC_MESSAGES/libkirigami6_qt.qm", "Tìm kiếm…"),
+                   ("/usr/share/locale/vi/LC_MESSAGES/qqc2desktopstyle_qt.qm", "Dán"),
+                   ("/usr/share/qt6/translations/qtbase_vi.qm", "Chọn tất cả")):
+    try:
+        data = open(path, "rb").read()
+    except OSError as error:
+        sys.exit(f"{error}")
+    if text.encode("utf-16-be") not in data:
+        sys.exit(f"{path} does not hold '{text}'")
+PY
+}
+vietnamese_names_in_menu() {
+    has_line 'Name[vi]=Tệp' /usr/share/applications/org.kde.dolphin.desktop &&
+        has_line 'Name[vi]=Cài đặt' /usr/share/applications/systemsettings.desktop &&
+        has_line 'Name[vi]=Máy tính này' /usr/share/applications/nozaos-this-pc.desktop &&
+        has_line 'Name[vi]=Thùng rác' /etc/skel/Desktop/trash.desktop
+}
+vietnamese_files_window() {
+    local pid tries=0
+    in_vietnamese dolphin --new-window "${HOME}" > /dev/null 2>&1 &
+    pid=$!
+    while ((tries++ < 6)); do
+        sleep 5
+        window_titled "Nhà — Tệp" > /dev/null && break
+    done
+    window_titled "Nhà — Tệp" || { kill "${pid}" 2> /dev/null; return 1; }
+    spectacle -b -n -f -o "${WORK}/vi-files.png" > /dev/null 2>&1 || true
+    kill "${pid}" 2> /dev/null || true
+}
+# The page's name comes from inside the page's own program, so this also shows
+# that the names in settings_pages/*/*.json reach the build.
+vietnamese_settings_page() {
+    pkill -x systemsettings || true
+    in_vietnamese systemsettings kcm_nozaos_update > /tmp/settings-page-vi.log 2>&1 &
+    sleep 10
+    window_titled "Cập nhật NozaOS — Cài đặt" || return 1
+    spectacle -b -n -f -o "${WORK}/vi-settings.png" > /dev/null 2>&1 || true
+    if grep -q "Error loading QML" /tmp/settings-page-vi.log; then
+        grep -m3 "qml" /tmp/settings-page-vi.log
+        return 1
+    fi
+}
+vietnamese_checkup() {
+    in_vietnamese nozaos-ai --direct checkup disk > "${WORK}/checkup-vi.txt" 2>&1
+    grep -q '^Dung lượng đĩa' "${WORK}/checkup-vi.txt" || { cat "${WORK}/checkup-vi.txt"; return 1; }
+}
+vietnamese_typing_ready() {
+    rpm -q --quiet fcitx5 fcitx5-unikey kcm-fcitx5 hunspell-vi || { echo "a package is missing"; return 1; }
+    # An account in English keeps the on-screen keyboard as its input method.
+    [[ "$(setting kwinrc Wayland InputMethod)" != *fcitx* ]] || { echo "Fcitx is switched on for an English account"; return 1; }
+}
+check "The language order follows the language chosen" language_follows_choice
+check "Vietnamese: NozaOS's own screens and names have their texts" vietnamese_texts
+check "Vietnamese: the search box and text-field menu have their texts" vietnamese_qt_texts
+check "Vietnamese: apps and desktop icons have their names" vietnamese_names_in_menu
+check "Vietnamese: a check-up comes out in Vietnamese" vietnamese_checkup
+check "Vietnamese typing is installed, and off for an English account" vietnamese_typing_ready
+if ((!on_pc)); then
+    check "Vietnamese: the Files window is titled Nhà — Tệp" vietnamese_files_window
+    check "Vietnamese: Settings opens the update page under its Vietnamese name" vietnamese_settings_page
+fi
+
 ### Built-in AI (change plan 8)
 # Runs last among the checks, because one of them switches the theme and back.
 ai() { nozaos-ai "$@" < /dev/null; }
@@ -371,7 +469,8 @@ win_c_opens_assistant() {
     local answer
     answer="$(busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel action i "$((0x10000043))" 2>&1)"
     [[ "${answer}" == *'"plasmashell"'*'"activate widget '* ]] || { echo "the key runs: ${answer}"; return 1; }
-    grep -q -E '^activate widget [0-9]+=Meta\+C,.*NozaOS Assistant' "${HOME}/.config/kglobalshortcutsrc" || {
+    # The key's description is in the desktop's language; the key is not.
+    grep -q -E '^activate widget [0-9]+=Meta\+C,' "${HOME}/.config/kglobalshortcutsrc" || {
         grep 'activate widget' "${HOME}/.config/kglobalshortcutsrc"
         return 1
     }
@@ -446,6 +545,13 @@ if ((installed)); then
     check "The hardware clock is read as UTC" clock_read_as_utc
 fi
 
+# For the test's last start, which shows the login screen and the desktop of
+# a system set to Vietnamese: the CI machine types "sh setvi.sh" (it can only
+# type lower-case letters) and then the test account's password.
+if ((!on_pc)); then
+    printf '%s\n' '#!/bin/sh' 'sudo localectl set-locale LANG=vi_VN.UTF-8' > "${HOME}/setvi.sh"
+fi
+
 echo "DONE  passed=${passed} failed=${failed}" >> "${RESULTS}"
 
 ### Logs for whoever reads the test run
@@ -485,6 +591,11 @@ curl -s -T "${WORK}/wine.txt" "${HOST}/wine.txt"
 if [[ -f "${WORK}/ai-activity.txt" ]]; then
     curl -s -T "${WORK}/ai-activity.txt" "${HOST}/ai-activity.txt"
 fi
+for shot in vi-files.png vi-settings.png; do
+    if [[ -s "${WORK}/${shot}" ]]; then
+        curl -s -T "${WORK}/${shot}" "${HOST}/${shot}"
+    fi
+done
 if [[ -f "${WORK}/wine-diagnosis.txt" ]]; then
     curl -s -T "${WORK}/wine-diagnosis.txt" "${HOST}/wine-diagnosis.txt"
 fi

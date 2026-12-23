@@ -1,0 +1,29 @@
+# plasma_applet_org.kde.plasma.notes: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button pin popup for panel widget"
+msgid "Keep Open"
+msgstr "Giữ cho mở"
+
+msgctxt "@item:inmenu"
+msgid "Transparent"
+msgstr "Trong suốt"
+
+msgctxt "@item:inmenu"
+msgid "Transparent Light"
+msgstr "Trong suốt, chữ sáng"
+
+msgid "A transparent sticky note"
+msgstr "Mảnh giấy nhớ trong suốt"
+
+msgid "A transparent sticky note with light text"
+msgstr "Mảnh giấy nhớ trong suốt với chữ sáng"

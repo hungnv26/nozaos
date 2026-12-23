@@ -1,0 +1,82 @@
+# plasma_applet_org.kde.plasma.webbrowser: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Change Web Browser's icon"
+msgstr "Đổi biểu tượng của trình duyệt web"
+
+msgctxt "@action:button"
+msgid "Go Home"
+msgstr "Về trang chủ"
+
+msgctxt "@action:button keep this widget's pop-up open until explicitly dismissed"
+msgid "Keep open"
+msgstr "Giữ cho mở"
+
+msgctxt "@info:tooltip"
+msgid "Icon name is \"%1\""
+msgstr "Tên biểu tượng là \"%1\""
+
+msgctxt "@info:whatsthis"
+msgid "Choose an icon for Web Browser"
+msgstr "Chọn một biểu tượng cho trình duyệt web"
+
+msgctxt "@info:whatsthis"
+msgid "Current icon is %1. Click to open menu to change the current icon or reset to the default icon."
+msgstr "Biểu tượng hiện tại là %1. Bấm để mở trình đơn để thay đổi biểu tượng hiện tại hoặc đặt lại về biểu tượng mặc định."
+
+msgctxt "@item:inmenu Open icon chooser dialog"
+msgid "Choose…"
+msgstr "Chọn…"
+
+msgctxt "@item:inmenu Reset icon to default"
+msgid "Reset to default icon"
+msgstr "Đặt lại về biểu tượng mặc định"
+
+msgctxt "@option:check"
+msgid "Display Navigation Bar"
+msgstr "Hiện thanh điều hướng"
+
+msgctxt "@option:radio"
+msgid "Always load this page:"
+msgstr "Luôn tải trang này:"
+
+msgctxt "@option:radio"
+msgid "Load last-visited page"
+msgstr "Tải trang xem gần nhất"
+
+msgctxt "@option:radio"
+msgid "Private Browsing"
+msgstr "Duyệt web riêng tư"
+
+msgctxt "@option:radio"
+msgid "Website's favicon"
+msgstr "Favicon của trang web"
+
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Diện mạo"
+
+msgctxt "@title:group"
+msgid "Browser Settings:"
+msgstr "Thiết lập trình duyệt:"
+
+msgctxt "@title:group"
+msgid "Icon:"
+msgstr "Biểu tượng:"
+
+msgctxt "@title:group"
+msgid "On startup:"
+msgstr "Khi khởi động:"
+
+msgid "Open Default URL"
+msgstr "Mở URL mặc định"

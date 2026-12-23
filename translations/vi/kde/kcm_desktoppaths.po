@@ -1,0 +1,87 @@
+# kcm_desktoppaths: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Choose new location"
+msgstr "Chọn địa điểm mới"
+
+msgctxt "@info:tooltip and accessible description"
+msgid "This folder contains all the files you see on your desktop."
+msgstr "Thư mục này chứa mọi tệp bạn thấy trên bàn làm việc."
+
+msgctxt "@info:tooltip and accessible description"
+msgid "This folder will be used by default for publicly-shared files when network sharing is enabled."
+msgstr "Thư mục này sẽ được dùng mặc định cho các tệp chia sẻ công khai khi bật chia sẻ qua mạng."
+
+msgctxt "@info:tooltip and accessible description"
+msgid "This folder will be used by default to open or save documents."
+msgstr "Thư mục này sẽ được dùng mặc định để mở hoặc lưu tài liệu."
+
+msgctxt "@info:tooltip and accessible description"
+msgid "This folder will be used by default to open or save file templates."
+msgstr "Thư mục này sẽ được dùng mặc định để mở hoặc lưu các tệp mẫu."
+
+msgctxt "@info:tooltip and accessible description"
+msgid "This folder will be used by default to open or save image files."
+msgstr "Thư mục này sẽ được dùng mặc định để mở hoặc lưu các tệp ảnh."
+
+msgctxt "@info:tooltip and accessible description"
+msgid "This folder will be used by default to open or save music files."
+msgstr "Thư mục này sẽ được dùng mặc định để mở hoặc lưu các tệp nhạc."
+
+msgctxt "@info:tooltip and accessible description"
+msgid "This folder will be used by default to open or save projects."
+msgstr "Thư mục này sẽ được dùng mặc định để mở hoặc lưu các dự án."
+
+msgctxt "@info:tooltip and accessible description"
+msgid "This folder will be used by default to open or save video files."
+msgstr "Thư mục này sẽ được dùng mặc định để mở hoặc lưu các tệp phim."
+
+msgctxt "@info:tooltip and accessible description"
+msgid "This folder will be used by default to save your downloaded items."
+msgstr "Thư mục này sẽ được dùng mặc định để lưu các mục bạn tải về."
+
+msgctxt "@label:textbox"
+msgid "Desktop folder:"
+msgstr "Thư mục bàn làm việc:"
+
+msgctxt "@label:textbox"
+msgid "Documents folder:"
+msgstr "Thư mục tài liệu:"
+
+msgctxt "@label:textbox"
+msgid "Downloads folder:"
+msgstr "Thư mục tải về:"
+
+msgctxt "@label:textbox"
+msgid "Music folder:"
+msgstr "Thư mục nhạc:"
+
+msgctxt "@label:textbox"
+msgid "Pictures folder:"
+msgstr "Thư mục ảnh:"
+
+msgctxt "@label:textbox"
+msgid "Projects folder:"
+msgstr "Thư mục dự án:"
+
+msgctxt "@label:textbox"
+msgid "Public folder:"
+msgstr "Thư mục công khai:"
+
+msgctxt "@label:textbox"
+msgid "Templates folder:"
+msgstr "Thư mục mẫu:"
+
+msgctxt "@label:textbox"
+msgid "Videos folder:"
+msgstr "Thư mục phim:"

@@ -1,0 +1,185 @@
+# plasma_applet_org.kde.plasma.kickoff: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button Pin widget open if it loses focus, icon-only button, for tooltip/Accessible"
+msgid "Keep Open"
+msgstr "Giữ cho mở"
+
+msgctxt "@action:button icon-only, for tooltip/Accessible"
+msgid "Open user settings"
+msgstr "Mở thiết lập người dùng"
+
+msgctxt "@action:button opens plasmasearch kcm"
+msgid "Configure Search Plugins…"
+msgstr "Cấu hình phần cài cắm tìm kiếm…"
+
+msgctxt "@action:inmenu launches kmenuedit"
+msgid "Edit Applications…"
+msgstr "Sửa ứng dụng…"
+
+msgctxt "@info:tooltip"
+msgid "Icon name is \"%1\""
+msgstr "Tên biểu tượng là \"%1\""
+
+msgctxt "@info:whatsthis"
+msgid "This doesn't affect how applications are sorted in either search results or the favorites page."
+msgstr "Thiết lập này không ảnh hưởng đến cách sắp xếp ứng dụng trong kết quả tìm kiếm hay trang ưa thích."
+
+msgctxt "@info:whatsthis Accessible description"
+msgid "Grid with %1 rows, %2 columns"
+msgstr "Lưới có %1 hàng, %2 cột"
+
+msgctxt "@item:inlistbox"
+msgid "Description (Name)"
+msgstr "Mô tả (Tên)"
+
+msgctxt "@item:inlistbox"
+msgid "Description only"
+msgstr "Chỉ mô tả"
+
+msgctxt "@item:inlistbox"
+msgid "Name (Description)"
+msgstr "Tên (Mô tả)"
+
+msgctxt "@item:inlistbox"
+msgid "Name only"
+msgstr "Chỉ tên"
+
+msgctxt "@label Accessible name for badge"
+msgid "Newly-installed application"
+msgstr "Ứng dụng mới cài đặt"
+
+msgctxt "@label Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Mới!"
+
+msgctxt "@label prefix for icon-only button"
+msgid "Icon:"
+msgstr "Biểu tượng:"
+
+msgctxt "@label:group prefix for radio button group"
+msgid "Sidebar position:"
+msgstr "Vị trí thanh bên:"
+
+msgctxt "@label:listbox"
+msgid "Show applications as:"
+msgstr "Hiện ứng dụng dưới dạng:"
+
+msgctxt "@option:check"
+msgid "Highlight newly-installed applications"
+msgstr "Tô sáng các ứng dụng mới cài đặt"
+
+msgctxt "@option:check"
+msgid "Show action button captions"
+msgstr "Hiện chữ trên các nút hành động"
+
+msgctxt "@option:check"
+msgid "Sort applications alphabetically"
+msgstr "Sắp xếp ứng dụng theo bảng chữ cái"
+
+msgctxt "@option:check"
+msgid "Switch sidebar categories when hovering over them"
+msgstr "Chuyển danh mục ở thanh bên khi đảo chuột qua"
+
+msgctxt "@option:check"
+msgid "Use compact list item style"
+msgstr "Dùng kiểu mục danh sách gọn"
+
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
+msgid "In a grid"
+msgstr "Dạng lưới"
+
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
+msgid "In a list"
+msgstr "Dạng danh sách"
+
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a grid'"
+msgid "In a grid"
+msgstr "Dạng lưới"
+
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a list'"
+msgid "In a list"
+msgstr "Dạng danh sách"
+
+msgctxt "@option:radio Show buttons for"
+msgid "Power"
+msgstr "Nguồn"
+
+msgctxt "@option:radio Show buttons for"
+msgid "Power and session"
+msgstr "Nguồn và phiên"
+
+msgctxt "@option:radio Show buttons for"
+msgid "Session"
+msgstr "Phiên"
+
+msgctxt "@option:radio sidebar position"
+msgid "Left"
+msgstr "Trái"
+
+msgctxt "@option:radio sidebar position"
+msgid "Right"
+msgstr "Phải"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "@title:group prefix for radio button group"
+msgid "Show buttons for:"
+msgstr "Hiện các nút cho:"
+
+msgctxt "@title:group prefix for radio button group"
+msgid "Show favorites:"
+msgstr "Hiện mục ưa thích:"
+
+msgctxt "@title:group prefix for radio button group"
+msgid "Show other applications:"
+msgstr "Hiện các ứng dụng khác:"
+
+msgctxt "@title:menu menubutton"
+msgid "More"
+msgstr "Thêm"
+
+msgctxt "@title:menu menubutton"
+msgid "Power"
+msgstr "Nguồn"
+
+msgctxt "@title:menu menubutton"
+msgid "Session"
+msgstr "Phiên"
+
+msgctxt "@title:menu menubutton"
+msgid "Session and Power"
+msgstr "Phiên và nguồn"
+
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Applications"
+msgstr "Ứng dụng"
+
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Places"
+msgstr "Địa điểm"
+
+msgctxt "Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Mới!"
+
+msgid "Newly-installed application"
+msgstr "Ứng dụng mới cài đặt"
+
+msgid "There is a newly-installed application in this category"
+msgstr "Có một ứng dụng mới cài đặt trong danh mục này"
+
+msgctxt "option:radio sidebar position"
+msgid "Left"
+msgstr "Trái"

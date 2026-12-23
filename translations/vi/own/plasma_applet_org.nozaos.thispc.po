@@ -1,0 +1,62 @@
+# plasma_applet_org.nozaos.thispc: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "Desktop"
+msgstr "Bàn làm việc"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "Documents"
+msgstr "Tài liệu"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "Downloads"
+msgstr "Tải về"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "Music"
+msgstr "Nhạc"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "Pictures"
+msgstr "Ảnh"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "Videos"
+msgstr "Phim"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "This PC"
+msgstr "Máy tính này"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "System disk"
+msgstr "Ổ đĩa hệ thống"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "USB drive"
+msgstr "Ổ USB"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "Local disk"
+msgstr "Ổ đĩa cục bộ"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "%1 free of %2"
+msgstr "Còn trống %1 trên %2"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "Folders"
+msgstr "Thư mục"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.thispc/contents/ui/main.qml
+msgid "Devices and drives"
+msgstr "Thiết bị và ổ đĩa"

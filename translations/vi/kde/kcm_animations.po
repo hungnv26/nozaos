@@ -1,0 +1,70 @@
+# kcm_animations: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info:tooltip"
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgctxt "@info:tooltip"
+msgid "Some applications do not support this setting: In particular, GTK applications cannot change animation duration, but will still disable animations when <interface>animation speed</interface> is <interface>Instant</interface>."
+msgstr "Một số ứng dụng không hỗ trợ thiết lập này: cụ thể, các ứng dụng GTK không đổi được thời lượng hiệu ứng động, nhưng vẫn sẽ tắt hiệu ứng động khi <interface>tốc độ hiệu ứng động</interface> là <interface>Tức thì</interface>."
+
+msgctxt "@item:inlistbox"
+msgid "None"
+msgstr "Không"
+
+msgctxt "@label:listbox"
+msgid "Peek at desktop:"
+msgstr "Ngó qua bàn làm việc:"
+
+msgctxt "@label:listbox"
+msgid "Virtual desktop switching:"
+msgstr "Chuyển bàn làm việc ảo:"
+
+msgctxt "@label:listbox"
+msgid "Window full screen:"
+msgstr "Cửa sổ toàn màn hình:"
+
+msgctxt "@label:listbox"
+msgid "Window maximize:"
+msgstr "Phóng to cửa sổ:"
+
+msgctxt "@label:listbox"
+msgid "Window minimize:"
+msgstr "Thu nhỏ cửa sổ:"
+
+msgctxt "@label:listbox"
+msgid "Window open/close:"
+msgstr "Mở/đóng cửa sổ:"
+
+msgctxt "@option:check %1 is the name of an animation, e.g. 'Login' or 'Logout'"
+msgid "%1:"
+msgstr "%1:"
+
+msgctxt "@title:group"
+msgid "Desktop animations"
+msgstr "Hiệu ứng động của bàn làm việc"
+
+msgctxt "@title:group translate as short as possible"
+msgid "More effects settings:"
+msgstr "Thiết lập hiệu ứng khác:"
+
+msgctxt "Animation speed"
+msgid "Instant"
+msgstr "Tức thì"
+
+msgctxt "Animation speed"
+msgid "Slow"
+msgstr "Chậm"
+
+msgid "Global animation speed:"
+msgstr "Tốc độ hiệu ứng động toàn cục:"

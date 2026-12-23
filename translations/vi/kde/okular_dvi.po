@@ -1,0 +1,228 @@
+# okular_dvi: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid ""
+"\n"
+"\n"
+"This probably means that either you found a bug in Okular,\n"
+"or that the DVI file, or auxiliary files (such as font files, \n"
+"or virtual font files) were really badly broken.\n"
+"Okular will abort after this message. If you believe that you \n"
+"found a bug, or that Okular should behave better in this situation\n"
+"please report the problem."
+msgstr ""
+"\n"
+"\n"
+"Điều này có lẽ nghĩa là bạn đã tìm thấy một lỗi trong Okular,\n"
+"hoặc tệp DVI hay các tệp phụ trợ (như tệp phông chữ \n"
+"hay tệp phông chữ ảo) đã hỏng rất nặng.\n"
+"Okular sẽ huỷ bỏ sau thông điệp này. Nếu bạn tin rằng mình đã \n"
+"tìm thấy một lỗi, hoặc Okular nên ứng xử tốt hơn trong tình huống này,\n"
+"vui lòng báo cáo vấn đề."
+
+msgid "<qt><p>Okular could not locate the program <em>dvips</em> on your computer. That program is essential for the export function to work.</p><p>Hint to the perplexed system administrator: Okular uses the PATH environment variable when looking for programs.</p></qt>"
+msgstr "<qt><p>Okular không tìm được chương trình <em>dvips</em> trên máy tính của bạn. Chương trình đó là thiết yếu để chức năng xuất hoạt động.</p><p>Gợi ý cho quản trị viên hệ thống đang bối rối: Okular dùng biến môi trường PATH khi tìm các chương trình.</p></qt>"
+
+msgid "<qt><p>Okular was not able to locate all the font files which are necessary to display the current DVI file. Your document might be unreadable.</p><p><small><b>PATH:</b> %1</small></p><p><small>%2</small></p></qt>"
+msgstr "<qt><p>Okular không tìm được tất cả các tệp phông chữ cần thiết để hiển thị tệp DVI hiện tại. Tài liệu của bạn có thể không đọc được.</p><p><small><b>PATH:</b> %1</small></p><p><small>%2</small></p></qt>"
+
+msgid "<qt><p>The PDF-file %1 could not be converted to PostScript. Some graphic elements in your document will therefore not be displayed.</p><p><b>Possible reason:</b> The file %1 might be broken, or might not be a PDF-file at all. This is the output of the <strong>pdf2ps</strong> program that Okular used:</p><p><strong>%2</strong></p></qt>"
+msgstr "<qt><p>Không chuyển đổi được tệp PDF %1 sang PostScript. Do đó một số phần tử đồ hoạ trong tài liệu của bạn sẽ không được hiển thị.</p><p><b>Lý do có thể:</b> Tệp %1 có thể bị hỏng, hoặc có thể hoàn toàn không phải là tệp PDF. Đây là đầu ra của chương trình <strong>pdf2ps</strong> mà Okular đã dùng:</p><p><strong>%2</strong></p></qt>"
+
+msgid "<qt><p>The external program <strong>pdf2ps</strong> could not be started. As a result, the PDF-file %1 could not be converted to PostScript. Some graphic elements in your document will therefore not be displayed.</p><p><b>Possible reason:</b> The program <strong>pdf2ps</strong> may not be installed on your system, or cannot be found in the current search path.</p><p><b>What you can do:</b> The program <strong>pdf2ps</strong> is normally contained in distributions of the ghostscript PostScript interpreter system. If ghostscript is not installed on your system, you could install it now. If you are sure that ghostscript is installed, try to use <strong>pdf2ps</strong> from the command line to check if it really works.</p><p><em>PATH:</em> %2</p></qt>"
+msgstr "<qt><p>Không khởi chạy được chương trình bên ngoài <strong>pdf2ps</strong>. Vì vậy, không chuyển đổi được tệp PDF %1 sang PostScript. Do đó một số phần tử đồ hoạ trong tài liệu của bạn sẽ không được hiển thị.</p><p><b>Lý do có thể:</b> Chương trình <strong>pdf2ps</strong> có thể chưa được cài đặt trên hệ thống của bạn, hoặc không tìm được trong đường dẫn tìm kiếm hiện tại.</p><p><b>Việc bạn có thể làm:</b> Chương trình <strong>pdf2ps</strong> thường có trong các bản phân phối của hệ thống thông dịch PostScript ghostscript. Nếu ghostscript chưa được cài đặt trên hệ thống của bạn, bạn có thể cài đặt nó ngay. Nếu bạn chắc chắn rằng ghostscript đã được cài đặt, hãy thử dùng <strong>pdf2ps</strong> từ dòng lệnh để kiểm tra xem nó có thật sự hoạt động không.</p><p><em>PATH:</em> %2</p></qt>"
+
+msgid "<qt><p>There were problems running <em>kpsewhich</em>. As a result, some font files could not be located, and your document might be unreadable.<br/>Possible reason: the <em>kpsewhich</em> program is perhaps not installed on your system, or it cannot be found in the current search path.</p><p><small><b>PATH:</b> %1</small></p><p><small>%2</small></p></qt>"
+msgstr "<qt><p>Đã có vấn đề khi chạy <em>kpsewhich</em>. Vì vậy, không tìm được một số tệp phông chữ, và tài liệu của bạn có thể không đọc được.<br/>Lý do có thể: chương trình <em>kpsewhich</em> có lẽ chưa được cài đặt trên hệ thống của bạn, hoặc không tìm được trong đường dẫn tìm kiếm hiện tại.</p><p><small><b>PATH:</b> %1</small></p><p><small>%2</small></p></qt>"
+
+msgid "<qt>The external program 'dvips', which was used to export the file, reported an error. You might wish to look at the <strong>document info dialog</strong> which you will find in the File-Menu for a precise error report.</qt>"
+msgstr "<qt>Chương trình bên ngoài 'dvips', được dùng để xuất tệp, đã báo một lỗi. Bạn có thể xem <strong>hộp thoại thông tin tài liệu</strong> trong trình đơn Tệp để có báo cáo lỗi chính xác.</qt>"
+
+msgid "<qt>The font generation by <em>kpsewhich</em> was aborted (exit code %1, error %2). As a result, some font files could not be located, and your document might be unreadable.</qt>"
+msgstr "<qt>Việc tạo phông chữ bằng <em>kpsewhich</em> đã bị huỷ bỏ (mã thoát %1, lỗi %2). Vì vậy, không tìm được một số tệp phông chữ, và tài liệu của bạn có thể không đọc được.</qt>"
+
+msgid "<qt>This DVI file refers to external graphic files which are not in PostScript format, and cannot be handled by the <em>dvips</em> program that Okular uses internally to print or to export to PostScript. The functionality that you require is therefore unavailable in this version of Okular.</qt>"
+msgstr "<qt>Tệp DVI này tham chiếu đến các tệp đồ hoạ bên ngoài không ở định dạng PostScript, và chương trình <em>dvips</em> mà Okular dùng nội bộ để in hoặc xuất sang PostScript không xử lý được chúng. Do đó chức năng bạn cần không có trong phiên bản Okular này.</qt>"
+
+msgid "All external PostScript files were embedded into your document."
+msgstr "Tất cả các tệp PostScript bên ngoài đã được nhúng vào tài liệu của bạn."
+
+msgid "An illegal command was encountered."
+msgstr "Đã gặp một lệnh không hợp lệ."
+
+msgid "Bad pk file (%1), too many bits"
+msgstr "Tệp pk hỏng (%1), quá nhiều bit"
+
+msgid "Cannot find font %1, file %2."
+msgstr "Không tìm thấy phông chữ %1, tệp %2."
+
+msgid "Cannot open font file %1."
+msgstr "Không mở được tệp phông chữ %1."
+
+msgid "Cannot recognize format for font file %1"
+msgstr "Không nhận ra định dạng của tệp phông chữ %1"
+
+msgid "Checksum mismatch for font file %1"
+msgstr "Tổng kiểm không khớp cho tệp phông chữ %1"
+
+msgid "Currently generating %1 at %2 dpi…"
+msgstr "Đang tạo %1 ở %2 dpi…"
+
+msgid "Embedding %1"
+msgstr "Đang nhúng %1"
+
+msgid "Error in DVIfile '%1', page %2. Color pop command issued when the color stack is empty."
+msgstr "Lỗi trong tệp DVI '%1', trang %2. Lệnh lấy màu ra được phát khi ngăn xếp màu trống."
+
+msgid "Error in DVIfile '%1', page %2. Could not interpret angle in text rotation special."
+msgstr "Lỗi trong tệp DVI '%1', trang %2. Không diễn giải được góc trong lệnh đặc biệt xoay văn bản."
+
+msgid ""
+"Fatal error.\n"
+"\n"
+msgstr ""
+"Lỗi nghiêm trọng.\n"
+"\n"
+
+msgid "File corruption. %1"
+msgstr "Tệp bị hỏng. %1"
+
+msgid ""
+"File not found: \n"
+" %1"
+msgstr ""
+"Không tìm thấy tệp: \n"
+" %1"
+
+msgid "Font file not found"
+msgstr "Không tìm thấy tệp phông chữ"
+
+msgid "Font has non-square aspect ratio "
+msgstr "Phông chữ có tỉ lệ khung hình không vuông "
+
+msgid "FreeType is unable to load glyph #%1 from font file %2."
+msgstr "FreeType không tải được hình chữ #%1 từ tệp phông chữ %2."
+
+msgid "FreeType is unable to load metric for glyph #%1 from font file %2."
+msgstr "FreeType không tải được số đo cho hình chữ #%1 từ tệp phông chữ %2."
+
+msgid "FreeType is unable to render glyph #%1 from font file %2."
+msgstr "FreeType không kết xuất được hình chữ #%1 từ tệp phông chữ %2."
+
+msgid "FreeType reported an error when setting the character size for font file %1."
+msgstr "FreeType đã báo lỗi khi đặt cỡ ký tự cho tệp phông chữ %1."
+
+msgid "Generator/Date"
+msgstr "Trình tạo/Ngày"
+
+msgid "Glyph #%1 from font file %2 is empty."
+msgstr "Hình chữ #%1 từ tệp phông chữ %2 bị trống."
+
+msgid "Glyph #%1 is empty."
+msgstr "Hình chữ #%1 bị trống."
+
+msgid ""
+"Malformed parameter in the epsf special command.\n"
+"Expected a float to follow %1 in %2"
+msgstr ""
+"Tham số sai dạng trong lệnh đặc biệt epsf.\n"
+"Cần một số thực theo sau %1 trong %2"
+
+msgid "Not all PostScript files could be embedded into your document. %1"
+msgstr "Không nhúng được tất cả các tệp PostScript vào tài liệu của bạn. %1"
+
+msgid "Okular was not able to locate the place in the DVI file which corresponds to line %1 in the TeX-file %2."
+msgstr "Okular không tìm được vị trí trong tệp DVI tương ứng với dòng %1 trong tệp TeX %2."
+
+msgid "Page %1: The PDF file <strong>%2</strong> could not be converted to PostScript.<br>"
+msgstr "Trang %1: Không chuyển đổi được tệp PDF <strong>%2</strong> sang PostScript.<br>"
+
+msgid "Page %1: The PostScript file <strong>%2</strong> could not be found.<br>"
+msgstr "Trang %1: Không tìm thấy tệp PostScript <strong>%2</strong>.<br>"
+
+msgid "TexFont_PK::operator[]: Character %1 not defined in font %2"
+msgstr "TexFont_PK::operator[]: Ký tự %1 không được định nghĩa trong phông chữ %2"
+
+msgid "That makes 25 errors. Further error messages will not be printed."
+msgstr "Như vậy là 25 lỗi. Các thông báo lỗi tiếp theo sẽ không được in ra."
+
+msgid "The DVI code referred to a font which was not previously defined."
+msgstr "Mã DVI đã tham chiếu đến một phông chữ chưa được định nghĩa trước đó."
+
+msgid "The DVI code referred to font #%1, which was not previously defined."
+msgstr "Mã DVI đã tham chiếu đến phông chữ #%1, vốn chưa được định nghĩa trước đó."
+
+msgid "The DVI code set a character of an unknown font."
+msgstr "Mã DVI đã đặt một ký tự của một phông chữ không rõ."
+
+msgid "The DVI file contains an invalid special command."
+msgstr "Tệp DVI chứa một lệnh đặc biệt không hợp lệ."
+
+msgid "The DVI file contains the wrong version of DVI output for this program. Hint: If you use the typesetting system Omega, you have to use a special program, such as oxdvi."
+msgstr "Tệp DVI chứa phiên bản đầu ra DVI không đúng cho chương trình này. Gợi ý: Nếu bạn dùng hệ thống sắp chữ Omega, bạn phải dùng một chương trình đặc biệt, chẳng hạn oxdvi."
+
+msgid "The DVI file does not start with the preamble."
+msgstr "Tệp DVI không bắt đầu bằng phần mở đầu."
+
+msgid "The DVI file is badly corrupted. Okular was not able to find the postamble."
+msgstr "Tệp DVI bị hỏng nặng. Okular không tìm được phần kết."
+
+msgid "The character %1 is too large in file %2"
+msgstr "Ký tự %1 quá lớn trong tệp %2"
+
+msgid "The font file %1 could be opened and read, but its font format is unsupported."
+msgstr "Tệp phông chữ %1 mở và đọc được, nhưng định dạng phông chữ của nó không được hỗ trợ."
+
+msgid "The font file %1 is broken, or it could not be opened or read."
+msgstr "Tệp phông chữ %1 bị hỏng, hoặc không mở hay đọc được."
+
+msgid "The page %1 does not start with the BOP command."
+msgstr "Trang %1 không bắt đầu bằng lệnh BOP."
+
+msgid "The papersize data '%1' could not be parsed."
+msgstr "Không phân tích được dữ liệu cỡ giấy '%1'."
+
+msgid "The postamble contained a command other than FNTDEF."
+msgstr "Phần kết chứa một lệnh không phải FNTDEF."
+
+msgid "The postamble does not begin with the POST command."
+msgstr "Phần kết không bắt đầu bằng lệnh POST."
+
+msgid "The special command '%1' is not implemented."
+msgstr "Lệnh đặc biệt '%1' chưa được hỗ trợ."
+
+msgid "The specified file '%1' does not exist."
+msgstr "Tệp được chỉ định '%1' không tồn tại."
+
+msgid "The stack was empty when a POP command was encountered."
+msgstr "Ngăn xếp trống khi gặp một lệnh POP."
+
+msgid "The stack was not empty when the EOP command was encountered."
+msgstr "Ngăn xếp không trống khi gặp lệnh EOP."
+
+msgid "The unknown op-code %1 was encountered."
+msgstr "Đã gặp mã thao tác không rõ %1."
+
+msgid "The version of Ghostview that is installed on this computer does not contain any of the Ghostview device drivers that are known to Okular. PostScript support has therefore been turned off in Okular."
+msgstr "Phiên bản Ghostview được cài đặt trên máy tính này không chứa trình điều khiển thiết bị Ghostview nào mà Okular biết. Do đó hỗ trợ PostScript đã bị tắt trong Okular."
+
+msgid "Unexpected %1 in PK file %2"
+msgstr "Gặp %1 không mong đợi trong tệp PK %2"
+
+msgid "Wrong command byte found in VF macro list: %1"
+msgstr "Tìm thấy byte lệnh sai trong danh sách macro VF: %1"
+
+msgid "Wrong number of bits stored:  char. %1, font %2"
+msgstr "Số bit được lưu không đúng:  ký tự %1, phông chữ %2"
+
+msgid "You have asked Okular to locate the place in the DVI file which corresponds to line %1 in the TeX-file %2. It seems, however, that the DVI file does not contain the necessary source file information. "
+msgstr "Bạn đã yêu cầu Okular tìm vị trí trong tệp DVI tương ứng với dòng %1 trong tệp TeX %2. Tuy nhiên, có vẻ tệp DVI không chứa thông tin tệp nguồn cần thiết. "

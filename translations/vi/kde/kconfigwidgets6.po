@@ -1,0 +1,74 @@
+# kconfigwidgets6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Configure %1…"
+msgstr "Cấu hình %1…"
+
+msgid "&Edit Bookmarks…"
+msgstr "Sửa dấu nhớ…"
+
+msgid "&Find…"
+msgstr "Tìm…"
+
+msgid "&Go To…"
+msgstr "Đi đến…"
+
+msgid "&Go to Line…"
+msgstr "Đi đến dòng…"
+
+msgid "&Go to Page…"
+msgstr "Đi đến trang…"
+
+msgid "&Mail…"
+msgstr "Gửi thư…"
+
+msgid "&Open…"
+msgstr "Mở…"
+
+msgid "&Print…"
+msgstr "In…"
+
+msgid "&Rename…"
+msgstr "Đổi tên…"
+
+msgid "&Replace…"
+msgstr "Thay thế…"
+
+msgid "&Report Bug…"
+msgstr "Báo cáo lỗi…"
+
+msgid "&Spelling…"
+msgstr "Chính tả…"
+
+msgid "&Zoom…"
+msgstr "Thu phóng…"
+
+msgid "Application Style"
+msgstr "Kiểu cách ứng dụng"
+
+msgid "Configure &Language…"
+msgstr "Cấu hình ngôn ngữ…"
+
+msgid "Configure &Notifications…"
+msgstr "Cấu hình thông báo…"
+
+msgid "Configure Keyboard S&hortcuts…"
+msgstr "Cấu hình phím tắt…"
+
+msgid "Configure Tool&bars…"
+msgstr "Cấu hình thanh công cụ…"
+
+msgid "No commands to display"
+msgstr "Không có lệnh nào để hiển thị"
+
+msgid "Save &As…"
+msgstr "Lưu thành…"

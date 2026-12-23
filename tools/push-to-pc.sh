@@ -24,7 +24,8 @@
 #     then keeps its own copy of them through later updates. --reset puts the
 #     image's copies back. Do that before judging an update on that PC.
 #
-# It also runs build_files/tweaks.sh there (app names and shortcuts). What it
+# It also runs build_files/tweaks.sh there (app names and shortcuts) and puts
+# the translations in (translations/, build_files/translations.py). What it
 # does not do is the rest of build_files/build.sh: added packages, the SELinux
 # rules, the boot splash and the system name need a built image. Files under
 # etc/skel and the taskbar layout only reach accounts created afterwards.
@@ -73,6 +74,8 @@ work="$(mktemp -d)"
 trap 'rm -rf "${work}"' EXIT
 cp tools/push-to-pc-remote.sh "${work}/remote.sh"
 cp build_files/tweaks.sh "${work}/tweaks.sh"
+cp build_files/translations.py "${work}/translations.py"
+tar -cf "${work}/translations.tar" --exclude .DS_Store translations
 
 if [[ "${action}" == "push" ]]; then
     # The files are packed as root's, the way the image build installs them.
@@ -90,7 +93,7 @@ else
     echo "== Sending the reset script to ${pc}"
     : > "${work}/files.tar"
 fi
-tar -cf - -C "${work}" files.tar remote.sh tweaks.sh |
+tar -cf - -C "${work}" files.tar remote.sh tweaks.sh translations.py translations.tar |
     on_pc "${pc}" "mkdir -p ${remote_dir} && tar -xf - -C ${remote_dir} --warning=no-timestamp"
 
 # A PC whose clock is wrong still takes the files, but it is worth knowing:

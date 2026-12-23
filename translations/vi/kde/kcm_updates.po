@@ -1,0 +1,63 @@
+# kcm_updates: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info"
+msgid "Software updates will be downloaded automatically when they become available. Updates for applications will be installed immediately, while updates for the system will be installed the next time it’s restarted."
+msgstr "Các bản cập nhật phần mềm sẽ được tự động tải về khi có. Bản cập nhật cho ứng dụng sẽ được cài đặt ngay, còn bản cập nhật cho hệ thống sẽ được cài đặt vào lần khởi động lại tiếp theo."
+
+msgctxt "@item:inlistbox"
+msgid "Daily"
+msgstr "Hằng ngày"
+
+msgctxt "@item:inlistbox"
+msgid "Monthly"
+msgstr "Hằng tháng"
+
+msgctxt "@item:inlistbox"
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgctxt "@item:inlistbox"
+msgid "Weekly"
+msgstr "Hằng tuần"
+
+msgctxt "@label The thing being recommended is to use the 'apply updates when rebooting' setting"
+msgid "Recommended to maximize system stability"
+msgstr "Được khuyên dùng để hệ thống ổn định nhất"
+
+msgctxt "@option:radio part of the logical sentence 'Apply system updates after rebooting'"
+msgid "After rebooting"
+msgstr "Sau khi khởi động lại"
+
+msgctxt "@option:radio part of the logical sentence 'Apply system updates immediately'"
+msgid "Immediately"
+msgstr "Ngay lập tức"
+
+msgctxt "@title:group"
+msgid "Notification frequency:"
+msgstr "Tần suất thông báo:"
+
+msgctxt "@title:group"
+msgid "Update frequency:"
+msgstr "Tần suất cập nhật:"
+
+msgid "Apply system updates:"
+msgstr "Áp dụng bản cập nhật hệ thống:"
+
+msgid "Automatically"
+msgstr "Tự động"
+
+msgid "Manually"
+msgstr "Thủ công"
+
+msgid "Update software:"
+msgstr "Cập nhật phần mềm:"

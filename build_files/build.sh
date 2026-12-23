@@ -24,6 +24,13 @@ PACKAGES=(
     # Roman and Courier New are covered by Liberation, which the base has.)
     google-carlito-fonts
     google-crosextra-caladea-fonts
+    hunspell-vi        # Vietnamese spelling, for when the desktop is in Vietnamese
+    # Vietnamese typing (Telex, VNI): the Fcitx 5 typing framework, Unikey for
+    # it, and its page in Settings. Not running until an account's desktop is
+    # in Vietnamese (see /usr/libexec/nozaos-user-updates).
+    fcitx5
+    fcitx5-unikey
+    kcm-fcitx5
     # Runs AI models on the PC itself, for NozaOS Assistant (change plan 8i).
     # Brings ollama-vulkan with it, which can use a graphics card. It is
     # switched off below and holds no model until the user asks for one.
@@ -68,6 +75,11 @@ ln -sfn NozaOS /usr/share/wallpapers/Fedora
 # Edits to files that come from packages. They are in a script of their own
 # so that tools/push-to-pc.sh can run the same steps on a test PC.
 /ctx/tweaks.sh
+
+### Translations
+# NozaOS in other languages (translations/ in the repo): its own programs,
+# the NozaOS names of KDE's things, and the text KDE has not translated yet.
+python3 /ctx/translations.py install /ctx/translations /usr/share/locale
 
 ### Trimming
 # KDE's tool for switching debug output on shows up as a page in Settings.

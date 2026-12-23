@@ -1,0 +1,78 @@
+# kcm_soundtheme: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is a sound theme name. %2 is a sound name"
+msgid "The %1 theme doesn't include the sound '%2'"
+msgstr "Chủ đề %1 không có âm thanh '%2'"
+
+msgctxt "%2 is a theme name or a list of theme names that the current theme inherits from"
+msgid "Based on: %2"
+msgid_plural "Based on: %2"
+msgstr[0] "Dựa trên: %2"
+
+msgctxt "@action:button Install sound theme from file"
+msgid "Install from File…"
+msgstr "Cài từ tệp…"
+
+msgctxt "@info:status"
+msgid "The archive could not be opened."
+msgstr "Không mở được kho trữ."
+
+msgctxt "@info:status"
+msgid "The archive does not contain a valid sound theme."
+msgstr "Kho trữ không chứa một chủ đề âm thanh hợp lệ."
+
+msgctxt "@info:status"
+msgid "Theme installed successfully."
+msgid_plural "Themes installed successfully."
+msgstr[0] "Cài đặt chủ đề thành công."
+
+msgctxt "@info:status"
+msgid "Unable to create a temporary file."
+msgstr "Không thể tạo tệp tạm."
+
+msgctxt "@info:status"
+msgid "Unable to download the sound theme archive: %1"
+msgstr "Không thể tải về kho trữ chủ đề âm thanh: %1"
+
+msgctxt "@info:tooltip"
+msgid "Preview sound \"%1\""
+msgstr "Nghe thử âm thanh \"%1\""
+
+msgctxt "@info:tooltip"
+msgid "Preview the demo sound for the theme \"%1\""
+msgstr "Nghe thử âm thanh mẫu của chủ đề \"%1\""
+
+msgctxt "@label Precedes a list of buttons which can be clicked to preview the theme's sounds. Keep it very short"
+msgid "Preview:"
+msgstr "Nghe thử:"
+
+msgctxt "@option:check"
+msgid "Enable notification sounds"
+msgstr "Bật âm thanh thông báo"
+
+msgctxt "@title:window"
+msgid "Choose Sound Theme"
+msgstr "Chọn chủ đề âm thanh"
+
+msgid "Failed to preview sound: %1"
+msgstr "Nghe thử âm thanh thất bại: %1"
+
+msgid "Fallback sound theme from freedesktop.org"
+msgstr "Chủ đề âm thanh dự phòng từ freedesktop.org"
+
+msgctxt "Name of the fallback \"freedesktop\" sound theme"
+msgid "FreeDesktop"
+msgstr "FreeDesktop"
+
+msgid "Theme Files (*.tar.gz *.tar.bz2 *.tar.xz *.tar.lz *.zip)"
+msgstr "Tệp chủ đề (*.tar.gz *.tar.bz2 *.tar.xz *.tar.lz *.zip)"

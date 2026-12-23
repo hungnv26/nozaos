@@ -1,0 +1,23 @@
+# ksysguard_face_org.kde.ksysguard.facegrid: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@label automatic number of columns"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "@label:listbox items are sensor face names"
+msgid "Display style:"
+msgstr "Kiểu hiển thị:"
+
+msgctxt "@label:spinbox"
+msgid "Number of columns:"
+msgstr "Số cột:"

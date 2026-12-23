@@ -1,10 +1,13 @@
 {
     "KPlugin": {
         "Description": "Install and run Windows apps and games",
+        "Description[vi]": "Cài đặt và chạy ứng dụng, trò chơi Windows",
         "Icon": "nozaos-windows-apps",
-        "Name": "Windows apps"
+        "Name": "Windows apps",
+        "Name[vi]": "Ứng dụng Windows"
     },
     "X-KDE-Keywords": "windows,exe,msi,wine,bottles,setup,installer,games",
+    "X-KDE-Keywords[vi]": "windows,exe,msi,wine,bottles,cài đặt,trình cài đặt,trò chơi,phần mềm",
     "X-KDE-System-Settings-Parent-Category": "nozaos-windows-apps",
     "X-KDE-Weight": 10
 }

@@ -1,0 +1,404 @@
+# drkonqi: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action"
+msgid "See Developer Information"
+msgstr "Xem thông tin nhà phát triển"
+
+msgctxt "@action"
+msgid "Send Automatic Report"
+msgstr "Gửi báo cáo tự động"
+
+msgctxt "@action %1 is an application name e.g. kwrite"
+msgid "Restart %1"
+msgstr "Khởi động lại %1"
+
+msgctxt "@action %1 is the name of a distribution"
+msgid "Report to %1"
+msgstr "Báo cáo cho %1"
+
+msgctxt "@action Report the bug on this domain"
+msgid "Report on %1"
+msgstr "Báo cáo trên %1"
+
+msgctxt "@action retry gathering crash data"
+msgid "Retry"
+msgstr "Thử lại"
+
+msgctxt "@action:button"
+msgid "Finish"
+msgstr "Hoàn tất"
+
+msgctxt "@action:button"
+msgid "Send Message"
+msgstr "Gửi tin nhắn"
+
+msgctxt "@action:button show crash details"
+msgid "Details"
+msgstr "Chi tiết"
+
+msgctxt "@action:button, keep short"
+msgid "Add Details"
+msgstr "Thêm chi tiết"
+
+msgctxt "@info"
+msgid "<application>%1</application> has closed unexpectedly."
+msgstr "<application>%1</application> đã đóng bất ngờ."
+
+msgctxt "@info"
+msgid ""
+"<para>As the Crash Handler itself has failed, the\n"
+"automatic reporting process is disabled to reduce the\n"
+"risks of failing again.<nl /><nl />\n"
+"Please, <link url='%1'>manually report</link> this error\n"
+"to the KDE bug tracking system. Do not forget to include\n"
+"the backtrace from the <interface>Developer Information</interface>\n"
+"page.</para>"
+msgstr "<para>Vì chính Trình xử lý sự cố đã gặp lỗi, quá trình báo cáo tự động bị tắt để giảm nguy cơ lỗi lần nữa.<nl /><nl />Vui lòng <link url='%1'>báo cáo thủ công</link> lỗi này cho hệ thống theo dõi lỗi của KDE. Đừng quên kèm theo vết ngăn xếp ở trang <interface>Thông tin nhà phát triển</interface>.</para>"
+
+msgctxt "@info"
+msgid ""
+"<para>The reporting assistant is disabled because the crash handler dialog was started in safe mode.<nl />\n"
+"You can manually report this bug to <link>%1</link> (including the backtrace from the <interface>Developer Information</interface> page.)</para>"
+msgstr "<para>Trợ tá báo cáo bị tắt vì hộp thoại xử lý sự cố được khởi động ở chế độ an toàn.<nl />Bạn có thể báo cáo thủ công lỗi này cho <link>%1</link> (kèm theo vết ngăn xếp ở trang <interface>Thông tin nhà phát triển</interface>).</para>"
+
+msgctxt "@info"
+msgid "Already reported."
+msgstr "Đã được báo cáo."
+
+msgctxt "@info"
+msgid "Could not launch the Crashed Process Viewer."
+msgstr "Không thể khởi chạy Trình xem tiến trình gặp sự cố."
+
+msgctxt "@info"
+msgid "Debugging is no longer possible for this crash."
+msgstr "Không còn gỡ lỗi được cho sự cố này nữa."
+
+msgctxt "@info"
+msgid "Debugging is no longer possible for this crash. The core dump file is missing."
+msgstr "Không còn gỡ lỗi được cho sự cố này nữa. Thiếu tệp kết xuất lõi."
+
+msgctxt "@info"
+msgid "Debugging is not possible for crashes of software run inside a Flatpak sandbox at this time."
+msgstr "Hiện chưa thể gỡ lỗi cho sự cố của phần mềm chạy trong hộp cát Flatpak."
+
+msgctxt "@info"
+msgid "Debugging is not possible for crashes of software run inside a Snap sandbox at this time."
+msgstr "Hiện chưa thể gỡ lỗi cho sự cố của phần mềm chạy trong hộp cát Snap."
+
+msgctxt "@info"
+msgid "Failed to access crash data for unknown reasons."
+msgstr "Không truy cập được dữ liệu sự cố, không rõ lý do."
+
+msgctxt "@info"
+msgid "Failed to contact %1: <message>%2</message>"
+msgstr "Không liên lạc được với %1: <message>%2</message>"
+
+msgctxt "@info"
+msgid "Gathering crash information failed for unknown reasons. You can retry, close the window, or <link url='%1'>view detailed output</link>."
+msgstr "Thu thập thông tin sự cố thất bại, không rõ lý do. Bạn có thể thử lại, đóng cửa sổ, hoặc <link url='%1'>xem đầu ra chi tiết</link>."
+
+msgctxt "@info"
+msgid "Gathering crash information failed for unknown reasons. You can retry, or close the window."
+msgstr "Thu thập thông tin sự cố thất bại, không rõ lý do. Bạn có thể thử lại hoặc đóng cửa sổ."
+
+msgctxt "@info"
+msgid "Gathering crash information failed. You can close the window, or <link url='%1'>view detailed output</link>."
+msgstr "Thu thập thông tin sự cố thất bại. Bạn có thể đóng cửa sổ hoặc <link url='%1'>xem đầu ra chi tiết</link>."
+
+msgctxt "@info"
+msgid "Go directly to the sentry page"
+msgstr "Đi thẳng đến trang Sentry"
+
+msgctxt "@info"
+msgid "Reporting is not supported for Flatpak applications at this time."
+msgstr "Hiện chưa hỗ trợ báo cáo cho các ứng dụng Flatpak."
+
+msgctxt "@info"
+msgid "Start the application showing only a notification that a process has crashed"
+msgstr "Khởi động ứng dụng mà chỉ hiện một thông báo rằng có tiến trình gặp sự cố"
+
+msgctxt "@info"
+msgid "Submitting bug report…"
+msgstr "Đang gửi bản báo lỗi…"
+
+msgctxt "@info"
+msgid "Thank you for being a part of KDE. You may now close this window."
+msgstr "Cảm ơn bạn đã là một phần của KDE. Giờ bạn có thể đóng cửa sổ này."
+
+msgctxt "@info"
+msgid "The generated crash information is likely not useful."
+msgstr "Thông tin sự cố được tạo ra nhiều khả năng không hữu ích."
+
+msgctxt "@info"
+msgid "The generated crash information is not useful."
+msgstr "Thông tin sự cố được tạo ra không hữu ích."
+
+msgctxt "@info"
+msgid "The generated crash information is useful."
+msgstr "Thông tin sự cố được tạo ra là hữu ích."
+
+msgctxt "@info"
+msgid "The generated crash information may be useful."
+msgstr "Thông tin sự cố được tạo ra có thể hữu ích."
+
+msgctxt "@info"
+msgid ""
+"The information you can provide is not considered helpful enough in this case.\n"
+"If you can't think of any more information, you can close the bug report dialog."
+msgstr ""
+"Thông tin bạn có thể cung cấp được xem là chưa đủ hữu ích trong trường hợp này.\n"
+"Nếu bạn không nghĩ ra thêm thông tin nào, bạn có thể đóng hộp thoại báo lỗi."
+
+msgctxt "@info"
+msgid "There was not enough memory to gather crash information. You can close some applications to free up memory and try again."
+msgstr "Không đủ bộ nhớ để thu thập thông tin sự cố. Bạn có thể đóng bớt một số ứng dụng để giải phóng bộ nhớ rồi thử lại."
+
+msgctxt "@info"
+msgid "This backtrace is very limited because there was not enough memory available to generate a full backtrace. You can close some applications and try again."
+msgstr "Vết ngăn xếp này rất hạn chế vì không đủ bộ nhớ để tạo vết ngăn xếp đầy đủ. Bạn có thể đóng bớt một số ứng dụng rồi thử lại."
+
+msgctxt "@info"
+msgid "Trying to contact %1…"
+msgstr "Đang thử liên lạc với %1…"
+
+msgctxt "@info"
+msgid "Your distribution has not provided a bug report URL. Please report this to your distribution."
+msgstr "Bản phân phối của bạn không cung cấp URL báo lỗi. Vui lòng báo cáo việc này cho bản phân phối của bạn."
+
+msgctxt "@info notification text. %1 is a exe name"
+msgid "<command>%1</command> has encountered a fatal error and was closed."
+msgstr "<command>%1</command> đã gặp lỗi nghiêm trọng và bị đóng."
+
+msgctxt "@info notification text. %1 is a exe name. %2 is either a service name such as firefox or a cgroup name such as org.mozilla.firefox"
+msgid "<command>%1</command> (part of <command>%2</command>) has encountered a fatal error and was closed."
+msgstr "<command>%1</command> (thuộc <command>%2</command>) đã gặp lỗi nghiêm trọng và bị đóng."
+
+msgctxt "@info the name of where to report bugs"
+msgid "Flatpak"
+msgstr "Flatpak"
+
+msgctxt "@info the name of where to report bugs"
+msgid "KDE"
+msgstr "KDE"
+
+msgctxt "@info the name of where to report bugs"
+msgid "Snap Store"
+msgstr "Snap Store"
+
+msgctxt "@info/rich"
+msgid "<emphasis strong='true'>First install the debugger application (%1), then click the <interface>Reload</interface> button.</emphasis>"
+msgstr "<emphasis strong='true'>Trước tiên hãy cài đặt ứng dụng gỡ lỗi (%1), rồi bấm nút <interface>Tải lại</interface>.</emphasis>"
+
+msgctxt "@info/rich"
+msgid ""
+"<note>You need a user account on the <link url='%1'>KDE bug tracking system</link> in order to file a bug report, because we may need to contact you later\n"
+"to request further information. If you do not have one, you can freely <link url='%2'>create one here</link>. Please do not use disposable email addresses.</note>"
+msgstr "<note>Bạn cần có tài khoản người dùng trên <link url='%1'>hệ thống theo dõi lỗi của KDE</link> để gửi bản báo lỗi, vì sau này chúng tôi có thể cần liên hệ với bạn để hỏi thêm thông tin. Nếu chưa có, bạn có thể <link url='%2'>tạo miễn phí tại đây</link>. Vui lòng không dùng địa chỉ thư điện tử dùng một lần.</note>"
+
+msgctxt "@info/rich"
+msgid ""
+"Click the <interface>Install Debug Symbols</interface> button in order to automatically install the missing debugging information packages. If this method\n"
+"does not work, read <link url='%1'>How to create useful crash reports</link> to learn how to get a useful\n"
+"backtrace, install the needed packages (<link url='%2'>list of files</link>), then click the <interface>Reload</interface> button."
+msgstr "Bấm nút <interface>Cài đặt các ký hiệu gỡ lỗi</interface> để tự động cài đặt các gói thông tin gỡ lỗi còn thiếu. Nếu cách này không được, hãy đọc <link url='%1'>Cách tạo báo cáo sự cố hữu ích</link> để biết cách lấy vết ngăn xếp hữu ích, cài đặt các gói cần thiết (<link url='%2'>danh sách tệp</link>), rồi bấm nút <interface>Tải lại</interface>."
+
+msgctxt "@info/rich"
+msgid ""
+"Read <link url='%1'>How to create useful crash reports</link> to learn how to get a useful backtrace, install the needed packages\n"
+"(<link url='%2'>list of files</link>), then click the <interface>Reload</interface> button."
+msgstr "Hãy đọc <link url='%1'>Cách tạo báo cáo sự cố hữu ích</link> để biết cách lấy vết ngăn xếp hữu ích, cài đặt các gói cần thiết (<link url='%2'>danh sách tệp</link>), rồi bấm nút <interface>Tải lại</interface>."
+
+msgctxt "@info/rich"
+msgid "The backtrace generation failed to prepare. This indicates a severe problem which you likely cannot resolve."
+msgstr "Chuẩn bị tạo vết ngăn xếp thất bại. Điều này cho thấy một vấn đề nghiêm trọng mà nhiều khả năng bạn không tự giải quyết được."
+
+msgctxt "@info/rich"
+msgid "The backtrace generation was stopped due to memory pressure. You could try to regenerate the backtrace by clicking the <interface>Reload</interface> button."
+msgstr "Việc tạo vết ngăn xếp bị dừng do thiếu bộ nhớ. Bạn có thể thử tạo lại vết ngăn xếp bằng cách bấm nút <interface>Tải lại</interface>."
+
+msgctxt "@info/rich"
+msgid "Try to regenerate the backtrace by clicking the <interface>Reload</interface> button."
+msgstr "Hãy thử tạo lại vết ngăn xếp bằng cách bấm nút <interface>Tải lại</interface>."
+
+msgctxt "@info/rich note before starting the bug reporting process"
+msgid ""
+"<para><note>Since communication between you and the developers is required for effective debugging,\n"
+"to continue reporting this bug it is <emphasis strong='true'>required for you to agree that developers may contact you</emphasis>.\n"
+"</note></para><para>Feel free to close this dialog if you do not wish to accept this.</para>"
+msgstr "<para><note>Vì việc gỡ lỗi hiệu quả cần có sự trao đổi giữa bạn và các nhà phát triển, để tiếp tục báo lỗi này <emphasis strong='true'>bạn phải đồng ý cho các nhà phát triển liên hệ với bạn</emphasis>.</note></para><para>Bạn cứ đóng hộp thoại này nếu không muốn chấp nhận điều đó.</para>"
+
+msgctxt "@info:shell"
+msgid "The path to the metadata file"
+msgstr "Đường dẫn đến tệp siêu dữ liệu"
+
+msgctxt "@info:tooltip"
+msgid ""
+"Always automatically submit a crash report to KDE's crash tracking system, with no manual input required.\n"
+"You will not receive any more crash notifications."
+msgstr ""
+"Luôn tự động gửi báo cáo sự cố đến hệ thống theo dõi sự cố của KDE mà không cần bạn nhập gì.\n"
+"Bạn sẽ không nhận thêm thông báo sự cố nào nữa."
+
+msgctxt "@info:tooltip"
+msgid ""
+"Crash reports can be of greater value if additional debugging resources are downloaded from your distributor first.\n"
+"This may also cause increased memory usage, will take longer, and causes downloads of unknown size when a crash occurs. This is skipped automatically when using a metered internet connection."
+msgstr ""
+"Báo cáo sự cố có thể có giá trị hơn nếu trước đó tải về thêm tài nguyên gỡ lỗi từ nhà phân phối của bạn.\n"
+"Việc này cũng có thể làm tăng lượng bộ nhớ sử dụng, mất nhiều thời gian hơn, và gây ra các lượt tải về không rõ kích thước khi xảy ra sự cố. Bước này tự động được bỏ qua khi dùng kết nối Internet tính cước theo lưu lượng."
+
+msgctxt "@info:tooltip"
+msgid "Use this button to install the packages for missing debug symbols."
+msgstr "Dùng nút này để cài đặt các gói ký hiệu gỡ lỗi còn thiếu."
+
+msgctxt "@info:tooltip"
+msgid "Use this button to login to the KDE bug tracking system using the provided email address and password."
+msgstr "Dùng nút này để đăng nhập vào hệ thống theo dõi lỗi của KDE bằng địa chỉ thư điện tử và mật khẩu đã cung cấp."
+
+msgctxt "@item:inlistbox placeholder while loading"
+msgid "Loading…"
+msgstr "Đang tải…"
+
+msgctxt "@label"
+msgid "Automatically download debug symbols to enhance crash reports"
+msgstr "Tự động tải về ký hiệu gỡ lỗi để báo cáo sự cố hữu ích hơn"
+
+msgctxt "@label"
+msgid "Automatically report crashes"
+msgstr "Tự động báo cáo sự cố"
+
+msgctxt "@label"
+msgid "Crash Report Sent"
+msgstr "Đã gửi báo cáo sự cố"
+
+msgctxt "@label other side of row 'in the future: [x] submit stuff automatically"
+msgid "In the future:"
+msgstr "Về sau:"
+
+msgctxt "@label placeholder text in TextArea"
+msgid "Tell us more about the crash…"
+msgstr "Cho chúng tôi biết thêm về sự cố…"
+
+msgctxt "@label submitting as crash report"
+msgid "Collecting crash data. This window can be closed. The collected data will automatically be submitted in the background."
+msgstr "Đang thu thập dữ liệu sự cố. Bạn có thể đóng cửa sổ này. Dữ liệu thu thập được sẽ tự động được gửi đi trong nền."
+
+msgctxt "@label the debugger called GDB"
+msgid "GDB"
+msgstr "GDB"
+
+msgctxt "@label the debugger called LLDB"
+msgid "LLDB"
+msgstr "LLDB"
+
+msgctxt "@label/rich"
+msgid "<para>This is a preview of the contents of the report which will be sent.</para><para>If you want to modify the report, return to the previous pages.</para>"
+msgstr "<para>Đây là bản xem thử nội dung báo cáo sẽ được gửi đi.</para><para>Nếu bạn muốn sửa báo cáo, hãy quay lại các trang trước.</para>"
+
+msgctxt "@label:textbox bugzilla account email"
+msgid "Email Address:"
+msgstr "Địa chỉ thư điện tử:"
+
+msgctxt "@title"
+msgid "Automatic Report"
+msgstr "Báo cáo tự động"
+
+msgctxt "@title"
+msgid "Bug Report Preview"
+msgstr "Xem thử bản báo lỗi"
+
+msgctxt "@title"
+msgid "Crash Handler"
+msgstr "Trình xử lý sự cố"
+
+msgctxt "@title"
+msgid "Enter Details About the Crash"
+msgstr "Nhập chi tiết về sự cố"
+
+msgctxt "@title"
+msgid "Failed to Launch"
+msgstr "Khởi chạy thất bại"
+
+msgctxt "@title"
+msgid "Failure"
+msgstr "Thất bại"
+
+msgctxt "@title CLI title"
+msgid "Crashed Processes Viewer"
+msgstr "Trình xem tiến trình gặp sự cố"
+
+msgctxt "@title:notification"
+msgid "Application Crash"
+msgstr "Ứng dụng gặp sự cố"
+
+msgctxt "@title:notification service refers to a background service such as kwalletd or kded"
+msgid "Service Crash"
+msgstr "Dịch vụ gặp sự cố"
+
+msgctxt "@title:window"
+msgid "Fetching the Backtrace (Automatic Crash Information)"
+msgstr "Đang lấy vết ngăn xếp (thông tin sự cố tự động)"
+
+msgctxt "@title:window"
+msgid "Log in to the Bug Tracking System"
+msgstr "Đăng nhập vào hệ thống theo dõi lỗi"
+
+msgctxt "@title:window"
+msgid "Overview"
+msgstr "Tổng quan"
+
+msgctxt "@title:window"
+msgid "Reporting Assistant"
+msgstr "Trợ tá báo cáo"
+
+msgctxt "@title:window"
+msgid "Save Report"
+msgstr "Lưu báo cáo"
+
+msgctxt "@title:window"
+msgid "Your Knowledge"
+msgstr "Hiểu biết của bạn"
+
+msgid "Crash Handler"
+msgstr "Trình xử lý sự cố"
+
+msgid "Crash Handler gives the user feedback if a program has crashed."
+msgstr "Trình xử lý sự cố báo cho người dùng biết khi một chương trình gặp sự cố."
+
+msgctxt "Notification text"
+msgid "The application closed unexpectedly. A report is being automatically submitted."
+msgstr "Ứng dụng đã đóng bất ngờ. Một báo cáo đang được tự động gửi đi."
+
+msgctxt "Placeholder is an application name; it crashed"
+msgid "%1 Closed Repeatedly"
+msgstr "%1 bị đóng nhiều lần"
+
+msgctxt "diagnostic error. %1 is a dbus error from a polkit helper"
+msgid "Elevated core file extraction process failed: %1"
+msgstr "Tiến trình trích xuất tệp lõi với quyền nâng cao đã thất bại: %1"
+
+msgctxt "diagnostic error. %1 is the numeric exit code"
+msgid "Core file extraction process failed with code: %1"
+msgstr "Tiến trình trích xuất tệp lõi thất bại với mã: %1"
+
+msgctxt "diagnostic error. %1 is the specific error message from the system"
+msgid "Coredump file does not exist: %1"
+msgstr "Tệp kết xuất lõi không tồn tại: %1"
+
+msgctxt "diagnostic error. %1 is the specific error message from the system"
+msgid "Failed to create core directory: %1"
+msgstr "Tạo thư mục lõi thất bại: %1"
+
+msgctxt "diagnostic error. %1 is the specific error message from the system"
+msgid "Failed to open core file: %1"
+msgstr "Mở tệp lõi thất bại: %1"

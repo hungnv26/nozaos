@@ -1,0 +1,89 @@
+# flatpak: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "'%s' is not a valid branch name: %s"
+msgstr "'%s' không phải là tên nhánh hợp lệ: %s"
+
+msgid "'%s' is not a valid filename"
+msgstr "'%s' không phải là tên tệp hợp lệ"
+
+msgid "'%s' is not a valid name: %s"
+msgstr "'%s' không phải là tên hợp lệ: %s"
+
+msgid "'%s' is not a valid repository"
+msgstr "'%s' không phải là kho hợp lệ"
+
+msgid "'%s' is not a valid repository: "
+msgstr "'%s' không phải là kho hợp lệ: "
+
+msgid "ARCH"
+msgstr "KIẾN_TRÚC"
+
+msgid "Add GPG key from FILE (- for stdin)"
+msgstr "Thêm khoá GPG từ TỆP (- để đọc từ stdin)"
+
+msgid "Arch to bundle for"
+msgstr "Kiến trúc cần đóng gói"
+
+msgid "COMMIT"
+msgstr "COMMIT"
+
+msgid "DEST=SRC"
+msgstr "ĐÍCH=NGUỒN"
+
+msgid "Export oci image instead of flatpak bundle"
+msgstr "Xuất ảnh OCI thay vì gói Flatpak"
+
+msgid "Export runtime instead of app"
+msgstr "Xuất runtime thay vì ứng dụng"
+
+msgid "FILE"
+msgstr "TỆP"
+
+msgid "GPG Homedir to use when looking for keyrings"
+msgstr "Thư mục nhà GPG dùng khi tìm vòng khoá"
+
+msgid "GPG Key ID to sign the OCI image with"
+msgstr "Mã khoá GPG dùng để kí ảnh OCI"
+
+msgid "HOMEDIR"
+msgstr "THƯ_MỤC_NHÀ"
+
+msgid "KEY-ID"
+msgstr "MÃ-KHOÁ"
+
+msgid "LOCATION FILENAME NAME [BRANCH] - Create a single file bundle from a local repository"
+msgstr "ĐỊA_ĐIỂM TÊN_TỆP TÊN [NHÁNH] - Tạo một gói tệp đơn từ một kho cục bộ"
+
+msgid "LOCATION, FILENAME and NAME must be specified"
+msgstr "Phải chỉ định ĐỊA_ĐIỂM, TÊN_TỆP và TÊN"
+
+msgid "Make destination readonly"
+msgstr "Đặt đích thành chỉ đọc"
+
+msgid "OSTree commit to create a delta bundle from"
+msgstr "Commit OSTree dùng làm gốc để tạo gói delta"
+
+msgid "Too many arguments"
+msgstr "Quá nhiều đối số"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Uninstall app"
+msgstr "Gỡ bỏ ứng dụng"
+
+msgid "Update metadata"
+msgstr "Cập nhật siêu dữ liệu"
+
+msgid "Use Platform runtime rather than Sdk"
+msgstr "Dùng runtime Platform thay vì Sdk"

@@ -1,0 +1,228 @@
+# kio-extras_kcms: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Character set:"
+msgstr "Bộ ký tự:"
+
+msgid "&Keywords:"
+msgstr "Từ khoá:"
+
+msgid "&New…"
+msgstr "Mới…"
+
+msgid "&URL:"
+msgstr "URL:"
+
+msgid "<a href=\"whatsthis\">How do these work?</a>"
+msgstr "<a href=\"whatsthis\">Các từ khoá này hoạt động thế nào?</a>"
+
+msgid "<html><head/><body><p>Enter the human-readable name of the Web search keyword here.</p></body></html>"
+msgstr "<html><head/><body><p>Nhập tên dễ đọc của từ khoá tìm kiếm web vào đây.</p></body></html>"
+
+msgid "<html><head/><body><p>Enter the human-readable name of the Web search keyword shortcut here.</p></body></html>"
+msgstr "<html><head/><body><p>Nhập tên dễ đọc của lối tắt từ khoá tìm kiếm web vào đây.</p></body></html>"
+
+msgid "<p>Check to only use the preferred web search keywords, as selected in the list below, where necessary.</p><p>If this is checked, then applications that can only show a limited number of search keywords (for example, Konqueror when text on a page is selected) will only show the preferred keywords.</p>"
+msgstr "<p>Đánh dấu để chỉ dùng các từ khoá tìm kiếm web ưa thích, như đã chọn trong danh sách bên dưới, ở những nơi cần thiết.</p><p>Nếu đánh dấu, các ứng dụng chỉ hiện được một số ít từ khoá tìm kiếm (ví dụ Konqueror khi văn bản trên trang được chọn) sẽ chỉ hiện các từ khoá ưa thích.</p>"
+
+msgid "<p>Select a default web search keyword.</p><p>This may be used by applications which automatically search if input cannot be recognised, for example in Konqueror's address bar.  This keyword will be used for the search. To disable this feature select <tt>(None)</tt> from the list.</p>"
+msgstr "<p>Chọn một từ khoá tìm kiếm web mặc định.</p><p>Từ khoá này có thể được dùng bởi các ứng dụng tự động tìm kiếm khi không nhận ra nội dung nhập vào, ví dụ trong thanh địa chỉ của Konqueror.  Từ khoá này sẽ được dùng cho việc tìm kiếm. Để tắt tính năng này, hãy chọn <tt>(Không)</tt> trong danh sách.</p>"
+
+msgid ""
+"<qt>\n"
+"The keywords entered here can be used as a pseudo-URI scheme in KDE. For example, the keyword <b>av</b> can be used as in <b>av</b>:<b>my search</b>\n"
+"</qt>"
+msgstr ""
+"<qt>\n"
+"Các từ khoá nhập ở đây có thể được dùng như một giao thức URI giả trong KDE. Ví dụ, từ khoá <b>av</b> có thể được dùng như sau: <b>av</b>:<b>nội dung cần tìm</b>\n"
+"</qt>"
+
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Tự phát hiện"
+
+msgctxt "@action:button"
+msgid "Open Settings"
+msgstr "Mở thiết lập"
+
+msgctxt "@action:button ignore notification"
+msgid "Ignore Forever"
+msgstr "Bỏ qua mãi mãi"
+
+msgctxt "@info"
+msgid "Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is almost never the correct configuration. Enabling it when it is not required may slow down network access and make your network less secure. Your network administrator will know whether enabling it is required."
+msgstr "Cấu hình tự động, còn gọi là Web Proxy Auto-Discovery (WPAD), gần như không bao giờ là cấu hình đúng. Bật nó khi không cần có thể làm chậm việc truy cập mạng và khiến mạng của bạn kém an toàn hơn. Quản trị viên mạng của bạn sẽ biết có cần bật nó hay không."
+
+msgctxt "@info"
+msgid "Automatic proxy discovery has been enabled, but is reducing the system's network performance. Check your proxy settings to make sure that using this setting is really necessary."
+msgstr "Tính năng tự động phát hiện proxy đã được bật, nhưng nó đang làm giảm hiệu năng mạng của hệ thống. Hãy kiểm tra thiết lập proxy của bạn để chắc chắn rằng thật sự cần dùng thiết lập này."
+
+msgctxt "@info"
+msgid "Restart running applications to make these changes take effect for them."
+msgstr "Hãy khởi động lại các ứng dụng đang chạy để những thay đổi này có hiệu lực với chúng."
+
+msgctxt "@info:tooltip"
+msgid "Check to select this web search keyword as preferred."
+msgstr "Đánh dấu để chọn từ khoá tìm kiếm web này làm từ khoá ưa thích."
+
+msgctxt "@info:whatsthis"
+msgid "<para>Web search keywords allow you to quickly search or look up words on the Internet. They work in Plasma's <application>KRunner</application> search, <application>Konqueror</application>'s address bar, and in any other applications that support them. For example, to search for information about the KDE project using the Google search engine, you can simply type <icode>gg:KDE</icode> or <icode>google:KDE</icode>.</para>"
+msgstr "<para>Từ khoá tìm kiếm web cho phép bạn nhanh chóng tìm kiếm hoặc tra cứu các từ trên Internet. Chúng hoạt động trong tính năng tìm kiếm <application>KRunner</application> của Plasma, trong thanh địa chỉ của <application>Konqueror</application> và trong mọi ứng dụng khác có hỗ trợ. Ví dụ, để tìm thông tin về dự án KDE bằng công cụ tìm kiếm Google, bạn chỉ cần gõ <icode>gg:KDE</icode> hoặc <icode>google:KDE</icode>.</para>"
+
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Tự động phát hiện cấu hình proxy"
+
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Ngoại lệ:"
+
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Proxy FTP:"
+
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Proxy HTTP:"
+
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Không dùng proxy"
+
+msgctxt "@label"
+msgid "Port:"
+msgstr "Cổng:"
+
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Tệp tự động cấu hình proxy (*.pac)"
+
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Proxy SOCKS:"
+
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Proxy SSL:"
+
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Hiện giá trị của các biến môi trường"
+
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Dùng cấu hình proxy chỉ định thủ công"
+
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Dùng URL tự động cấu hình proxy"
+
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Chỉ dùng thiết lập proxy cho các địa chỉ trong danh sách ngoại lệ"
+
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Dùng cấu hình proxy của hệ thống"
+
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Dùng máy chủ proxy này cho mọi giao thức"
+
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Chọn tệp…"
+
+msgctxt "@label:spinbox"
+msgid "%v day"
+msgid_plural "%v days"
+msgstr[0] "%v ngày"
+
+msgctxt "@label:spinbox Percent value"
+msgid "%v%"
+msgstr "%v%"
+
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Danh sách địa chỉ IP, phân cách bằng dấu phẩy"
+
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Proxy FTP"
+
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Proxy HTTP"
+
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Proxy SOCKS"
+
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Proxy SSL"
+
+msgctxt "@title"
+msgid "Slow network performance detected"
+msgstr "Phát hiện hiệu năng mạng chậm"
+
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Mở tệp tự động cấu hình proxy"
+
+msgid "Check to recognise and use the web search keywords in applications that can use them"
+msgstr "Đánh dấu để nhận ra và dùng các từ khoá tìm kiếm web trong những ứng dụng dùng được chúng"
+
+msgid "Choose the delimiter to separate the keyword from the phrase or word to be searched."
+msgstr "Chọn dấu phân cách để tách từ khoá khỏi cụm từ hoặc từ cần tìm."
+
+msgid "Delete biggest files from trash"
+msgstr "Xoá các tệp lớn nhất khỏi thùng rác"
+
+msgid "Delete oldest files from trash"
+msgstr "Xoá các tệp cũ nhất khỏi thùng rác"
+
+msgid "Ed&it…"
+msgstr "Sửa…"
+
+msgid "Edit Web Search Keyword"
+msgstr "Sửa từ khoá tìm kiếm web"
+
+msgid "Full trash:"
+msgstr "Khi thùng rác đầy:"
+
+msgid "New Web Search Keyword"
+msgstr "Từ khoá tìm kiếm web mới"
+
+msgid "Show a warning"
+msgstr "Hiện cảnh báo"
+
+msgid ""
+"The URL does not contain a %1 placeholder for the user query.\n"
+"This means that the same page is always going to be visited, regardless of the text typed in with the keyword."
+msgstr ""
+"URL không chứa phần giữ chỗ %1 cho nội dung người dùng cần tìm.\n"
+"Nghĩa là sẽ luôn mở cùng một trang, bất kể văn bản được gõ kèm từ khoá là gì."
+
+msgid ""
+"The following keywords are already assigned. Please choose different ones.\n"
+"%1"
+msgstr ""
+"Các từ khoá sau đã được gán rồi. Hãy chọn từ khoá khác.\n"
+"%1"
+
+msgid "The keyword \"%1\" is already assigned to \"%2\". Please choose a different one."
+msgstr "Từ khoá \"%1\" đã được gán cho \"%2\". Hãy chọn một từ khoá khác."

@@ -1,0 +1,62 @@
+# kinfocenter: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@Info"
+msgid "Technical details: the <command>%1</command> tool crashed while generating page content."
+msgstr "Chi tiết kỹ thuật: công cụ <command>%1</command> đã gặp sự cố khi tạo nội dung trang."
+
+msgctxt "@action:button close filter header"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "@action:button copies all displayed text"
+msgid "Copy to Clipboard"
+msgstr "Chép vào bảng nháp"
+
+msgctxt "@action:button opens filter bar"
+msgid "Filter"
+msgstr "Lọc"
+
+msgctxt "@action:button pauses automatic refreshing"
+msgid "Pause Refreshing"
+msgstr "Tạm dừng cập nhật"
+
+msgctxt "@action:button resumes automatic refreshing"
+msgid "Resume Refreshing"
+msgstr "Tiếp tục cập nhật"
+
+msgctxt "@info"
+msgid "Could not load page content"
+msgstr "Không tải được nội dung trang"
+
+msgctxt "@info"
+msgid "No text matching the filter"
+msgstr "Không có văn bản nào khớp bộ lọc"
+
+msgctxt "@info"
+msgid "Technical details: The <command>%1</command> tool is required to display this page, but could not be found. You may be able to install it using your package manager; either way, please report this packaging issue to %2."
+msgstr "Chi tiết kỹ thuật: Cần có công cụ <command>%1</command> để hiển thị trang này, nhưng không tìm thấy nó. Bạn có thể cài nó bằng trình quản lý gói; dù thế nào, xin hãy báo cáo vấn đề đóng gói này cho %2."
+
+msgctxt "@info the KCM has no data to display"
+msgid "No data available"
+msgstr "Không có dữ liệu"
+
+msgctxt "@label placeholder text to filter for something"
+msgid "Filter…"
+msgstr "Lọc…"
+
+msgid "Report to %1"
+msgstr "Báo cáo cho %1"
+
+msgctxt "accessible name for filter input"
+msgid "Filter"
+msgstr "Lọc"

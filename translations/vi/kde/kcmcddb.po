@@ -1,0 +1,83 @@
+# kcmcddb: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Lookup"
+msgstr "Tra cứu"
+
+msgid "&Submit"
+msgstr "Gửi"
+
+msgid "&Transport:"
+msgstr "Phương thức truyền:"
+
+msgid "CDDB"
+msgstr "CDDB"
+
+msgid "CDDB Settings"
+msgstr "Thiết lập CDDB"
+
+msgid "Cache Locations"
+msgstr "Địa điểm bộ đệm"
+
+msgid "Could Not Fetch"
+msgstr "Không lấy về được"
+
+msgid "Could not fetch mirror list."
+msgstr "Không lấy được danh sách máy nhân bản."
+
+msgid "Email address:"
+msgstr "Địa chỉ thư điện tử:"
+
+msgid "Enable MusicBrainz lookup"
+msgstr "Bật tra cứu MusicBrainz"
+
+msgid "Enable freedb lookup"
+msgstr "Bật tra cứu freedb"
+
+msgid "Freedb Server"
+msgstr "Máy chủ freedb"
+
+msgid "Freedb server:"
+msgstr "Máy chủ freedb:"
+
+msgid "HTTP"
+msgstr "HTTP"
+
+msgid "Name of CDDB server which will be used to look up CD information."
+msgstr "Tên của máy chủ CDDB sẽ được dùng để tra cứu thông tin đĩa CD."
+
+msgid "Port to connect to on CDDB server."
+msgstr "Cổng để kết nối đến trên máy chủ CDDB."
+
+msgid "Port:"
+msgstr "Cổng:"
+
+msgid "Select mirror"
+msgstr "Chọn máy nhân bản"
+
+msgid "Select one of these mirrors"
+msgstr "Hãy chọn một trong các máy nhân bản này"
+
+msgid "Server:"
+msgstr "Máy chủ:"
+
+msgid "Show &Mirror List"
+msgstr "Hiện danh sách máy nhân bản"
+
+msgid "Submit Method"
+msgstr "Cách gửi"
+
+msgid "Type of lookup which should be tried at the CDDB server."
+msgstr "Kiểu tra cứu sẽ được thử trên máy chủ CDDB."
+
+msgid "gnudb.gnudb.org"
+msgstr "gnudb.gnudb.org"

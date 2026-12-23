@@ -1,0 +1,185 @@
+# plasma_applet_org.kde.plasma.volume: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Configure Audio Devices…"
+msgstr "Cấu hình thiết bị âm thanh…"
+
+msgctxt "@action retry connecting to pulseaudio"
+msgid "Retry"
+msgstr "Thử lại"
+
+msgctxt "@action:button"
+msgid "Additional Options"
+msgstr "Lựa chọn bổ sung"
+
+msgctxt "@action:button"
+msgid "More actions"
+msgstr "Các hành động khác"
+
+msgctxt "@action:button"
+msgid "Mute"
+msgstr "Tắt tiếng"
+
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr "Bỏ tắt tiếng"
+
+msgctxt "@action:button keep this widget's pop-up open until explicitly dismissed"
+msgid "Keep open"
+msgstr "Giữ cho mở"
+
+msgctxt "@info"
+msgid "Microphone test error:<nl/><nl/>%1"
+msgstr "Lỗi khi thử micrô:<nl/><nl/>%1"
+
+msgctxt "@info"
+msgid "Prolonged use of this feature will damage the device's speakers. Only use it temporarily to make quiet media audible."
+msgstr "Dùng tính năng này lâu dài sẽ làm hỏng loa của thiết bị. Chỉ dùng tạm thời để nghe được nội dung có âm lượng nhỏ."
+
+msgctxt "@info reconnecting to pulseaudio"
+msgid "Trying to reconnect…"
+msgstr "Đang thử kết nối lại…"
+
+msgctxt "@label"
+msgid "Connection to the Sound Service Lost"
+msgstr "Mất kết nối với dịch vụ âm thanh"
+
+msgctxt "@label/rich"
+msgid "%1"
+msgstr "%1"
+
+msgctxt "@title:group listview section header"
+msgid "Input Devices"
+msgstr "Thiết bị đầu vào"
+
+msgctxt "@title:group listview section header"
+msgid "Input Streams"
+msgstr "Luồng đầu vào"
+
+msgctxt "@title:group listview section header"
+msgid "Output Devices"
+msgstr "Thiết bị đầu ra"
+
+msgctxt "@title:group listview section header"
+msgid "Output Streams"
+msgstr "Luồng đầu ra"
+
+msgctxt "Accessibility data on volume slider"
+msgid "Adjust volume for %1"
+msgstr "Điều chỉnh âm lượng của %1"
+
+msgid "Applications"
+msgstr "Ứng dụng"
+
+msgid "Audio Muted"
+msgstr "Đã tắt tiếng"
+
+msgid "Audio Volume"
+msgstr "Âm lượng"
+
+msgctxt "Button in microphone test view to return to the device list"
+msgid "Back"
+msgstr "Quay lại"
+
+msgctxt "Button to start microphone playing in test mode"
+msgid "Play"
+msgstr "Phát"
+
+msgctxt "Button to start microphone recording in test mode"
+msgid "Record"
+msgstr "Ghi âm"
+
+msgctxt "Button to stop microphone playing in test mode"
+msgid "Stop"
+msgstr "Dừng"
+
+msgctxt "Button to stop microphone recording in test mode"
+msgid "Stop"
+msgstr "Dừng"
+
+msgid "Currently not playing"
+msgstr "Hiện không phát"
+
+msgid "Currently not recording"
+msgstr "Hiện không ghi âm"
+
+msgid "Device name not found"
+msgstr "Không tìm thấy tên thiết bị"
+
+msgid "Devices"
+msgstr "Thiết bị"
+
+msgid "Force mute all input devices"
+msgstr "Buộc tắt tiếng tất cả thiết bị đầu vào"
+
+msgid "Force mute all playback devices"
+msgstr "Buộc tắt tiếng tất cả thiết bị phát"
+
+msgctxt "Label above the microphone sensitivity slider in test overlay"
+msgid "Sensitivity"
+msgstr "Độ nhạy"
+
+msgctxt "Label above the microphone volume meter in test overlay"
+msgid "Volume level"
+msgstr "Mức âm lượng"
+
+msgctxt "Label showing current microphone input level percentage in test mode"
+msgid "%1 %"
+msgstr "%1 %"
+
+msgid "Middle-click to mute all audio"
+msgstr "Bấm giữa để tắt tiếng tất cả âm thanh"
+
+msgid "Middle-click to unmute"
+msgstr "Bấm giữa để bỏ tắt tiếng"
+
+msgid "Mute %1"
+msgstr "Tắt tiếng %1"
+
+msgid "No applications playing or recording audio"
+msgstr "Không có ứng dụng nào đang phát hay ghi âm"
+
+msgid "No output or input devices found"
+msgstr "Không tìm thấy thiết bị đầu ra hay đầu vào nào"
+
+msgctxt "Perform an audio test of the device"
+msgid "Test…"
+msgstr "Kiểm tra thử…"
+
+msgid "Raise maximum volume"
+msgstr "Nâng âm lượng tối đa"
+
+msgid "Scroll to adjust volume"
+msgstr "Cuộn để chỉnh âm lượng"
+
+msgid "Show additional options for %1"
+msgstr "Hiện các lựa chọn bổ sung cho %1"
+
+msgid "Show virtual devices"
+msgstr "Hiện thiết bị ảo"
+
+msgid "Stream name not found"
+msgstr "Không tìm thấy tên luồng"
+
+msgid "Unmute %1"
+msgstr "Bỏ tắt tiếng %1"
+
+msgid "Volume at %1%"
+msgstr "Âm lượng ở mức %1%"
+
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100%"
+
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1%"

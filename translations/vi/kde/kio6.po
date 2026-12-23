@@ -1,0 +1,615 @@
+# kio6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 changed after it was copied, so it was not deleted."
+msgstr "%1 đã thay đổi sau khi được chép, nên nó không bị xoá."
+
+msgctxt "%1 is a file url"
+msgid "FilePreviewJob: skipping an empty file, might be a broken symlink: %1"
+msgstr "FilePreviewJob: bỏ qua một tệp rỗng, có thể là liên kết mềm bị hỏng: %1"
+
+msgid "&Generic name:"
+msgstr "Tên chung:"
+
+msgid "&Redo"
+msgstr "Làm lại"
+
+msgid "&Redo: Batch Rename"
+msgstr "Làm lại: Đổi tên hàng loạt"
+
+msgid "&Redo: Copy"
+msgstr "Làm lại: Chép"
+
+msgid "&Redo: Create File"
+msgstr "Làm lại: Tạo tệp"
+
+msgid "&Redo: Create Folder"
+msgstr "Làm lại: Tạo thư mục"
+
+msgid "&Redo: Create Folder(s)"
+msgstr "Làm lại: Tạo thư mục"
+
+msgid "&Redo: Link"
+msgstr "Làm lại: Liên kết"
+
+msgid "&Redo: Move"
+msgstr "Làm lại: Di chuyển"
+
+msgid "&Redo: Rename"
+msgstr "Làm lại: Đổi tên"
+
+msgid "&Redo: Trash"
+msgstr "Làm lại: Chuyển vào thùng rác"
+
+msgid "<qt>This is the file type selector. It is used to select the format of the files shown.</qt>"
+msgstr "<qt>Đây là bộ chọn kiểu tệp. Nó dùng để chọn định dạng của các tệp được hiển thị.</qt>"
+
+msgctxt "@action"
+msgid "New Folder…"
+msgstr "Thư mục mới…"
+
+msgctxt "@action:button"
+msgid "&Open"
+msgstr "Mở"
+
+msgctxt "@action:button"
+msgid "&Open with %1"
+msgstr "Mở bằng %1"
+
+msgctxt "@action:button"
+msgid "Add…"
+msgstr "Thêm…"
+
+msgctxt "@action:button"
+msgid "Choose Other Icon…"
+msgstr "Chọn biểu tượng khác…"
+
+msgctxt "@action:button"
+msgid "Compare Files"
+msgstr "So sánh tệp"
+
+msgctxt "@action:button"
+msgid "Edit…"
+msgstr "Sửa…"
+
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgctxt "@action:button"
+msgid "Rename and Hide"
+msgstr "Đổi tên và ẩn"
+
+msgctxt "@action:button Launch script"
+msgid "&Launch"
+msgstr "Chạy"
+
+msgctxt "@action:button accessible name for the places selector in the URL navigator"
+msgid "Places"
+msgstr "Địa điểm"
+
+msgctxt "@action:button opening a list of locations"
+msgid "Go to Location on Path"
+msgstr "Đi đến địa điểm trên đường dẫn"
+
+msgctxt "@action:inmenu"
+msgid "&Open With…"
+msgstr "Mở bằng…"
+
+msgctxt "@action:inmenu"
+msgid "&Run Executable"
+msgstr "Chạy tệp thực thi"
+
+msgctxt "@action:inmenu"
+msgid "Configure Web Shortcuts…"
+msgstr "Cấu hình lối tắt web…"
+
+msgctxt "@action:inmenu"
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgctxt "@action:inmenu"
+msgid "Paste Clipboard Contents…"
+msgstr "Dán nội dung bảng nháp…"
+
+msgctxt "@action:inmenu Context menu shown when files are dragged"
+msgid "Move Into New Folder"
+msgstr "Chuyển vào thư mục mới"
+
+msgctxt "@action:inmenu Download contents of URL here"
+msgid "&Download Here"
+msgstr "Tải về đây"
+
+msgctxt "@action:inmenu Open With"
+msgid "&Other Application…"
+msgstr "Ứng dụng khác…"
+
+msgctxt "@action:inmenu in Copy To or Move To submenu"
+msgid "Browse…"
+msgstr "Duyệt…"
+
+msgctxt "@error"
+msgid "Creating a file or folder with the name <filename>%1</filename> is not possible since it would overlap with the location of a user's home folder."
+msgstr "Không thể tạo tệp hoặc thư mục có tên <filename>%1</filename> vì nó sẽ trùng với địa điểm thư mục nhà của một người dùng."
+
+msgctxt "@info"
+msgid "<filename>%1</filename> cannot be renamed to an empty file name."
+msgstr "Không thể đổi tên <filename>%1</filename> thành tên tệp rỗng."
+
+msgctxt "@info"
+msgid "Adding a dot to the beginning of this file's name will hide it from view."
+msgstr "Thêm dấu chấm vào đầu tên tệp này sẽ làm nó bị ẩn."
+
+msgctxt "@info"
+msgid ""
+"Adding a dot to the beginning of this file's name will hide it from view.\n"
+"Do you still want to rename it?"
+msgstr ""
+"Thêm dấu chấm vào đầu tên tệp này sẽ làm nó bị ẩn.\n"
+"Bạn vẫn muốn đổi tên nó chứ?"
+
+msgctxt "@info"
+msgid "Adding a dot to the beginning of this folder's name will hide it from view."
+msgstr "Thêm dấu chấm vào đầu tên thư mục này sẽ làm nó bị ẩn."
+
+msgctxt "@info"
+msgid ""
+"Adding a dot to the beginning of this folder's name will hide it from view.\n"
+"Do you still want to rename it?"
+msgstr ""
+"Thêm dấu chấm vào đầu tên thư mục này sẽ làm nó bị ẩn.\n"
+"Bạn vẫn muốn đổi tên nó chứ?"
+
+msgctxt "@info"
+msgid "Failed to open email client"
+msgstr "Không mở được trình thư điện tử"
+
+msgctxt "@info"
+msgid "How to rename:"
+msgstr "Cách đổi tên:"
+
+msgctxt "@info"
+msgid "Invalid filename: The new name should contain one sequence of #, unless all the files have different file extensions."
+msgstr "Tên tệp không hợp lệ: Tên mới nên chứa một chuỗi dấu #, trừ khi tất cả các tệp có phần mở rộng khác nhau."
+
+msgctxt "@info"
+msgid "The file <filename>%1</filename><nl/>has been modified. Do you want to upload the changes?"
+msgstr "Tệp <filename>%1</filename><nl/>đã bị sửa đổi. Bạn có muốn tải các thay đổi lên không?"
+
+msgctxt "@info"
+msgid "The file's type may change, which could prevent it from opening correctly."
+msgstr "Kiểu của tệp có thể thay đổi, khiến tệp có thể không mở được đúng cách."
+
+msgctxt "@info"
+msgid "The trash is not available for this item’s location. Permanently delete it instead?<nl/><nl/><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be undone.</emphasis>"
+msgstr "Thùng rác không dùng được cho địa điểm của mục này. Xoá vĩnh viễn nó thay vào đó?<nl/><nl/><filename>%1</filename><nl/><nl/><emphasis strong='true'>Hành động này không thể đảo ngược.</emphasis>"
+
+msgctxt "@info"
+msgid "The trash is too full to accept this file. Permanently delete it instead?<nl/><nl/><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be undone.</emphasis>"
+msgstr "Thùng rác quá đầy, không nhận được tệp này. Xoá vĩnh viễn nó thay vào đó?<nl/><nl/><filename>%1</filename><nl/><nl/><emphasis strong='true'>Hành động này không thể đảo ngược.</emphasis>"
+
+msgctxt "@info"
+msgid ""
+"This will change the file type from \"%1\" to \"%2\".\n"
+"The file's content won't change but applications may no longer recognize it.\n"
+"Do you still want to rename it?"
+msgstr ""
+"Việc này sẽ đổi kiểu tệp từ \"%1\" thành \"%2\".\n"
+"Nội dung tệp sẽ không đổi nhưng các ứng dụng có thể không còn nhận ra nó.\n"
+"Bạn vẫn muốn đổi tên nó chứ?"
+
+msgctxt "@info"
+msgid ""
+"This will make the file type unknown.\n"
+"The file's content won't change but applications may no longer recognize it.\n"
+"Do you still want to rename it?"
+msgstr ""
+"Việc này sẽ khiến kiểu tệp trở thành không rõ.\n"
+"Nội dung tệp sẽ không đổi nhưng các ứng dụng có thể không còn nhận ra nó.\n"
+"Bạn vẫn muốn đổi tên nó chứ?"
+
+msgctxt "@info %1 is a file name extension"
+msgid "Could not update the file type database with the extension \"%1\"."
+msgstr "Không cập nhật được cơ sở dữ liệu kiểu tệp với phần mở rộng \"%1\"."
+
+msgctxt "@info %1 is a file name extension"
+msgid "No file type can be defined for the extension \"%1\"."
+msgstr "Không thể định nghĩa kiểu tệp nào cho phần mở rộng \"%1\"."
+
+msgctxt "@info %1 is a file path, %2 the error"
+msgid "Could not write the file type definition %1: %2"
+msgstr "Không ghi được định nghĩa kiểu tệp %1: %2"
+
+msgctxt "@info %1 is a folder path"
+msgid "Could not create the folder %1."
+msgstr "Không tạo được thư mục %1."
+
+msgctxt "@info %1 is an invalid filename"
+msgid "<filename>%1</filename> is not a valid file name."
+msgstr "<filename>%1</filename> không phải là tên tệp hợp lệ."
+
+msgctxt "@info %2 and %3 are paths"
+msgid "The KIO worker for protocol “%1” in %2 was not loaded because all KIO workers which are located outside of %3 and ask for elevated privileges are considered insecure."
+msgstr "Tiến trình KIO cho giao thức “%1” trong %2 đã không được tải vì mọi tiến trình KIO nằm ngoài %3 mà đòi quyền nâng cao đều bị coi là không an toàn."
+
+msgctxt "@info %2 is a file system name such as FAT or NTFS, %3 is a list of characters"
+msgid "The name <filename>%1</filename> cannot be used because the file system of this folder (%2) does not allow these characters in names: %3"
+msgstr "Không thể dùng tên <filename>%1</filename> vì hệ thống tệp của thư mục này (%2) không cho phép các ký tự sau trong tên: %3"
+
+msgctxt "@info %2 is a path"
+msgid "The security of the KIO worker for protocol ’%1’, which typically asks for elevated permissions, can not be guaranteed because users other than root have permission to modify it at %2."
+msgstr "Không thể bảo đảm tính an toàn của tiến trình KIO cho giao thức ’%1’, vốn thường đòi quyền nâng cao, vì những người dùng không phải root có quyền sửa đổi nó tại %2."
+
+msgctxt "@info As in filename renaming preview"
+msgid "Preview:"
+msgstr "Xem thử:"
+
+msgctxt "@info error a file already exists"
+msgid "A file named <filename>%1</filename> already exists."
+msgstr "Đã có một tệp tên <filename>%1</filename>."
+
+msgctxt "@info pattern as in text replacement pattern"
+msgid "No file name contains the pattern."
+msgstr "Không có tên tệp nào chứa mẫu này."
+
+msgctxt "@info pattern as in text replacement pattern"
+msgid "Replacing “%1” with an empty replacement would cause <filename>%2</filename> to have an empty file name."
+msgstr "Thay “%1” bằng nội dung rỗng sẽ khiến <filename>%2</filename> có tên tệp rỗng."
+
+msgctxt "@info placeholder text"
+msgid "Pattern"
+msgstr "Mẫu"
+
+msgctxt "@info placeholder text"
+msgid "Replacement"
+msgstr "Nội dung thay thế"
+
+msgctxt "@info renaming operation"
+msgid "Add text"
+msgstr "Thêm văn bản"
+
+msgctxt "@info renaming operation"
+msgid "Enumerate"
+msgstr "Đánh số"
+
+msgctxt "@info renaming operation"
+msgid "Replace text"
+msgstr "Thay thế văn bản"
+
+msgctxt "@info replace as in replacing [value] with [value]"
+msgid "Replacing:"
+msgstr "Thay:"
+
+msgctxt "@info with as in replacing [value] with [value]"
+msgid "With:"
+msgstr "Bằng:"
+
+msgctxt "@info:placeholder"
+msgid "Enter file name"
+msgstr "Nhập tên tệp"
+
+msgctxt "@info:placeholder"
+msgid "Enter folder name"
+msgstr "Nhập tên thư mục"
+
+msgctxt "@info:placeholder"
+msgid "Enter target location"
+msgstr "Nhập địa điểm đích"
+
+msgctxt "@info:placeholder"
+msgid "Text to add"
+msgstr "Văn bản cần thêm"
+
+msgctxt "@info:progress"
+msgid "Calculating…"
+msgstr "Đang tính…"
+
+msgctxt "@info:progress Calculating hash"
+msgid "Calculating… (%1%)"
+msgstr "Đang tính… (%1%)"
+
+msgctxt "@info:progress Calculating hash for multiple files"
+msgid "Calculating… (%1/%2)"
+msgstr "Đang tính… (%1/%2)"
+
+msgctxt "@info:progress computation in the background"
+msgid "Verifying checksum…"
+msgstr "Đang kiểm tra giá trị tổng kiểm…"
+
+msgctxt "@info:progress computation in the background"
+msgid "Verifying checksum… (%1%)"
+msgstr "Đang kiểm tra giá trị tổng kiểm… (%1%)"
+
+msgctxt "@info:tooltip"
+msgid "Change the default application for opening files of type “%1”."
+msgstr "Đổi ứng dụng mặc định để mở các tệp kiểu “%1”."
+
+msgctxt "@info:tooltip"
+msgid "Hide Filter Bar"
+msgstr "Ẩn thanh lọc"
+
+msgctxt "@info:tooltip"
+msgid "Keep Filter When Changing Folders"
+msgstr "Giữ bộ lọc khi đổi thư mục"
+
+msgctxt "@info:tooltip"
+msgid "Undo filename change"
+msgstr "Đảo ngược việc đổi tên tệp"
+
+msgctxt "@info:tooltip Go to path %1"
+msgid "Show <filename>%1</filename>"
+msgstr "Hiện <filename>%1</filename>"
+
+msgctxt "@info:tooltip for button. 1 is path"
+msgid "Go to any location on the path <filename>%1</filename>"
+msgstr "Đi đến bất kì địa điểm nào trên đường dẫn <filename>%1</filename>"
+
+msgctxt "@info:tooltip full display text since it is elided: original tooltip"
+msgid "%1: %2"
+msgstr "%1: %2"
+
+msgctxt "@info:tooltip path (mounted from)"
+msgid "%1 (from %2)"
+msgstr "%1 (từ %2)"
+
+msgctxt "@item:inlistbox as in insert text after filename"
+msgid "After filename"
+msgstr "Sau tên tệp"
+
+msgctxt "@item:inlistbox as in insert text before filename"
+msgid "Before filename"
+msgstr "Trước tên tệp"
+
+msgctxt "@item:inlistbox as in insert the new name after the filename"
+msgid "After filename"
+msgstr "Sau tên tệp"
+
+msgctxt "@item:inlistbox as in insert the new name before the filename"
+msgid "Before filename"
+msgstr "Trước tên tệp"
+
+msgctxt "@item:inlistbox the new name is the whole file name"
+msgid "Replace filename"
+msgstr "Thay tên tệp"
+
+msgctxt "@label"
+msgid "Create new folder in <filename>%1</filename>:"
+msgstr "Tạo thư mục mới trong <filename>%1</filename>:"
+
+msgctxt "@label"
+msgid "Data format:"
+msgstr "Định dạng dữ liệu:"
+
+msgctxt "@label the size of a file or folder, first rounded and then to the byte"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@label:textbox Prompt for new file of type"
+msgid "Enter %1 filename:"
+msgstr "Nhập tên tệp %1:"
+
+msgctxt "@label:textbox add text to a filename"
+msgid "Add Text:"
+msgstr "Thêm văn bản:"
+
+msgctxt "@option:check %1 is a file name extension"
+msgid "&Remember application association for all \"*.%1\" files"
+msgstr "Nhớ ứng dụng gắn với mọi tệp \"*.%1\""
+
+msgctxt "@title:dialog"
+msgid "Paste Clipboard Content"
+msgstr "Dán nội dung bảng nháp"
+
+msgctxt "@title:window"
+msgid "Change File Type"
+msgstr "Đổi kiểu tệp"
+
+msgctxt "@title:window"
+msgid "Create New File"
+msgstr "Tạo tệp mới"
+
+msgctxt "@title:window"
+msgid "Create New Folder"
+msgstr "Tạo thư mục mới"
+
+msgctxt "@title:window"
+msgid "Create New Folder for These Items"
+msgstr "Tạo thư mục mới cho các mục này"
+
+msgctxt "@title:window"
+msgid "Hide this File?"
+msgstr "Ẩn tệp này?"
+
+msgctxt "@title:window"
+msgid "Hide this Folder?"
+msgstr "Ẩn thư mục này?"
+
+msgctxt "@title:window New link to a program"
+msgid "Create New %1"
+msgstr "Tạo %1 mới"
+
+msgctxt "A default file name excluding extension for some pasted content"
+msgid "pasted file"
+msgstr "tệp đã dán"
+
+msgid "A trash folder could not be found or created for this location."
+msgstr "Không tìm thấy hoặc không tạo được thư mục thùng rác cho địa điểm này."
+
+msgid "All Folders"
+msgstr "Tất cả thư mục"
+
+msgid "Allow &executing file as program"
+msgstr "Cho phép chạy tệp như một chương trình"
+
+msgid "Although contact was made with the server, a response was not received within the amount of time allocated for the request."
+msgstr "Dù đã liên lạc được với máy chủ, nhưng không nhận được phản hồi trong khoảng thời gian dành cho yêu cầu."
+
+msgctxt "An error message"
+msgid "Empty command provided"
+msgstr "Lệnh được cung cấp là rỗng"
+
+msgid ""
+"Calculating... %1\n"
+"%2, %3"
+msgstr ""
+"Đang tính... %1\n"
+"%2, %3"
+
+msgid "Choose custom icon or color"
+msgstr "Chọn biểu tượng hoặc màu tự chọn"
+
+msgid "Copy Location"
+msgstr "Chép địa điểm"
+
+msgid "Copying"
+msgstr "Đang chép"
+
+msgid "Could not open temporary file"
+msgstr "Không mở được tệp tạm"
+
+msgid "Current Directory: %1"
+msgstr "Thư mục hiện tại: %1"
+
+msgid "Default"
+msgstr "Mặc định"
+
+msgid "Delete or rename:"
+msgstr "Xoá hoặc đổi tên:"
+
+msgid "Determine the folder size"
+msgstr "Xác định kích thước thư mục"
+
+msgid "Enter file name"
+msgstr "Nhập tên tệp"
+
+msgid "Environment variables:"
+msgstr "Biến môi trường:"
+
+msgid "Execute:"
+msgstr "Thực thi:"
+
+msgid "Failed to launch process (status code: %1)"
+msgstr "Không khởi chạy được tiến trình (mã trạng thái: %1)"
+
+msgid "Filter by name…"
+msgstr "Lọc theo tên…"
+
+msgid "Free space:"
+msgstr "Dung lượng trống:"
+
+msgid "Internal error in copy, should never happen"
+msgstr "Lỗi nội bộ khi chép, lẽ ra không bao giờ xảy ra"
+
+msgid "Internal error in rename, should never happen"
+msgstr "Lỗi nội bộ khi đổi tên, lẽ ra không bao giờ xảy ra"
+
+msgid "Mounted from:"
+msgstr "Gắn kết từ:"
+
+msgid "Mounted on:"
+msgstr "Gắn kết tại:"
+
+msgid "Moving to Trash"
+msgstr "Đang chuyển vào thùng rác"
+
+msgid "Only own&er can delete or rename contents"
+msgstr "Chỉ chủ sở hữu mới được xoá hoặc đổi tên nội dung"
+
+msgid "Open with:"
+msgstr "Mở bằng:"
+
+msgid "Show Quick Filter"
+msgstr "Hiện bộ lọc nhanh"
+
+msgid "Show target"
+msgstr "Hiện đích"
+
+msgid "Size on disk:"
+msgstr "Kích thước trên đĩa:"
+
+msgid "Stop determining the folder size"
+msgstr "Dừng xác định kích thước thư mục"
+
+msgctxt "Template putting the number after the old file name, # is replaced by a number later"
+msgid "_#"
+msgstr "_#"
+
+msgctxt "Template putting the number before the old file name, # is replaced by a number later"
+msgid "#_"
+msgstr "#_"
+
+msgid "The checksums of all files are identical."
+msgstr "Giá trị tổng kiểm của tất cả các tệp giống hệt nhau."
+
+msgid "The files <b>seem identical</b>."
+msgstr "Các tệp <b>có vẻ giống hệt nhau</b>."
+
+msgid "The files are <b>different</b>."
+msgstr "Các tệp <b>khác nhau</b>."
+
+msgid "The files are <b>identical</b>."
+msgstr "Các tệp <b>giống hệt nhau</b>."
+
+msgid "The selected files have different checksums."
+msgstr "Các tệp đã chọn có giá trị tổng kiểm khác nhau."
+
+msgid "The source is <b>bigger by %1</b>."
+msgstr "Tệp nguồn <b>lớn hơn %1</b>."
+
+msgid "The source is <b>more recent</b>."
+msgstr "Tệp nguồn <b>mới hơn</b>."
+
+msgid "The source is <b>older</b>."
+msgstr "Tệp nguồn <b>cũ hơn</b>."
+
+msgid "The source is <b>smaller by %1</b>."
+msgstr "Tệp nguồn <b>nhỏ hơn %1</b>."
+
+msgid "The trash item %1 cannot be restored."
+msgstr "Không thể phục hồi mục %1 trong thùng rác."
+
+msgid "Trash operation failed with error code 0x%1."
+msgstr "Thao tác với thùng rác thất bại với mã lỗi 0x%1."
+
+msgid "Type a generic name for the application here. Examples: an image viewing application would be \"Image Viewer\"."
+msgstr "Gõ tên chung của ứng dụng vào đây. Ví dụ: một ứng dụng xem ảnh sẽ là \"Trình xem ảnh\"."
+
+msgid "Type the description of this application, based on its use, here. Examples: an image viewing application would be \"View and edit images\"."
+msgstr "Gõ mô tả của ứng dụng này, dựa trên công dụng của nó, vào đây. Ví dụ: một ứng dụng xem ảnh sẽ là \"Xem và sửa ảnh\"."
+
+msgid "Updating system configuration…"
+msgstr "Đang cập nhật cấu hình hệ thống…"
+
+msgid "When this is checked, the button pressed will be applied to all subsequent conflicts for the remainder of the current job."
+msgstr "Khi đánh dấu mục này, nút được bấm sẽ được áp dụng cho mọi xung đột tiếp theo trong phần còn lại của công việc hiện tại."
+
+msgid ""
+"When this is checked, the button pressed will be applied to all subsequent folder conflicts for the remainder of the current job.\n"
+"Unless you press Skip you will still be prompted in case of a conflict with an existing file in the directory."
+msgstr ""
+"Khi đánh dấu mục này, nút được bấm sẽ được áp dụng cho mọi xung đột thư mục tiếp theo trong phần còn lại của công việc hiện tại.\n"
+"Trừ khi bạn bấm Bỏ qua, bạn vẫn sẽ được hỏi nếu có xung đột với một tệp đã có trong thư mục."
+
+msgid "Would you like to launch this file?"
+msgstr "Bạn có muốn chạy tệp này không?"
+
+msgid "Would you like to merge the contents of '%1' into '%2'?"
+msgstr "Bạn có muốn gộp nội dung của '%1' vào '%2' không?"
+
+msgid "Would you like to overwrite the destination?"
+msgstr "Bạn có muốn ghi đè lên đích không?"
+
+msgid "Writing the copied data to the device..."
+msgstr "Đang ghi dữ liệu đã chép vào thiết bị..."
+
+msgid "You can change the icon later in folder properties."
+msgstr "Bạn có thể đổi biểu tượng sau này trong thuộc tính thư mục."

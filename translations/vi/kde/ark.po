@@ -1,0 +1,1237 @@
+# ark: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " megabytes"
+msgstr " megabyte"
+
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 tệp"
+
+msgid "%p%"
+msgstr "%p%"
+
+msgid "&Archive"
+msgstr "Kho lưu trữ"
+
+msgid "&Automatically create subfolders"
+msgstr "Tự động tạo thư mục con"
+
+msgid "&File"
+msgstr "Tệp"
+
+msgid "&Help"
+msgstr "Trợ giúp"
+
+msgid "&Open Containing Folder"
+msgstr "Mở thư mục chứa"
+
+msgid "&Preserve paths when extracting"
+msgstr "Giữ nguyên đường dẫn khi trích xuất"
+
+msgid "&Remove"
+msgstr "Xoá"
+
+msgid "&Settings"
+msgstr "Thiết lập"
+
+msgid ", %1 folder"
+msgid_plural ", %1 folders"
+msgstr[0] ", %1 thư mục"
+
+msgid "<b>Job Description</b>"
+msgstr "<b>Mô tả công việc</b>"
+
+msgctxt "@action"
+msgid "About Viewer Component"
+msgstr "Thông tin về thành phần xem"
+
+msgctxt "@action"
+msgid "Remove from Archive"
+msgstr "Xoá khỏi kho lưu trữ"
+
+msgctxt "@action:button"
+msgid "Add"
+msgstr "Thêm"
+
+msgctxt "@action:button"
+msgid "Don't Open"
+msgstr "Không mở"
+
+msgctxt "@action:button"
+msgid "Ignore"
+msgstr "Bỏ qua"
+
+msgctxt "@action:button"
+msgid "Open as Read-Only"
+msgstr "Mở ở chế độ chỉ đọc"
+
+msgctxt "@action:button"
+msgid "Preview as Text"
+msgstr "Xem thử dạng văn bản"
+
+msgctxt "@action:button"
+msgid "Update"
+msgstr "Cập nhật"
+
+msgctxt "@action:inmenu"
+msgid "&Extract"
+msgstr "Trích xuất"
+
+msgctxt "@action:inmenu"
+msgid "&Properties"
+msgstr "Thuộc tính"
+
+msgctxt "@action:inmenu"
+msgid "&Test Integrity"
+msgstr "Kiểm tra tính toàn vẹn"
+
+msgctxt "@action:inmenu"
+msgid "E&xtract All"
+msgstr "Trích xuất tất cả"
+
+msgctxt "@action:inmenu"
+msgid "Save Copy As…"
+msgstr "Lưu bản sao thành…"
+
+msgctxt "@action:inmenu"
+msgid "Show Information Panel"
+msgstr "Hiện bảng thông tin"
+
+msgctxt "@action:inmenu Compress submenu in Dolphin context menu"
+msgid "Compress"
+msgstr "Nén"
+
+msgctxt "@action:inmenu Context menu shown when an archive is being drag'n'dropped"
+msgid "Extract here"
+msgstr "Trích xuất vào đây"
+
+msgctxt "@action:inmenu Extract submenu in Dolphin context menu"
+msgid "Extract"
+msgstr "Trích xuất"
+
+msgctxt "@action:inmenu Part of Compress submenu in Dolphin context menu"
+msgid "Compress to…"
+msgstr "Nén vào…"
+
+msgctxt "@action:inmenu Part of Compress submenu in Dolphin context menu, %1 filename"
+msgid "Compress to \"%1\""
+msgstr "Nén vào \"%1\""
+
+msgctxt "@action:inmenu Part of Extract submenu in Dolphin context menu"
+msgid "Extract and trash archive"
+msgstr "Trích xuất và cho kho lưu trữ vào thùng rác"
+
+msgctxt "@action:inmenu Part of Extract submenu in Dolphin context menu"
+msgid "Extract here"
+msgstr "Trích xuất vào đây"
+
+msgctxt "@action:inmenu Part of Extract submenu in Dolphin context menu"
+msgid "Extract to…"
+msgstr "Trích xuất vào…"
+
+msgctxt "@action:inmenu mutually exclusive with Add &Comment"
+msgid "Edit &Comment"
+msgstr "Sửa chú thích"
+
+msgctxt "@action:inmenu mutually exclusive with Edit &Comment"
+msgid "Add &Comment"
+msgstr "Thêm chú thích"
+
+msgctxt "@info"
+msgid "<filename>%1</filename> already exists, but is not a folder."
+msgstr "<filename>%1</filename> đã tồn tại, nhưng không phải là một thư mục."
+
+msgctxt "@info"
+msgid "<filename>%1</filename> is a directory."
+msgstr "<filename>%1</filename> là một thư mục."
+
+msgctxt "@info"
+msgid "Archive corrupted or insufficient permissions."
+msgstr "Kho lưu trữ bị hỏng hoặc không đủ quyền."
+
+msgctxt "@info"
+msgid "Ark can extract archives to local destinations only."
+msgstr "Ark chỉ có thể trích xuất kho lưu trữ vào các đích cục bộ."
+
+msgctxt "@info"
+msgid "Ark does not currently support ISO files with UDF filesystem."
+msgstr "Ark hiện chưa hỗ trợ tệp ISO dùng hệ thống tệp UDF."
+
+msgctxt "@info"
+msgid "Could not compress entry, operation aborted."
+msgstr "Không nén được mục, thao tác đã bị huỷ."
+
+msgctxt "@info"
+msgid "Could not move the extracted file to the destination directory."
+msgid_plural "Could not move the extracted files to the destination directory."
+msgstr[0] "Không chuyển được các tệp đã trích xuất vào thư mục đích."
+
+msgctxt "@info"
+msgid "Could not open the archive for writing entries."
+msgstr "Không mở được kho lưu trữ để ghi các mục."
+
+msgctxt "@info"
+msgid "Could not overwrite <filename>%1</filename>. Check whether you have write permission."
+msgstr "Không ghi đè được <filename>%1</filename>. Hãy kiểm tra xem bạn có quyền ghi không."
+
+msgctxt "@info"
+msgid "Could not set the compression level."
+msgstr "Không đặt được mức nén."
+
+msgctxt "@info"
+msgid "Could not set the compression method."
+msgstr "Không đặt được phương thức nén."
+
+msgctxt "@info"
+msgid "Deleting this file is not undoable. Are you sure you want to do this?"
+msgid_plural "Deleting these files is not undoable. Are you sure you want to do this?"
+msgstr[0] "Việc xoá các tệp này không thể hoàn tác. Bạn có chắc muốn làm vậy không?"
+
+msgctxt "@info"
+msgid "Extraction failed because the disk is full."
+msgstr "Trích xuất thất bại vì đĩa đã đầy."
+
+msgctxt "@info"
+msgid "Extraction failed: Incorrect password"
+msgstr "Trích xuất thất bại: mật khẩu không đúng"
+
+msgctxt "@info"
+msgid "Extraction of encrypted 7-zip entries is currently not supported."
+msgstr "Hiện chưa hỗ trợ trích xuất các mục 7-zip được mã hoá."
+
+msgctxt "@info"
+msgid "Failed to create a temporary file for writing data."
+msgstr "Không tạo được tệp tạm để ghi dữ liệu."
+
+msgctxt "@info"
+msgid "Failed to locate program <filename>%1</filename> on disk."
+msgstr "Không tìm thấy chương trình <filename>%1</filename> trên đĩa."
+
+msgctxt "@info"
+msgid "Fatal error, extraction aborted."
+msgstr "Lỗi nghiêm trọng, đã huỷ trích xuất."
+
+msgctxt "@info"
+msgid "Loading the archive <filename>%1</filename> failed with the following error:<nl/><message>%2</message>"
+msgstr "Tải kho lưu trữ <filename>%1</filename> thất bại với lỗi sau:<nl/><message>%2</message>"
+
+msgctxt "@info"
+msgid "The archive <filename>%1</filename> already exists. Do you wish to overwrite it?"
+msgstr "Kho lưu trữ <filename>%1</filename> đã tồn tại. Bạn có muốn ghi đè nó không?"
+
+msgctxt "@info"
+msgid "The archive <filename>%1</filename> could not be loaded, as it was not possible to read from it."
+msgstr "Không tải được kho lưu trữ <filename>%1</filename> vì không thể đọc nó."
+
+msgctxt "@info"
+msgid "The archive <filename>%1</filename> does not exist anymore, therefore it cannot be copied to the specified location."
+msgstr "Kho lưu trữ <filename>%1</filename> không còn tồn tại nữa, nên không thể chép nó đến địa điểm đã chỉ định."
+
+msgctxt "@info"
+msgid "The archive <filename>%1</filename> is password protected. Please enter the password."
+msgstr "Kho lưu trữ <filename>%1</filename> được bảo vệ bằng mật khẩu. Hãy nhập mật khẩu."
+
+msgctxt "@info"
+msgid "The archive <filename>%1</filename> was not found."
+msgstr "Không tìm thấy kho lưu trữ <filename>%1</filename>."
+
+msgctxt "@info"
+msgid "The archive <filename>%1</filename> will be created as soon as you add a file."
+msgstr "Kho lưu trữ <filename>%1</filename> sẽ được tạo ngay khi bạn thêm một tệp."
+
+msgctxt "@info"
+msgid "The archive could not be extracted to <filename>%1</filename> because Ark can only extract to local destinations."
+msgstr "Không trích xuất được kho lưu trữ vào <filename>%1</filename> vì Ark chỉ có thể trích xuất vào các đích cục bộ."
+
+msgctxt "@info"
+msgid "The archive could not be saved as <filename>%1</filename>. Try saving it to another location."
+msgstr "Không lưu được kho lưu trữ thành <filename>%1</filename>. Hãy thử lưu vào một địa điểm khác."
+
+msgctxt "@info"
+msgid "The archive is empty or Ark could not open its content."
+msgstr "Kho lưu trữ trống hoặc Ark không mở được nội dung của nó."
+
+msgctxt "@info"
+msgid "The archive may be corrupt or has header-encryption, which is currently not supported."
+msgstr "Kho lưu trữ có thể bị hỏng hoặc được mã hoá phần đầu, điều này hiện chưa được hỗ trợ."
+
+msgctxt "@info"
+msgid "The archive you're trying to open is corrupt.<nl/>Some files may be missing or damaged."
+msgstr "Kho lưu trữ bạn đang thử mở bị hỏng.<nl/>Một số tệp có thể bị thiếu hoặc hư hại."
+
+msgctxt "@info"
+msgid "The folder <filename>%1</filename> already exists. Are you sure you want to extract here?"
+msgstr "Thư mục <filename>%1</filename> đã tồn tại. Bạn có chắc muốn trích xuất vào đây không?"
+
+msgctxt "@info"
+msgid "The folder <filename>%1</filename> could not be created."
+msgstr "Không tạo được thư mục <filename>%1</filename>."
+
+msgctxt "@info"
+msgid "There was an error while extracting <filename>%1</filename>."
+msgstr "Có lỗi khi trích xuất <filename>%1</filename>."
+
+msgctxt "@info"
+msgid "There was an error while extracting <filename>%1</filename>. Any further archive will not be extracted."
+msgstr "Có lỗi khi trích xuất <filename>%1</filename>. Các kho lưu trữ còn lại sẽ không được trích xuất."
+
+msgctxt "@info"
+msgid "There was an error while extracting <filename>%1</filename>:<nl/><message>%2</message>"
+msgstr "Có lỗi khi trích xuất <filename>%1</filename>:<nl/><message>%2</message>"
+
+msgctxt "@info"
+msgid "There was an error while extracting <filename>%1</filename>:<nl/><message>%2</message><nl/>Any further archive will not be extracted."
+msgstr "Có lỗi khi trích xuất <filename>%1</filename>:<nl/><message>%2</message><nl/>Các kho lưu trữ còn lại sẽ không được trích xuất."
+
+msgctxt "@info Error in a message box"
+msgid "Could not compress entry."
+msgstr "Không nén được mục."
+
+msgctxt "@info:tooltip"
+msgid "Adding files to existing password-protected archives with no header-encryption is currently not supported.<nl/><nl/>Extract the files and create a new archive if you want to add files."
+msgstr "Hiện chưa hỗ trợ thêm tệp vào kho lưu trữ có mật khẩu bảo vệ mà không mã hoá phần đầu.<nl/><nl/>Hãy trích xuất các tệp rồi tạo một kho lưu trữ mới nếu bạn muốn thêm tệp."
+
+msgctxt "@info:tooltip"
+msgid "Click to add files to the archive"
+msgstr "Bấm để thêm tệp vào kho lưu trữ"
+
+msgctxt "@info:tooltip"
+msgid "Click to add or edit comment"
+msgstr "Bấm để thêm hoặc sửa chú thích"
+
+msgctxt "@info:tooltip"
+msgid "Click to open the selected file with an external program"
+msgstr "Bấm để mở tệp đã chọn bằng một chương trình ngoài"
+
+msgctxt "@info:tooltip"
+msgid "Click to preview the selected file"
+msgstr "Bấm để xem thử tệp đã chọn"
+
+msgctxt "@info:tooltip"
+msgid "Click to see properties for archive"
+msgstr "Bấm để xem thuộc tính của kho lưu trữ"
+
+msgctxt "@info:tooltip"
+msgid "Click to test the archive for integrity"
+msgstr "Bấm để kiểm tra tính toàn vẹn của kho lưu trữ"
+
+msgctxt "@info:tooltip"
+msgid "Testing password-protected archives with no header-encryption is currently not supported."
+msgstr "Hiện chưa hỗ trợ kiểm tra kho lưu trữ có mật khẩu bảo vệ mà không mã hoá phần đầu."
+
+msgctxt "@info:whatsthis"
+msgid "This switches between having a <emphasis>Menubar</emphasis> and having a <interface>Hamburger Menu</interface> button. Both contain mostly the same commands and configuration options."
+msgstr "Mục này chuyển đổi giữa việc dùng <emphasis>Thanh trình đơn</emphasis> và dùng nút <interface>Trình đơn hamburger</interface>. Cả hai chứa hầu hết các lệnh và lựa chọn cấu hình giống nhau."
+
+msgctxt "@title:group"
+msgid "Extract"
+msgstr "Trích xuất"
+
+msgctxt "@title:tab"
+msgid "Extraction"
+msgstr "Trích xuất"
+
+msgctxt "@title:tab"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "@title:tab"
+msgid "Plugins"
+msgstr "Phần cài cắm"
+
+msgctxt "@title:tab"
+msgid "Previews"
+msgstr "Xem thử"
+
+msgctxt "@title:window"
+msgid "Add Files"
+msgstr "Thêm tệp"
+
+msgctxt "@title:window"
+msgid "Add Files to %1"
+msgstr "Thêm tệp vào %1"
+
+msgctxt "@title:window"
+msgid "Cannot Preview File"
+msgstr "Không thể xem thử tệp"
+
+msgctxt "@title:window"
+msgid "Corrupt archive"
+msgstr "Kho lưu trữ bị hỏng"
+
+msgctxt "@title:window"
+msgid "Delete File"
+msgid_plural "Delete Files"
+msgstr[0] "Xoá tệp"
+
+msgctxt "@title:window"
+msgid "Extract"
+msgstr "Trích xuất"
+
+msgctxt "@title:window"
+msgid "File Already Exists"
+msgstr "Tệp đã tồn tại"
+
+msgctxt "@title:window"
+msgid "File Exists"
+msgstr "Tệp đã tồn tại"
+
+msgctxt "@title:window"
+msgid "File Modified"
+msgstr "Tệp đã bị sửa đổi"
+
+msgctxt "@title:window"
+msgid "Properties for %1"
+msgstr "Thuộc tính của %1"
+
+msgctxt "@title:window"
+msgid "Save Copy As"
+msgstr "Lưu bản sao thành"
+
+msgid "ARJ"
+msgstr "ARJ"
+
+msgid "ARJ old"
+msgstr "ARJ cũ"
+
+msgid "Add &Files…"
+msgstr "Thêm tệp…"
+
+msgid "Add the specified files to 'filename'. Create archive if it does not exist. Quit when finished."
+msgstr "Thêm các tệp đã chỉ định vào 'filename'. Tạo kho lưu trữ nếu nó chưa tồn tại. Thoát khi hoàn tất."
+
+msgid "Adding comment"
+msgstr "Đang thêm chú thích"
+
+msgid "Adding files is not supported for this archive."
+msgstr "Kho lưu trữ này không hỗ trợ thêm tệp."
+
+msgid "Advanced Options"
+msgstr "Lựa chọn nâng cao"
+
+msgid "Advanced editing functionalities"
+msgstr "Các chức năng chỉnh sửa nâng cao"
+
+msgid "All &files"
+msgstr "Tất cả các tệp"
+
+msgid "Andrew Smith"
+msgstr "Andrew Smith"
+
+msgid "Archive"
+msgstr "Kho lưu trữ"
+
+msgid "Archive contents will be read, and if detected to not be a single folder or a single file archive, a subfolder with the name of the archive will be created."
+msgstr "Nội dung kho lưu trữ sẽ được đọc, và nếu thấy nó không phải là kho lưu trữ chỉ gồm một thư mục hay một tệp thì một thư mục con mang tên của kho lưu trữ sẽ được tạo."
+
+msgid "Archive name:"
+msgstr "Tên kho lưu trữ:"
+
+msgid "Archive type:"
+msgstr "Kiểu kho lưu trữ:"
+
+msgid "Ark"
+msgstr "Ark"
+
+msgid "Ark cannot open symlinks."
+msgstr "Ark không mở được liên kết mềm."
+
+msgid "Ark does not currently support testing this archive."
+msgstr "Ark hiện chưa hỗ trợ kiểm tra kho lưu trữ này."
+
+msgid "Ask for password before showing the list of files in the archive"
+msgstr "Hỏi mật khẩu trước khi hiện danh sách tệp trong kho lưu trữ"
+
+msgid "Automatically choose a filename, with the selected suffix (for example rar, tar.gz, zip or any other supported types)"
+msgstr "Tự động chọn tên tệp với hậu tố đã chọn (ví dụ rar, tar.gz, zip hoặc bất kì kiểu nào khác được hỗ trợ)"
+
+msgctxt "BLAKE2 hash code"
+msgid "BLAKE2 checksum"
+msgstr "Tổng kiểm BLAKE2"
+
+msgid "Bryce Corkins"
+msgstr "Bryce Corkins"
+
+msgctxt "CRC hash code"
+msgid "CRC checksum"
+msgstr "Tổng kiểm CRC"
+
+msgid "Calculating…"
+msgstr "Đang tính…"
+
+msgid "Change the current dir to the first entry and add all other entries relative to this one."
+msgstr "Đổi thư mục hiện tại sang mục đầu tiên và thêm tất cả các mục khác theo đường dẫn tương đối so với mục này."
+
+msgid "Clear Recent Files"
+msgstr "Xoá danh sách tệp gần đây"
+
+msgid "Click to open an extraction dialog, where you can choose how to extract all the files in the archive"
+msgstr "Bấm để mở hộp thoại trích xuất, nơi bạn có thể chọn cách trích xuất tất cả các tệp trong kho lưu trữ"
+
+msgid "Click to open an extraction dialog, where you can choose to extract either all files or just the selected ones"
+msgstr "Bấm để mở hộp thoại trích xuất, nơi bạn có thể chọn trích xuất tất cả các tệp hoặc chỉ những tệp đã chọn"
+
+msgid "Close &Ark after extraction"
+msgstr "Đóng Ark sau khi trích xuất"
+
+msgid "Close Ark after extraction"
+msgstr "Đóng Ark sau khi trích xuất"
+
+msgid "Close Ark after extraction."
+msgstr "Đóng Ark sau khi trích xuất."
+
+msgid "Close Welcome Page"
+msgstr "Đóng trang chào mừng"
+
+msgid "Closing preview"
+msgstr "Đang đóng phần xem thử"
+
+msgid "Comment"
+msgstr "Chú thích"
+
+msgid "Comment has been modified."
+msgstr "Chú thích đã bị sửa đổi."
+
+msgid "Compress to Archive"
+msgstr "Nén vào kho lưu trữ"
+
+msgctxt "Compressed size of a file inside an archive"
+msgid "Compressed Size"
+msgstr "Kích thước nén"
+
+msgid "Compressing a file"
+msgid_plural "Compressing %1 files"
+msgstr[0] "Đang nén %1 tệp"
+
+msgid "Compression"
+msgstr "Nén"
+
+msgctxt "Compression method"
+msgid "Method"
+msgstr "Phương thức"
+
+msgid "Compression method(s):"
+msgstr "Phương thức nén:"
+
+msgctxt "Compression rate of file"
+msgid "Rate"
+msgstr "Tỉ lệ"
+
+msgid "Compression ratio:"
+msgstr "Tỉ lệ nén:"
+
+msgid "Copy &Location"
+msgstr "Chép địa điểm"
+
+msgid "Copying a file"
+msgid_plural "Copying %1 files"
+msgstr[0] "Đang chép %1 tệp"
+
+msgid "Could not load the archive because it contains ill-formed entries and might be a malicious archive."
+msgstr "Không tải được kho lưu trữ vì nó chứa các mục sai định dạng và có thể là một kho lưu trữ độc hại."
+
+msgid "Could not write to destination <filename>%1</filename>.<nl/>Check whether you have sufficient permissions."
+msgstr "Không ghi được vào đích <filename>%1</filename>.<nl/>Hãy kiểm tra xem bạn có đủ quyền không."
+
+msgid "Create New Archive"
+msgstr "Tạo kho lưu trữ mới"
+
+msgid "Create multi-volume archive"
+msgstr "Tạo kho lưu trữ nhiều phần"
+
+msgid "Default action when opening archive entries."
+msgstr "Hành động mặc định khi mở các mục trong kho lưu trữ."
+
+msgctxt "Default name of a newly-created multi-file archive"
+msgid "Archive"
+msgstr "Kho lưu trữ"
+
+msgid "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the configuration dialog."
+msgstr "Thao tác xoá thất bại. Hãy thử nâng cấp 7z hoặc tắt phần cài cắm 7z trong hộp thoại cấu hình."
+
+msgid "Deleting a file from the archive"
+msgid_plural "Deleting %1 files"
+msgstr[0] "Đang xoá %1 tệp"
+
+msgid "Description"
+msgstr "Mô tả"
+
+msgid "Destination"
+msgstr "Đích"
+
+msgid "Destination folder to extract to. Defaults to current path if not specified."
+msgstr "Thư mục đích để trích xuất vào. Mặc định là đường dẫn hiện tại nếu không được chỉ định."
+
+msgid "Disable preview for files larger than:"
+msgstr "Tắt xem thử với các tệp lớn hơn:"
+
+msgid "Don't ask again."
+msgstr "Đừng hỏi lại."
+
+msgid "E&xtraction into subfolder:"
+msgstr "Trích xuất vào thư mục con:"
+
+msgid "Elvis Angelaccio"
+msgstr "Elvis Angelaccio"
+
+msgid "Emily Ezust (Corel Corporation)"
+msgstr "Emily Ezust (Corel Corporation)"
+
+msgid "Encryption method:"
+msgstr "Phương thức mã hoá:"
+
+msgid "Entries with the same names can't be pasted to the same destination."
+msgstr "Không thể dán các mục trùng tên vào cùng một đích."
+
+msgid "Error during extraction"
+msgstr "Lỗi trong khi trích xuất"
+
+msgid "Extension:"
+msgstr "Phần mở rộng:"
+
+msgid "Extract"
+msgstr "Trích xuất"
+
+msgid "Extract All Files"
+msgstr "Trích xuất tất cả các tệp"
+
+msgid "Extract To…"
+msgstr "Trích xuất vào…"
+
+msgid "Extract here"
+msgstr "Trích xuất vào đây"
+
+msgid "Extract multiple archives"
+msgstr "Trích xuất nhiều kho lưu trữ"
+
+msgid "Extract to a subfolder if the archive has more than one top-level entry"
+msgstr "Trích xuất vào một thư mục con nếu kho lưu trữ có nhiều hơn một mục ở cấp cao nhất"
+
+msgid "Extract to a subfolder if the archive has more than one top-level entry."
+msgstr "Trích xuất vào một thư mục con nếu kho lưu trữ có nhiều hơn một mục ở cấp cao nhất."
+
+msgid "Extracting Files"
+msgstr "Đang trích xuất tệp"
+
+msgid "Extracting all files"
+msgstr "Đang trích xuất tất cả các tệp"
+
+msgid "Extracting one file"
+msgid_plural "Extracting %1 files"
+msgstr[0] "Đang trích xuất %1 tệp"
+
+msgid "Extraction Dialog"
+msgstr "Hộp thoại trích xuất"
+
+msgid "Extraction failed due to an unknown error."
+msgstr "Trích xuất thất bại do một lỗi không rõ."
+
+msgid "Extraction failed due to one or more corrupt files. Any extracted files may be damaged."
+msgstr "Trích xuất thất bại do một hoặc nhiều tệp bị hỏng. Các tệp đã trích xuất có thể bị hư hại."
+
+msgid "Extraction failed due to unsupported compression method (%1)."
+msgstr "Trích xuất thất bại do phương thức nén không được hỗ trợ (%1)."
+
+msgid "Extraction failed due to unsupported encryption method."
+msgstr "Trích xuất thất bại do phương thức mã hoá không được hỗ trợ."
+
+msgid "Extraction failed."
+msgstr "Trích xuất thất bại."
+
+msgid "Extraction failed. Make sure that enough space is available."
+msgstr "Trích xuất thất bại. Hãy đảm bảo còn đủ dung lượng trống."
+
+msgid "Extraction failed. Make sure you provided the correct password and that enough space is available."
+msgstr "Trích xuất thất bại. Hãy đảm bảo bạn đã nhập đúng mật khẩu và còn đủ dung lượng trống."
+
+msgid "Extraction of the entry:<nl/>    <filename>%1</filename><nl/>failed with the error message:<nl/>    %2<nl/><nl/>Do you want to continue extraction?<nl/>"
+msgstr "Việc trích xuất mục:<nl/>    <filename>%1</filename><nl/>thất bại với thông báo lỗi:<nl/>    %2<nl/><nl/>Bạn có muốn tiếp tục trích xuất không?<nl/>"
+
+msgid "Failed to add entry: %1"
+msgstr "Không thêm được mục: %1"
+
+msgid "Failed to copy entry: %1"
+msgstr "Không chép được mục: %1"
+
+msgid "Failed to create directory: %1"
+msgstr "Không tạo được thư mục: %1"
+
+msgid "Failed to delete entry: %1"
+msgstr "Không xoá được mục: %1"
+
+msgid "Failed to find all archive volumes."
+msgstr "Không tìm thấy đủ tất cả các phần của kho lưu trữ."
+
+msgid "Failed to load a suitable plugin. Make sure any executables needed to handle the archive type are installed."
+msgstr "Không tải được phần cài cắm phù hợp. Hãy đảm bảo các chương trình cần để xử lý kiểu kho lưu trữ này đã được cài đặt."
+
+msgid "Failed to locate entry: %1"
+msgstr "Không tìm thấy mục: %1"
+
+msgid "Failed to move entry: %1"
+msgstr "Không chuyển được mục: %1"
+
+msgid "Failed to open '%1':<nl/>%2"
+msgstr "Không mở được '%1':<nl/>%2"
+
+msgid "Failed to open archive: %1"
+msgstr "Không mở được kho lưu trữ: %1"
+
+msgid "Failed to open file for writing: %1"
+msgstr "Không mở được tệp để ghi: %1"
+
+msgid "Failed to read data for entry: %1"
+msgstr "Không đọc được dữ liệu của mục: %1"
+
+msgid "Failed to read metadata for entry: %1"
+msgstr "Không đọc được siêu dữ liệu của mục: %1"
+
+msgid "Failed to set compression options for entry: %1"
+msgstr "Không đặt được các lựa chọn nén cho mục: %1"
+
+msgid "Failed to set metadata for entry: %1"
+msgstr "Không đặt được siêu dữ liệu cho mục: %1"
+
+msgid "Failed to write archive."
+msgstr "Không ghi được kho lưu trữ."
+
+msgid "Failed to write data for entry: %1"
+msgstr "Không ghi được dữ liệu của mục: %1"
+
+msgctxt "File permissions"
+msgid "Mode"
+msgstr "Quyền"
+
+msgctxt "File version"
+msgid "Version"
+msgstr "Phiên bản"
+
+msgctxt "File's group"
+msgid "Group"
+msgstr "Nhóm"
+
+msgctxt "File's owner username"
+msgid "Owner"
+msgstr "Chủ sở hữu"
+
+msgid "Filename can't contain slashes and can't be equal to \".\" or \"..\""
+msgstr "Tên tệp không được chứa dấu gạch chéo và không được là \".\" hay \"..\""
+
+msgid "Filename:"
+msgstr "Tên tệp:"
+
+msgid "Files with the following paths already exist. Do you want to continue overwriting them?"
+msgstr "Các tệp có đường dẫn sau đã tồn tại. Bạn có muốn tiếp tục và ghi đè chúng không?"
+
+msgid "Files with the following paths already exist. Remove them if you really want to overwrite."
+msgstr "Các tệp có đường dẫn sau đã tồn tại. Hãy xoá chúng nếu bạn thật sự muốn ghi đè."
+
+msgid "Files/Folders to Compress"
+msgstr "Tệp/thư mục cần nén"
+
+msgid "Folder exists"
+msgstr "Thư mục đã tồn tại"
+
+msgid "Folder:"
+msgstr "Thư mục:"
+
+msgid "Folders can't be moved into themselves."
+msgstr "Không thể chuyển thư mục vào chính nó."
+
+msgid "Former Maintainer"
+msgstr "Bảo trì viên trước đây"
+
+msgid "Former maintainer"
+msgstr "Bảo trì viên trước đây"
+
+msgid "Francois-Xavier Duranceau"
+msgstr "Francois-Xavier Duranceau"
+
+msgid "GOST 40-bit"
+msgstr "GOST 40 bit"
+
+msgid "GOST256"
+msgstr "GOST256"
+
+msgid "GOST256L"
+msgstr "GOST256L"
+
+msgid "Georg Robbers"
+msgstr "Georg Robbers"
+
+msgid "Group:"
+msgstr "Nhóm:"
+
+msgid "Harald Hvaal"
+msgstr "Harald Hvaal"
+
+msgid "Has comment:"
+msgstr "Có chú thích:"
+
+msgid "Helio Chissini de Castro"
+msgstr "Helio Chissini de Castro"
+
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgid "Henrique Pinto"
+msgstr "Henrique Pinto"
+
+msgid "How the main window is divided."
+msgstr "Cách chia cửa sổ chính."
+
+msgid "Icons"
+msgstr "Biểu tượng"
+
+msgid "Ideas, help with the icons"
+msgstr "Ý tưởng, trợ giúp về biểu tượng"
+
+msgid "Incorrect password, please try again."
+msgstr "Mật khẩu không đúng, hãy thử lại."
+
+msgid "Incorrect password."
+msgstr "Mật khẩu không đúng."
+
+msgid "Information Panel"
+msgstr "Bảng thông tin"
+
+msgid "It is not possible to set compression level for the %1 format."
+msgstr "Không thể đặt mức nén cho định dạng %1."
+
+msgid "It is not possible to set compression method for the %1 format."
+msgstr "Không thể đặt phương thức nén cho định dạng %1."
+
+msgid "Job Tracker"
+msgstr "Trình theo dõi công việc"
+
+msgid "KDE Archiving tool"
+msgstr "Công cụ lưu trữ của KDE"
+
+msgid "Last modified:"
+msgstr "Sửa đổi lần cuối:"
+
+msgid "Level:"
+msgstr "Mức:"
+
+msgid "Liam Smit"
+msgstr "Liam Smit"
+
+msgid "List supported MIME types."
+msgstr "Liệt kê các kiểu MIME được hỗ trợ."
+
+msgid "Listing the archive failed."
+msgstr "Liệt kê nội dung kho lưu trữ thất bại."
+
+msgid "Loading archive"
+msgstr "Đang tải kho lưu trữ"
+
+msgid "Lock Sidebar"
+msgstr "Khoá thanh bên"
+
+msgid "MD5 hash:"
+msgstr "Giá trị băm MD5:"
+
+msgid "Main Toolbar"
+msgstr "Thanh công cụ chính"
+
+msgid "Maintainer"
+msgstr "Bảo trì viên"
+
+msgid "Maintainer, KF5 port"
+msgstr "Bảo trì viên, chuyển sang KF5"
+
+msgid "Max"
+msgstr "Tối đa"
+
+msgid "Method:"
+msgstr "Phương thức:"
+
+msgid "Michael Jarrett (Corel Corporation)"
+msgstr "Michael Jarrett (Corel Corporation)"
+
+msgid "Mime-type:"
+msgstr "Kiểu MIME:"
+
+msgid "Min"
+msgstr "Tối thiểu"
+
+msgid "Moving a file"
+msgid_plural "Moving %1 files"
+msgstr[0] "Đang chuyển %1 tệp"
+
+msgid "Moving a folder into itself"
+msgstr "Chuyển một thư mục vào chính nó"
+
+msgid "Multi-volume Archive"
+msgstr "Kho lưu trữ nhiều phần"
+
+msgid "Multi-volume:"
+msgstr "Nhiều phần:"
+
+msgid "Name"
+msgstr "Tên"
+
+msgctxt "Name of a file inside an archive"
+msgid "Name"
+msgstr "Tên"
+
+msgid "New Archive"
+msgstr "Kho lưu trữ mới"
+
+msgid "No archive loaded"
+msgstr "Chưa tải kho lưu trữ nào"
+
+msgid "No input files were given."
+msgstr "Không có tệp đầu vào nào được đưa ra."
+
+msgid "No recent files"
+msgstr "Không có tệp gần đây"
+
+msgid "No space available on device <filename>%1</filename>"
+msgstr "Không còn chỗ trống trên thiết bị <filename>%1</filename>"
+
+msgid "No suitable plugin found. Ark does not seem to support this file type."
+msgstr "Không tìm thấy phần cài cắm phù hợp. Có vẻ Ark không hỗ trợ kiểu tệp này."
+
+msgid "Not enough memory for loading the archive."
+msgstr "Không đủ bộ nhớ để tải kho lưu trữ."
+
+msgctxt "Noun, not a verb. Top level menu item, i.e. like File"
+msgid "&Archive"
+msgstr "Kho lưu trữ"
+
+msgid "Number of entries:"
+msgstr "Số mục:"
+
+msgid "One file selected"
+msgid_plural "%1 files selected"
+msgstr[0] "Đã chọn %1 tệp"
+
+msgid "One or more wrong checksums"
+msgstr "Một hoặc nhiều tổng kiểm bị sai"
+
+msgid "Open &destination folder after extraction"
+msgstr "Mở thư mục đích sau khi trích xuất"
+
+msgid "Open Archive…"
+msgstr "Mở kho lưu trữ…"
+
+msgid "Open destination folder after extraction"
+msgstr "Mở thư mục đích sau khi trích xuất"
+
+msgid "Open destination folder after extraction."
+msgstr "Mở thư mục đích sau khi trích xuất."
+
+msgid "Open the fi&le with associated application"
+msgstr "Mở tệp bằng ứng dụng liên kết với nó"
+
+msgid "Opened read-only:"
+msgstr "Mở ở chế độ chỉ đọc:"
+
+msgid "Options"
+msgstr "Lựa chọn"
+
+msgid "Owner:"
+msgstr "Chủ sở hữu:"
+
+msgid "Packed size:"
+msgstr "Kích thước nén:"
+
+msgid "Password Protection"
+msgstr "Bảo vệ bằng mật khẩu"
+
+msgid "Password-protected:"
+msgstr "Được bảo vệ bằng mật khẩu:"
+
+msgid "Please check your permissions to create it."
+msgstr "Hãy kiểm tra xem bạn có quyền tạo nó không."
+
+msgid "Please wait while the preview is being closed…"
+msgstr "Hãy đợi trong khi phần xem thử đang được đóng…"
+
+msgid "Pre&view the file with internal previewer"
+msgstr "Xem thử tệp bằng trình xem thử tích hợp"
+
+msgid "Preserve paths when extracting"
+msgstr "Giữ nguyên đường dẫn khi trích xuất"
+
+msgid "Preserve paths when extracting."
+msgstr "Giữ nguyên đường dẫn khi trích xuất."
+
+msgid "Preview file size limit in megabytes."
+msgstr "Giới hạn kích thước tệp xem thử, tính bằng megabyte."
+
+msgid "Protection of the archive with password is not possible with the %1 format."
+msgstr "Định dạng %1 không cho phép bảo vệ kho lưu trữ bằng mật khẩu."
+
+msgid "Protection of the list of files is not possible with the %1 format."
+msgstr "Định dạng %1 không cho phép bảo vệ danh sách tệp."
+
+msgid "Query the user for an archive filename and add specified files to it. Quit when finished."
+msgstr "Hỏi người dùng tên tệp kho lưu trữ và thêm các tệp đã chỉ định vào đó. Thoát khi hoàn tất."
+
+msgid "Quick Extract To…"
+msgstr "Trích xuất nhanh vào…"
+
+msgid "Ragnar Thomsen"
+msgstr "Ragnar Thomsen"
+
+msgid "Raphael Kubo da Costa"
+msgstr "Raphael Kubo da Costa"
+
+msgid "Read handbook"
+msgstr "Đọc sổ tay"
+
+msgid "Recent Files"
+msgstr "Tệp gần đây"
+
+msgid "Retry"
+msgstr "Thử lại"
+
+msgid "Robert Palmbos"
+msgstr "Robert Palmbos"
+
+msgid "Roberto Selbach Teixeira"
+msgstr "Roberto Selbach Teixeira"
+
+msgid "SHA-1 hash:"
+msgstr "Giá trị băm SHA-1:"
+
+msgid "SHA-256 hash:"
+msgstr "Giá trị băm SHA-256:"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Sele&cted files only"
+msgstr "Chỉ các tệp đã chọn"
+
+msgid "Show a dialog for specifying the options for the operation (extract/add)"
+msgstr "Hiện hộp thoại để chỉ định các lựa chọn cho thao tác (trích xuất/thêm)"
+
+msgid "Show a warning when creating zip archives with AES encryption"
+msgstr "Hiện cảnh báo khi tạo kho lưu trữ zip với mã hoá AES"
+
+msgid "Show on startup"
+msgstr "Hiện khi khởi động"
+
+msgid "Show the welcome page"
+msgstr "Hiện trang chào mừng"
+
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+msgid "Some Information about the job"
+msgstr "Một số thông tin về công việc"
+
+msgid "Source archive"
+msgstr "Kho lưu trữ nguồn"
+
+msgid "Symbolic Link"
+msgstr "Liên kết mềm"
+
+msgid "Target:"
+msgstr "Đích:"
+
+msgid "Test Results"
+msgstr "Kết quả kiểm tra"
+
+msgid "Testing archive"
+msgstr "Đang kiểm tra kho lưu trữ"
+
+msgid "The %1 format does not support multi-volume archives."
+msgstr "Định dạng %1 không hỗ trợ kho lưu trữ nhiều phần."
+
+msgid "The archive failed the integrity test."
+msgstr "Kho lưu trữ không qua được kiểm tra tính toàn vẹn."
+
+msgid "The archive passed the integrity test."
+msgstr "Kho lưu trữ đã qua kiểm tra tính toàn vẹn."
+
+msgid "The archive reader could not be initialized."
+msgstr "Không khởi tạo được trình đọc kho lưu trữ."
+
+msgid "The archive writer could not be initialized."
+msgstr "Không khởi tạo được trình ghi kho lưu trữ."
+
+msgid "The chosen password does not match the given verification password."
+msgstr "Mật khẩu đã chọn không khớp với mật khẩu xác nhận."
+
+msgid "The compression type '%1' is not supported by Ark."
+msgstr "Ark không hỗ trợ kiểu nén '%1'."
+
+msgid "The destination argument will be set to the path of the first file supplied."
+msgstr "Đối số đích sẽ được đặt thành đường dẫn của tệp đầu tiên được cung cấp."
+
+msgid "The file <filename>%1</filename> was modified. Do you want to update the archive?"
+msgstr "Tệp <filename>%1</filename> đã bị sửa đổi. Bạn có muốn cập nhật kho lưu trữ không?"
+
+msgid "The following files could not be extracted:"
+msgstr "Không trích xuất được các tệp sau:"
+
+msgid "The internal viewer cannot preview this file."
+msgstr "Trình xem tích hợp không xem thử được tệp này."
+
+msgid "The internal viewer cannot preview this type of file<nl/>(%1).<nl/><nl/>Do you want to try to view it as plain text?"
+msgstr "Trình xem tích hợp không xem thử được kiểu tệp này<nl/>(%1).<nl/><nl/>Bạn có muốn thử xem nó dưới dạng văn bản thuần không?"
+
+msgid "The internal viewer cannot preview this unknown type of file.<nl/><nl/>Do you want to try to view it as plain text?"
+msgstr "Trình xem tích hợp không xem thử được tệp có kiểu không rõ này.<nl/><nl/>Bạn có muốn thử xem nó dưới dạng văn bản thuần không?"
+
+msgid "The plugin cannot be used because one or more required executables are missing. Check your installation."
+msgstr "Không dùng được phần cài cắm vì thiếu một hoặc nhiều chương trình cần thiết. Hãy kiểm tra bản cài đặt của bạn."
+
+msgid "The subfolder name may not contain the character '/'."
+msgstr "Tên thư mục con không được chứa ký tự '/'."
+
+msgid "This encryption method may not be supported by older archiving software."
+msgstr "Phương thức mã hoá này có thể không được các phần mềm lưu trữ cũ hỗ trợ."
+
+msgctxt "Timestamp"
+msgid "Date"
+msgstr "Ngày"
+
+msgid "Type archive name…"
+msgstr "Nhập tên kho lưu trữ…"
+
+msgid "Type to search…"
+msgstr "Nhập để tìm kiếm…"
+
+msgid "Type:"
+msgstr "Kiểu:"
+
+msgid "URLs to open."
+msgstr "Các URL cần mở."
+
+msgid "Unable to find Ark's KPart component, please check your installation."
+msgstr "Không tìm thấy thành phần KPart của Ark, hãy kiểm tra bản cài đặt của bạn."
+
+msgctxt "Uncompressed size of a file inside an archive"
+msgid "Original Size"
+msgstr "Kích thước gốc"
+
+msgid "Unknown file type"
+msgstr "Kiểu tệp không rõ"
+
+msgid "Unknown size"
+msgstr "Kích thước không rõ"
+
+msgctxt "Unnamed column"
+msgid "??"
+msgstr "??"
+
+msgid "Unpacked size:"
+msgstr "Kích thước sau giải nén:"
+
+msgid "Unrar reported a non-RAR archive. The installed unrar version (%1) is old. Try updating your unrar."
+msgstr "Unrar báo đây không phải kho lưu trữ RAR. Phiên bản unrar đã cài (%1) đã cũ. Hãy thử cập nhật unrar."
+
+msgid "Use the batch interface instead of the usual dialog. This option is implied if more than one url is specified."
+msgstr "Dùng giao diện xử lý hàng loạt thay cho hộp thoại thông thường. Lựa chọn này được ngầm bật nếu có nhiều hơn một URL được chỉ định."
+
+msgid "Visit homepage"
+msgstr "Truy cập trang chủ"
+
+msgid "Vladyslav Batyrenko"
+msgstr "Vladyslav Batyrenko"
+
+msgid "Volume size:"
+msgstr "Kích thước mỗi phần:"
+
+msgid "Welcome"
+msgstr "Chào mừng"
+
+msgid "Welcome Page"
+msgstr "Trang chào mừng"
+
+msgid "Welcome to %1"
+msgstr "Chào mừng đến với %1"
+
+msgid "When clicking a file in an archive or pressing the Return key:"
+msgstr "Khi bấm vào một tệp trong kho lưu trữ hoặc nhấn phím Return:"
+
+msgid "Whether to check by default the extraction into subfolder checkbox in the Extraction Dialog, when the archive has more than one top-level entry."
+msgstr "Có đánh dấu sẵn ô trích xuất vào thư mục con trong hộp thoại trích xuất hay không, khi kho lưu trữ có nhiều hơn một mục ở cấp cao nhất."
+
+msgid "Whether to limit the preview according to file size."
+msgstr "Có giới hạn việc xem thử theo kích thước tệp hay không."
+
+msgid "Whether to show a warning when creating zip archives with AES encryption."
+msgstr "Có hiện cảnh báo khi tạo kho lưu trữ zip với mã hoá AES hay không."
+
+msgid "Whether to show the information panel."
+msgstr "Có hiện bảng thông tin hay không."
+
+msgid "Wrong password."
+msgstr "Sai mật khẩu."
+
+msgid "You can only add local files to an archive."
+msgstr "Bạn chỉ có thể thêm tệp cục bộ vào kho lưu trữ."
+
+msgid "You need to either supply a filename for the archive or a suffix (such as rar, tar.gz) with the <command>--autofilename</command> argument."
+msgstr "Bạn cần cung cấp tên tệp cho kho lưu trữ hoặc một hậu tố (như rar, tar.gz) với đối số <command>--autofilename</command>."
+
+msgid "Your unrar executable is version %1, which is too old to handle this archive. Please update to a more recent version."
+msgstr "Chương trình unrar của bạn là phiên bản %1, quá cũ để xử lý kho lưu trữ này. Hãy cập nhật lên phiên bản mới hơn."
+
+msgid "bkisofs code"
+msgstr "mã bkisofs"
+
+msgctxt "extraction folder"
+msgid "Destination"
+msgstr "Đích"
+
+msgid "no"
+msgstr "không"
+
+msgid "only file contents (%1)"
+msgstr "chỉ nội dung tệp (%1)"
+
+msgctxt "open a file with external program"
+msgid "&Open in External Application"
+msgstr "Mở trong ứng dụng ngoài"
+
+msgctxt "open a file with external program"
+msgid "Open &With…"
+msgstr "Mở bằng…"
+
+msgctxt "referred to compression method"
+msgid "unknown"
+msgstr "không rõ"
+
+msgctxt "the argument is a file extension (the period is not a typo)"
+msgid "Automatically add .%1"
+msgstr "Tự động thêm .%1"
+
+msgctxt "to open an archive"
+msgid "Open Archive"
+msgstr "Mở kho lưu trữ"
+
+msgctxt "to preview a file inside an archive"
+msgid "Pre&view"
+msgstr "Xem thử"
+
+msgid "unknown"
+msgstr "không rõ"
+
+msgid "yes"
+msgstr "có"
+
+msgid "yes (%1 volumes)"
+msgstr "có (%1 phần)"
+
+msgid "yes (%1)"
+msgstr "có (%1)"
+
+msgid "© 1997–2025 The Ark Developers"
+msgstr "© 1997–2025 Các nhà phát triển Ark"

@@ -1,0 +1,79 @@
+# kcm_about-distro: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Copy"
+msgstr "Chép"
+
+msgctxt "@action:button"
+msgid "Copy Details"
+msgstr "Chép chi tiết"
+
+msgctxt "@action:button"
+msgid "Launch %1…"
+msgstr "Khởi chạy %1…"
+
+msgctxt "@action:button Copy Details..."
+msgid "In English"
+msgstr "Bằng tiếng Anh"
+
+msgctxt "@action:button Copy Details..."
+msgid "In current language"
+msgstr "Bằng ngôn ngữ hiện tại"
+
+msgctxt "@info:tooltip launches kinfocenter from systemsettings"
+msgid "See more detailed system information"
+msgstr "Xem thông tin hệ thống chi tiết hơn"
+
+msgctxt "@info:tooltip, referring to system memory or RAM"
+msgid "Some memory is reserved for use by the kernel or system hardware such as integrated graphics memory."
+msgstr "Một phần bộ nhớ được dành riêng cho nhân hoặc phần cứng hệ thống, chẳng hạn bộ nhớ đồ hoạ tích hợp."
+
+msgctxt "@info:tooltip, referring to system memory or RAM"
+msgid "The amount of memory displayed may be lower than the installed amount because some memory is reserved for use by the kernel or system hardware, such as integrated graphics memory."
+msgstr "Lượng bộ nhớ được hiển thị có thể thấp hơn lượng đã lắp vì một phần bộ nhớ được dành riêng cho nhân hoặc phần cứng hệ thống, chẳng hạn bộ nhớ đồ hoạ tích hợp."
+
+msgctxt "@info:tooltip, referring to system memory or RAM"
+msgid "The amount of usable memory may be lower than the displayed amount because some memory is reserved for use by the kernel or system hardware, such as integrated graphics memory."
+msgstr "Lượng bộ nhớ dùng được có thể thấp hơn lượng được hiển thị vì một phần bộ nhớ được dành riêng cho nhân hoặc phần cứng hệ thống, chẳng hạn bộ nhớ đồ hoạ tích hợp."
+
+msgctxt "@label %1 is the GPU index number"
+msgid "Graphics Processor %1:"
+msgstr "Bộ xử lý đồ hoạ %1:"
+
+msgctxt "@label GPU type"
+msgid "discrete"
+msgstr "rời"
+
+msgctxt "@label GPU type"
+msgid "integrated"
+msgstr "tích hợp"
+
+msgctxt "@label GPU type. GPU of a virtual machine"
+msgid "virtual"
+msgstr "ảo"
+
+msgctxt "@label, %1 is the amount of installed system memory expressed as 7.7 GiB"
+msgid "%1 of RAM"
+msgstr "%1 RAM"
+
+msgctxt "@label, %1 is the amount of usable system memory expressed as 7.7 GiB"
+msgid "%1 of usable RAM"
+msgstr "%1 RAM dùng được"
+
+msgctxt "@label, %1 is the total amount of installed system memory, %2 is the amount of which is usable, both expressed as 7.7 GiB"
+msgid "%1 of RAM (%2 usable)"
+msgstr "%1 RAM (%2 dùng được)"
+
+msgctxt "@label, Unknown amount of system memory"
+msgid "Unknown"
+msgstr "Không rõ"

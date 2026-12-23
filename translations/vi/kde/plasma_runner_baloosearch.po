@@ -1,0 +1,45 @@
+# plasma_runner_baloosearch: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Archives"
+msgstr "Tệp nén"
+
+msgctxt "Audio files; translate this as a plural noun in languages with a plural form of the word"
+msgid "Audio"
+msgstr "Âm thanh"
+
+msgid "Documents"
+msgstr "Tài liệu"
+
+msgid "File Search"
+msgstr "Tìm kiếm tệp"
+
+msgid "Files"
+msgstr "Tệp"
+
+msgid "Folders"
+msgstr "Thư mục"
+
+msgid "Images"
+msgstr "Ảnh"
+
+msgid "Presentations"
+msgstr "Bản trình chiếu"
+
+msgid "Spreadsheets"
+msgstr "Bảng tính"
+
+msgid "Texts"
+msgstr "Văn bản"
+
+msgid "Videos"
+msgstr "Phim"

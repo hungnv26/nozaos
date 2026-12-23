@@ -1,10 +1,13 @@
 {
     "KPlugin": {
         "Description": "Your account, how you sign in, and the other people who use this PC",
+        "Description[vi]": "Tài khoản của bạn, cách bạn đăng nhập, và những người khác dùng máy tính này",
         "Icon": "preferences-desktop-user",
-        "Name": "Accounts"
+        "Name": "Accounts",
+        "Name[vi]": "Tài khoản"
     },
     "X-KDE-Keywords": "account,accounts,user,users,password,sign in,login,lock,picture,avatar,other people",
+    "X-KDE-Keywords[vi]": "tài khoản,người dùng,mật khẩu,đăng nhập,khoá,ảnh,ảnh đại diện,người khác",
     "X-KDE-System-Settings-Parent-Category": "nozaos-accounts",
     "X-KDE-Weight": 10
 }

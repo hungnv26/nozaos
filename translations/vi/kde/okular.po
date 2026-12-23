@@ -1,0 +1,2438 @@
+# okular: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " Loaded a one-page document."
+msgid_plural " Loaded a %1-page document."
+msgstr[0] " Đã tải một tài liệu %1 trang."
+
+msgid "\"Unique instance\" control"
+msgstr "Điều khiển \"Thực thể duy nhất\""
+
+msgid "%1 Properties"
+msgstr "Thuộc tính %1"
+
+msgctxt "%1 is a error code"
+msgid "Internal signing error. Please report a bug with the steps to reproduce it. Error code %1"
+msgstr "Lỗi kí nội bộ. Vui lòng báo lỗi kèm các bước để tái hiện. Mã lỗi %1"
+
+msgctxt "%1 is a filename with path"
+msgid "Could not sign the document: <filename>%1</filename>"
+msgstr "Không kí được tài liệu: <filename>%1</filename>"
+
+msgctxt "%1 is a filename with path"
+msgid "Could not write the signed document to <filename>%1</filename>, please ensure you have selected a folder with write permission"
+msgstr "Không ghi được tài liệu đã kí vào <filename>%1</filename>, hãy đảm bảo bạn đã chọn một thư mục có quyền ghi"
+
+msgctxt "%1 is filename of the file to open"
+msgid "Incorrect password. Try again: %1"
+msgstr "Mật khẩu sai. Thử lại: %1"
+
+msgctxt "%1 is filename of the file to open"
+msgid "Please enter the password to read the document: %1"
+msgstr "Vui lòng nhập mật khẩu để đọc tài liệu: %1"
+
+msgctxt "%1 is the name of the file to open"
+msgid "&Open '%1'…"
+msgstr "Mở '%1'…"
+
+msgctxt "%1 is the name of the file to save"
+msgid "&Save '%1'…"
+msgstr "Lưu '%1'…"
+
+msgctxt "%1 is the screen number (0, 1, ...)"
+msgid "Screen %1"
+msgstr "Màn hình %1"
+
+msgctxt "%1 is width, %2 is height, %3 is paper size name"
+msgid "%1 × %2 in (%3)"
+msgstr "%1 × %2 in (%3)"
+
+msgctxt "%1 is width, %2 is height, %3 is paper size name"
+msgid "%1 × %2 mm (%3)"
+msgstr "%1 × %2 mm (%3)"
+
+msgid "%1:"
+msgstr "%1:"
+
+msgid "&Add…"
+msgstr "Thêm…"
+
+msgid "&Auto Fit"
+msgstr "Tự động vừa"
+
+msgid "&Bookmarks"
+msgstr "Dấu nhớ"
+
+msgid "&Browse"
+msgstr "Duyệt"
+
+msgid "&Continuous"
+msgstr "Liên tục"
+
+msgid "&Copy Path"
+msgstr "Chép đường dẫn"
+
+msgid "&Edit"
+msgstr "Sửa"
+
+msgid "&Edit…"
+msgstr "Sửa…"
+
+msgid "&Embedded Files"
+msgstr "Tệp nhúng"
+
+msgid "&File"
+msgstr "Tệp"
+
+msgid "&Fonts"
+msgstr "Phông chữ"
+
+msgid "&Go"
+msgstr "Đi"
+
+msgid "&Help"
+msgstr "Trợ giúp"
+
+msgid "&Image"
+msgstr "Ảnh"
+
+msgid "&Import PostScript as PDF…"
+msgstr "Nhập PostScript thành PDF…"
+
+msgid "&Magnifier"
+msgstr "Kính lúp"
+
+msgid "&Name:"
+msgstr "Tên:"
+
+msgid "&Open Containing Folder"
+msgstr "Mở thư mục chứa"
+
+msgid "&Orientation"
+msgstr "Hướng"
+
+msgid "&Page Sizes"
+msgstr "Cỡ trang"
+
+msgid "&Page:"
+msgstr "Trang:"
+
+msgid "&Remove"
+msgstr "Xoá"
+
+msgid "&Settings"
+msgstr "Thiết lập"
+
+msgid "&Sign…"
+msgstr "Kí…"
+
+msgid "&Tools"
+msgstr "Công cụ"
+
+msgid "&Trim Margins"
+msgstr "Xén lề"
+
+msgid "&Trim View"
+msgstr "Xén khung xem"
+
+msgid "&Type:"
+msgstr "Kiểu:"
+
+msgid "&View"
+msgstr "Xem"
+
+msgid "&View Mode"
+msgstr "Chế độ xem"
+
+msgid "&Zoom"
+msgstr "Thu phóng"
+
+msgctxt "&label:listbox Config dialog, accessibility page"
+msgid "Text-to-speech voice:"
+msgstr "Giọng đọc văn bản:"
+
+msgctxt "'File' as normal file, that can be opened, saved, etc.."
+msgid "File"
+msgstr "Tệp"
+
+msgid "..."
+msgstr "..."
+
+msgid "<b>Click</b> to open a file or <b>Click and hold</b> to select a recent file"
+msgstr "<b>Bấm</b> để mở một tệp hoặc <b>Bấm và giữ</b> để chọn một tệp gần đây"
+
+msgid "<div align=center><h3>No annotations</h3>To create new annotations press F6 or select <i>Tools -&gt; Annotations</i> from the menu.</div>"
+msgstr "<div align=center><h3>Không có chú dẫn</h3>Để tạo chú dẫn mới, hãy nhấn F6 hoặc chọn <i>Công cụ -&gt; Chú dẫn</i> từ trình đơn.</div>"
+
+msgid "<qt><strong>File Error!</strong> Could not create temporary file <nobr><strong>%1</strong></nobr>.</qt>"
+msgstr "<qt><strong>Lỗi tệp!</strong> Không tạo được tệp tạm thời <nobr><strong>%1</strong></nobr>.</qt>"
+
+msgid "<qt><strong>File Error!</strong> Could not open the file <nobr><strong>%1</strong></nobr> for uncompression. The file will not be loaded.</qt>"
+msgstr "<qt><strong>Lỗi tệp!</strong> Không mở được tệp <nobr><strong>%1</strong></nobr> để giải nén. Tệp sẽ không được tải.</qt>"
+
+msgid "<qt><strong>File Error!</strong> Could not uncompress the file <nobr><strong>%1</strong></nobr>. The file will not be loaded.</qt>"
+msgstr "<qt><strong>Lỗi tệp!</strong> Không giải nén được tệp <nobr><strong>%1</strong></nobr>. Tệp sẽ không được tải.</qt>"
+
+msgid "<qt>This error typically occurs if the file is corrupt. If you want to be sure, try to decompress the file manually using command-line tools.</qt>"
+msgstr "<qt>Lỗi này thường xảy ra nếu tệp bị hỏng. Nếu muốn chắc chắn, hãy thử tự giải nén tệp bằng các công cụ dòng lệnh.</qt>"
+
+msgid "<qt>This error typically occurs if you do not have enough permissions to read the file. You can check ownership and permissions if you right-click on the file in the Dolphin file manager, then choose the 'Properties' option, and select 'Permissions' tab in the opened window.</qt>"
+msgstr "<qt>Lỗi này thường xảy ra nếu bạn không có đủ quyền để đọc tệp. Bạn có thể kiểm tra chủ sở hữu và quyền truy cập bằng cách bấm phải vào tệp trong trình quản lý tệp Dolphin, chọn mục 'Thuộc tính', rồi chọn thẻ 'Quyền' trong cửa sổ được mở ra.</qt>"
+
+msgctxt "@action"
+msgid "Configure Color Modes…"
+msgstr "Cấu hình chế độ màu…"
+
+msgctxt "@action"
+msgid "Copy"
+msgstr "Chép"
+
+msgctxt "@action"
+msgid "Selection Tools"
+msgstr "Công cụ chọn"
+
+msgctxt "@action Change Colors feature toggle action"
+msgid "Change Colors"
+msgstr "Đổi màu"
+
+msgctxt "@action page layout"
+msgid "Use Right to Left Reading Direction"
+msgstr "Dùng hướng đọc phải sang trái"
+
+msgctxt "@action:button"
+msgid "Choose New Name"
+msgstr "Chọn tên mới"
+
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Mở"
+
+msgctxt "@action:button"
+msgid "View"
+msgstr "Xem"
+
+msgctxt "@action:button finish the signing process"
+msgid "Finish Signing"
+msgstr "Hoàn tất kí"
+
+msgctxt "@action:inmenu"
+msgid "&Extract Font"
+msgstr "Trích xuất phông chữ"
+
+msgctxt "@action:inmenu"
+msgid "&Open…"
+msgstr "Mở…"
+
+msgctxt "@action:inmenu"
+msgid "&Save As…"
+msgstr "Lưu thành…"
+
+msgctxt "@action:inmenu"
+msgid "&View…"
+msgstr "Xem…"
+
+msgctxt "@action:inmenu menu that contains actions to control text to speach"
+msgid "Speak"
+msgstr "Đọc thành tiếng"
+
+msgctxt "@info"
+msgid "Could not overwrite <filename>%1</filename> because that file is read-only. Try saving to another location or changing that file's permissions."
+msgstr "Không ghi đè được <filename>%1</filename> vì tệp đó chỉ đọc. Hãy thử lưu vào địa điểm khác hoặc thay đổi quyền truy cập của tệp đó."
+
+msgctxt "@info"
+msgid "The file <filename>%1</filename> has been modified by another program. If you save now, any changes made in the other program will be lost. Are you sure you want to continue?"
+msgstr "Tệp <filename>%1</filename> đã bị một chương trình khác chỉnh sửa. Nếu bạn lưu bây giờ, mọi thay đổi được thực hiện trong chương trình kia sẽ bị mất. Bạn có chắc muốn tiếp tục không?"
+
+msgctxt "@info"
+msgid "The file <filename>%1</filename> has unsaved changes but has been modified by another program. Closing it will replace the unsaved changes with the changes made in the other program.<nl/><nl/>Do you want to continue closing the file?"
+msgstr "Tệp <filename>%1</filename> có các thay đổi chưa lưu nhưng đã bị một chương trình khác chỉnh sửa. Đóng tệp sẽ thay các thay đổi chưa lưu bằng các thay đổi được thực hiện trong chương trình kia.<nl/><nl/>Bạn có muốn tiếp tục đóng tệp không?"
+
+msgctxt "@info"
+msgid "The file <filename>%1</filename> has unsaved changes but has been modified by another program. Reloading it will replace the unsaved changes with the changes made in the other program.<nl/><nl/>Do you want to continue reloading the file?"
+msgstr "Tệp <filename>%1</filename> có các thay đổi chưa lưu nhưng đã bị một chương trình khác chỉnh sửa. Tải lại tệp sẽ thay các thay đổi chưa lưu bằng các thay đổi được thực hiện trong chương trình kia.<nl/><nl/>Bạn có muốn tiếp tục tải lại tệp không?"
+
+msgctxt "@info Config dialog, annotations page"
+msgid "<b>Note:</b> the information here is used only for annotations. The information is saved in annotated documents, and so will be transmitted together with the document."
+msgstr "<b>Lưu ý:</b> thông tin ở đây chỉ được dùng cho chú dẫn. Thông tin được lưu trong các tài liệu có chú dẫn, nên sẽ được truyền đi cùng với tài liệu."
+
+msgctxt "@info:tooltip Config dialog, general page"
+msgid "Defines how much of the current viewing area will still be visible when pressing the Page Up/Down keys."
+msgstr "Xác định bao nhiêu phần của vùng xem hiện tại sẽ vẫn còn thấy được khi nhấn phím Page Up/Down."
+
+msgctxt "@info:tooltip Config dialog, general page"
+msgid "Defines the vertical spacing between pages in continuous mode."
+msgstr "Xác định khoảng cách dọc giữa các trang trong chế độ liên tục."
+
+msgctxt "@info:whatsthis"
+msgid ""
+"<qt>Set the command of a custom text editor to be launched.<br />\n"
+"You can also put few placeholders:\n"
+"<ul>\n"
+"  <li>%f - the file name</li>\n"
+"  <li>%l - the line of the file to be reached</li>\n"
+"  <li>%c - the column of the file to be reached</li>\n"
+"</ul>\n"
+"If %f is not specified, then the file name is appended to the specified command."
+msgstr ""
+"<qt>Đặt lệnh của trình soạn văn bản tự chọn cần khởi chạy.<br />\n"
+"Bạn cũng có thể đặt vài ký hiệu giữ chỗ:\n"
+"<ul>\n"
+"  <li>%f - tên tệp</li>\n"
+"  <li>%l - dòng cần đến trong tệp</li>\n"
+"  <li>%c - cột cần đến trong tệp</li>\n"
+"</ul>\n"
+"Nếu không chỉ định %f thì tên tệp được nối vào sau lệnh đã chỉ định."
+
+msgctxt "@info:whatsthis Config dialog, editor page"
+msgid "Choose the editor you want to launch when Okular wants to open a source file."
+msgstr "Chọn trình soạn thảo bạn muốn khởi chạy khi Okular muốn mở một tệp nguồn."
+
+msgctxt "@item:inlistbox"
+msgid "Custom Color…"
+msgstr "Màu tự chọn…"
+
+msgctxt "@item:inlistbox Annotation opacity percentage level, make sure to include %1 in your translation"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Invert luma (sRGB linear)"
+msgstr "Đảo luma (sRGB tuyến tính)"
+
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Invert luma (symmetric)"
+msgstr "Đảo luma (đối xứng)"
+
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Shift hue negative"
+msgstr "Dịch sắc độ theo chiều âm"
+
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Shift hue positive"
+msgstr "Dịch sắc độ theo chiều dương"
+
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "Custom Text Editor"
+msgstr "Trình soạn văn bản tự chọn"
+
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "Emacs client"
+msgstr "Trình khách Emacs"
+
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "Kate"
+msgstr "Kate"
+
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "Kile"
+msgstr "Kile"
+
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "Lyx client"
+msgstr "Trình khách Lyx"
+
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "SciTE"
+msgstr "SciTE"
+
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "TeXiFy IDEA"
+msgstr "TeXiFy IDEA"
+
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "TeXstudio"
+msgstr "TeXstudio"
+
+msgctxt "@item:inlistbox Config dialog, general page, custom zoom factor"
+msgid "%v%"
+msgstr "%v%"
+
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "100%"
+msgstr "100%"
+
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "Auto Fit"
+msgstr "Tự động vừa"
+
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "Custom"
+msgstr "Tự chọn"
+
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "Defines the default zoom mode for files which were never opened before. For files which were opened before the previous zoom is applied."
+msgstr "Xác định chế độ thu phóng mặc định cho các tệp chưa từng được mở. Với các tệp đã từng mở, mức thu phóng trước đó được áp dụng."
+
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "Fit Page"
+msgstr "Vừa trang"
+
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "Fit Width"
+msgstr "Vừa bề rộng"
+
+msgctxt "@item:inlistbox Config dialog, performance page, memory usage"
+msgid "Aggressive"
+msgstr "Mạnh"
+
+msgctxt "@item:inlistbox Config dialog, performance page, memory usage"
+msgid "Greedy"
+msgstr "Tham lam"
+
+msgctxt "@item:inlistbox Config dialog, performance page, memory usage"
+msgid "Low"
+msgstr "Thấp"
+
+msgctxt "@item:inlistbox Config dialog, performance page, memory usage"
+msgid "Normal (default)"
+msgstr "Thường (mặc định)"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, cursor visibility"
+msgid "Always hidden"
+msgstr "Luôn ẩn"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, cursor visibility"
+msgid "Always visible"
+msgstr "Luôn hiện"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, cursor visibility"
+msgid "Hidden after delay"
+msgstr "Ẩn sau một khoảng trễ"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, preferred screen"
+msgid "Current Screen"
+msgstr "Màn hình hiện tại"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, preferred screen"
+msgid "Default Screen"
+msgstr "Màn hình mặc định"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, preferred screen. %1 is the screen number (0, 1, ...), hopefully not 0."
+msgid "Screen %1 (disconnected)"
+msgstr "Màn hình %1 (đã ngắt kết nối)"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, preferred screen. %1 is the screen number (0, 1, ...). %2 is the screen manufacturer name. %3 is the screen model name. %4 is the screen name like DVI-0"
+msgid "Screen %1 (%2 %3 %4)"
+msgstr "Màn hình %1 (%2 %3 %4)"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, tap navigation"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, tap navigation"
+msgid "Tap anywhere to go forward"
+msgstr "Chạm bất kì đâu để tiến"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, tap navigation"
+msgid "Tap left/right side to go back/forward"
+msgstr "Chạm bên trái/phải để lùi/tiến"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Blinds horizontal"
+msgstr "Mành ngang"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Blinds vertical"
+msgstr "Mành dọc"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Box in"
+msgstr "Hộp thu vào"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Box out"
+msgstr "Hộp mở ra"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Dissolve"
+msgstr "Hoà tan"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Fade"
+msgstr "Mờ dần"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Glitter down"
+msgstr "Lấp lánh xuống dưới"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Glitter right"
+msgstr "Lấp lánh sang phải"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Glitter right-down"
+msgstr "Lấp lánh sang phải xuống dưới"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Instant (Never use animations)"
+msgstr "Tức thì (không bao giờ dùng hiệu ứng động)"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Random transition"
+msgstr "Chuyển cảnh ngẫu nhiên"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Replace"
+msgstr "Thay thế"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Split horizontal in"
+msgstr "Tách ngang vào trong"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Split horizontal out"
+msgstr "Tách ngang ra ngoài"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Split vertical in"
+msgstr "Tách dọc vào trong"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Split vertical out"
+msgstr "Tách dọc ra ngoài"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Wipe down"
+msgstr "Quét xuống"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Wipe left"
+msgstr "Quét sang trái"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Wipe right"
+msgstr "Quét sang phải"
+
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Wipe up"
+msgstr "Quét lên"
+
+msgctxt "@item:inmenu"
+msgid "&Facing Pages"
+msgstr "Trang đối nhau"
+
+msgctxt "@item:inmenu"
+msgid "&Overview"
+msgstr "Tổng quan"
+
+msgctxt "@item:inmenu"
+msgid "&Single Page"
+msgstr "Một trang"
+
+msgctxt "@item:inmenu"
+msgid "Facing Pages (&Center First Page)"
+msgstr "Trang đối nhau (trang đầu ở giữa)"
+
+msgctxt "@item:inmenu color mode"
+msgid "&Invert Colors"
+msgstr "Đảo màu"
+
+msgctxt "@item:inmenu color mode"
+msgid "&Normal Colors"
+msgstr "Màu thường"
+
+msgctxt "@item:inmenu color mode"
+msgid "Change &Dark && Light Colors"
+msgstr "Đổi màu tối và sáng"
+
+msgctxt "@item:inmenu color mode"
+msgid "Change &Paper Color"
+msgstr "Đổi màu giấy"
+
+msgctxt "@item:inmenu color mode"
+msgid "Convert to &Black && White"
+msgstr "Chuyển thành đen trắng"
+
+msgctxt "@item:inmenu color mode"
+msgid "Invert &Lightness"
+msgstr "Đảo độ sáng"
+
+msgctxt "@item:inmenu color mode"
+msgid "Invert L&uma (sRGB Linear)"
+msgstr "Đảo luma (sRGB tuyến tính)"
+
+msgctxt "@item:inmenu color mode"
+msgid "Invert Luma (&Symmetric)"
+msgstr "Đảo luma (đối xứng)"
+
+msgctxt "@item:inmenu color mode"
+msgid "Shift Hue N&egative"
+msgstr "Dịch sắc độ theo chiều âm"
+
+msgctxt "@item:inmenu color mode"
+msgid "Shift Hue P&ositive"
+msgstr "Dịch sắc độ theo chiều dương"
+
+msgctxt "@item:spinbox Config dialog, general page, page overlap factor"
+msgid "%v%"
+msgstr "%v%"
+
+msgctxt "@label Config dialog, annotations page, heading line for Quick Annotations tool manager"
+msgid "<h3>Quick Annotation Tools</h3>"
+msgstr "<h3>Công cụ chú dẫn nhanh</h3>"
+
+msgctxt "@label Config dialog, performance page"
+msgid "CPU usage:"
+msgstr "Lượng dùng CPU:"
+
+msgctxt "@label Config dialog, presentation page, heading line for drawing tool manager"
+msgid "<h3>Drawing Tools</h3>"
+msgstr "<h3>Công cụ vẽ</h3>"
+
+msgctxt "@label:chooser Config dialog, presentation page"
+msgid "Background color:"
+msgstr "Màu nền:"
+
+msgctxt "@label:listbox Config dialog, accessibility page"
+msgid "Text-to-speech engine:"
+msgstr "Bộ máy đọc văn bản:"
+
+msgctxt "@label:listbox Config dialog, editor page"
+msgid "Editor:"
+msgstr "Trình soạn thảo:"
+
+msgctxt "@label:listbox Config dialog, general page"
+msgid "Use custom background color:"
+msgstr "Dùng màu nền tự chọn:"
+
+msgctxt "@label:listbox Config dialog, performance page, memory usage"
+msgid "Memory usage:"
+msgstr "Lượng dùng bộ nhớ:"
+
+msgctxt "@label:listbox Config dialog, presentation page, cursor visibility"
+msgid "Mouse cursor:"
+msgstr "Con trỏ chuột:"
+
+msgctxt "@label:listbox Config dialog, presentation page, preferred screen"
+msgid "Preferred screen:"
+msgstr "Màn hình ưu tiên:"
+
+msgctxt "@label:listbox Config dialog, presentation page, tap navigation"
+msgid "Touch navigation:"
+msgstr "Điều hướng cảm ứng:"
+
+msgctxt "@label:listbox Config dialog, presentation page, transitions"
+msgid "Default transition:"
+msgstr "Chuyển cảnh mặc định:"
+
+msgctxt "@label:spinbox Advance automatically: Every n second"
+msgid "every %v second"
+msgid_plural "every %v seconds"
+msgstr[0] "mỗi %v giây"
+
+msgctxt "@label:spinbox Config dialog, general page"
+msgid "Items in recent history:"
+msgstr "Số mục trong lịch sử gần đây:"
+
+msgctxt "@label:spinbox Config dialog, general page"
+msgid "Overview columns:"
+msgstr "Số cột tổng quan:"
+
+msgctxt "@label:spinbox Config dialog, general page"
+msgid "Page Up/Down overlap:"
+msgstr "Độ chồng lấn Page Up/Down:"
+
+msgctxt "@label:spinbox Config dialog, general page"
+msgid "Vertical page spacing:"
+msgstr "Khoảng cách dọc giữa các trang:"
+
+msgctxt "@label:spinbox Config dialog, presentation page"
+msgid "Advance automatically:"
+msgstr "Tự động chuyển trang:"
+
+msgctxt "@label:spinbox Suffix for the opacity level, e.g. '80%'"
+msgid "%v%"
+msgstr "%v%"
+
+msgctxt "@label:spinbox Suffix for the pen width, e.g. '10 px'"
+msgid "%v px"
+msgstr "%v px"
+
+msgctxt "@label:textbox Config dialog, editor page"
+msgid "Command:"
+msgstr "Lệnh:"
+
+msgctxt "@option:check Config dialog, annotations page"
+msgid "Prefill new annotations with the selected text."
+msgstr "Điền sẵn văn bản được chọn vào chú dẫn mới."
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Continue from last viewed page"
+msgstr "Tiếp tục từ trang xem lần cuối"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Display document title in titlebar if available"
+msgstr "Hiển thị tiêu đề tài liệu ở thanh tiêu đề nếu có"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "For files without file information, open in continuous mode by default"
+msgstr "Với các tệp không có thông tin tệp, mặc định mở ở chế độ liên tục"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Link the thumbnails with the page"
+msgstr "Liên kết hình nhỏ với trang"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Notify about embedded files, forms, or signatures"
+msgstr "Thông báo về tệp nhúng, biểu mẫu hoặc chữ ký"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Obey DRM limitations"
+msgstr "Tuân theo các giới hạn DRM"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Open in continuous mode by default"
+msgstr "Mặc định mở ở chế độ liên tục"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Open new files in tabs"
+msgstr "Mở tệp mới trong thẻ"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Reload document on file change"
+msgstr "Tải lại tài liệu khi tệp thay đổi"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Right to left reading direction"
+msgstr "Hướng đọc phải sang trái"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Show backend selection dialog"
+msgstr "Hiện hộp thoại chọn hậu phương"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Show hints and info messages"
+msgstr "Hiện gợi ý và thông điệp thông tin"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Show scrollbars"
+msgstr "Hiện thanh cuộn"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Switch to existing tab if file is already open"
+msgstr "Chuyển sang thẻ đang có nếu tệp đã được mở"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Use file information to determine whether to open in continuous mode by default"
+msgstr "Dùng thông tin tệp để xác định có mặc định mở ở chế độ liên tục hay không"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "Use smooth scrolling"
+msgstr "Dùng cuộn mượt"
+
+msgctxt "@option:check Config dialog, general page"
+msgid "When using Browse Tool, wrap cursor at screen edges"
+msgstr "Khi dùng công cụ Duyệt, cho con trỏ vòng qua các cạnh màn hình"
+
+msgctxt "@option:check Config dialog, performance page"
+msgid "Enable graphics antialias"
+msgstr "Bật khử răng cưa cho đồ hoạ"
+
+msgctxt "@option:check Config dialog, performance page"
+msgid "Enable text antialias"
+msgstr "Bật khử răng cưa cho chữ"
+
+msgctxt "@option:check Config dialog, performance page"
+msgid "Enable text hinting"
+msgstr "Bật vi chỉnh chữ (hinting)"
+
+msgctxt "@option:check Config dialog, performance page"
+msgid "Enable transparency effects"
+msgstr "Bật hiệu ứng trong suốt"
+
+msgctxt "@option:check Config dialog, presentation page"
+msgid "Loop after last page"
+msgstr "Lặp lại sau trang cuối"
+
+msgctxt "@option:check Config dialog, presentation page"
+msgid "Show progress indicator"
+msgstr "Hiện chỉ báo tiến độ"
+
+msgctxt "@option:check Config dialog, presentation page"
+msgid "Show summary page"
+msgstr "Hiện trang tóm tắt"
+
+msgctxt "@option:radio"
+msgid "Only PGP keys"
+msgstr "Chỉ khoá PGP"
+
+msgctxt "@title:column"
+msgid "Created"
+msgstr "Ngày tạo"
+
+msgctxt "@title:column"
+msgid "Description"
+msgstr "Mô tả"
+
+msgctxt "@title:column"
+msgid "Modified"
+msgstr "Ngày sửa"
+
+msgctxt "@title:column"
+msgid "Name"
+msgstr "Tên"
+
+msgctxt "@title:column"
+msgid "Size"
+msgstr "Kích thước"
+
+msgctxt "@title:group Config dialog, general page"
+msgid "Appearance:"
+msgstr "Diện mạo:"
+
+msgctxt "@title:group Config dialog, general page"
+msgid "Program features:"
+msgstr "Tính năng của chương trình:"
+
+msgctxt "@title:group Config dialog, performance page"
+msgid "Rendering options:"
+msgstr "Lựa chọn kết xuất:"
+
+msgctxt "@title:menu"
+msgid "&Color Mode"
+msgstr "Chế độ màu"
+
+msgctxt "@title:window"
+msgid "Embedded Files"
+msgstr "Tệp nhúng"
+
+msgctxt "@title:window"
+msgid "Print"
+msgstr "In"
+
+msgid "A good compromise between memory usage and speed gain. Preload next page and boost searches. (For systems with 2GB of memory, typically.)"
+msgstr "Một sự cân bằng tốt giữa lượng dùng bộ nhớ và mức tăng tốc độ. Tải trước trang kế tiếp và tăng tốc tìm kiếm. (Thường dành cho hệ thống có 2GB bộ nhớ.)"
+
+msgid "A problem occurred during the execution of the 'dvipng' command."
+msgstr "Đã xảy ra vấn đề khi thực thi lệnh 'dvipng'."
+
+msgid "A problem occurred during the execution of the 'latex' command."
+msgstr "Đã xảy ra vấn đề khi thực thi lệnh 'latex'."
+
+msgid "Abort Closing"
+msgstr "Huỷ việc đóng"
+
+msgid "Abort Reloading"
+msgstr "Huỷ việc tải lại"
+
+msgid "About Backend"
+msgstr "Thông tin về hậu phương"
+
+msgid "Accessibility"
+msgstr "Hỗ trợ truy cập"
+
+msgid "Accessibility Reading Aids"
+msgstr "Công cụ hỗ trợ đọc"
+
+msgid "Add Bookmark"
+msgstr "Thêm dấu nhớ"
+
+msgid "Add favorite annotation"
+msgstr "Thêm chú dẫn ưa thích"
+
+msgid "Additional Information"
+msgstr "Thông tin bổ sung"
+
+msgid "Advance to the Next Page"
+msgstr "Tiến đến trang tiếp theo"
+
+msgid "After saving, the current document format requires the file to be reloaded. Your undo/redo history will be lost.<br />Do you want to continue?"
+msgstr "Sau khi lưu, định dạng tài liệu hiện tại yêu cầu phải tải lại tệp. Lịch sử đảo ngược/làm lại của bạn sẽ bị mất.<br />Bạn có muốn tiếp tục không?"
+
+msgid "All"
+msgstr "Tất cả"
+
+msgid "All Files (*)"
+msgstr "Tất cả các tệp (*)"
+
+msgid "All editing and interactive features for this document are disabled. Please save a copy and reopen to edit this document."
+msgstr "Mọi tính năng chỉnh sửa và tương tác cho tài liệu này đều bị tắt. Hãy lưu một bản sao và mở lại để sửa tài liệu này."
+
+msgid "All files (*)"
+msgstr "Tất cả các tệp (*)"
+
+msgid "All supported files (%1)"
+msgstr "Tất cả các tệp được hỗ trợ (%1)"
+
+msgid "All your signing certificates are invalid. In case signing worked before, please check their validity dates."
+msgstr "Tất cả chứng chỉ kí của bạn đều không hợp lệ. Nếu trước đây việc kí vẫn hoạt động, hãy kiểm tra thời hạn hiệu lực của chúng."
+
+msgid "Annotation"
+msgstr "Chú dẫn"
+
+msgid "Annotation Options"
+msgstr "Lựa chọn chú dẫn"
+
+msgid "Annotation Toolbar"
+msgstr "Thanh công cụ chú dẫn"
+
+msgctxt "Annotation tool"
+msgid "Draw a freehand line"
+msgstr "Vẽ một đường tự do"
+
+msgctxt "Annotation tool"
+msgid "Draw a polygon (click on the first point to close it)"
+msgstr "Vẽ một hình đa giác (bấm vào điểm đầu tiên để khép kín)"
+
+msgctxt "Annotation tool"
+msgid "Draw a rectangle"
+msgstr "Vẽ một hình chữ nhật"
+
+msgctxt "Annotation tool"
+msgid "Draw a straight line"
+msgstr "Vẽ một đường thẳng"
+
+msgctxt "Annotation tool"
+msgid "Draw an ellipse (drag to select a zone)"
+msgstr "Vẽ một hình elip (kéo để chọn một vùng)"
+
+msgctxt "Annotation tool"
+msgid "Highlight text"
+msgstr "Tô sáng văn bản"
+
+msgctxt "Annotation tool"
+msgid "Inline Text Annotation (drag to select a zone)"
+msgstr "Chú dẫn văn bản tại chỗ (kéo để chọn một vùng)"
+
+msgctxt "Annotation tool"
+msgid "Put a pop-up note"
+msgstr "Đặt một ghi chú bật lên"
+
+msgctxt "Annotation tool"
+msgid "Put a stamp symbol"
+msgstr "Đặt một ký hiệu con dấu"
+
+msgctxt "Annotation tool"
+msgid "Squiggle text"
+msgstr "Gạch lượn sóng dưới văn bản"
+
+msgctxt "Annotation tool"
+msgid "Strike out text"
+msgstr "Gạch ngang văn bản"
+
+msgctxt "Annotation tool"
+msgid "Typewriter Annotation (drag to select a zone)"
+msgstr "Chú dẫn kiểu máy đánh chữ (kéo để chọn một vùng)"
+
+msgctxt "Annotation tool"
+msgid "Underline text"
+msgstr "Gạch chân văn bản"
+
+msgid "Annotations"
+msgstr "Chú dẫn"
+
+msgid "Appearance"
+msgstr "Diện mạo"
+
+msgid "Area &Selection"
+msgstr "Chọn vùng"
+
+msgid "Arrow with Comment"
+msgstr "Mũi tên với chú thích"
+
+msgid "Author name for the annotation:"
+msgstr "Tên tác giả cho chú dẫn:"
+
+msgid "Auto Fit"
+msgstr "Tự động vừa"
+
+msgid "Background:"
+msgstr "Nền:"
+
+msgid "Beginning of the document"
+msgstr "Đầu tài liệu"
+
+msgid "CID TrueType"
+msgstr "CID TrueType"
+
+msgid "CID Type 0"
+msgstr "CID Type 0"
+
+msgid "CID Type 0C"
+msgstr "CID Type 0C"
+
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Cannot find dvipng executable."
+msgstr "Không tìm thấy tệp thực thi dvipng."
+
+msgid "Cannot find latex executable."
+msgstr "Không tìm thấy tệp thực thi latex."
+
+msgid "Caret symbol:"
+msgstr "Ký hiệu dấu chèn:"
+
+msgid "Case Sensitive"
+msgstr "Phân biệt hoa thường"
+
+msgid "Case sensitive"
+msgstr "Phân biệt hoa thường"
+
+msgid "Certificate Data:"
+msgstr "Dữ liệu chứng chỉ:"
+
+msgid "Certificate File (*.asc)"
+msgstr "Tệp chứng chỉ (*.asc)"
+
+msgid "Certificate File (*.cer)"
+msgstr "Tệp chứng chỉ (*.cer)"
+
+msgid "Certificate Viewer"
+msgstr "Trình xem chứng chỉ"
+
+msgid "Certificate validation in progress"
+msgstr "Đang xác thực chứng chỉ"
+
+msgid "Certificates"
+msgstr "Chứng chỉ"
+
+msgid "Choose..."
+msgstr "Chọn..."
+
+msgid "Click to begin"
+msgstr "Bấm để bắt đầu"
+
+msgid ""
+"Click to open a file\n"
+"Click and hold to open a recent file"
+msgstr ""
+"Bấm để mở một tệp\n"
+"Bấm và giữ để mở một tệp gần đây"
+
+msgid "Click to see the magnified view."
+msgstr "Bấm để xem khung xem phóng to."
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Close &Find Bar"
+msgstr "Đóng thanh tìm"
+
+msgid "Close Document"
+msgstr "Đóng tài liệu"
+
+msgid "Close Tabs"
+msgstr "Đóng các thẻ"
+
+msgid "Close this note"
+msgstr "Đóng ghi chú này"
+
+msgid "Collapse All"
+msgstr "Thu gọn tất cả"
+
+msgid "Collapse Whole Section"
+msgstr "Thu gọn toàn bộ mục"
+
+msgid "Collapse all elements"
+msgstr "Thu gọn tất cả các phần tử"
+
+msgid "Color:"
+msgstr "Màu:"
+
+msgid "Common Name(CN)"
+msgstr "Tên chung (CN)"
+
+msgid "Configure Annotations…"
+msgstr "Cấu hình chú dẫn…"
+
+msgid "Configure Okular…"
+msgstr "Cấu hình Okular…"
+
+msgid "Configure Viewer"
+msgstr "Cấu hình trình xem"
+
+msgid "Configure Viewer…"
+msgstr "Cấu hình trình xem…"
+
+msgid "Configure Web Shortcuts…"
+msgstr "Cấu hình lối tắt web…"
+
+msgid "Confirm Close"
+msgstr "Xác nhận đóng"
+
+msgid "Contents"
+msgstr "Nội dung"
+
+msgid "Continue"
+msgstr "Tiếp tục"
+
+msgid "Continue Closing"
+msgstr "Tiếp tục đóng"
+
+msgid "Continue Reloading"
+msgstr "Tiếp tục tải lại"
+
+msgid "Continue losing changes"
+msgstr "Tiếp tục và mất các thay đổi"
+
+msgid "Copy Link Address"
+msgstr "Chép địa chỉ liên kết"
+
+msgid "Copy Table Contents to Clipboard"
+msgstr "Chép nội dung bảng vào bảng nháp"
+
+msgid "Copy Text"
+msgstr "Chép văn bản"
+
+msgid "Copy Text (Without line breaks)"
+msgstr "Chép văn bản (không ngắt dòng)"
+
+msgid "Copy Text to Clipboard"
+msgstr "Chép văn bản vào bảng nháp"
+
+msgid "Copy forbidden by DRM"
+msgstr "DRM cấm sao chép"
+
+msgid "Copy to Clipboard"
+msgstr "Chép vào bảng nháp"
+
+msgid "Could not export the certificate"
+msgstr "Không xuất được chứng chỉ"
+
+msgid "Could not load print preview part"
+msgstr "Không tải được phần xem thử bản in"
+
+msgid "Could not open %1. %2"
+msgstr "Không mở được %1. %2"
+
+msgid "Could not open %1. Reason: %2"
+msgstr "Không mở được %1. Lý do: %2"
+
+msgid "Could not open '%1' (%2) "
+msgstr "Không mở được '%1' (%2) "
+
+msgid "Could not open the temporary file for saving."
+msgstr "Không mở được tệp tạm thời để lưu."
+
+msgid "Could not print the document. Detailed error is \"%1\". Please report to bugs.kde.org"
+msgstr "Không in được tài liệu. Lỗi chi tiết là \"%1\". Vui lòng báo cáo tại bugs.kde.org"
+
+msgid "Could not print the document. Unknown error. Please report to bugs.kde.org"
+msgstr "Không in được tài liệu. Lỗi không rõ. Vui lòng báo cáo tại bugs.kde.org"
+
+msgid "Could not save file %1."
+msgstr "Không lưu được tệp %1."
+
+msgid "Could not view revision."
+msgstr "Không xem được tu bản."
+
+msgid "Create annotation tool"
+msgstr "Tạo công cụ chú dẫn"
+
+msgid "Create drawing tool"
+msgstr "Tạo công cụ vẽ"
+
+msgid "Custom annotation name:"
+msgstr "Tên chú dẫn tự chọn:"
+
+msgid "Default Drawing Tool #%1"
+msgstr "Công cụ vẽ mặc định #%1"
+
+msgid "Deny Request"
+msgstr "Từ chối yêu cầu"
+
+msgid "Description:"
+msgstr "Mô tả:"
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgctxt "Digital signature"
+msgid "Signature placeholder %1"
+msgstr "Chỗ dành cho chữ ký %1"
+
+msgctxt "Digital signature"
+msgid "Signature placeholder (Click to Sign)"
+msgstr "Chỗ dành cho chữ ký (bấm để kí)"
+
+msgctxt "Digital signature"
+msgid "This document has signature placeholder fields."
+msgstr "Tài liệu này có các trường dành cho chữ ký."
+
+msgctxt "Digital signature type"
+msgid "Adobe PKCS7"
+msgstr "Adobe PKCS7"
+
+msgctxt "Digital signature type"
+msgid "Adobe PKCS7 Sha1"
+msgstr "Adobe PKCS7 Sha1"
+
+msgctxt "Digital signature type"
+msgid "ETSI CAdES"
+msgstr "ETSI CAdES"
+
+msgctxt "Digital signature type"
+msgid "PGP Signature"
+msgstr "Chữ ký PGP"
+
+msgctxt "Digital signature type"
+msgid "Signature placeholder"
+msgstr "Chỗ dành cho chữ ký"
+
+msgctxt "Digital signature type"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "Digitally &Sign…"
+msgstr "Kí số…"
+
+msgid "Do you want to save your changes to \"%1\" or discard them?"
+msgstr "Bạn muốn lưu các thay đổi cho \"%1\" hay bỏ chúng đi?"
+
+msgid "Document Modifications:"
+msgstr "Các chỉnh sửa tài liệu:"
+
+msgid "Document Password"
+msgstr "Mật khẩu tài liệu"
+
+msgctxt "Document Revision <current> of <total>"
+msgid "Document Revision %1 of %2"
+msgstr "Tu bản tài liệu %1 trên %2"
+
+msgid "Document Version"
+msgstr "Phiên bản tài liệu"
+
+msgid "Document can't be saved"
+msgstr "Không thể lưu tài liệu"
+
+msgid "Document shared successfully"
+msgstr "Chia sẻ tài liệu thành công"
+
+msgid "Documents to open. Specify '-' to read from stdin."
+msgstr "Các tài liệu cần mở. Chỉ định '-' để đọc từ stdin."
+
+msgid "Draw a rectangle around the page area you wish to keep visible"
+msgstr "Vẽ một hình chữ nhật quanh vùng trang mà bạn muốn giữ lại trong tầm nhìn"
+
+msgid "Draw a rectangle around the table, then click near edges to divide up; press Esc to clear."
+msgstr "Vẽ một hình chữ nhật quanh bảng, rồi bấm gần các cạnh để chia ra; nhấn Esc để xoá."
+
+msgid "Draw a rectangle around the text/graphics to copy."
+msgstr "Vẽ một hình chữ nhật quanh văn bản/đồ hoạ cần chép."
+
+msgid "Draw a rectangle to insert the signature field"
+msgstr "Vẽ một hình chữ nhật để chèn trường chữ ký"
+
+msgid "Drawing Tool: %1"
+msgstr "Công cụ vẽ: %1"
+
+msgid "Duplicated Name"
+msgstr "Tên bị trùng"
+
+msgid "E&xport As"
+msgstr "Xuất thành"
+
+msgid "EMail"
+msgstr "Thư điện tử"
+
+msgid "Edit annotation tool"
+msgstr "Sửa công cụ chú dẫn"
+
+msgid "Edit drawing tool"
+msgstr "Sửa công cụ vẽ"
+
+msgid "Editor"
+msgstr "Trình soạn thảo"
+
+msgid "Editor Options"
+msgstr "Lựa chọn trình soạn thảo"
+
+msgid "Ellipse"
+msgstr "Hình elip"
+
+msgid "Ellipse with Comment"
+msgstr "Hình elip với chú thích"
+
+msgid "Embedded (subset)"
+msgstr "Được nhúng (tập con)"
+
+msgid "Embedded: %1"
+msgstr "Được nhúng: %1"
+
+msgctxt "Enable case sensitive search in the side navigation panels"
+msgid "Case Sensitive"
+msgstr "Phân biệt hoa thường"
+
+msgctxt "Enable regular expression search in the side navigation panels"
+msgid "Regular Expression"
+msgstr "Biểu thức chính quy"
+
+msgid "Enabled"
+msgstr "Bật"
+
+msgid "End of the document"
+msgstr "Cuối tài liệu"
+
+msgid "Enter Presentation Mode"
+msgstr "Vào chế độ trình chiếu"
+
+msgid "Enter at least 3 letters to filter pages"
+msgstr "Nhập ít nhất 3 chữ cái để lọc các trang"
+
+msgid "Enter document password"
+msgstr "Nhập mật khẩu tài liệu"
+
+msgid "Enter password/pin (if any) to unlock certificate: %1"
+msgstr "Nhập mật khẩu/mã PIN (nếu có) để mở khoá chứng chỉ: %1"
+
+msgid "Enter the new name of the bookmark:"
+msgstr "Nhập tên mới của dấu nhớ:"
+
+msgid "Erase Drawing"
+msgstr "Xoá nét vẽ"
+
+msgid "Eraser"
+msgstr "Tẩy"
+
+msgctxt "Error message"
+msgid "The original file cannot be overwritten. Please choose a different filename."
+msgstr "Không thể ghi đè tệp gốc. Vui lòng chọn một tên tệp khác."
+
+msgid "Error: Can't open more than one document with the --find switch"
+msgstr "Lỗi: Không thể mở nhiều hơn một tài liệu với lựa chọn --find"
+
+msgid "Error: Can't open more than one document with the --page switch"
+msgstr "Lỗi: Không thể mở nhiều hơn một tài liệu với lựa chọn --page"
+
+msgid "Error: Can't open more than one document with the --presentation switch"
+msgstr "Lỗi: Không thể mở nhiều hơn một tài liệu với lựa chọn --presentation"
+
+msgid "Error: Can't open more than one document with the --print switch"
+msgstr "Lỗi: Không thể mở nhiều hơn một tài liệu với lựa chọn --print"
+
+msgid "Error: Can't open more than one document with the --unique switch"
+msgstr "Lỗi: Không thể mở nhiều hơn một tài liệu với lựa chọn --unique"
+
+msgid "Execute '%1'…"
+msgstr "Thực thi '%1'…"
+
+msgid "Exit Presentation Mode"
+msgstr "Thoát chế độ trình chiếu"
+
+msgid "Expand All"
+msgstr "Mở rộng tất cả"
+
+msgid "Expand Whole Section"
+msgstr "Mở rộng toàn bộ mục"
+
+msgid "Expand all elements"
+msgstr "Mở rộng tất cả các phần tử"
+
+msgid "Export"
+msgstr "Xuất"
+
+msgid "Export Image"
+msgstr "Xuất ảnh"
+
+msgid "Export all"
+msgstr "Xuất tất cả"
+
+msgid "Export range"
+msgstr "Phạm vi xuất"
+
+msgid "Exporting images"
+msgstr "Đang xuất ảnh"
+
+msgid "Export…"
+msgstr "Xuất…"
+
+msgid "Failed"
+msgstr "Thất bại"
+
+msgid "Failed creating folder to save images to: %1"
+msgstr "Tạo thư mục để lưu ảnh thất bại: %1"
+
+msgid "Failed to save a file %1"
+msgstr "Lưu tệp %1 thất bại"
+
+msgid "File"
+msgstr "Tệp"
+
+msgid "File Changed"
+msgstr "Tệp đã thay đổi"
+
+msgid "File attachment symbol:"
+msgstr "Ký hiệu tệp đính kèm:"
+
+msgid "File could not be saved in '%1'. %2"
+msgstr "Không lưu được tệp vào '%1'. %2"
+
+msgid "File could not be saved in '%1'. Error: '%2'. Try to save it to another location."
+msgstr "Không lưu được tệp vào '%1'. Lỗi: '%2'. Hãy thử lưu vào một địa điểm khác."
+
+msgid "File could not be saved in '%1'. Try to save it to another location."
+msgstr "Không lưu được tệp vào '%1'. Hãy thử lưu vào một địa điểm khác."
+
+msgid "File not saved."
+msgstr "Tệp chưa được lưu."
+
+msgctxt "File type name and pattern"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgid "Filled form contents"
+msgstr "Nội dung biểu mẫu đã điền"
+
+msgid "Filter Options"
+msgstr "Lựa chọn lọc"
+
+msgid "Find Next"
+msgstr "Tìm tiếp"
+
+msgid "Find a string on the text"
+msgstr "Tìm một chuỗi trong văn bản"
+
+msgctxt "Find and go to the next search match"
+msgid "Next"
+msgstr "Tiếp"
+
+msgctxt "Find and go to the previous search match"
+msgid "Previous"
+msgstr "Trước"
+
+msgid "Find as you type"
+msgstr "Tìm trong khi gõ"
+
+msgctxt "Find text"
+msgid "F&ind:"
+msgstr "Tìm:"
+
+msgid "Find…"
+msgstr "Tìm…"
+
+msgid "Fingerprints"
+msgstr "Dấu vân tay"
+
+msgid "Follow This Link"
+msgstr "Đi theo liên kết này"
+
+msgctxt "For Presentation"
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgctxt "For Presentation"
+msgid "Play"
+msgstr "Phát"
+
+msgid "Forget all images"
+msgstr "Quên tất cả các ảnh"
+
+msgid "Forget image"
+msgstr "Quên ảnh"
+
+msgid "From current page"
+msgstr "Từ trang hiện tại"
+
+msgid "Fully embedded"
+msgstr "Được nhúng đầy đủ"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "General Options"
+msgstr "Lựa chọn chung"
+
+msgid "Geometrical shape"
+msgstr "Hình hình học"
+
+msgctxt "Give the user a hint, that it enabled the option --editor-cmd together with the current value of the option."
+msgid ""
+"The editor was set by the command line to \n"
+" %1 \n"
+"If you want to use the setting, start okular without the option --editor-cmd"
+msgstr ""
+"Trình soạn thảo đã được dòng lệnh đặt thành \n"
+" %1 \n"
+"Nếu bạn muốn dùng thiết lập, hãy khởi chạy okular mà không có lựa chọn --editor-cmd"
+
+msgid "Go To Page…"
+msgstr "Đi đến trang…"
+
+msgid "Go back to the Previous Page"
+msgstr "Quay lại trang trước"
+
+msgid "Go to '%1'"
+msgstr "Đi đến '%1'"
+
+msgid "Go to Page"
+msgstr "Đi đến trang"
+
+msgid "Go to the next bookmark"
+msgstr "Đi đến dấu nhớ tiếp theo"
+
+msgid "Go to the place you were after"
+msgstr "Đi đến nơi bạn đã ở sau đó"
+
+msgid "Go to the place you were before"
+msgstr "Đi đến nơi bạn đã ở trước đó"
+
+msgid "Go to the previous bookmark"
+msgstr "Đi đến dấu nhớ trước"
+
+msgid "Group by Author"
+msgstr "Nhóm theo tác giả"
+
+msgid "Group by Page"
+msgstr "Nhóm theo trang"
+
+msgid "Hide welcome screen"
+msgstr "Ẩn màn hình chào mừng"
+
+msgid "Image (%1 × %2 pixels)"
+msgstr "Ảnh (%1 × %2 điểm ảnh)"
+
+msgid "Image [%1 × %2] copied to clipboard."
+msgstr "Đã chép ảnh [%1 × %2] vào bảng nháp."
+
+msgid "Image [%1 × %2] saved to %3 file."
+msgstr "Đã lưu ảnh [%1 × %2] vào tệp %3."
+
+msgid "Images (*.png *.jpeg)"
+msgstr "Ảnh (*.png *.jpeg)"
+
+msgid "Importing PS file as PDF (this may take a while)…"
+msgstr "Đang nhập tệp PS thành PDF (việc này có thể mất một lúc)…"
+
+msgid "Invalid options have been received."
+msgstr "Đã nhận được các lựa chọn không hợp lệ."
+
+msgid "Issued By"
+msgstr "Cấp bởi"
+
+msgid "Issued To"
+msgstr "Cấp cho"
+
+msgid "Jump to next match"
+msgstr "Nhảy đến kết quả khớp tiếp theo"
+
+msgid "Jump to previous match"
+msgstr "Nhảy đến kết quả khớp trước"
+
+msgid "KDE Certificate Manager (kleopatra) not found"
+msgstr "Không tìm thấy Trình quản lý chứng chỉ KDE (kleopatra)"
+
+msgid "Keeps everything in memory. Preload next pages. Boost searches. (For systems with more than 4GB of memory.)"
+msgstr "Giữ mọi thứ trong bộ nhớ. Tải trước các trang kế tiếp. Tăng tốc tìm kiếm. (Dành cho hệ thống có hơn 4GB bộ nhớ.)"
+
+msgid "Keeps used memory as low as possible. Do not reuse anything. (For systems with low memory.)"
+msgstr "Giữ lượng bộ nhớ sử dụng thấp nhất có thể. Không dùng lại bất cứ thứ gì. (Dành cho hệ thống có ít bộ nhớ.)"
+
+msgid "LaTeX rendering failed"
+msgstr "Kết xuất LaTeX thất bại"
+
+msgid "Layers"
+msgstr "Lớp"
+
+msgctxt "Layouted like: '5 [pages] of 10'"
+msgid "of"
+msgstr "trên"
+
+msgid "Leader line extensions length:"
+msgstr "Độ dài phần nối dài đường dóng:"
+
+msgid "Leader line length:"
+msgstr "Độ dài đường dóng:"
+
+msgid "Loads and keeps everything in memory. Preload all pages. (Will use at maximum 50% of your total memory or your free memory, whatever is bigger.)"
+msgstr "Tải và giữ mọi thứ trong bộ nhớ. Tải trước tất cả các trang. (Sẽ dùng tối đa 50% tổng bộ nhớ hoặc bộ nhớ trống của bạn, tuỳ lượng nào lớn hơn.)"
+
+msgid "Location:"
+msgstr "Địa điểm:"
+
+msgid "Location: %1"
+msgstr "Địa điểm: %1"
+
+msgid "Lock Sidebar"
+msgstr "Khoá thanh bên"
+
+msgid "Main Toolbar"
+msgstr "Thanh công cụ chính"
+
+msgid "Match All Words"
+msgstr "Khớp tất cả các từ"
+
+msgid "Match Any Word"
+msgstr "Khớp từ bất kì"
+
+msgid "Match Phrase"
+msgstr "Khớp cụm từ"
+
+msgctxt "Menu title"
+msgid "Annotation"
+msgid_plural "%1 Annotations"
+msgstr[0] "%1 chú dẫn"
+
+msgid "Modify search behavior"
+msgstr "Thay đổi ứng xử tìm kiếm"
+
+msgid "Move &Down"
+msgstr "Chuyển xuống"
+
+msgid "Move &Up"
+msgstr "Chuyển lên"
+
+msgid "Moves to the beginning of the document"
+msgstr "Chuyển đến đầu tài liệu"
+
+msgid "Moves to the end of the document"
+msgstr "Chuyển đến cuối tài liệu"
+
+msgid "Moves to the next page of the document"
+msgstr "Chuyển đến trang tiếp theo của tài liệu"
+
+msgid "Moves to the previous page of the document"
+msgstr "Chuyển đến trang trước của tài liệu"
+
+msgid "Name"
+msgstr "Tên"
+
+msgctxt "Name/email on key"
+msgid "User Id"
+msgstr "Mã định danh người dùng"
+
+msgid "Name:"
+msgstr "Tên:"
+
+msgid "New Text Note"
+msgstr "Ghi chú văn bản mới"
+
+msgid "Next Bookmark"
+msgstr "Dấu nhớ sau"
+
+msgid "Next Tab"
+msgstr "Thẻ sau"
+
+msgctxt "Next page"
+msgid "Next"
+msgstr "Tiếp"
+
+msgid "No"
+msgstr "Không"
+
+msgid "No Bookmarks"
+msgstr "Không có dấu nhớ"
+
+msgid "No certificates found"
+msgstr "Không tìm thấy chứng chỉ nào"
+
+msgid "No date recognized"
+msgstr "Không nhận ra ngày nào"
+
+msgid "No description available."
+msgstr "Không có mô tả."
+
+msgid "No valid certificates"
+msgstr "Không có chứng chỉ hợp lệ"
+
+msgid "Not Available"
+msgstr "Không có"
+
+msgctxt "Not available size"
+msgid "N/A"
+msgstr "Không có"
+
+msgid "Not raise window"
+msgstr "Không nâng cửa sổ"
+
+msgctxt "OT means OpenType"
+msgid "CID TrueType (OT)"
+msgstr "CID TrueType (OT)"
+
+msgctxt "OT means OpenType"
+msgid "CID Type 0C (OT)"
+msgstr "CID Type 0C (OT)"
+
+msgctxt "OT means OpenType"
+msgid "TrueType (OT)"
+msgstr "TrueType (OT)"
+
+msgctxt "OT means OpenType"
+msgid "Type 1C (OT)"
+msgstr "Type 1C (OT)"
+
+msgid ""
+"Okular cannot copy %1 to the specified location.\n"
+"\n"
+"The document does not exist anymore."
+msgstr ""
+"Okular không thể chép %1 đến địa điểm được chỉ định.\n"
+"\n"
+"Tài liệu không còn tồn tại nữa."
+
+msgid "Only QES certificates"
+msgstr "Chỉ chứng chỉ QES"
+
+msgid "Open Certificate Manager"
+msgstr "Mở trình quản lý chứng chỉ"
+
+msgid "Open Con&taining Folder"
+msgstr "Mở thư mục chứa"
+
+msgid "Open Document"
+msgstr "Mở tài liệu"
+
+msgid "Options"
+msgstr "Lựa chọn"
+
+msgid "Options for Presentation Mode"
+msgstr "Lựa chọn cho chế độ trình chiếu"
+
+msgid "Organization(O)"
+msgstr "Tổ chức (O)"
+
+msgid "Original Orientation"
+msgstr "Hướng gốc"
+
+msgid "Output path:"
+msgstr "Đường dẫn đầu ra:"
+
+msgid "P&resentation"
+msgstr "Trình chiếu"
+
+msgid "PGP"
+msgstr "PGP"
+
+msgid "PNG"
+msgstr "PNG"
+
+msgid "Page"
+msgstr "Trang"
+
+msgid "Page Number"
+msgstr "Số trang"
+
+msgctxt "Page label (number)"
+msgid "Page %1 (%2)"
+msgstr "Trang %1 (%2)"
+
+msgid "Page of the document to be shown"
+msgstr "Trang của tài liệu cần hiển thị"
+
+msgid "Pages from"
+msgstr "Các trang từ"
+
+msgid "Pages: %1"
+msgstr "Số trang: %1"
+
+msgid "Paste"
+msgstr "Dán"
+
+msgid "Paste Annotation"
+msgstr "Dán chú dẫn"
+
+msgid "Pause/Resume Speaking"
+msgstr "Tạm dừng/tiếp tục đọc"
+
+msgid "Performance"
+msgstr "Hiệu năng"
+
+msgid "Performance Tuning"
+msgstr "Tinh chỉnh hiệu năng"
+
+msgid "Plain &Text…"
+msgstr "Văn bản thuần…"
+
+msgid "Play movie…"
+msgstr "Phát phim…"
+
+msgid "Play sound…"
+msgstr "Phát âm thanh…"
+
+msgid "Play this Sound"
+msgstr "Phát âm thanh này"
+
+msgid "Play/Pause Presentation"
+msgstr "Phát/tạm dừng trình chiếu"
+
+msgid "PostScript files (%1)"
+msgstr "Tệp PostScript (%1)"
+
+msgid "Presentation"
+msgstr "Trình chiếu"
+
+msgid "Previous Bookmark"
+msgstr "Dấu nhớ trước"
+
+msgid "Previous Tab"
+msgstr "Thẻ trước"
+
+msgctxt "Previous page"
+msgid "Previous"
+msgstr "Trước"
+
+msgid "Print Preview"
+msgstr "Xem thử bản in"
+
+msgid "Printing this document is not allowed."
+msgstr "Không được phép in tài liệu này."
+
+msgid "Properties"
+msgstr "Thuộc tính"
+
+msgctxt "Qualified electronic signature, see wikipedia"
+msgid "Qualified"
+msgstr "Đủ điều kiện"
+
+msgid "Quick Annotation Toolbar"
+msgstr "Thanh công cụ chú dẫn nhanh"
+
+msgid "Reading font information…"
+msgstr "Đang đọc thông tin phông chữ…"
+
+msgctxt "Reason for inhibiting the screensaver activation, when the presentation mode is active"
+msgid "Giving a presentation"
+msgstr "Đang trình chiếu"
+
+msgid "Reason:"
+msgstr "Lý do:"
+
+msgid "Recent backgrounds:"
+msgstr "Nền gần đây:"
+
+msgid "Rectangle"
+msgstr "Hình chữ nhật"
+
+msgid "Rectangle with Comment"
+msgstr "Hình chữ nhật với chú thích"
+
+msgid "Reloa&d"
+msgstr "Tải lại"
+
+msgid "Reload the current document from disk."
+msgstr "Tải lại tài liệu hiện tại từ đĩa."
+
+msgid "Reloading the document…"
+msgstr "Đang tải lại tài liệu…"
+
+msgid "Remove this Bookmark"
+msgstr "Xoá dấu nhớ này"
+
+msgid "Rename the current bookmark"
+msgstr "Đổi tên dấu nhớ hiện tại"
+
+msgid "Rename this Bookmark"
+msgstr "Đổi tên dấu nhớ này"
+
+msgctxt "Replacing missing font with another one"
+msgid "%1 (substituting with %2)"
+msgstr "%1 (thay bằng %2)"
+
+msgid "Request to Change Viewing Mode"
+msgstr "Yêu cầu thay đổi chế độ xem"
+
+msgid "Revision Preview"
+msgstr "Xem thử tu bản"
+
+msgid "Rotate &Left"
+msgstr "Xoay trái"
+
+msgid "Rotate &Right"
+msgstr "Xoay phải"
+
+msgctxt "Rotate left"
+msgid "Left"
+msgstr "Trái"
+
+msgctxt "Rotate right"
+msgid "Right"
+msgstr "Phải"
+
+msgid "S&hare"
+msgstr "Chia sẻ"
+
+msgid "SHA-1 Fingerprint"
+msgstr "Dấu vân tay SHA-1"
+
+msgid "SHA-256 Fingerprint"
+msgstr "Dấu vân tay SHA-256"
+
+msgid "Save - Warning"
+msgstr "Lưu - Cảnh báo"
+
+msgid "Save As"
+msgstr "Lưu thành"
+
+msgid "Save Signed File As"
+msgstr "Lưu tệp đã kí thành"
+
+msgid "Save a Copy Elsewhere"
+msgstr "Lưu một bản sao ở nơi khác"
+
+msgid "Save as Okular document archive…"
+msgstr "Lưu thành kho lưu trữ tài liệu Okular…"
+
+msgid "Save file"
+msgstr "Lưu tệp"
+
+msgid "Save to File…"
+msgstr "Lưu vào tệp…"
+
+msgid "Scroll Down"
+msgstr "Cuộn xuống"
+
+msgid "Scroll Page Down"
+msgstr "Cuộn xuống một trang"
+
+msgid "Scroll Page Up"
+msgstr "Cuộn lên một trang"
+
+msgid "Scroll Up"
+msgstr "Cuộn lên"
+
+msgid "Search Options"
+msgstr "Lựa chọn tìm kiếm"
+
+msgid "Search for '%1' in this document"
+msgstr "Tìm '%1' trong tài liệu này"
+
+msgid "Search for '%1' with"
+msgstr "Tìm '%1' bằng"
+
+msgid "Search…"
+msgstr "Tìm kiếm…"
+
+msgid "Select All Text on Current Page"
+msgstr "Chọn tất cả văn bản ở trang hiện tại"
+
+msgid "Select background image"
+msgstr "Chọn ảnh nền"
+
+msgid "Select certificate to sign with:"
+msgstr "Chọn chứng chỉ để kí:"
+
+msgid "Select text"
+msgstr "Chọn văn bản"
+
+msgid "Select zooming area. Right-click to zoom out."
+msgstr "Chọn vùng thu phóng. Bấm phải để thu nhỏ."
+
+msgid "Sets the external editor command"
+msgstr "Đặt lệnh của trình soạn thảo bên ngoài"
+
+msgid "Shape fill:"
+msgstr "Màu tô hình:"
+
+msgid "Share"
+msgstr "Chia sẻ"
+
+msgid "Show &Page Bar"
+msgstr "Hiện thanh trang"
+
+msgid "Show &Signatures Panel"
+msgstr "Hiện bảng chữ ký"
+
+msgid "Show Forms"
+msgstr "Hiện biểu mẫu"
+
+msgid "Show S&idebar"
+msgstr "Hiện thanh bên"
+
+msgid "Show annotations for current page only"
+msgstr "Chỉ hiện chú dẫn của trang hiện tại"
+
+msgid "Show bookmarked pages only"
+msgstr "Chỉ hiện các trang có dấu nhớ"
+
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+msgid "Signature Properties"
+msgstr "Thuộc tính chữ ký"
+
+msgid "Signature Type"
+msgstr "Kiểu chữ ký"
+
+msgid "Signature Type: %1"
+msgstr "Kiểu chữ ký: %1"
+
+msgid "Signature Validity:"
+msgstr "Hiệu lực chữ ký:"
+
+msgctxt "Signature type"
+msgid "Adobe PKCS7 signature"
+msgstr "Chữ ký Adobe PKCS7"
+
+msgctxt "Signature type"
+msgid "Basic eIDAS signature"
+msgstr "Chữ ký eIDAS cơ bản"
+
+msgctxt "Signature type"
+msgid "eIDAS signature with timestamp"
+msgstr "Chữ ký eIDAS có mốc thời gian"
+
+msgctxt "Signature type"
+msgid "eIDAS signature with timestamp for long term validation"
+msgstr "Chữ ký eIDAS có mốc thời gian để xác thực dài hạn"
+
+msgctxt "Signature type"
+msgid "eIDAS signature with timestamp for long term validation and support for re-validation"
+msgstr "Chữ ký eIDAS có mốc thời gian để xác thực dài hạn và hỗ trợ xác thực lại"
+
+msgid "Signatures"
+msgstr "Chữ ký"
+
+msgid "Signed By:"
+msgstr "Kí bởi:"
+
+msgid ""
+"Signed by: %1\n"
+"\n"
+"Date: %2"
+msgstr ""
+"Kí bởi: %1\n"
+"\n"
+"Ngày: %2"
+
+msgid "Signing Time:"
+msgstr "Thời gian kí:"
+
+msgid "Signing cancelled by user"
+msgstr "Người dùng đã huỷ việc kí"
+
+msgid "Signing failed: Wrong passphrase"
+msgstr "Kí thất bại: Sai cụm mật khẩu"
+
+msgid "Signing in progress. You can adjust the position and size of the signature"
+msgstr "Đang kí. Bạn có thể điều chỉnh vị trí và kích thước của chữ ký"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Speak Current Page"
+msgstr "Đọc trang hiện tại"
+
+msgid "Speak From Current Page"
+msgstr "Đọc từ trang hiện tại"
+
+msgid "Speak Text"
+msgstr "Đọc văn bản"
+
+msgid "Speak Whole Document"
+msgstr "Đọc toàn bộ tài liệu"
+
+msgid "Start the document in presentation mode"
+msgstr "Mở tài liệu ở chế độ trình chiếu"
+
+msgid "Start with print dialog"
+msgstr "Khởi chạy với hộp thoại in"
+
+msgid "Start with print dialog and exit after printing"
+msgstr "Khởi chạy với hộp thoại in và thoát sau khi in"
+
+msgid "Stop Sound"
+msgstr "Dừng âm thanh"
+
+msgid "Stop Speaking"
+msgstr "Dừng đọc"
+
+msgid "Strike out"
+msgstr "Gạch ngang"
+
+msgid "Switch Blackscreen Mode"
+msgstr "Bật/tắt chế độ màn hình đen"
+
+msgid "Switch Screen"
+msgstr "Đổi màn hình"
+
+msgid "Switch to Tab %1"
+msgstr "Chuyển sang thẻ %1"
+
+msgctxt "Symbol for caret annotations"
+msgid "None"
+msgstr "Không"
+
+msgctxt "Symbol for caret annotations"
+msgid "P"
+msgstr "P"
+
+msgctxt "Symbol for file attachment annotations"
+msgid "Graph"
+msgstr "Đồ thị"
+
+msgctxt "Symbol for file attachment annotations"
+msgid "Paperclip"
+msgstr "Kẹp giấy"
+
+msgctxt "Symbol for file attachment annotations"
+msgid "Push Pin"
+msgstr "Đinh ghim"
+
+msgctxt "Symbol for file attachment annotations"
+msgid "Tag"
+msgstr "Thẻ gắn"
+
+msgid "Sync Thumbnail with Page"
+msgstr "Đồng bộ hình nhỏ với trang"
+
+msgid "TeX Font Metric"
+msgstr "Số đo phông chữ TeX"
+
+msgid "TeX FreeType-handled"
+msgstr "TeX do FreeType xử lý"
+
+msgid "TeX PK"
+msgstr "TeX PK"
+
+msgid "TeX virtual"
+msgstr "TeX ảo"
+
+msgid "Text (1 character)"
+msgid_plural "Text (%1 characters)"
+msgstr[0] "Văn bản (%1 ký tự)"
+
+msgid "Text markup"
+msgstr "Đánh dấu văn bản"
+
+msgid "Text of the new note:"
+msgstr "Văn bản của ghi chú mới:"
+
+msgid "Text to search for"
+msgstr "Văn bản cần tìm"
+
+msgid "The current document is protected with a password.<br />In order to save, the file needs to be reloaded. You will be asked for the password again and your undo/redo history will be lost.<br />Do you want to continue?"
+msgstr "Tài liệu hiện tại được bảo vệ bằng mật khẩu.<br />Để lưu, tệp cần được tải lại. Bạn sẽ được hỏi mật khẩu lần nữa và lịch sử đảo ngược/làm lại của bạn sẽ bị mất.<br />Bạn có muốn tiếp tục không?"
+
+msgid "The images would be exported in a subfolder in this path of the same name as the file"
+msgstr "Các ảnh sẽ được xuất vào một thư mục con trong đường dẫn này, có cùng tên với tệp"
+
+msgid "The loading of %1 has been canceled."
+msgstr "Việc tải %1 đã bị huỷ."
+
+msgid "The program \"ps2pdf\" was not found, so Okular can not import PS files using it."
+msgstr "Không tìm thấy chương trình \"ps2pdf\", nên Okular không thể dùng nó để nhập tệp PS."
+
+msgid "There are no available signing certificates.<br/>For more information, please see the section about <a href=\"%1\">Adding Digital Signatures</a> in the manual."
+msgstr "Không có chứng chỉ kí nào.<br/>Để biết thêm thông tin, hãy xem phần <a href=\"%1\">Thêm chữ ký số</a> trong sổ tay."
+
+msgid "There are no available signing certificates.<br/>Launch Certificate Manager to import or manage certificates<br/>For more information, please see the section about <a href=\"%1\">Adding Digital Signatures</a> in the manual."
+msgstr "Không có chứng chỉ kí nào.<br/>Hãy mở trình quản lý chứng chỉ để nhập hoặc quản lý chứng chỉ<br/>Để biết thêm thông tin, hãy xem phần <a href=\"%1\">Thêm chữ ký số</a> trong sổ tay."
+
+msgid "There are two ways of exiting presentation mode, you can press either ESC key or click with the quit button that appears when placing the mouse in the top-right corner. Of course you can cycle windows (Alt+TAB by default)"
+msgstr "Có hai cách để thoát chế độ trình chiếu: bạn có thể nhấn phím ESC hoặc bấm nút thoát xuất hiện khi đưa chuột vào góc trên bên phải. Tất nhiên bạn cũng có thể chuyển qua lại giữa các cửa sổ (mặc định là Alt+TAB)"
+
+msgid "There is already a unique Okular instance running. This instance won't be the unique one."
+msgstr "Đã có một thực thể Okular duy nhất đang chạy. Thực thể này sẽ không phải là thực thể duy nhất."
+
+msgid "There was a problem sharing the document: %1"
+msgstr "Đã có vấn đề khi chia sẻ tài liệu: %1"
+
+msgid "There's already a tool with that name. Using a default one"
+msgstr "Đã có một công cụ mang tên đó. Sẽ dùng một tên mặc định"
+
+msgid "This Okular is built without audio support"
+msgstr "Bản Okular này được dựng mà không có hỗ trợ âm thanh"
+
+msgid ""
+"This annotation may contain LaTeX code.\n"
+"Click here to render."
+msgstr ""
+"Chú dẫn này có thể chứa mã LaTeX.\n"
+"Bấm vào đây để kết xuất."
+
+msgid "This document contains annotations or form data that were saved internally by a previous Okular version. Internal storage is <b>no longer supported</b>.<br/>Please save to a file in order to move them if you want to continue to edit the document."
+msgstr "Tài liệu này chứa các chú dẫn hoặc dữ liệu biểu mẫu được một phiên bản Okular trước đây lưu nội bộ. Việc lưu trữ nội bộ <b>không còn được hỗ trợ</b>.<br/>Vui lòng lưu vào một tệp để chuyển chúng đi nếu bạn muốn tiếp tục sửa tài liệu."
+
+msgid "This document has XFA forms, which are currently <b>unsupported</b>."
+msgstr "Tài liệu này có biểu mẫu XFA, hiện <b>chưa được hỗ trợ</b>."
+
+msgid "This document has embedded files. <a href=\"okular:/embeddedfiles\">Click here to see them</a> or go to File -> Embedded Files."
+msgstr "Tài liệu này có tệp nhúng. <a href=\"okular:/embeddedfiles\">Bấm vào đây để xem</a> hoặc vào Tệp -> Tệp nhúng."
+
+msgid "This document has forms. Click on the button to interact with them, or use View -> Show Forms."
+msgstr "Tài liệu này có biểu mẫu. Bấm vào nút để tương tác với chúng, hoặc dùng Xem -> Hiện biểu mẫu."
+
+msgid ""
+"This document wants to be shown full screen.\n"
+"Leave normal mode and enter presentation mode?"
+msgstr ""
+"Tài liệu này muốn được hiển thị toàn màn hình.\n"
+"Rời chế độ thường và vào chế độ trình chiếu?"
+
+msgctxt "This is a normal pdf feature, but can be abused by hostile parties"
+msgid "This document has elements that might be hidden or shown differently when printed. For important documents, please verify both."
+msgstr "Tài liệu này có các phần tử có thể bị ẩn hoặc hiển thị khác đi khi in. Với các tài liệu quan trọng, hãy kiểm tra cả hai."
+
+msgid "This link points to a close document action that does not work when using the embedded viewer."
+msgstr "Liên kết này trỏ đến một hành động đóng tài liệu, hành động này không hoạt động khi dùng trình xem nhúng."
+
+msgid "This link points to a quit application action that does not work when using the embedded viewer."
+msgstr "Liên kết này trỏ đến một hành động thoát ứng dụng, hành động này không hoạt động khi dùng trình xem nhúng."
+
+msgctxt "This string is describing a default entry that generally shouldn't be shown to the user. To a point where it would be a coding bug somewhere to have it"
+msgid "NONE"
+msgstr "KHÔNG"
+
+msgid "Thumbnails"
+msgstr "Hình nhỏ"
+
+msgid "Title: %1"
+msgstr "Tiêu đề: %1"
+
+msgid "Tools"
+msgstr "Công cụ"
+
+msgid "Trim To &Selection"
+msgstr "Xén theo vùng chọn"
+
+msgid "TrueType"
+msgstr "TrueType"
+
+msgid "Type"
+msgstr "Kiểu"
+
+msgid "Type 1"
+msgstr "Type 1"
+
+msgid "Type 1C"
+msgstr "Type 1C"
+
+msgid "Type 3"
+msgstr "Type 3"
+
+msgid "Type:"
+msgstr "Kiểu:"
+
+msgid "Unable to find the Okular component."
+msgstr "Không tìm thấy thành phần Okular."
+
+msgid "Unable to find the Okular component: %1"
+msgstr "Không tìm thấy thành phần Okular: %1"
+
+msgid "Undo close tab"
+msgstr "Đảo ngược việc đóng thẻ"
+
+msgid "Unknown File"
+msgstr "Tệp không rõ"
+
+msgid "Unknown author"
+msgstr "Tác giả không rõ"
+
+msgctxt "Unknown date"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "Unknown font"
+msgstr "Phông chữ không rõ"
+
+msgctxt "Unknown font type"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "Unknown signing error"
+msgstr "Lỗi kí không rõ"
+
+msgctxt "Unlikely error; user can choose a signature/key-combo and everything possible should be valid combinations"
+msgid "Unsupported signature type for current certificate"
+msgstr "Kiểu chữ ký không được hỗ trợ cho chứng chỉ hiện tại"
+
+msgctxt "Unsupported action"
+msgid "Signing not implemented for this document type"
+msgstr "Việc kí chưa được hỗ trợ cho kiểu tài liệu này"
+
+msgid "Unsupported extension"
+msgstr "Phần mở rộng không được hỗ trợ"
+
+msgctxt "Used when suggesting a new name for a digitally signed file. %1 is the old file name and %2 its extension"
+msgid "%1_signed.%2"
+msgstr "%1_signed.%2"
+
+msgid "User annotations"
+msgstr "Chú dẫn của người dùng"
+
+msgid "Validity"
+msgstr "Hiệu lực"
+
+msgid "Validity Status"
+msgstr "Trạng thái hiệu lực"
+
+msgid "Videos not supported in this Okular"
+msgstr "Bản Okular này không hỗ trợ phim"
+
+msgid "Videos not supported in this okular"
+msgstr "Bản okular này không hỗ trợ phim"
+
+msgid "View Certificate…"
+msgstr "Xem chứng chỉ…"
+
+msgid "View Signed Version…"
+msgstr "Xem phiên bản đã kí…"
+
+msgid "View in Certificate Manager"
+msgstr "Xem trong trình quản lý chứng chỉ"
+
+msgid "Viewer Toolbar"
+msgstr "Thanh công cụ trình xem"
+
+msgid "Warn me when I attempt to close multiple tabs"
+msgstr "Cảnh báo tôi khi tôi định đóng nhiều thẻ"
+
+msgid "Warning"
+msgstr "Cảnh báo"
+
+msgid "Welcome"
+msgstr "Chào mừng"
+
+msgid "Welcome to Okular"
+msgstr "Chào mừng đến với Okular"
+
+msgid "Where do you want to save this certificate?"
+msgstr "Bạn muốn lưu chứng chỉ này ở đâu?"
+
+msgid "Where do you want to save this revision?"
+msgstr "Bạn muốn lưu tu bản này ở đâu?"
+
+msgid "Yes"
+msgstr "Có"
+
+msgid "Yes (subset)"
+msgstr "Có (tập con)"
+
+msgid "You are about to close %1 tabs. Are you sure you want to continue?"
+msgstr "Bạn sắp đóng %1 thẻ. Bạn có chắc muốn tiếp tục không?"
+
+msgid "You are about to save changes, but the current file format does not support saving the following elements. Please use the <i>Okular document archive</i> format to preserve them."
+msgstr "Bạn sắp lưu các thay đổi, nhưng định dạng tệp hiện tại không hỗ trợ lưu các phần tử sau. Hãy dùng định dạng <i>Kho lưu trữ tài liệu Okular</i> để giữ lại chúng."
+
+msgid "You are about to save changes, but the current file format does not support saving the following elements. Please use the <i>Okular document archive</i> format to preserve them. Click <i>Continue</i> to save the document and discard these elements."
+msgstr "Bạn sắp lưu các thay đổi, nhưng định dạng tệp hiện tại không hỗ trợ lưu các phần tử sau. Hãy dùng định dạng <i>Kho lưu trữ tài liệu Okular</i> để giữ lại chúng. Bấm <i>Tiếp tục</i> để lưu tài liệu và bỏ các phần tử này."
+
+msgid "You are about to save changes, but the current file format does not support saving the following elements. Please use the <i>Okular document archive</i> format to preserve them. Click <i>Continue</i> to save, but you will lose these elements as well as the undo/redo history."
+msgstr "Bạn sắp lưu các thay đổi, nhưng định dạng tệp hiện tại không hỗ trợ lưu các phần tử sau. Hãy dùng định dạng <i>Kho lưu trữ tài liệu Okular</i> để giữ lại chúng. Bấm <i>Tiếp tục</i> để lưu, nhưng bạn sẽ mất các phần tử này cũng như lịch sử đảo ngược/làm lại."
+
+msgid "You can find the shared document at: <a href=\"%1\">%1</a>"
+msgstr "Bạn có thể tìm thấy tài liệu được chia sẻ tại: <a href=\"%1\">%1</a>"
+
+msgid ""
+"You cannot set the editor command in an already running okular instance. Please disable the tabs and try again. Please note, that unique is also not supported when setting the editor command at the commandline.\n"
+msgstr ""
+"Bạn không thể đặt lệnh trình soạn thảo trong một thực thể okular đang chạy. Hãy tắt các thẻ và thử lại. Xin lưu ý rằng lựa chọn unique cũng không được hỗ trợ khi đặt lệnh trình soạn thảo ở dòng lệnh.\n"
+
+msgid "You have chosen to save an Okular Archive without the file name ending with the '%1' extension. That is not allowed, do you want to choose a new name?"
+msgstr "Bạn đã chọn lưu một kho lưu trữ Okular mà tên tệp không kết thúc bằng phần mở rộng '%1'. Điều đó không được phép, bạn có muốn chọn một tên mới không?"
+
+msgid ""
+"You have just modified the open document, but this kind of document can not be saved.\n"
+"Any modification will be lost once Okular is closed."
+msgstr ""
+"Bạn vừa chỉnh sửa tài liệu đang mở, nhưng loại tài liệu này không thể lưu được.\n"
+"Mọi chỉnh sửa sẽ bị mất khi Okular đóng lại."
+
+msgid "You have unsaved changes. Please save the document before signing it."
+msgstr "Bạn có các thay đổi chưa lưu. Hãy lưu tài liệu trước khi kí."
+
+msgid "Zoom"
+msgstr "Thu phóng"
+
+msgctxt "Zoom percentage value %1 will be replaced by the actual zoom factor value, so make sure you include it in your translation in order to not to break anything"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Zoom to 100%"
+msgstr "Thu phóng về 100%"
+
+msgctxt "[document title/filename] – Presentation"
+msgid "%1 – Presentation"
+msgstr "%1 – Trình chiếu"
+
+msgctxt "certificate key"
+msgid "Fingerprint"
+msgstr "Dấu vân tay"
+
+msgctxt "certificate that never expires"
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgctxt "file types in a file open dialog"
+msgid "Images (%1)"
+msgstr "Ảnh (%1)"
+
+msgctxt "font name not available (empty)"
+msgid "[n/a]"
+msgstr "[không có]"
+
+msgctxt "item:inlistbox Config dialog, general page"
+msgid "Display file name only"
+msgstr "Chỉ hiển thị tên tệp"
+
+msgctxt "item:inlistbox Config dialog, general page"
+msgid "Display full file path"
+msgstr "Hiển thị đường dẫn tệp đầy đủ"
+
+msgctxt "item:inlistbox Config dialog, general page"
+msgid "Full Annotation Toolbar"
+msgstr "Thanh công cụ chú dẫn đầy đủ"
+
+msgctxt "item:inlistbox Config dialog, general page"
+msgid "Quick Annotation Toolbar"
+msgstr "Thanh công cụ chú dẫn nhanh"
+
+msgctxt "label:listbox Config dialog, general page"
+msgid "Annotation toolbar:"
+msgstr "Thanh công cụ chú dẫn:"
+
+msgctxt "label:listbox Config dialog, general page"
+msgid "When not displaying document title:"
+msgstr "Khi không hiển thị tiêu đề tài liệu:"
+
+msgctxt "label:listbox Config dialog, general page, default zoom"
+msgid "Default zoom:"
+msgstr "Thu phóng mặc định:"
+
+msgctxt "mimetype information, example: \"PDF Document (application/pdf)\""
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "on welcome screen"
+msgid "No recent documents"
+msgstr "Không có tài liệu nào gần đây"
+
+msgctxt "on welcome screen"
+msgid "Open Document..."
+msgstr "Mở tài liệu..."
+
+msgctxt "on welcome screen"
+msgid "Recent documents"
+msgstr "Tài liệu gần đây"
+
+msgctxt "on welcome screen (recent document list)"
+msgid "Forget All"
+msgstr "Quên tất cả"
+
+msgid "optional"
+msgstr "không bắt buộc"
+
+msgctxt "pause the movie playback"
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "ps2pdf not found"
+msgstr "Không tìm thấy ps2pdf"
+
+msgctxt "recent items context menu"
+msgid "&Forget This Item"
+msgstr "Quên mục này"
+
+msgctxt "signing error"
+msgid "Signing certificate not found. If you are using a smartcard, it might have been removed or the signature store changed"
+msgstr "Không tìm thấy chứng chỉ kí. Nếu bạn đang dùng thẻ thông minh, có thể thẻ đã bị rút ra hoặc kho chữ ký đã thay đổi"
+
+msgctxt "start the movie playback"
+msgid "Play"
+msgstr "Phát"
+
+msgctxt "stop the movie playback"
+msgid "Stop"
+msgstr "Dừng"
+
+msgid "to"
+msgstr "đến"

@@ -1,0 +1,72 @@
+# kcm_colors: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%"
+msgstr "%"
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete system-installed color schemes"
+msgstr "Không thể xoá các quy hoạch màu do hệ thống cài đặt"
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete the active color scheme"
+msgstr "Không thể xoá quy hoạch màu đang dùng"
+
+msgctxt "@info:tooltip"
+msgid "Remove color scheme"
+msgstr "Xoá quy hoạch màu"
+
+msgctxt "@item:inlistbox Accent color from color scheme"
+msgid "Accent color from color scheme"
+msgstr "Màu chủ đạo từ quy hoạch màu"
+
+msgctxt "@item:inlistbox Accent color from wallpaper"
+msgid "Accent color from wallpaper"
+msgstr "Màu chủ đạo từ hình nền"
+
+msgctxt "@item:inlistbox User-chosen custom accent color"
+msgid "Custom accent color"
+msgstr "Màu chủ đạo tự chọn"
+
+msgctxt "@item:inlistbox filter displayed schemes"
+msgid "All schemes"
+msgstr "Mọi quy hoạch màu"
+
+msgctxt "@item:inlistbox filter displayed schemes"
+msgid "Dark schemes"
+msgstr "Quy hoạch màu tối"
+
+msgctxt "@item:inlistbox filter displayed schemes"
+msgid "Light schemes"
+msgstr "Quy hoạch màu sáng"
+
+msgid "Contrast of the frames, separators and outlines"
+msgstr "Độ tương phản của khung, đường phân cách và đường viền"
+
+msgid "Contrast values below 15% may produce visually awkward effects with some applications and color schemes. Consider yourself warned!"
+msgstr "Giá trị tương phản dưới 15% có thể tạo ra hiệu ứng trông kì cục với một số ứng dụng và quy hoạch màu. Bạn đã được cảnh báo rồi đấy!"
+
+msgid "Don’t delete this color scheme"
+msgstr "Đừng xoá quy hoạch màu này"
+
+msgid "Frames and Outlines"
+msgstr "Khung và đường viền"
+
+msgid "Get New…"
+msgstr "Lấy mới…"
+
+msgid "This scheme is read-only. Please save the modifications with another name."
+msgstr "Quy hoạch màu này chỉ đọc. Hãy lưu các sửa đổi với một tên khác."
+
+msgctxt "color-sets"
+msgid "Common colors"
+msgstr "Màu chung"

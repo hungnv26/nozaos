@@ -54,6 +54,11 @@ put_files() {
     grep -v -e '^#' -e '^Name=' /usr/share/color-schemes/NozaOSLight.colors >> /etc/xdg/kdeglobals
     # "App names and shortcuts"
     bash "$(dirname "$0")/tweaks.sh"
+    # "Translations". KDE's own files are put aside the first time, so that
+    # a corrected text replaces the one pushed before.
+    rm -rf "$(dirname "$0")/translations"
+    tar -xf "$(dirname "$0")/translations.tar" -C "$(dirname "$0")" --warning=no-timestamp
+    python3 "$(dirname "$0")/translations.py" install --keep-originals "$(dirname "$0")/translations" /usr/share/locale
     # "Icon cache"
     if command -v gtk-update-icon-cache > /dev/null; then
         gtk-update-icon-cache -q -f /usr/share/icons/hicolor

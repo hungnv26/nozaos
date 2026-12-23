@@ -1,0 +1,23 @@
+# purpose6_nextcloud: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Add New Account"
+msgstr "Thêm tài khoản mới"
+
+msgid "No account configured"
+msgstr "Chưa cấu hình tài khoản nào"
+
+msgid "Select an account:"
+msgstr "Chọn một tài khoản:"
+
+msgid "Upload to folder:"
+msgstr "Tải lên thư mục:"

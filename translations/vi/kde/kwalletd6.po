@@ -1,0 +1,138 @@
+# kwalletd6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "(C) 2002-2025, The KDE Developers"
+msgstr "(C) 2002-2025, Các nhà phát triển KDE"
+
+msgid "(C) 2025, The KDE Developers"
+msgstr "(C) 2025, Các nhà phát triển KDE"
+
+msgid "<html><head/><body><p><span style=\" font-weight:600;\">Note:</span> this list shows only &quot;ultimate-level&quot; trusted keys</p></body></html>"
+msgstr "<html><head/><body><p><span style=\" font-weight:600;\">Lưu ý:</span> danh sách này chỉ hiện các khoá được tin cậy ở &quot;mức tối đa&quot;</p></body></html>"
+
+msgid "<html><head/><body><p>The GPG-based wallet uses a GPG encryption key to securely encrypt data on disk. The key must be available when the wallet is decrypted or your wallet will not be accessible. For example, if you choose a SmartCard-based encryption key, you will be prompted to insert it and enter its associated PIN when attempting to open the wallet. <span style=\" font-weight:600;\">Note:</span> this list contains only &quot;ultimate-level&quot; trusted keys.</p></body></html>"
+msgstr "<html><head/><body><p>Ví dựa trên GPG dùng một khoá mã hoá GPG để mã hoá dữ liệu trên đĩa một cách an toàn. Khoá đó phải có sẵn khi giải mã ví, nếu không bạn sẽ không truy cập được ví. Ví dụ, nếu bạn chọn một khoá mã hoá nằm trên thẻ thông minh, bạn sẽ được nhắc cắm thẻ và nhập mã PIN đi kèm khi mở ví. <span style=\" font-weight:600;\">Lưu ý:</span> danh sách này chỉ chứa các khoá được tin cậy ở &quot;mức tối đa&quot;.</p></body></html>"
+
+msgid "<html><head/><body><p>The KDE Wallet system stores your data in a <span style=\" font-style:italic;\">wallet</span> file on your local hard disk. The data is encrypted using your chosen method: the Blowfish algorithm with your password as the key, or GPG with an encryption key. When a wallet is opened, the wallet manager will launch and display an icon in the system tray. You can use this application to manage all of your wallets. It even permits you to drag-and-drop wallets and their contents, allowing you to easily copy a wallet to a remote system.</p></body></html>"
+msgstr "<html><head/><body><p>Hệ thống Ví KDE lưu dữ liệu của bạn trong một tệp <span style=\" font-style:italic;\">ví</span> trên đĩa cứng cục bộ. Dữ liệu được mã hoá bằng phương thức bạn chọn: thuật toán Blowfish với mật khẩu của bạn làm khoá, hoặc GPG với một khoá mã hoá. Khi một ví được mở, trình quản lý ví sẽ khởi chạy và hiện một biểu tượng trong khay hệ thống. Bạn có thể dùng ứng dụng này để quản lý tất cả các ví của mình. Nó còn cho phép bạn kéo thả ví và nội dung của ví, giúp bạn dễ dàng chép một ví sang một hệ thống ở xa.</p></body></html>"
+
+msgid "<html><head/><body><p>The application '<span style=\" font-weight:600;\">%1</span>' has requested to open the KDE wallet. This is used to securely store sensitive data, such as account passwords. Choose the type of the new wallet below or click Cancel to deny the application's request.</p></body></html>"
+msgstr "<html><head/><body><p>Ứng dụng '<span style=\" font-weight:600;\">%1</span>' đã yêu cầu mở ví KDE. Ví dùng để lưu trữ an toàn các dữ liệu nhạy cảm, như mật khẩu tài khoản. Hãy chọn kiểu của ví mới ở dưới hoặc bấm Huỷ để từ chối yêu cầu của ứng dụng.</p></body></html>"
+
+msgid "<html><head/><body><p>Various applications may request access to the KDE wallet to store passwords, web form data, or cookies. To allow this, enable the wallet and choose an encryption method. </p><p>GPG encryption is more secure, but you must have at least one encryption key configured on your system.</p><p>If you choose the classic format, note that the password <span style=\" font-style:italic;\">cannot</span> be recovered if lost and grants full access to all information stored in the wallet.</p></body></html>"
+msgstr "<html><head/><body><p>Nhiều ứng dụng có thể yêu cầu truy cập ví KDE để lưu mật khẩu, dữ liệu biểu mẫu web hoặc cookie. Để cho phép việc này, hãy bật ví và chọn một phương thức mã hoá. </p><p>Mã hoá GPG an toàn hơn, nhưng bạn phải có ít nhất một khoá mã hoá được cấu hình trên hệ thống.</p><p>Nếu bạn chọn định dạng cổ điển, hãy lưu ý rằng mật khẩu <span style=\" font-style:italic;\">không thể</span> khôi phục nếu bị mất, và mật khẩu cho toàn quyền truy cập mọi thông tin lưu trong ví.</p></body></html>"
+
+msgid "<qt>KDE has requested to create a new wallet named '<b>%1</b>'. This is used to securely store sensitive data, such as account passwords. Choose the type of the new wallet below or click Cancel to deny the application's request.</qt>"
+msgstr "<qt>KDE đã yêu cầu tạo một ví mới tên là '<b>%1</b>'. Ví dùng để lưu trữ an toàn các dữ liệu nhạy cảm, như mật khẩu tài khoản. Hãy chọn kiểu của ví mới ở dưới hoặc bấm Huỷ để từ chối yêu cầu của ứng dụng.</qt>"
+
+msgid "<qt>The <b>%1</b> wallet is encrypted using GPG key <b>%2</b>. Please use <b>GPG</b> tools to change the passphrase associated to that key.</qt>"
+msgstr "<qt>Ví <b>%1</b> được mã hoá bằng khoá GPG <b>%2</b>. Hãy dùng các công cụ <b>GPG</b> để đổi cụm mật khẩu gắn với khoá đó.</qt>"
+
+msgctxt "@info"
+msgid "No suitable GPG encryption keys were found. To create one, choose one of the following options:<list><item>Install Kleopatra and use it to create a new key. See these <link url='https://docs.kde.org/stable_kf6/en/kleopatra/kleopatra/functions-newkey.html'>instructions</link>.</item><item>Open a terminal and enter <command>gpg --full-gen-key</command>.</item><item>Go back and use Blowfish encryption instead, which only requires a password.</item></list>"
+msgstr "Không tìm thấy khoá mã hoá GPG phù hợp nào. Để tạo một khoá, hãy chọn một trong các cách sau:<list><item>Cài đặt Kleopatra và dùng nó để tạo một khoá mới. Xem <link url='https://docs.kde.org/stable_kf6/en/kleopatra/kleopatra/functions-newkey.html'>hướng dẫn</link> này.</item><item>Mở một terminal và nhập <command>gpg --full-gen-key</command>.</item><item>Quay lại và dùng mã hoá Blowfish, cách này chỉ cần một mật khẩu.</item></list>"
+
+msgid "A KWallet compatibility service, wrapping upon Secret Service"
+msgstr "Một dịch vụ tương thích KWallet, bọc lấy Secret Service"
+
+msgid "Author"
+msgstr "Tác giả"
+
+msgid "Blowfish encryption"
+msgstr "Mã hoá Blowfish"
+
+msgid "Could not connect to Secret Service"
+msgstr "Không kết nối được với Secret Service"
+
+msgid "Encryption type"
+msgstr "Kiểu mã hoá"
+
+msgid "Entry named %1 in folder %2 and wallet %3 already exists."
+msgstr "Đã có mục tên %1 trong thư mục %2 của ví %3."
+
+msgid "Entry not found, key: %1, folder: %2"
+msgstr "Không tìm thấy mục, khoá: %1, thư mục: %2"
+
+msgid "Entry to rename incomplete"
+msgstr "Mục cần đổi tên không đầy đủ"
+
+msgid "Entry to rename not found"
+msgstr "Không tìm thấy mục cần đổi tên"
+
+msgid "Failed to create SecretValue"
+msgstr "Không tạo được SecretValue"
+
+msgid "Former Maintainer, GPG backend support"
+msgstr "Bảo trì viên trước đây, hỗ trợ hậu phương GPG"
+
+msgid "GPG encryption"
+msgstr "Mã hoá GPG"
+
+msgid "Item not found"
+msgstr "Không tìm thấy mục"
+
+msgid "KWallet lets you adjust the security of your personal data. While the default settings work for most users, you can modify them if needed. Additional adjustments can be made on the KWallet settings page."
+msgstr "KWallet cho phép bạn điều chỉnh mức bảo mật cho dữ liệu cá nhân của mình. Thiết lập mặc định phù hợp với đa số người dùng, nhưng bạn có thể sửa nếu cần. Có thể điều chỉnh thêm ở trang thiết lập KWallet."
+
+msgid "Marco Martin"
+msgstr "Marco Martin"
+
+msgid "Migrating the wallet \"%1\". Please provide the password to unlock."
+msgstr "Đang di chuyển ví \"%1\". Hãy nhập mật khẩu để mở khoá."
+
+msgid "More secure but requires the setup of GPG encryption keys."
+msgstr "An toàn hơn nhưng cần thiết lập các khoá mã hoá GPG."
+
+msgid "More secure, but requires the setup of GPG encryption keys."
+msgstr "An toàn hơn, nhưng cần thiết lập các khoá mã hoá GPG."
+
+msgid "No collections"
+msgstr "Không có bộ sưu tập nào"
+
+msgid "No entries"
+msgstr "Không có mục nào"
+
+msgid "Password-protected, so it does not require the setup of encryption keys."
+msgstr "Được bảo vệ bằng mật khẩu, nên không cần thiết lập khoá mã hoá."
+
+msgid "Refresh"
+msgstr "Cập nhật"
+
+msgid "Refresh the list of GPG certificates."
+msgstr "Cập nhật danh sách chứng chỉ GPG."
+
+msgid "Select GPG encryption key:"
+msgstr "Chọn khoá mã hoá GPG:"
+
+msgid "Select the signing key from the list below:"
+msgstr "Chọn khoá ký từ danh sách dưới đây:"
+
+msgid "Unable to locate at least one GPG encryption key. KDE Wallet needs a GPG encryption key to securely store passwords or other sensitive data on disk. If you still want to setup a GPG-based wallet, exit this wizard, create an encryption key and return to this wizard. Otherwise, you can return to the previous page and select Blowfish encryption, which does not require an encryption key."
+msgstr "Không tìm được khoá mã hoá GPG nào. Ví KDE cần một khoá mã hoá GPG để lưu trữ an toàn mật khẩu hoặc dữ liệu nhạy cảm khác trên đĩa. Nếu bạn vẫn muốn thiết lập một ví dựa trên GPG, hãy thoát trình hướng dẫn này, tạo một khoá mã hoá rồi quay lại. Nếu không, bạn có thể quay về trang trước và chọn mã hoá Blowfish, cách này không cần khoá mã hoá."
+
+msgid "Unable to unlock collectionName %1"
+msgstr "Không mở khoá được collectionName %1"
+
+msgid "Unable to unlock item"
+msgstr "Không mở khoá được mục"
+
+msgid "Use the KDE wallet to store sensitive information"
+msgstr "Dùng ví KDE để lưu thông tin nhạy cảm"
+
+msgid "Various applications may request access to the KDE wallet to store passwords, web form data, or cookies. To allow this, enable the wallet and set a password. Note that the password <i>cannot</i> be recovered if lost and grants full access to all information stored in the wallet."
+msgstr "Nhiều ứng dụng có thể yêu cầu truy cập ví KDE để lưu mật khẩu, dữ liệu biểu mẫu web hoặc cookie. Để cho phép việc này, hãy bật ví và đặt một mật khẩu. Lưu ý rằng mật khẩu <i>không thể</i> khôi phục nếu bị mất, và mật khẩu cho toàn quyền truy cập mọi thông tin lưu trong ví."
+
+msgid "Welcome to KWallet, the KDE Wallet System. KWallet allows you to store your passwords and other sensitive information on disk in an encrypted file, preventing unauthorized access. This wizard will help you set up KWallet for the first time."
+msgstr "Chào mừng bạn đến với KWallet, Hệ thống Ví KDE. KWallet cho phép bạn lưu mật khẩu và các thông tin nhạy cảm khác trên đĩa trong một tệp được mã hoá, ngăn truy cập trái phép. Trình hướng dẫn này sẽ giúp bạn thiết lập KWallet lần đầu."
+
+msgid "kwalletd"
+msgstr "kwalletd"

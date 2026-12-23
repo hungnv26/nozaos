@@ -1,0 +1,59 @@
+# ksysguard_face_org.kde.ksysguard.barchart: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@label Options about axis and label of bar chart"
+msgid "Axis:"
+msgstr "Trục:"
+
+msgctxt "@label for radiobutton group, Orientation of bar chart"
+msgid "Bar orientation:"
+msgstr "Hướng của thanh:"
+
+msgctxt "@label:spinbox data range"
+msgid "From:"
+msgstr "Từ:"
+
+msgctxt "@label:spinbox data range"
+msgid "To:"
+msgstr "Đến:"
+
+msgctxt "@option:check"
+msgid "Automatic data range"
+msgstr "Tự động chọn khoảng dữ liệu"
+
+msgctxt "@option:check"
+msgid "Show Y axis labels"
+msgstr "Hiện nhãn trục Y"
+
+msgctxt "@option:check"
+msgid "Show grid lines"
+msgstr "Hiện đường lưới"
+
+msgctxt "@option:check"
+msgid "Show legend"
+msgstr "Hiện chú thích"
+
+msgctxt "@option:check"
+msgid "Stacked bars"
+msgstr "Thanh xếp chồng"
+
+msgctxt "@option:radio Horizontal option for the bar chart"
+msgid "Horizontal"
+msgstr "Ngang"
+
+msgctxt "@option:radio Vertical option for the bar chart"
+msgid "Vertical"
+msgstr "Dọc"
+
+msgctxt "@title:group General options"
+msgid "General:"
+msgstr "Chung:"

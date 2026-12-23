@@ -1,0 +1,567 @@
+# KSysGuardFormatter: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "Ampere unit symbol"
+msgid "%1 A"
+msgstr "%1 A"
+
+msgctxt "Ampere unit symbol"
+msgid "A"
+msgstr "A"
+
+msgctxt "Bits per second unit symbol"
+msgid "%1 bps"
+msgstr "%1 bps"
+
+msgctxt "Bits per second unit symbol"
+msgid "bps"
+msgstr "bps"
+
+msgctxt "Bytes per second unit symbol"
+msgid "%1 B/s"
+msgstr "%1 B/s"
+
+msgctxt "Bytes per second unit symbol"
+msgid "B/s"
+msgstr "B/s"
+
+msgctxt "Bytes unit symbol"
+msgid "%1 B"
+msgstr "%1 B"
+
+msgctxt "Bytes unit symbol"
+msgid "B"
+msgstr "B"
+
+msgctxt "Celsius unit symbol"
+msgid "%1 °C"
+msgstr "%1 °C"
+
+msgctxt "Celsius unit symbol"
+msgid "°C"
+msgstr "°C"
+
+msgctxt "Decibels unit symbol"
+msgid "%1 dBm"
+msgstr "%1 dBm"
+
+msgctxt "Decibels unit symbol"
+msgid "dBm"
+msgstr "dBm"
+
+msgctxt "Gibibits per second unit symbol"
+msgid "Gibps"
+msgstr "Gibps"
+
+msgctxt "Gibibytes per second unit symbol"
+msgid "%1 Gi​B/s"
+msgstr "%1 Gi​B/s"
+
+msgctxt "Gibibytes per second unit symbol"
+msgid "GiB/s"
+msgstr "GiB/s"
+
+msgctxt "Gibibytes unit symbol"
+msgid "%1 Gi​B"
+msgstr "%1 Gi​B"
+
+msgctxt "Gibibytes unit symbol"
+msgid "GiB"
+msgstr "GiB"
+
+msgctxt "Giga-watthours unit symbol"
+msgid "GWh"
+msgstr "GWh"
+
+msgctxt "Gigaamperes unit symbol"
+msgid "%1 G​A"
+msgstr "%1 G​A"
+
+msgctxt "Gigaamperes unit symbol"
+msgid "GA"
+msgstr "GA"
+
+msgctxt "Gigabits per second unit symbol"
+msgid "%1 Gi​bps"
+msgstr "%1 Gi​bps"
+
+msgctxt "Gigabits per second unit symbol"
+msgid "%1 G​bps"
+msgstr "%1 G​bps"
+
+msgctxt "Gigabits per second unit symbol"
+msgid "Gbps"
+msgstr "Gbps"
+
+msgctxt "Gigabytes per second unit symbol"
+msgid "%1 G​B/s"
+msgstr "%1 G​B/s"
+
+msgctxt "Gigabytes per second unit symbol"
+msgid "GB/s"
+msgstr "GB/s"
+
+msgctxt "Gigabytes unit symbol"
+msgid "%1 G​B"
+msgstr "%1 G​B"
+
+msgctxt "Gigabytes unit symbol"
+msgid "GB"
+msgstr "GB"
+
+msgctxt "Gigahertz unit symbol"
+msgid "%1 G​Hz"
+msgstr "%1 G​Hz"
+
+msgctxt "Gigahertz unit symbol"
+msgid "GHz"
+msgstr "GHz"
+
+msgctxt "Gigavolts unit symbol"
+msgid "%1 G​V"
+msgstr "%1 G​V"
+
+msgctxt "Gigavolts unit symbol"
+msgid "GV"
+msgstr "GV"
+
+msgctxt "Gigawatt-hours unit symbol"
+msgid "%1 G​Wh"
+msgstr "%1 G​Wh"
+
+msgctxt "Gigawatts unit symbol"
+msgid "%1 G​W"
+msgstr "%1 G​W"
+
+msgctxt "Gigawatts unit symbol"
+msgid "GW"
+msgstr "GW"
+
+msgctxt "Hertz unit symbol"
+msgid "%1 Hz"
+msgstr "%1 Hz"
+
+msgctxt "Hertz unit symbol"
+msgid "Hz"
+msgstr "Hz"
+
+msgctxt "Kibibits per second unit symbol"
+msgid "Kibps"
+msgstr "Kibps"
+
+msgctxt "Kibibytes per second unit symbol"
+msgid "%1 Ki​B/s"
+msgstr "%1 Ki​B/s"
+
+msgctxt "Kibibytes per second unit symbol"
+msgid "KiB/s"
+msgstr "KiB/s"
+
+msgctxt "Kibibytes unit symbol"
+msgid "%1 Ki​B"
+msgstr "%1 Ki​B"
+
+msgctxt "Kibibytes unit symbol"
+msgid "KiB"
+msgstr "KiB"
+
+msgctxt "Kilo-watthours unit symbol"
+msgid "kWh"
+msgstr "kWh"
+
+msgctxt "Kiloamperes unit symbol"
+msgid "%1 k​A"
+msgstr "%1 k​A"
+
+msgctxt "Kiloamperes unit symbol"
+msgid "kA"
+msgstr "kA"
+
+msgctxt "Kilobits per second unit symbol"
+msgid "%1 Ki​bps"
+msgstr "%1 Ki​bps"
+
+msgctxt "Kilobits per second unit symbol"
+msgid "%1 k​bps"
+msgstr "%1 k​bps"
+
+msgctxt "Kilobits per second unit symbol"
+msgid "kbps"
+msgstr "kbps"
+
+msgctxt "Kilobytes per second unit symbol"
+msgid "%1 k​B/s"
+msgstr "%1 k​B/s"
+
+msgctxt "Kilobytes per second unit symbol"
+msgid "kB/s"
+msgstr "kB/s"
+
+msgctxt "Kilobytes unit symbol"
+msgid "%1 k​B"
+msgstr "%1 k​B"
+
+msgctxt "Kilobytes unit symbol"
+msgid "kB"
+msgstr "kB"
+
+msgctxt "Kilohertz unit symbol"
+msgid "%1 k​Hz"
+msgstr "%1 k​Hz"
+
+msgctxt "Kilohertz unit symbol"
+msgid "kHz"
+msgstr "kHz"
+
+msgctxt "Kilovolts unit symbol"
+msgid "%1 k​V"
+msgstr "%1 k​V"
+
+msgctxt "Kilovolts unit symbol"
+msgid "kV"
+msgstr "kV"
+
+msgctxt "Kilowatt-hours unit symbol"
+msgid "%1 k​Wh"
+msgstr "%1 k​Wh"
+
+msgctxt "Kilowatts unit symbol"
+msgid "%1 k​W"
+msgstr "%1 k​W"
+
+msgctxt "Kilowatts unit symbol"
+msgid "kW"
+msgstr "kW"
+
+msgctxt "Mebibits per second unit symbol"
+msgid "Mibps"
+msgstr "Mibps"
+
+msgctxt "Mebibytes per second unit symbol"
+msgid "%1 Mi​B/s"
+msgstr "%1 Mi​B/s"
+
+msgctxt "Mebibytes per second unit symbol"
+msgid "MiB/s"
+msgstr "MiB/s"
+
+msgctxt "Mebibytes unit symbol"
+msgid "%1 Mi​B"
+msgstr "%1 Mi​B"
+
+msgctxt "Mebibytes unit symbol"
+msgid "MiB"
+msgstr "MiB"
+
+msgctxt "Mega-watthours unit symbol"
+msgid "MWh"
+msgstr "MWh"
+
+msgctxt "Megaamperes unit symbol"
+msgid "%1 M​A"
+msgstr "%1 M​A"
+
+msgctxt "Megaamperes unit symbol"
+msgid "MA"
+msgstr "MA"
+
+msgctxt "Megabits per second unit symbol"
+msgid "%1 Mi​bps"
+msgstr "%1 Mi​bps"
+
+msgctxt "Megabits per second unit symbol"
+msgid "%1 M​bps"
+msgstr "%1 M​bps"
+
+msgctxt "Megabits per second unit symbol"
+msgid "Mbps"
+msgstr "Mbps"
+
+msgctxt "Megabytes per second unit symbol"
+msgid "%1 M​B/s"
+msgstr "%1 M​B/s"
+
+msgctxt "Megabytes per second unit symbol"
+msgid "MB/s"
+msgstr "MB/s"
+
+msgctxt "Megabytes unit symbol"
+msgid "%1 M​B"
+msgstr "%1 M​B"
+
+msgctxt "Megabytes unit symbol"
+msgid "MB"
+msgstr "MB"
+
+msgctxt "Megahertz unit symbol"
+msgid "%1 M​Hz"
+msgstr "%1 M​Hz"
+
+msgctxt "Megahertz unit symbol"
+msgid "MHz"
+msgstr "MHz"
+
+msgctxt "Megavolts unit symbol"
+msgid "%1 M​V"
+msgstr "%1 M​V"
+
+msgctxt "Megavolts unit symbol"
+msgid "MV"
+msgstr "MV"
+
+msgctxt "Megawatt-hours unit symbol"
+msgid "%1 M​Wh"
+msgstr "%1 M​Wh"
+
+msgctxt "Megawatts unit symbol"
+msgid "%1 M​W"
+msgstr "%1 M​W"
+
+msgctxt "Megawatts unit symbol"
+msgid "MW"
+msgstr "MW"
+
+msgctxt "Pebibits per second unit symbol"
+msgid "Pibps"
+msgstr "Pibps"
+
+msgctxt "Pebibytes per second unit symbol"
+msgid "%1 Pi​B/s"
+msgstr "%1 Pi​B/s"
+
+msgctxt "Pebibytes per second unit symbol"
+msgid "PiB/s"
+msgstr "PiB/s"
+
+msgctxt "Pebibytes unit symbol"
+msgid "%1 Pi​B"
+msgstr "%1 Pi​B"
+
+msgctxt "Pebibytes unit symbol"
+msgid "PiB"
+msgstr "PiB"
+
+msgctxt "Percent unit"
+msgid "%"
+msgstr "%"
+
+msgctxt "Percent unit"
+msgid "%1​%"
+msgstr "%1​%"
+
+msgctxt "Peta-watthours unit symbol"
+msgid "PWh"
+msgstr "PWh"
+
+msgctxt "Petaamperes unit symbol"
+msgid "%1 P​A"
+msgstr "%1 P​A"
+
+msgctxt "Petaamperes unit symbol"
+msgid "PA"
+msgstr "PA"
+
+msgctxt "Petabits per second unit symbol"
+msgid "%1 Pi​bps"
+msgstr "%1 Pi​bps"
+
+msgctxt "Petabits per second unit symbol"
+msgid "%1 P​bps"
+msgstr "%1 P​bps"
+
+msgctxt "Petabits per second unit symbol"
+msgid "Pbps"
+msgstr "Pbps"
+
+msgctxt "Petabytes per second unit symbol"
+msgid "%1 P​B/s"
+msgstr "%1 P​B/s"
+
+msgctxt "Petabytes per second unit symbol"
+msgid "PB/s"
+msgstr "PB/s"
+
+msgctxt "Petabytes unit symbol"
+msgid "%1 P​B"
+msgstr "%1 P​B"
+
+msgctxt "Petabytes unit symbol"
+msgid "PB"
+msgstr "PB"
+
+msgctxt "Petahertz unit symbol"
+msgid "%1 P​Hz"
+msgstr "%1 P​Hz"
+
+msgctxt "Petahertz unit symbol"
+msgid "PHz"
+msgstr "PHz"
+
+msgctxt "Petavolts unit symbol"
+msgid "%1 P​V"
+msgstr "%1 P​V"
+
+msgctxt "Petavolts unit symbol"
+msgid "PV"
+msgstr "PV"
+
+msgctxt "Petawatt-hours unit symbol"
+msgid "%1 P​Wh"
+msgstr "%1 P​Wh"
+
+msgctxt "Petawatts unit symbol"
+msgid "%1 P​W"
+msgstr "%1 P​W"
+
+msgctxt "Petawatts unit symbol"
+msgid "PW"
+msgstr "PW"
+
+msgctxt "Rate unit symbol"
+msgid "%1 s⁻¹"
+msgstr "%1 s⁻¹"
+
+msgctxt "Rate unit symbol"
+msgid "s⁻¹"
+msgstr "s⁻¹"
+
+msgctxt "Revolutions per minute unit symbol"
+msgid "%1 RPM"
+msgstr "%1 RPM"
+
+msgctxt "Revolutions per minute unit symbol"
+msgid "RPM"
+msgstr "RPM"
+
+msgctxt "Seconds unit symbol"
+msgid "%1​s"
+msgstr "%1​s"
+
+msgctxt "Seconds unit symbol"
+msgid "s"
+msgstr "s"
+
+msgctxt "Tebibits per second unit symbol"
+msgid "Tibps"
+msgstr "Tibps"
+
+msgctxt "Tebibytes per second unit symbol"
+msgid "%1 Ti​B/s"
+msgstr "%1 Ti​B/s"
+
+msgctxt "Tebibytes per second unit symbol"
+msgid "TiB/s"
+msgstr "TiB/s"
+
+msgctxt "Tebibytes unit symbol"
+msgid "%1 Ti​B"
+msgstr "%1 Ti​B"
+
+msgctxt "Tebibytes unit symbol"
+msgid "TiB"
+msgstr "TiB"
+
+msgctxt "Tera-watthours unit symbol"
+msgid "TWh"
+msgstr "TWh"
+
+msgctxt "Teraamperes unit symbol"
+msgid "%1 T​A"
+msgstr "%1 T​A"
+
+msgctxt "Teraamperes unit symbol"
+msgid "TA"
+msgstr "TA"
+
+msgctxt "Terabits per second unit symbol"
+msgid "%1 Ti​bps"
+msgstr "%1 Ti​bps"
+
+msgctxt "Terabits per second unit symbol"
+msgid "%1 T​bps"
+msgstr "%1 T​bps"
+
+msgctxt "Terabits per second unit symbol"
+msgid "Tbps"
+msgstr "Tbps"
+
+msgctxt "Terabytes per second unit symbol"
+msgid "%1 T​B/s"
+msgstr "%1 T​B/s"
+
+msgctxt "Terabytes per second unit symbol"
+msgid "TB/s"
+msgstr "TB/s"
+
+msgctxt "Terabytes unit symbol"
+msgid "%1 T​B"
+msgstr "%1 T​B"
+
+msgctxt "Terabytes unit symbol"
+msgid "TB"
+msgstr "TB"
+
+msgctxt "Terahertz unit symbol"
+msgid "%1 T​Hz"
+msgstr "%1 T​Hz"
+
+msgctxt "Terahertz unit symbol"
+msgid "THz"
+msgstr "THz"
+
+msgctxt "Teravolts unit symbol"
+msgid "%1 T​V"
+msgstr "%1 T​V"
+
+msgctxt "Teravolts unit symbol"
+msgid "TV"
+msgstr "TV"
+
+msgctxt "Terawatt-hours unit symbol"
+msgid "%1 T​Wh"
+msgstr "%1 T​Wh"
+
+msgctxt "Terawatts unit symbol"
+msgid "%1 T​W"
+msgstr "%1 T​W"
+
+msgctxt "Terawatts unit symbol"
+msgid "TW"
+msgstr "TW"
+
+msgctxt "Unitless"
+msgid "%1"
+msgstr "%1"
+
+msgctxt "Volts unit symbol"
+msgid "%1 V"
+msgstr "%1 V"
+
+msgctxt "Volts unit symbol"
+msgid "V"
+msgstr "V"
+
+msgctxt "Watt-hours unit symbol"
+msgid "%1 Wh"
+msgstr "%1 Wh"
+
+msgctxt "Watt-hours unit symbol"
+msgid "Wh"
+msgstr "Wh"
+
+msgctxt "Watts unit symbol"
+msgid "%1 W"
+msgstr "%1 W"
+
+msgctxt "Watts unit symbol"
+msgid "W"
+msgstr "W"

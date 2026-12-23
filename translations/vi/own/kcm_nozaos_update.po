@@ -1,0 +1,86 @@
+# kcm_nozaos_update: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. settings_pages/update/ui/main.qml
+msgid "Unknown"
+msgstr "Không rõ"
+
+#. settings_pages/update/ui/main.qml
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#. settings_pages/update/ui/main.qml
+msgid "The update could not be fetched: %1"
+msgstr "Không tải được bản cập nhật: %1"
+
+#. settings_pages/update/ui/main.qml
+msgid "NozaOS is up to date."
+msgstr "NozaOS đã là bản mới nhất."
+
+#. settings_pages/update/ui/main.qml
+msgid "A new version is ready. Restart to start using it."
+msgstr "Phiên bản mới đã sẵn sàng. Hãy khởi động lại để bắt đầu dùng."
+
+#. settings_pages/update/ui/main.qml
+msgid "Going back did not work: %1"
+msgstr "Không quay lại được bản trước: %1"
+
+#. settings_pages/update/ui/main.qml
+msgid "The previous version starts at the next restart."
+msgstr "Phiên bản trước sẽ chạy từ lần khởi động lại tới."
+
+#. settings_pages/update/ui/main.qml
+msgid "Restart to finish updating"
+msgstr "Khởi động lại để hoàn tất cập nhật"
+
+#. settings_pages/update/ui/main.qml
+msgid "Looking for updates…"
+msgstr "Đang tìm bản cập nhật…"
+
+#. settings_pages/update/ui/main.qml
+msgid "In use: %1, built %2"
+msgstr "Đang dùng: %1, bản dựng %2"
+
+#. settings_pages/update/ui/main.qml
+msgid "Ready to start: the version built %1"
+msgstr "Sẵn sàng chạy: bản dựng %1"
+
+#. settings_pages/update/ui/main.qml
+msgid "Restart now"
+msgstr "Khởi động lại ngay"
+
+#. settings_pages/update/ui/main.qml
+msgid "Check for updates"
+msgstr "Kiểm tra bản cập nhật"
+
+#. settings_pages/update/ui/main.qml
+msgid "NozaOS looks for updates by itself every day and downloads them in the background. An update never interrupts your work: it starts the next time the PC is restarted."
+msgstr "NozaOS tự tìm bản cập nhật mỗi ngày và tải về trong nền. Bản cập nhật không bao giờ làm gián đoạn công việc của bạn: nó chỉ bắt đầu chạy ở lần khởi động lại máy tính tiếp theo."
+
+#. settings_pages/update/ui/main.qml
+msgid "Go back to the previous version"
+msgstr "Quay lại phiên bản trước"
+
+#. settings_pages/update/ui/main.qml
+msgid "If something stopped working after an update, start %1 again. Your files and apps stay as they are."
+msgstr "Nếu có thứ gì ngừng hoạt động sau một bản cập nhật, hãy chạy lại %1. Tệp và ứng dụng của bạn vẫn được giữ nguyên."
+
+#. settings_pages/update/ui/main.qml
+msgid "Available after the restart: the version in use now is then kept as the previous one."
+msgstr "Dùng được sau khi khởi động lại: khi đó phiên bản đang dùng sẽ được giữ làm bản trước."
+
+#. settings_pages/update/ui/main.qml
+msgid "No previous version is kept on this PC yet. One is kept after the first update."
+msgstr "Máy tính này chưa giữ phiên bản trước nào. Sau bản cập nhật đầu tiên sẽ có một bản được giữ lại."
+
+#. settings_pages/update/ui/main.qml
+msgid "Go back"
+msgstr "Quay lại bản trước"

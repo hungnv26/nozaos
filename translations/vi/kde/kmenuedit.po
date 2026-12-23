@@ -1,0 +1,67 @@
+# kmenuedit: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Generic name:"
+msgstr "Tên chung:"
+
+msgid "&New"
+msgstr "Mới"
+
+msgid "&Sort All by Description"
+msgstr "Sắp xếp tất cả theo mô tả"
+
+msgid "&Sort All by Name"
+msgstr "Sắp xếp tất cả theo tên"
+
+msgid "&Sort Selection by Description"
+msgstr "Sắp xếp phần chọn theo mô tả"
+
+msgid "&Sort Selection by Name"
+msgstr "Sắp xếp phần chọn theo tên"
+
+msgctxt "@action:inmenu"
+msgid "&Open Containing Folder"
+msgstr "Mở thư mục chứa"
+
+msgctxt "@action:inmenu"
+msgid "Copy Location"
+msgstr "Chép địa điểm"
+
+msgctxt "@action:inmenu"
+msgid "Properties"
+msgstr "Thuộc tính"
+
+msgctxt "@label:textfield"
+msgid "Command-line arguments:"
+msgstr "Đối số dòng lệnh:"
+
+msgctxt "@label:textfield"
+msgid "Environment variables:"
+msgstr "Biến môi trường:"
+
+msgid "Entry and/or menu to select, e.g. \"org.kde.dolphin.desktop\", \"Utilties/org.kde.kwrite.desktop\", \"Education/Mathematics\""
+msgstr "Mục và/hoặc trình đơn cần chọn, ví dụ \"org.kde.dolphin.desktop\", \"Utilties/org.kde.kwrite.desktop\", \"Education/Mathematics\""
+
+msgid "File Act&ions"
+msgstr "Hành động với tệp"
+
+msgid "Hamburger Menu Toolbar"
+msgstr "Thanh công cụ trình đơn hamburger"
+
+msgid "Hide menu bar"
+msgstr "Ẩn thanh trình đơn"
+
+msgid "Run using dedicated &graphics card"
+msgstr "Chạy bằng cạc đồ hoạ rời"
+
+msgid "This will hide the menu bar completely. You can show it again by typing %1."
+msgstr "Việc này sẽ ẩn hoàn toàn thanh trình đơn. Bạn có thể hiện lại nó bằng cách gõ %1."

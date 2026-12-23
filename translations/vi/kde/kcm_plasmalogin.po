@@ -1,0 +1,113 @@
+# kcm_plasmalogin: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Áp dụng"
+
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Áp dụng thiết lập Plasma…"
+
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "Cấu hình diện mạo…"
+
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "Đặt lại về thiết lập mặc định"
+
+msgctxt "@info"
+msgid "<para><list><item>Language and locale settings</item><item>Keyboard layouts</item><item>Screen arrangement, scale, and orientation settings</item><item>NumLock preference</item><item>Font and font rendering settings</item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma theme</item></list></para>"
+msgstr "<para><list><item>Thiết lập ngôn ngữ và vùng</item><item>Bố cục bàn phím</item><item>Thiết lập sắp xếp, tỉ lệ và hướng màn hình</item><item>Lựa chọn NumLock</item><item>Thiết lập phông chữ và kết xuất phông chữ</item><item>Quy hoạch màu</item><item>Chủ đề và kích thước con trỏ</item><item>Chủ đề Plasma</item></list></para>"
+
+msgctxt "@info"
+msgid "Auto-login does not support unlocking your KDE Wallet automatically, so it will ask you to unlock it every time you log in.    <nl/><nl/>    To avoid this, you can change the wallet to have a blank password. Note that this is insecure and should only be done in a trusted environment."
+msgstr "Tự động đăng nhập không hỗ trợ tự động mở khoá ví KDE của bạn, nên nó sẽ yêu cầu bạn mở khoá ví mỗi lần đăng nhập.    <nl/><nl/>    Để tránh điều này, bạn có thể đổi ví sang dùng mật khẩu trống. Lưu ý rằng làm vậy không an toàn và chỉ nên thực hiện trong môi trường đáng tin cậy."
+
+msgctxt "@label"
+msgid "Default session:"
+msgstr "Phiên mặc định:"
+
+msgctxt "@label"
+msgid "Default user:"
+msgstr "Người dùng mặc định:"
+
+msgctxt "@label:listbox, the following combobox selects the session that is started automatically"
+msgid "with session:"
+msgstr "với phiên:"
+
+msgctxt "@label:listbox, the following combobox selects the user to log in automatically"
+msgid "as user:"
+msgstr "với tư cách người dùng:"
+
+msgctxt "@option:check"
+msgid "Automatically log in:"
+msgstr "Tự động đăng nhập:"
+
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "Đăng nhập lại ngay sau khi đăng xuất"
+
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "Phiên đăng nhập lần cuối"
+
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "Người dùng đăng nhập lần cuối"
+
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Diện mạo"
+
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "Tự động đăng nhập"
+
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "Mặc định"
+
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Áp dụng thiết lập Plasma"
+
+msgid "Clock"
+msgstr "Đồng hồ"
+
+msgid "Open KDE Wallet Settings"
+msgstr "Mở thiết lập ví KDE"
+
+msgid "Please note that theme and font files must be installed globally to be reflected on the Plasma login screen."
+msgstr "Xin lưu ý rằng các tệp chủ đề và phông chữ phải được cài đặt toàn cục thì mới được phản ánh trên màn hình đăng nhập Plasma."
+
+msgid "Show clock"
+msgstr "Hiện đồng hồ"
+
+msgid "This will make the Plasma login screen reflect your customizations to the following Plasma settings:"
+msgstr "Việc này sẽ làm cho màn hình đăng nhập Plasma phản ánh các tuỳ chỉnh của bạn đối với những thiết lập Plasma sau:"
+
+msgid "Unable to reset Plasma settings because the 'plasmalogin' user does not exist. Please check your Plasma Login install."
+msgstr "Không thể đặt lại thiết lập Plasma vì người dùng 'plasmalogin' không tồn tại. Hãy kiểm tra bản cài đặt Plasma Login của bạn."
+
+msgid "Unable to save settings because a temporary directory could not be created."
+msgstr "Không thể lưu thiết lập vì không tạo được thư mục tạm."
+
+msgid "Unable to save settings because the config could not be opened."
+msgstr "Không thể lưu thiết lập vì không mở được cấu hình."
+
+msgid "Unable to synchronise Plasma settings because the 'plasmalogin' user does not exist. Please check your Plasma Login install."
+msgstr "Không thể đồng bộ thiết lập Plasma vì người dùng 'plasmalogin' không tồn tại. Hãy kiểm tra bản cài đặt Plasma Login của bạn."
+
+msgid "Wallpaper type:"
+msgstr "Kiểu hình nền:"

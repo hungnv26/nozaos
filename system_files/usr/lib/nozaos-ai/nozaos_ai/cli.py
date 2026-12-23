@@ -13,8 +13,12 @@ import time
 
 from . import checkups as checkups_module
 from . import skills as skills_module
+from .i18n import _
 
-USAGE = """nozaos-ai [--direct] COMMAND
+# The names of commands and settings stay as they are in a translation:
+# they are what is typed. The words in capitals stand for something else
+# and can be translated.
+USAGE = _("""nozaos-ai [--direct] COMMAND
 
   status                 what is set up
   set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME
@@ -30,7 +34,7 @@ USAGE = """nozaos-ai [--direct] COMMAND
   undo                   put back the last change it made
   skills                 list the guides the assistant can read
   serve                  run the service (started by the desktop itself)
-"""
+""")
 
 
 class Remote:
@@ -83,7 +87,8 @@ def follow(core, started):
             question = state["confirm"]
             print(f"\n{question['title']}\n{question['detail']}".rstrip())
             try:
-                choice = input("Allow? [y/N] ").strip().lower()
+                # The answer is typed as y in every language.
+                choice = input(_("Allow? [y/N] ")).strip().lower()
             except EOFError:
                 choice = ""
             core.answer(question["id"], "yes" if choice in ("y", "yes") else "no")
@@ -118,7 +123,7 @@ def main(argv=None):
     if command == "checkup":
         # Needs no model and no service.
         if not rest or rest[0] not in checkups_module.CHECKUPS:
-            print("Check-ups: " + ", ".join(checkups_module.CHECKUPS), file=sys.stderr)
+            print(_("Check-ups: {names}").format(names=", ".join(checkups_module.CHECKUPS)), file=sys.stderr)
             return 2
         print(checkups_module.as_text(checkups_module.run_checkup(rest[0])))
         return 0
@@ -130,28 +135,35 @@ def main(argv=None):
         try:
             core = Remote()
         except Exception:
-            print("The AI service could not be reached. Try: nozaos-ai --direct " + command, file=sys.stderr)
+            print(_("The AI service could not be reached. Try: nozaos-ai --direct {command}").format(command=command), file=sys.stderr)
             return 1
 
     if command == "status":
         settings = core.get_settings()
+
+        def yes_or_no(value):
+            return _("yes") if value else _("no")
+
         if settings["kind"] == "off":
-            print("The assistant is off. Nothing is sent anywhere.")
+            print(_("The assistant is off. Nothing is sent anywhere."))
         else:
-            where = "an online service" if settings["kind"] == "online" else "another computer on the network"
-            print(f"Answers come from {where}: {settings['url'] or '(no address yet)'}")
-            print(f"Model: {settings['model'] or '(none chosen)'}")
-            print(f"Key saved: {'yes' if settings['has_key'] else 'no'}")
-            print(f"Ready: {'yes' if settings['configured'] else 'no'}")
-        print(f"Check-up findings may be sent: {'yes' if settings['share_checkups'] else 'no'}")
-        print(f"Actions allowed: {'yes' if settings['allow_actions'] else 'no'}")
+            address = settings["url"] or _("(no address yet)")
+            if settings["kind"] == "online":
+                print(_("Answers come from an online service: {address}").format(address=address))
+            else:
+                print(_("Answers come from another computer on the network: {address}").format(address=address))
+            print(_("Model: {model}").format(model=settings["model"] or _("(none chosen)")))
+            print(_("Key saved: {answer}").format(answer=yes_or_no(settings["has_key"])))
+            print(_("Ready: {answer}").format(answer=yes_or_no(settings["configured"])))
+        print(_("Check-up findings may be sent: {answer}").format(answer=yes_or_no(settings["share_checkups"])))
+        print(_("Actions allowed: {answer}").format(answer=yes_or_no(settings["allow_actions"])))
         return 0
     if command == "set":
         changes = {}
         for item in rest:
             name, equals, value = item.partition("=")
             if not equals:
-                print(f"Write {item} as NAME=VALUE.", file=sys.stderr)
+                print(_("Write {item} as NAME=VALUE.").format(item=item), file=sys.stderr)
                 return 2
             changes[name] = boolean(value) if name in ("share_checkups", "allow_actions") else value
         result = core.set_settings(changes)
@@ -160,7 +172,7 @@ def main(argv=None):
     if command == "set-key":
         # Read here rather than taken as an argument, so that the key never
         # shows up in the list of running programs or in the shell's history.
-        key = getpass.getpass("Key (empty removes it): ") if sys.stdin.isatty() else sys.stdin.readline().strip()
+        key = getpass.getpass(_("Key (empty removes it): ")) if sys.stdin.isatty() else sys.stdin.readline().strip()
         result = core.set_key(key)
         print(result["message"])
         return 0 if result["ok"] else 1
@@ -174,12 +186,12 @@ def main(argv=None):
         return 0 if result["ok"] else 1
     if command == "ask":
         if not rest:
-            print('Write the question in quotes: nozaos-ai ask "..."', file=sys.stderr)
+            print(_("Write the question in quotes: nozaos-ai ask \"...\""), file=sys.stderr)
             return 2
         return follow(core, core.ask(core.new_conversation(), " ".join(rest)))
     if command == "explain":
         if not rest:
-            print("Which check-up?", file=sys.stderr)
+            print(_("Which check-up?"), file=sys.stderr)
             return 2
         return follow(core, core.explain_checkup(core.new_conversation(), rest[0]))
     if command == "activity":

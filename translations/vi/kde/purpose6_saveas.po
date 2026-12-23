@@ -1,0 +1,20 @@
+# purpose6_saveas: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "No URLs to save"
+msgstr "Không có URL nào để lưu"
+
+msgid "Save directory:"
+msgstr "Thư mục lưu:"
+
+msgid "Select a directory where to save your pictures and videos"
+msgstr "Chọn thư mục để lưu ảnh và phim của bạn"

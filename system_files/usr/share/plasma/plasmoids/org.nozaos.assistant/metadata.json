@@ -8,10 +8,12 @@
         ],
         "Category": "Utilities",
         "Description": "Ask a question, or check how this PC is doing",
+        "Description[vi]": "Đặt câu hỏi, hoặc kiểm tra tình trạng của máy tính này",
         "Icon": "dialog-messages",
         "Id": "org.nozaos.assistant",
         "License": "Apache-2.0",
         "Name": "NozaOS Assistant",
+        "Name[vi]": "Trợ lý NozaOS",
         "Version": "1.0",
         "Website": "https://github.com/hungnv26/nozaos"
     },

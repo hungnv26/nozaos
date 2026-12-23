@@ -1,0 +1,371 @@
+# solid6_qt: text of this KDE library, which has no vi translation of its own.
+# msgctxt is the Qt context (the class or QML file the text belongs to). Built into a
+# .qm file by build_files/translations.py; texts not listed here stay in English.
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "QObject"
+msgid "%1 External Drive (%2)"
+msgstr "Ổ đĩa ngoài %1 (%2)"
+
+msgctxt "QObject"
+msgid "%1 Internal Drive (%2)"
+msgstr "Ổ đĩa trong %1 (%2)"
+
+msgctxt "QObject"
+msgid "External Drive (%1)"
+msgstr "Ổ đĩa ngoài (%1)"
+
+msgctxt "QObject"
+msgid "Internal Drive (%1)"
+msgstr "Ổ đĩa trong (%1)"
+
+msgctxt "Solid::Backends::Fstab::FstabManager"
+msgid "Filesystem Volumes"
+msgstr "Phân vùng hệ thống tệp"
+
+msgctxt "Solid::Backends::Fstab::FstabManager"
+msgid "Mountable filesystems declared in your system"
+msgstr "Các hệ thống tệp gắn được, đã khai báo trong hệ thống của bạn"
+
+msgctxt "Solid::Backends::IMobile::Manager"
+msgid "iOS devices"
+msgstr "Thiết bị iOS"
+
+msgctxt "Solid::Backends::KdeConnect::Manager"
+msgid "Battery and storage from connected devices"
+msgstr "Pin và bộ nhớ của các thiết bị đã kết nối"
+
+msgctxt "Solid::Backends::UDev::UDevDevice"
+msgid "Camera"
+msgstr "Máy ảnh"
+
+msgctxt "Solid::Backends::UDev::UDevDevice"
+msgid "Computer"
+msgstr "Máy tính"
+
+msgctxt "Solid::Backends::UDev::UDevDevice"
+msgid "Portable Media Player"
+msgstr "Máy phát đa phương tiện di động"
+
+msgctxt "Solid::Backends::UDev::UDevDevice"
+msgid "Processor"
+msgstr "Bộ xử lý"
+
+msgctxt "Solid::Backends::UDev::UDevManager"
+msgid "Devices"
+msgstr "Thiết bị"
+
+msgctxt "Solid::Backends::UDev::UDevManager"
+msgid "Devices declared in your system"
+msgstr "Các thiết bị đã khai báo trong hệ thống của bạn"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "%1 Encrypted Drive"
+msgstr "Ổ đĩa mã hoá %1"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "%1 Media"
+msgstr "Phương tiện %1"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "%1 Removable Media"
+msgstr "Phương tiện di động %1"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "%1%2 Drive"
+msgstr "Ổ %1%2"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "An invalid or malformed option has been given"
+msgstr "Tuỳ chọn được đưa ra không hợp lệ hoặc sai dạng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "An unspecified error has occurred"
+msgstr "Đã xảy ra một lỗi không xác định"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Audio CD"
+msgstr "Đĩa CD âm thanh"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank BD-R"
+msgstr "Đĩa BD-R trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank BD-RE"
+msgstr "Đĩa BD-RE trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank CD-R"
+msgstr "Đĩa CD-R trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank CD-RW"
+msgstr "Đĩa CD-RW trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank DVD+R"
+msgstr "Đĩa DVD+R trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank DVD+R Dual-Layer"
+msgstr "Đĩa DVD+R hai lớp trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank DVD+RW"
+msgstr "Đĩa DVD+RW trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank DVD+RW Dual-Layer"
+msgstr "Đĩa DVD+RW hai lớp trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank DVD-R"
+msgstr "Đĩa DVD-R trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank DVD-RAM"
+msgstr "Đĩa DVD-RAM trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank DVD-RW"
+msgstr "Đĩa DVD-RW trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank HD DVD-R"
+msgstr "Đĩa HD DVD-R trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Blank HD DVD-RW"
+msgstr "Đĩa HD DVD-RW trắng"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Cannot request authentication for this action. The PolicyKit authentication system appears to be not available."
+msgstr "Không thể yêu cầu xác thực cho hành động này. Có vẻ hệ thống xác thực PolicyKit không khả dụng."
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "DVD+R Dual-Layer"
+msgstr "DVD+R hai lớp"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "DVD+RW Dual-Layer"
+msgstr "DVD+RW hai lớp"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Drive"
+msgstr "Ổ đĩa"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Encrypted Drive"
+msgstr "Ổ đĩa mã hoá"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "External %1%2 Drive"
+msgstr "Ổ %1%2 ngoài"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "External Floppy Drive"
+msgstr "Ổ đĩa mềm ngoài"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Floppy Disk"
+msgstr "Đĩa mềm"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Floppy Drive"
+msgstr "Ổ đĩa mềm"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Loop Device"
+msgstr "Thiết bị vòng lặp"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Removable Media"
+msgstr "Phương tiện di động"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Storage Media"
+msgstr "Phương tiện lưu trữ"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "Swap Space"
+msgstr "Bộ nhớ hoán đổi"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The authentication prompt was canceled"
+msgstr "Hộp thoại xác thực đã bị huỷ"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The device is already mounted"
+msgstr "Thiết bị đã được gắn rồi"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The device is already unmounting"
+msgstr "Thiết bị đang được gỡ gắn"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The device is currently busy"
+msgstr "Thiết bị hiện đang bận"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The device is mounted by another user"
+msgstr "Thiết bị đang được người dùng khác gắn"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The device is not mounted"
+msgstr "Thiết bị chưa được gắn"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The kernel driver for this filesystem type is not available"
+msgstr "Không có trình điều khiển nhân cho kiểu hệ thống tệp này"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The operation has already been canceled"
+msgstr "Thao tác đã bị huỷ rồi"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The operation timed out"
+msgstr "Thao tác đã quá thời gian chờ"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The operation would wake up a disk that is in a deep-sleep state"
+msgstr "Thao tác này sẽ đánh thức một đĩa đang ở trạng thái ngủ sâu"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The requested operation has been canceled"
+msgstr "Thao tác được yêu cầu đã bị huỷ"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "The requested operation has failed"
+msgstr "Thao tác được yêu cầu đã thất bại"
+
+msgctxt "Solid::Backends::UDisks2::Device"
+msgid "You are not authorized to perform this operation"
+msgstr "Bạn không được phép thực hiện thao tác này"
+
+msgctxt "Solid::Backends::UDisks2::Manager"
+msgid "Storage"
+msgstr "Lưu trữ"
+
+msgctxt "Solid::Backends::UDisks2::Manager"
+msgid "Storage devices"
+msgstr "Thiết bị lưu trữ"
+
+msgctxt "Solid::Backends::UPower::UPowerDevice"
+msgid "%1 Battery"
+msgstr "Pin %1"
+
+msgctxt "Solid::Backends::UPower::UPowerDevice"
+msgid "Lead Acid"
+msgstr "Axit chì"
+
+msgctxt "Solid::Backends::UPower::UPowerDevice"
+msgid "Lithium Ion"
+msgstr "Lithium ion"
+
+msgctxt "Solid::Backends::UPower::UPowerDevice"
+msgid "Lithium Iron Phosphate"
+msgstr "Lithium sắt phốt phát"
+
+msgctxt "Solid::Backends::UPower::UPowerDevice"
+msgid "Lithium Polymer"
+msgstr "Lithium polymer"
+
+msgctxt "Solid::Backends::UPower::UPowerDevice"
+msgid "Nickel Cadmium"
+msgstr "Niken cadimi"
+
+msgctxt "Solid::Backends::UPower::UPowerDevice"
+msgid "Nickel Metal Hydride"
+msgstr "Niken hiđrua kim loại"
+
+msgctxt "Solid::Backends::UPower::UPowerManager"
+msgid "Batteries and other sources of power"
+msgstr "Pin và các nguồn điện khác"
+
+msgctxt "Solid::Backends::UPower::UPowerManager"
+msgid "Power Management"
+msgstr "Quản lý năng lượng"
+
+msgctxt "Solid::Backends::Win::WinDevice"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Battery"
+msgstr "Pin"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Block"
+msgstr "Khối"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Camera"
+msgstr "Máy ảnh"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Generic Interface"
+msgstr "Giao diện chung"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Network Share"
+msgstr "Thư mục chia sẻ mạng"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Optical Disc"
+msgstr "Đĩa quang"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Optical Drive"
+msgstr "Ổ đĩa quang"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Portable Media Player"
+msgstr "Máy phát đa phương tiện di động"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Processor"
+msgstr "Bộ xử lý"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Storage Access"
+msgstr "Truy cập lưu trữ"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Storage Drive"
+msgstr "Ổ lưu trữ"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Storage Volume"
+msgstr "Phân vùng lưu trữ"
+
+msgctxt "Solid::DeviceInterface"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgctxt "SolidHardware"
+msgid "Error: %1"
+msgstr "Lỗi: %1"
+
+msgctxt "SolidHardware"
+msgid "has error"
+msgstr "có lỗi"
+
+msgctxt "SolidHardware"
+msgid "no"
+msgstr "không"
+
+msgctxt "SolidHardware"
+msgid "no error"
+msgstr "không có lỗi"
+
+msgctxt "SolidHardware"
+msgid "yes"
+msgstr "có"

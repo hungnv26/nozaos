@@ -9,6 +9,7 @@ ARG BASE_IMAGE=ghcr.io/ublue-os/kinoite-main
 FROM scratch AS ctx
 COPY build_files /
 COPY system_files /system_files
+COPY translations /translations
 
 # The pages NozaOS adds to the Settings app (settings_pages/) are compiled
 # here, in a copy of the base image so that they match its libraries. Only the

@@ -1,0 +1,35 @@
+# kcm_splashscreen: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "&Get New…"
+msgstr "Lấy mới…"
+
+msgctxt "@info:status"
+msgid "Failed to show the splash screen preview."
+msgstr "Hiện bản xem thử màn hình khởi động thất bại."
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete system-installed splash screens"
+msgstr "Không thể xoá các màn hình khởi động do hệ thống cài đặt"
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete the active splash screen"
+msgstr "Không thể xoá màn hình khởi động đang dùng"
+
+msgctxt "@info:tooltip"
+msgid "Preview splash screen"
+msgstr "Xem thử màn hình khởi động"
+
+msgctxt "@info:tooltip"
+msgid "Remove splash screen"
+msgstr "Xoá màn hình khởi động"

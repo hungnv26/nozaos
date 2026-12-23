@@ -1,0 +1,98 @@
+# breeze_style_config: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Keyboard accelerators visibility:"
+msgstr "Hiển thị phím tăng tốc bàn phím:"
+
+msgid "&Top arrow button type:"
+msgstr "Kiểu nút mũi tên trên:"
+
+msgid "Always hide"
+msgstr "Luôn ẩn"
+
+msgid "Always show"
+msgstr "Luôn hiện"
+
+msgid "Bottom arrow button t&ype:"
+msgstr "Kiểu nút mũi tên dưới:"
+
+msgid "Breeze Settings"
+msgstr "Thiết lập Breeze"
+
+msgid "Center tabbar tabs"
+msgstr "Canh giữa các thẻ trong thanh thẻ"
+
+msgid "Drag windows from all empty areas"
+msgstr "Kéo cửa sổ từ mọi vùng trống"
+
+msgid "Drag windows from titlebar only"
+msgstr "Chỉ kéo cửa sổ từ thanh tiêu đề"
+
+msgid "Drag windows from titlebar, menubar and toolbars"
+msgstr "Kéo cửa sổ từ thanh tiêu đề, thanh trình đơn và thanh công cụ"
+
+msgid "Draw a thin line to indicate focus in menus and menubars"
+msgstr "Vẽ một đường mảnh để chỉ tiêu điểm trong trình đơn và thanh trình đơn"
+
+msgid "Draw focus indicator in lists"
+msgstr "Vẽ dấu chỉ tiêu điểm trong danh sách"
+
+msgid "Draw frame around dockable panels"
+msgstr "Vẽ khung quanh các bảng neo được"
+
+msgid "Draw frame around side panels"
+msgstr "Vẽ khung quanh các bảng bên"
+
+msgid "Draw slider tick marks"
+msgstr "Vẽ vạch chia trên thanh trượt"
+
+msgid "Draw toolbar item separators"
+msgstr "Vẽ dấu phân cách giữa các mục thanh công cụ"
+
+msgid "Enable extended resize handles"
+msgstr "Bật tay nắm đổi cỡ mở rộng"
+
+msgid "Frames"
+msgstr "Khung"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "Menu:"
+msgstr "Trình đơn:"
+
+msgid "No buttons"
+msgstr "Không có nút"
+
+msgid "One button"
+msgstr "Một nút"
+
+msgid "Opaque"
+msgstr "Đục"
+
+msgid "Scrollbars"
+msgstr "Thanh cuộn"
+
+msgid "Show when Alt key is pressed"
+msgstr "Hiện khi nhấn phím Alt"
+
+msgid "Transparency"
+msgstr "Độ trong suốt"
+
+msgid "Transparent"
+msgstr "Trong suốt"
+
+msgid "Two buttons"
+msgstr "Hai nút"
+
+msgid "W&indows' drag mode:"
+msgstr "Chế độ kéo cửa sổ:"

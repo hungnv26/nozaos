@@ -1,0 +1,87 @@
+# kcm_energyinfo: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 is a percentage value"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info:label The battery doesn't have a certain capability, such as `Rechargeable:`"
+msgid "No"
+msgstr "Không"
+
+msgctxt "@info:label The battery has a certain capability, such as `Rechargeable:`"
+msgid "Yes"
+msgstr "Có"
+
+msgctxt "@info:status"
+msgid "No history information for this time span"
+msgstr "Không có thông tin lịch sử cho khoảng thời gian này"
+
+msgctxt "A format string with %1 as the percentage symbol '%'"
+msgid "%.0f %1"
+msgstr "%.0f %1"
+
+msgctxt "A format string with %1 as the short symbol for Watt"
+msgid "%.0f %1"
+msgstr "%.0f %1"
+
+msgid "Bluetooth Battery"
+msgstr "Pin thiết bị Bluetooth"
+
+msgid "Camera Battery"
+msgstr "Pin máy ảnh"
+
+msgid "Charge Cycles"
+msgstr "Số chu kì sạc"
+
+msgctxt "Degree Celsius"
+msgid "%1 °C"
+msgstr "%1 °C"
+
+msgid "Gaming Input Battery"
+msgstr "Pin thiết bị chơi game"
+
+msgid "Headphone Battery"
+msgstr "Pin tai nghe"
+
+msgid "Headset Battery"
+msgstr "Pin tai nghe có micrô"
+
+msgid "Internal Battery"
+msgstr "Pin trong máy"
+
+msgid "Keyboard Battery"
+msgstr "Pin bàn phím"
+
+msgid "Keyboard/Mouse Battery"
+msgstr "Pin bàn phím/chuột"
+
+msgid "Monitor Battery"
+msgstr "Pin màn hình"
+
+msgid "Mouse Battery"
+msgstr "Pin chuột"
+
+msgid "PDA Battery"
+msgstr "Pin PDA"
+
+msgid "Phone Battery"
+msgstr "Pin điện thoại"
+
+msgid "Tablet Battery"
+msgstr "Pin máy tính bảng"
+
+msgid "Touchpad Battery"
+msgstr "Pin bàn cảm ứng"
+
+msgid "UPS Battery"
+msgstr "Pin UPS"

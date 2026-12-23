@@ -1,0 +1,19 @@
+# kcm_feedback: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info"
+msgid "Read more about our privacy policy"
+msgstr "Đọc thêm về chính sách quyền riêng tư của chúng tôi"
+
+msgctxt "@info"
+msgid "You can help KDE improve Plasma by contributing information on how you use it, so we can focus on things that matter to you.<nl/><nl/>Contributing this information is optional and entirely anonymous. We never collect your personal data, files you use, websites you visit, or information that could identify you.<nl/>"
+msgstr "Bạn có thể giúp KDE cải thiện Plasma bằng cách đóng góp thông tin về cách bạn dùng nó, để chúng tôi có thể tập trung vào những điều quan trọng với bạn.<nl/><nl/>Việc đóng góp thông tin này là tuỳ ý và hoàn toàn ẩn danh. Chúng tôi không bao giờ thu thập dữ liệu cá nhân của bạn, các tệp bạn dùng, các trang web bạn ghé thăm, hay thông tin có thể nhận dạng bạn.<nl/>"

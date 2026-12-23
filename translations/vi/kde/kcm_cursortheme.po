@@ -1,0 +1,74 @@
+# kcm_cursortheme: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Get New…"
+msgstr "Lấy mới…"
+
+msgctxt "@info"
+msgid "Unable to open the icon theme archive."
+msgstr "Không thể mở kho trữ chủ đề của biểu tượng."
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete system-installed pointer themes"
+msgstr "Không thể xoá các chủ đề con trỏ do hệ thống cài đặt"
+
+msgctxt "@info:tooltip"
+msgid "Cannot delete the active pointer theme"
+msgstr "Không thể xoá chủ đề con trỏ đang dùng"
+
+msgctxt "@info:tooltip"
+msgid "Remove pointer theme"
+msgstr "Xoá chủ đề con trỏ"
+
+msgctxt "@label"
+msgid "Pointer feedback:"
+msgstr "Phản hồi của con trỏ:"
+
+msgctxt "@option:radio No pointer feedback when launching apps"
+msgid "None"
+msgstr "Không"
+
+msgid "Could not find theme “%1”. The theme should be one of the following options: %2"
+msgstr "Không tìm được chủ đề “%1”. Chủ đề nên là một trong các lựa chọn sau: %2"
+
+msgid "Current pointer size"
+msgstr "Kích thước con trỏ hiện tại"
+
+msgid "Don’t delete this pointer theme"
+msgstr "Đừng xoá chủ đề con trỏ này"
+
+msgid "Name of the current pointer theme"
+msgstr "Tên chủ đề con trỏ hiện tại"
+
+msgid "Pointer Theme Files (*.tar.gz *.tar.bz2)"
+msgstr "Tệp chủ đề con trỏ (*.tar.gz *.tar.bz2)"
+
+msgid "Size: %1"
+msgstr "Kích thước: %1"
+
+msgid "Successfully applied the mouse pointer theme %1 to your current Plasma session"
+msgstr "Áp dụng chủ đề con trỏ chuột %1 cho phiên Plasma hiện tại thành công"
+
+msgid "The name of the pointer theme you wish to set for your current Plasma session (passing a full path will only use the last part of the path)"
+msgstr "Tên của chủ đề con trỏ mà bạn muốn đặt cho phiên Plasma hiện tại (truyền vào một đường dẫn đầy đủ thì chỉ phần cuối của đường dẫn được dùng)"
+
+msgid "The requested theme “%1” is already set as the theme for the current Plasma session."
+msgstr "Chủ đề được yêu cầu “%1” đã được đặt làm chủ đề cho phiên Plasma hiện tại rồi."
+
+msgid "This tool allows you to set the mouse pointer theme for the current Plasma session, without accidentally setting it to one that is either not available, or which is already set."
+msgstr "Công cụ này cho phép bạn đặt chủ đề con trỏ chuột cho phiên Plasma hiện tại, mà không vô tình đặt thành một chủ đề không có sẵn hoặc đã được đặt rồi."
+
+msgid "You have the following mouse pointer themes on your system:"
+msgstr "Bạn có các chủ đề con trỏ chuột sau trong hệ thống:"
+
+msgid "You have to restart the Plasma session for your newly applied mouse pointer theme to display correctly."
+msgstr "Bạn phải khởi động lại phiên Plasma để chủ đề con trỏ chuột vừa áp dụng được hiển thị đúng."

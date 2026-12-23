@@ -1,0 +1,2974 @@
+# plasmanetworkmanagement-libs: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " bytes"
+msgstr " byte"
+
+msgid " ms"
+msgstr " ms"
+
+msgid "%1 (%2 MHz)"
+msgstr "%1 (%2 MHz)"
+
+msgid ""
+"%1 (%2%)\n"
+"Frequency: %3 Mhz\n"
+"Channel: %4"
+msgstr ""
+"%1 (%2%)\n"
+"Tần số: %3 Mhz\n"
+"Kênh: %4"
+
+msgid ""
+"%1 (%2%)\n"
+"Security: %3\n"
+"Frequency: %4 Mhz"
+msgstr ""
+"%1 (%2%)\n"
+"Bảo mật: %3\n"
+"Tần số: %4 Mhz"
+
+msgid ""
+"%1 (%2%)\n"
+"Security: Insecure\n"
+"Frequency: %3 Mhz"
+msgstr ""
+"%1 (%2%)\n"
+"Bảo mật: Không bảo mật\n"
+"Tần số: %3 Mhz"
+
+msgid "(empty)"
+msgstr "(trống)"
+
+msgid "*.der *.pem *.crt *.cer"
+msgstr "*.der *.pem *.crt *.cer"
+
+msgid "*.der *.pem *.p12 *.key"
+msgstr "*.der *.pem *.p12 *.key"
+
+msgid "/s"
+msgstr "/s"
+
+msgid "1 (default)"
+msgstr "1 (mặc định)"
+
+msgid "1 Gb/s"
+msgstr "1 Gb/s"
+
+msgid "10 Gb/s"
+msgstr "10 Gb/s"
+
+msgid "10 Mb/s"
+msgstr "10 Mb/s"
+
+msgid "100 Gb/s"
+msgstr "100 Gb/s"
+
+msgid "100 Mb/s"
+msgstr "100 Mb/s"
+
+msgid "128 bit"
+msgstr "128 bit"
+
+msgid "2"
+msgstr "2"
+
+msgid "2.5 Gb/s"
+msgstr "2.5 Gb/s"
+
+msgid "2G"
+msgstr "2G"
+
+msgid "3"
+msgstr "3"
+
+msgid "3G"
+msgstr "3G"
+
+msgid "4"
+msgstr "4"
+
+msgid "40 Gb/s"
+msgstr "40 Gb/s"
+
+msgid "40 bit"
+msgstr "40 bit"
+
+msgid "4G"
+msgstr "4G"
+
+msgid "5 Gb/s"
+msgstr "5 Gb/s"
+
+msgid "5G"
+msgstr "5G"
+
+msgid "5GNR"
+msgstr "5GNR"
+
+msgid "802.1x Security"
+msgstr "Bảo mật 802.1x"
+
+msgid "<qt>This entry must be one of:<ul><li>DNS: &lt;name or ip address&gt;</li><li>EMAIL: &lt;email&gt;</li><li>URI: &lt;uri, e.g. https://www.kde.org&gt;</li></ul></qt>"
+msgstr "<qt>Mục này phải là một trong các dạng sau:<ul><li>DNS: &lt;tên hoặc địa chỉ IP&gt;</li><li>EMAIL: &lt;email&gt;</li><li>URI: &lt;uri, ví dụ https://www.kde.org&gt;</li></ul></qt>"
+
+msgid "<qt>You can find more information about these values here:<br/><a href='https://developer.gnome.org/NetworkManager/stable/ch01.html'>https://developer.gnome.org/NetworkManager/stable/ch01.htmlnm-settings-nmcli.html</a></qt>"
+msgstr "<qt>Bạn có thể tìm thêm thông tin về các giá trị này tại đây:<br/><a href='https://developer.gnome.org/NetworkManager/stable/ch01.html'>https://developer.gnome.org/NetworkManager/stable/ch01.htmlnm-settings-nmcli.html</a></qt>"
+
+msgctxt "@action:button"
+msgid "Advanced…"
+msgstr "Nâng cao…"
+
+msgctxt "@action:button"
+msgid "Routes…"
+msgstr "Tuyến đường…"
+
+msgctxt "@action:button Cancel connecting to network"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action:button Connect to network"
+msgid "Connect"
+msgstr "Kết nối"
+
+msgctxt "@action:button Insert a row"
+msgid "Add"
+msgstr "Thêm"
+
+msgctxt "@action:button Remove a selected row"
+msgid "Remove"
+msgstr "Xoá"
+
+msgctxt "@action:inmenu automatic wireless channel selection"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "@info"
+msgid "DNS Servers:"
+msgstr "Máy chủ DNS:"
+
+msgctxt "@info"
+msgid "Search Domains:"
+msgstr "Miền tìm kiếm:"
+
+msgctxt "@info:placeholder"
+msgid "10.0.0.0"
+msgstr "10.0.0.0"
+
+msgctxt "@info:placeholder"
+msgid "2001:db8::"
+msgstr "2001:db8::"
+
+msgctxt "@info:placeholder"
+msgid "2001:db8::1"
+msgstr "2001:db8::1"
+
+msgctxt "@info:placeholder"
+msgid "255.255.255.0"
+msgstr "255.255.255.0"
+
+msgctxt "@info:placeholder IPv6 prefix length"
+msgid "64"
+msgstr "64"
+
+msgctxt "@info:placeholder optional field"
+msgid "Optional"
+msgstr "Không bắt buộc"
+
+msgctxt "@info:status"
+msgid "NetworkManager service is not running"
+msgstr "Dịch vụ NetworkManager không chạy"
+
+msgctxt "@info:tooltip real user name is not available"
+msgid "Not Available"
+msgstr "Không có"
+
+msgctxt "@item BSSID (MAC address) followed by signal strength"
+msgid "%1 (%2%)"
+msgstr "%1 (%2%)"
+
+msgctxt "@item DAD timeout left to NetworkManager"
+msgid "Default"
+msgstr "Mặc định"
+
+msgctxt "@item MTU is automatically determined"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "@item automatic wireless channel selection"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "@item duplicate address detection turned off"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "@item metered mode"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "@item real name not available"
+msgid "N/A"
+msgstr "Không có"
+
+msgctxt "@item wireless band"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "@item:filefilter"
+msgid "PAC files (*.pac)"
+msgstr "Tệp PAC (*.pac)"
+
+msgctxt "@item:inlist authentication mode"
+msgid "Anonymous"
+msgstr "Ẩn danh"
+
+msgctxt "@item:inlist authentication mode"
+msgid "Authenticated"
+msgstr "Có xác thực"
+
+msgctxt "@item:inlist authentication mode"
+msgid "Both"
+msgstr "Cả hai"
+
+msgctxt "@item:inlistbox IPv4 method"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "@item:inlistbox IPv4 method"
+msgid "Automatic (Only addresses)"
+msgstr "Tự động (chỉ địa chỉ)"
+
+msgctxt "@item:inlistbox IPv4 method"
+msgid "Link-Local"
+msgstr "Liên kết cục bộ"
+
+msgctxt "@item:inlistbox IPv4 method"
+msgid "Shared to other computers"
+msgstr "Chia sẻ cho các máy tính khác"
+
+msgctxt "@item:inlistbox IPv6 method"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "@item:inlistbox IPv6 method"
+msgid "Automatic (Only DHCP)"
+msgstr "Tự động (chỉ DHCP)"
+
+msgctxt "@item:inlistbox IPv6 method"
+msgid "Automatic (Only addresses)"
+msgstr "Tự động (chỉ địa chỉ)"
+
+msgctxt "@item:inlistbox IPv6 method"
+msgid "Link-Local"
+msgstr "Liên kết cục bộ"
+
+msgctxt "@item:inlistbox IPv6 privacy extensions"
+msgid "Enabled (prefer public address)"
+msgstr "Bật (ưu tiên địa chỉ công khai)"
+
+msgctxt "@item:inlistbox IPv6 privacy extensions"
+msgid "Enabled (prefer temporary addresses)"
+msgstr "Bật (ưu tiên địa chỉ tạm thời)"
+
+msgctxt "@item:inlistbox IPv6 privacy extensions left to NetworkManager"
+msgid "Default"
+msgstr "Mặc định"
+
+msgctxt "@item:inlistbox duplex mode"
+msgid "Full"
+msgstr "Toàn phần"
+
+msgctxt "@item:inlistbox duplex mode"
+msgid "Half"
+msgstr "Bán phần"
+
+msgctxt "@item:inlistbox like in this setting is Disabled"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "@item:inlistbox like in this setting is Ignored"
+msgid "Ignored"
+msgstr "Bỏ qua"
+
+msgctxt "@item:inlistbox like in use Manual configuration"
+msgid "Manual"
+msgstr "Thủ công"
+
+msgctxt "@item:inlistbox link negotiation"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "@item:inlistbox link negotiation"
+msgid "Ignore"
+msgstr "Bỏ qua"
+
+msgctxt "@item:inlistbox link negotiation"
+msgid "Manual"
+msgstr "Thủ công"
+
+msgctxt "@item:inlistbox privacy disabled"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "@item:intable shortcut for Not Available"
+msgid "N/A"
+msgstr "Không có"
+
+msgctxt "@item:intext MTU size, %1 is the number of bytes"
+msgid "%1 bytes"
+msgstr "%1 byte"
+
+msgctxt "@item:intext duplicate address detection timeout in milliseconds"
+msgid "%1 ms"
+msgstr "%1 ms"
+
+msgctxt "@label %1 is the name of the network the user is connecting to"
+msgid "Network: %1"
+msgstr "Mạng: %1"
+
+msgctxt "@label Dynamic WEP security"
+msgid "Dynamic WEP"
+msgstr "WEP động"
+
+msgctxt "@label LEAP security"
+msgid "LEAP"
+msgstr "LEAP"
+
+msgctxt "@label OWE security"
+msgid "Enhanced Open (OWE)"
+msgstr "Enhanced Open (OWE)"
+
+msgctxt "@label PAC stands for Proxy Auto-Configuration and should not be translated"
+msgid "PAC file:"
+msgstr "Tệp PAC:"
+
+msgctxt "@label WEP security"
+msgid "WEP"
+msgstr "WEP"
+
+msgctxt "@label WPA-EAP security"
+msgid "WPA-EAP"
+msgstr "WPA-EAP"
+
+msgctxt "@label WPA-PSK security"
+msgid "WPA-PSK"
+msgstr "WPA-PSK"
+
+msgctxt "@label WPA2-EAP security"
+msgid "WPA2-EAP"
+msgstr "WPA2-EAP"
+
+msgctxt "@label WPA2-PSK security"
+msgid "WPA2-PSK"
+msgstr "WPA2-PSK"
+
+msgctxt "@label WPA3-EAP-SUITE-B-192 security"
+msgid "WPA3-EAP-SUITE-B-192"
+msgstr "WPA3-EAP-SUITE-B-192"
+
+msgctxt "@label WPA3-SAE security"
+msgid "WPA3-SAE"
+msgstr "WPA3-SAE"
+
+msgctxt "@label key is a passcode"
+msgid "Password must be a valid WEP key"
+msgstr "Mật khẩu phải là một khoá WEP hợp lệ"
+
+msgctxt "@label no security"
+msgid "Insecure"
+msgstr "Không bảo mật"
+
+msgctxt "@label password invalid length message"
+msgid "Password must be between 8 and 64 characters"
+msgstr "Mật khẩu phải dài từ 8 đến 64 ký tự"
+
+msgctxt "@label unknown security"
+msgid "Unknown security type"
+msgstr "Kiểu bảo mật không rõ"
+
+msgctxt "@label:textbox"
+msgid "Anonymous identity:"
+msgstr "Danh tính ẩn danh:"
+
+msgctxt "@label:textbox"
+msgid "Search Domains:"
+msgstr "Miền tìm kiếm:"
+
+msgctxt "@title: window wireguard peers properties"
+msgid "WireGuard peers properties"
+msgstr "Thuộc tính các máy ngang hàng WireGuard"
+
+msgctxt "@title:column"
+msgid "Address"
+msgstr "Địa chỉ"
+
+msgctxt "@title:column"
+msgid "Gateway"
+msgstr "Cổng kết nối"
+
+msgctxt "@title:column"
+msgid "Metric"
+msgstr "Metric"
+
+msgctxt "@title:column"
+msgid "Netmask"
+msgstr "Mặt nạ mạng"
+
+msgctxt "@title:column IPv6 prefix length"
+msgid "Prefix"
+msgstr "Tiền tố"
+
+msgctxt "@title:column header for list of available network connections"
+msgid "Available"
+msgstr "Khả dụng"
+
+msgctxt "@title:column header for list of connected network connections"
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgctxt "@title:column header for list of previously connected network connections"
+msgid "Previously Used, Unavailable"
+msgstr "Đã dùng trước đây, không khả dụng"
+
+msgctxt "@title:tab Connection status and details"
+msgid "Status"
+msgstr "Trạng thái"
+
+msgctxt "@title:tab General configuration"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "@title:window"
+msgid "Advanced"
+msgstr "Nâng cao"
+
+msgctxt "@title:window"
+msgid "Choose a Connection Type"
+msgstr "Chọn kiểu kết nối"
+
+msgctxt "@title:window"
+msgid "Configuration"
+msgstr "Cấu hình"
+
+msgctxt "@title:window"
+msgid "Enter Password"
+msgstr "Nhập mật khẩu"
+
+msgctxt "@title:window advanced permissions editor"
+msgid "Advanced Permissions Editor"
+msgstr "Trình sửa quyền nâng cao"
+
+msgid "A (5 GHz)"
+msgstr "A (5 GHz)"
+
+msgctxt "A network device is connected, but there is only link-local connectivity"
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgctxt "A network device is connected, but there is only site-local connectivity"
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgctxt "A network device is connected, with global network connectivity"
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgctxt "A network device is connecting to a network and there is no other available network connection"
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+msgid ""
+"A score that helps choose the best path for data packets to reach their destination,\n"
+"based on factors like distance, delay, and reliability.\n"
+"\n"
+"Default value -1 means that NetworkManager gets to choose and manage the actual metric of the route."
+msgstr ""
+"Một điểm số giúp chọn đường đi tốt nhất để các gói dữ liệu đến đích,\n"
+"dựa trên các yếu tố như khoảng cách, độ trễ và độ tin cậy.\n"
+"\n"
+"Giá trị mặc định -1 nghĩa là NetworkManager được chọn và quản lý metric thực tế của tuyến đường."
+
+msgid ""
+"A score that helps choose the best path for data packets to reach their destination, based on factors like distance, delay, and reliability.\n"
+"\n"
+"Default value -1 means that NetworkManager gets to choose and manage the actual metric of the route."
+msgstr ""
+"Một điểm số giúp chọn đường đi tốt nhất để các gói dữ liệu đến đích, dựa trên các yếu tố như khoảng cách, độ trễ và độ tin cậy.\n"
+"\n"
+"Giá trị mặc định -1 nghĩa là NetworkManager được chọn và quản lý metric thực tế của tuyến đường."
+
+msgid "ADSL"
+msgstr "ADSL"
+
+msgid "ADSL (%1)"
+msgstr "ADSL (%1)"
+
+msgid "APN:"
+msgstr "APN:"
+
+msgid "ARP targets:"
+msgstr "Đích ARP:"
+
+msgid "Access Point"
+msgstr "Điểm truy cập"
+
+msgid "Access Point (SSID)"
+msgstr "Điểm truy cập (SSID)"
+
+msgid "Access Technology"
+msgstr "Công nghệ truy cập"
+
+msgid "Ad-hoc"
+msgstr "Ad-hoc"
+
+msgid "Add"
+msgstr "Thêm"
+
+msgid "Add new Peer"
+msgstr "Thêm máy ngang hàng mới"
+
+msgid "Address of the device:"
+msgstr "Địa chỉ của thiết bị:"
+
+msgid "Address:"
+msgstr "Địa chỉ:"
+
+msgid "Addresses"
+msgstr "Địa chỉ"
+
+msgid "Add…"
+msgstr "Thêm…"
+
+msgid "Adsl"
+msgstr "ADSL"
+
+msgid "Advanced"
+msgstr "Nâng cao"
+
+msgid "Advanced IP settings"
+msgstr "Thiết lập IP nâng cao"
+
+msgid "Advanced IPv4 Settings"
+msgstr "Thiết lập IPv4 nâng cao"
+
+msgid "Advanced…"
+msgstr "Nâng cao…"
+
+msgid "Aging time:"
+msgstr "Thời gian lão hoá:"
+
+msgid "All users may connect to this network"
+msgstr "Mọi người dùng đều có thể kết nối tới mạng này"
+
+msgid "Allow BSD compression"
+msgstr "Cho phép nén BSD"
+
+msgid "Allow Deflate compression"
+msgstr "Cho phép nén Deflate"
+
+msgid "Allow TCP header compression"
+msgstr "Cho phép nén phần đầu TCP"
+
+msgid "Allow following authentication methods:"
+msgstr "Cho phép các phương thức xác thực sau:"
+
+msgid "Allow roaming if home network is not available"
+msgstr "Cho phép chuyển vùng nếu mạng nhà không khả dụng"
+
+msgid "Allowed IPs:"
+msgstr "Các IP được phép:"
+
+msgid "Allowed Users"
+msgstr "Người dùng được phép"
+
+msgid ""
+"Allows the connection to complete if IPv4 configuration fails\n"
+"but IPv6 configuration succeeds"
+msgstr ""
+"Cho phép kết nối hoàn tất nếu cấu hình IPv4 thất bại\n"
+"nhưng cấu hình IPv6 thành công"
+
+msgid "Allows the connection to complete if IPv4 configuration fails but IPv6 configuration succeeds"
+msgstr "Cho phép kết nối hoàn tất nếu cấu hình IPv4 thất bại nhưng cấu hình IPv6 thành công"
+
+msgid "Alternative Subject Matches"
+msgstr "Các tên chủ thể thay thế cần khớp"
+
+msgid "Alternative subject matches"
+msgstr "Các tên chủ thể thay thế cần khớp"
+
+msgid "Alternative subject matches:"
+msgstr "Các tên chủ thể thay thế cần khớp:"
+
+msgid "Always asked"
+msgstr "Luôn hỏi"
+
+msgid "An IP address or comma-separated list of addresses."
+msgstr "Một địa chỉ IP hoặc danh sách địa chỉ phân cách bằng dấu phẩy."
+
+msgctxt "Analog wireline modem"
+msgid "Analog"
+msgstr "Tương tự"
+
+msgid "Anonymous"
+msgstr "Ẩn danh"
+
+msgid "Anonymous identity:"
+msgstr "Danh tính ẩn danh:"
+
+msgid "Any"
+msgstr "Bất kỳ"
+
+msgctxt "Any cellular access technology"
+msgid "Any"
+msgstr "Bất kỳ"
+
+msgid "Ask for PIN on modem detection"
+msgstr "Hỏi mã PIN khi phát hiện modem"
+
+msgid "Ask for this password every time"
+msgstr "Hỏi mật khẩu này mỗi lần"
+
+msgid "Assign this connection to a firewall zone to control network access and security rules"
+msgstr "Gán kết nối này vào một vùng tường lửa để kiểm soát việc truy cập mạng và các quy tắc bảo mật"
+
+msgid "Attached for access to Restricted Local Operator Services."
+msgstr "Đã gắn vào mạng để truy cập Dịch vụ nhà mạng cục bộ hạn chế (RLOS)."
+
+msgid "Authenticated"
+msgstr "Có xác thực"
+
+msgid "Authentication"
+msgstr "Xác thực"
+
+msgid "Authentication:"
+msgstr "Xác thực:"
+
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Automatic (Only DHCP)"
+msgstr "Tự động (chỉ DHCP)"
+
+msgid "Automatic (Only addresses)"
+msgstr "Tự động (chỉ địa chỉ)"
+
+msgid "Automatic PAC provisioning"
+msgstr "Tự động cấp PAC"
+
+msgid "Automatically connect to VPN"
+msgstr "Tự động kết nối tới VPN"
+
+msgid "Autoroute peers:"
+msgstr "Các máy ngang hàng định tuyến tự động:"
+
+msgid "Available Users"
+msgstr "Người dùng khả dụng"
+
+msgid "B/G (2.4 GHz)"
+msgstr "B/G (2.4 GHz)"
+
+msgid "BSSID"
+msgstr "BSSID"
+
+msgid "Band:"
+msgstr "Băng tần:"
+
+msgctxt "Band:"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Banner"
+msgstr "Biểu ngữ"
+
+msgid "Basic"
+msgstr "Cơ bản"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Bluetooth (%1)"
+msgstr "Bluetooth (%1)"
+
+msgid "Bond"
+msgstr "Bond"
+
+msgid "Bonded connections:"
+msgstr "Các kết nối được gộp:"
+
+msgid "Both"
+msgstr "Cả hai"
+
+msgid "Bridge"
+msgstr "Cầu nối"
+
+msgid "Bridge (%1)"
+msgstr "Cầu nối (%1)"
+
+msgid "Bridged connections:"
+msgstr "Các kết nối được bắc cầu:"
+
+msgid "CA Certificate:"
+msgstr "Chứng chỉ CA:"
+
+msgid "CA certificate:"
+msgstr "Chứng chỉ CA:"
+
+msgid "CDMA2000 1xRTT"
+msgstr "CDMA2000 1xRTT"
+
+msgid "CDMA2000 EVDO-0"
+msgstr "CDMA2000 EVDO-0"
+
+msgid "CDMA2000 EVDO-A"
+msgstr "CDMA2000 EVDO-A"
+
+msgid "CDMA2000 EVDO-B"
+msgstr "CDMA2000 EVDO-B"
+
+msgid "CHAP"
+msgstr "CHAP"
+
+msgid "Cannot change roaming because no access point is available."
+msgstr "Không thể đổi thiết lập chuyển vùng vì không có điểm truy cập nào khả dụng."
+
+msgid "Capabilities"
+msgstr "Khả năng"
+
+msgctxt "Cellular access technology"
+msgid "5G NR"
+msgstr "5G NR"
+
+msgctxt "Cellular access technology"
+msgid "CDMA2000 1xRTT"
+msgstr "CDMA2000 1xRTT"
+
+msgctxt "Cellular access technology"
+msgid "CDMA2000 EVDO revision 0"
+msgstr "CDMA2000 EVDO bản sửa đổi 0"
+
+msgctxt "Cellular access technology"
+msgid "CDMA2000 EVDO revision A"
+msgstr "CDMA2000 EVDO bản sửa đổi A"
+
+msgctxt "Cellular access technology"
+msgid "CDMA2000 EVDO revision B"
+msgstr "CDMA2000 EVDO bản sửa đổi B"
+
+msgctxt "Cellular access technology"
+msgid "Compact GSM"
+msgstr "Compact GSM"
+
+msgctxt "Cellular access technology"
+msgid "EDGE"
+msgstr "EDGE"
+
+msgctxt "Cellular access technology"
+msgid "GPRS"
+msgstr "GPRS"
+
+msgctxt "Cellular access technology"
+msgid "GSM"
+msgstr "GSM"
+
+msgctxt "Cellular access technology"
+msgid "HSDPA"
+msgstr "HSDPA"
+
+msgctxt "Cellular access technology"
+msgid "HSPA"
+msgstr "HSPA"
+
+msgctxt "Cellular access technology"
+msgid "HSPA+"
+msgstr "HSPA+"
+
+msgctxt "Cellular access technology"
+msgid "HSUPA"
+msgstr "HSUPA"
+
+msgctxt "Cellular access technology"
+msgid "LTE"
+msgstr "LTE"
+
+msgctxt "Cellular access technology"
+msgid "UMTS"
+msgstr "UMTS"
+
+msgid "Certificates (*.der *.pem *.crt *.cer)"
+msgstr "Chứng chỉ (*.der *.pem *.crt *.cer)"
+
+msgid "Change the visibility of the password"
+msgstr "Đổi chế độ hiển thị mật khẩu"
+
+msgid "Channel:"
+msgstr "Kênh:"
+
+msgid "Channel: %1"
+msgstr "Kênh: %1"
+
+msgid "Choose which VPN connection to automatically activate when this connection is established"
+msgstr "Chọn kết nối VPN sẽ tự động kích hoạt khi kết nối này được thiết lập"
+
+msgid "Cloned MAC address:"
+msgstr "Địa chỉ MAC nhân bản:"
+
+msgid "Compression"
+msgstr "Nén"
+
+msgid "Configure"
+msgstr "Cấu hình"
+
+msgid ""
+"Configure IPv6 Privacy Extensions for SLAAC, described in RFC4941. If enabled, it makes the kernel generate\n"
+"a temporary IPv6 address in addition to the public one generated from MAC address via modified EUI-64."
+msgstr ""
+"Cấu hình Phần mở rộng quyền riêng tư IPv6 cho SLAAC, mô tả trong RFC4941. Nếu bật, nhân hệ điều hành sẽ tạo\n"
+"một địa chỉ IPv6 tạm thời bên cạnh địa chỉ công khai được tạo từ địa chỉ MAC qua EUI-64 sửa đổi."
+
+msgid "Configure IPv6 Privacy Extensions for SLAAC, described in RFC4941. If enabled, it makes the kernel generate a temporary IPv6 address in addition to the public one generated from MAC address via modified EUI-64."
+msgstr "Cấu hình Phần mở rộng quyền riêng tư IPv6 cho SLAAC, mô tả trong RFC4941. Nếu bật, nhân hệ điều hành sẽ tạo một địa chỉ IPv6 tạm thời bên cạnh địa chỉ công khai được tạo từ địa chỉ MAC qua EUI-64 sửa đổi."
+
+msgid "Connect"
+msgstr "Kết nối"
+
+msgid "Connect automatically with priority"
+msgstr "Tự động kết nối với độ ưu tiên"
+
+msgid "Connect to"
+msgstr "Kết nối tới"
+
+msgid "Connect to these servers only"
+msgstr "Chỉ kết nối tới các máy chủ này"
+
+msgid "Connect to these servers:"
+msgstr "Kết nối tới các máy chủ này:"
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Connected to %1"
+msgstr "Đã kết nối tới %1"
+
+msgid "Connected to %1 (limited connectivity)"
+msgstr "Đã kết nối tới %1 (kết nối hạn chế)"
+
+msgid "Connected to %1 (log in required)"
+msgstr "Đã kết nối tới %1 (cần đăng nhập)"
+
+msgid "Connected to %1 (no connectivity)"
+msgstr "Đã kết nối tới %1 (không có kết nối mạng)"
+
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+msgid "Connecting to %1"
+msgstr "Đang kết nối tới %1"
+
+msgid "Connection"
+msgstr "Kết nối"
+
+msgid "Connection %1 has been added"
+msgstr "Đã thêm kết nối %1"
+
+msgid "Connection %1 has been removed"
+msgstr "Đã xoá kết nối %1"
+
+msgid "Connection %1 has been updated"
+msgstr "Đã cập nhật kết nối %1"
+
+msgid "Connection Speed"
+msgstr "Tốc độ kết nối"
+
+msgid "Connection name:"
+msgstr "Tên kết nối:"
+
+msgid "Connection speed"
+msgstr "Tốc độ kết nối"
+
+msgid "Connection type:"
+msgstr "Kiểu kết nối:"
+
+msgid "Could not apply the roaming preference. Activating the access point with its existing setting."
+msgstr "Không thể áp dụng lựa chọn chuyển vùng. Đang kích hoạt điểm truy cập với thiết lập hiện có."
+
+msgid "Create a connection for a hidden network"
+msgstr "Tạo kết nối cho một mạng ẩn"
+
+msgid "Create new connections as system connections"
+msgstr "Tạo kết nối mới dưới dạng kết nối hệ thống"
+
+msgid "Credentials"
+msgstr "Thông tin đăng nhập"
+
+msgid "Crypto:"
+msgstr "Mã hoá:"
+
+msgid "DAD timeout:"
+msgstr "Thời gian chờ DAD:"
+
+msgid "DHCP Client ID:"
+msgstr "Mã máy khách DHCP:"
+
+msgid "DHCP hostname:"
+msgstr "Tên máy DHCP:"
+
+msgid "DHCP:"
+msgstr "DHCP:"
+
+msgid "DNS Servers"
+msgstr "Máy chủ DNS"
+
+msgid "DNS Servers:"
+msgstr "Máy chủ DNS:"
+
+msgid "DSL"
+msgstr "DSL"
+
+msgid "DUN (dial up networking)"
+msgstr "DUN (mạng quay số)"
+
+msgid "Default"
+msgstr "Mặc định"
+
+msgid "Delete"
+msgstr "Xoá"
+
+msgid "Device"
+msgstr "Thiết bị"
+
+msgid ""
+"Device link negotiation. If “Manual” is chosen, “Speed” and “Duplex” values will be forced without checking\n"
+"the device compatibility. If unsure, leave here “Ignore” or pick “Automatic”."
+msgstr ""
+"Thương lượng liên kết của thiết bị. Nếu chọn “Thủ công”, giá trị “Tốc độ” và “Song công” sẽ bị ép dùng mà không kiểm tra\n"
+"thiết bị có tương thích hay không. Nếu không chắc, hãy để “Bỏ qua” hoặc chọn “Tự động”."
+
+msgid "Device link negotiation. If “Manual” is chosen, “Speed” and “Duplex” values will be forced without checking the device compatibility. If unsure, leave here “Ignore” or pick “Automatic”."
+msgstr "Thương lượng liên kết của thiết bị. Nếu chọn “Thủ công”, giá trị “Tốc độ” và “Song công” sẽ bị ép dùng mà không kiểm tra thiết bị có tương thích hay không. Nếu không chắc, hãy để “Bỏ qua” hoặc chọn “Tự động”."
+
+msgid "Disabled"
+msgstr "Tắt"
+
+msgid "Disabling"
+msgstr "Đang tắt"
+
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+msgid "Disconnected"
+msgstr "Đã ngắt kết nối"
+
+msgid "Disconnecting"
+msgstr "Đang ngắt kết nối"
+
+msgid "Do not replace default route"
+msgstr "Không thay thế tuyến đường mặc định"
+
+msgid "Do you want to remove the connection '%1'?"
+msgstr "Bạn có muốn xoá kết nối '%1' không?"
+
+msgid "Domain:"
+msgstr "Miền:"
+
+msgid "Download"
+msgstr "Tải về"
+
+msgid "Duplex:"
+msgstr "Song công:"
+
+msgid "Dynamic WEP (802.1x)"
+msgstr "WEP động (802.1x)"
+
+msgid "EAP"
+msgstr "EAP"
+
+msgid "EDGE"
+msgstr "EDGE"
+
+msgid "Echo"
+msgstr "Echo"
+
+msgid "Edit Connection '%1'"
+msgstr "Sửa kết nối '%1'"
+
+msgid "Edit DNS search domains"
+msgstr "Sửa miền tìm kiếm DNS"
+
+msgid "Edit DNS servers"
+msgstr "Sửa máy chủ DNS"
+
+msgid "Edit DNS the list of servers"
+msgstr "Sửa danh sách máy chủ DNS"
+
+msgid "Edit IPv4 Routes"
+msgstr "Sửa tuyến đường IPv4"
+
+msgid "Edit IPv6 Routes"
+msgstr "Sửa tuyến đường IPv6"
+
+msgid "Edit advanced permissions for this connection"
+msgstr "Sửa quyền nâng cao cho kết nối này"
+
+msgid "Edit the list of DNS domains being searched"
+msgstr "Sửa danh sách các miền DNS được tìm kiếm"
+
+msgid "Edit the list of DNS servers"
+msgstr "Sửa danh sách máy chủ DNS"
+
+msgid "Edit…"
+msgstr "Sửa…"
+
+msgid "Emergency services only."
+msgstr "Chỉ dịch vụ khẩn cấp."
+
+msgid "Enable STP (Spanning Tree Protocol)"
+msgstr "Bật STP (Spanning Tree Protocol)"
+
+msgid "Enabled"
+msgstr "Bật"
+
+msgid "Enabled (prefer public address)"
+msgstr "Bật (ưu tiên địa chỉ công khai)"
+
+msgid "Enabled (prefer temporary addresses)"
+msgstr "Bật (ưu tiên địa chỉ tạm thời)"
+
+msgid "Enabling"
+msgstr "Đang bật"
+
+msgid "Encryption"
+msgstr "Mã hoá"
+
+msgid "Endpoint address:"
+msgstr "Địa chỉ điểm cuối:"
+
+msgid "Endpoint port:"
+msgstr "Cổng điểm cuối:"
+
+msgid "Enhanced Open (OWE)"
+msgstr "Enhanced Open (OWE)"
+
+msgid "Enhanced Open (OWE) provides encryption without authentication. No password required."
+msgstr "Enhanced Open (OWE) cung cấp mã hoá mà không cần xác thực. Không cần mật khẩu."
+
+msgid "Error activating connection: %1"
+msgstr "Lỗi kích hoạt kết nối: %1"
+
+msgid "Error adding connection: %1"
+msgstr "Lỗi thêm kết nối: %1"
+
+msgid "Error applying roaming preference to the selected access point."
+msgstr "Lỗi áp dụng lựa chọn chuyển vùng cho điểm truy cập đã chọn."
+
+msgid "Error changing the PIN: %1"
+msgstr "Lỗi đổi mã PIN: %1"
+
+msgid "Error removing connection: %1"
+msgstr "Lỗi xoá kết nối: %1"
+
+msgid "Error resetting the modem: %1"
+msgstr "Lỗi đặt lại modem: %1"
+
+msgid "Error sending the PIN: %1"
+msgstr "Lỗi gửi mã PIN: %1"
+
+msgid "Error sending the PUK: %1"
+msgstr "Lỗi gửi mã PUK: %1"
+
+msgid "Error toggling SIM lock: %1"
+msgstr "Lỗi bật/tắt khoá SIM: %1"
+
+msgid "Error updating connection settings for %1: %2."
+msgstr "Lỗi cập nhật thiết lập kết nối cho %1: %2."
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "Extra SSH options:"
+msgstr "Lựa chọn SSH bổ sung:"
+
+msgid "FAST"
+msgstr "FAST"
+
+msgid "Failed"
+msgstr "Thất bại"
+
+msgid "Failed to activate %1"
+msgstr "Không kích hoạt được %1"
+
+msgid "Failed to add %1"
+msgstr "Không thêm được %1"
+
+msgid "Failed to add connection %1"
+msgstr "Không thêm được kết nối %1"
+
+msgid "Failed to create hotspot %1"
+msgstr "Không tạo được điểm phát sóng %1"
+
+msgid "Failed to deactivate %1"
+msgstr "Không ngừng kích hoạt được %1"
+
+msgid "Failed to get secrets for %1"
+msgstr "Không lấy được thông tin bí mật cho %1"
+
+msgid "Failed to remove %1"
+msgstr "Không xoá được %1"
+
+msgid "Failed to update connection %1"
+msgstr "Không cập nhật được kết nối %1"
+
+msgid "Fine-grained permissions editor for this connection. It lets you choose which users can activate/modify/delete this connection."
+msgstr "Trình sửa quyền chi tiết cho kết nối này. Nó cho phép bạn chọn người dùng nào có thể kích hoạt/sửa đổi/xoá kết nối này."
+
+msgid "Firewall zone:"
+msgstr "Vùng tường lửa:"
+
+msgid "First select the SSID"
+msgstr "Hãy chọn SSID trước"
+
+msgid "Forward delay:"
+msgstr "Độ trễ chuyển tiếp:"
+
+msgid "Frequency"
+msgstr "Tần số"
+
+msgctxt "Frequency (Channel)"
+msgid "%1 (Channel %2)"
+msgstr "%1 (Kênh %2)"
+
+msgid "Frequency: %1 MHz"
+msgstr "Tần số: %1 MHz"
+
+msgid "Full"
+msgstr "Toàn phần"
+
+msgid "Full power mode"
+msgstr "Chế độ công suất đầy đủ"
+
+msgid "GARP VLAN Registration Protocol"
+msgstr "Giao thức đăng ký VLAN GARP"
+
+msgid "GPRS"
+msgstr "GPRS"
+
+msgid "GSM"
+msgstr "GSM"
+
+msgid "GSM Compact"
+msgstr "GSM Compact"
+
+msgid "GTC"
+msgstr "GTC"
+
+msgid "GVRP"
+msgstr "GVRP"
+
+msgid "Gateway:"
+msgstr "Cổng kết nối:"
+
+msgid "General"
+msgstr "Chung"
+
+msgctxt "Gsm modes (2G/3G/any)"
+msgid "Any"
+msgstr "Bất kỳ"
+
+msgctxt "Gsm modes (2G/3G/any)"
+msgid "GPRS/EDGE"
+msgstr "GPRS/EDGE"
+
+msgctxt "Gsm modes (2G/3G/any)"
+msgid "GSM"
+msgstr "GSM"
+
+msgctxt "Gsm modes (2G/3G/any)"
+msgid "LTE"
+msgstr "LTE"
+
+msgctxt "Gsm modes (2G/3G/any)"
+msgid "UMTS/HSxPA"
+msgstr "UMTS/HSxPA"
+
+msgid "GuessNo"
+msgstr "Đoán là Không"
+
+msgid "GuessYes"
+msgstr "Đoán là Có"
+
+msgid "HSDPA"
+msgstr "HSDPA"
+
+msgid "HSPA"
+msgstr "HSPA"
+
+msgid "HSPA+"
+msgstr "HSPA+"
+
+msgid "HSUPA"
+msgstr "HSUPA"
+
+msgid "Half"
+msgstr "Bán phần"
+
+msgid "Hardware based connections"
+msgstr "Kết nối dựa trên phần cứng"
+
+msgctxt "Header text for IPv4 address"
+msgid "Address"
+msgstr "Địa chỉ"
+
+msgctxt "Header text for IPv4 gateway"
+msgid "Gateway"
+msgstr "Cổng kết nối"
+
+msgctxt "Header text for IPv4 netmask"
+msgid "Netmask"
+msgstr "Mặt nạ mạng"
+
+msgctxt "Header text for IPv4 route metric"
+msgid "Metric"
+msgstr "Metric"
+
+msgctxt "Header text for IPv6 address"
+msgid "Address"
+msgstr "Địa chỉ"
+
+msgctxt "Header text for IPv6 gateway"
+msgid "Gateway"
+msgstr "Cổng kết nối"
+
+msgctxt "Header text for IPv6 netmask"
+msgid "Netmask"
+msgstr "Mặt nạ mạng"
+
+msgctxt "Header text for IPv6 prefix"
+msgid "Prefix"
+msgstr "Tiền tố"
+
+msgctxt "Header text for IPv6 route metric"
+msgid "Metric"
+msgstr "Metric"
+
+msgid "Hello time:"
+msgstr "Thời gian Hello:"
+
+msgid "Hidden network"
+msgstr "Mạng ẩn"
+
+msgid ""
+"How to configure the IPv4 address:\n"
+"• Automatic: obtain address and DNS automatically via DHCP\n"
+"• Automatic (Only addresses): obtain address via DHCP but configure DNS manually\n"
+"• Link-Local: use automatic link-local addressing (169.254.x.x)\n"
+"• Manual: enter a static IP address\n"
+"• Shared: turn this computer into a router to share internet with other devices\n"
+"• Disabled: turn off IPv4"
+msgstr ""
+"Cách cấu hình địa chỉ IPv4:\n"
+"• Tự động: tự động nhận địa chỉ và DNS qua DHCP\n"
+"• Tự động (chỉ địa chỉ): nhận địa chỉ qua DHCP nhưng cấu hình DNS thủ công\n"
+"• Liên kết cục bộ: dùng địa chỉ liên kết cục bộ tự động (169.254.x.x)\n"
+"• Thủ công: nhập một địa chỉ IP tĩnh\n"
+"• Chia sẻ: biến máy tính này thành bộ định tuyến để chia sẻ Internet cho các thiết bị khác\n"
+"• Tắt: tắt IPv4"
+
+msgid ""
+"How to configure the IPv6 address:\n"
+"• Automatic: obtain address and DNS automatically (via SLAAC and/or DHCPv6)\n"
+"• Automatic (Only addresses): obtain address automatically but configure DNS manually\n"
+"• Automatic (Only DHCP): obtain address and DNS via DHCPv6 only (ignore SLAAC)\n"
+"• Link-Local: use automatic link-local addressing (fe80::/10)\n"
+"• Manual: enter a static IP address\n"
+"• Ignored: skip IPv6 configuration but allow connection\n"
+"• Disabled: turn off IPv6 completely"
+msgstr ""
+"Cách cấu hình địa chỉ IPv6:\n"
+"• Tự động: tự động nhận địa chỉ và DNS (qua SLAAC và/hoặc DHCPv6)\n"
+"• Tự động (chỉ địa chỉ): tự động nhận địa chỉ nhưng cấu hình DNS thủ công\n"
+"• Tự động (chỉ DHCP): chỉ nhận địa chỉ và DNS qua DHCPv6 (bỏ qua SLAAC)\n"
+"• Liên kết cục bộ: dùng địa chỉ liên kết cục bộ tự động (fe80::/10)\n"
+"• Thủ công: nhập một địa chỉ IP tĩnh\n"
+"• Bỏ qua: bỏ qua cấu hình IPv6 nhưng vẫn cho phép kết nối\n"
+"• Tắt: tắt hoàn toàn IPv6"
+
+msgid ""
+"IP addresses identify your computer on the network. Click the \"Add\" button to add\n"
+"an IP address"
+msgstr ""
+"Địa chỉ IP xác định máy tính của bạn trên mạng. Bấm nút \"Thêm\" để thêm\n"
+"một địa chỉ IP"
+
+msgid "IPv4"
+msgstr "IPv4"
+
+msgid "IPv4 Address"
+msgstr "Địa chỉ IPv4"
+
+msgid "IPv4 Default Gateway"
+msgstr "Cổng kết nối mặc định IPv4"
+
+msgid "IPv4 Primary Nameserver"
+msgstr "Máy chủ tên chính IPv4"
+
+msgid "IPv4 Secondary Nameserver"
+msgstr "Máy chủ tên phụ IPv4"
+
+msgid "IPv4 is required for this connection"
+msgstr "Kết nối này bắt buộc phải có IPv4"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "IPv6 Address"
+msgstr "Địa chỉ IPv6"
+
+msgid "IPv6 Default Gateway"
+msgstr "Cổng kết nối mặc định IPv6"
+
+msgid "IPv6 Network Settings"
+msgstr "Thiết lập mạng IPv6"
+
+msgid "IPv6 Primary Nameserver"
+msgstr "Máy chủ tên chính IPv6"
+
+msgid "IPv6 Secondary Nameserver"
+msgstr "Máy chủ tên phụ IPv6"
+
+msgid "IPv6 ULA Address"
+msgstr "Địa chỉ ULA IPv6"
+
+msgid "IPv6 is required for this connection"
+msgstr "Kết nối này bắt buộc phải có IPv6"
+
+msgid "Identity:"
+msgstr "Danh tính:"
+
+msgid "If enabled, automatically configured routes are ignored and only routes specified above are used"
+msgstr "Nếu bật, các tuyến đường được cấu hình tự động sẽ bị bỏ qua và chỉ dùng các tuyến đường chỉ định ở trên"
+
+msgid "If enabled, this connection will never be used as the default network connection"
+msgstr "Nếu bật, kết nối này sẽ không bao giờ được dùng làm kết nối mạng mặc định"
+
+msgid "If specified, instruct PPPoE to only initiate sessions with access concentrators that provide the specified service. For most providers, this should be left blank. It is only required if there are multiple access concentrators or a specific service is known to be required."
+msgstr "Nếu được chỉ định, PPPoE sẽ chỉ khởi tạo phiên với các bộ tập trung truy cập cung cấp dịch vụ đã chỉ định. Với hầu hết nhà cung cấp, nên để trống mục này. Chỉ cần điền khi có nhiều bộ tập trung truy cập hoặc khi biết là cần một dịch vụ cụ thể."
+
+msgid ""
+"If the connection is set to autoconnect, connections with higher priority will be preferred. Defaults to 0.\n"
+"The higher number means higher priority. A negative number can be used to indicate priority lower than the default."
+msgstr ""
+"Nếu kết nối được đặt tự động kết nối, các kết nối có độ ưu tiên cao hơn sẽ được ưu tiên. Mặc định là 0.\n"
+"Số càng lớn thì độ ưu tiên càng cao. Có thể dùng số âm để chỉ độ ưu tiên thấp hơn mặc định."
+
+msgid "Ignore"
+msgstr "Bỏ qua"
+
+msgid "Ignore automatically obtained routes"
+msgstr "Bỏ qua các tuyến đường nhận được tự động"
+
+msgid "Ignore certificate warnings"
+msgstr "Bỏ qua cảnh báo chứng chỉ"
+
+msgid "Import VPN connection…"
+msgstr "Nhập kết nối VPN…"
+
+msgid "Import a saved configuration file"
+msgstr "Nhập một tệp cấu hình đã lưu"
+
+msgid "Import configuration from file…"
+msgstr "Nhập cấu hình từ tệp…"
+
+msgid "Importing this type of VPN is not implemented"
+msgstr "Chưa hỗ trợ nhập kiểu VPN này"
+
+msgid ""
+"Indicates to applications whether the connection is metered and therefore\n"
+"data usage should be restricted."
+msgstr ""
+"Cho các ứng dụng biết kết nối có đo lượng dữ liệu hay không, từ đó\n"
+"cần hạn chế việc sử dụng dữ liệu."
+
+msgid "InfiniBand"
+msgstr "InfiniBand"
+
+msgid "Infiniband"
+msgstr "InfiniBand"
+
+msgid "Infrastructure"
+msgstr "Hạ tầng"
+
+msgid "Initializing"
+msgstr "Đang khởi tạo"
+
+msgid "Inner authentication:"
+msgstr "Xác thực bên trong:"
+
+msgctxt "Insert a row"
+msgid "Add"
+msgstr "Thêm"
+
+msgid "Install"
+msgstr "Cài đặt"
+
+msgid "Interface"
+msgstr "Giao diện"
+
+msgid "Interface name:"
+msgstr "Tên giao diện:"
+
+msgctxt "Item in the Metered: list"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "JSON config:"
+msgstr "Cấu hình JSON:"
+
+msgid "Key authentication"
+msgstr "Xác thực bằng khoá"
+
+msgid "Key index:"
+msgstr "Chỉ số khoá:"
+
+msgid "Key:"
+msgstr "Khoá:"
+
+msgid "Keys (*.der *.pem *.p12 *.key)"
+msgstr "Khoá (*.der *.pem *.p12 *.key)"
+
+msgid "LEAP"
+msgstr "LEAP"
+
+msgid "LTE"
+msgstr "LTE"
+
+msgctxt "Label for last used time for a network connection that has never been used"
+msgid "Never used"
+msgstr "Chưa dùng bao giờ"
+
+msgctxt "Label for last used time for a network connection used in the last day, as the number of hours since usage"
+msgid "Last used one hour ago"
+msgid_plural "Last used %1 hours ago"
+msgstr[0] "Dùng lần cuối %1 giờ trước"
+
+msgctxt "Label for last used time for a network connection used in the last hour, as the number of minutes since usage"
+msgid "Last used one minute ago"
+msgid_plural "Last used %1 minutes ago"
+msgstr[0] "Dùng lần cuối %1 phút trước"
+
+msgctxt "Label for last used time for a network connection used the previous day"
+msgid "Last used yesterday"
+msgstr "Dùng lần cuối hôm qua"
+
+msgid "Last used on %1"
+msgstr "Dùng lần cuối vào %1"
+
+msgid "Link down delay:"
+msgstr "Độ trễ khi liên kết ngắt:"
+
+msgid "Link monitoring:"
+msgstr "Giám sát liên kết:"
+
+msgid "Link negotiation:"
+msgstr "Thương lượng liên kết:"
+
+msgctxt "Link negotiation:"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Link up delay:"
+msgstr "Độ trễ khi liên kết thông:"
+
+msgid "Link-Local"
+msgstr "Liên kết cục bộ"
+
+msgid "Listen port:"
+msgstr "Cổng lắng nghe:"
+
+msgid "Local IP Address:"
+msgstr "Địa chỉ IP cục bộ:"
+
+msgid "Lock reason unknown."
+msgstr "Không rõ lý do khoá."
+
+msgid "Lock this connection to a particular network adapter by specifying its MAC address."
+msgstr "Khoá kết nối này vào một bộ điều hợp mạng cụ thể bằng cách chỉ định địa chỉ MAC của nó."
+
+msgid "Lock this connection to a specific access point. Enter the BSSID (MAC address) of the access point."
+msgstr "Khoá kết nối này vào một điểm truy cập cụ thể. Nhập BSSID (địa chỉ MAC) của điểm truy cập."
+
+msgid "Locked"
+msgstr "Đã khoá"
+
+msgid "Loopback"
+msgstr "Loopback"
+
+msgid "Loopback Interface (%1)"
+msgstr "Giao diện loopback (%1)"
+
+msgid "Loose binding"
+msgstr "Ràng buộc lỏng"
+
+msgid "Low-power mode"
+msgstr "Chế độ công suất thấp"
+
+msgid "MAC Address"
+msgstr "Địa chỉ MAC"
+
+msgid "MD5"
+msgstr "MD5"
+
+msgid "MSCHAP"
+msgstr "MSCHAP"
+
+msgid "MSCHAPv2"
+msgstr "MSCHAPv2"
+
+msgid "MTU:"
+msgstr "MTU:"
+
+msgctxt "MTU:"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Manual"
+msgstr "Thủ công"
+
+msgid "Max age:"
+msgstr "Tuổi tối đa:"
+
+msgid "Maximum Transmission Unit: the largest packet size that can be sent without fragmentation. Larger packets will be broken into smaller frames."
+msgstr "Maximum Transmission Unit (đơn vị truyền tối đa): kích thước gói tin lớn nhất có thể gửi mà không bị phân mảnh. Các gói lớn hơn sẽ được chia thành các khung nhỏ hơn."
+
+msgid "Metered:"
+msgstr "Đo lượng dữ liệu:"
+
+msgid "Method:"
+msgstr "Phương thức:"
+
+msgctxt "Method:"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgctxt "Milliseconds"
+msgid " ms"
+msgstr " ms"
+
+msgid "Misc"
+msgstr "Khác"
+
+msgid "Mobile Broadband"
+msgstr "Băng rộng di động"
+
+msgid "Mobile Broadband (%1)"
+msgstr "Băng rộng di động (%1)"
+
+msgctxt "Mobile Connection Wizard"
+msgid "&Select your plan:"
+msgstr "Chọn gói cước của bạn:"
+
+msgctxt "Mobile Connection Wizard"
+msgid "(in some cases) Your broadband billing plan APN (Access Point Name)"
+msgstr "(trong một số trường hợp) APN (tên điểm truy cập) của gói cước băng rộng của bạn"
+
+msgctxt "Mobile Connection Wizard"
+msgid "APN: %1"
+msgstr "APN: %1"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Any CDMA device"
+msgstr "Thiết bị CDMA bất kỳ"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Any GSM device"
+msgstr "Thiết bị GSM bất kỳ"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Choose your Billing Plan"
+msgstr "Chọn gói cước của bạn"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Choose your Provider"
+msgstr "Chọn nhà mạng của bạn"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Choose your Provider's Country"
+msgstr "Chọn quốc gia của nhà mạng"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Confirm Mobile Broadband Settings"
+msgstr "Xác nhận thiết lập băng rộng di động"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Country List:"
+msgstr "Danh sách quốc gia:"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Create a connection for &this mobile broadband device:"
+msgstr "Tạo kết nối cho thiết bị băng rộng di động này:"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Default"
+msgstr "Mặc định"
+
+msgctxt "Mobile Connection Wizard"
+msgid "I cannot find my provider and I wish to enter it &manually:"
+msgstr "Tôi không tìm thấy nhà mạng của mình và muốn tự nhập:"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Installed CDMA device"
+msgstr "Thiết bị CDMA đã cài đặt"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Installed GSM device"
+msgstr "Thiết bị GSM đã cài đặt"
+
+msgctxt "Mobile Connection Wizard"
+msgid "My country is not listed"
+msgstr "Quốc gia của tôi không có trong danh sách"
+
+msgctxt "Mobile Connection Wizard"
+msgid "My plan is not listed…"
+msgstr "Gói cước của tôi không có trong danh sách…"
+
+msgctxt "Mobile Connection Wizard"
+msgid "New Mobile Broadband Connection"
+msgstr "Kết nối băng rộng di động mới"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Select your provider from a &list:"
+msgstr "Chọn nhà mạng của bạn từ danh sách:"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Selected plan &APN (Access Point Name):"
+msgstr "APN (tên điểm truy cập) của gói cước đã chọn:"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Set up a Mobile Broadband Connection"
+msgstr "Thiết lập kết nối băng rộng di động"
+
+msgctxt "Mobile Connection Wizard"
+msgid "This assistant helps you easily set up a mobile broadband connection to a cellular (3G) network."
+msgstr "Trình trợ giúp này giúp bạn dễ dàng thiết lập kết nối băng rộng di động tới mạng di động (3G)."
+
+msgctxt "Mobile Connection Wizard"
+msgid "Unknown Provider"
+msgstr "Nhà mạng không rõ"
+
+msgctxt "Mobile Connection Wizard"
+msgid ""
+"Warning: Selecting an incorrect plan may result in billing issues for your broadband account or may prevent connectivity.\n"
+"\n"
+"If you are unsure of your plan please ask your provider for your plan's APN."
+msgstr ""
+"Cảnh báo: Chọn sai gói cước có thể gây ra vấn đề về cước phí cho tài khoản băng rộng của bạn hoặc khiến bạn không kết nối được.\n"
+"\n"
+"Nếu không chắc về gói cước của mình, hãy hỏi nhà mạng về APN của gói cước."
+
+msgctxt "Mobile Connection Wizard"
+msgid "You will need the following information:"
+msgstr "Bạn sẽ cần các thông tin sau:"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Your Plan:"
+msgstr "Gói cước của bạn:"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Your Provider:"
+msgstr "Nhà mạng của bạn:"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Your broadband billing plan name"
+msgstr "Tên gói cước băng rộng của bạn"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Your broadband provider's name"
+msgstr "Tên nhà mạng băng rộng của bạn"
+
+msgctxt "Mobile Connection Wizard"
+msgid "Your mobile broadband connection is configured with the following settings:"
+msgstr "Kết nối băng rộng di động của bạn được cấu hình với các thiết lập sau:"
+
+msgid "Mobile broadband"
+msgstr "Băng rộng di động"
+
+msgid "Mode:"
+msgstr "Chế độ:"
+
+msgid "Modem (%1)"
+msgstr "Modem (%1)"
+
+msgid "Modem is unlocked."
+msgstr "Modem đã được mở khoá."
+
+msgid "Modem requires the PH-FSIM PIN code."
+msgstr "Modem cần mã PIN PH-FSIM."
+
+msgid "Modem requires the PH-FSIM PUK code."
+msgstr "Modem cần mã PUK PH-FSIM."
+
+msgid "Modem requires the PIN code."
+msgstr "Modem cần mã PIN."
+
+msgid "Modem requires the corporate PIN code."
+msgstr "Modem cần mã PIN doanh nghiệp."
+
+msgid "Modem requires the corporate PUK code."
+msgstr "Modem cần mã PUK doanh nghiệp."
+
+msgid "Modem requires the network PIN code."
+msgstr "Modem cần mã PIN mạng."
+
+msgid "Modem requires the network PUK code."
+msgstr "Modem cần mã PUK mạng."
+
+msgid "Modem requires the network subset PIN code."
+msgstr "Modem cần mã PIN tập con mạng."
+
+msgid "Modem requires the network subset PUK code."
+msgstr "Modem cần mã PUK tập con mạng."
+
+msgid "Modem requires the service provider PIN code."
+msgstr "Modem cần mã PIN nhà cung cấp dịch vụ."
+
+msgid "Modem requires the service provider PUK code."
+msgstr "Modem cần mã PUK nhà cung cấp dịch vụ."
+
+msgid "Monitoring frequency:"
+msgstr "Tần suất giám sát:"
+
+msgid "Move Down"
+msgstr "Chuyển xuống"
+
+msgid "Move Up"
+msgstr "Chuyển lên"
+
+msgid "NT Domain:"
+msgstr "Miền NT:"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Netmask:"
+msgstr "Mặt nạ mạng:"
+
+msgid "Network ID"
+msgstr "Mã mạng"
+
+msgid "Network ID:"
+msgstr "Mã mạng:"
+
+msgid "Network Settings"
+msgstr "Thiết lập mạng"
+
+msgctxt "Network connections are being cleaned up"
+msgid "Disconnecting"
+msgstr "Đang ngắt kết nối"
+
+msgid "NetworkManager 0.9.8 required, found %1."
+msgstr "Cần NetworkManager 0.9.8, tìm thấy %1."
+
+msgid "NetworkManager is missing support for '%1' VPN connections."
+msgstr "NetworkManager thiếu hỗ trợ cho kết nối VPN '%1'."
+
+msgctxt "Networking is inactive and all devices are disabled"
+msgid "Inactive"
+msgstr "Không hoạt động"
+
+msgid "New %1 connection"
+msgstr "Kết nối %1 mới"
+
+msgid "New Connection (%1)"
+msgstr "Kết nối mới (%1)"
+
+msgid "No"
+msgstr "Không"
+
+msgid "No VPN plugin found for type %1"
+msgstr "Không tìm thấy phần cài cắm VPN cho kiểu %1"
+
+msgid "No error."
+msgstr "Không có lỗi."
+
+msgid "None"
+msgstr "Không"
+
+msgid "Not implemented"
+msgstr "Chưa được hỗ trợ"
+
+msgid "Not registered, not searching for new operator to register."
+msgstr "Chưa đăng ký, không tìm nhà mạng mới để đăng ký."
+
+msgid "Not registered, searching for new operator to register with."
+msgstr "Chưa đăng ký, đang tìm nhà mạng mới để đăng ký."
+
+msgid "Not required"
+msgstr "Không bắt buộc"
+
+msgid "Number:"
+msgstr "Số:"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "Olpc mesh"
+msgstr "OLPC mesh"
+
+msgid ""
+"Only transmit packets of the specified size or smaller, breaking larger packets up\n"
+"into multiple Ethernet frames"
+msgstr ""
+"Chỉ truyền các gói tin có kích thước bằng hoặc nhỏ hơn giá trị chỉ định, chia các gói lớn hơn\n"
+"thành nhiều khung Ethernet"
+
+msgid "Only transmit packets of the specified size or smaller, breaking larger packets up into multiple Ethernet frames"
+msgstr "Chỉ truyền các gói tin có kích thước bằng hoặc nhỏ hơn giá trị chỉ định, chia các gói lớn hơn thành nhiều khung Ethernet"
+
+msgid "Open System"
+msgstr "Hệ thống mở"
+
+msgid "Operator"
+msgstr "Nhà mạng"
+
+msgid "Optional"
+msgstr "Không bắt buộc"
+
+msgid ""
+"Optional.\n"
+"            A base64 preshared key generated by wg genpsk.\n"
+"            This option adds an additional layer of symmetric-key\n"
+"            cryptography to be mixed into the already existing\n"
+"            public-key cryptography, for post-quantum resistance."
+msgstr ""
+"Không bắt buộc.\n"
+"            Một khoá chia sẻ trước dạng base64 do wg genpsk tạo ra.\n"
+"            Lựa chọn này thêm một lớp mật mã khoá đối xứng\n"
+"            kết hợp với mật mã khoá công khai sẵn có,\n"
+"            để chống chịu trước máy tính lượng tử."
+
+msgid ""
+"Optional.\n"
+"            A seconds interval, between 1 and 65535 inclusive, of\n"
+"            how often to send an authenticated empty packet to\n"
+"            the peer for the purpose of keeping a stateful firewall\n"
+"            or NAT mapping valid persistently. For example, if the\n"
+"            interface very rarely sends traffic, but it might at\n"
+"            anytime receive traffic from a peer, and it is behind\n"
+"            NAT, the interface might benefit from having a\n"
+"            persistent keepalive interval of 25 seconds. If set to\n"
+"            0 or \"off\", this option is disabled. By default or\n"
+"            when unspecified, this option is off. Most users will not\n"
+"            need this."
+msgstr ""
+"Không bắt buộc.\n"
+"            Khoảng thời gian tính bằng giây, từ 1 đến 65535,\n"
+"            giữa các lần gửi một gói tin rỗng có xác thực tới\n"
+"            máy ngang hàng nhằm giữ cho tường lửa có trạng thái\n"
+"            hoặc ánh xạ NAT luôn hợp lệ. Ví dụ, nếu giao diện\n"
+"            rất hiếm khi gửi dữ liệu nhưng có thể nhận dữ liệu\n"
+"            từ một máy ngang hàng bất cứ lúc nào, và nó nằm sau\n"
+"            NAT, thì giao diện có thể được lợi khi đặt khoảng\n"
+"            giữ kết nối thường trực là 25 giây. Nếu đặt là\n"
+"            0 hoặc \"off\", lựa chọn này bị tắt. Theo mặc định hoặc\n"
+"            khi không chỉ định, lựa chọn này tắt. Hầu hết người dùng\n"
+"            không cần đến nó."
+
+msgid ""
+"Optional.\n"
+"            An endpoint for the connection. Can be an\n"
+"            IPv4 address, IPv6 address, or FQDN (fully\n"
+"            qualified domain name such as abc.com). If\n"
+"            present, Endpoint port must also be set."
+msgstr ""
+"Không bắt buộc.\n"
+"            Điểm cuối của kết nối. Có thể là\n"
+"            địa chỉ IPv4, địa chỉ IPv6 hoặc FQDN (tên miền\n"
+"            đầy đủ, ví dụ abc.com). Nếu có,\n"
+"            cũng phải đặt Cổng điểm cuối."
+
+msgid ""
+"Optional.\n"
+"            The port number of an endpoint. If present Endpoint\n"
+"            Address must also be set."
+msgstr ""
+"Không bắt buộc.\n"
+"            Số cổng của điểm cuối. Nếu có, cũng phải đặt\n"
+"            Địa chỉ điểm cuối."
+
+msgid ""
+"Optional.\n"
+"An fwmark for outgoing packets. If set to 0 or 'off', this\n"
+"option is disabled. May be specified in hexadecimal by\n"
+"prepending '0x'."
+msgstr ""
+"Không bắt buộc.\n"
+"Một fwmark cho các gói tin đi ra. Nếu đặt là 0 hoặc 'off',\n"
+"lựa chọn này bị tắt. Có thể ghi ở dạng thập lục phân bằng\n"
+"cách thêm '0x' vào trước."
+
+msgid ""
+"Optional.\n"
+"If not specified, the MTU is automatically determined\n"
+"from the endpoint addresses or the system default route,\n"
+"which is usually a sane choice. However, to manually\n"
+"specify an MTU and to override this automatic discovery,\n"
+"this value may be specified explicitly."
+msgstr ""
+"Không bắt buộc.\n"
+"Nếu không chỉ định, MTU được xác định tự động\n"
+"từ địa chỉ điểm cuối hoặc tuyến đường mặc định của hệ thống,\n"
+"thường là lựa chọn hợp lý. Tuy nhiên, để tự chỉ định\n"
+"MTU và thay cho việc dò tìm tự động này,\n"
+"bạn có thể ghi rõ giá trị này."
+
+msgid ""
+"Optional.\n"
+"Listen port number. Chosen randomly if left as 'Automatic'."
+msgstr ""
+"Không bắt buộc.\n"
+"Số cổng lắng nghe. Được chọn ngẫu nhiên nếu để là 'Tự động'."
+
+msgid "Other"
+msgstr "Khác"
+
+msgid "Other DNS Servers:"
+msgstr "Máy chủ DNS khác:"
+
+msgid "Output packet headers reordering"
+msgstr "Sắp xếp lại phần đầu gói tin đầu ra"
+
+msgid "PAC file:"
+msgstr "Tệp PAC:"
+
+msgid "PAN (personal area network)"
+msgstr "PAN (mạng cá nhân)"
+
+msgid "PAP"
+msgstr "PAP"
+
+msgctxt "PEAP version"
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "PEAP version:"
+msgstr "Phiên bản PEAP:"
+
+msgid "PIN:"
+msgstr "PIN:"
+
+msgid "POTS"
+msgstr "POTS"
+
+msgid "PPP"
+msgstr "PPP"
+
+msgid "PWD"
+msgstr "PWD"
+
+msgid "Parent interface:"
+msgstr "Giao diện cha:"
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "Password:"
+msgstr "Mật khẩu:"
+
+msgid "Peer 1"
+msgstr "Máy ngang hàng 1"
+
+msgid "Peers…"
+msgstr "Máy ngang hàng…"
+
+msgid "Persistent keepalive:"
+msgstr "Giữ kết nối thường trực:"
+
+msgid "Plasma is missing support for '%1' VPN connections."
+msgstr "Plasma thiếu hỗ trợ cho kết nối VPN '%1'."
+
+msgid "Point-to-Point"
+msgstr "Điểm tới điểm"
+
+msgid "Port:"
+msgstr "Cổng:"
+
+msgid "Prefix:"
+msgstr "Tiền tố:"
+
+msgid "Preshared key:"
+msgstr "Khoá chia sẻ trước:"
+
+msgid "Priority:"
+msgstr "Độ ưu tiên:"
+
+msgid "Privacy:"
+msgstr "Quyền riêng tư:"
+
+msgid "Private key password:"
+msgstr "Mật khẩu khoá riêng:"
+
+msgid "Private key:"
+msgstr "Khoá riêng:"
+
+msgid "Protected EAP (PEAP)"
+msgstr "EAP được bảo vệ (PEAP)"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Public key:"
+msgstr "Khoá công khai:"
+
+msgid "Random"
+msgstr "Ngẫu nhiên"
+
+msgid "Random…"
+msgstr "Ngẫu nhiên…"
+
+msgid "Real Name"
+msgstr "Tên thật"
+
+msgid "Registered for \"CSFB not preferred\", home network."
+msgstr "Đã đăng ký \"CSFB không ưu tiên\", mạng nhà."
+
+msgid "Registered for \"CSFB not preferred\", roaming network."
+msgstr "Đã đăng ký \"CSFB không ưu tiên\", mạng chuyển vùng."
+
+msgid "Registered for \"SMS only\", on home network."
+msgstr "Đã đăng ký \"chỉ SMS\", trên mạng nhà."
+
+msgid "Registered for \"SMS only\", roaming network."
+msgstr "Đã đăng ký \"chỉ SMS\", mạng chuyển vùng."
+
+msgid "Registered on a roaming network."
+msgstr "Đã đăng ký trên mạng chuyển vùng."
+
+msgid "Registered on home network."
+msgstr "Đã đăng ký trên mạng nhà."
+
+msgid "Registered with network provider"
+msgstr "Đã đăng ký với nhà mạng"
+
+msgid "Registration denied."
+msgstr "Đăng ký bị từ chối."
+
+msgid "Remote IP Address:"
+msgstr "Địa chỉ IP từ xa:"
+
+msgid "Remote device number:"
+msgstr "Số thiết bị từ xa:"
+
+msgid "Remote username"
+msgstr "Tên người dùng từ xa"
+
+msgid "Remove"
+msgstr "Xoá"
+
+msgid "Remove Connection"
+msgstr "Xoá kết nối"
+
+msgctxt "Remove a selected row"
+msgid "R&emove"
+msgstr "Xoá"
+
+msgctxt "Remove a selected row"
+msgid "Remove"
+msgstr "Xoá"
+
+msgid "Remove this Peer"
+msgstr "Xoá máy ngang hàng này"
+
+msgid "Report Bug"
+msgstr "Báo cáo lỗi"
+
+msgid "Request that the device use only the specified speed."
+msgstr "Yêu cầu thiết bị chỉ dùng tốc độ đã chỉ định."
+
+msgid "Request that the device use the specified duplex mode. Either \"half\" or \"full\""
+msgstr "Yêu cầu thiết bị dùng chế độ song công đã chỉ định. Có thể là \"half\" hoặc \"full\""
+
+msgid "Request that the device use the specified duplex mode. Either “Half” or “Full”"
+msgstr "Yêu cầu thiết bị dùng chế độ song công đã chỉ định. Có thể là “Bán phần” hoặc “Toàn phần”"
+
+msgid "Require 128-bit encryption"
+msgstr "Yêu cầu mã hoá 128-bit"
+
+msgid ""
+"Required.\n"
+"            A base64 public key calculated by wg pubkey \n"
+"            from a private key, and usually transmitted \n"
+"            out of band to the author of the configuration file."
+msgstr ""
+"Bắt buộc.\n"
+"            Một khoá công khai dạng base64 do wg pubkey tính ra \n"
+"            từ một khoá riêng, và thường được gửi \n"
+"            qua kênh riêng cho người viết tệp cấu hình."
+
+msgid ""
+"Required.\n"
+"            A comma-separated list of IP (v4 or v6) addresses \n"
+"            with CIDR masks from which incoming traffic for \n"
+"            this peer is allowed and to which outgoing traffic \n"
+"            for this peer is directed. The catch-all 0.0.0.0/0 \n"
+"            may be specified for matching all IPv4 addresses, \n"
+"            and ::/0 may be specified for matching all IPv6 addresses."
+msgstr ""
+"Bắt buộc.\n"
+"            Danh sách các địa chỉ IP (v4 hoặc v6) kèm mặt nạ CIDR, \n"
+"            phân cách bằng dấu phẩy, mà từ đó dữ liệu đến của \n"
+"            máy ngang hàng này được chấp nhận và dữ liệu đi \n"
+"            cho máy ngang hàng này được chuyển tới. Có thể chỉ định \n"
+"            0.0.0.0/0 để khớp mọi địa chỉ IPv4, \n"
+"            và ::/0 để khớp mọi địa chỉ IPv6."
+
+msgid ""
+"Required.\n"
+"A base64 private key generated by wg genkey."
+msgstr ""
+"Bắt buộc.\n"
+"Một khoá riêng dạng base64 do wg genkey tạo ra."
+
+msgid ""
+"Required.\n"
+"Network interface name."
+msgstr ""
+"Bắt buộc.\n"
+"Tên giao diện mạng."
+
+msgid "Restrict to BSSID:"
+msgstr "Giới hạn theo BSSID:"
+
+msgid "Restrict to device:"
+msgstr "Giới hạn theo thiết bị:"
+
+msgid "Restrict to network adapter:"
+msgstr "Giới hạn theo bộ điều hợp mạng:"
+
+msgid "Route Metric:"
+msgstr "Metric của tuyến đường:"
+
+msgid "Routes…"
+msgstr "Tuyến đường…"
+
+msgid "SIM is available but unusable."
+msgstr "Có SIM nhưng không dùng được."
+
+msgid "SIM is required but missing."
+msgstr "Cần SIM nhưng không có."
+
+msgid "SIM requires the PIN code."
+msgstr "SIM cần mã PIN."
+
+msgid "SIM requires the PIN2 code."
+msgstr "SIM cần mã PIN2."
+
+msgid "SIM requires the PUK code."
+msgstr "SIM cần mã PUK."
+
+msgid "SIM requires the PUK2 code."
+msgstr "SIM cần mã PUK2."
+
+msgid "SSH Agent"
+msgstr "SSH Agent"
+
+msgid "SSH Key File:"
+msgstr "Tệp khoá SSH:"
+
+msgid "SSH VPN"
+msgstr "VPN SSH"
+
+msgid "SSID:"
+msgstr "SSID:"
+
+msgid "SSTP VPN"
+msgstr "VPN SSTP"
+
+msgid "Scanning networks failed: %1"
+msgstr "Quét mạng thất bại: %1"
+
+msgid "Search Domains"
+msgstr "Miền tìm kiếm"
+
+msgid "Searching for network provider"
+msgstr "Đang tìm nhà mạng"
+
+msgid "Security"
+msgstr "Bảo mật"
+
+msgid "Security Type"
+msgstr "Kiểu bảo mật"
+
+msgid "Security:"
+msgstr "Bảo mật:"
+
+msgid "Select file to import"
+msgstr "Chọn tệp để nhập"
+
+msgid "Send PPP echo packets"
+msgstr "Gửi gói tin echo PPP"
+
+msgid "Send hostname to DHCP server"
+msgstr "Gửi tên máy tới máy chủ DHCP"
+
+msgid "Send hostname:"
+msgstr "Gửi tên máy:"
+
+msgid "Service:"
+msgstr "Dịch vụ:"
+
+msgid "Shared Key"
+msgstr "Khoá chia sẻ"
+
+msgid "Shared to other computers"
+msgstr "Chia sẻ cho các máy tính khác"
+
+msgid "Show virtual connections"
+msgstr "Hiện các kết nối ảo"
+
+msgid "Signal Quality"
+msgstr "Chất lượng tín hiệu"
+
+msgid "Signal Strength"
+msgstr "Cường độ tín hiệu"
+
+msgid "Some DSL description"
+msgstr "Mô tả về DSL"
+
+msgid "Some bond description"
+msgstr "Mô tả về bond"
+
+msgid "Some infiniband description"
+msgstr "Mô tả về InfiniBand"
+
+msgid "Some mobile broadband description"
+msgstr "Mô tả về băng rộng di động"
+
+msgid "Some team description"
+msgstr "Mô tả về team"
+
+msgid "Some vlan description"
+msgstr "Mô tả về VLAN"
+
+msgid "Some wi-fi description"
+msgstr "Mô tả về Wi-Fi"
+
+msgid "Some wired ethernet description"
+msgstr "Mô tả về Ethernet có dây"
+
+msgid "Speed:"
+msgstr "Tốc độ:"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Store password for all users (not encrypted)"
+msgstr "Lưu mật khẩu cho mọi người dùng (không mã hoá)"
+
+msgid "Store password for this user only (encrypted)"
+msgstr "Chỉ lưu mật khẩu cho người dùng này (có mã hoá)"
+
+msgid "Subject match:"
+msgstr "Tên chủ thể cần khớp:"
+
+msgid "TLS"
+msgstr "TLS"
+
+msgid "Team"
+msgstr "Team"
+
+msgid "Teamed connections:"
+msgstr "Các kết nối trong team:"
+
+msgid ""
+"The MAC address entered here will be used as hardware address for the\n"
+"network device this connection is activated on. This feature is known as MAC\n"
+"cloning or spoofing. Example 11:22:33:44:55"
+msgstr ""
+"Địa chỉ MAC nhập ở đây sẽ được dùng làm địa chỉ phần cứng cho\n"
+"thiết bị mạng mà kết nối này được kích hoạt trên đó. Tính năng này gọi là nhân bản\n"
+"hoặc giả mạo địa chỉ MAC. Ví dụ 11:22:33:44:55"
+
+msgid "The MAC address entered here will be used as hardware address for the network device this connection is activated on. This feature is known as MAC cloning or spoofing. Example: 11:22:33:44:55:66"
+msgstr "Địa chỉ MAC nhập ở đây sẽ được dùng làm địa chỉ phần cứng cho thiết bị mạng mà kết nối này được kích hoạt trên đó. Tính năng này gọi là nhân bản hoặc giả mạo địa chỉ MAC. Ví dụ: 11:22:33:44:55:66"
+
+msgctxt "The VPN connection failed"
+msgid "Failed"
+msgstr "Thất bại"
+
+msgctxt "The VPN connection is active"
+msgid "Activated"
+msgstr "Đã kích hoạt"
+
+msgctxt "The VPN connection is being established"
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+msgctxt "The VPN connection is disconnected"
+msgid "Failed"
+msgstr "Thất bại"
+
+msgctxt "The VPN connection is getting an IP address"
+msgid "Setting network address"
+msgstr "Đang đặt địa chỉ mạng"
+
+msgctxt "The VPN connection is preparing to connect"
+msgid "Preparing to connect"
+msgstr "Đang chuẩn bị kết nối"
+
+msgctxt "The VPN connection needs authorization credentials"
+msgid "Needs authorization"
+msgstr "Cần cấp quyền"
+
+msgid "The name of the Wi-Fi network to connect to"
+msgstr "Tên của mạng Wi-Fi cần kết nối tới"
+
+msgctxt "The state of the VPN connection is unknown"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgctxt "There is no active network connection"
+msgid "Disconnected"
+msgstr "Đã ngắt kết nối"
+
+msgid ""
+"This option locks the connection to the Wi-Fi network associated to the specified band. This setting depends\n"
+" on specific driver capability and may not work with all drivers"
+msgstr ""
+"Lựa chọn này khoá kết nối vào mạng Wi-Fi thuộc băng tần đã chỉ định. Thiết lập này phụ thuộc\n"
+" vào khả năng của trình điều khiển và có thể không hoạt động với mọi trình điều khiển"
+
+msgid ""
+"This option locks this connection to the network device specified by its\n"
+"permanent MAC address entered here. Example: 00:11:22:33:44:55"
+msgstr ""
+"Lựa chọn này khoá kết nối vào thiết bị mạng được chỉ định bằng\n"
+"địa chỉ MAC cố định nhập ở đây. Ví dụ: 00:11:22:33:44:55"
+
+msgid "This option locks this connection to the network device specified by its permanent MAC address entered here. Example: 00:11:22:33:44:55"
+msgstr "Lựa chọn này khoá kết nối vào thiết bị mạng được chỉ định bằng địa chỉ MAC cố định nhập ở đây. Ví dụ: 00:11:22:33:44:55"
+
+msgid "This password is not required"
+msgstr "Mật khẩu này không bắt buộc"
+
+msgid ""
+"Timeout in milliseconds used to check for the presence of duplicate IP addresses on the network.\n"
+"\n"
+"0 disables the check, -1 lets NetworkManager decide."
+msgstr ""
+"Thời gian chờ tính bằng mili giây dùng để kiểm tra xem có địa chỉ IP trùng lặp trên mạng hay không.\n"
+"\n"
+"0 tắt việc kiểm tra, -1 để NetworkManager quyết định."
+
+msgid "Transport mode:"
+msgstr "Chế độ truyền tải:"
+
+msgid "Tunneled TLS (TTLS)"
+msgstr "TLS qua đường hầm (TTLS)"
+
+msgid "Type"
+msgstr "Kiểu"
+
+msgid "Type:"
+msgstr "Kiểu:"
+
+msgid "UMTS"
+msgstr "UMTS"
+
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgctxt "Unknown cellular access technology"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "Unknown connection type"
+msgstr "Kiểu kết nối không rõ"
+
+msgid "Unknown error."
+msgstr "Lỗi không rõ."
+
+msgid "Unknown modem capabilities."
+msgstr "Không rõ khả năng của modem."
+
+msgid "Unknown registration status."
+msgstr "Không rõ trạng thái đăng ký."
+
+msgid "Upload"
+msgstr "Tải lên"
+
+msgid "Use 802.1x security for this connection"
+msgstr "Dùng bảo mật 802.1x cho kết nối này"
+
+msgid "Use BSD data compression"
+msgstr "Dùng nén dữ liệu BSD"
+
+msgid "Use Deflate data compression"
+msgstr "Dùng nén dữ liệu Deflate"
+
+msgid "Use IPv6"
+msgstr "Dùng IPv6"
+
+msgid "Use MPPE Encryption"
+msgstr "Dùng mã hoá MPPE"
+
+msgid "Use Microsoft Point-to-Point Encryption"
+msgstr "Dùng mã hoá điểm tới điểm của Microsoft"
+
+msgid "Use TCP header compression"
+msgstr "Dùng nén phần đầu TCP"
+
+msgid "Use a TAP device"
+msgstr "Dùng thiết bị TAP"
+
+msgid "Use a different MAC address instead of your network adapter's real address."
+msgstr "Dùng một địa chỉ MAC khác thay cho địa chỉ thật của bộ điều hợp mạng."
+
+msgid "Use custom gateway port:"
+msgstr "Dùng cổng tự chọn của cổng kết nối:"
+
+msgid "Use custom tunnel Maximum Transmission Unit (MTU):"
+msgstr "Dùng đơn vị truyền tối đa (MTU) tự chọn cho đường hầm:"
+
+msgid "Use custom unit number:"
+msgstr "Dùng số đơn vị tự chọn:"
+
+msgid "Use only for resources on this connection"
+msgstr "Chỉ dùng cho các tài nguyên trên kết nối này"
+
+msgid "Use point-to-point encryption (MPPE)"
+msgstr "Dùng mã hoá điểm tới điểm (MPPE)"
+
+msgid "Use stateful MPPE"
+msgstr "Dùng MPPE có trạng thái"
+
+msgid "Use stateful encryption"
+msgstr "Dùng mã hoá có trạng thái"
+
+msgid "Use this field to specify one or more DNS domains to search. Use ',' to separate entries."
+msgstr "Dùng trường này để chỉ định một hoặc nhiều miền DNS cần tìm kiếm. Dùng ',' để phân cách các mục."
+
+msgid ""
+"Use this field to specify the DHCP client ID which is a string sent to the DHCP server\n"
+"to identify the local machine that the DHCP server may use to customize the DHCP\n"
+"lease and options."
+msgstr ""
+"Dùng trường này để chỉ định mã máy khách DHCP, là một chuỗi được gửi tới máy chủ DHCP\n"
+"để nhận diện máy cục bộ, mà máy chủ DHCP có thể dùng để tuỳ chỉnh thời hạn cấp phát\n"
+"và các lựa chọn DHCP."
+
+msgid "Use this field to specify the DHCP client ID which is a string sent to the DHCP server to identify the local machine that the DHCP server may use to customize the DHCP lease and options."
+msgstr "Dùng trường này để chỉ định mã máy khách DHCP, là một chuỗi được gửi tới máy chủ DHCP để nhận diện máy cục bộ, mà máy chủ DHCP có thể dùng để tuỳ chỉnh thời hạn cấp phát và các lựa chọn DHCP."
+
+msgid "Use this field to specify the IP address(es) of one or more DNS servers. Use ',' to separate entries."
+msgstr "Dùng trường này để chỉ định địa chỉ IP của một hoặc nhiều máy chủ DNS. Dùng ',' để phân cách các mục."
+
+msgid "User certificate:"
+msgstr "Chứng chỉ người dùng:"
+
+msgid "Username:"
+msgstr "Tên người dùng:"
+
+msgid "Users allowed to activate the connection"
+msgstr "Người dùng được phép kích hoạt kết nối"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "VLAN id:"
+msgstr "Mã VLAN:"
+
+msgid "VLAN interface name:"
+msgstr "Tên giao diện VLAN:"
+
+msgid "VLan (%1)"
+msgstr "VLAN (%1)"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "VPN (%1)"
+msgstr "VPN (%1)"
+
+msgid "VPN Plugin"
+msgstr "Phần cài cắm VPN"
+
+msgid "VPN connections"
+msgstr "Kết nối VPN"
+
+msgid "Version 0"
+msgstr "Phiên bản 0"
+
+msgid "Version 1"
+msgstr "Phiên bản 1"
+
+msgid "Virtual connections"
+msgstr "Kết nối ảo"
+
+msgid "Visibility:"
+msgstr "Hiển thị:"
+
+msgid "Vlan"
+msgstr "VLAN"
+
+msgid "Vlan ID"
+msgstr "Mã VLAN"
+
+msgid "WEP 128-bit Passphrase"
+msgstr "Cụm mật khẩu WEP 128-bit"
+
+msgid "WEP 40/128-bit key (Hex)"
+msgstr "Khoá WEP 40/128-bit (Hex)"
+
+msgid "WEP index:"
+msgstr "Chỉ số WEP:"
+
+msgid "WEP key 128 bits"
+msgstr "Khoá WEP 128 bit"
+
+msgid "WEP key 40/128 bits (Hex or ASCII)"
+msgstr "Khoá WEP 40/128 bit (Hex hoặc ASCII)"
+
+msgid "WPA/WPA2 Enterprise"
+msgstr "WPA/WPA2 doanh nghiệp"
+
+msgid "WPA/WPA2 Personal"
+msgstr "WPA/WPA2 cá nhân"
+
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 doanh nghiệp"
+
+msgid "WPA2/WPA3 Personal"
+msgstr "WPA2/WPA3 cá nhân"
+
+msgid "WPA3 Enterprise 192-bit"
+msgstr "WPA3 doanh nghiệp 192-bit"
+
+msgid "WPA3 Personal"
+msgstr "WPA3 cá nhân"
+
+msgid ""
+"When connecting to IPv4-capable networks, allows the connection to complete if\n"
+"IPv6 configuration fails but IPv4 configuration succeeds"
+msgstr ""
+"Khi kết nối tới các mạng hỗ trợ IPv4, cho phép kết nối hoàn tất nếu\n"
+"cấu hình IPv6 thất bại nhưng cấu hình IPv4 thành công"
+
+msgid "When connecting to IPv4-capable networks, allows the connection to complete if IPv6 configuration fails but IPv4 configuration succeeds"
+msgstr "Khi kết nối tới các mạng hỗ trợ IPv4, cho phép kết nối hoàn tất nếu cấu hình IPv6 thất bại nhưng cấu hình IPv4 thành công"
+
+msgid ""
+"Whether to automatically add routes for the AllowedIPs ranges\n"
+"of the peers."
+msgstr ""
+"Có tự động thêm tuyến đường cho các dải AllowedIPs\n"
+"của các máy ngang hàng hay không."
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wi-Fi (shared)"
+msgstr "Wi-Fi (chia sẻ)"
+
+msgid "Wi-Fi Security"
+msgstr "Bảo mật Wi-Fi"
+
+msgid ""
+"Wi-Fi network mode:\n"
+"• Infrastructure: connect to a Wi-Fi router (normal mode)\n"
+"• Ad-hoc: create a direct peer-to-peer network\n"
+"• Access Point: turn this computer into a Wi-Fi hotspot"
+msgstr ""
+"Chế độ mạng Wi-Fi:\n"
+"• Hạ tầng: kết nối tới một bộ định tuyến Wi-Fi (chế độ thông thường)\n"
+"• Ad-hoc: tạo một mạng ngang hàng trực tiếp\n"
+"• Điểm truy cập: biến máy tính này thành điểm phát sóng Wi-Fi"
+
+msgctxt "Wi-Fi signal strength percentage indicator"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Wifi Security"
+msgstr "Bảo mật Wi-Fi"
+
+msgid "WireGuard"
+msgstr "WireGuard"
+
+msgid "WireGuard Interface"
+msgstr "Giao diện WireGuard"
+
+msgid "WireGuard Settings"
+msgstr "Thiết lập WireGuard"
+
+msgid "WireGuard VPN"
+msgstr "VPN WireGuard"
+
+msgid "Wired"
+msgstr "Có dây"
+
+msgid "Wired Ethernet"
+msgstr "Ethernet có dây"
+
+msgid "Wired Ethernet (shared)"
+msgstr "Ethernet có dây (chia sẻ)"
+
+msgid "Wired Interface (%1)"
+msgstr "Giao diện có dây (%1)"
+
+msgid "Wireless Interface (%1)"
+msgstr "Giao diện không dây (%1)"
+
+msgid ""
+"Wireless channel to use for the Wi-Fi connection. The device will only join (or create for Ad-Hoc networks)\n"
+"a Wi-Fi network on the specified channel"
+msgstr ""
+"Kênh không dây dùng cho kết nối Wi-Fi. Thiết bị sẽ chỉ tham gia (hoặc tạo, với mạng Ad-hoc)\n"
+"một mạng Wi-Fi trên kênh đã chỉ định"
+
+msgctxt "Wireless connection frequency"
+msgid "%1 GHz"
+msgstr "%1 GHz"
+
+msgid "Yes"
+msgstr "Có"
+
+msgctxt "a secondary connection (e.g. VPN) has to be activated first to continue"
+msgid "Waiting for a secondary connection"
+msgstr "Đang chờ một kết nối phụ"
+
+msgctxt "bond link monitoring"
+msgid "ARP"
+msgstr "ARP"
+
+msgctxt "bond link monitoring"
+msgid "MII (recommended)"
+msgstr "MII (khuyên dùng)"
+
+msgctxt "bond mode"
+msgid "802.3ad"
+msgstr "802.3ad"
+
+msgctxt "bond mode"
+msgid "Active backup"
+msgstr "Dự phòng chủ động"
+
+msgctxt "bond mode"
+msgid "Adaptive load balancing"
+msgstr "Cân bằng tải thích ứng"
+
+msgctxt "bond mode"
+msgid "Adaptive transmit load balancing"
+msgstr "Cân bằng tải truyền thích ứng"
+
+msgctxt "bond mode"
+msgid "Broadcast"
+msgstr "Phát quảng bá"
+
+msgctxt "bond mode"
+msgid "Round-robin"
+msgstr "Xoay vòng"
+
+msgctxt "bond mode"
+msgid "XOR"
+msgstr "XOR"
+
+msgctxt "connection speed"
+msgid "%1 Bit/s"
+msgstr "%1 Bit/s"
+
+msgctxt "connection speed"
+msgid "%1 GBit/s"
+msgstr "%1 GBit/s"
+
+msgctxt "connection speed"
+msgid "%1 MBit/s"
+msgstr "%1 MBit/s"
+
+msgctxt "description of configuring hardware network interface state"
+msgid "Configuring interface"
+msgstr "Đang cấu hình giao diện"
+
+msgctxt "description of preparing to connect network interface state"
+msgid "Preparing to connect"
+msgstr "Đang chuẩn bị kết nối"
+
+msgctxt "description of unavailable network interface state"
+msgid "Unavailable"
+msgstr "Không khả dụng"
+
+msgctxt "description of unconnected network interface state"
+msgid "Not connected"
+msgstr "Chưa kết nối"
+
+msgctxt "description of unknown network interface state"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgctxt "description of unmanaged network interface state"
+msgid "Unmanaged"
+msgstr "Không được quản lý"
+
+msgctxt "description of waiting for authentication network interface state"
+msgid "Waiting for authorization"
+msgstr "Đang chờ cấp quyền"
+
+msgid "eSIM is not initialized."
+msgstr "eSIM chưa được khởi tạo."
+
+msgid "fwmark:"
+msgstr "fwmark:"
+
+msgctxt "global connection state"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgctxt "infiniband transport mode"
+msgid "Connected"
+msgstr "Kết nối"
+
+msgctxt "infiniband transport mode"
+msgid "Datagram"
+msgstr "Datagram"
+
+msgctxt "interface state"
+msgid "Error: Invalid state"
+msgstr "Lỗi: Trạng thái không hợp lệ"
+
+msgctxt "is other action required to fully connect? captive portals, etc."
+msgid "Checking further connectivity"
+msgstr "Đang kiểm tra thêm khả năng kết nối"
+
+msgctxt "like in Username for athentication"
+msgid "Username"
+msgstr "Tên người dùng"
+
+msgctxt "like in this setting is Disabled"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "like in this setting is Disabled"
+msgid "Ignored"
+msgstr "Bỏ qua"
+
+msgctxt "like in use Any configuration"
+msgid "Any"
+msgstr "Bất kỳ"
+
+msgctxt "like in use Manual configuration"
+msgid "Manual"
+msgstr "Thủ công"
+
+msgctxt "network interface connected state label"
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgctxt "network interface connected state label"
+msgid "Connected to %1"
+msgstr "Đã kết nối tới %1"
+
+msgctxt "network interface connection failed state label"
+msgid "Connection Failed"
+msgstr "Kết nối thất bại"
+
+msgctxt "network interface disconnecting state label"
+msgid "Deactivating connection"
+msgstr "Đang ngừng kích hoạt kết nối"
+
+msgctxt "network interface doing dhcp request in most cases"
+msgid "Setting network address"
+msgstr "Đang đặt địa chỉ mạng"
+
+msgctxt "no security"
+msgid "None"
+msgstr "Không"
+
+msgctxt "possible SIM lock reason"
+msgid "Lock reason unknown."
+msgstr "Không rõ lý do khoá."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem is unlocked."
+msgstr "Modem đã được mở khoá."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the PH-FSIM PIN code."
+msgstr "Modem cần mã PIN PH-FSIM."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the PH-FSIM PUK code."
+msgstr "Modem cần mã PUK PH-FSIM."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the PIN code."
+msgstr "Modem cần mã PIN."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the corporate PIN code."
+msgstr "Modem cần mã PIN doanh nghiệp."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the corporate PUK code."
+msgstr "Modem cần mã PUK doanh nghiệp."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the network PIN code."
+msgstr "Modem cần mã PIN mạng."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the network PUK code."
+msgstr "Modem cần mã PUK mạng."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the network subset PIN code."
+msgstr "Modem cần mã PIN tập con mạng."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the network subset PUK code."
+msgstr "Modem cần mã PUK tập con mạng."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the service provider PIN code."
+msgstr "Modem cần mã PIN nhà cung cấp dịch vụ."
+
+msgctxt "possible SIM lock reason"
+msgid "Modem requires the service provider PUK code."
+msgstr "Modem cần mã PUK nhà cung cấp dịch vụ."
+
+msgctxt "possible SIM lock reason"
+msgid "SIM requires the PIN code."
+msgstr "SIM cần mã PIN."
+
+msgctxt "possible SIM lock reason"
+msgid "SIM requires the PIN2 code."
+msgstr "SIM cần mã PIN2."
+
+msgctxt "possible SIM lock reason"
+msgid "SIM requires the PUK code."
+msgstr "SIM cần mã PUK."
+
+msgctxt "possible SIM lock reason"
+msgid "SIM requires the PUK2 code."
+msgstr "SIM cần mã PUK2."
+
+msgctxt "privacy disabled"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "seconds"
+msgid " s"
+msgstr " giây"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "ADSL"
+msgstr "ADSL"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Infiniband"
+msgstr "InfiniBand"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Loopback"
+msgstr "Loopback"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Mobile Broadband"
+msgstr "Băng rộng di động"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Serial Modem"
+msgstr "Modem nối tiếp"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Virtual (bond)"
+msgstr "Ảo (bond)"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Virtual (bridge)"
+msgstr "Ảo (cầu nối)"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Virtual (team)"
+msgstr "Ảo (team)"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Virtual (vlan)"
+msgstr "Ảo (VLAN)"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgctxt "title of the interface widget in nm's popup"
+msgid "Wired Ethernet"
+msgstr "Ethernet có dây"
+
+msgctxt "wireless network cipher"
+msgid "802.1x"
+msgstr "802.1x"
+
+msgctxt "wireless network cipher"
+msgid "Group CCMP"
+msgstr "CCMP nhóm"
+
+msgctxt "wireless network cipher"
+msgid "Group TKIP"
+msgstr "TKIP nhóm"
+
+msgctxt "wireless network cipher"
+msgid "Group WEP104"
+msgstr "WEP104 nhóm"
+
+msgctxt "wireless network cipher"
+msgid "Group WEP40"
+msgstr "WEP40 nhóm"
+
+msgctxt "wireless network cipher"
+msgid "PSK"
+msgstr "PSK"
+
+msgctxt "wireless network cipher"
+msgid "Pairwise CCMP"
+msgstr "CCMP cặp"
+
+msgctxt "wireless network cipher"
+msgid "Pairwise TKIP"
+msgstr "TKIP cặp"
+
+msgctxt "wireless network cipher"
+msgid "Pairwise WEP104"
+msgstr "WEP104 cặp"
+
+msgctxt "wireless network cipher"
+msgid "Pairwise WEP40"
+msgstr "WEP40 cặp"
+
+msgctxt "wireless network operation mode"
+msgid "Access point"
+msgstr "Điểm truy cập"
+
+msgctxt "wireless network operation mode"
+msgid "Adhoc"
+msgstr "Ad-hoc"
+
+msgctxt "wireless network operation mode"
+msgid "Infrastructure"
+msgstr "Hạ tầng"
+
+msgctxt "wireless network operation mode"
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "…"
+msgstr "…"

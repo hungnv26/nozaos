@@ -3,7 +3,8 @@
 Importing this module is the first thing every test file does. It points the
 folders the core writes to (settings, history, skills) at a throwaway place
 and blanks the API key, so that no test can read or change the settings,
-the conversations or the password store of whoever runs it. CoreTestCase then
+the conversations or the password store of whoever runs it. It also keeps
+the core's texts in English, which is what the tests compare with. CoreTestCase then
 gives each single test a fresh folder of its own.
 
 Run the tests from the top of the repo:
@@ -39,6 +40,10 @@ def safe_environment(home):
         "NOZAOS_AI_KEY": "",
         # Instead of /usr/share/nozaos/skills, which exists on a real NozaOS.
         "NOZAOS_SKILLS_DIR": str(home / "system-skills"),
+        # Instead of /usr/share/locale: with no translations to find, the
+        # core's texts are English whatever language the desktop of whoever
+        # runs the tests is in. test_i18n.py tries the other languages.
+        "NOZAOS_LOCALE_DIR": str(home / "no-translations"),
     }
 
 

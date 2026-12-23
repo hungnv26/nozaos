@@ -1,0 +1,58 @@
+# kcmkwinscreenedges: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " px"
+msgstr " px"
+
+msgid "&Corner barrier:"
+msgstr "Rào chắn ở góc:"
+
+msgid "&Edge barrier:"
+msgstr "Rào chắn ở cạnh:"
+
+msgctxt "@info:tooltip"
+msgid "Additional distance the pointer needs to travel to cross screen edges."
+msgstr "Quãng đường con trỏ phải đi thêm để vượt qua cạnh màn hình."
+
+msgctxt "@info:tooltip"
+msgid "Prevents the pointer from crossing at screen corners."
+msgstr "Ngăn con trỏ vượt qua ở các góc màn hình."
+
+msgid "Always enabled"
+msgstr "Luôn bật"
+
+msgid "Amount of time required for the mouse pointer to be pushed against the edge of the screen before the action is triggered"
+msgstr "Khoảng thời gian con trỏ chuột phải được đẩy vào cạnh màn hình trước khi hành động được kích hoạt"
+
+msgid "Change desktop when the mouse pointer is pushed against the edge of the screen"
+msgstr "Đổi bàn làm việc khi con trỏ chuột được đẩy vào cạnh màn hình"
+
+msgid "Grid"
+msgstr "Lưới"
+
+msgid "Here you can enable or disable the virtual corner barrier between screens. The barrier prevents the pointer from moving to another screen when it is already touching a screen corner. This makes it easier to trigger user interface elements like maximized windows' close buttons when using multiple screens."
+msgstr "Ở đây bạn có thể bật hoặc tắt rào chắn ảo ở góc giữa các màn hình. Rào chắn ngăn con trỏ chuyển sang màn hình khác khi nó đang chạm vào một góc màn hình. Nhờ đó, khi dùng nhiều màn hình, bạn dễ kích hoạt các thành phần giao diện như nút đóng của cửa sổ đã phóng to hơn."
+
+msgid "Here you can set size of the edge barrier between different screens. The barrier adds additional distance you have to move your pointer before it crosses the edge onto the other screen. This makes it easier to access user interface elements like Plasma Panels that are located on an edge between screens."
+msgstr "Ở đây bạn có thể đặt kích thước của rào chắn ở cạnh giữa các màn hình. Rào chắn kéo dài thêm quãng đường bạn phải di con trỏ trước khi nó vượt qua cạnh sang màn hình kia. Nhờ đó, bạn dễ truy cập các thành phần giao diện nằm ở cạnh giữa các màn hình hơn, như các bảng Plasma."
+
+msgid "None"
+msgstr "Không"
+
+msgid "Only when moving windows"
+msgstr "Chỉ khi di chuyển cửa sổ"
+
+msgid "Overview"
+msgstr "Tổng quan"
+
+msgid "You can trigger an action by pushing the mouse pointer against the corresponding screen edge or corner."
+msgstr "Bạn có thể kích hoạt một hành động bằng cách đẩy con trỏ chuột vào cạnh hoặc góc màn hình tương ứng."

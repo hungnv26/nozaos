@@ -1,0 +1,130 @@
+# kcmaudiocd: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 Encoder"
+msgstr "Bộ mã hoá %1"
+
+msgid "%{albumartist}"
+msgstr "%{albumartist}"
+
+msgid "%{albumtitle}"
+msgstr "%{albumtitle}"
+
+msgid "%{albumtitle}/%{albumartist}"
+msgstr "%{albumtitle}/%{albumartist}"
+
+msgid "%{genre}"
+msgstr "%{genre}"
+
+msgid "%{number}"
+msgstr "%{number}"
+
+msgid "%{title}"
+msgstr "%{title}"
+
+msgid "%{trackartist}"
+msgstr "%{trackartist}"
+
+msgid "%{year}"
+msgstr "%{year}"
+
+msgid "&General"
+msgstr "Chung"
+
+msgid "&Names"
+msgstr "Tên"
+
+msgid "&Skip on errors"
+msgstr "Bỏ qua khi gặp lỗi"
+
+msgid "Album Artist"
+msgstr "Nghệ sĩ của album"
+
+msgid "Album Name"
+msgstr "Tên album"
+
+msgid "Album Title"
+msgstr "Tiêu đề album"
+
+msgid "Cool artist - example audio file.wav"
+msgstr "Nghệ sĩ hay - tệp âm thanh ví dụ.wav"
+
+msgid "Encoder Priority"
+msgstr "Độ ưu tiên của bộ mã hoá"
+
+msgid "Example"
+msgstr "Ví dụ"
+
+msgid "File &Location"
+msgstr "Địa điểm tệp"
+
+msgid "File Name (without extension)"
+msgstr "Tên tệp (không có phần mở rộng)"
+
+msgid "Genre"
+msgstr "Thể loại"
+
+msgid "Highest"
+msgstr "Cao nhất"
+
+msgid "If you uncheck this option, the KIO worker will not try to use error correction which can be useful for reading damaged CDs. However, this feature can be problematic in some cases, so you can switch it off here."
+msgstr "Nếu bạn bỏ chọn lựa chọn này, tiến trình KIO sẽ không thử dùng tính năng sửa lỗi, vốn có thể có ích khi đọc các đĩa CD bị hỏng. Tuy nhiên, tính năng này có thể gây rắc rối trong một số trường hợp, nên bạn có thể tắt nó ở đây."
+
+msgid "Input:"
+msgstr "Đầu vào:"
+
+msgid "Lowest"
+msgstr "Thấp nhất"
+
+msgid "Name Regular Expression Replacement"
+msgstr "Thay thế tên bằng biểu thức chính quy"
+
+msgid "Normal"
+msgstr "Thường"
+
+msgid "Output:"
+msgstr "Đầu ra:"
+
+msgid ""
+"Regular expression used on all file names. For example using selection \" \" and replace with \"_\" would replace all the spaces with underlines.\n"
+msgstr ""
+"Biểu thức chính quy dùng cho mọi tên tệp. Ví dụ, chọn \" \" và thay bằng \"_\" sẽ thay mọi dấu cách bằng dấu gạch dưới.\n"
+
+msgid "Replace with:"
+msgstr "Thay bằng:"
+
+msgid "Selection:"
+msgstr "Phần chọn:"
+
+msgid "The following macros will be expanded:"
+msgstr "Các macro sau sẽ được khai triển:"
+
+msgid "This defines where files will appear in relation to the encoder root, you can use / to create subdirectories. E.g: %{albumartist}/%{albumtitle} "
+msgstr "Mục này xác định nơi các tệp xuất hiện so với thư mục gốc của bộ mã hoá, bạn có thể dùng / để tạo thư mục con. Ví dụ: %{albumartist}/%{albumtitle} "
+
+msgid "Track Artist"
+msgstr "Nghệ sĩ của bài"
+
+msgid "Track Number"
+msgstr "Số thứ tự bài"
+
+msgid "Track Title"
+msgstr "Tiêu đề bài"
+
+msgid "Use &error correction when reading the CD"
+msgstr "Dùng tính năng sửa lỗi khi đọc đĩa CD"
+
+msgid "Use file location macros"
+msgstr "Dùng macro địa điểm tệp"
+
+msgid "Year"
+msgstr "Năm"

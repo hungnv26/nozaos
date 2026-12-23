@@ -1,0 +1,78 @@
+# plasma_applet_org.kde.plasma.manageinputmethod: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:tray context menu"
+msgid "Disabled"
+msgstr "Tắt"
+
+msgctxt "@action:tray context menu"
+msgid "Touch and Tablet"
+msgstr "Cảm ứng và bảng vẽ"
+
+msgctxt "@action:tray context menu"
+msgid "Touch, Tablet, Mouse, and Touchpad"
+msgstr "Cảm ứng, bảng vẽ, chuột và bàn cảm ứng"
+
+msgctxt "@info:tooltip"
+msgid ""
+"Configured not to show automatically\n"
+"Click or tap to configure on-screen keyboard settings"
+msgstr ""
+"Được cấu hình để không tự động hiện\n"
+"Bấm hoặc chạm để cấu hình thiết lập bàn phím ảo"
+
+msgctxt "@info:tooltip"
+msgid ""
+"On-Screen Keyboard is visible\n"
+"Click or tap to hide the on-screen keyboard."
+msgstr ""
+"Bàn phím ảo đang hiện\n"
+"Bấm hoặc chạm để ẩn bàn phím ảo."
+
+msgctxt "@info:tooltip"
+msgid ""
+"On-Screen Keyboard: unavailable\n"
+"Click or tap to configure on-screen keyboard settings"
+msgstr ""
+"Bàn phím ảo: không khả dụng\n"
+"Bấm hoặc chạm để cấu hình thiết lập bàn phím ảo"
+
+msgctxt "@info:tooltip"
+msgid ""
+"Shows automatically when interacting with a text field\n"
+"Click or tap to configure on-screen keyboard settings"
+msgstr ""
+"Tự động hiện khi tương tác với một ô nhập văn bản\n"
+"Bấm hoặc chạm để cấu hình thiết lập bàn phím ảo"
+
+msgctxt "@info:tooltip"
+msgid ""
+"Shows automatically when tapping a text field\n"
+"Tap to configure on-screen keyboard settings"
+msgstr ""
+"Tự động hiện khi chạm vào một ô nhập văn bản\n"
+"Chạm để cấu hình thiết lập bàn phím ảo"
+
+msgctxt "@info:tooltip Hardware emulation mode means it acts like a regular dumb keyboard (no input-method features like preedit/word suggestions/etc)"
+msgid ""
+"No supported text field is currently active\n"
+"Click or tap to show in hardware keyboard emulation mode."
+msgstr ""
+"Hiện không có ô nhập văn bản được hỗ trợ nào đang hoạt động\n"
+"Bấm hoặc chạm để hiện ở chế độ giả lập bàn phím cứng."
+
+msgid "On-Screen Keyboard"
+msgstr "Bàn phím ảo"
+
+msgctxt "Opens the system settings module"
+msgid "Configure On-Screen Keyboards…"
+msgstr "Cấu hình bàn phím ảo…"

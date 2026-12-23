@@ -1,0 +1,103 @@
+# kcm_kwinxwayland: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "See Allowed Applications…"
+msgstr "Xem các ứng dụng được phép…"
+
+msgctxt "@info:tooltip %1 is the name of the app/binary"
+msgid "Do not allow %1 to control the pointer and keyboard without asking"
+msgstr "Không cho phép %1 điều khiển con trỏ và bàn phím mà không hỏi"
+
+msgctxt "@info:usagetip"
+msgid "High security; push-to-talk and other modifier-only global shortcuts will work in X11 apps"
+msgstr "Bảo mật cao; bấm-để-nói và các phím tắt toàn cục chỉ gồm phím bổ trợ khác sẽ hoạt động trong ứng dụng X11"
+
+msgctxt "@info:usagetip"
+msgid "Least secure; all X11 apps will be able to see any text you type into any application"
+msgstr "Kém bảo mật nhất; mọi ứng dụng X11 sẽ có thể thấy bất kì văn bản nào bạn gõ vào bất kì ứng dụng nào"
+
+msgctxt "@info:usagetip"
+msgid "Least secure; all X11 apps will be able to take control of the computer"
+msgstr "Kém bảo mật nhất; mọi ứng dụng X11 sẽ có thể chiếm quyền điều khiển máy tính"
+
+msgctxt "@info:usagetip"
+msgid "Legacy X11 apps with global shortcuts and other features accessed while running in the background need to be able to listen for keystrokes all the time.<nl/><nl/>If you use any of these apps, you can choose your preferred balance of security and compatibility here."
+msgstr "Các ứng dụng X11 kiểu cũ có phím tắt toàn cục và các tính năng khác được dùng khi chạy nền cần có khả năng lắng nghe phím bấm mọi lúc.<nl/><nl/>Nếu bạn dùng ứng dụng nào như vậy, bạn có thể chọn mức cân bằng giữa bảo mật và tương thích mà bạn muốn ở đây."
+
+msgctxt "@info:usagetip"
+msgid "Moderate security; XWayland-using apps claiming to be something on this list will be able to take control of the computer, because XWayland-using apps’ identities can’t be verified"
+msgstr "Bảo mật vừa phải; các ứng dụng dùng XWayland tự nhận là một thứ trong danh sách này sẽ có thể chiếm quyền điều khiển máy tính, vì danh tính của các ứng dụng dùng XWayland không thể được xác minh"
+
+msgctxt "@info:usagetip"
+msgid "Moderate security; all global shortcuts will work in X11 apps"
+msgstr "Bảo mật vừa phải; mọi phím tắt toàn cục sẽ hoạt động trong ứng dụng X11"
+
+msgctxt "@info:usagetip"
+msgid "Moderate security; global shortcuts involving mouse buttons will work in X11 apps"
+msgstr "Bảo mật vừa phải; các phím tắt toàn cục có dùng nút chuột sẽ hoạt động trong ứng dụng X11"
+
+msgctxt "@info:usagetip"
+msgid "Most secure; global shortcuts will not work in X11 apps"
+msgstr "Bảo mật nhất; phím tắt toàn cục sẽ không hoạt động trong ứng dụng X11"
+
+msgctxt "@info:usagetip"
+msgid "Note that using this setting will drastically reduce system security and permit malicious software to take complete control of your pointer and keyboard. Make sure you understand and accept this risk."
+msgstr "Lưu ý rằng dùng thiết lập này sẽ làm giảm nghiêm trọng độ bảo mật của hệ thống và cho phép phần mềm độc hại chiếm toàn quyền điều khiển con trỏ và bàn phím của bạn. Hãy chắc chắn rằng bạn hiểu và chấp nhận rủi ro này."
+
+msgctxt "@info:usagetip"
+msgid "Note that using this setting will reduce system security and permit malicious software to steal passwords and spy on the text that you type. Make sure you understand and accept this risk."
+msgstr "Lưu ý rằng dùng thiết lập này sẽ làm giảm độ bảo mật của hệ thống và cho phép phần mềm độc hại đánh cắp mật khẩu và theo dõi văn bản bạn gõ. Hãy chắc chắn rằng bạn hiểu và chấp nhận rủi ro này."
+
+msgctxt "@option:check Allowed control of pointer and keyboard without asking for permissions for allowed apps"
+msgid "Allowed apps"
+msgstr "Ứng dụng được phép"
+
+msgctxt "@option:radio Allow control of pointer and keyboard without asking for permission"
+msgid "Allow without asking for permission"
+msgstr "Cho phép mà không hỏi xin phép"
+
+msgctxt "@option:radio Listening for keystrokes is allowed for…"
+msgid "As above, plus any key pressed while the Control, Alt, or Meta key is also pressed"
+msgstr "Như trên, cộng thêm bất kì phím nào được nhấn trong khi phím Control, Alt hoặc Meta cũng đang được nhấn"
+
+msgctxt "@option:radio Listening for keystrokes is allowed for…"
+msgid "Only the Meta, Control, Alt, and Shift keys"
+msgstr "Chỉ các phím Meta, Control, Alt và Shift"
+
+msgctxt "@option:radio Listening for keystrokes is always allowed"
+msgid "Always allowed"
+msgstr "Luôn cho phép"
+
+msgctxt "@option:radio Listening for keystrokes is prohibited"
+msgid "Prohibited"
+msgstr "Cấm"
+
+msgctxt "@option:radio Listening for mouse buttons is allowed"
+msgid "Allowed"
+msgstr "Cho phép"
+
+msgctxt "@title:group"
+msgid "Control of pointer and keyboard:"
+msgstr "Điều khiển con trỏ và bàn phím:"
+
+msgctxt "@title:group"
+msgid "Listening for keystrokes:"
+msgstr "Lắng nghe phím bấm:"
+
+msgctxt "@title:group"
+msgid "Listening for mouse buttons:"
+msgstr "Lắng nghe nút chuột:"
+
+msgctxt "@title:window title of the page opened by the 'See allowed applications' button"
+msgid "Applications allowed to control the pointer and keyboard"
+msgstr "Các ứng dụng được phép điều khiển con trỏ và bàn phím"

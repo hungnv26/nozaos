@@ -1,0 +1,67 @@
+# plasma_calendar_alternatecalendar: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "%1 Day number %2 Translated month name in Ethiopian calendar %3 Year number %4 Full date in Ethiopian"
+msgid "%1 %2, %3 (%4)"
+msgstr "%1 %2, %3 (%4)"
+
+msgctxt "%1 Day number %2 Translated month name in Hebrew/Jewish calendar %3 Year number %4 Full date in Hebrew"
+msgid "%1 %2, %3 (%4)"
+msgstr "%1 %2, %3 (%4)"
+
+msgctxt "@info:tooltip"
+msgid "A positive offset signifies a later date, while a negative offset signifies an earlier date."
+msgstr "Độ lệch dương nghĩa là ngày muộn hơn, còn độ lệch âm nghĩa là ngày sớm hơn."
+
+msgctxt "@info:tooltip"
+msgid "This calendar is based on pure astronomical calculation. It doesn't consider any crescent visibility criteria."
+msgstr "Lịch này dựa trên tính toán thiên văn thuần tuý. Nó không xét đến bất kì tiêu chí nhìn thấy trăng lưỡi liềm nào."
+
+msgctxt "@item:inlist"
+msgid "Bikram Sambat"
+msgstr "Bikram Sambat"
+
+msgctxt "@item:inlist"
+msgid "Ethiopian Calendar"
+msgstr "Lịch Ethiopia"
+
+msgctxt "@item:inlist"
+msgid "Hebrew Calendar"
+msgstr "Lịch Do Thái"
+
+msgctxt "@item:inlist"
+msgid "Vietnamese Lunar Calendar"
+msgstr "Âm lịch Việt Nam"
+
+msgctxt "@item:inlist See https://cldr.unicode.org/development/development-process/design-proposals/islamic-calendar-types for more details"
+msgid "Islamic Calendar (Astronomical)"
+msgstr "Lịch Hồi giáo (thiên văn)"
+
+msgctxt "@item:inlist See https://cldr.unicode.org/development/development-process/design-proposals/islamic-calendar-types for more details"
+msgid "Islamic Calendar (Umm al-Qura)"
+msgstr "Lịch Hồi giáo (Umm al-Qura)"
+
+msgctxt "@item:inlist See https://cldr.unicode.org/development/development-process/design-proposals/islamic-calendar-types for more details"
+msgid "The Islamic Civil Calendar (Tabular)"
+msgstr "Lịch dân sự Hồi giáo (dạng bảng)"
+
+msgctxt "@label %1 Day number %2 Month name in Bikram Sambat %3 Year number"
+msgid "%1 %2, %3"
+msgstr "%1 %2, %3"
+
+msgctxt "@label %1 Day number %2 Month name in Islamic Calendar %3 Year number %4 Islamic calendar date in Arabic"
+msgid "%1 %2, %3 (%4)"
+msgstr "%1 %2, %3 (%4)"
+
+msgctxt "@label date outside the officially published Bikram Sambat range"
+msgid " (approx.)"
+msgstr " (xấp xỉ)"

@@ -1,0 +1,23 @@
+# kstatusnotifieritem6_qt: text of this KDE library, which has no vi translation of its own.
+# msgctxt is the Qt context (the class or QML file the text belongs to). Built into a
+# .qm file by build_files/translations.py; texts not listed here stay in English.
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "KStatusNotifierItem"
+msgid "&Minimize"
+msgstr "Th&u nhỏ"
+
+msgctxt "KStatusNotifierItem"
+msgid "&Restore"
+msgstr "&Phục hồi"
+
+msgctxt "KStatusNotifierItem"
+msgid "Quit"
+msgstr "Thoát"

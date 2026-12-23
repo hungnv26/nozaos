@@ -1,0 +1,113 @@
+# kcm_componentchooser: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Force All to Open in %1"
+msgstr "Buộc tất cả mở bằng %1"
+
+msgctxt "@action:button"
+msgid "View Details"
+msgstr "Xem chi tiết"
+
+msgctxt "@action:button %1 is an application name"
+msgid "Open All in %1"
+msgstr "Mở tất cả bằng %1"
+
+msgctxt "@info:status"
+msgid "This application may not be able to open all file types."
+msgstr "Ứng dụng này có thể không mở được mọi kiểu tệp."
+
+msgctxt "@label %1 is a MIME type and %2 is an application name"
+msgid "%1 (Currently opens in %2)"
+msgstr "%1 (hiện đang mở bằng %2)"
+
+msgid "Archive manager:"
+msgstr "Trình quản lý kho trữ:"
+
+msgid "Configure Manually…"
+msgstr "Cấu hình thủ công…"
+
+msgctxt "Default calendar application"
+msgid "Calendar:"
+msgstr "Lịch:"
+
+msgctxt "Default phone app"
+msgid "Phone Numbers:"
+msgstr "Số điện thoại:"
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgctxt "Documents related application’s category’s name"
+msgid "Documents"
+msgstr "Tài liệu"
+
+msgid "Image viewer:"
+msgstr "Trình xem ảnh:"
+
+msgctxt "Internet related application’s category’s name"
+msgid "Internet"
+msgstr "Internet"
+
+msgctxt "Map related application’s category’s name"
+msgid "Map:"
+msgstr "Bản đồ:"
+
+msgctxt "Multimedia related application’s category’s name"
+msgid "Multimedia"
+msgstr "Đa phương tiện"
+
+msgid "Music player:"
+msgstr "Trình phát nhạc:"
+
+msgid "PDF viewer:"
+msgstr "Trình xem PDF:"
+
+msgid "Select default PDF viewer"
+msgstr "Chọn trình xem PDF mặc định"
+
+msgid "Select default archive manager"
+msgstr "Chọn trình quản lý kho trữ mặc định"
+
+msgid "Select default calendar application"
+msgstr "Chọn ứng dụng lịch mặc định"
+
+msgid "Select default image viewer"
+msgstr "Chọn trình xem ảnh mặc định"
+
+msgid "Select default music player"
+msgstr "Chọn trình phát nhạc mặc định"
+
+msgid "Select default text editor"
+msgstr "Chọn trình soạn văn bản mặc định"
+
+msgid "Select default video player"
+msgstr "Chọn trình phát phim mặc định"
+
+msgid "Text editor:"
+msgstr "Trình soạn văn bản:"
+
+msgid "This application can also open these file types:"
+msgstr "Ứng dụng này cũng mở được các kiểu tệp sau:"
+
+msgid "This application does not advertise support for the following file types, but may be able to open them anyway:"
+msgstr "Ứng dụng này không công bố hỗ trợ các kiểu tệp sau, nhưng dù vậy vẫn có thể mở được chúng:"
+
+msgctxt "Utilities related application’s category’s name"
+msgid "Utilities"
+msgstr "Tiện ích"
+
+msgid "Video player:"
+msgstr "Trình phát phim:"
+
+msgid "’%1’ seems to not support the following mimetypes associated with this kind of application: %2"
+msgstr "’%1’ có vẻ không hỗ trợ các kiểu MIME sau gắn với loại ứng dụng này: %2"

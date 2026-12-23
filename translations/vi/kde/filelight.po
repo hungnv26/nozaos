@@ -1,0 +1,333 @@
+# filelight: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid ""
+"\n"
+"%1 file, with an average size of %2"
+msgid_plural ""
+"\n"
+"%1 files, with an average size of %2"
+msgstr[0] ""
+"\n"
+"%1 tệp, kích thước trung bình %2"
+
+msgid "&Delete"
+msgstr "Xoá"
+
+msgid ""
+"(C) 2006 Max Howell\n"
+"(C) 2008-2014 Martin Sandsmark\n"
+"(C) 2017-2022 Harald Sitter"
+msgstr ""
+"(C) 2006 Max Howell\n"
+"(C) 2008-2014 Martin Sandsmark\n"
+"(C) 2017-2022 Harald Sitter"
+
+msgid "<qt><i>'%1'</i> will be <b>permanently</b> deleted.</qt>"
+msgstr "<qt><i>'%1'</i> sẽ bị xoá <b>vĩnh viễn</b>.</qt>"
+
+msgid "<qt>The folder at <i>'%1'</i> will be <b>recursively</b> and <b>permanently</b> deleted.</qt>"
+msgstr "<qt>Thư mục tại <i>'%1'</i> sẽ bị xoá <b>cùng mọi thứ bên trong</b> và <b>vĩnh viễn</b>.</qt>"
+
+msgctxt "@action"
+msgid "Add to Do Not Scan List"
+msgstr "Thêm vào danh sách không quét"
+
+msgctxt "@action"
+msgid "Copy to clipboard"
+msgstr "Chép vào bảng nháp"
+
+msgctxt "@action"
+msgid "Go to Overview"
+msgstr "Đi đến tổng quan"
+
+msgctxt "@action"
+msgid "Open Handbook"
+msgstr "Mở sổ tay"
+
+msgctxt "@action"
+msgid "Open Terminal Here"
+msgstr "Mở dòng lệnh tại đây"
+
+msgctxt "@action"
+msgid "Quit"
+msgstr "Thoát"
+
+msgctxt "@action"
+msgid "Rescan"
+msgstr "Quét lại"
+
+msgctxt "@action"
+msgid "Stop"
+msgstr "Dừng"
+
+msgctxt "@action"
+msgid "Up"
+msgstr "Lên"
+
+msgctxt "@action"
+msgid "Zoom In"
+msgstr "Phóng to"
+
+msgctxt "@action"
+msgid "Zoom Out"
+msgstr "Thu nhỏ"
+
+msgctxt "@action Open file or directory from context menu"
+msgid "Open"
+msgstr "Mở"
+
+msgctxt "@action Scan a user-selected folder"
+msgid "Choose Folder…"
+msgstr "Chọn thư mục…"
+
+msgctxt "@action Scan another folder"
+msgid "Other Folder…"
+msgstr "Thư mục khác…"
+
+msgctxt "@action Scan home folder"
+msgid "Home Folder"
+msgstr "Thư mục Nhà"
+
+msgctxt "@action Scan root folder"
+msgid "Root Folder"
+msgstr "Thư mục Gốc"
+
+msgctxt "@action configure app"
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgctxt "@action delete file or folder"
+msgid "Delete"
+msgstr "Xoá"
+
+msgctxt "@action focuses the filelight view on a given map segment"
+msgid "Center Map Here"
+msgstr "Đặt tâm bản đồ ở đây"
+
+msgctxt "@action opens about app page"
+msgid "About Filelight"
+msgstr "Thông tin về Filelight"
+
+msgctxt "@action rescan filelight map"
+msgid "Rescan"
+msgstr "Quét lại"
+
+msgctxt "@action:button remove list entry"
+msgid "Add…"
+msgstr "Thêm…"
+
+msgctxt "@action:button remove list entry"
+msgid "Resume scanning this folder"
+msgstr "Tiếp tục quét thư mục này"
+
+msgctxt "@info"
+msgid "Filelight analyzes disk usage so you can see what's using lots of space."
+msgstr "Filelight phân tích lượng dùng đĩa để bạn thấy thứ gì đang chiếm nhiều chỗ."
+
+msgctxt "@info"
+msgid "Filelight analyzes disk usage so you can see what's using lots of space. Choose a folder to proceed:"
+msgstr "Filelight phân tích lượng dùng đĩa để bạn thấy thứ gì đang chiếm nhiều chỗ. Chọn một thư mục để tiếp tục:"
+
+msgctxt "@info:notification"
+msgid "Error while deleting: %1"
+msgstr "Lỗi khi xoá: %1"
+
+msgctxt "@info:status"
+msgid "1 file shown"
+msgid_plural "%1 files shown"
+msgstr[0] "Đang hiện %1 tệp"
+
+msgctxt "@info:status"
+msgid "Failed to abort scan"
+msgstr "Huỷ lượt quét thất bại"
+
+msgctxt "@info:status"
+msgid "No files shown."
+msgstr "Không hiện tệp nào."
+
+msgctxt "@item:inlistbox Name of a color scheme to use for the graph view"
+msgid "From system color scheme"
+msgstr "Theo quy hoạch màu hệ thống"
+
+msgctxt "@item:inlistbox Name of a color scheme to use for the graph view"
+msgid "High contrast"
+msgstr "Tương phản cao"
+
+msgctxt "@item:inlistbox Name of a color scheme to use for the graph view"
+msgid "Rainbow"
+msgstr "Cầu vồng"
+
+msgctxt "@item:inmenu"
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgctxt "@item:inmenu"
+msgid "Scan"
+msgstr "Quét"
+
+msgctxt "@item:inmenu"
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgctxt "@label:slider"
+msgid "Color contrast:"
+msgstr "Độ tương phản màu:"
+
+msgctxt "@option:check Show files on other disks"
+msgid "Files on other disks"
+msgstr "Tệp trên các đĩa khác"
+
+msgctxt "@option:check Show files on remote filesystems"
+msgid "Files on remote filesystems"
+msgstr "Tệp trên hệ thống tệp ở xa"
+
+msgctxt "@option:check Show folders sidebar"
+msgid "Folders sidebar"
+msgstr "Thanh bên thư mục"
+
+msgctxt "@option:check Show small files"
+msgid "Small files"
+msgstr "Tệp nhỏ"
+
+msgctxt "@title"
+msgid "Overview"
+msgstr "Tổng quan"
+
+msgctxt "@title"
+msgid "Welcome to Filelight"
+msgstr "Chào mừng đến với Filelight"
+
+msgctxt "@title:group"
+msgid "Colors:"
+msgstr "Màu:"
+
+msgctxt "@title:group"
+msgid "Do not scan these folders"
+msgstr "Không quét các thư mục này"
+
+msgctxt "@title:group Show small files/show folders sidebar"
+msgid "Show:"
+msgstr "Hiện:"
+
+msgctxt "@title:window"
+msgid "Configure"
+msgstr "Cấu hình"
+
+msgid "Filelight only accepts absolute paths"
+msgstr "Filelight chỉ nhận đường dẫn tuyệt đối"
+
+msgid "Folder already ignored"
+msgstr "Thư mục đã được bỏ qua từ trước"
+
+msgid "Folder not found: %1"
+msgstr "Không tìm thấy thư mục: %1"
+
+msgid "Graphical disk-usage information"
+msgstr "Thông tin lượng dùng đĩa dạng đồ hoạ"
+
+msgid "Harald Sitter"
+msgstr "Harald Sitter"
+
+msgid "Help and support"
+msgstr "Trợ giúp và hỗ trợ"
+
+msgid "Icon"
+msgstr "Biểu tượng"
+
+msgid "Inspiration"
+msgstr "Nguồn cảm hứng"
+
+msgid "Laurent Montel"
+msgstr "Laurent Montel"
+
+msgid "Lukas Appelhans"
+msgstr "Lukas Appelhans"
+
+msgid "Maintainer"
+msgstr "Bảo trì viên"
+
+msgid "Martin Sandsmark"
+msgstr "Martin Sandsmark"
+
+msgid "Max Howell"
+msgstr "Max Howell"
+
+msgid "Mike Diehl"
+msgstr "Mike Diehl"
+
+msgid "No data available"
+msgstr "Không có dữ liệu"
+
+msgid "Nuno Pinheiro"
+msgstr "Nuno Pinheiro"
+
+msgid "Original author"
+msgstr "Tác giả gốc"
+
+msgid "Original documentation"
+msgstr "Tài liệu gốc"
+
+msgid "Path or URL to scan"
+msgstr "Đường dẫn hoặc URL cần quét"
+
+msgid "QtQuick Port"
+msgstr "Chuyển sang QtQuick"
+
+msgctxt "Scanned number of files and size so far"
+msgid "%1 File, %2"
+msgid_plural "%1 Files, %2"
+msgstr[0] "%1 tệp, %2"
+
+msgid "Select Folder to Scan"
+msgstr "Chọn thư mục để quét"
+
+msgid "Select path to ignore"
+msgstr "Chọn đường dẫn cần bỏ qua"
+
+msgid "Steffen Gerlach"
+msgstr "Steffen Gerlach"
+
+msgid "Sune Vuorela"
+msgstr "Sune Vuorela"
+
+msgid "The entered URL cannot be parsed"
+msgstr "Không phân tích được URL đã nhập"
+
+msgctxt "Tooltip of folder, %1 is number of files"
+msgid "%1 File"
+msgid_plural "%1 Files"
+msgstr[0] "%1 tệp"
+
+msgctxt "Tooltip of folder, %1 is number of files"
+msgid "%1 File (%2%)"
+msgid_plural "%1 Files (%2%)"
+msgstr[0] "%1 tệp (%2%)"
+
+msgid "Unable to enter: %1"
+msgstr "Không vào được: %1"
+
+msgid "You do not have access rights to this location."
+msgstr "Bạn không có quyền truy cập địa điểm này."
+
+msgid "[url]"
+msgstr "[url]"
+
+msgid "eg. /%1"
+msgstr "ví dụ: /%1"
+
+msgid "it is invalid."
+msgstr "nó không hợp lệ."
+
+msgctxt "part of tooltip indicating that the item under the mouse is clickable"
+msgid "Click to go up to parent directory"
+msgstr "Bấm để đi lên thư mục cha"

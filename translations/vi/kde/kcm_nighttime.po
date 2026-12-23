@@ -1,0 +1,118 @@
+# kcm_nighttime: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info"
+msgid "Modified from <link url='https://commons.wikimedia.org/wiki/File:World_location_map_(equirectangular_180).svg'>World location map</link> by TUBS / Wikimedia Commons / <link url='https://creativecommons.org/licenses/by-sa/3.0'>CC BY-SA 3.0</link>"
+msgstr "Sửa đổi từ <link url='https://commons.wikimedia.org/wiki/File:World_location_map_(equirectangular_180).svg'>World location map</link> của TUBS / Wikimedia Commons / <link url='https://creativecommons.org/licenses/by-sa/3.0'>CC BY-SA 3.0</link>"
+
+msgctxt "@info"
+msgid "Sunrise and sunset times cannot be determined at your location due to polar day. Choose custom times instead."
+msgstr "Không thể xác định giờ bình minh và hoàng hôn ở vị trí của bạn do hiện tượng ngày địa cực. Hãy chọn giờ tự chọn thay vào đó."
+
+msgctxt "@info"
+msgid "Sunrise and sunset times cannot be determined at your location due to polar night. Choose custom times instead."
+msgstr "Không thể xác định giờ bình minh và hoàng hôn ở vị trí của bạn do hiện tượng đêm địa cực. Hãy chọn giờ tự chọn thay vào đó."
+
+msgctxt "@info"
+msgid "Sunrise and sunset times cannot be reliably determined at your location. Choose custom times instead."
+msgstr "Không thể xác định một cách đáng tin cậy giờ bình minh và hoàng hôn ở vị trí của bạn. Hãy chọn giờ tự chọn thay vào đó."
+
+msgctxt "@info"
+msgid "The <application>%1</application> service will be used to periodically update the device's location. Please open a bug report at <link url='https://bugs.kde.org'>https://bugs.kde.org</link> asking KDE developers to write a detailed description of what this service will do."
+msgstr "Dịch vụ <application>%1</application> sẽ được dùng để cập nhật định kì vị trí của thiết bị. Hãy mở một báo cáo lỗi ở <link url='https://bugs.kde.org'>https://bugs.kde.org</link> để yêu cầu các nhà phát triển KDE viết mô tả chi tiết về những gì dịch vụ này sẽ làm."
+
+msgctxt "@info"
+msgid "The <application>GeoClue2</application> service will be used to periodically update the device's location using GPS or cell tower triangulation if available, or else by sending its IP address to <link url='https://geoip.com/privacy/'>GeoIP</link>."
+msgstr "Dịch vụ <application>GeoClue2</application> sẽ được dùng để cập nhật định kì vị trí của thiết bị bằng GPS hoặc phép tam giác đạc trạm phát sóng di động nếu có, còn không thì bằng cách gửi địa chỉ IP của thiết bị đến <link url='https://geoip.com/privacy/'>GeoIP</link>."
+
+msgctxt "@info"
+msgid "Time-based features such as Night Light and dynamic wallpapers can be synchronized with the day-night cycle. Choose your preferred cycle here."
+msgstr "Các tính năng dựa trên thời gian như Ánh sáng đêm và hình nền động có thể được đồng bộ với chu kì ngày-đêm. Hãy chọn chu kì bạn muốn ở đây."
+
+msgctxt "@info:tooltip; the variables are times of day, e.g. 07:30"
+msgid "Sunrise starts at %1 and ends at %2"
+msgstr "Bình minh bắt đầu lúc %1 và kết thúc lúc %2"
+
+msgctxt "@info:tooltip; the variables are times of day, e.g. 07:30"
+msgid "Sunset starts at %1 and ends at %2"
+msgstr "Hoàng hôn bắt đầu lúc %1 và kết thúc lúc %2"
+
+msgctxt "@item:inlistbox part of a sentence: 'Determine sunrise and sunset times'"
+msgid "Based on device's location"
+msgstr "Dựa trên vị trí của thiết bị"
+
+msgctxt "@item:inlistbox part of a sentence: 'Determine sunrise and sunset times'"
+msgid "Using custom times"
+msgstr "Dùng giờ tự chọn"
+
+msgctxt "@item:valuesuffix transition duration"
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 phút"
+
+msgctxt "@label"
+msgid "Latitude:"
+msgstr "Vĩ độ:"
+
+msgctxt "@label"
+msgid "Longitude:"
+msgstr "Kinh độ:"
+
+msgctxt "@label"
+msgid "Sunrise"
+msgstr "Bình minh"
+
+msgctxt "@label"
+msgid "Sunrise:"
+msgstr "Bình minh:"
+
+msgctxt "@label"
+msgid "Sunset"
+msgstr "Hoàng hôn"
+
+msgctxt "@label"
+msgid "Sunset:"
+msgstr "Hoàng hôn:"
+
+msgctxt "@label:chooser Click should be translated to mean clicking using a mouse"
+msgid "Click to choose your location on the map."
+msgstr "Bấm chuột để chọn vị trí của bạn trên bản đồ."
+
+msgctxt "@label:chooser Tap should be translated to mean touching using a touchscreen"
+msgid "Tap to choose your location on the map."
+msgstr "Chạm để chọn vị trí của bạn trên bản đồ."
+
+msgctxt "@label:listbox part of a sentence: 'Determine sunrise and sunset times [based on]'"
+msgid "Determine sunrise and sunset times:"
+msgstr "Xác định giờ bình minh và hoàng hôn:"
+
+msgctxt "@label:spinbox"
+msgid "Transition duration:"
+msgstr "Thời lượng chuyển tiếp:"
+
+msgctxt "@option:radio"
+msgid "Automatically detect location"
+msgstr "Tự động phát hiện vị trí"
+
+msgctxt "@option:radio"
+msgid "Use manual location:"
+msgstr "Dùng vị trí thủ công:"
+
+msgctxt "Time separator between hours and minutes"
+msgid ":"
+msgstr ":"
+
+msgid "Zoom in"
+msgstr "Phóng to"
+
+msgid "Zoom out"
+msgstr "Thu nhỏ"

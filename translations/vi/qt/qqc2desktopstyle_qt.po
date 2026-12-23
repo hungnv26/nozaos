@@ -1,0 +1,71 @@
+# qqc2desktopstyle_qt: text of this KDE library, which has no vi translation of its own.
+# msgctxt is the Qt context (the class or QML file the text belongs to). Built into a
+# .qm file by build_files/translations.py; texts not listed here stay in English.
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "MobileTextActionsToolBarImpl"
+msgid "Copy"
+msgstr "Chép"
+
+msgctxt "MobileTextActionsToolBarImpl"
+msgid "Cut"
+msgstr "Cắt"
+
+msgctxt "MobileTextActionsToolBarImpl"
+msgid "Paste"
+msgstr "Dán"
+
+msgctxt "SearchField"
+msgid "Clear search"
+msgstr "Xoá nội dung tìm kiếm"
+
+msgctxt "TextFieldContextMenu"
+msgid "Add \"%1\" to Dictionary"
+msgstr "Thêm \"%1\" vào từ điển"
+
+msgctxt "TextFieldContextMenu"
+msgid "Copy"
+msgstr "Chép"
+
+msgctxt "TextFieldContextMenu"
+msgid "Cut"
+msgstr "Cắt"
+
+msgctxt "TextFieldContextMenu"
+msgid "Delete"
+msgstr "Xoá"
+
+msgctxt "TextFieldContextMenu"
+msgid "Ignore"
+msgstr "Bỏ qua"
+
+msgctxt "TextFieldContextMenu"
+msgid "No Suggestions for \"%1\""
+msgstr "Không có gợi ý nào cho \"%1\""
+
+msgctxt "TextFieldContextMenu"
+msgid "Paste"
+msgstr "Dán"
+
+msgctxt "TextFieldContextMenu"
+msgid "Redo"
+msgstr "Làm lại"
+
+msgctxt "TextFieldContextMenu"
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgctxt "TextFieldContextMenu"
+msgid "Spell Check"
+msgstr "Kiểm tra chính tả"
+
+msgctxt "TextFieldContextMenu"
+msgid "Undo"
+msgstr "Đảo ngược"

@@ -1,0 +1,3135 @@
+# konsole: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " %"
+msgstr " %"
+
+msgid " MB"
+msgstr " MB"
+
+msgid " [default]"
+msgstr " [mặc định]"
+
+msgid " ms"
+msgstr " ms"
+
+msgid "%1 is a folder for SSH entries"
+msgstr "%1 là một thư mục chứa các mục SSH"
+
+msgctxt "%1 is the type of container (e.g. Distrobox, Toolbox, Kapsule etc.), %2 its name"
+msgid "%1: %2"
+msgstr "%1: %2"
+
+msgid "&Activity Tab Color:"
+msgstr "Màu thẻ khi có hoạt động:"
+
+msgid "&All Tabs in Current Window"
+msgstr "Tất cả thẻ trong cửa sổ hiện tại"
+
+msgid "&Close Session"
+msgstr "Đóng phiên"
+
+msgid "&Configure or Rename Tab..."
+msgstr "Cấu hình hoặc đổi tên thẻ..."
+
+msgid "&Continue Task"
+msgstr "Tiếp tục tác vụ"
+
+msgid "&Default character encoding:"
+msgstr "Bảng mã ký tự mặc định:"
+
+msgid "&Edit..."
+msgstr "Sửa..."
+
+msgid "&Hangup"
+msgstr "Ngắt kết nối"
+
+msgid "&Interrupt Task"
+msgstr "Ngắt tác vụ"
+
+msgid "&Kill Task"
+msgstr "Diệt tác vụ"
+
+msgid "&Never"
+msgstr "Không bao giờ"
+
+msgid "&New..."
+msgstr "Mới..."
+
+msgid "&Paste Location"
+msgstr "Dán địa điểm"
+
+msgid "&Print Screen..."
+msgstr "In màn hình..."
+
+msgid "&Remove"
+msgstr "Xoá"
+
+msgid "&Scale output"
+msgstr "Đổi tỉ lệ đầu ra"
+
+msgid "&Select All"
+msgstr "Chọn tất cả"
+
+msgid "&Select Tabs..."
+msgstr "Chọn thẻ..."
+
+msgid "&Set as Dark"
+msgstr "Đặt cho chế độ tối"
+
+msgid "&Set as Default"
+msgstr "Đặt làm mặc định"
+
+msgid "&Set as Light"
+msgstr "Đặt cho chế độ sáng"
+
+msgid "&Suspend Task"
+msgstr "Tạm ngưng tác vụ"
+
+msgid "&Tab title format:"
+msgstr "Định dạng tựa thẻ:"
+
+msgid "&Terminal bell mode:"
+msgstr "Chế độ chuông terminal:"
+
+msgid "&Terminate Task"
+msgstr "Chấm dứt tác vụ"
+
+msgid "&The whole line"
+msgstr "Cả dòng"
+
+msgid "&Window Color Scheme"
+msgstr "Quy hoạch màu của cửa sổ"
+
+msgid "&ZModem Upload..."
+msgstr "Tải lên bằng ZModem..."
+
+msgctxt "(pixels) visual size unit"
+msgid " px"
+msgstr " px"
+
+msgid "/bin/sh"
+msgstr "/bin/sh"
+
+msgid "/home/username"
+msgstr "/home/username"
+
+msgid "180"
+msgstr "180"
+
+msgid "22"
+msgstr "22"
+
+msgid "<b>WARNING</b>: This has security implications as it allows malicious URLs to be shown as another URL or hidden.<br>Make sure you understand the implications before turning this on."
+msgstr "<b>CẢNH BÁO</b>: Việc này ảnh hưởng đến bảo mật vì nó cho phép các URL độc hại được hiển thị thành một URL khác hoặc bị ẩn đi.<br>Hãy chắc chắn rằng bạn hiểu rõ hệ quả trước khi bật."
+
+msgid "<html><head/><body><p><small><b>Available variables:</b> \\(session.title), \\(session.name), \\(session.id), \\(session.directory), \\(session.hostname), \\(session.process), \\(env.VARIABLE_NAME)</small></p></body></html>"
+msgstr "<html><head/><body><p><small><b>Các biến có thể dùng:</b> \\(session.title), \\(session.name), \\(session.id), \\(session.directory), \\(session.hostname), \\(session.process), \\(env.VARIABLE_NAME)</small></p></body></html>"
+
+msgid "<html><head/><body><p><small><b>Badge configuration:</b><br/>Use profile settings on this page to configure badge text, color, font, text-only mode and transparency.</small></p></body></html>"
+msgstr "<html><head/><body><p><small><b>Cấu hình huy hiệu:</b><br/>Dùng thiết lập hồ sơ ở trang này để cấu hình văn bản, màu, phông chữ, chế độ chỉ văn bản và độ trong suốt của huy hiệu.</small></p></body></html>"
+
+msgid "<html><head/><body><p>Applications that use KonsolePart share profiles.</p><p>They do not share with Konsole or other applications:<ul><li>default profile</li><li>show in menu</li><li>shortcuts</li></ul></p><p>Feel free to open a Konsole <a href=\"https://bugs.kde.org/enter_bug.cgi?format=guided&product=konsole&component=kpart\">bug report</a> if you desire a change to how these are handled.</body></html>"
+msgstr "<html><head/><body><p>Các ứng dụng dùng KonsolePart thì dùng chung hồ sơ.</p><p>Chúng không dùng chung với Konsole hay các ứng dụng khác những thứ sau:<ul><li>hồ sơ mặc định</li><li>hiện trong trình đơn</li><li>phím tắt</li></ul></p><p>Bạn cứ mở một <a href=\"https://bugs.kde.org/enter_bug.cgi?format=guided&product=konsole&component=kpart\">báo cáo lỗi</a> cho Konsole nếu muốn thay đổi cách xử lý những thứ này.</body></html>"
+
+msgid "<html><head/><body><p>Badge overlay options</p></body></html>"
+msgstr "<html><head/><body><p>Các lựa chọn cho lớp phủ huy hiệu</p></body></html>"
+
+msgid "<html><head/><body><p>Complex Text Layout</p></body></html>"
+msgstr "<html><head/><body><p>Bố cục văn bản phức tạp</p></body></html>"
+
+msgid "<html><head/><body><p>To use this feature, enable <span style=\" font-weight:600;\">Mouse-&gt;Miscellaneous-&gt;Underline files</span> in your profile settings.</p></body></html>"
+msgstr "<html><head/><body><p>Để dùng tính năng này, hãy bật <span style=\" font-weight:600;\">Chuột-&gt;Hỗn hợp-&gt;Gạch chân tệp</span> trong thiết lập hồ sơ của bạn.</p></body></html>"
+
+msgid "<p>A ZModem file transfer attempt has been detected, but no suitable ZModem software was found on this system.</p><p>You may wish to install the 'rzsz' or 'lrzsz' package.</p>"
+msgstr "<p>Đã phát hiện một lần thử truyền tệp bằng ZModem, nhưng không tìm thấy phần mềm ZModem phù hợp trên hệ thống này.</p><p>Bạn có thể cài đặt gói 'rzsz' hoặc 'lrzsz'.</p>"
+
+msgid "<p>No suitable ZModem software was found on this system.</p><p>You may wish to install the 'rzsz' or 'lrzsz' package.</p>"
+msgstr "<p>Không tìm thấy phần mềm ZModem phù hợp trên hệ thống này.</p><p>Bạn có thể cài đặt gói 'rzsz' hoặc 'lrzsz'.</p>"
+
+msgid "<p>The current session already has a ZModem file transfer in progress.</p>"
+msgstr "<p>Phiên hiện tại đang có một lượt truyền tệp ZModem diễn ra.</p>"
+
+msgid "<qt>Output has been <a href=\"https://en.wikipedia.org/wiki/Software_flow_control\">suspended</a> by pressing Ctrl+S. Press <b>Ctrl+Q</b> to resume.</qt>"
+msgstr "<qt>Đầu ra đã bị <a href=\"https://en.wikipedia.org/wiki/Software_flow_control\">tạm ngưng</a> do bạn bấm Ctrl+S. Bấm <b>Ctrl+Q</b> để tiếp tục.</qt>"
+
+msgctxt "@action Shortcut entry"
+msgid "Focus Above Terminal"
+msgstr "Nhắm vào terminal phía trên"
+
+msgctxt "@action Shortcut entry"
+msgid "Focus Below Terminal"
+msgstr "Nhắm vào terminal phía dưới"
+
+msgctxt "@action Shortcut entry"
+msgid "Focus Left Terminal"
+msgstr "Nhắm vào terminal bên trái"
+
+msgctxt "@action Shortcut entry"
+msgid "Focus Next Terminal"
+msgstr "Nhắm vào terminal sau"
+
+msgctxt "@action Shortcut entry"
+msgid "Focus Previous Terminal"
+msgstr "Nhắm vào terminal trước"
+
+msgctxt "@action Shortcut entry"
+msgid "Focus Right Terminal"
+msgstr "Nhắm vào terminal bên phải"
+
+msgctxt "@action Shortcut entry"
+msgid "Last Used Tabs"
+msgstr "Các thẻ dùng gần đây nhất"
+
+msgctxt "@action Shortcut entry"
+msgid "Last Used Tabs (Reverse)"
+msgstr "Các thẻ dùng gần đây nhất (thứ tự ngược)"
+
+msgctxt "@action Shortcut entry"
+msgid "Move tab to the left"
+msgstr "Chuyển thẻ sang trái"
+
+msgctxt "@action Shortcut entry"
+msgid "Move tab to the right"
+msgstr "Chuyển thẻ sang phải"
+
+msgctxt "@action Shortcut entry"
+msgid "Next Tab"
+msgstr "Thẻ sau"
+
+msgctxt "@action Shortcut entry"
+msgid "Previous Tab"
+msgstr "Thẻ trước"
+
+msgctxt "@action Shortcut entry"
+msgid "Setup semantic integration (bash)"
+msgstr "Thiết lập tích hợp ngữ nghĩa (bash)"
+
+msgctxt "@action Shortcut entry"
+msgid "Switch to Last Tab"
+msgstr "Chuyển sang thẻ cuối"
+
+msgctxt "@action Shortcut entry"
+msgid "Switch to Tab %1"
+msgstr "Chuyển sang thẻ %1"
+
+msgctxt "@action Shortcut entry"
+msgid "Toggle Between Two Tabs"
+msgstr "Chuyển qua lại giữa hai thẻ"
+
+msgctxt "@action Shortcut entry"
+msgid "Toggle line numbers display"
+msgstr "Bật/tắt hiển thị số dòng"
+
+msgctxt "@action Shortcut entry"
+msgid "Toggle maximize current view"
+msgstr "Bật/tắt phóng to khung xem hiện tại"
+
+msgctxt "@action Shortcut entry"
+msgid "Toggle semantic hints display"
+msgstr "Bật/tắt hiển thị gợi ý ngữ nghĩa"
+
+msgctxt "@action Shortcut entry"
+msgid "Toggle zoom-maximize current view"
+msgstr "Bật/tắt phóng to kèm thu phóng khung xem hiện tại"
+
+msgctxt "@action:button"
+msgid "&Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action:button"
+msgid "&Paste everything"
+msgstr "Dán tất cả"
+
+msgctxt "@action:button"
+msgid "Case sensitive"
+msgstr "Phân biệt hoa thường"
+
+msgctxt "@action:button"
+msgid "Close &Window"
+msgstr "Đóng cửa sổ"
+
+msgctxt "@action:button"
+msgid "Close Current &Tab"
+msgstr "Đóng thẻ hiện tại"
+
+msgctxt "@action:button"
+msgid "Close Program"
+msgstr "Đóng chương trình"
+
+msgctxt "@action:button"
+msgid "Kill Program"
+msgstr "Diệt chương trình"
+
+msgctxt "@action:button"
+msgid "Paste &without control characters"
+msgstr "Dán không kèm ký tự điều khiển"
+
+msgctxt "@action:button"
+msgid "Run"
+msgstr "Chạy"
+
+msgctxt "@action:button"
+msgid "Show all fonts"
+msgstr "Hiện tất cả phông chữ"
+
+msgctxt "@action:button Create an alternate color scheme"
+msgid "New..."
+msgstr "Mới..."
+
+msgctxt "@action:button Create an alternate key binding"
+msgid "New..."
+msgstr "Mới..."
+
+msgctxt "@action:button Go to the next phrase"
+msgid "Next"
+msgstr "Tiếp"
+
+msgctxt "@action:button Go to the previous phrase"
+msgid "Previous"
+msgstr "Trước"
+
+msgctxt "@action:button open a dialog with list of fonts"
+msgid "Choose..."
+msgstr "Chọn..."
+
+msgctxt "@action:inmenu"
+msgid "&Clone Tab"
+msgstr "Nhân bản thẻ"
+
+msgctxt "@action:inmenu"
+msgid "&Configure or Rename Tab..."
+msgstr "Cấu hình hoặc đổi tên thẻ..."
+
+msgctxt "@action:inmenu"
+msgid "&Detach Tab"
+msgstr "Tách thẻ"
+
+msgctxt "@action:inmenu"
+msgid "&New Tab"
+msgstr "Thẻ mới"
+
+msgctxt "@action:inmenu"
+msgid "Close Tab"
+msgstr "Đóng thẻ"
+
+msgctxt "@action:inmenu"
+msgid "Close Window"
+msgstr "Đóng cửa sổ"
+
+msgctxt "@action:inmenu"
+msgid "Copy Color"
+msgstr "Chép màu"
+
+msgctxt "@action:inmenu"
+msgid "Delete"
+msgstr "Xoá"
+
+msgctxt "@action:inmenu"
+msgid "Detach Current &Tab"
+msgstr "Tách thẻ hiện tại"
+
+msgctxt "@action:inmenu"
+msgid "Detach Current &View"
+msgstr "Tách khung xem hiện tại"
+
+msgctxt "@action:inmenu"
+msgid "Equal size to all views"
+msgstr "Đặt các khung xem bằng cỡ nhau"
+
+msgctxt "@action:inmenu"
+msgid "Expand View"
+msgstr "Mở rộng khung xem"
+
+msgctxt "@action:inmenu"
+msgid "Load Tab Layout..."
+msgstr "Nạp bố cục thẻ..."
+
+msgctxt "@action:inmenu"
+msgid "Load a new tab with layout 1x2 terminals"
+msgstr "Nạp một thẻ mới với bố cục 1x2 terminal"
+
+msgctxt "@action:inmenu"
+msgid "Load a new tab with layout 2x1 terminals"
+msgstr "Nạp một thẻ mới với bố cục 2x1 terminal"
+
+msgctxt "@action:inmenu"
+msgid "Load a new tab with layout 2x2 terminals"
+msgstr "Nạp một thẻ mới với bố cục 2x2 terminal"
+
+msgctxt "@action:inmenu"
+msgid "Manage Profiles..."
+msgstr "Quản lý hồ sơ..."
+
+msgctxt "@action:inmenu"
+msgid "New &Window"
+msgstr "Cửa sổ mới"
+
+msgctxt "@action:inmenu"
+msgid "Save Tab Layout..."
+msgstr "Lưu bố cục thẻ..."
+
+msgctxt "@action:inmenu"
+msgid "Shrink View"
+msgstr "Thu hẹp khung xem"
+
+msgctxt "@action:inmenu"
+msgid "Split View"
+msgstr "Chia khung xem"
+
+msgctxt "@action:inmenu"
+msgid "Split View Automatically"
+msgstr "Tự động chia khung xem"
+
+msgctxt "@action:inmenu"
+msgid "Split View Automatically from next tab"
+msgstr "Tự động chia khung xem từ thẻ kế tiếp"
+
+msgctxt "@action:inmenu"
+msgid "Split View Left/Right"
+msgstr "Chia khung xem trái/phải"
+
+msgctxt "@action:inmenu"
+msgid "Split View Left/Right from next tab"
+msgstr "Chia khung xem trái/phải từ thẻ kế tiếp"
+
+msgctxt "@action:inmenu"
+msgid "Split View Top/Bottom"
+msgstr "Chia khung xem trên/dưới"
+
+msgctxt "@action:inmenu"
+msgid "Split View Top/Bottom from next tab"
+msgstr "Chia khung xem trên/dưới từ thẻ kế tiếp"
+
+msgctxt "@action:inmenu"
+msgid "Toggle maximize current view"
+msgstr "Bật/tắt phóng to khung xem hiện tại"
+
+msgctxt "@action:inmenu"
+msgid "Toggle zoom-maximize current view"
+msgstr "Bật/tắt phóng to kèm thu phóng khung xem hiện tại"
+
+msgctxt "@action:inmenu Do not select any tabs"
+msgid "&None"
+msgstr "Không"
+
+msgctxt "@info"
+msgid "<html><head/><body><p><span style=\" font-style:italic;\">Settings → Configure Konsole → General → Remember window size</span> must be disabled for these entries to work.</p></body></html>"
+msgstr "<html><head/><body><p>Phải tắt <span style=\" font-style:italic;\">Thiết lập → Cấu hình Konsole → Chung → Nhớ kích thước cửa sổ</span> thì các mục này mới có tác dụng.</p></body></html>"
+
+msgctxt "@info"
+msgid "A profile with the name \"%1\" already exists."
+msgstr "Đã có một hồ sơ mang tên \"%1\"."
+
+msgctxt "@info"
+msgid "Insufficient permissions to save settings to: <filename>%1</filename>.<nl/>Either change the permissions of that file or set a different name to save the settings to a new profile."
+msgstr "Không đủ quyền để lưu thiết lập vào: <filename>%1</filename>.<nl/>Hãy đổi quyền của tệp đó hoặc đặt một tên khác để lưu thiết lập vào một hồ sơ mới."
+
+msgctxt "@info"
+msgid "Key bindings control how combinations of keystrokes in the terminal window are converted into the stream of characters that is then sent to the current terminal program. For more information on how to customize the key bindings check the Konsole Handbook."
+msgstr "Tổ hợp phím quyết định cách các tổ hợp phím bấm trong cửa sổ terminal được chuyển thành dòng ký tự gửi đến chương trình terminal hiện tại. Để biết thêm về cách tuỳ biến tổ hợp phím, hãy xem Sổ tay Konsole."
+
+msgctxt "@info"
+msgid "Profile Name was empty; please set a name to be able to save settings."
+msgstr "Tên hồ sơ đang để trống; hãy đặt một tên để có thể lưu thiết lập."
+
+msgctxt "@info"
+msgid "Profile name exceeded maximum allowed length (%1)."
+msgstr "Tên hồ sơ vượt quá độ dài tối đa cho phép (%1)."
+
+msgctxt "@info"
+msgid "Scheme <resource>%1</resource> failed to load."
+msgstr "Không nạp được quy hoạch <resource>%1</resource>."
+
+msgctxt "@info"
+msgid "The highlighted characters are invalid in profile names: %1."
+msgstr "Các ký tự được tô sáng không hợp lệ trong tên hồ sơ: %1."
+
+msgctxt "@info"
+msgid "There are %1 open terminals in this window. Do you still want to quit?"
+msgstr "Có %1 terminal đang mở trong cửa sổ này. Bạn vẫn muốn thoát chứ?"
+
+msgctxt "@info"
+msgid "There is a process running in this window. Do you still want to quit?"
+msgid_plural "There are %1 processes running in this window. Do you still want to quit?"
+msgstr[0] "Có %1 tiến trình đang chạy trong cửa sổ này. Bạn vẫn muốn thoát chứ?"
+
+msgctxt "@info:credit"
+msgid "Ahmad Samir"
+msgstr "Ahmad Samir"
+
+msgctxt "@info:credit"
+msgid "Alexander Neundorf"
+msgstr "Alexander Neundorf"
+
+msgctxt "@info:credit"
+msgid "Antonio Larrosa"
+msgstr "Antonio Larrosa"
+
+msgctxt "@info:credit"
+msgid "Bug fixes"
+msgstr "Sửa lỗi"
+
+msgctxt "@info:credit"
+msgid "Bug fixes and general improvements"
+msgstr "Sửa lỗi và cải tiến chung"
+
+msgctxt "@info:credit"
+msgid "Bug fixes and improved startup performance"
+msgstr "Sửa lỗi và cải thiện tốc độ khởi động"
+
+msgctxt "@info:credit"
+msgid "Bug fixes and major improvements"
+msgstr "Sửa lỗi và các cải tiến lớn"
+
+msgctxt "@info:credit"
+msgid "Carlos Alves"
+msgstr "Carlos Alves"
+
+msgctxt "@info:credit"
+msgid "Chris Machemer"
+msgstr "Chris Machemer"
+
+msgctxt "@info:credit"
+msgid ""
+"Code from the kvt project\n"
+"General improvements"
+msgstr ""
+"Mã từ dự án kvt\n"
+"Cải tiến chung"
+
+msgctxt "@info:credit"
+msgid "Dale M. Flaven"
+msgstr "Dale M. Flaven"
+
+msgctxt "@info:credit"
+msgid "Dan Pilone"
+msgstr "Dan Pilone"
+
+msgctxt "@info:credit"
+msgid "David Faure"
+msgstr "David Faure"
+
+msgctxt "@info:credit"
+msgid "Edwin Pujols"
+msgstr "Edwin Pujols"
+
+msgctxt "@info:credit"
+msgid ""
+"Embedded Konsole\n"
+"General improvements"
+msgstr ""
+"Konsole nhúng\n"
+"Cải tiến chung"
+
+msgctxt "@info:credit"
+msgid ""
+"Embedded Konsole\n"
+"Toolbar and session names"
+msgstr ""
+"Konsole nhúng\n"
+"Thanh công cụ và tên phiên"
+
+msgctxt "@info:credit"
+msgid "Francesco Cecconi"
+msgstr "Francesco Cecconi"
+
+msgctxt "@info:credit"
+msgid "FreeBSD port"
+msgstr "Bản chuyển sang FreeBSD"
+
+msgctxt "@info:credit"
+msgid "General improvements"
+msgstr "Cải tiến chung"
+
+msgctxt "@info:credit"
+msgid "General maintainer, bug fixes and general improvements"
+msgstr "Bảo trì viên chung, sửa lỗi và cải tiến chung"
+
+msgctxt "@info:credit"
+msgid "Gustavo Carneiro"
+msgstr "Gustavo Carneiro"
+
+msgctxt "@info:credit"
+msgid "Jekyll Wu"
+msgstr "Jekyll Wu"
+
+msgctxt "@info:credit"
+msgid "Kevin Street"
+msgstr "Kevin Street"
+
+msgctxt "@info:credit"
+msgid "Kurt Hindenburg"
+msgstr "Kurt Hindenburg"
+
+msgctxt "@info:credit"
+msgid "Lars Doelle"
+msgstr "Lars Doelle"
+
+msgctxt "@info:credit"
+msgid "Lars Knoll"
+msgstr "Lars Knoll"
+
+msgctxt "@info:credit"
+msgid "Lotzi Boloni"
+msgstr "Lotzi Boloni"
+
+msgctxt "@info:credit"
+msgid "Major refactoring, bug fixes and major improvements"
+msgstr "Tái cấu trúc lớn, sửa lỗi và các cải tiến lớn"
+
+msgctxt "@info:credit"
+msgid "Mariusz Glebocki"
+msgstr "Mariusz Glebocki"
+
+msgctxt "@info:credit"
+msgid "Marking improvements"
+msgstr "Cải tiến việc đánh dấu"
+
+msgctxt "@info:credit"
+msgid "Martin Jones"
+msgstr "Martin Jones"
+
+msgctxt "@info:credit"
+msgid "Martin T. H. Sandsmark"
+msgstr "Martin T. H. Sandsmark"
+
+msgctxt "@info:credit"
+msgid "Matthias Ettrich"
+msgstr "Matthias Ettrich"
+
+msgctxt "@info:credit"
+msgid "Nate Graham"
+msgstr "Nate Graham"
+
+msgctxt "@info:credit"
+msgid "Original author"
+msgstr "Tác giả gốc"
+
+msgctxt "@info:credit"
+msgid "Peter Silva"
+msgstr "Peter Silva"
+
+msgctxt "@info:credit"
+msgid "Previous maintainer, ported to KDE4"
+msgstr "Bảo trì viên trước đây, đã chuyển sang KDE4"
+
+msgctxt "@info:credit"
+msgid "Robert Knight"
+msgstr "Robert Knight"
+
+msgctxt "@info:credit"
+msgid "SGI port"
+msgstr "Bản chuyển sang SGI"
+
+msgctxt "@info:credit"
+msgid "Schema and text selection improvements"
+msgstr "Cải tiến về quy hoạch và việc chọn văn bản"
+
+msgctxt "@info:credit"
+msgid "Solaris support and history"
+msgstr "Hỗ trợ Solaris và lịch sử"
+
+msgctxt "@info:credit"
+msgid "Stephan Binner"
+msgstr "Stephan Binner"
+
+msgctxt "@info:credit"
+msgid "Stephan Kulow"
+msgstr "Stephan Kulow"
+
+msgctxt "@info:credit"
+msgid "Sven Fischer"
+msgstr "Sven Fischer"
+
+msgctxt "@info:credit"
+msgid ""
+"Thanks to many others.\n"
+msgstr ""
+"Cảm ơn nhiều người khác nữa.\n"
+
+msgctxt "@info:credit"
+msgid "Thomas Dreibholz"
+msgstr "Thomas Dreibholz"
+
+msgctxt "@info:credit"
+msgid "Thomas Surrel"
+msgstr "Thomas Surrel"
+
+msgctxt "@info:credit"
+msgid "Tomaz Canabrava"
+msgstr "Tomaz Canabrava"
+
+msgctxt "@info:credit"
+msgid "Visual effects"
+msgstr "Hiệu ứng hình ảnh"
+
+msgctxt "@info:credit"
+msgid "Waldo Bastian"
+msgstr "Waldo Bastian"
+
+msgctxt "@info:credit"
+msgid "Warwick Allison"
+msgstr "Warwick Allison"
+
+msgctxt "@info:credit"
+msgid "© 1997–%1, The Konsole Developers"
+msgstr "© 1997–%1, Các nhà phát triển Konsole"
+
+msgctxt "@info:shell"
+msgid "Arguments passed to command"
+msgstr "Các đối số truyền cho lệnh"
+
+msgctxt "@info:shell"
+msgid "Change the value of a profile property."
+msgstr "Đổi giá trị của một thuộc tính hồ sơ."
+
+msgctxt "@info:shell"
+msgid "Command to execute. This option will catch all following arguments, so use it as the last option."
+msgstr "Lệnh để thực thi. Lựa chọn này sẽ lấy tất cả đối số đứng sau, vì vậy hãy đặt nó làm lựa chọn cuối cùng."
+
+msgctxt "@info:shell"
+msgid "Create a new tab in an existing window rather than creating a new window ('Run all Konsole windows in a single process' must be enabled)"
+msgstr "Tạo một thẻ mới trong cửa sổ đang có thay vì tạo cửa sổ mới (phải bật 'Chạy mọi cửa sổ Konsole trong một tiến trình duy nhất')"
+
+msgctxt "@info:shell"
+msgid "Create tabs as specified in given tabs configuration file"
+msgstr "Tạo các thẻ như được chỉ định trong tệp cấu hình thẻ đã cho"
+
+msgctxt "@info:shell"
+msgid "Disable transparent backgrounds, even if the system supports them."
+msgstr "Tắt nền trong suốt, kể cả khi hệ thống có hỗ trợ."
+
+msgctxt "@info:shell"
+msgid "Do not close the initial session automatically when it ends."
+msgstr "Không tự động đóng phiên ban đầu khi nó kết thúc."
+
+msgctxt "@info:shell"
+msgid "Force re-using the existing instance even if it breaks functionality, e. g. --new-tab. Mostly for debugging."
+msgstr "Ép dùng lại thực thể đang có kể cả khi việc đó làm hỏng chức năng, ví dụ --new-tab. Chủ yếu để gỡ lỗi."
+
+msgctxt "@info:shell"
+msgid "Hide all the toolbars, overriding the default setting"
+msgstr "Ẩn tất cả thanh công cụ, bỏ qua thiết lập mặc định"
+
+msgctxt "@info:shell"
+msgid "Hide the menubar, overriding the default setting"
+msgstr "Ẩn thanh trình đơn, bỏ qua thiết lập mặc định"
+
+msgctxt "@info:shell"
+msgid "Hide the tabbar, overriding the default setting"
+msgstr "Ẩn thanh thẻ, bỏ qua thiết lập mặc định"
+
+msgctxt "@info:shell"
+msgid "List all the profile properties names and their type (for use with -p)"
+msgstr "Liệt kê tên và kiểu của tất cả thuộc tính hồ sơ (để dùng với -p)"
+
+msgctxt "@info:shell"
+msgid "List the available profiles"
+msgstr "Liệt kê các hồ sơ hiện có"
+
+msgctxt "@info:shell"
+msgid "Name of profile to use for new Konsole instance"
+msgstr "Tên hồ sơ dùng cho thực thể Konsole mới"
+
+msgctxt "@info:shell"
+msgid "Run in a separate process"
+msgstr "Chạy trong một tiến trình riêng"
+
+msgctxt "@info:shell"
+msgid "Set the initial working directory of the new tab or window to 'dir'"
+msgstr "Đặt thư mục làm việc ban đầu của thẻ hoặc cửa sổ mới thành 'dir'"
+
+msgctxt "@info:shell"
+msgid "Show all the toolbars, overriding the default setting"
+msgstr "Hiện tất cả thanh công cụ, bỏ qua thiết lập mặc định"
+
+msgctxt "@info:shell"
+msgid "Show the menubar, overriding the default setting"
+msgstr "Hiện thanh trình đơn, bỏ qua thiết lập mặc định"
+
+msgctxt "@info:shell"
+msgid "Show the tabbar, overriding the default setting"
+msgstr "Hiện thanh thẻ, bỏ qua thiết lập mặc định"
+
+msgctxt "@info:shell"
+msgid "Start Konsole in fullscreen mode"
+msgstr "Khởi động Konsole ở chế độ toàn màn hình"
+
+msgctxt "@info:shell"
+msgid "Start Konsole in the background and bring to the front when Ctrl+Shift+F12 (by default) is pressed"
+msgstr "Khởi động Konsole trong nền và đưa ra phía trước khi bấm Ctrl+Shift+F12 (theo mặc định)"
+
+msgctxt "@info:shell"
+msgid "Use the built-in profile instead of the default profile"
+msgstr "Dùng hồ sơ dựng sẵn thay cho hồ sơ mặc định"
+
+msgctxt "@info:shell"
+msgid "json layoutfile to be loaded to use for new Konsole instance"
+msgstr "tệp bố cục json cần nạp để dùng cho thực thể Konsole mới"
+
+msgctxt "@info:shell Alert the user with red color text"
+msgid "Warning: "
+msgstr "Cảnh báo: "
+
+msgctxt "@info:shell This session is done"
+msgid "Finished"
+msgstr "Đã xong"
+
+msgctxt "@info:status"
+msgid "Any adjustments are only temporary to this session."
+msgstr "Mọi điều chỉnh chỉ là tạm thời cho phiên này."
+
+msgctxt "@info:status"
+msgid "By its very nature, a terminal program requires font characters that are equal width (monospace). Any non monospaced font may cause display issues. This should not be necessary except in rare cases."
+msgstr "Về bản chất, một chương trình terminal cần các ký tự phông chữ có độ rộng bằng nhau (đơn cách). Phông chữ không đơn cách có thể gây lỗi hiển thị. Việc này chỉ cần đến trong những trường hợp hiếm gặp."
+
+msgctxt "@info:status"
+msgid "The background transparency setting will not be used because your desktop does not appear to support transparent windows."
+msgstr "Thiết lập độ trong suốt của nền sẽ không được dùng vì có vẻ môi trường làm việc của bạn không hỗ trợ cửa sổ trong suốt."
+
+msgctxt "@info:tooltip"
+msgid "Badge font family."
+msgstr "Họ phông chữ của huy hiệu."
+
+msgctxt "@info:tooltip"
+msgid "Built-in profile is always available"
+msgstr "Hồ sơ dựng sẵn luôn có sẵn"
+
+msgctxt "@info:tooltip"
+msgid "Characters which are considered part of a word when double-clicking to select whole words in the terminal."
+msgstr "Các ký tự được coi là một phần của từ khi bấm đúp để chọn cả từ trong terminal."
+
+msgctxt "@info:tooltip"
+msgid "Click to choose Faint color"
+msgstr "Bấm để chọn màu nhạt"
+
+msgctxt "@info:tooltip"
+msgid "Click to choose color"
+msgstr "Bấm để chọn màu"
+
+msgctxt "@info:tooltip"
+msgid "Click to choose intense color"
+msgstr "Bấm để chọn màu đậm"
+
+msgctxt "@info:tooltip"
+msgid "Close terminal"
+msgstr "Đóng terminal"
+
+msgctxt "@info:tooltip"
+msgid "Close the search bar"
+msgstr "Đóng thanh tìm kiếm"
+
+msgctxt "@info:tooltip"
+msgid "Close this tab"
+msgstr "Đóng thẻ này"
+
+msgctxt "@info:tooltip"
+msgid "Control+right-click shows context menu"
+msgstr "Ctrl+bấm chuột phải để hiện trình đơn ngữ cảnh"
+
+msgctxt "@info:tooltip"
+msgid "Default text of badge."
+msgstr "Văn bản mặc định của huy hiệu."
+
+msgctxt "@info:tooltip"
+msgid "Display the options menu"
+msgstr "Hiện trình đơn lựa chọn"
+
+msgctxt "@info:tooltip"
+msgid "Double click to change shortcut"
+msgstr "Bấm đúp để đổi phím tắt"
+
+msgctxt "@info:tooltip"
+msgid "Enter a tab name to search for here"
+msgstr "Nhập tên thẻ cần tìm vào đây"
+
+msgctxt "@info:tooltip"
+msgid "Enter the text to search for here"
+msgstr "Nhập văn bản cần tìm vào đây"
+
+msgctxt "@info:tooltip"
+msgid "Find the next match for the current search phrase"
+msgstr "Tìm kết quả khớp kế tiếp cho cụm từ tìm kiếm hiện tại"
+
+msgctxt "@info:tooltip"
+msgid "Find the previous match for the current search phrase"
+msgstr "Tìm kết quả khớp trước đó cho cụm từ tìm kiếm hiện tại"
+
+msgctxt "@info:tooltip"
+msgid "Insert remote title format"
+msgstr "Chèn định dạng tựa ở xa"
+
+msgctxt "@info:tooltip"
+msgid "Insert title format"
+msgstr "Chèn định dạng tựa"
+
+msgctxt "@info:tooltip"
+msgid "Maximize terminal"
+msgstr "Phóng to terminal"
+
+msgctxt "@info:tooltip"
+msgid "Move terminal to new tab"
+msgstr "Chuyển terminal sang thẻ mới"
+
+msgctxt "@info:tooltip"
+msgid "Open a new tab"
+msgstr "Mở một thẻ mới"
+
+msgctxt "@info:tooltip"
+msgid "Restore terminal"
+msgstr "Phục hồi terminal"
+
+msgctxt "@info:tooltip"
+msgid "Right-click shows context menu"
+msgstr "Bấm chuột phải để hiện trình đơn ngữ cảnh"
+
+msgctxt "@info:tooltip"
+msgid "Search Tabs"
+msgstr "Tìm thẻ"
+
+msgctxt "@info:tooltip"
+msgid "Search for the current search phrase from the bottom"
+msgstr "Tìm cụm từ tìm kiếm hiện tại từ dưới lên"
+
+msgctxt "@info:tooltip"
+msgid "Search for the current search phrase from the top"
+msgstr "Tìm cụm từ tìm kiếm hiện tại từ trên xuống"
+
+msgctxt "@info:tooltip"
+msgid "Sets whether matching text should be highlighted"
+msgstr "Đặt việc có tô sáng văn bản khớp hay không"
+
+msgctxt "@info:tooltip"
+msgid "Sets whether search should start from the bottom"
+msgstr "Đặt việc có bắt đầu tìm từ dưới lên hay không"
+
+msgctxt "@info:tooltip"
+msgid "Sets whether search should stop instead of wrapping"
+msgstr "Đặt việc dừng tìm kiếm thay vì quay vòng lại hay không"
+
+msgctxt "@info:tooltip"
+msgid "Sets whether the search is case sensitive"
+msgstr "Đặt việc tìm kiếm có phân biệt hoa thường hay không"
+
+msgctxt "@info:tooltip"
+msgid "Text editor to use when opening text file URLs at a given line/column."
+msgstr "Trình soạn văn bản dùng khi mở URL của tệp văn bản tại một dòng/cột cho trước."
+
+msgctxt "@info:tooltip"
+msgid "When using this option, the scrollback data will be written unencrypted to temporary files. Those temporary files will be deleted automatically when Konsole is closed in a normal manner.<nl/>Use <emphasis>Settings → Configure Konsole → Temporary Files</emphasis> to select the location of the temporary files."
+msgstr "Khi dùng lựa chọn này, dữ liệu cuộn ngược sẽ được ghi không mã hoá vào các tệp tạm thời. Các tệp tạm thời đó sẽ tự động bị xoá khi Konsole được đóng theo cách thông thường.<nl/>Dùng <emphasis>Thiết lập → Cấu hình Konsole → Tệp tạm thời</emphasis> để chọn nơi đặt các tệp tạm thời."
+
+msgctxt "@info:whatsthis"
+msgid "When using this option, the scrollback data will be saved to RAM. If you choose a huge value, your system may run out of free RAM and cause serious issues with your system."
+msgstr "Khi dùng lựa chọn này, dữ liệu cuộn ngược sẽ được lưu vào RAM. Nếu bạn chọn một giá trị quá lớn, hệ thống có thể hết RAM trống và gặp sự cố nghiêm trọng."
+
+msgctxt "@item"
+msgid "Activate Menu"
+msgstr "Kích hoạt trình đơn"
+
+msgctxt "@item"
+msgid "Toggle Background Window"
+msgstr "Bật/tắt cửa sổ nền"
+
+msgctxt "@item"
+msgid "Un-named Color Scheme"
+msgstr "Quy hoạch màu chưa đặt tên"
+
+msgctxt "@item number of columns"
+msgid "%v column"
+msgid_plural "%v columns"
+msgstr[0] "%v cột"
+
+msgctxt "@item number of lines"
+msgid "%v line"
+msgid_plural "%v lines"
+msgstr[0] "%v dòng"
+
+msgctxt "@item number of rows"
+msgid "%v row"
+msgid_plural "%v rows"
+msgstr[0] "%v hàng"
+
+msgctxt "@item number of seconds"
+msgid "%v second"
+msgid_plural "%v seconds"
+msgstr[0] "%v giây"
+
+msgctxt "@item:inlistbox"
+msgid "Konsole View Layout (*.json)"
+msgstr "Bố cục khung xem Konsole (*.json)"
+
+msgctxt "@item:inlistbox Hosts from ssh/config file"
+msgid "SSH Config"
+msgstr "Cấu hình SSH"
+
+msgctxt "@item:inlistbox The default list of ssh hosts"
+msgid "Default"
+msgstr "Mặc định"
+
+msgctxt "@item:inmenu"
+msgid "Highlight all matches"
+msgstr "Tô sáng tất cả kết quả khớp"
+
+msgctxt "@item:inmenu"
+msgid "Match regular expression"
+msgstr "Khớp biểu thức chính quy"
+
+msgctxt "@item:inmenu"
+msgid "No wrap"
+msgstr "Không quay vòng"
+
+msgctxt "@item:inmenu"
+msgid "Search backwards"
+msgstr "Tìm ngược"
+
+msgctxt "@item:inmenu A read only (locked) session"
+msgid "Read-Only"
+msgstr "Chỉ đọc"
+
+msgctxt "@item:inmenu Allows terminal applications to request mouse tracking"
+msgid "Allow Mouse Tracking"
+msgstr "Cho phép theo dõi chuột"
+
+msgctxt "@item:inmenu The host the user is connected to via ssh"
+msgid "%1"
+msgstr "%1"
+
+msgctxt "@item:inmenu The user's name and host they are connected to via ssh"
+msgid "%1 on %2"
+msgstr "%1 trên %2"
+
+msgctxt "@item:intable The session index"
+msgid "Number"
+msgstr "Số"
+
+msgctxt "@item:intable The session title"
+msgid "Title"
+msgstr "Tiêu đề"
+
+msgctxt "@item:intable palette"
+msgid "Background"
+msgstr "Nền"
+
+msgctxt "@item:intable palette"
+msgid "Background (Faint)"
+msgstr "Nền (nhạt)"
+
+msgctxt "@item:intable palette"
+msgid "Background (Intense)"
+msgstr "Nền (đậm)"
+
+msgctxt "@item:intable palette"
+msgid "Color 1"
+msgstr "Màu 1"
+
+msgctxt "@item:intable palette"
+msgid "Color 1 (Faint)"
+msgstr "Màu 1 (nhạt)"
+
+msgctxt "@item:intable palette"
+msgid "Color 1 (Intense)"
+msgstr "Màu 1 (đậm)"
+
+msgctxt "@item:intable palette"
+msgid "Color 2"
+msgstr "Màu 2"
+
+msgctxt "@item:intable palette"
+msgid "Color 2 (Faint)"
+msgstr "Màu 2 (nhạt)"
+
+msgctxt "@item:intable palette"
+msgid "Color 2 (Intense)"
+msgstr "Màu 2 (đậm)"
+
+msgctxt "@item:intable palette"
+msgid "Color 3"
+msgstr "Màu 3"
+
+msgctxt "@item:intable palette"
+msgid "Color 3 (Faint)"
+msgstr "Màu 3 (nhạt)"
+
+msgctxt "@item:intable palette"
+msgid "Color 3 (Intense)"
+msgstr "Màu 3 (đậm)"
+
+msgctxt "@item:intable palette"
+msgid "Color 4"
+msgstr "Màu 4"
+
+msgctxt "@item:intable palette"
+msgid "Color 4 (Faint)"
+msgstr "Màu 4 (nhạt)"
+
+msgctxt "@item:intable palette"
+msgid "Color 4 (Intense)"
+msgstr "Màu 4 (đậm)"
+
+msgctxt "@item:intable palette"
+msgid "Color 5"
+msgstr "Màu 5"
+
+msgctxt "@item:intable palette"
+msgid "Color 5 (Faint)"
+msgstr "Màu 5 (nhạt)"
+
+msgctxt "@item:intable palette"
+msgid "Color 5 (Intense)"
+msgstr "Màu 5 (đậm)"
+
+msgctxt "@item:intable palette"
+msgid "Color 6"
+msgstr "Màu 6"
+
+msgctxt "@item:intable palette"
+msgid "Color 6 (Faint)"
+msgstr "Màu 6 (nhạt)"
+
+msgctxt "@item:intable palette"
+msgid "Color 6 (Intense)"
+msgstr "Màu 6 (đậm)"
+
+msgctxt "@item:intable palette"
+msgid "Color 7"
+msgstr "Màu 7"
+
+msgctxt "@item:intable palette"
+msgid "Color 7 (Faint)"
+msgstr "Màu 7 (nhạt)"
+
+msgctxt "@item:intable palette"
+msgid "Color 7 (Intense)"
+msgstr "Màu 7 (đậm)"
+
+msgctxt "@item:intable palette"
+msgid "Color 8"
+msgstr "Màu 8"
+
+msgctxt "@item:intable palette"
+msgid "Color 8 (Faint)"
+msgstr "Màu 8 (nhạt)"
+
+msgctxt "@item:intable palette"
+msgid "Color 8 (Intense)"
+msgstr "Màu 8 (đậm)"
+
+msgctxt "@item:intable palette"
+msgid "Foreground"
+msgstr "Chữ"
+
+msgctxt "@item:intable palette"
+msgid "Foreground (Faint)"
+msgstr "Chữ (nhạt)"
+
+msgctxt "@item:intable palette"
+msgid "Foreground (Intense)"
+msgstr "Chữ (đậm)"
+
+msgctxt "@item:intext Miscellaneous Options"
+msgid "Miscellaneous:"
+msgstr "Hỗn hợp:"
+
+msgctxt "@item:intext Optional file path is empty"
+msgid "(none)"
+msgstr "(không có)"
+
+msgctxt "@item:intext Search options"
+msgid "Search:"
+msgstr "Tìm kiếm:"
+
+msgctxt "@label:listbox Column header text for color names"
+msgid "Name"
+msgstr "Tên"
+
+msgctxt "@label:listbox Column header text for the actual colors"
+msgid "Color"
+msgstr "Màu"
+
+msgctxt "@label:listbox Column header text for the actual faint colors"
+msgid "Faint color"
+msgstr "Màu nhạt"
+
+msgctxt "@label:listbox Column header text for the actual intense colors"
+msgid "Intense color"
+msgstr "Màu đậm"
+
+msgctxt "@label:listbox No color selected"
+msgid "None"
+msgstr "Không"
+
+msgctxt "@label:textbox"
+msgid ""
+"A problem occurred when loading the Layout.\n"
+"%1"
+msgstr ""
+"Đã xảy ra vấn đề khi nạp bố cục.\n"
+"%1"
+
+msgctxt "@label:textbox"
+msgid ""
+"A problem occurred when saving the Layout.\n"
+"%1"
+msgstr ""
+"Đã xảy ra vấn đề khi lưu bố cục.\n"
+"%1"
+
+msgctxt "@label:textbox"
+msgid "Enter descriptive label"
+msgstr "Nhập nhãn mô tả"
+
+msgctxt "@label:textbox"
+msgid "Find..."
+msgstr "Tìm..."
+
+msgctxt "@label:textbox"
+msgid "Profile name"
+msgstr "Tên hồ sơ"
+
+msgctxt "@label:textbox"
+msgid "Search..."
+msgstr "Tìm kiếm..."
+
+msgctxt "@label:textbox Filter in file open dialog"
+msgid "Supported Images"
+msgstr "Ảnh được hỗ trợ"
+
+msgctxt "@label:textbox added to profile name when used for dark system theme"
+msgid " [Dark]"
+msgstr " [Tối]"
+
+msgctxt "@label:textbox added to profile name when used for light system theme"
+msgid " [Light]"
+msgstr " [Sáng]"
+
+msgctxt "@label:textbox added to the name of the built-in profile, to point out it's read-only"
+msgid " [Read-only]"
+msgstr " [Chỉ đọc]"
+
+msgctxt "@label:textbox added to the name of the current default profile"
+msgid " [Default]"
+msgstr " [Mặc định]"
+
+msgctxt "@option:radio Always show the split header"
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgctxt "@option:radio Custom (file location); followed by text entry field"
+msgid "Custom:"
+msgstr "Tự chọn:"
+
+msgctxt "@option:radio File location; <filename>%1</filename>: path to directory placeholder"
+msgid "System temporary directory (%1)"
+msgstr "Thư mục tạm thời của hệ thống (%1)"
+
+msgctxt "@option:radio File location; <filename>%1</filename>: path to directory placeholder"
+msgid "User cache directory (%1)"
+msgstr "Thư mục bộ đệm của người dùng (%1)"
+
+msgctxt "@option:radio Hide the scroll bar"
+msgid "Hidden"
+msgstr "Ẩn"
+
+msgctxt "@option:radio Large height/width of splitter widget"
+msgid "Large"
+msgstr "Lớn"
+
+msgctxt "@option:radio Medium height/width of splitter widget"
+msgid "Medium"
+msgstr "Vừa"
+
+msgctxt "@option:radio Never show the split header"
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgctxt "@option:radio Show scrollbar on the left side"
+msgid "&Left side"
+msgstr "Bên trái"
+
+msgctxt "@option:radio Show scrollbar on the right side"
+msgid "Ri&ght side"
+msgstr "Bên phải"
+
+msgctxt "@option:radio Small height/width of splitter widget"
+msgid "Small"
+msgstr "Nhỏ"
+
+msgctxt "@option:radio When needed show the split header"
+msgid "When needed"
+msgstr "Khi cần"
+
+msgctxt "@title"
+msgid "Confirm Close"
+msgstr "Xác nhận đóng"
+
+msgctxt "@title"
+msgid "Confirm Paste"
+msgstr "Xác nhận dán"
+
+msgctxt "@title"
+msgid "Konsole"
+msgstr "Konsole"
+
+msgctxt "@title"
+msgid "Terminal emulator"
+msgstr "Trình mô phỏng terminal"
+
+msgctxt "@title Preferences page name"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "@title Preferences page name"
+msgid "Memory"
+msgstr "Bộ nhớ"
+
+msgctxt "@title Preferences page name"
+msgid "Part Info"
+msgstr "Thông tin thành phần"
+
+msgctxt "@title Preferences page name"
+msgid "Profiles"
+msgstr "Hồ sơ"
+
+msgctxt "@title Preferences page name"
+msgid "Tab Bar / Splitters"
+msgstr "Thanh thẻ / Thanh chia"
+
+msgctxt "@title Preferences page name"
+msgid "Temporary Files"
+msgstr "Tệp tạm thời"
+
+msgctxt "@title Preferences page name"
+msgid "Thumbnails"
+msgstr "Ảnh thu nhỏ"
+
+msgctxt "@title:column Profile keyboard shortcut"
+msgid "Shortcut"
+msgstr "Phím tắt"
+
+msgctxt "@title:column Profile name"
+msgid "Name"
+msgstr "Tên"
+
+msgctxt "@title:group"
+msgid "Terminal contents"
+msgstr "Nội dung terminal"
+
+msgctxt "@title:group section header in new-tab menu"
+msgid "Host"
+msgstr "Máy"
+
+msgctxt "@title:menu"
+msgid "&Bookmarks"
+msgstr "Dấu nhớ"
+
+msgctxt "@title:tab Complex options"
+msgid "Advanced"
+msgstr "Nâng cao"
+
+msgctxt "@title:tab Generic, common options"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "@title:tab Tab bar settings"
+msgid "Appearance"
+msgstr "Diện mạo"
+
+msgctxt "@title:tab Tab bar settings"
+msgid "Behavior"
+msgstr "Ứng xử"
+
+msgctxt "@title:window"
+msgid "Adjust Scrollback"
+msgstr "Điều chỉnh vùng cuộn ngược"
+
+msgctxt "@title:window"
+msgid "Configure"
+msgstr "Cấu hình"
+
+msgctxt "@title:window"
+msgid "Delete SSH Configurations"
+msgstr "Xoá các cấu hình SSH"
+
+msgctxt "@title:window"
+msgid "Edit Color Scheme"
+msgstr "Sửa quy hoạch màu"
+
+msgctxt "@title:window"
+msgid "Load Tab Layout"
+msgstr "Nạp bố cục thẻ"
+
+msgctxt "@title:window"
+msgid "New Color Scheme"
+msgstr "Quy hoạch màu mới"
+
+msgctxt "@title:window"
+msgid "Save Tab Layout"
+msgstr "Lưu bố cục thẻ"
+
+msgctxt "@title:window"
+msgid "Select font"
+msgstr "Chọn phông chữ"
+
+msgctxt "@title:window"
+msgid "Select wallpaper image file"
+msgstr "Chọn tệp ảnh hình nền"
+
+msgid "A duplicate item exists"
+msgstr "Đã có một mục trùng"
+
+msgctxt "A hortizonal line on the bottom edge"
+msgid "Underline"
+msgstr "Gạch chân"
+
+msgid "A key bindings scheme cannot be saved with an empty description."
+msgstr "Không thể lưu một bộ tổ hợp phím với mô tả để trống."
+
+msgid "A name for this ssh entry"
+msgstr "Tên cho mục ssh này"
+
+msgid "A program in this session would not die.  Are you sure you want to kill it by force?"
+msgstr "Một chương trình trong phiên này không chịu kết thúc.  Bạn có chắc muốn ép diệt nó không?"
+
+msgid "A program is currently running in this session.  Are you sure you want to close it?"
+msgstr "Một chương trình đang chạy trong phiên này.  Bạn có chắc muốn đóng nó không?"
+
+msgctxt "A solid rectangular"
+msgid "Block"
+msgstr "Khối"
+
+msgctxt "A vertical line on the left edge"
+msgid "I-Beam"
+msgstr "Chữ I"
+
+msgid "ASCII characters "
+msgstr "Ký tự ASCII "
+
+msgid "AaZz09..."
+msgstr "AaZz09..."
+
+msgid "Above terminal area"
+msgstr "Phía trên vùng terminal"
+
+msgid "Activation:"
+msgstr "Kích hoạt:"
+
+msgid "Active Terminals:"
+msgstr "Terminal đang hoạt động:"
+
+msgid "Activity in '%1' (Session '%2')"
+msgstr "Có hoạt động trong '%1' (Phiên '%2')"
+
+msgid "Adapt"
+msgstr "Thích ứng"
+
+msgid "Add a new SSH Entry"
+msgstr "Thêm một mục SSH mới"
+
+msgid "Add new SSH Configuration"
+msgstr "Thêm cấu hình SSH mới"
+
+msgid "Adjust Scrollback..."
+msgstr "Điều chỉnh vùng cuộn ngược..."
+
+msgid "After current &tab"
+msgstr "Sau thẻ hiện tại"
+
+msgid "Align to center:"
+msgstr "Căn giữa:"
+
+msgid "All dialogs will be shown again"
+msgstr "Mọi hộp thoại sẽ được hiện lại"
+
+msgid "Allow Ctrl+scrollwheel to zoom text size"
+msgstr "Cho phép dùng Ctrl+con lăn chuột để thu phóng cỡ chữ"
+
+msgid "Allow escape sequences for links"
+msgstr "Cho phép chuỗi thoát cho liên kết"
+
+msgid "Allow middle-clicking on open tabs to close them"
+msgstr "Cho phép bấm chuột giữa vào thẻ đang mở để đóng thẻ"
+
+msgid "Allow terminal applications to handle clicks and drags"
+msgstr "Cho phép ứng dụng terminal xử lý thao tác bấm và kéo"
+
+msgid "Allow terminal programs to use the Kitty keyboard protocol for enhanced keyboard input"
+msgstr "Cho phép chương trình terminal dùng giao thức bàn phím Kitty để nhập liệu bàn phím tốt hơn"
+
+msgid "Allow users to access top menu through Alt+Key combination"
+msgstr "Cho phép người dùng truy cập trình đơn trên cùng bằng tổ hợp Alt+Phím"
+
+msgid "Allowed link formats: "
+msgstr "Các định dạng liên kết được phép: "
+
+msgid "Alt"
+msgstr "Alt"
+
+msgid "Alternating background:"
+msgstr "Nền xen kẽ:"
+
+msgid "Alternating bars:"
+msgstr "Thanh xen kẽ:"
+
+msgid "Alwa&ys"
+msgstr "Luôn luôn"
+
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgctxt "Always"
+msgid "A&lways"
+msgstr "Luôn luôn"
+
+msgctxt "Always"
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgid "Always invert the colors of selected text"
+msgstr "Luôn đảo màu của văn bản được chọn"
+
+msgid "Always paste dropped files and URLs as text without offering move, copy and link actions."
+msgstr "Luôn dán tệp và URL được thả vào dưới dạng văn bản mà không đưa ra các hành động chuyển, chép và liên kết."
+
+msgid "Always start in container:"
+msgstr "Luôn khởi động trong vùng chứa:"
+
+msgid "Always start new sessions using this profile inside the selected container"
+msgstr "Luôn khởi động phiên mới dùng hồ sơ này bên trong vùng chứa đã chọn"
+
+msgid "An SSH session must have a profile"
+msgstr "Một phiên SSH phải có một hồ sơ"
+
+msgid "Animation:"
+msgstr "Hiệu ứng động:"
+
+msgid "Apply hinting to glyphs when rendering, which may improve the legibility of certain fonts with some displays"
+msgstr "Áp dụng dẫn phông cho các hình chữ khi kết xuất, việc này có thể giúp một số phông chữ dễ đọc hơn trên một số màn hình"
+
+msgid "Are you sure you want to paste %1 character?"
+msgid_plural "Are you sure you want to paste %1 characters?"
+msgstr[0] "Bạn có chắc muốn dán %1 ký tự không?"
+
+msgctxt "As in Distrobox, Toolbox, Kapsule etc."
+msgid "Container"
+msgstr "Vùng chứa"
+
+msgid "At &the end"
+msgstr "Ở cuối"
+
+msgid "At least Username or SSHKey must be set"
+msgstr "Phải đặt ít nhất tên người dùng hoặc khoá SSH"
+
+msgid "Auto Save Output As..."
+msgstr "Tự động lưu đầu ra thành..."
+
+msgid "Automatic send/receive files over serial connections"
+msgstr "Tự động gửi/nhận tệp qua kết nối nối tiếp"
+
+msgid "Automatically copy selected text into clipboard"
+msgstr "Tự động chép văn bản được chọn vào bảng nháp"
+
+msgid "Automatically switch profile based on system theme"
+msgstr "Tự động đổi hồ sơ theo chủ đề hệ thống"
+
+msgid "Autosave file has been modified externally, preventing further autosaves."
+msgstr "Tệp lưu tự động đã bị sửa từ bên ngoài, nên không thể tự động lưu tiếp."
+
+msgid "Background color transparency:"
+msgstr "Độ trong suốt của màu nền:"
+
+msgid "Background image:"
+msgstr "Ảnh nền:"
+
+msgid "Backspace"
+msgstr "Backspace"
+
+msgid "Badge Overlay"
+msgstr "Lớp phủ huy hiệu"
+
+msgid "Badge Overlay Options"
+msgstr "Các lựa chọn cho lớp phủ huy hiệu"
+
+msgid "Badge color:"
+msgstr "Màu huy hiệu:"
+
+msgid "Badge font family:"
+msgstr "Họ phông chữ của huy hiệu:"
+
+msgid "Badge font size:"
+msgstr "Cỡ phông chữ của huy hiệu:"
+
+msgid "Badge text:"
+msgstr "Văn bản huy hiệu:"
+
+msgid "Be&low terminal area"
+msgstr "Phía dưới vùng terminal"
+
+msgid "Bell in '%1' (Session '%2')"
+msgstr "Có chuông trong '%1' (Phiên '%2')"
+
+msgid "Bell: will try to emit an audible warning"
+msgstr "Chuông: sẽ cố phát ra một cảnh báo bằng âm thanh"
+
+msgid "Bi-Directional text rendering"
+msgstr "Kết xuất văn bản hai chiều"
+
+msgid "Black on Random Light"
+msgstr "Đen trên nền sáng ngẫu nhiên"
+
+msgid "Blinking:"
+msgstr "Nhấp nháy:"
+
+msgid "Blue on Black"
+msgstr "Lam trên đen"
+
+msgid "Blur background"
+msgstr "Làm mờ nền"
+
+msgid "Border"
+msgstr "Viền"
+
+msgctxt "Border color options"
+msgid "Color:"
+msgstr "Màu:"
+
+msgid "Both"
+msgstr "Cả hai"
+
+msgid "Brahmic scripts characters"
+msgstr "Ký tự của các hệ chữ Brahmi"
+
+msgid "Breeze"
+msgstr "Breeze"
+
+msgid "Campbell"
+msgstr "Campbell"
+
+msgid "Can't issue SSH command outside the shell application (eg, bash, zsh, sh)"
+msgstr "Không thể gửi lệnh SSH ra ngoài ứng dụng hệ vỏ (ví dụ bash, zsh, sh)"
+
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Cancel Add or Edit"
+msgstr "Huỷ thêm hoặc sửa"
+
+msgid "Cannot delete this folder"
+msgstr "Không thể xoá thư mục này"
+
+msgctxt "Caption of hover tooltip"
+msgid "Color Preview"
+msgstr "Xem thử màu"
+
+msgid "Case sensitive"
+msgstr "Phân biệt hoa thường"
+
+msgid "Change &Directory To"
+msgstr "Đổi thư mục thành"
+
+msgid "Change profile on connect/disconnect"
+msgstr "Đổi hồ sơ khi kết nối/ngắt kết nối"
+
+msgid "Changes will take effect upon restart. If enabled, sustained memory consumption by Konsole exceeding the specified value will cause systemd-oomd to eliminate the tab(s) containing the memory-intensive process(es). Note: enabling might cause greater slowdowns during high memory consumption and specifying excessively low values might still cause Konsole to be killed."
+msgstr "Thay đổi sẽ có tác dụng sau khi khởi động lại. Nếu bật, khi Konsole liên tục dùng bộ nhớ vượt quá giá trị đã định, systemd-oomd sẽ loại bỏ (các) thẻ chứa (các) tiến trình ngốn bộ nhớ. Lưu ý: bật tính năng này có thể làm máy chậm hơn khi bộ nhớ bị dùng nhiều, và đặt giá trị quá thấp vẫn có thể khiến Konsole bị diệt."
+
+msgctxt "Characters for drawing lines for a frame or box in TUI programs. Not a row of characters."
+msgid "Use line characters contained in font"
+msgstr "Dùng các ký tự kẻ đường có trong phông chữ"
+
+msgctxt "Characters for drawing lines for a frame or box in TUI programs. Not a row of characters."
+msgid "Use the selected font for line characters instead of the builtin code"
+msgstr "Dùng phông chữ đã chọn cho các ký tự kẻ đường thay vì mã dựng sẵn"
+
+msgid "Choose the background image"
+msgstr "Chọn ảnh nền"
+
+msgid "Choose the initial directory"
+msgstr "Chọn thư mục ban đầu"
+
+msgid "Clear Scrollback and Reset"
+msgstr "Xoá vùng cuộn ngược và đặt lại"
+
+msgid "Clear selection"
+msgstr "Bỏ chọn"
+
+msgid "Clear selection after copying"
+msgstr "Bỏ chọn sau khi chép"
+
+msgid "Close tab on middle-click"
+msgstr "Đóng thẻ khi bấm chuột giữa"
+
+msgid "Coding ligatures characters"
+msgstr "Ký tự chữ ghép dùng trong lập trình"
+
+msgid "Color of scrollbar markers:"
+msgstr "Màu của các dấu trên thanh cuộn:"
+
+msgid "Color of scrollbar search highlighting lines:"
+msgstr "Màu của các vạch tô sáng kết quả tìm kiếm trên thanh cuộn:"
+
+msgid "Color scheme && font"
+msgstr "Quy hoạch màu && phông chữ"
+
+msgid "Color-code tab when inside a container"
+msgstr "Tô màu thẻ khi ở trong một vùng chứa"
+
+msgid "Color-code tab when running inside a container"
+msgstr "Tô màu thẻ khi đang chạy trong một vùng chứa"
+
+msgid "Command"
+msgstr "Lệnh"
+
+msgid "Command and arguments: %c"
+msgstr "Lệnh và đối số: %c"
+
+msgid "Command can not be empty"
+msgstr "Lệnh không được để trống"
+
+msgid "Complex Text Layout"
+msgstr "Bố cục văn bản phức tạp"
+
+msgid "Configure Web Shortcuts..."
+msgstr "Cấu hình lối tắt web..."
+
+msgid "Confirm Close"
+msgstr "Xác nhận đóng"
+
+msgid "Confirm Paste"
+msgstr "Xác nhận dán"
+
+msgid "Container support is not available when Konsole is running inside Flatpak."
+msgstr "Không hỗ trợ vùng chứa khi Konsole chạy bên trong Flatpak."
+
+msgid "Control the position of the tab bar"
+msgstr "Điều khiển vị trí của thanh thẻ"
+
+msgid "Control the size of the handle between panels"
+msgstr "Điều khiển kích thước của tay nắm giữa các bảng"
+
+msgid "Control the visibility of 'New Tab' button on the tab bar"
+msgstr "Điều khiển việc hiện nút 'Thẻ mới' trên thanh thẻ"
+
+msgid "Control the visibility of 'Search Tabs' button on the tab bar"
+msgstr "Điều khiển việc hiện nút 'Tìm thẻ' trên thanh thẻ"
+
+msgid "Control the visibility of the whole tab bar"
+msgstr "Điều khiển việc hiện cả thanh thẻ"
+
+msgid "Control the visual style of the tab bar"
+msgstr "Điều khiển kiểu dáng của thanh thẻ"
+
+msgid "Control where the \"Close tab\" button will be displayed"
+msgstr "Điều khiển nơi hiển thị nút \"Đóng thẻ\""
+
+msgid "Control where to put the new tab"
+msgstr "Điều khiển nơi đặt thẻ mới"
+
+msgid "Control whether child cgroups are created for individual tabs"
+msgstr "Điều khiển việc có tạo cgroup con cho từng thẻ hay không"
+
+msgid "Copy"
+msgstr "Chép"
+
+msgid "Copy Input"
+msgstr "Chép đầu vào"
+
+msgid "Copy Input To"
+msgstr "Chép đầu vào đến"
+
+msgid "Copy Location"
+msgstr "Chép địa điểm"
+
+msgid "Copy command output"
+msgstr "Chép đầu ra của lệnh"
+
+msgid "Copy except prompts"
+msgstr "Chép trừ dấu nhắc"
+
+msgid "Copy on select"
+msgstr "Chép khi chọn"
+
+msgid "Copy options:"
+msgstr "Lựa chọn khi chép:"
+
+msgid "Copy text as HTML"
+msgstr "Chép văn bản dưới dạng HTML"
+
+msgid "Copy text as HTML (including formatting, font faces, colors... etc)"
+msgstr "Chép văn bản dưới dạng HTML (gồm cả định dạng, kiểu phông chữ, màu... v.v.)"
+
+msgid "Copy user input"
+msgstr "Chép đầu vào của người dùng"
+
+msgid "Could not find '%1', starting '%2' instead.  Please check your profile settings."
+msgstr "Không tìm thấy '%1', sẽ khởi động '%2' thay thế.  Hãy kiểm tra thiết lập hồ sơ của bạn."
+
+msgid "Could not find an interactive shell to start."
+msgstr "Không tìm thấy hệ vỏ tương tác nào để khởi động."
+
+msgid "Could not find binary: "
+msgstr "Không tìm thấy tệp chương trình: "
+
+msgid "Could not get the process name, assume that we can't request a connection"
+msgstr "Không lấy được tên tiến trình, coi như không thể yêu cầu kết nối"
+
+msgid ""
+"Could not open file with the text editor specified in the profile settings;\n"
+"it will be opened with the system default editor."
+msgstr ""
+"Không mở được tệp bằng trình soạn văn bản đã chỉ định trong thiết lập hồ sơ;\n"
+"tệp sẽ được mở bằng trình soạn mặc định của hệ thống."
+
+msgid "Could not start program '%1' with arguments '%2'."
+msgstr "Không khởi động được chương trình '%1' với các đối số '%2'."
+
+msgid "Create New Profile"
+msgstr "Tạo hồ sơ mới"
+
+msgid "Create New Profile..."
+msgstr "Tạo hồ sơ mới..."
+
+msgid "Create a new key bindings scheme based upon the selected bindings"
+msgstr "Tạo một bộ tổ hợp phím mới dựa trên bộ đã chọn"
+
+msgid "Create a new profile based on the selected profile"
+msgstr "Tạo một hồ sơ mới dựa trên hồ sơ đã chọn"
+
+msgid "Crop"
+msgstr "Xén"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Current Directory (Long): %D"
+msgstr "Thư mục hiện tại (dài): %D"
+
+msgid "Current Directory (Short): %d"
+msgstr "Thư mục hiện tại (ngắn): %d"
+
+msgid "Cursor"
+msgstr "Con trỏ"
+
+msgctxt "Cursor color options"
+msgid "Color:"
+msgstr "Màu:"
+
+msgid "Cursor:"
+msgstr "Con trỏ:"
+
+msgid "Custom cursor color"
+msgstr "Màu con trỏ tự chọn"
+
+msgid "DBus API like runCommand will be enabled"
+msgstr "Các API DBus như runCommand sẽ được bật"
+
+msgid "Dark Pastels"
+msgstr "Màu phấn tối"
+
+msgid "Darken"
+msgstr "Làm tối"
+
+msgid "Darkening strength:"
+msgstr "Cường độ làm tối:"
+
+msgid "Default"
+msgstr "Mặc định"
+
+msgid "Default Profile"
+msgstr "Hồ sơ mặc định"
+
+msgid "Default for file type"
+msgstr "Mặc định cho kiểu tệp"
+
+msgid "Default profile"
+msgstr "Hồ sơ mặc định"
+
+msgid "Default profile for new terminal sessions in %1"
+msgstr "Hồ sơ mặc định cho các phiên terminal mới trong %1"
+
+msgid "Defaults"
+msgstr "Mặc định"
+
+msgid "Delete"
+msgstr "Xoá"
+
+msgid "Delete Quick Commands Configurations"
+msgstr "Xoá các cấu hình lệnh nhanh"
+
+msgid "Delete folder and all of its contents"
+msgstr "Xoá thư mục và toàn bộ nội dung của nó"
+
+msgid "Delete selected SSH entry"
+msgstr "Xoá mục SSH đã chọn"
+
+msgid "Delete selected entry"
+msgstr "Xoá mục đã chọn"
+
+msgid "Delete the selected key bindings scheme"
+msgstr "Xoá bộ tổ hợp phím đã chọn"
+
+msgid "Delete the selected profile"
+msgstr "Xoá hồ sơ đã chọn"
+
+msgid "Deselect All"
+msgstr "Bỏ chọn tất cả"
+
+msgid "Determines the memory consumption level above which throttling will start"
+msgstr "Xác định mức dùng bộ nhớ mà khi vượt qua thì bắt đầu hạn chế"
+
+msgid "Device Control Three/XOFF: suspends output"
+msgstr "Device Control Three/XOFF: tạm ngưng đầu ra"
+
+msgid "Disable drag && drop menu for files && URLs"
+msgstr "Tắt trình đơn kéo && thả cho tệp && URL"
+
+msgid "Display Vertical line at column:"
+msgstr "Hiện đường kẻ dọc tại cột:"
+
+msgid "Display badge as text only without background rectangle"
+msgstr "Hiển thị huy hiệu chỉ bằng văn bản, không có hình chữ nhật nền"
+
+msgid "Distrobox"
+msgstr "Distrobox"
+
+msgid "Do not remember previous output"
+msgstr "Không nhớ đầu ra trước đó"
+
+msgctxt "Do not save any lines to the scrollback history"
+msgid "&None"
+msgstr "Không"
+
+msgctxt "Do not show a close button"
+msgid "None"
+msgstr "Không"
+
+msgid "Don't Change"
+msgstr "Không thay đổi"
+
+msgid "Double click to change the folder name."
+msgstr "Bấm đúp để đổi tên thư mục."
+
+msgid "Drag Handle Size:"
+msgstr "Kích thước tay nắm kéo:"
+
+msgid "Draw intense colors in bold font"
+msgstr "Vẽ các màu đậm bằng phông chữ đậm"
+
+msgid "Edit"
+msgstr "Sửa"
+
+msgid "Edit selected entry"
+msgstr "Sửa mục đã chọn"
+
+msgid "Edit the list of environment variables and associated values"
+msgstr "Sửa danh sách các biến môi trường và giá trị đi kèm"
+
+msgid "Edit the path of the background image"
+msgstr "Sửa đường dẫn của ảnh nền"
+
+msgid "Edit the selected key bindings scheme"
+msgstr "Sửa bộ tổ hợp phím đã chọn"
+
+msgid "Edit the selected profile (this button is disabled for read-only profiles)"
+msgstr "Sửa hồ sơ đã chọn (nút này bị tắt với các hồ sơ chỉ đọc)"
+
+msgid "Editing profile: %2"
+msgid_plural "Editing %1 profiles: %2"
+msgstr[0] "Đang sửa %1 hồ sơ: %2"
+
+msgid "Emoji Font:"
+msgstr "Phông chữ emoji:"
+
+msgid "Enable Alternate Screen buffer scrolling"
+msgstr "Bật cuộn trong bộ đệm màn hình thay thế"
+
+msgid "Enable Bi-Directional display on terminals (valid for Arabic, Farsi or Hebrew only)"
+msgstr "Bật hiển thị hai chiều trên terminal (chỉ có tác dụng với tiếng A Rập, tiếng Ba Tư hoặc tiếng Do Thái)"
+
+msgid "Enable all \"Don't Ask Again\" messages"
+msgstr "Bật lại tất cả thông báo \"Đừng hỏi lại\""
+
+msgid "Enable badge overlay rendering"
+msgstr "Bật kết xuất lớp phủ huy hiệu"
+
+msgid "Enable memory monitoring:"
+msgstr "Bật theo dõi bộ nhớ:"
+
+msgid "Enable menu accelerators"
+msgstr "Bật phím tăng tốc trình đơn"
+
+msgid "Enable the security sensitive parts of the DBus API"
+msgstr "Bật các phần nhạy cảm về bảo mật của API DBus"
+
+msgid "Enable thumbnails generation"
+msgstr "Bật việc tạo ảnh thu nhỏ"
+
+msgid "Enable word mode text rendering"
+msgstr "Bật kết xuất văn bản theo chế độ từ"
+
+msgid "Enabled"
+msgstr "Bật"
+
+msgid "End Of Text/Interrupt: may exit the current process"
+msgstr "End Of Text/Interrupt: có thể thoát tiến trình hiện tại"
+
+msgid "End Of Transmission: may exit the current process"
+msgstr "End Of Transmission: có thể thoát tiến trình hiện tại"
+
+msgid "Enlarge Font"
+msgstr "Phóng to phông chữ"
+
+msgid "Enter same container as current session"
+msgstr "Vào cùng vùng chứa với phiên hiện tại"
+
+msgid "Error issuing SSH Command"
+msgstr "Lỗi khi gửi lệnh SSH"
+
+msgid "Escape: used for manipulating terminal state"
+msgstr "Escape: dùng để điều khiển trạng thái terminal"
+
+msgid "Expand individual tab widths to full window"
+msgstr "Giãn chiều rộng từng thẻ cho đầy cửa sổ"
+
+msgid "Expand the tab widths"
+msgstr "Giãn chiều rộng thẻ"
+
+msgid "F&ull screen height"
+msgstr "Chiều cao toàn màn hình"
+
+msgid "Failed to create autosave file at %1."
+msgstr "Không tạo được tệp lưu tự động tại %1."
+
+msgid "Failed to update autosave state on output changes."
+msgstr "Không cập nhật được trạng thái lưu tự động khi đầu ra thay đổi."
+
+msgid "Fi&xed size:"
+msgstr "Kích thước cố định:"
+
+msgid "File"
+msgstr "Tệp"
+
+msgid "File Separator/Quit: may abort the current process"
+msgstr "File Separator/Quit: có thể huỷ tiến trình hiện tại"
+
+msgid "Filter..."
+msgstr "Lọc..."
+
+msgid "Filter:"
+msgstr "Lọc:"
+
+msgid "Flow control"
+msgstr "Điều khiển luồng"
+
+msgid "Focus terminals when the mouse pointer is moved over them"
+msgstr "Nhắm vào terminal khi con trỏ chuột di qua"
+
+msgid "Folder"
+msgstr "Thư mục"
+
+msgid "Font hinting"
+msgstr "Dẫn phông"
+
+msgid "Font:"
+msgstr "Phông chữ:"
+
+msgid "For organizational purposes, this entry will be inside of this folder."
+msgstr "Để tiện sắp xếp, mục này sẽ nằm trong thư mục này."
+
+msgid "For scrollback files, use specified folder location"
+msgstr "Với các tệp cuộn ngược, dùng thư mục được chỉ định"
+
+msgid "For scrollback files, use system-wide folder location"
+msgstr "Với các tệp cuộn ngược, dùng thư mục chung của hệ thống"
+
+msgid "For scrollback files, use this folder"
+msgstr "Với các tệp cuộn ngược, dùng thư mục này"
+
+msgid "For scrollback files, use user's specific folder location"
+msgstr "Với các tệp cuộn ngược, dùng thư mục riêng của người dùng"
+
+msgid "Force new tabs"
+msgstr "Ép mở thẻ mới"
+
+msgid "Form"
+msgstr "Biểu mẫu"
+
+msgid "From clipboard"
+msgstr "Từ bảng nháp"
+
+msgid "From mouse position to the end of &line"
+msgstr "Từ vị trí chuột đến cuối dòng"
+
+msgid "From selection"
+msgstr "Từ phần chọn"
+
+msgid "General Settings"
+msgstr "Thiết lập chung"
+
+msgid "Generating Thumbnail"
+msgstr "Đang tạo ảnh thu nhỏ"
+
+msgid "Get New..."
+msgstr "Lấy thêm..."
+
+msgid "Green on Black"
+msgstr "Lục trên đen"
+
+msgid "Group"
+msgstr "Nhóm"
+
+msgid "Half screen heigh&t"
+msgstr "Nửa chiều cao màn hình"
+
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgid "Highlight all matches"
+msgstr "Tô sáng tất cả kết quả khớp"
+
+msgid "Highlight all search matches"
+msgstr "Tô sáng tất cả kết quả tìm kiếm khớp"
+
+msgid "Highlight the lines coming into view"
+msgstr "Tô sáng các dòng vừa cuộn vào tầm nhìn"
+
+msgid "Highlighting:"
+msgstr "Tô sáng:"
+
+msgid "Horizontal"
+msgstr "Ngang"
+
+msgid "Horizontal Anchor:"
+msgstr "Neo ngang:"
+
+msgid "Host: %1"
+msgstr "Máy: %1"
+
+msgid ""
+"Hue and saturation values of default foreground and background colors are randomized by default. Some color schemes might use different randomization settings.\n"
+"To see any effect, set colors with saturation value greater than 0."
+msgstr ""
+"Theo mặc định, giá trị sắc độ và độ bão hoà của màu chữ và màu nền mặc định được chọn ngẫu nhiên. Một số quy hoạch màu có thể dùng thiết lập ngẫu nhiên khác.\n"
+"Để thấy tác dụng, hãy đặt các màu có độ bão hoà lớn hơn 0."
+
+msgid "I&nitial directory:"
+msgstr "Thư mục ban đầu:"
+
+msgid "Identifier"
+msgstr "Mã định danh"
+
+msgid "If Use Ssh Config is set, do not specify sshkey or username."
+msgstr "Nếu đã đặt Dùng cấu hình SSH thì đừng chỉ định khoá SSH hay tên người dùng."
+
+msgid "If enabled, profile settings will be ignored"
+msgstr "Nếu bật, thiết lập hồ sơ sẽ bị bỏ qua"
+
+msgid "If this is set, we don't rely on the SSH key set above, but on the configuration on ~/.ssh/config"
+msgstr "Nếu đặt mục này, khoá SSH đặt ở trên sẽ không được dùng, mà dùng cấu hình trong ~/.ssh/config"
+
+msgid "Ignore Bell Events"
+msgstr "Bỏ qua sự kiện chuông"
+
+msgid "Ignore attribute changes mid-word (otherwise, attribute changes break word when rendering)"
+msgstr "Bỏ qua việc đổi thuộc tính ở giữa từ (nếu không, việc đổi thuộc tính sẽ ngắt từ khi kết xuất)"
+
+msgid "Ignore wcwidth of problematic characters"
+msgstr "Bỏ qua wcwidth của các ký tự gây trục trặc"
+
+msgid "Imported SSH Profile <br/> Some settings are read only."
+msgstr "Hồ sơ SSH được nhập <br/> Một số thiết lập là chỉ đọc."
+
+msgid "Inactive Terminals:"
+msgstr "Terminal không hoạt động:"
+
+msgid "Indicate whether the window is active by dimming the colors"
+msgstr "Cho biết cửa sổ có đang hoạt động hay không bằng cách làm mờ màu"
+
+msgid "Indicate whether the window is active by drawing a border"
+msgstr "Cho biết cửa sổ có đang hoạt động hay không bằng cách vẽ một đường viền"
+
+msgid "Initial terminal si&ze:"
+msgstr "Kích thước terminal ban đầu:"
+
+msgid "Invert"
+msgstr "Đảo"
+
+msgctxt "Items that do not fit in other categories"
+msgid "Miscellaneous"
+msgstr "Hỗn hợp"
+
+msgctxt "Items that do not fit in other categories"
+msgid "Miscellaneous:"
+msgstr "Hỗn hợp:"
+
+msgid "Kapsule"
+msgstr "Kapsule"
+
+msgid "Kapsule Container"
+msgstr "Vùng chứa Kapsule"
+
+msgid "Key bindings"
+msgstr "Tổ hợp phím"
+
+msgid "Key combination to show URL hints:"
+msgstr "Tổ hợp phím để hiện gợi ý URL:"
+
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+msgid "Kitty keyboard protocol"
+msgstr "Giao thức bàn phím Kitty"
+
+msgid "Konsole does not have permission to save this profile to %1"
+msgstr "Konsole không có quyền lưu hồ sơ này vào %1"
+
+msgid "Konsole does not know how to open the bookmark: "
+msgstr "Konsole không biết cách mở dấu nhớ: "
+
+msgid "Konsole was started before desktop effects were enabled. You need to restart Konsole to see transparent background."
+msgstr "Konsole đã được khởi động trước khi hiệu ứng màn hình được bật. Bạn cần khởi động lại Konsole để thấy nền trong suốt."
+
+msgid "Left"
+msgstr "Trái"
+
+msgid "Line Numbers:"
+msgstr "Số dòng:"
+
+msgid "Line numbers "
+msgstr "Số dòng "
+
+msgid "Line spacing:"
+msgstr "Giãn cách dòng:"
+
+msgid "Lines are always LTR, rather than determined by first strong character"
+msgstr "Các dòng luôn theo chiều trái sang phải, thay vì được xác định theo ký tự mạnh đầu tiên"
+
+msgid "Linux Colors"
+msgstr "Màu Linux"
+
+msgid "Listen for ZModem Terminal codes"
+msgstr "Lắng nghe mã terminal ZModem"
+
+msgid "Listen for ZModem terminal codes"
+msgstr "Lắng nghe mã terminal ZModem"
+
+msgid "Local Host: %h"
+msgstr "Máy cục bộ: %h"
+
+msgid "Main Toolbar"
+msgstr "Thanh công cụ chính"
+
+msgid "Make the cursor animate smoothly"
+msgstr "Làm cho con trỏ chuyển động mượt mà"
+
+msgid "Manage profile"
+msgstr "Quản lý hồ sơ"
+
+msgid "Margins:"
+msgstr "Lề:"
+
+msgid "Match current character"
+msgstr "Khớp ký tự hiện tại"
+
+msgid "Match using regular expressions"
+msgstr "Khớp bằng biểu thức chính quy"
+
+msgid "Memory limit:"
+msgstr "Giới hạn bộ nhớ:"
+
+msgid "Middle-click pastes:"
+msgstr "Bấm chuột giữa thì dán:"
+
+msgid "Missing Folder"
+msgstr "Thiếu thư mục"
+
+msgid "Missing Hostname"
+msgstr "Thiếu tên máy"
+
+msgid "Missing Name"
+msgstr "Thiếu tên"
+
+msgid "Monitor for &Prompt"
+msgstr "Theo dõi dấu nhắc"
+
+msgid "Monitor for Process Finishing"
+msgstr "Theo dõi việc tiến trình kết thúc"
+
+msgid "Mouse"
+msgstr "Chuột"
+
+msgid "Mouse click in input line moves cursor"
+msgstr "Bấm chuột trong dòng nhập liệu để di chuyển con trỏ"
+
+msgid "Mouse hover plus"
+msgstr "Di chuột kèm"
+
+msgid "Mouse scroll wheel will emulate up/down key presses in programs that use the Alternate Screen buffer (e.g. less)"
+msgstr "Con lăn chuột sẽ giả lập việc bấm phím lên/xuống trong các chương trình dùng bộ đệm màn hình thay thế (ví dụ less)"
+
+msgctxt "Name of the built-in profile"
+msgid "Built-in"
+msgstr "Dựng sẵn"
+
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgctxt "Never"
+msgid "&Never"
+msgstr "Không bao giờ"
+
+msgctxt "Never"
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgctxt "New profile name, %1 is a number"
+msgid "Profile %1"
+msgstr "Hồ sơ %1"
+
+msgid "Next Profile"
+msgstr "Hồ sơ sau"
+
+msgid "No plugins available"
+msgstr "Không có phần cài cắm nào"
+
+msgid "No quick commands found. You can add one on Plugins -> Quick Commands"
+msgstr "Không tìm thấy lệnh nhanh nào. Bạn có thể thêm ở Phần cài cắm -> Lệnh nhanh"
+
+msgid "No saved SSH config found. You can add one on Plugins -> SSH Manager"
+msgstr "Không tìm thấy cấu hình SSH đã lưu nào. Bạn có thể thêm ở Phần cài cắm -> Trình quản lý SSH"
+
+msgid "No wrap"
+msgstr "Không quay vòng"
+
+msgid "NoFlip"
+msgstr "Không lật"
+
+msgid "NoScaling"
+msgstr "Không đổi tỉ lệ"
+
+msgid "None"
+msgstr "Không"
+
+msgid "Normal tab title format"
+msgstr "Định dạng tựa thẻ thường"
+
+msgid "Notifications:"
+msgstr "Thông báo:"
+
+msgid "Number URL hints in reverse, starting from the bottom"
+msgstr "Đánh số gợi ý URL theo thứ tự ngược, bắt đầu từ dưới lên"
+
+msgid "On &the tab bar"
+msgstr "Trên thanh thẻ"
+
+msgid "On ea&ch tab"
+msgstr "Trên từng thẻ"
+
+msgid "One environment variable per line"
+msgstr "Mỗi dòng một biến môi trường"
+
+msgid "One-Shot Monitors"
+msgstr "Theo dõi một lần"
+
+msgid "Open Current Folder With"
+msgstr "Mở thư mục hiện tại bằng"
+
+msgid "Open File Manager"
+msgstr "Mở trình quản lý tệp"
+
+msgid "Open underlined files/links by direct click"
+msgstr "Mở tệp/liên kết được gạch chân bằng cách bấm trực tiếp"
+
+msgid "Opens context menu"
+msgstr "Mở trình đơn ngữ cảnh"
+
+msgid "Output Options"
+msgstr "Lựa chọn đầu ra"
+
+msgid "Override wcwidth"
+msgstr "Ghi đè wcwidth"
+
+msgid "Paste Selection"
+msgstr "Dán phần chọn"
+
+msgid "Pastes from clipboard"
+msgstr "Dán từ bảng nháp"
+
+msgid "Pastes from selection"
+msgstr "Dán từ phần chọn"
+
+msgid "Please fix all the warnings before trying to run this script"
+msgstr "Hãy sửa hết các cảnh báo trước khi thử chạy kịch bản này"
+
+msgid "Plugins"
+msgstr "Phần cài cắm"
+
+msgid "Plugins - Quick Commands"
+msgstr "Phần cài cắm - Lệnh nhanh"
+
+msgid "Plugins - SSH Manager"
+msgstr "Phần cài cắm - Trình quản lý SSH"
+
+msgid "Port"
+msgstr "Cổng"
+
+msgid "Position:"
+msgstr "Vị trí:"
+
+msgid "Pressing Ctrl+scrollwheel will increase/decrease the text size."
+msgstr "Bấm Ctrl+con lăn chuột sẽ tăng/giảm cỡ chữ."
+
+msgid "Preview Colors on hover"
+msgstr "Xem thử màu khi di chuột qua"
+
+msgid "Previous Profile"
+msgstr "Hồ sơ trước"
+
+msgid "Print Shell"
+msgstr "In terminal"
+
+msgid "Process and window:"
+msgstr "Tiến trình và cửa sổ:"
+
+msgid "Profile"
+msgstr "Hồ sơ"
+
+msgid "Profile to use for dark system theme"
+msgstr "Hồ sơ dùng cho chủ đề hệ thống tối"
+
+msgid "Profile to use for light system theme"
+msgstr "Hồ sơ dùng cho chủ đề hệ thống sáng"
+
+msgid "Program '%1' crashed."
+msgstr "Chương trình '%1' đã gặp sự cố."
+
+msgid "Program '%1' exited with status %2."
+msgstr "Chương trình '%1' đã thoát với trạng thái %2."
+
+msgid "Program Name: %n"
+msgstr "Tên chương trình: %n"
+
+msgid "Put new tabs:"
+msgstr "Đặt thẻ mới:"
+
+msgid "Quick Commands"
+msgstr "Lệnh nhanh"
+
+msgid "Randomly adjust colors for each session"
+msgstr "Điều chỉnh màu ngẫu nhiên cho từng phiên"
+
+msgid "Red error background:"
+msgstr "Nền đỏ báo lỗi:"
+
+msgid "Red error bars:"
+msgstr "Thanh đỏ báo lỗi:"
+
+msgid "Red on Black"
+msgstr "Đỏ trên đen"
+
+msgid "Reflow Lines:"
+msgstr "Dàn lại dòng:"
+
+msgid "Reflow lines when terminal resizes"
+msgstr "Dàn lại các dòng khi terminal đổi kích thước"
+
+msgid "Remember window size"
+msgstr "Nhớ kích thước cửa sổ"
+
+msgid "Remote Host (Long): %H"
+msgstr "Máy ở xa (dài): %H"
+
+msgid "Remote Host (Short): %h"
+msgstr "Máy ở xa (ngắn): %h"
+
+msgid "Remove window titlebar and frame"
+msgstr "Bỏ thanh tiêu đề và khung cửa sổ"
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "Render words made of characters that usually appear in coding ligatures together."
+msgstr "Kết xuất liền nhau các từ gồm những ký tự thường xuất hiện trong chữ ghép lập trình."
+
+msgid "Render words of ASCII characters together"
+msgstr "Kết xuất liền nhau các từ gồm ký tự ASCII"
+
+msgid "Render words of Brahmic scripts characters together"
+msgstr "Kết xuất liền nhau các từ gồm ký tự của các hệ chữ Brahmi"
+
+msgid "Require Ctrl key for drag && drop"
+msgstr "Cần giữ phím Ctrl để kéo && thả"
+
+msgid "Reset Font Size"
+msgstr "Đặt lại cỡ phông chữ"
+
+msgid "Reset the selected color scheme settings to the default values"
+msgstr "Đặt lại thiết lập của quy hoạch màu đã chọn về giá trị mặc định"
+
+msgid "Reset the selected key bindings scheme to its default values"
+msgstr "Đặt lại bộ tổ hợp phím đã chọn về giá trị mặc định"
+
+msgid "Reverse URL hint numbering"
+msgstr "Đảo thứ tự đánh số gợi ý URL"
+
+msgid "Right-click:"
+msgstr "Bấm chuột phải:"
+
+msgid "Run"
+msgstr "Chạy"
+
+msgid "Run all Konsole windows in a single process"
+msgstr "Chạy mọi cửa sổ Konsole trong một tiến trình duy nhất"
+
+msgid "S&crollback"
+msgstr "Vùng cuộn ngược"
+
+msgid "SSH Config"
+msgstr "Cấu hình SSH"
+
+msgid "SSH Entries"
+msgstr "Các mục SSH"
+
+msgid "SSH Hostname"
+msgstr "Tên máy SSH"
+
+msgid "SSH Key"
+msgstr "Khoá SSH"
+
+msgid "SSH Manager"
+msgstr "Trình quản lý SSH"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Save Output &As..."
+msgstr "Lưu đầu ra thành..."
+
+msgid "Save Output From %1"
+msgstr "Lưu đầu ra từ %1"
+
+msgid "Save ZModem Download to..."
+msgstr "Lưu bản tải về qua ZModem vào..."
+
+msgctxt "Save all lines to the scrollback history"
+msgid "&Unlimited"
+msgstr "Không giới hạn"
+
+msgid "Scroll Page Up/Down:"
+msgstr "Cuộn trang lên/xuống:"
+
+msgid "Scroll the page the full height of window"
+msgstr "Cuộn trang theo cả chiều cao cửa sổ"
+
+msgid "Scroll the page the half height of window"
+msgstr "Cuộn trang theo nửa chiều cao cửa sổ"
+
+msgid "Scrollback file location:"
+msgstr "Nơi đặt tệp cuộn ngược:"
+
+msgid "Scrollback:"
+msgstr "Vùng cuộn ngược:"
+
+msgid "Scrollbar position:"
+msgstr "Vị trí thanh cuộn:"
+
+msgid "Search backwards"
+msgstr "Tìm ngược"
+
+msgid "Search for '%1' with"
+msgstr "Tìm '%1' bằng"
+
+msgid "Search highlighting line opacity:"
+msgstr "Độ mờ đục của vạch tô sáng kết quả tìm kiếm:"
+
+msgid "Search is case sensitive"
+msgstr "Tìm kiếm có phân biệt hoa thường"
+
+msgid "Search stops instead of wrapping"
+msgstr "Tìm kiếm dừng lại thay vì quay vòng"
+
+msgid "Security sensitive DBus API is disabled in the settings."
+msgstr "API DBus nhạy cảm về bảo mật đang bị tắt trong thiết lập."
+
+msgid "Select &Line"
+msgstr "Chọn dòng"
+
+msgid "Select &Mode"
+msgstr "Chế độ chọn"
+
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgid "Select Files for ZModem Upload"
+msgstr "Chọn tệp để tải lên bằng ZModem"
+
+msgid "Select the color used to draw the badge"
+msgstr "Chọn màu dùng để vẽ huy hiệu"
+
+msgid "Select the color used to draw the border"
+msgstr "Chọn màu dùng để vẽ đường viền"
+
+msgid "Select the color used to draw the character underneath the cursor"
+msgstr "Chọn màu dùng để vẽ ký tự nằm dưới con trỏ"
+
+msgid "Selected text will require control key plus click to drag."
+msgstr "Văn bản được chọn sẽ cần giữ phím Ctrl kèm bấm chuột để kéo."
+
+msgid "Semantic Integration"
+msgstr "Tích hợp ngữ nghĩa"
+
+msgid "Semantic hints "
+msgstr "Gợi ý ngữ nghĩa "
+
+msgid "Semantic hints:"
+msgstr "Gợi ý ngữ nghĩa:"
+
+msgid "Send Signal"
+msgstr "Gửi tín hiệu"
+
+msgid "Session Number: %#"
+msgstr "Số thứ tự phiên: %#"
+
+msgid "Session Toolbar"
+msgstr "Thanh công cụ phiên"
+
+msgid "Set &Encoding"
+msgstr "Đặt bảng mã"
+
+msgid "Set badge transparency (0 = fully transparent, 255 = opaque)"
+msgstr "Đặt độ trong suốt của huy hiệu (0 = trong suốt hoàn toàn, 255 = đục)"
+
+msgid "Set interval between autosaves:"
+msgstr "Đặt khoảng thời gian giữa các lần lưu tự động:"
+
+msgid "Set the selected profile as the dark theme profile"
+msgstr "Đặt hồ sơ đã chọn làm hồ sơ cho chủ đề tối"
+
+msgid "Set the selected profile as the light theme profile"
+msgstr "Đặt hồ sơ đã chọn làm hồ sơ cho chủ đề sáng"
+
+msgid "Sets the width of the thumbnail"
+msgstr "Đặt chiều rộng của ảnh thu nhỏ"
+
+msgid "Sets whether matching text should be highlighted"
+msgstr "Đặt việc có tô sáng văn bản khớp hay không"
+
+msgid "Sets whether search should start from the bottom"
+msgstr "Đặt việc có bắt đầu tìm từ dưới lên hay không"
+
+msgid "Sets whether search should stop instead of wrapping"
+msgstr "Đặt việc dừng tìm kiếm thay vì quay vòng lại hay không"
+
+msgid "Sets whether the search is case sensitive"
+msgstr "Đặt việc tìm kiếm có phân biệt hoa thường hay không"
+
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgid "Shape:"
+msgstr "Hình dạng:"
+
+msgid "Shell Errors"
+msgstr "Lỗi hệ vỏ"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Shortcut"
+msgstr "Phím tắt"
+
+msgid "Shortcut for peeking the primary screen:"
+msgstr "Phím tắt để ngó qua màn hình chính:"
+
+msgid "Shortcut:"
+msgstr "Phím tắt:"
+
+msgid "Show 'New Tab' button"
+msgstr "Hiện nút 'Thẻ mới'"
+
+msgid "Show Close Tab button:"
+msgstr "Hiện nút Đóng thẻ:"
+
+msgid "Show Header:"
+msgstr "Hiện phần đầu:"
+
+msgid "Show Quick Access"
+msgstr "Hiện truy cập nhanh"
+
+msgid "Show Quick Access for SSH Actions"
+msgstr "Hiện truy cập nhanh cho các hành động SSH"
+
+msgid "Show Quick Commands"
+msgstr "Hiện lệnh nhanh"
+
+msgid "Show SSH Manager"
+msgstr "Hiện trình quản lý SSH"
+
+msgid "Show Search Tabs button:"
+msgstr "Hiện nút Tìm thẻ:"
+
+msgid "Show container label in terminal footer"
+msgstr "Hiện nhãn vùng chứa ở phần chân terminal"
+
+msgid "Show entries that don't match the filter"
+msgstr "Hiện các mục không khớp với bộ lọc"
+
+msgid "Show hint for terminal size after resizing"
+msgstr "Hiện gợi ý về kích thước terminal sau khi đổi cỡ"
+
+msgid "Show progress in task bar"
+msgstr "Hiện tiến độ trên thanh tác vụ"
+
+msgid "Show progress in taskbar"
+msgstr "Hiện tiến độ trên thanh tác vụ"
+
+msgid "Show session"
+msgstr "Hiện phiên"
+
+msgid "Show terminal size in columns and lines in the center of window after resizing"
+msgstr "Hiện kích thước terminal theo số cột và số dòng ở giữa cửa sổ sau khi đổi cỡ"
+
+msgid "Show window title on the titlebar"
+msgstr "Hiện tiêu đề cửa sổ trên thanh tiêu đề"
+
+msgid "Show window title set by escape sequence on the titlebar"
+msgstr "Hiện trên thanh tiêu đề tiêu đề cửa sổ được đặt bằng chuỗi thoát"
+
+msgid "Show:"
+msgstr "Hiện:"
+
+msgid "Shrink Font"
+msgstr "Thu nhỏ phông chữ"
+
+msgid "Silence in '%1' (Session '%2')"
+msgstr "Im lặng trong '%1' (Phiên '%2')"
+
+msgid "Size of each marker (as a percentage of scrollbar length):"
+msgstr "Kích thước mỗi dấu (tính theo phần trăm chiều dài thanh cuộn):"
+
+msgid "Size:"
+msgstr "Kích thước:"
+
+msgid "Smooth fonts"
+msgstr "Làm mịn phông chữ"
+
+msgid "Solarized"
+msgstr "Solarized"
+
+msgid "Solarized Light"
+msgstr "Solarized sáng"
+
+msgid "Some terminal applications have mouse support, this allows them to get it by default. It can be toggled on/off while running as well."
+msgstr "Một số ứng dụng terminal có hỗ trợ chuột, lựa chọn này cho chúng dùng chuột theo mặc định. Cũng có thể bật/tắt trong lúc đang chạy."
+
+msgid "Split View"
+msgstr "Chia khung xem"
+
+msgid "Split View Left-Right"
+msgstr "Chia khung xem trái-phải"
+
+msgid "Split View Top-Bottom"
+msgstr "Chia khung xem trên-dưới"
+
+msgid "Splits"
+msgstr "Khung chia"
+
+msgid "Start in same directory as current session"
+msgstr "Khởi động trong cùng thư mục với phiên hiện tại"
+
+msgid "Stop Auto Save"
+msgstr "Dừng lưu tự động"
+
+msgid "Stopping autosave due to switching of screens."
+msgstr "Dừng lưu tự động do chuyển màn hình."
+
+msgid "Stretch"
+msgstr "Kéo giãn"
+
+msgid "Substitute/Suspend: may suspend current process"
+msgstr "Substitute/Suspend: có thể tạm ngưng tiến trình hiện tại"
+
+msgid "Switch Profile"
+msgstr "Đổi hồ sơ"
+
+msgid "Sync profile with system theme"
+msgstr "Đồng bộ hồ sơ với chủ đề hệ thống"
+
+msgid "System Bell"
+msgstr "Chuông hệ thống"
+
+msgid "System Notifications"
+msgstr "Thông báo hệ thống"
+
+msgid "Tab Co&lor:"
+msgstr "Màu thẻ:"
+
+msgid "Tab Monitoring"
+msgstr "Theo dõi thẻ"
+
+msgid "Tab Properties"
+msgstr "Thuộc tính thẻ"
+
+msgid "Tab title format used when a remote command (e.g. connection to another computer via SSH) is being executed"
+msgstr "Định dạng tựa thẻ dùng khi đang thực thi một lệnh ở xa (ví dụ kết nối đến máy tính khác qua SSH)"
+
+msgid "Table characters BiDi mode override"
+msgstr "Ghi đè chế độ BiDi cho ký tự kẻ bảng"
+
+msgid "Text Editor Command: "
+msgstr "Lệnh trình soạn văn bản: "
+
+msgid "Text Editor Custom Command"
+msgstr "Lệnh tự chọn cho trình soạn văn bản"
+
+msgid "Text interaction"
+msgstr "Tương tác với văn bản"
+
+msgid "Text only (no background)"
+msgstr "Chỉ văn bản (không có nền)"
+
+msgid "Text recognized as a file will be underlined when hovered by the mouse pointer."
+msgstr "Văn bản được nhận ra là tệp sẽ được gạch chân khi con trỏ chuột di qua."
+
+msgid "Text recognized as a file, link or an email address can be opened by direct mouse click."
+msgstr "Văn bản được nhận ra là tệp, liên kết hoặc địa chỉ thư điện tử có thể được mở bằng cách bấm chuột trực tiếp."
+
+msgid "Text recognized as a link or an email address will be underlined when hovered by the mouse pointer."
+msgstr "Văn bản được nhận ra là liên kết hoặc địa chỉ thư điện tử sẽ được gạch chân khi con trỏ chuột di qua."
+
+msgid "Text:"
+msgstr "Văn bản:"
+
+msgid "The .css file to use for the tab bar style"
+msgstr "Tệp .css dùng cho kiểu dáng của thanh thẻ"
+
+msgid ""
+"The format is e.g. 'editorExec PATH:LINE:COLUMN'\n"
+"\n"
+"PATH    will be replaced by the path to the text file\n"
+"LINE    will be replaced by the line number\n"
+"COLUMN  (optional) will be replaced by the column number\n"
+"Note: you will need to replace 'PATH:LINE:COLUMN' by the actual\n"
+"syntax the editor you want to use supports; e.g.:\n"
+"gedit +LINE:COLUMN PATH\n"
+"\n"
+"If PATH or LINE aren't present in the command, this setting\n"
+"will be ignored and the file will be opened by the default text\n"
+"editor."
+msgstr ""
+"Định dạng có dạng như 'editorExec PATH:LINE:COLUMN'\n"
+"\n"
+"PATH    sẽ được thay bằng đường dẫn đến tệp văn bản\n"
+"LINE    sẽ được thay bằng số dòng\n"
+"COLUMN  (không bắt buộc) sẽ được thay bằng số cột\n"
+"Lưu ý: bạn cần thay 'PATH:LINE:COLUMN' bằng cú pháp thực tế\n"
+"mà trình soạn bạn muốn dùng hỗ trợ; ví dụ:\n"
+"gedit +LINE:COLUMN PATH\n"
+"\n"
+"Nếu lệnh không có PATH hoặc LINE, thiết lập này\n"
+"sẽ bị bỏ qua và tệp sẽ được mở bằng trình soạn văn bản\n"
+"mặc định."
+
+msgid "The formats of possible links, like http://, https:// and file://"
+msgstr "Định dạng của các liên kết có thể có, như http://, https:// và file://"
+
+msgid "The hostname of the server"
+msgstr "Tên máy của máy chủ"
+
+msgid "The name of this entry on the list"
+msgstr "Tên của mục này trong danh sách"
+
+msgid "The number of pixels between two lines"
+msgstr "Số điểm ảnh giữa hai dòng"
+
+msgid "The port of the server, 22 is the default for ssh connections"
+msgstr "Cổng của máy chủ, 22 là mặc định cho kết nối ssh"
+
+msgid "The private key"
+msgstr "Khoá riêng"
+
+msgid "The private key to be used for this connection"
+msgstr "Khoá riêng dùng cho kết nối này"
+
+msgid "The process '%1' has finished running in session '%2'"
+msgstr "Tiến trình '%1' đã chạy xong trong phiên '%2'"
+
+msgid "The profile to be active when the ssh session starts"
+msgstr "Hồ sơ sẽ được dùng khi phiên ssh bắt đầu"
+
+msgid "The program '%1' in this session would not die.  Are you sure you want to kill it by force?"
+msgstr "Chương trình '%1' trong phiên này không chịu kết thúc.  Bạn có chắc muốn ép diệt nó không?"
+
+msgid "The program '%1' is currently running in this session.  Are you sure you want to close it?"
+msgstr "Chương trình '%1' đang chạy trong phiên này.  Bạn có chắc muốn đóng nó không?"
+
+msgid "The shell prompt is displayed in session '%1'"
+msgstr "Dấu nhắc hệ vỏ đã hiện trong phiên '%1'"
+
+msgid "The text you're trying to paste contains hidden control characters, do you want to filter them out?"
+msgstr "Văn bản bạn định dán có chứa ký tự điều khiển ẩn, bạn có muốn lọc bỏ chúng không?"
+
+msgid "The threshold for continuous silence to be detected by Konsole"
+msgstr "Ngưỡng để Konsole phát hiện sự im lặng liên tục"
+
+msgid "The username for the connection"
+msgstr "Tên người dùng cho kết nối"
+
+msgid "The window size will be saved upon exiting Konsole"
+msgstr "Kích thước cửa sổ sẽ được lưu khi thoát Konsole"
+
+msgid "There are some errors on the script, do you really want to run it?"
+msgstr "Kịch bản có một số lỗi, bạn có thật sự muốn chạy nó không?"
+
+msgid "This color scheme uses a transparent background which does not appear to be supported on your desktop"
+msgstr "Quy hoạch màu này dùng nền trong suốt, mà có vẻ môi trường làm việc của bạn không hỗ trợ"
+
+msgid "This terminal is read-only."
+msgstr "Terminal này là chỉ đọc."
+
+msgid "Threshold for continuous silence:"
+msgstr "Ngưỡng im lặng liên tục:"
+
+msgid "Thumbnail Width"
+msgstr "Chiều rộng ảnh thu nhỏ"
+
+msgid "Tile"
+msgstr "Lát"
+
+msgid "Title"
+msgstr "Tiêu đề"
+
+msgid "Title can not be empty or blank"
+msgstr "Tiêu đề không được để trống hoặc chỉ có khoảng trắng"
+
+msgctxt "Title of the area where you test your keys are properly configured"
+msgid "Test Area"
+msgstr "Vùng thử"
+
+msgid "To the &right of terminal area"
+msgstr "Bên phải vùng terminal"
+
+msgid "To the left of terminal area"
+msgstr "Bên trái vùng terminal"
+
+msgid "Toolbox"
+msgstr "Toolbox"
+
+msgid "Tooltip"
+msgstr "Chú giải"
+
+msgid "Top"
+msgstr "Trên"
+
+msgid "Transparency:"
+msgstr "Độ trong suốt:"
+
+msgid "Treat table drawing characters as strong LTR."
+msgstr "Coi các ký tự kẻ bảng là ký tự mạnh theo chiều trái sang phải."
+
+msgid "Trim leading spaces"
+msgstr "Cắt khoảng trắng ở đầu"
+
+msgid "Trim leading spaces in selected text, useful in some instances"
+msgstr "Cắt khoảng trắng ở đầu văn bản được chọn, hữu ích trong một số trường hợp"
+
+msgid "Trim trailing spaces"
+msgstr "Cắt khoảng trắng ở cuối"
+
+msgid "Trim trailing spaces in selected text, useful in some instances"
+msgstr "Cắt khoảng trắng ở cuối văn bản được chọn, hữu ích trong một số trường hợp"
+
+msgid "Triple-click selects:"
+msgstr "Bấm ba lần thì chọn:"
+
+msgid "Underline files"
+msgstr "Gạch chân tệp"
+
+msgid "Underline links"
+msgstr "Gạch chân liên kết"
+
+msgid "Up/Down Arrows emulation"
+msgstr "Giả lập phím mũi tên lên/xuống"
+
+msgid "Update"
+msgstr "Cập nhật"
+
+msgid "Use Alt to display a thumbnail"
+msgstr "Dùng Alt để hiện ảnh thu nhỏ"
+
+msgid "Use Ctrl to display a thumbnail"
+msgstr "Dùng Ctrl để hiện ảnh thu nhỏ"
+
+msgid "Use Shift to display a thumbnail"
+msgstr "Dùng Shift để hiện ảnh thu nhỏ"
+
+msgid "Use a user-defined .css file for the tab bar"
+msgstr "Dùng tệp .css do người dùng định nghĩa cho thanh thẻ"
+
+msgid "Use current window size on next startup"
+msgstr "Dùng kích thước cửa sổ hiện tại cho lần khởi động sau"
+
+msgid "Use the same attributes for whole word"
+msgstr "Dùng cùng thuộc tính cho cả từ"
+
+msgid "Use the selected font for unicode Braille characters instead of the builtin code"
+msgstr "Dùng phông chữ đã chọn cho các ký tự chữ nổi Braille unicode thay vì mã dựng sẵn"
+
+msgid "Use unicode Braille characters contained in font"
+msgstr "Dùng các ký tự chữ nổi Braille unicode có trong phông chữ"
+
+msgid "Use user-defined stylesheet:"
+msgstr "Dùng bảng kiểu do người dùng định nghĩa:"
+
+msgid "Use ~/.ssh/config for key"
+msgstr "Dùng ~/.ssh/config cho khoá"
+
+msgid "User Name: %u"
+msgstr "Tên người dùng: %u"
+
+msgid "User Name@ (if given): %U"
+msgstr "Tên người dùng@ (nếu có): %U"
+
+msgid "User Signal &1"
+msgstr "Tín hiệu người dùng 1"
+
+msgid "User Signal &2"
+msgstr "Tín hiệu người dùng 2"
+
+msgid "User's Bourne prompt sigil: %B"
+msgstr "Ký hiệu dấu nhắc Bourne của người dùng: %B"
+
+msgid "Username"
+msgstr "Tên người dùng"
+
+msgid "Vertical"
+msgstr "Dọc"
+
+msgid "Vertical Anchor:"
+msgstr "Neo dọc:"
+
+msgid "View"
+msgstr "Xem"
+
+msgid "Visual Bell"
+msgstr "Chuông hình ảnh"
+
+msgid "Wallpaper flip:"
+msgstr "Lật hình nền:"
+
+msgid "Wallpaper scaling:"
+msgstr "Đổi tỉ lệ hình nền:"
+
+msgid "Wallpaper transparency:"
+msgstr "Độ trong suốt của hình nền:"
+
+msgid "Warnings"
+msgstr "Cảnh báo"
+
+msgid "Warnings (*)"
+msgstr "Cảnh báo (*)"
+
+msgid "Web Search"
+msgstr "Tìm kiếm trên web"
+
+msgid "When a script reports its progress, it will be shown in the task bar"
+msgstr "Khi một kịch bản báo tiến độ của nó, tiến độ sẽ được hiện trên thanh tác vụ"
+
+msgid "When launching Konsole create a new tab instead of creating new windows if possible"
+msgstr "Khi khởi chạy Konsole, tạo một thẻ mới thay vì tạo cửa sổ mới nếu có thể"
+
+msgid "When launching Konsole re-use existing process if possible"
+msgstr "Khi khởi chạy Konsole, dùng lại tiến trình đang có nếu có thể"
+
+msgid "When needed"
+msgstr "Khi cần"
+
+msgid "When opening a new tab or split, automatically enter the same container (Toolbox, Distrobox) as the current session"
+msgstr "Khi mở một thẻ hoặc khung chia mới, tự động vào cùng vùng chứa (Toolbox, Distrobox) với phiên hiện tại"
+
+msgid "When positioning the mouse over a hexadecimal color it will be displayed in a frame next to the mouse pointer"
+msgstr "Khi đưa chuột lên một màu dạng thập lục phân, màu đó sẽ được hiển thị trong một khung cạnh con trỏ chuột"
+
+msgid "When running inside a container (e.g. Distrobox or Toolbox), color-code the tab with a container-specific color"
+msgstr "Khi chạy trong một vùng chứa (ví dụ Distrobox hoặc Toolbox), tô thẻ bằng một màu riêng của vùng chứa đó"
+
+msgid "When running inside a container (e.g. Distrobox or Toolbox), show a label with the container name at the bottom of the terminal"
+msgstr "Khi chạy trong một vùng chứa (ví dụ Distrobox hoặc Toolbox), hiện một nhãn mang tên vùng chứa ở đáy terminal"
+
+msgctxt "When showing URL hints"
+msgid "When &URL hints show"
+msgstr "Khi hiện gợi ý URL"
+
+msgctxt "When showing URL hints"
+msgid "When URL hints show"
+msgstr "Khi hiện gợi ý URL"
+
+msgid "Window Title Set by Shell: %w"
+msgstr "Tiêu đề cửa sổ do hệ vỏ đặt: %w"
+
+msgid "Window:"
+msgstr "Cửa sổ:"
+
+msgid "Word characters:"
+msgstr "Ký tự của từ:"
+
+msgid "Word mode"
+msgstr "Chế độ từ"
+
+msgid "You are about to delete %1, are you sure?"
+msgstr "Bạn sắp xoá %1, bạn có chắc không?"
+
+msgid ""
+"You are about to delete the folder %1,\n"
+" with multiple SSH Configurations, are you sure?"
+msgstr ""
+"Bạn sắp xoá thư mục %1,\n"
+" có chứa nhiều cấu hình SSH, bạn có chắc không?"
+
+msgid ""
+"You are about to delete the group %1,\n"
+" with multiple configurations, are you sure?"
+msgstr ""
+"Bạn sắp xoá nhóm %1,\n"
+" có chứa nhiều cấu hình, bạn có chắc không?"
+
+msgid "You can't delete an automatically added entry."
+msgstr "Bạn không thể xoá một mục được thêm tự động."
+
+msgid "Your username"
+msgstr "Tên người dùng của bạn"
+
+msgid "force LTR line direction"
+msgstr "ép chiều dòng trái sang phải"
+
+msgctxt "key on keyboard"
+msgid "Alt"
+msgstr "Alt"
+
+msgctxt "key on keyboard"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgctxt "key on keyboard"
+msgid "Meta"
+msgstr "Meta"
+
+msgctxt "key on keyboard"
+msgid "Shift"
+msgstr "Shift"
+
+msgid "macOS"
+msgstr "macOS"
+
+msgid "px"
+msgstr "px"

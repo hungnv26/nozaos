@@ -8,10 +8,12 @@
         ],
         "Category": "System Information",
         "Description": "The folders and drives on this computer",
+        "Description[vi]": "Các thư mục và ổ đĩa trên máy tính này",
         "Icon": "computer",
         "Id": "org.nozaos.thispc",
         "License": "Apache-2.0",
         "Name": "This PC",
+        "Name[vi]": "Máy tính này",
         "Version": "1.0",
         "Website": "https://github.com/hungnv26/nozaos"
     },

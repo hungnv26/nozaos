@@ -9,18 +9,23 @@ set -euo pipefail
 ### App names
 # KDE's apps keep their own names in their windows, but the start menu,
 # taskbar and search show the plain names a Windows user looks for. Each
-# call sets the name in the app's menu entry and drops the translations of
-# the old name, so that the new one shows in every language.
+# call sets the name in the app's menu entry and drops KDE's translations of
+# the old name. The NozaOS name in another language follows as
+# language=name; a language without one shows the English name.
 rename_app() {
-    local file="/usr/share/applications/$1" name="$2" edited
+    local file="/usr/share/applications/$1" name="$2" edited translated="" pair
+    shift 2
     if [[ ! -f "${file}" ]]; then
         echo "rename_app: ${file} does not exist" >&2
         return 1
     fi
+    for pair in "$@"; do
+        translated+="Name[${pair%%=*}]=${pair#*=}"$'\n'
+    done
     edited="$(mktemp)"
-    awk -v name="${name}" '
+    awk -v name="${name}" -v translated="${translated}" '
         /^\[/ { main = ($0 == "[Desktop Entry]") }
-        main && /^Name=/ { print "Name=" name; next }
+        main && /^Name=/ { print "Name=" name; printf "%s", translated; next }
         main && /^Name\[/ { next }
         { print }
     ' "${file}" > "${edited}"
@@ -29,17 +34,17 @@ rename_app() {
     rm "${edited}"
 }
 
-rename_app org.kde.dolphin.desktop "Files"
-rename_app systemsettings.desktop "Settings"
-rename_app org.kde.discover.desktop "Store"
-rename_app org.kde.konsole.desktop "Terminal"
-rename_app org.kde.plasma-systemmonitor.desktop "Task Manager"
-rename_app org.kde.kwrite.desktop "Text Editor"
-rename_app org.kde.gwenview.desktop "Photos"
-rename_app org.kde.okular.desktop "Document Viewer"
-rename_app org.kde.kcalc.desktop "Calculator"
-rename_app org.kde.kinfocenter.desktop "System Information"
-rename_app org.kde.plasma-welcome.desktop "Tips"
+rename_app org.kde.dolphin.desktop "Files" vi="Tệp"
+rename_app systemsettings.desktop "Settings" vi="Cài đặt"
+rename_app org.kde.discover.desktop "Store" vi="Cửa hàng"
+rename_app org.kde.konsole.desktop "Terminal" vi="Terminal"
+rename_app org.kde.plasma-systemmonitor.desktop "Task Manager" vi="Trình quản lý tác vụ"
+rename_app org.kde.kwrite.desktop "Text Editor" vi="Trình soạn văn bản"
+rename_app org.kde.gwenview.desktop "Photos" vi="Ảnh"
+rename_app org.kde.okular.desktop "Document Viewer" vi="Trình xem tài liệu"
+rename_app org.kde.kcalc.desktop "Calculator" vi="Máy tính"
+rename_app org.kde.kinfocenter.desktop "System Information" vi="Thông tin hệ thống"
+rename_app org.kde.plasma-welcome.desktop "Tips" vi="Mẹo"
 sed -i 's/^Icon=start-here-kde-plasma$/Icon=nozaos-tips/' /usr/share/applications/org.kde.plasma-welcome.desktop
 
 ### Shortcuts

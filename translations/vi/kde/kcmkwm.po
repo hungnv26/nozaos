@@ -1,0 +1,190 @@
+# kcmkwm: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Click raises focused window"
+msgstr "Bấm chuột sẽ nâng cửa sổ có tiêu điểm lên"
+
+msgctxt "@info"
+msgid "Selecting <interface>Focus under pointer</interface> will prevent focus on some windows appearing on screen. This can lead to assigning focus to unwanted windows. Use with caution."
+msgstr "Chọn <interface>Tiêu điểm dưới con trỏ</interface> sẽ khiến một số cửa sổ khi xuất hiện trên màn hình không nhận được tiêu điểm. Điều này có thể dẫn đến việc trao tiêu điểm cho cửa sổ không mong muốn. Hãy dùng một cách thận trọng."
+
+msgctxt "@info:tooltip Window focus policy"
+msgid "As the pointer moves, windows under it become focused after a configurable delay."
+msgstr "Khi con trỏ di chuyển, cửa sổ nằm dưới nó sẽ nhận tiêu điểm sau một khoảng trễ có thể cấu hình."
+
+msgctxt "@info:tooltip Window focus policy"
+msgid "Window becomes focused when clicked."
+msgstr "Cửa sổ nhận tiêu điểm khi được bấm vào."
+
+msgctxt "@info:tooltip Window focus policy"
+msgid "Window under pointer receives focus, even if the pointer has not moved."
+msgstr "Cửa sổ nằm dưới con trỏ nhận tiêu điểm, kể cả khi con trỏ chưa di chuyển."
+
+msgctxt "@item:inlistbox Window focus policy"
+msgid "Click to focus"
+msgstr "Bấm để lấy tiêu điểm"
+
+msgctxt "@item:inlistbox Window focus policy"
+msgid "Focus follows pointer"
+msgstr "Tiêu điểm đi theo con trỏ"
+
+msgctxt "@item:inlistbox Window focus policy"
+msgid "Focus under pointer"
+msgstr "Tiêu điểm dưới con trỏ"
+
+msgctxt "@label for a group of comboboxes Left/Middle/Right-Click for focused windows"
+msgid "Focused"
+msgstr "Có tiêu điểm"
+
+msgctxt "@label for a group of comboboxes Left/Middle/Right-Click for unfocused windows"
+msgid "Unfocused"
+msgstr "Không có tiêu điểm"
+
+msgctxt "@label:listbox"
+msgid "Window focus policy:"
+msgstr "Chính sách tiêu điểm cửa sổ:"
+
+msgctxt "@label:listbox accessible name"
+msgid "Left click on a focused titlebar or frame"
+msgstr "Bấm chuột trái vào thanh tiêu đề hoặc khung có tiêu điểm"
+
+msgctxt "@label:listbox accessible name"
+msgid "Left click on an unfocused titlebar or frame"
+msgstr "Bấm chuột trái vào thanh tiêu đề hoặc khung không có tiêu điểm"
+
+msgctxt "@label:listbox accessible name"
+msgid "Middle click on a focused titlebar or frame"
+msgstr "Bấm chuột giữa vào thanh tiêu đề hoặc khung có tiêu điểm"
+
+msgctxt "@label:listbox accessible name"
+msgid "Middle click on an unfocused titlebar or frame"
+msgstr "Bấm chuột giữa vào thanh tiêu đề hoặc khung không có tiêu điểm"
+
+msgctxt "@label:listbox accessible name"
+msgid "Right click on a focused titlebar or frame"
+msgstr "Bấm chuột phải vào thanh tiêu đề hoặc khung có tiêu điểm"
+
+msgctxt "@label:listbox accessible name"
+msgid "Right click on an unfocused titlebar or frame"
+msgstr "Bấm chuột phải vào thanh tiêu đề hoặc khung không có tiêu điểm"
+
+msgctxt "@option:radio After closing a window, move focus to:"
+msgid "Last focused window"
+msgstr "Cửa sổ có tiêu điểm gần nhất"
+
+msgctxt "@option:radio After closing a window, move focus to:"
+msgid "Window under pointer"
+msgstr "Cửa sổ dưới con trỏ"
+
+msgctxt "@option:radio When focusing a window on a different Virtual Desktop:"
+msgid "Switch to window’s Virtual Desktop"
+msgstr "Chuyển sang bàn làm việc ảo của cửa sổ"
+
+msgctxt "@title:group"
+msgid "After closing a window, move focus to:"
+msgstr "Sau khi đóng một cửa sổ, chuyển tiêu điểm đến:"
+
+msgctxt "@title:group"
+msgid "Movement"
+msgstr "Di chuyển"
+
+msgctxt "@title:group"
+msgid "Picture-in-picture Placement"
+msgstr "Vị trí đặt hình trong hình"
+
+msgctxt "@title:group"
+msgid "Placement"
+msgstr "Vị trí đặt"
+
+msgctxt "@title:group"
+msgid "Unfocused Inner Window Actions"
+msgstr "Hành động ở phần trong cửa sổ không có tiêu điểm"
+
+msgctxt "@title:group"
+msgid "When focusing a window on a different Virtual Desktop:"
+msgstr "Khi đặt tiêu điểm vào một cửa sổ ở bàn làm việc ảo khác:"
+
+msgid "Bottom-left"
+msgstr "Dưới trái"
+
+msgid "Bottom-right"
+msgstr "Dưới phải"
+
+msgid "Focus"
+msgstr "Lấy tiêu điểm"
+
+msgid "Focus and click through"
+msgstr "Lấy tiêu điểm và truyền cú bấm"
+
+msgid "Focus and lower"
+msgstr "Lấy tiêu điểm và hạ xuống"
+
+msgid "Focus and raise"
+msgstr "Lấy tiêu điểm và nâng lên"
+
+msgid "Focus and scroll"
+msgstr "Lấy tiêu điểm và cuộn"
+
+msgid "Focus, click through, and raise on release"
+msgstr "Lấy tiêu điểm, truyền cú bấm và nâng lên khi nhả"
+
+msgid "Focus, raise, and click through"
+msgstr "Lấy tiêu điểm, nâng lên và truyền cú bấm"
+
+msgid "Focus, raise, and move"
+msgstr "Lấy tiêu điểm, nâng lên và di chuyển"
+
+msgid "Focus, raise, and resize"
+msgstr "Lấy tiêu điểm, nâng lên và thay đổi kích thước"
+
+msgid "Focus, raise, and scroll"
+msgstr "Lấy tiêu điểm, nâng lên và cuộn"
+
+msgid "Inner Window, Titlebar, and Frame Actions"
+msgstr "Hành động ở phần trong cửa sổ, thanh tiêu đề và khung"
+
+msgid "Margin:"
+msgstr "Lề:"
+
+msgid "Maximize window by double clicking its frame"
+msgstr "Phóng to cửa sổ bằng cách bấm đúp vào khung"
+
+msgid "Mo&vement & Placement"
+msgstr "Di chuyển và vị trí đặt"
+
+msgid "Open in screen corner:"
+msgstr "Mở ở góc màn hình:"
+
+msgid "Top-left"
+msgstr "Trên trái"
+
+msgid "Top-right"
+msgstr "Trên phải"
+
+msgid "Window menu"
+msgstr "Trình đơn cửa sổ"
+
+msgctxt "short for millisecond(s)"
+msgid "%1 ms"
+msgstr "%1 ms"
+
+msgctxt "short for millisecond(s)"
+msgid "ms"
+msgstr "ms"
+
+msgctxt "short for pixel(s)"
+msgid "%1 px"
+msgstr "%1 px"
+
+msgctxt "short for pixel(s)"
+msgid "px"
+msgstr "px"

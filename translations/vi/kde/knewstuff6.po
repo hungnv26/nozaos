@@ -1,0 +1,483 @@
+# knewstuff6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action"
+msgid "Download New Stuff…"
+msgstr "Tải về các thứ mới…"
+
+msgctxt "@action:button Opens a new sub-page with comments for this entry"
+msgid "See %1 Reviews and Comments"
+msgstr "Xem %1 đánh giá và bình luận"
+
+msgctxt "@action:button opening menu similar to combobox, filter list"
+msgid "All"
+msgstr "Tất cả"
+
+msgctxt "@action:button opening menu similar to combobox, filter list"
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+msgctxt "@action:button opening menu similar to combobox, filter list"
+msgid "Sort: Downloads"
+msgstr "Sắp xếp: Lượt tải về"
+
+msgctxt "@action:button opening menu similar to combobox, filter list"
+msgid "Sort: Name"
+msgstr "Sắp xếp: Tên"
+
+msgctxt "@action:button opening menu similar to combobox, filter list"
+msgid "Sort: Rating"
+msgstr "Sắp xếp: Đánh giá"
+
+msgctxt "@action:button opening menu similar to combobox, filter list"
+msgid "Sort: Release date"
+msgstr "Sắp xếp: Ngày phát hành"
+
+msgctxt "@action:button opening menu similar to combobox, filter list"
+msgid "Updateable"
+msgstr "Cập nhật được"
+
+msgctxt "@info displayed as InlineMessage"
+msgid "Use caution when accessing user-created content shown here, as it may contain executable code that hasn't been tested by KDE or %1 for safety, stability, or quality."
+msgstr "Hãy thận trọng khi dùng nội dung do người dùng tạo hiển thị ở đây, vì nó có thể chứa mã thực thi chưa được KDE hay %1 kiểm tra về an toàn, độ ổn định hay chất lượng."
+
+msgctxt "@info displayed as InlineMessage"
+msgid "User-created content shown here hasn't been tested by KDE or %1 for functionality or quality."
+msgstr "Nội dung do người dùng tạo hiển thị ở đây chưa được KDE hay %1 kiểm tra về chức năng hay chất lượng."
+
+msgctxt "@knewstuff6"
+msgid "Upload New Stuff: %1"
+msgstr "Tải lên thứ mới: %1"
+
+msgctxt "@option:radio in menu, List option which will set the sort order to based on user ratings"
+msgid "Rating"
+msgstr "Đánh giá"
+
+msgctxt "@option:radio in menu, List option which will set the sort order to be alphabetical based on the name"
+msgid "Name"
+msgstr "Tên"
+
+msgctxt "@option:radio similar to combobox item, List option which will set the filter so only installed items are shown"
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+msgctxt "@option:radio similar to combobox item, List option which will set the filter so only installed items with updates available are shown"
+msgid "Updateable"
+msgstr "Cập nhật được"
+
+msgctxt "@option:radio similar to combobox item, List option which will set the filter to show everything"
+msgid "All"
+msgstr "Tất cả"
+
+msgctxt "@option:radio similar to combobox item, List option which will set the sort order to based on number of downloads"
+msgid "Downloads"
+msgstr "Lượt tải về"
+
+msgctxt "@option:radio similar to combobox item, List option which will set the sort order to based on when items were most recently updated"
+msgid "Release date"
+msgstr "Ngày phát hành"
+
+msgctxt "A description of how to upload content to a generic provider"
+msgid "To upload new entries, or to add content to an existing entry on the KDE Store, please open the website and log in. Once you have done this, you will be able to find the My Products entry in the menu which pops up when you click your user icon. Click on this entry to go to the product management system, where you can work on your products."
+msgstr "Để tải lên các mục mới, hoặc để thêm nội dung vào một mục đã có trên KDE Store, hãy mở trang web và đăng nhập. Sau khi làm vậy, bạn sẽ thấy mục My Products trong trình đơn hiện ra khi bạn bấm vào biểu tượng người dùng của mình. Bấm vào mục này để đến hệ thống quản lý sản phẩm, nơi bạn có thể làm việc với các sản phẩm của mình."
+
+msgctxt "A description of how to upload content to the KDE Store specifically"
+msgid "To upload new entries, or to add content to an existing entry, please open the provider's website and follow the instructions there. You will likely need to create a user and log in to a product management system, where you will need to follow the instructions for how to add. Alternatively, you might be required to contact the managers of the site directly to get new content added."
+msgstr "Để tải lên các mục mới, hoặc để thêm nội dung vào một mục đã có, hãy mở trang web của nhà cung cấp và làm theo hướng dẫn ở đó. Nhiều khả năng bạn sẽ cần tạo một người dùng và đăng nhập vào một hệ thống quản lý sản phẩm, rồi làm theo hướng dẫn về cách thêm ở đó. Cũng có thể bạn sẽ phải liên hệ trực tiếp với những người quản lý trang để nhờ thêm nội dung mới."
+
+msgid ""
+"A kns url to show information from. The format for a kns url is kns://knsrcfile/providerid/entryid\n"
+"'knsrcfile'\n"
+"is the name of a knsrc file as might be passed directly through this tool's knsrcfile argument\n"
+"'providerid'\n"
+"is the hostname of the provider the entry should exist on\n"
+"'entryid'\n"
+"is the unique ID of an entry found in the provider specified by the knsrc file.\n"
+" An example of such a url is kns://sddmtheme.knsrc/api.kde-look.org/2059021"
+msgstr ""
+"Một url kns để lấy thông tin hiển thị. Định dạng của url kns là kns://knsrcfile/providerid/entryid\n"
+"'knsrcfile'\n"
+"là tên của một tệp knsrc, giống như khi được truyền thẳng qua đối số knsrcfile của công cụ này\n"
+"'providerid'\n"
+"là tên máy của nhà cung cấp nơi có mục đó\n"
+"'entryid'\n"
+"là mã định danh duy nhất của một mục có ở nhà cung cấp được chỉ định trong tệp knsrc.\n"
+" Một ví dụ về url như vậy là kns://sddmtheme.knsrc/api.kde-look.org/2059021"
+
+msgctxt "A link which, when clicked, opens a website with information on donation in support of the entry"
+msgid "Find out how to donate to this project"
+msgstr "Tìm hiểu cách quyên góp cho dự án này"
+
+msgctxt "A link which, when clicked, opens the website associated with the entry (this could be either one specific to the project, the author's homepage, or any other website they have chosen for the purpose)"
+msgid "Open the homepage for %1"
+msgstr "Mở trang chủ của %1"
+
+msgctxt "A passive notification shown when installation of an item is initiated"
+msgid "Installing %1 from %2"
+msgstr "Đang cài đặt %1 từ %2"
+
+msgctxt "A placeholder title used in the dialog when there is no better title available"
+msgid "Download New Stuff"
+msgstr "Tải về các thứ mới"
+
+msgctxt "A text representation of the rating, shown as a fraction of the max value"
+msgid "(%1/%2)"
+msgstr "(%1/%2)"
+
+msgctxt "A text shown beside a busy indicator suggesting that data is being fetched"
+msgid "Updating information…"
+msgstr "Đang cập nhật thông tin…"
+
+msgid "All categories are missing"
+msgstr "Thiếu tất cả các danh mục"
+
+msgid ""
+"An error occurred during the installation process:\n"
+"%1"
+msgstr ""
+"Đã xảy ra lỗi trong quá trình cài đặt:\n"
+"%1"
+
+msgctxt "An informational message which is shown to inform the user they are not authorized to use GetHotNewStuff functionality"
+msgid "You are not authorized to Get Hot New Stuff. If you think this is in error, please contact the person in charge of your permissions."
+msgstr "Bạn không được phép dùng chức năng Tải về các thứ mới. Nếu bạn cho rằng đây là nhầm lẫn, hãy liên hệ với người phụ trách quyền hạn của bạn."
+
+msgctxt "An unnamed provider"
+msgid "Your Provider"
+msgstr "Nhà cung cấp của bạn"
+
+msgid "Cannot install '%1' because it points to a web page. Click <a href='%2'>here</a> to finish the installation."
+msgstr "Không thể cài đặt '%1' vì nó trỏ đến một trang web. Hãy bấm vào <a href='%2'>đây</a> để hoàn tất việc cài đặt."
+
+msgctxt "Combined title for the entry details page made of the name of the entry, and the author's name"
+msgid "%1 by %2"
+msgstr "%1 của %2"
+
+msgid "Configuration file does not exist: \"%1\""
+msgstr "Tệp cấu hình không tồn tại: \"%1\""
+
+msgid "Configuration file exists, but cannot be opened: \"%1\""
+msgstr "Tệp cấu hình tồn tại nhưng không mở được: \"%1\""
+
+msgid "Contribute Your Own…"
+msgstr "Đóng góp sản phẩm của bạn…"
+
+msgid "Could not determine the type of archive of the downloaded file %1"
+msgstr "Không xác định được kiểu kho lưu trữ của tệp đã tải về %1"
+
+msgid ""
+"Could not initialise the installation handler for %1:\n"
+"%2\n"
+"This is a critical error and should be reported to the application author"
+msgstr ""
+"Không khởi tạo được trình xử lý cài đặt cho %1:\n"
+"%2\n"
+"Đây là lỗi nghiêm trọng và nên được báo cáo cho tác giả ứng dụng"
+
+msgid "Could not open %1 for reading"
+msgstr "Không mở được %1 để đọc"
+
+msgid "Could not open %1 for writing"
+msgstr "Không mở được %1 để ghi"
+
+msgid "Could not perform an installation of the entry %1 as it does not have any downloadable items defined. Please contact the author so they can fix this."
+msgstr "Không thể cài đặt mục %1 vì nó không có mục tải về nào được định nghĩa. Hãy liên hệ với tác giả để họ sửa lỗi này."
+
+msgid "Download New %1…"
+msgstr "Tải về %1 mới…"
+
+msgid ""
+"Failed to adopt '%1'\n"
+"%2"
+msgstr ""
+"Không tiếp nhận được '%1'\n"
+"%2"
+
+msgid "Failed to open the archive file %1. The reported error was: %2"
+msgstr "Không mở được tệp kho lưu trữ %1. Lỗi được báo là: %2"
+
+msgid "Go to…"
+msgstr "Đi đến…"
+
+msgid "Homepage:"
+msgstr "Trang chủ:"
+
+msgid "How To Donate:"
+msgstr "Cách quyên góp:"
+
+msgid "Installation of %1 failed: %2"
+msgstr "Cài đặt %1 thất bại: %2"
+
+msgctxt "Knewstuff5"
+msgid "All Entries"
+msgstr "Tất cả các mục"
+
+msgctxt "Knewstuff5"
+msgid "Back"
+msgstr "Lùi"
+
+msgctxt "Knewstuff5"
+msgid "Featured"
+msgstr "Nổi bật"
+
+msgctxt "Knewstuff5"
+msgid "Home"
+msgstr "Trang chủ"
+
+msgctxt "Knewstuff5"
+msgid "New"
+msgstr "Mới"
+
+msgctxt "Knewstuff5"
+msgid "Popular"
+msgstr "Phổ biến"
+
+msgctxt "Knewstuff5"
+msgid "Recommended"
+msgstr "Đề xuất"
+
+msgctxt "Knewstuff5"
+msgid "Restart"
+msgstr "Khởi động lại"
+
+msgctxt "Knewstuff5"
+msgid "Search Preset: %1"
+msgstr "Bộ tìm kiếm đặt sẵn: %1"
+
+msgctxt "Knewstuff5"
+msgid "Shelf"
+msgstr "Kệ"
+
+msgctxt "Knewstuff5"
+msgid "Subscriptions"
+msgstr "Đăng ký theo dõi"
+
+msgctxt "Knewstuff5"
+msgid "Up"
+msgstr "Lên"
+
+msgctxt "Label for the busy indicator showing an item is being installed OR uninstalled"
+msgid "Working…"
+msgstr "Đang xử lý…"
+
+msgctxt "Label for the busy indicator showing an item is in the process of being updated"
+msgid "Updating…"
+msgstr "Đang cập nhật…"
+
+msgctxt "Label for the busy indicator showing an item is installing"
+msgid "Installing…"
+msgstr "Đang cài đặt…"
+
+msgctxt "Label for the busy indicator which should only be shown when the entry has been given some unknown or invalid status."
+msgid "Invalid or unknown state. <a href=\"https://bugs.kde.org/enter_bug.cgi?product=frameworks-knewstuff\">Please report this to the KDE Community in a bug report</a>."
+msgstr "Trạng thái không hợp lệ hoặc không rõ. <a href=\"https://bugs.kde.org/enter_bug.cgi?product=frameworks-knewstuff\">Hãy báo việc này cho cộng đồng KDE bằng một báo cáo lỗi</a>."
+
+msgid "Learn how to add your own hot new stuff to this list"
+msgstr "Tìm hiểu cách thêm những thứ mới của chính bạn vào danh sách này"
+
+msgid "Network error %1: %2"
+msgstr "Lỗi mạng %1: %2"
+
+msgid "None"
+msgstr "Không"
+
+msgid "Overwrite File"
+msgstr "Ghi đè tệp"
+
+msgid "Pick Update Item"
+msgstr "Chọn mục cập nhật"
+
+msgid "Pick Your Installation Option"
+msgstr "Chọn lựa chọn cài đặt của bạn"
+
+msgctxt "Placeholder title for when a comment has no subject, but does have a rating"
+msgid "<i>(no title)</i>"
+msgstr "<i>(không có tiêu đề)</i>"
+
+msgid "Please pick the item from the list below which should be used to apply this update. We were unable to identify which item to select, based on the original item, which was named %1"
+msgstr "Hãy chọn trong danh sách bên dưới mục cần dùng để áp dụng bản cập nhật này. Chúng tôi không xác định được cần chọn mục nào dựa trên mục gốc, vốn có tên là %1"
+
+msgid "Please select the option you wish to install from the list of downloadable items below. If it is unclear which you should chose out of the available options, please contact the author of this item and ask that they clarify this through the naming of the items."
+msgstr "Hãy chọn thứ bạn muốn cài đặt trong danh sách các mục tải về được bên dưới. Nếu không rõ nên chọn cái nào trong các lựa chọn hiện có, hãy liên hệ với tác giả của mục này và đề nghị họ làm rõ điều đó qua cách đặt tên các mục."
+
+msgid "Please try again later."
+msgstr "Hãy thử lại sau."
+
+msgid "Rating:"
+msgstr "Đánh giá:"
+
+msgctxt "Request installation of this item, available when there is exactly one downloadable item"
+msgid "Install"
+msgstr "Cài đặt"
+
+msgctxt "Request uninstallation of this item"
+msgid "Uninstall"
+msgstr "Gỡ cài đặt"
+
+msgctxt "Request updating of this item"
+msgid "Update"
+msgstr "Cập nhật"
+
+msgid "Search…"
+msgstr "Tìm kiếm…"
+
+msgctxt "Show installation options, where there is more than one downloadable item"
+msgid "Install…"
+msgstr "Cài đặt…"
+
+msgctxt "Status message to be shown when the entry is in the process of being installed OR uninstalled"
+msgid "Currently working on the item %1 by %2. Please wait…"
+msgstr "Đang xử lý mục %1 của %2. Hãy đợi…"
+
+msgctxt "Status message to be shown when the entry is in the process of being updated"
+msgid "Currently updating the item %1 by %2. Please wait…"
+msgstr "Đang cập nhật mục %1 của %2. Hãy đợi…"
+
+msgctxt "Status message which should only be shown when the entry has been given some unknown or invalid status."
+msgid "This item is currently in an invalid or unknown state. <a href=\"https://bugs.kde.org/enter_bug.cgi?product=frameworks-knewstuff\">Please report this to the KDE Community in a bug report</a>."
+msgstr "Mục này hiện đang ở trạng thái không hợp lệ hoặc không rõ. <a href=\"https://bugs.kde.org/enter_bug.cgi?product=frameworks-knewstuff\">Hãy báo việc này cho cộng đồng KDE bằng một báo cáo lỗi</a>."
+
+msgctxt "Subheading for the tile view, located immediately underneath the name of the item"
+msgid "By <i>%1</i>"
+msgstr "Của <i>%1</i>"
+
+msgctxt "Text for an action which causes the specified website to be opened using the user's system default browser"
+msgid "Open Website: %1"
+msgstr "Mở trang web: %1"
+
+msgctxt "Text for an action which will attempt to send an email using the user's system default email client"
+msgid "Send Email To: %1"
+msgstr "Gửi thư điện tử đến: %1"
+
+msgid "The KNSRC file you want to show. If none is passed, you will be presented with a dialog which lets you switch between all the config files installed into the systemwide knsrc file location"
+msgstr "Tệp KNSRC bạn muốn hiển thị. Nếu không truyền tệp nào, bạn sẽ thấy một hộp thoại cho phép chuyển qua lại giữa mọi tệp cấu hình được cài vào địa điểm tệp knsrc toàn hệ thống"
+
+msgid "The Open Collaboration Services instance %1 does not support the attempted function."
+msgstr "Dịch vụ Open Collaboration Services %1 không hỗ trợ chức năng vừa được thử."
+
+msgctxt "The author label in case the comment was written by the author of the content entry the comment is attached to"
+msgid "%1 <i>(author)</i>"
+msgstr "%1 <i>(tác giả)</i>"
+
+msgctxt "The dialog title when we know which type of stuff is being requested"
+msgid "Download New %1"
+msgstr "Tải về %1 mới"
+
+msgctxt "The first entry in the category selection list (also the default value)"
+msgid "All Categories"
+msgstr "Tất cả danh mục"
+
+msgid ""
+"The installation failed while attempting to run the command:\n"
+"%1\n"
+"\n"
+"The returned output was:\n"
+"%2"
+msgstr ""
+"Cài đặt thất bại khi thử chạy lệnh:\n"
+"%1\n"
+"\n"
+"Kết quả trả về là:\n"
+"%2"
+
+msgid ""
+"The installation failed with code %1 while attempting to run the command:\n"
+"%2\n"
+"\n"
+"The returned output was:\n"
+"%3"
+msgstr ""
+"Cài đặt thất bại với mã %1 khi thử chạy lệnh:\n"
+"%2\n"
+"\n"
+"Kết quả trả về là:\n"
+"%3"
+
+msgctxt "The name of the KDE Store"
+msgid "KDE Store"
+msgstr "KDE Store"
+
+msgctxt "The number of times the item has been downloaded"
+msgid "%1 downloads"
+msgstr "%1 lượt tải về"
+
+msgid "The removal of %1 failed, as the installed file %2 could not be automatically removed. You can attempt to manually delete this file, if you believe this is an error."
+msgstr "Gỡ bỏ %1 thất bại, vì không thể tự động xoá tệp đã cài %2. Bạn có thể thử xoá tệp này bằng tay, nếu bạn cho rằng đây là nhầm lẫn."
+
+msgid "The service is currently undergoing maintenance and is expected to be back in %1."
+msgstr "Dịch vụ hiện đang được bảo trì và dự kiến sẽ hoạt động trở lại sau %1."
+
+msgctxt "The string passed back in the case the requested category is not known"
+msgid "Unknown Category"
+msgstr "Danh mục không rõ"
+
+msgid ""
+"The uninstallation process failed to successfully run the command %1\n"
+"The output of was: \n"
+"%2\n"
+"If you think this is incorrect, you can continue or cancel the uninstallation process"
+msgstr ""
+"Quá trình gỡ cài đặt không chạy được lệnh %1\n"
+"Kết quả của lệnh là: \n"
+"%2\n"
+"Nếu bạn cho rằng điều này không đúng, bạn có thể tiếp tục hoặc huỷ quá trình gỡ cài đặt"
+
+msgctxt "The value returned for an unknown role when requesting data from the model."
+msgid "Unknown CommentsModel role"
+msgstr "Vai trò CommentsModel không rõ"
+
+msgid "This file already exists on disk (possibly due to an earlier failed download attempt). Continuing means overwriting it. Do you wish to overwrite the existing file?"
+msgstr "Tệp này đã có trên đĩa (có thể do một lần tải về thất bại trước đó). Tiếp tục nghĩa là ghi đè lên nó. Bạn có muốn ghi đè tệp đã có không?"
+
+msgctxt "Title for a dialog box which shows error messages"
+msgid "An Error Occurred"
+msgstr "Đã xảy ra lỗi"
+
+msgctxt "Title for the item which is checked when all comments should be shown"
+msgid "Show All Comments"
+msgstr "Hiện tất cả bình luận"
+
+msgctxt "Title for the item which is checked when comments which are reviews, and their children should be shown"
+msgid "Show Reviews and Replies"
+msgstr "Hiện đánh giá và trả lời"
+
+msgctxt "Title for the item which is checked when only comments which are reviews should be shown"
+msgid "Show Reviews Only"
+msgstr "Chỉ hiện đánh giá"
+
+msgctxt "Title for the page containing a view of the comments for the entry"
+msgid "Comments and Reviews for %1"
+msgstr "Bình luận và đánh giá về %1"
+
+msgid "Unable to move the file %1 to the intended destination %2"
+msgstr "Không thể chuyển tệp %1 đến đích dự định %2"
+
+msgid "Upload…"
+msgstr "Tải lên…"
+
+msgid "Use"
+msgstr "Dùng"
+
+msgctxt "Used to construct the button's label (which will become Download New 'this value'…)"
+msgid "Stuff"
+msgstr "các thứ"
+
+msgid "We failed to identify a good link for updating %1, and are unable to perform the update"
+msgstr "Chúng tôi không xác định được liên kết phù hợp để cập nhật %1, nên không thể thực hiện cập nhật"
+
+msgctxt "the price of a download item, parameter 1 is the currency, 2 is the price"
+msgid ""
+"This item costs %1 %2.\n"
+"Do you want to buy it?"
+msgstr ""
+"Mục này có giá %1 %2.\n"
+"Bạn có muốn mua nó không?"

@@ -8,10 +8,12 @@
         ],
         "Category": "Application Launchers",
         "Description": "Pinned apps, recent files, search and power, in one menu",
+        "Description[vi]": "Ứng dụng đã ghim, tệp gần đây, tìm kiếm và nguồn, trong một menu",
         "Icon": "nozaos-start-here",
         "Id": "org.nozaos.startmenu",
         "License": "Apache-2.0",
         "Name": "Start Menu",
+        "Name[vi]": "Menu Bắt đầu",
         "Version": "1.0",
         "Website": "https://github.com/hungnv26/nozaos"
     },

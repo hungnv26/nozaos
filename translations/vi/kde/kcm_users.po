@@ -1,0 +1,173 @@
+# kcm_users: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action: button"
+msgid "Delete %1"
+msgstr "Xoá %1"
+
+msgctxt "@action:button"
+msgid "Add New User…"
+msgstr "Thêm người dùng mới…"
+
+msgctxt "@action:button"
+msgid "Go Back"
+msgstr "Quay lại"
+
+msgctxt "@action:button"
+msgid "Initials"
+msgstr "Chữ cái đầu"
+
+msgctxt "@action:button"
+msgid "Placeholder Icon"
+msgstr "Biểu tượng giữ chỗ"
+
+msgctxt "@action:button As in, 'add new user'"
+msgid "Add New…"
+msgstr "Thêm mới…"
+
+msgctxt "@action:button Cancel creating new user"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action:button Create a new user"
+msgid "Create"
+msgstr "Tạo"
+
+msgctxt "@info"
+msgid "Failed to crop image: %1"
+msgstr "Không cắt được ảnh: %1"
+
+msgctxt "@info"
+msgid "Now that you have changed your login password, consider changing the password on your default KWallet to match it."
+msgstr "Bạn vừa đổi mật khẩu đăng nhập, hãy cân nhắc đổi mật khẩu của KWallet mặc định cho khớp."
+
+msgctxt "@info:status"
+msgid "Finger enrolled"
+msgstr "Đã đăng ký ngón tay"
+
+msgctxt "@info:usagetip"
+msgid "%1 is currently logged in, so their files cannot be deleted. Delete just the account instead?<nl/><nl/>This will make %1 unable to log in again, and they may experience strange behaviors until they log out."
+msgstr "%1 đang đăng nhập nên không thể xoá các tệp của họ. Chỉ xoá tài khoản thôi?<nl/><nl/>Việc này sẽ khiến %1 không đăng nhập lại được, và họ có thể gặp các hiện tượng lạ cho đến khi đăng xuất."
+
+msgctxt "@info:usagetip"
+msgid "%1 is currently logged in. Deleting the account will make them unable to log in again, and they may experience strange behaviors until they log out."
+msgstr "%1 đang đăng nhập. Xoá tài khoản sẽ khiến họ không đăng nhập lại được, và họ có thể gặp các hiện tượng lạ cho đến khi đăng xuất."
+
+msgctxt "@info:usagetip"
+msgid "Only lowercase letters, digits, dashes, and underscores are allowed. Invalid characters were removed."
+msgstr "Chỉ được dùng chữ thường, chữ số, dấu gạch ngang và dấu gạch dưới. Các ký tự không hợp lệ đã bị xoá."
+
+msgctxt "@info:usagetip"
+msgid "Press Space to edit the user profile"
+msgstr "Nhấn Space để sửa hồ sơ người dùng"
+
+msgctxt "@info:usagetip"
+msgid "Usernames must be lowercase. Uppercase characters were converted to lowercase."
+msgstr "Tên người dùng phải viết thường. Các chữ hoa đã được đổi thành chữ thường."
+
+msgctxt "@info:whatsthis"
+msgid "User avatar placeholder icon"
+msgstr "Biểu tượng giữ chỗ cho ảnh đại diện người dùng"
+
+msgctxt "@label:tooltip"
+msgid "Cannot change the username of a logged-in user; wait until this user logs out first."
+msgstr "Không thể đổi tên của người dùng đang đăng nhập; hãy đợi người dùng này đăng xuất trước."
+
+msgctxt "@label:tooltip"
+msgid "Cannot change your own username while logged in; log out and then log in as another user to change this account’s username."
+msgstr "Không thể đổi tên người dùng của chính bạn khi đang đăng nhập; hãy đăng xuất rồi đăng nhập bằng người dùng khác để đổi tên người dùng của tài khoản này."
+
+msgctxt "@label:tooltip"
+msgid "Cannot delete yourself! Log out and then log in as another user to delete this user account."
+msgstr "Không thể xoá chính bạn! Hãy đăng xuất rồi đăng nhập bằng người dùng khác để xoá tài khoản người dùng này."
+
+msgctxt "@option file type (mime type) for avif, bmp, gif, jp2, jpeg, jpg, pbm, pgm, png, ppm, tiff, wbmp, webp, xbm, xpm image file formats; do not translate *.avif, *.bmp, *.gif, *.jp2, *.jpeg, *.jpg, *.pbm, *.pgm, *.png, *.ppm, *.tiff, *.wbmp, *.webp, *.xbm, *.xpm"
+msgid "Image files (All major file types) (*.avif *.bmp *.gif *.jp2 *.jpeg *.jpg *.pbm *.pgm *.png *.ppm *.tiff *.wbmp *.webp *.xbm *.xpm)"
+msgstr "Tệp ảnh (tất cả các kiểu tệp chính) (*.avif *.bmp *.gif *.jp2 *.jpeg *.jpg *.pbm *.pgm *.png *.ppm *.tiff *.wbmp *.webp *.xbm *.xpm)"
+
+msgctxt "@title:window"
+msgid "Delete Logged-In User Without Deleting Files?"
+msgstr "Xoá người dùng đang đăng nhập mà không xoá tệp?"
+
+msgctxt "@title:window"
+msgid "Delete Logged-In User?"
+msgstr "Xoá người dùng đang đăng nhập?"
+
+msgctxt "@title:window"
+msgid "Select Picture Area"
+msgstr "Chọn vùng ảnh"
+
+msgid "Cannot change the account type to Standard unless there is at least one other Administrator account on the system. Without one, authentication would become impossible or require the insecure use of the root password."
+msgstr "Không thể đổi kiểu tài khoản thành Chuẩn trừ khi hệ thống có ít nhất một tài khoản Quản trị viên khác. Nếu không có, việc xác thực sẽ không thể thực hiện được hoặc phải dùng mật khẩu root một cách không an toàn."
+
+msgid "Please repeatedly press your left index finger on the fingerprint sensor."
+msgstr "Hãy ấn ngón trỏ trái lên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly press your left little finger on the fingerprint sensor."
+msgstr "Hãy ấn ngón út trái lên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly press your left middle finger on the fingerprint sensor."
+msgstr "Hãy ấn ngón giữa trái lên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly press your left ring finger on the fingerprint sensor."
+msgstr "Hãy ấn ngón áp út trái lên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly press your left thumb on the fingerprint sensor."
+msgstr "Hãy ấn ngón cái trái lên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly press your right index finger on the fingerprint sensor."
+msgstr "Hãy ấn ngón trỏ phải lên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly press your right little finger on the fingerprint sensor."
+msgstr "Hãy ấn ngón út phải lên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly press your right middle finger on the fingerprint sensor."
+msgstr "Hãy ấn ngón giữa phải lên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly press your right ring finger on the fingerprint sensor."
+msgstr "Hãy ấn ngón áp út phải lên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly press your right thumb on the fingerprint sensor."
+msgstr "Hãy ấn ngón cái phải lên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly swipe your left index finger on the fingerprint sensor."
+msgstr "Hãy vuốt ngón trỏ trái trên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly swipe your left little finger on the fingerprint sensor."
+msgstr "Hãy vuốt ngón út trái trên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly swipe your left middle finger on the fingerprint sensor."
+msgstr "Hãy vuốt ngón giữa trái trên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly swipe your left ring finger on the fingerprint sensor."
+msgstr "Hãy vuốt ngón áp út trái trên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly swipe your left thumb on the fingerprint sensor."
+msgstr "Hãy vuốt ngón cái trái trên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly swipe your right index finger on the fingerprint sensor."
+msgstr "Hãy vuốt ngón trỏ phải trên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly swipe your right little finger on the fingerprint sensor."
+msgstr "Hãy vuốt ngón út phải trên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly swipe your right middle finger on the fingerprint sensor."
+msgstr "Hãy vuốt ngón giữa phải trên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly swipe your right ring finger on the fingerprint sensor."
+msgstr "Hãy vuốt ngón áp út phải trên cảm biến vân tay nhiều lần."
+
+msgid "Please repeatedly swipe your right thumb on the fingerprint sensor."
+msgstr "Hãy vuốt ngón cái phải trên cảm biến vân tay nhiều lần."
+
+msgid "Users"
+msgstr "Người dùng"

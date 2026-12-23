@@ -12,9 +12,10 @@ import uuid
 from . import assistant, checkups, config, keys
 from .broker import Broker
 from .history import History
+from .i18n import _
 from .provider import Provider, ProviderError
 
-NOT_SET_UP = "The assistant is not set up yet. Open Settings > AI and choose where its answers come from."
+NOT_SET_UP = _("The assistant is not set up yet. Open Settings > AI and choose where its answers come from.")
 # D-Bus callers give up after 25 seconds, so slow calls answer before that.
 PATIENCE = 20
 CONFIRM_SECONDS = 120
@@ -58,16 +59,16 @@ class Core:
 
     def set_settings(self, changes):
         if not isinstance(changes, dict):
-            return {"ok": False, "message": "The settings were not understood.", "settings": self.get_settings()}
-        _, problem = config.update(changes)
-        return {"ok": not problem, "message": problem or "Saved.", "settings": self.get_settings()}
+            return {"ok": False, "message": _("The settings were not understood."), "settings": self.get_settings()}
+        _saved, problem = config.update(changes)
+        return {"ok": not problem, "message": problem or _("Saved."), "settings": self.get_settings()}
 
     def set_key(self, key):
         try:
             keys.set(key.strip())
         except keys.KeyStoreError as error:
             return {"ok": False, "message": str(error)}
-        return {"ok": True, "message": "The key is saved in the password store." if key.strip() else "The key was removed."}
+        return {"ok": True, "message": _("The key is saved in the password store.") if key.strip() else _("The key was removed.")}
 
     def _provider(self, timeout=120):
         settings = config.load()
@@ -83,7 +84,8 @@ class Core:
             except ProviderError as error:
                 box["result"] = {"ok": False, "message": str(error)}
             except Exception as error:  # a bug must not leave the caller waiting
-                box["result"] = {"ok": False, "message": f"Something went wrong inside the assistant ({type(error).__name__})."}
+                box["result"] = {"ok": False, "message": _("Something went wrong inside the assistant ({error}).").format(
+                    error=type(error).__name__)}
 
         thread = threading.Thread(target=run, daemon=True)
         thread.start()
@@ -93,21 +95,21 @@ class Core:
     def test(self):
         settings = config.load()
         if settings["kind"] == "off":
-            return {"ok": False, "message": "The assistant is switched off."}
+            return {"ok": False, "message": _("The assistant is switched off.")}
         if not settings["url"]:
-            return {"ok": False, "message": "Fill in the address first."}
+            return {"ok": False, "message": _("Fill in the address first.")}
         provider = self._provider(timeout=PATIENCE)
         return self._patiently(
             lambda: {"ok": True, "message": provider.test()},
-            "No answer after 20 seconds. If the model is still starting on the other side, try again in a moment.")
+            _("No answer after 20 seconds. If the model is still starting on the other side, try again in a moment."))
 
     def models(self):
         settings = config.load()
         if not settings["url"]:
-            return {"ok": False, "models": [], "message": "Fill in the address first."}
+            return {"ok": False, "models": [], "message": _("Fill in the address first.")}
         provider = self._provider(timeout=10)
         result = self._patiently(lambda: {"ok": True, "models": provider.models(), "message": ""},
-                                 "The service did not answer in time.")
+                                 _("The service did not answer in time."))
         result.setdefault("models", [])
         return result
 
@@ -120,7 +122,7 @@ class Core:
         if not config.configured(settings):
             return {"error": NOT_SET_UP}
         if not text.strip():
-            return {"error": "There is nothing to answer."}
+            return {"error": _("There is nothing to answer.")}
         request = Request()
         request_id = uuid.uuid4().hex[:12]
         with self.lock:
@@ -159,7 +161,7 @@ class Core:
                 with request.lock:
                     if not answer and not request.cancel.is_set():
                         request.ok = False
-                        request.error = "The model gave an empty answer."
+                        request.error = _("The model gave an empty answer.")
             except ProviderError as error:
                 with request.lock:
                     request.ok = False
@@ -167,7 +169,8 @@ class Core:
             except Exception as error:  # a bug must not leave the panel waiting
                 with request.lock:
                     request.ok = False
-                    request.error = f"Something went wrong inside the assistant ({type(error).__name__}: {error})."
+                    request.error = _("Something went wrong inside the assistant ({error}).").format(
+                        error=f"{type(error).__name__}: {error}")
             finally:
                 with request.lock:
                     request.done = True
@@ -189,7 +192,7 @@ class Core:
     def poll(self, request_id):
         request = self.requests.get(request_id)
         if not request:
-            return {"text": "", "done": True, "ok": False, "error": "That answer is no longer available.", "notes": [], "confirm": None}
+            return {"text": "", "done": True, "ok": False, "error": _("That answer is no longer available."), "notes": [], "confirm": None}
         return request.state()
 
     def cancel(self, request_id):
@@ -234,17 +237,17 @@ class Core:
             return checkups.run_checkup(name)
         except KeyError:
             return {"name": name, "title": name, "facts": {},
-                    "findings": [{"level": "note", "text": "There is no check-up with that name.", "advice": ""}]}
+                    "findings": [{"level": "note", "text": _("There is no check-up with that name."), "advice": ""}]}
 
     def explain_checkup(self, conversation, name):
         settings = config.load()
         if not config.configured(settings):
             return {"error": NOT_SET_UP}
         if not settings["share_checkups"]:
-            return {"error": "Sending check-up findings to the assistant is switched off.", "needs_consent": True}
+            return {"error": _("Sending check-up findings to the assistant is switched off."), "needs_consent": True}
         if name not in checkups.CHECKUPS:
-            return {"error": "There is no check-up with that name."}
-        _, (shown, sent) = assistant.run_and_word_checkup(name)
+            return {"error": _("There is no check-up with that name.")}
+        _result, (shown, sent) = assistant.run_and_word_checkup(name)
         return self._start(conversation or self.new_conversation(), shown, sent=sent)
 
     # -- actions ------------------------------------------------------------
@@ -252,5 +255,5 @@ class Core:
         return self.history.activity(max(1, min(int(limit), 200)))
 
     def undo(self):
-        done, message = Broker(self.history, lambda *_: "no").undo()
+        done, message = Broker(self.history, lambda *_question: "no").undo()
         return {"ok": done, "message": message}

@@ -1,0 +1,28 @@
+# plasmanetworkmanagement-kcm-qml: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@title:window"
+msgid "Save Changes"
+msgstr "Lưu các thay đổi"
+
+msgid "Do you want to save changes made to the connection '%1'?"
+msgstr "Bạn có muốn lưu các thay đổi đã thực hiện với kết nối '%1' không?"
+
+msgid "Failed to get secrets for %1"
+msgstr "Lấy thông tin xác thực cho %1 thất bại"
+
+msgctxt "Suffix appended to duplicated connection name"
+msgid " (Copy)"
+msgstr " (Bản sao)"
+
+msgid "my_shared_connection"
+msgstr "ket_noi_chia_se_cua_toi"

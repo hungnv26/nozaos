@@ -1,0 +1,409 @@
+# kcm_kscreen: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 Hz"
+msgstr "%1 Hz"
+
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgid "&Keep"
+msgstr "Giữ"
+
+msgid "&Revert"
+msgstr "Hoàn nguyên"
+
+msgid "90° Clockwise"
+msgstr "90° theo chiều kim đồng hồ"
+
+msgid "90° Counterclockwise"
+msgstr "90° ngược chiều kim đồng hồ"
+
+msgctxt "@action:button"
+msgid "Calibrate HDR Brightness…"
+msgstr "Cân chỉnh độ sáng HDR…"
+
+msgctxt "@action:button"
+msgid "Select ICC profile…"
+msgstr "Chọn hồ sơ ICC…"
+
+msgctxt "@action:button Briefly show the display name in a popup label on each screen"
+msgid "Identify Screens"
+msgstr "Nhận diện màn hình"
+
+msgctxt "@action:button Edit the arrangement of display outputs"
+msgid "Edit Arrangement"
+msgstr "Sửa cách sắp xếp"
+
+msgctxt "@action:button Shrink the height of a view"
+msgid "Collapse"
+msgstr "Thu gọn"
+
+msgctxt "@info"
+msgid "All displays are disabled. Enable at least one."
+msgstr "Tất cả màn hình đều đang tắt. Hãy bật ít nhất một cái."
+
+msgctxt "@info"
+msgid "Determines how much padding is put around the image sent to the display to compensate for part of the content being cut off around the edges.<nl/><nl/>This is sometimes needed when using a TV as a screen."
+msgstr "Xác định lượng đệm được đặt quanh hình ảnh gửi đến màn hình để bù cho phần nội dung bị cắt mất ở các cạnh.<nl/><nl/>Điều này đôi khi cần thiết khi dùng ti vi làm màn hình."
+
+msgctxt "@info"
+msgid "Determines whether the range of possible color values needs to be limited for the display. This should only be changed if the colors on the screen look washed out."
+msgstr "Xác định xem có cần giới hạn khoảng giá trị màu có thể có cho màn hình hay không. Chỉ nên thay đổi nếu màu trên màn hình trông nhợt nhạt."
+
+msgctxt "@info"
+msgid "Gaps between displays are not supported. Make sure all displays are touching."
+msgstr "Không hỗ trợ khoảng trống giữa các màn hình. Hãy đảm bảo tất cả màn hình chạm vào nhau."
+
+msgctxt "@info"
+msgid "This determines which screen your main desktop appears on, along with any Plasma Panels in it. Some older games also use this setting to decide which screen to appear on.<nl/><nl/>It has no effect on what screen notifications or other windows appear on."
+msgstr "Thiết lập này xác định bàn làm việc chính của bạn, cùng với các bảng Plasma trong nó, xuất hiện ở màn hình nào. Một số trò chơi cũ cũng dùng thiết lập này để quyết định sẽ xuất hiện ở màn hình nào.<nl/><nl/>Nó không ảnh hưởng đến việc thông báo hay các cửa sổ khác xuất hiện ở màn hình nào."
+
+msgctxt "@info"
+msgid "“%1” is the only refresh rate supported by this display at the current resolution."
+msgstr "“%1” là tần số làm mới duy nhất mà màn hình này hỗ trợ ở độ phân giải hiện tại."
+
+msgctxt "@info"
+msgid "“%1” is the only refresh rate supported by this display."
+msgstr "“%1” là tần số làm mới duy nhất mà màn hình này hỗ trợ."
+
+msgctxt "@info"
+msgid "“%1” is the only resolution supported by this display."
+msgstr "“%1” là độ phân giải duy nhất mà màn hình này hỗ trợ."
+
+msgctxt "@info accessible description of slider value"
+msgid "in percent of regular scale"
+msgstr "tính theo phần trăm của tỉ lệ thường"
+
+msgctxt "@info:placeholder"
+msgid "Enter ICC profile path…"
+msgstr "Nhập đường dẫn hồ sơ ICC…"
+
+msgctxt "@info:tooltip"
+msgid "Adaptive backlight modulation reduces power use at the cost of color accuracy"
+msgstr "Điều biến đèn nền thích ứng giúp giảm điện năng tiêu thụ nhưng làm giảm độ chính xác màu"
+
+msgctxt "@info:tooltip"
+msgid "Automatically adjust the screen’s brightness based on the lighting level of the environment, as detected by the device’s ambient light sensor. If you adjust the brightness manually, those adjustments will be remembered and taken into account."
+msgstr "Tự động điều chỉnh độ sáng màn hình dựa trên mức ánh sáng của môi trường, do cảm biến ánh sáng xung quanh của thiết bị phát hiện. Nếu bạn tự chỉnh độ sáng, những điều chỉnh đó sẽ được ghi nhớ và tính đến."
+
+msgctxt "@info:tooltip"
+msgid "DDC/CI is a feature supported by many monitors. Plasma can use it to adjust screen brightness with desktop controls, as if using the monitor's own hardware buttons and OSD menu."
+msgstr "DDC/CI là một tính năng được nhiều màn hình hỗ trợ. Plasma có thể dùng nó để chỉnh độ sáng màn hình bằng các điều khiển trên bàn làm việc, giống như khi dùng các nút vật lý và trình đơn hiện nổi của chính màn hình."
+
+msgctxt "@info:tooltip"
+msgid "EDR allows viewing HDR content on SDR displays by dynamically adjusting the backlight.<nl/><nl/>Note that this increases battery usage while viewing HDR content."
+msgstr "EDR cho phép xem nội dung HDR trên màn hình SDR bằng cách điều chỉnh đèn nền một cách linh động.<nl/><nl/>Lưu ý rằng việc này làm tăng mức dùng pin khi xem nội dung HDR."
+
+msgctxt "@info:tooltip"
+msgid "HDR allows compatible applications to show brighter and more vivid colors."
+msgstr "HDR cho phép các ứng dụng tương thích hiển thị màu sáng hơn và sống động hơn."
+
+msgctxt "@info:tooltip"
+msgid "HDR calibration can only be started if all settings are applied."
+msgstr "Chỉ có thể bắt đầu cân chỉnh HDR khi tất cả thiết lập đã được áp dụng."
+
+msgctxt "@info:tooltip"
+msgid "Increases the intensity of sRGB content on the screen."
+msgstr "Tăng cường độ của nội dung sRGB trên màn hình."
+
+msgctxt "@info:tooltip"
+msgid "Limits the color resolution of the image that is sent to the display. This does not affect screenshots or recordings.<nl/><nl/>Because the display is currently connected through a dock, automatic color resolution has been temporarily reduced to 8 bits to avoid common dock issues.<nl/><nl/>Due to graphics driver limitations, the actually used resolution cannot be known."
+msgstr "Giới hạn độ phân giải màu của hình ảnh được gửi đến màn hình. Việc này không ảnh hưởng đến ảnh chụp hay bản ghi màn hình.<nl/><nl/>Vì màn hình hiện đang kết nối qua một đế cắm, độ phân giải màu tự động đã tạm thời được giảm xuống 8 bit để tránh các trục trặc thường gặp với đế cắm.<nl/><nl/>Do hạn chế của trình điều khiển đồ hoạ, không thể biết được độ phân giải thực sự được dùng."
+
+msgctxt "@info:tooltip"
+msgid "Limits the color resolution of the image that is sent to the display. This does not affect screenshots or recordings.<nl/><nl/>Limiting color resolution can be useful to work around display or graphics driver issues.<nl/><nl/>Due to graphics driver limitations, the actually used resolution cannot be known."
+msgstr "Giới hạn độ phân giải màu của hình ảnh được gửi đến màn hình. Việc này không ảnh hưởng đến ảnh chụp hay bản ghi màn hình.<nl/><nl/>Giới hạn độ phân giải màu có thể hữu ích để tránh các trục trặc của màn hình hoặc trình điều khiển đồ hoạ.<nl/><nl/>Do hạn chế của trình điều khiển đồ hoạ, không thể biết được độ phân giải thực sự được dùng."
+
+msgctxt "@info:tooltip"
+msgid "Preferring color accuracy limits potentially inaccurate offloading of color operations to the display driver and increases the maximum color resolution.<nl/><nl/>Note that this setting can have a large impact on performance."
+msgstr "Ưu tiên độ chính xác màu sẽ hạn chế việc chuyển các phép xử lý màu cho trình điều khiển màn hình, vốn có thể thiếu chính xác, và tăng độ phân giải màu tối đa.<nl/><nl/>Lưu ý rằng thiết lập này có thể ảnh hưởng lớn đến hiệu năng."
+
+msgctxt "@info:tooltip"
+msgid "Preferring efficiency simplifies the ICC profile to matrix+shaper, improving performance at the cost of color accuracy.<nl/><nl/>Note that changing this setting can have a large impact on performance."
+msgstr "Ưu tiên hiệu quả sẽ đơn giản hoá hồ sơ ICC thành matrix+shaper, cải thiện hiệu năng nhưng làm giảm độ chính xác màu.<nl/><nl/>Lưu ý rằng việc thay đổi thiết lập này có thể ảnh hưởng lớn đến hiệu năng."
+
+msgctxt "@info:tooltip"
+msgid "Screen tearing reduces latency with most displays. Note that not all graphics drivers support this setting."
+msgstr "Xé hình làm giảm độ trễ với hầu hết màn hình. Lưu ý rằng không phải trình điều khiển đồ hoạ nào cũng hỗ trợ thiết lập này."
+
+msgctxt "@info:tooltip"
+msgid "Use the color profile built into the screen itself, if present. Note that built-in color profiles are sometimes wrong, and often inaccurate. For optimal color fidelity, calibration using a colorimeter is recommended."
+msgstr "Dùng hồ sơ màu có sẵn trong chính màn hình, nếu có. Lưu ý rằng các hồ sơ màu có sẵn đôi khi sai, và thường thiếu chính xác. Để có độ trung thực màu tối ưu, nên cân chỉnh bằng máy đo màu."
+
+msgctxt "@item:inlistbox color profile"
+msgid "Built-in"
+msgstr "Có sẵn"
+
+msgctxt "@item:inlistbox color profile"
+msgid "ICC profile"
+msgstr "Hồ sơ ICC"
+
+msgctxt "@item:inlistbox color profile"
+msgid "None"
+msgstr "Không"
+
+msgctxt "@item:inlistbox color resolution"
+msgid "%1 bits per color"
+msgstr "%1 bit mỗi màu"
+
+msgctxt "@item:inlistbox color resolution"
+msgid "Automatic  (%1 bits per color)"
+msgstr "Tự động (%1 bit mỗi màu)"
+
+msgctxt "@item:inlistbox color resolution"
+msgid "Automatic (%1 bits per color)"
+msgstr "Tự động (%1 bit mỗi màu)"
+
+msgctxt "@item:inlistbox tradeoff between efficiency and color accuracy"
+msgid "Prefer color accuracy"
+msgstr "Ưu tiên độ chính xác màu"
+
+msgctxt "@item:inlistbox tradeoff between efficiency and color accuracy"
+msgid "Prefer efficiency"
+msgstr "Ưu tiên hiệu quả"
+
+msgctxt "@label"
+msgid "Adaptive Backlight Modulation:"
+msgstr "Điều biến đèn nền thích ứng:"
+
+msgctxt "@label"
+msgid "Brightness:"
+msgstr "Độ sáng:"
+
+msgctxt "@label"
+msgid "Extended Dynamic Range:"
+msgstr "Dải động mở rộng (EDR):"
+
+msgctxt "@label"
+msgid "High Dynamic Range:"
+msgstr "Dải động cao (HDR):"
+
+msgctxt "@label"
+msgid "Screen tearing:"
+msgstr "Xé hình:"
+
+msgctxt "@label"
+msgid "Sharpness:"
+msgstr "Độ sắc nét:"
+
+msgctxt "@label"
+msgid "sRGB color intensity:"
+msgstr "Cường độ màu sRGB:"
+
+msgctxt "@label for a checkbox that says 'Enabled'"
+msgid "Device:"
+msgstr "Thiết bị:"
+
+msgctxt "@label:listbox"
+msgid "Color accuracy:"
+msgstr "Độ chính xác màu:"
+
+msgctxt "@label:listbox"
+msgid "Color profile:"
+msgstr "Hồ sơ màu:"
+
+msgctxt "@label:listbox"
+msgid "Limit color resolution to:"
+msgstr "Giới hạn độ phân giải màu ở:"
+
+msgctxt "@option:check"
+msgid "Control hardware brightness with DDC/CI"
+msgstr "Điều khiển độ sáng phần cứng bằng DDC/CI"
+
+msgctxt "@option:check"
+msgid "Enable &HDR"
+msgstr "Bật HDR"
+
+msgctxt "@option:check"
+msgid "Enable EDR"
+msgstr "Bật EDR"
+
+msgctxt "@option:check The thing being allowed in fullscreen windows is screen tearing"
+msgid "Allow in fullscreen windows"
+msgstr "Cho phép trong cửa sổ toàn màn hình"
+
+msgctxt "@title:window"
+msgid "Change Priorities"
+msgstr "Đổi độ ưu tiên"
+
+msgctxt "@title:window"
+msgid "Select ICC Profile"
+msgstr "Chọn hồ sơ ICC"
+
+msgid "A new output has been added. Settings have been reloaded."
+msgstr "Một đầu ra mới đã được thêm. Thiết lập đã được tải lại."
+
+msgid "Adaptive sync:"
+msgstr "Đồng bộ thích ứng:"
+
+msgid "All legacy applications will be scaled by the system to the correct size, however they will always look slightly blurry."
+msgstr "Tất cả ứng dụng kiểu cũ sẽ được hệ thống đổi tỉ lệ về đúng kích thước, tuy nhiên chúng sẽ luôn trông hơi mờ."
+
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgid "An output has been removed. Settings have been reloaded."
+msgstr "Một đầu ra đã bị gỡ. Thiết lập đã được tải lại."
+
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Automatically adapt to environment"
+msgstr "Tự động thích ứng với môi trường"
+
+msgctxt "Brightness expressed in percentage form"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Change Screen Priorities…"
+msgstr "Đổi độ ưu tiên màn hình…"
+
+msgctxt "Color intensity factor expressed in percentage form"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Display configuration reverted."
+msgstr "Cấu hình hiển thị đã được hoàn nguyên."
+
+msgid "Drag screens to re-arrange them"
+msgstr "Kéo các màn hình để sắp xếp lại"
+
+msgid "Enabled"
+msgstr "Bật"
+
+msgid "Full"
+msgstr "Đầy đủ"
+
+msgctxt "Global scale factor expressed in percentage form"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Implementation error"
+msgstr "Lỗi triển khai"
+
+msgid "Keep display configuration?"
+msgstr "Giữ cấu hình hiển thị?"
+
+msgid "Legacy applications (X11):"
+msgstr "Ứng dụng kiểu cũ (X11):"
+
+msgid "Legacy applications that support scaling will use it and look crisp, however those that don’t will not be scaled at all."
+msgstr "Các ứng dụng kiểu cũ có hỗ trợ đổi tỉ lệ sẽ dùng nó và trông sắc nét, tuy nhiên những ứng dụng không hỗ trợ sẽ hoàn toàn không được đổi tỉ lệ."
+
+msgid "Limited"
+msgstr "Hạn chế"
+
+msgid "Lower priority"
+msgstr "Hạ độ ưu tiên"
+
+msgid "Manual"
+msgstr "Thủ công"
+
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "No KScreen backend found. Please check your KScreen installation."
+msgstr "Không tìm thấy hậu phương KScreen nào. Hãy kiểm tra bản cài đặt KScreen của bạn."
+
+msgid "No Rotation"
+msgstr "Không xoay"
+
+msgid "None"
+msgstr "Không"
+
+msgid "Only when in tablet mode"
+msgstr "Chỉ khi ở chế độ máy tính bảng"
+
+msgid "Opens a file picker for the ICC profile"
+msgstr "Mở trình chọn tệp cho hồ sơ ICC"
+
+msgid "Opens a window to calibrate HDR brightness"
+msgstr "Mở một cửa sổ để cân chỉnh độ sáng HDR"
+
+msgid "Orientation:"
+msgstr "Hướng:"
+
+msgid "Outputs changed while trying to apply settings"
+msgstr "Các đầu ra đã thay đổi trong lúc đang thử áp dụng thiết lập"
+
+msgid "Outputs could not be saved due to error."
+msgstr "Không lưu được các đầu ra do có lỗi."
+
+msgctxt "Overscan expressed in percentage form"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Overscan:"
+msgstr "Quét quá khổ:"
+
+msgid "Primary"
+msgstr "Chính"
+
+msgid "RGB range:"
+msgstr "Khoảng RGB:"
+
+msgid "Raise priority"
+msgstr "Nâng độ ưu tiên"
+
+msgid "Refresh rate:"
+msgstr "Tần số làm mới:"
+
+msgid "Replica of:"
+msgstr "Bản sao của:"
+
+msgid "Replicas"
+msgstr "Bản sao"
+
+msgid "Replicated by other output"
+msgstr "Được đầu ra khác sao lại"
+
+msgid "Resolution:"
+msgstr "Độ phân giải:"
+
+msgid "Scale:"
+msgstr "Tỉ lệ:"
+
+msgctxt "The apps themselves should scale to fit the displays"
+msgid "Apply scaling themselves"
+msgstr "Tự áp dụng tỉ lệ"
+
+msgctxt "The argument contains the reason for the failure"
+msgid "Couldn’t apply display configuration: %1"
+msgstr "Không áp dụng được cấu hình hiển thị: %1"
+
+msgctxt "The system will perform the x11 apps scaling"
+msgid "Scaled by the system"
+msgstr "Được hệ thống đổi tỉ lệ"
+
+msgid "Upside Down"
+msgstr "Lộn ngược"
+
+msgctxt "Width x height"
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+msgctxt "Width x height (aspect ratio)"
+msgid "%1 × %2 (%3:%4)"
+msgstr "%1 × %2 (%3:%4)"
+
+msgctxt "Width, height, scale; separated with no-break space"
+msgid "(%1 × %2, %3%)"
+msgstr "(%1 × %2, %3%)"
+
+msgctxt "Width, height; separated with no-break space"
+msgid "(%1 × %2)"
+msgstr "(%1 × %2)"
+
+msgid "Will revert to previous configuration in %1 second."
+msgid_plural "Will revert to previous configuration in %1 seconds."
+msgstr[0] "Sẽ hoàn nguyên về cấu hình trước sau %1 giây."

@@ -8,23 +8,27 @@ The rules it keeps:
   - Everything asked for, allowed or not, is written to the activity log.
 
 A model never gets a shell, a file to write, or administrator rights.
+
+What the person can read (the activity log, the answer to an undo) is in
+the desktop's language. The few sentences only the model reads are English.
 """
 
 from . import actions
 from .actions import ActionError
+from .i18n import _
 
 
 def check_arguments(schema, arguments):
     """Returns a problem in words, or "" when the arguments fit the schema."""
     if not isinstance(arguments, dict):
-        return "The arguments have to be a set of named values."
+        return _("The arguments have to be a set of named values.")
     properties = schema.get("properties", {})
     for name in arguments:
         if name not in properties:
-            return f"There is no argument called {name}."
+            return _("There is no argument called {name}.").format(name=name)
     for name in schema.get("required", []):
         if name not in arguments:
-            return f"The argument {name} is missing."
+            return _("The argument {name} is missing.").format(name=name)
     for name, value in arguments.items():
         if not isinstance(value, str):
             # Models often send numbers as numbers; accept those as text.
@@ -32,12 +36,12 @@ def check_arguments(schema, arguments):
                 arguments[name] = str(value)
                 value = arguments[name]
             else:
-                return f"The argument {name} has to be text."
+                return _("The argument {name} has to be text.").format(name=name)
         if len(value) > 300:
-            return f"The argument {name} is too long."
+            return _("The argument {name} is too long.").format(name=name)
         choices = properties[name].get("enum")
         if choices and value not in choices:
-            return f"{name} has to be one of: {', '.join(choices)}."
+            return _("{name} has to be one of: {choices}.").format(name=name, choices=", ".join(choices))
     return ""
 
 
@@ -69,7 +73,7 @@ class Broker:
     def execute(self, name, arguments, settings, on_note=None):
         """Runs one action if it is allowed. Returns text for the model."""
         if name not in actions.ACTIONS or name not in self.offered(settings):
-            self.history.log(str(name)[:80], _loggable(arguments), "unknown", "refused", "not on the list of actions")
+            self.history.log(str(name)[:80], _loggable(arguments), "unknown", "refused", _("not on the list of actions"))
             return "Refused: that is not something the assistant can do."
         action = actions.ACTIONS[name]
         problem = check_arguments(action["parameters"], arguments)
@@ -86,13 +90,13 @@ class Broker:
                 return "Refused: " + str(error)
             decision = self.ask(title, detail, action["kind"])
             if decision != "yes":
-                self.history.log(name, arguments, action["kind"], decision, "not done")
+                self.history.log(name, arguments, action["kind"], decision, _("not done"))
                 return "The user did not allow this. Do not ask again; tell them how to do it themselves if that helps."
 
         try:
             result, undo = action["run"](arguments)
         except ActionError as error:
-            self.history.log(name, arguments, action["kind"], decision, "failed: " + str(error))
+            self.history.log(name, arguments, action["kind"], decision, _("failed: {problem}").format(problem=error))
             return "It did not work: " + str(error)
         self.history.log(name, arguments, action["kind"], decision, result, undo)
         if on_note and action["kind"] != "read":
@@ -105,19 +109,19 @@ class Broker:
         """Puts back the last change that can be put back."""
         entry = self.history.last_undo()
         if not entry:
-            return False, "There is nothing to undo."
+            return False, _("There is nothing to undo.")
         step = entry["undo"]
         action = actions.ACTIONS.get(step.get("action"))
         if not action or check_arguments(action["parameters"], step.get("arguments")):
             self.history.clear_undo(entry["id"])
-            return False, "That change can no longer be undone."
+            return False, _("That change can no longer be undone.")
         try:
-            result, _ = action["run"](step["arguments"])
+            result, _undo = action["run"](step["arguments"])
         except ActionError as error:
-            return False, "It could not be undone: " + str(error)
+            return False, _("It could not be undone: {problem}").format(problem=error)
         self.history.clear_undo(entry["id"])
         self.history.log(step["action"], step["arguments"], action["kind"], "undo", result)
-        return True, "Undone: " + result
+        return True, _("Undone: {result}").format(result=result)
 
 
 def _loggable(arguments):

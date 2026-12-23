@@ -1,0 +1,440 @@
+# plasmanetworkmanagement-kded: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 Unlock Required"
+msgstr "Cần mở khoá %1"
+
+msgid "%1 code:"
+msgstr "Mã %1:"
+
+msgid "%1 unlock required"
+msgstr "Cần mở khoá %1"
+
+msgctxt "@info:status"
+msgid "VPN settings are missing"
+msgstr "Thiếu thiết lập VPN"
+
+msgctxt "@info:status 'secrets' means the authentication needed for a VPN"
+msgid "No secrets were requested"
+msgstr "Không có thông tin xác thực nào được yêu cầu"
+
+msgctxt "@info:status Notification when the device failed due to AuthSupplicantConfigFailedReason"
+msgid "Authorization supplicant's configuration failed"
+msgstr "Cấu hình trình xác thực (supplicant) thất bại"
+
+msgctxt "@info:status Notification when the device failed due to AuthSupplicantDisconnectReason"
+msgid "Authorization supplicant disconnected"
+msgstr "Trình xác thực (supplicant) đã ngắt kết nối"
+
+msgctxt "@info:status Notification when the device failed due to AuthSupplicantFailedReason"
+msgid "Authorization supplicant failed"
+msgstr "Trình xác thực (supplicant) thất bại"
+
+msgctxt "@info:status Notification when the device failed due to AuthSupplicantTimeoutReason"
+msgid "Authorization supplicant timed out"
+msgstr "Trình xác thực (supplicant) hết thời gian chờ"
+
+msgctxt "@info:status Notification when the device failed due to AutoIpErrorReason"
+msgid "The auto IP service reported an error"
+msgstr "Dịch vụ IP tự động báo lỗi"
+
+msgctxt "@info:status Notification when the device failed due to AutoIpFailedReason"
+msgid "The auto IP service failed"
+msgstr "Dịch vụ IP tự động thất bại"
+
+msgctxt "@info:status Notification when the device failed due to AutoIpStartFailedReason"
+msgid "The auto IP service failed to start"
+msgstr "Dịch vụ IP tự động khởi động thất bại"
+
+msgctxt "@info:status Notification when the device failed due to BluetoothFailedReason"
+msgid "The bluetooth connection failed or timed out"
+msgstr "Kết nối Bluetooth thất bại hoặc hết thời gian chờ"
+
+msgctxt "@info:status Notification when the device failed due to Br2684Failed"
+msgid "Problem with the RFC 2684 Ethernet over ADSL bridge"
+msgstr "Có vấn đề với cầu nối Ethernet qua ADSL theo RFC 2684"
+
+msgctxt "@info:status Notification when the device failed due to CarrierReason"
+msgid "The cable was disconnected"
+msgstr "Cáp đã bị rút ra"
+
+msgctxt "@info:status Notification when the device failed due to ConfigExpiredReason"
+msgid "IP configuration expired"
+msgstr "Cấu hình IP đã hết hạn"
+
+msgctxt "@info:status Notification when the device failed due to ConfigFailedReason"
+msgid "The device could not be configured"
+msgstr "Không cấu hình được thiết bị"
+
+msgctxt "@info:status Notification when the device failed due to ConfigUnavailableReason"
+msgid "IP configuration was unavailable"
+msgstr "Cấu hình IP không khả dụng"
+
+msgctxt "@info:status Notification when the device failed due to ConnectionRemovedReason"
+msgid "The connection was removed"
+msgstr "Kết nối đã bị xoá"
+
+msgctxt "@info:status Notification when the device failed due to DcbFcoeFailed"
+msgid "DCB or FCoE setup failed"
+msgstr "Thiết lập DCB hoặc FCoE thất bại"
+
+msgctxt "@info:status Notification when the device failed due to DependencyFailed"
+msgid "A dependency of the connection failed"
+msgstr "Một phần phụ thuộc của kết nối thất bại"
+
+msgctxt "@info:status Notification when the device failed due to DeviceRemovedReason"
+msgid "The device was removed"
+msgstr "Thiết bị đã bị tháo ra"
+
+msgctxt "@info:status Notification when the device failed due to DhcpErrorReason"
+msgid "A DHCP error occurred"
+msgstr "Đã xảy ra lỗi DHCP"
+
+msgctxt "@info:status Notification when the device failed due to DhcpFailedReason"
+msgid "DHCP failed "
+msgstr "DHCP thất bại "
+
+msgctxt "@info:status Notification when the device failed due to DhcpStartFailedReason"
+msgid "DHCP failed to start"
+msgstr "DHCP khởi động thất bại"
+
+msgctxt "@info:status Notification when the device failed due to FirmwareMissingReason"
+msgid "Device firmware is missing"
+msgstr "Thiếu phần sụn của thiết bị"
+
+msgctxt "@info:status Notification when the device failed due to GsmApnSelectFailedReason"
+msgid "The GSM APN could not be selected"
+msgstr "Không chọn được APN GSM"
+
+msgctxt "@info:status Notification when the device failed due to GsmNotSearchingReason"
+msgid "The GSM modem is not searching"
+msgstr "Modem GSM không tìm mạng"
+
+msgctxt "@info:status Notification when the device failed due to GsmPinCheckFailedReason"
+msgid "The GSM PIN check failed"
+msgstr "Kiểm tra mã PIN GSM thất bại"
+
+msgctxt "@info:status Notification when the device failed due to GsmRegistrationDeniedReason"
+msgid "GSM network registration was denied"
+msgstr "Việc đăng ký mạng GSM bị từ chối"
+
+msgctxt "@info:status Notification when the device failed due to GsmRegistrationFailedReason"
+msgid "GSM registration failed"
+msgstr "Đăng ký GSM thất bại"
+
+msgctxt "@info:status Notification when the device failed due to GsmRegistrationTimeoutReason"
+msgid "GSM network registration timed out"
+msgstr "Đăng ký mạng GSM hết thời gian chờ"
+
+msgctxt "@info:status Notification when the device failed due to GsmSimNotInserted"
+msgid "GSM Modem's SIM Card not inserted"
+msgstr "Chưa lắp thẻ SIM của modem GSM"
+
+msgctxt "@info:status Notification when the device failed due to GsmSimPinRequired"
+msgid "GSM Modem's SIM Pin required"
+msgstr "Cần mã PIN của SIM modem GSM"
+
+msgctxt "@info:status Notification when the device failed due to GsmSimPukRequired"
+msgid "GSM Modem's SIM Puk required"
+msgstr "Cần mã PUK của SIM modem GSM"
+
+msgctxt "@info:status Notification when the device failed due to GsmSimWrong"
+msgid "GSM Modem's SIM wrong"
+msgstr "SIM của modem GSM không đúng"
+
+msgctxt "@info:status Notification when the device failed due to InfiniBandMode"
+msgid "InfiniBand device does not support connected mode"
+msgstr "Thiết bị InfiniBand không hỗ trợ chế độ kết nối"
+
+msgctxt "@info:status Notification when the device failed due to ModemAvailable"
+msgid "Modem now ready and available"
+msgstr "Modem giờ đã sẵn sàng và khả dụng"
+
+msgctxt "@info:status Notification when the device failed due to ModemBusyReason"
+msgid "The modem is busy"
+msgstr "Modem đang bận"
+
+msgctxt "@info:status Notification when the device failed due to ModemDialFailedReason"
+msgid "The modem dial failed"
+msgstr "Modem quay số thất bại"
+
+msgctxt "@info:status Notification when the device failed due to ModemDialTimeoutReason"
+msgid "The modem dial timed out"
+msgstr "Modem quay số hết thời gian chờ"
+
+msgctxt "@info:status Notification when the device failed due to ModemFailed"
+msgid "Modem failed or no longer available"
+msgstr "Modem bị lỗi hoặc không còn khả dụng"
+
+msgctxt "@info:status Notification when the device failed due to ModemInitFailedReason"
+msgid "The modem could not be initialized"
+msgstr "Không khởi tạo được modem"
+
+msgctxt "@info:status Notification when the device failed due to ModemManagerUnavailable"
+msgid "ModemManager not running"
+msgstr "ModemManager không chạy"
+
+msgctxt "@info:status Notification when the device failed due to ModemNoCarrierReason"
+msgid "The modem shows no carrier"
+msgstr "Modem báo không có sóng mang"
+
+msgctxt "@info:status Notification when the device failed due to ModemNoDialToneReason"
+msgid "The modem has no dial tone"
+msgstr "Modem không có âm quay số"
+
+msgctxt "@info:status Notification when the device failed due to ModemNotFoundReason"
+msgid "The modem could not be found"
+msgstr "Không tìm thấy modem"
+
+msgctxt "@info:status Notification when the device failed due to NewActivation"
+msgid "A new connection activation was enqueued"
+msgstr "Một yêu cầu kích hoạt kết nối mới đã được xếp hàng"
+
+msgctxt "@info:status Notification when the device failed due to NoSecretsReason"
+msgid "No secrets were provided"
+msgstr "Không có thông tin xác thực nào được cung cấp"
+
+msgctxt "@info:status Notification when the device failed due to ParentChanged"
+msgid "The device's parent changed"
+msgstr "Thiết bị cha của thiết bị đã thay đổi"
+
+msgctxt "@info:status Notification when the device failed due to ParentManagedChanged"
+msgid "The device parent's management changed"
+msgstr "Việc quản lý thiết bị cha đã thay đổi"
+
+msgctxt "@info:status Notification when the device failed due to PppDisconnectReason"
+msgid "PPP disconnected"
+msgstr "PPP đã ngắt kết nối"
+
+msgctxt "@info:status Notification when the device failed due to PppFailedReason"
+msgid "PPP failed"
+msgstr "PPP thất bại"
+
+msgctxt "@info:status Notification when the device failed due to PppStartFailedReason"
+msgid "PPP failed to start"
+msgstr "PPP khởi động thất bại"
+
+msgctxt "@info:status Notification when the device failed due to SecondaryConnectionFailed"
+msgid "A secondary connection of the base connection failed"
+msgstr "Một kết nối phụ của kết nối cơ sở thất bại"
+
+msgctxt "@info:status Notification when the device failed due to SharedFailedReason"
+msgid "The shared service failed"
+msgstr "Dịch vụ chia sẻ thất bại"
+
+msgctxt "@info:status Notification when the device failed due to SharedStartFailedReason"
+msgid "The shared service failed to start"
+msgstr "Dịch vụ chia sẻ khởi động thất bại"
+
+msgctxt "@info:status Notification when the device failed due to SimPinIncorrect"
+msgid "The SIM PIN was incorrect"
+msgstr "Mã PIN của SIM không đúng"
+
+msgctxt "@info:status Notification when the device failed due to SleepingReason"
+msgid "The networking system is now sleeping"
+msgstr "Hệ thống mạng hiện đang ngủ"
+
+msgctxt "@info:status Notification when the device failed due to TeamdControlFailed"
+msgid "teamd control failed"
+msgstr "Điều khiển teamd thất bại"
+
+msgctxt "@title:dialog The placeholder is the type of connection, e.g. 'Wi-Fi'"
+msgid "%1 Password"
+msgstr "Mật khẩu %1"
+
+msgid "A timeout occurred while starting the service providing the VPN connection '%1'."
+msgstr "Đã hết thời gian chờ khi khởi động dịch vụ cung cấp kết nối VPN '%1'."
+
+msgid "Authenticate %1"
+msgstr "Xác thực %1"
+
+msgid "Authentication to %1 failed. Wrong password?"
+msgstr "Xác thực với %1 thất bại. Sai mật khẩu chăng?"
+
+msgid "Authentication to the VPN server failed."
+msgstr "Xác thực với máy chủ VPN thất bại."
+
+msgid "Connection '%1' activated."
+msgstr "Kết nối '%1' đã được kích hoạt."
+
+msgid "Connection '%1' deactivated."
+msgstr "Kết nối '%1' đã bị vô hiệu hoá."
+
+msgid "Connection Password"
+msgstr "Mật khẩu kết nối"
+
+msgid "Corporate PIN"
+msgstr "PIN doanh nghiệp"
+
+msgid "Corporate PUK"
+msgstr "PUK doanh nghiệp"
+
+msgid "Enter the password for the Wi-Fi network \"%1\":"
+msgstr "Nhập mật khẩu cho mạng Wi-Fi \"%1\":"
+
+msgid "Enter the password for the connection \"%1\":"
+msgstr "Nhập mật khẩu cho kết nối \"%1\":"
+
+msgid "Incorrect password for the Wi-Fi network \"%1\". Please try again."
+msgstr "Mật khẩu cho mạng Wi-Fi \"%1\" không đúng. Hãy thử lại."
+
+msgid "Incorrect password for the connection \"%1\". Please try again."
+msgstr "Mật khẩu cho kết nối \"%1\" không đúng. Hãy thử lại."
+
+msgid "Limited Connectivity"
+msgstr "Kết nối bị hạn chế"
+
+msgid "Log in"
+msgstr "Đăng nhập"
+
+msgid "Necessary secrets for the VPN connection '%1' were not provided."
+msgstr "Thông tin xác thực cần thiết cho kết nối VPN '%1' không được cung cấp."
+
+msgid "Network PIN"
+msgstr "PIN mạng"
+
+msgid "Network PUK"
+msgstr "PUK mạng"
+
+msgid "Network Subset PIN"
+msgstr "PIN mạng con"
+
+msgid "Network Subset PUK"
+msgstr "PUK mạng con"
+
+msgid "Network authentication"
+msgstr "Xác thực mạng"
+
+msgid "New PIN code:"
+msgstr "Mã PIN mới:"
+
+msgid "No Network Connection"
+msgstr "Không có kết nối mạng"
+
+msgid "Only 'dun' and 'nap' services are supported."
+msgstr "Chỉ hỗ trợ các dịch vụ 'dun' và 'nap'."
+
+msgid "PH-FSIM PIN"
+msgstr "PIN PH-FSIM"
+
+msgid "PH-FSIM PUK"
+msgstr "PUK PH-FSIM"
+
+msgid "PIN"
+msgstr "PIN"
+
+msgid "PIN code too short. It should be at least 4 digits."
+msgstr "Mã PIN quá ngắn. Nó phải có ít nhất 4 chữ số."
+
+msgid "PUK code too short. It should be 8 digits."
+msgstr "Mã PUK quá ngắn. Nó phải có 8 chữ số."
+
+msgid "PUK code:"
+msgstr "Mã PUK:"
+
+msgid "Password:"
+msgstr "Mật khẩu:"
+
+msgid "Provide the secrets for the VPN connection \"%1\":"
+msgstr "Cung cấp thông tin xác thực cho kết nối VPN \"%1\":"
+
+msgid "Re-enter PIN code:"
+msgstr "Nhập lại mã PIN:"
+
+msgid "Re-enter new PIN code:"
+msgstr "Nhập lại mã PIN mới:"
+
+msgid "SIM PIN"
+msgstr "PIN của SIM"
+
+msgid "SIM PIN unlock required"
+msgstr "Cần mở khoá bằng PIN của SIM"
+
+msgid "SIM PIN2"
+msgstr "PIN2 của SIM"
+
+msgid "SIM PUK"
+msgstr "PUK của SIM"
+
+msgid "SIM PUK2"
+msgstr "PUK2 của SIM"
+
+msgid "Service provider PIN"
+msgstr "PIN của nhà cung cấp dịch vụ"
+
+msgid "Service provider PUK"
+msgstr "PUK của nhà cung cấp dịch vụ"
+
+msgid "Show PIN code"
+msgstr "Hiện mã PIN"
+
+msgid "Show PIN/PUK code"
+msgstr "Hiện mã PIN/PUK"
+
+msgid "Starting the service providing the VPN connection '%1' failed."
+msgstr "Khởi động dịch vụ cung cấp kết nối VPN '%1' thất bại."
+
+msgctxt "Text in GSM PIN/PUK unlock error dialog"
+msgid "Error unlocking modem: %1"
+msgstr "Lỗi mở khoá modem: %1"
+
+msgid "The IP config of the VPN connection '%1', was invalid."
+msgstr "Cấu hình IP của kết nối VPN '%1' không hợp lệ."
+
+msgid "The connection attempt to the VPN service timed out."
+msgstr "Lần thử kết nối đến dịch vụ VPN đã hết thời gian chờ."
+
+msgid "The connection was deleted."
+msgstr "Kết nối đã bị xoá."
+
+msgid "The mobile broadband device '%1' requires a %2 code before it can be used."
+msgstr "Thiết bị băng rộng di động '%1' cần mã %2 trước khi có thể dùng được."
+
+msgid "The mobile broadband device '%1' requires a SIM PIN code before it can be used."
+msgstr "Thiết bị băng rộng di động '%1' cần mã PIN của SIM trước khi có thể dùng được."
+
+msgid "The service providing the VPN connection '%1' was stopped."
+msgstr "Dịch vụ cung cấp kết nối VPN '%1' đã bị dừng."
+
+msgid "The two PIN codes do not match"
+msgstr "Hai mã PIN không khớp nhau"
+
+msgid "This device appears to be connected to a network but is unable to reach the Internet."
+msgstr "Thiết bị này có vẻ đã kết nối với một mạng nhưng không truy cập được Internet."
+
+msgctxt "Title for GSM PIN/PUK unlock error dialog"
+msgid "PIN/PUK unlock error"
+msgstr "Lỗi mở khoá PIN/PUK"
+
+msgid "Unknown Error"
+msgstr "Lỗi không rõ"
+
+msgid "VPN connection '%1' activated."
+msgstr "Kết nối VPN '%1' đã được kích hoạt."
+
+msgid "VPN connection '%1' deactivated."
+msgstr "Kết nối VPN '%1' đã bị vô hiệu hoá."
+
+msgid "VPN connection '%1' failed to activate."
+msgstr "Kết nối VPN '%1' kích hoạt thất bại."
+
+msgid "VPN connection '%1' was deactivated because the device it was using was disconnected."
+msgstr "Kết nối VPN '%1' đã bị vô hiệu hoá vì thiết bị mà nó dùng đã bị ngắt kết nối."
+
+msgid "VPN secrets (%1) dialog"
+msgstr "Hộp thoại thông tin xác thực VPN (%1)"
+
+msgid "You are no longer connected to a network."
+msgstr "Bạn không còn kết nối với mạng nào."
+
+msgid "You need to log into this network"
+msgstr "Bạn cần đăng nhập vào mạng này"

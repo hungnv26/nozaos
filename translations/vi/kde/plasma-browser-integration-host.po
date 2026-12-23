@@ -1,0 +1,78 @@
+# plasma-browser-integration-host: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "A network error has occurred."
+msgstr "Đã xảy ra lỗi mạng."
+
+msgid "A server error has occurred."
+msgstr "Đã xảy ra lỗi máy chủ."
+
+msgid "A temporary error has occurred. Please try again later."
+msgstr "Đã xảy ra lỗi tạm thời. Vui lòng thử lại sau."
+
+msgid "Access denied."
+msgstr "Truy cập bị từ chối."
+
+msgid "An unknown error occurred while downloading."
+msgstr "Đã xảy ra lỗi không rõ khi tải về."
+
+msgctxt "Dummy search result"
+msgid "Additional permissions are required"
+msgstr "Cần thêm quyền"
+
+msgid "Insufficient free space."
+msgstr "Không đủ dung lượng trống."
+
+msgctxt "Job heading, like 'Copying'"
+msgid "Downloading"
+msgstr "Đang tải về"
+
+msgid "Mute Tab"
+msgstr "Tắt tiếng thẻ"
+
+msgctxt "The URL being downloaded"
+msgid "Source"
+msgstr "Nguồn"
+
+msgid "The browser application closed unexpectedly."
+msgstr "Ứng dụng trình duyệt đã đóng bất ngờ."
+
+msgid "The file is too large to be downloaded."
+msgstr "Tệp quá lớn nên không tải về được."
+
+msgid "The file name you have chosen is too long."
+msgstr "Tên tệp bạn chọn quá dài."
+
+msgid "The file possibly contains malicious contents."
+msgstr "Tệp có thể chứa nội dung độc hại."
+
+msgctxt "The location being downloaded to"
+msgid "Destination"
+msgstr "Đích"
+
+msgid "The network connection has been lost."
+msgstr "Kết nối mạng đã bị mất."
+
+msgid "The network operation timed out."
+msgstr "Thao tác mạng đã quá thời hạn."
+
+msgid "The server does not have the requested data."
+msgstr "Máy chủ không có dữ liệu được yêu cầu."
+
+msgid "The server is no longer reachable."
+msgstr "Không còn kết nối được đến máy chủ."
+
+msgid "This type of file can harm your computer. If you want to keep it, accept this download from the browser window."
+msgstr "Kiểu tệp này có thể gây hại cho máy tính của bạn. Nếu bạn muốn giữ nó, hãy chấp nhận lượt tải về này từ cửa sổ trình duyệt."
+
+msgid "Unmute Tab"
+msgstr "Bật tiếng thẻ"

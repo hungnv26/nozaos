@@ -1,0 +1,23 @@
+# kcm_samba: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@label labels a samba url or path"
+msgid "Shared at:"
+msgstr "Được chia sẻ ở:"
+
+msgctxt "@label local file system path"
+msgid "Path:"
+msgstr "Đường dẫn:"
+
+msgctxt "@title heading above listview"
+msgid "Remote Share Mounts"
+msgstr "Chia sẻ ở xa đã gắn kết"

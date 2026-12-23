@@ -1,0 +1,643 @@
+# kirigami-addons6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 will provide spell checking and suggestions for the languages listed here when autodetection is enabled."
+msgstr "%1 sẽ kiểm tra chính tả và đưa ra gợi ý cho các ngôn ngữ liệt kê ở đây khi tính năng tự phát hiện được bật."
+
+msgctxt "@action:button"
+msgid "Add Word"
+msgstr "Thêm từ"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "@action:button"
+msgid "Color"
+msgstr "Màu"
+
+msgctxt "@action:button"
+msgid "Copy to Clipboard"
+msgstr "Chép vào bảng nháp"
+
+msgctxt "@action:button"
+msgid "Delete word"
+msgstr "Xoá từ"
+
+msgctxt "@action:button"
+msgid "Done"
+msgstr "Xong"
+
+msgctxt "@action:button"
+msgid "Go Back"
+msgstr "Quay lại"
+
+msgctxt "@action:button"
+msgid "Go Next"
+msgstr "Đi tiếp"
+
+msgctxt "@action:button"
+msgid "Go Previous"
+msgstr "Về trước"
+
+msgctxt "@action:button"
+msgid "Icon"
+msgstr "Biểu tượng"
+
+msgctxt "@action:button"
+msgid "Jump to today"
+msgstr "Nhảy đến hôm nay"
+
+msgctxt "@action:button"
+msgid "Keyboard Shortcuts"
+msgstr "Phím tắt"
+
+msgctxt "@action:button"
+msgid "Next"
+msgstr "Tiếp"
+
+msgctxt "@action:button"
+msgid "Open Personal Dictionary"
+msgstr "Mở từ điển cá nhân"
+
+msgctxt "@action:button"
+msgid "Previous"
+msgstr "Trước"
+
+msgctxt "@action:button"
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgctxt "@action:button"
+msgid "Reset to current time"
+msgstr "Đặt lại về giờ hiện tại"
+
+msgctxt "@action:button"
+msgid "Select"
+msgstr "Chọn"
+
+msgctxt "@action:button"
+msgid "Select file"
+msgstr "Chọn tệp"
+
+msgctxt "@action:button"
+msgid "Select folder"
+msgstr "Chọn thư mục"
+
+msgctxt "@action:button"
+msgid "Show license for %1"
+msgstr "Hiện giấy phép của %1"
+
+msgctxt "@action:button"
+msgid "Spell Checking"
+msgstr "Kiểm tra chính tả"
+
+msgctxt "@action:button"
+msgid "Visit %1's website"
+msgstr "Ghé thăm trang web của %1"
+
+msgctxt "@action:button"
+msgid "Volume"
+msgstr "Âm lượng"
+
+msgctxt "@action:button close dialog"
+msgid "Close"
+msgstr "Đóng"
+
+msgctxt "@action:inmnenu"
+msgid "Copy Link to Clipboard"
+msgstr "Chép liên kết vào bảng nháp"
+
+msgctxt "@action:inmnenu"
+msgid "Open Link"
+msgstr "Mở liên kết"
+
+msgctxt "@action:intoolbar"
+msgid "Go back"
+msgstr "Quay lại"
+
+msgctxt "@action:intoolbar"
+msgid "Hide caption"
+msgstr "Ẩn chú thích"
+
+msgctxt "@action:intoolbar"
+msgid "Show caption"
+msgstr "Hiện chú thích"
+
+msgctxt "@info"
+msgid ""
+"Action '%1' in context '%2'\n"
+msgstr ""
+"Hành động '%1' trong ngữ cảnh '%2'\n"
+
+msgctxt "@info"
+msgid "Collection of libraries created by the KDE Community to extend Qt."
+msgstr "Bộ sưu tập các thư viện do cộng đồng KDE tạo ra để mở rộng Qt."
+
+msgctxt "@info"
+msgid "Could not load the QML application."
+msgstr "Không tải được ứng dụng QML."
+
+msgctxt "@info"
+msgid "Could not load the QML application. This issue might be caused by your distribution. Please report it to your distribution first."
+msgstr "Không tải được ứng dụng QML. Vấn đề này có thể do bản phân phối của bạn gây ra. Hãy báo cáo cho bản phân phối của bạn trước."
+
+msgctxt "@info"
+msgid "Cross-platform application development framework."
+msgstr "Khung phát triển ứng dụng đa nền tảng."
+
+msgctxt "@info"
+msgid "Distribution method."
+msgstr "Phương thức phân phối."
+
+msgctxt "@info"
+msgid "System information copied to clipboard."
+msgstr "Đã chép thông tin hệ thống vào bảng nháp."
+
+msgctxt "@info"
+msgid ""
+"The '%1' key combination is also used for the standard action \"%2\" that some applications use.\n"
+"Do you really want to use it as a global shortcut as well?"
+msgstr ""
+"Tổ hợp phím '%1' cũng được dùng cho hành động chuẩn \"%2\" mà một số ứng dụng dùng.\n"
+"Bạn có thật sự muốn dùng nó làm cả phím tắt toàn cục không?"
+
+msgctxt "@info"
+msgid ""
+"The '%1' key combination is shadowed by following global actions:\n"
+msgstr ""
+"Tổ hợp phím '%1' bị các hành động toàn cục sau che khuất:\n"
+
+msgctxt "@info"
+msgid ""
+"The '%1' key combination shadows following global actions:\n"
+msgstr ""
+"Tổ hợp phím '%1' che khuất các hành động toàn cục sau:\n"
+
+msgctxt "@info"
+msgid ""
+"The F12 key is reserved on Windows, so cannot be used for a global shortcut.\n"
+"Please choose another one."
+msgstr ""
+"Phím F12 được dành riêng trên Windows, nên không thể dùng làm phím tắt toàn cục.\n"
+"Hãy chọn phím khác."
+
+msgctxt "@info"
+msgid "Underlying platform."
+msgstr "Nền tảng bên dưới."
+
+msgctxt "@info Platform name"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info:placeholder"
+msgid "No matching settings"
+msgstr "Không có thiết lập nào khớp"
+
+msgctxt "@info:placeholder"
+msgid "No results found"
+msgstr "Không tìm thấy kết quả nào"
+
+msgctxt "@info:placeholder"
+msgid "Searching…"
+msgstr "Đang tìm kiếm…"
+
+msgctxt "@info:placeholderwrapMode"
+msgid "No file selected"
+msgstr "Chưa chọn tệp nào"
+
+msgctxt "@info:placeholderwrapMode"
+msgid "No folder selected"
+msgstr "Chưa chọn thư mục nào"
+
+msgctxt "@info:search keyword"
+msgid "Accelerator"
+msgstr "Phím tăng tốc"
+
+msgctxt "@info:search keyword"
+msgid "Hotkey"
+msgstr "Phím nóng"
+
+msgctxt "@info:search keyword"
+msgid "Key binding"
+msgstr "Gán phím"
+
+msgctxt "@info:status"
+msgid "The file doesn't exist."
+msgstr "Tệp không tồn tại."
+
+msgctxt "@info:status"
+msgid "The folder doesn't exist."
+msgstr "Thư mục không tồn tại."
+
+msgctxt "@info:status"
+msgid "The path doesn't exist."
+msgstr "Đường dẫn không tồn tại."
+
+msgctxt "@info:status"
+msgid "Url copied to clipboard."
+msgstr "Đã chép URL vào bảng nháp."
+
+msgctxt "@info:tooltip"
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgctxt "@info:tooltip"
+msgid "Cancel Key Sequence Recording"
+msgstr "Huỷ ghi chuỗi phím"
+
+msgctxt "@info:tooltip"
+msgid "Clear Key Sequence"
+msgstr "Xoá chuỗi phím"
+
+msgctxt "@info:tooltip"
+msgid "Next"
+msgstr "Tiếp"
+
+msgctxt "@info:tooltip"
+msgid "Previous"
+msgstr "Trước"
+
+msgctxt "@label"
+msgid "Alternative:"
+msgstr "Thay thế:"
+
+msgctxt "@label"
+msgid "Shortcut:"
+msgstr "Phím tắt:"
+
+msgctxt "@label %1 is current text length, %2 is maximum length of text field"
+msgid "%1/%2"
+msgstr "%1/%2"
+
+msgctxt "@label:checkbox"
+msgid "Detect language automatically"
+msgstr "Tự động phát hiện ngôn ngữ"
+
+msgctxt "@label:checkbox"
+msgid "Do not show again"
+msgstr "Không hiện lại nữa"
+
+msgctxt "@label:checkbox"
+msgid "Enable automatic spell checking"
+msgstr "Bật kiểm tra chính tả tự động"
+
+msgctxt "@label:checkbox"
+msgid "Ignore hyphenated words"
+msgstr "Bỏ qua các từ có gạch nối"
+
+msgctxt "@label:checkbox"
+msgid "Ignore uppercase words"
+msgstr "Bỏ qua các từ viết hoa"
+
+msgctxt "@label:listbox"
+msgid "Additional Spell Checking Languages"
+msgstr "Ngôn ngữ kiểm tra chính tả bổ sung"
+
+msgctxt "@label:listbox"
+msgid "Selected default language:"
+msgstr "Ngôn ngữ mặc định đã chọn:"
+
+msgctxt "@label:textbox"
+msgid "Filter…"
+msgstr "Lọc…"
+
+msgctxt "@title"
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgctxt "@title:dialog"
+msgid "Conflict with Standard Application Shortcut"
+msgstr "Xung đột với phím tắt chuẩn của ứng dụng"
+
+msgctxt "@title:dialog"
+msgid "Error"
+msgstr "Lỗi"
+
+msgctxt "@title:dialog"
+msgid "Information"
+msgstr "Thông tin"
+
+msgctxt "@title:dialog"
+msgid "Reserved Shortcut"
+msgstr "Phím tắt dành riêng"
+
+msgctxt "@title:dialog"
+msgid "Success"
+msgstr "Thành công"
+
+msgctxt "@title:dialog"
+msgid "Warning"
+msgstr "Cảnh báo"
+
+msgctxt "@title:dialog This happen when a global shortcut is already defined with the same shortcut"
+msgid "Global Shortcut Shadowing"
+msgstr "Che khuất phím tắt toàn cục"
+
+msgctxt "@title:menu"
+msgid "File"
+msgstr "Tệp"
+
+msgctxt "@title:menu"
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgctxt "@title:menu"
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgctxt "@title:window"
+msgid "About %1"
+msgstr "Thông tin về %1"
+
+msgctxt "@title:window"
+msgid "About KDE"
+msgstr "Thông tin về KDE"
+
+msgctxt "@title:window"
+msgid "Failed to Load Application"
+msgstr "Không tải được ứng dụng"
+
+msgctxt "@title:window"
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgctxt "@title:window"
+msgid "Settings — %1"
+msgstr "Thiết lập — %1"
+
+msgctxt "@title:window"
+msgid "Shortcut: %1"
+msgstr "Phím tắt: %1"
+
+msgctxt "@title:window"
+msgid "Shortcuts"
+msgstr "Phím tắt"
+
+msgctxt "@title:window"
+msgid "Spell checking dictionary"
+msgstr "Từ điển kiểm tra chính tả"
+
+msgctxt "@title:window"
+msgid "Spell checking languages"
+msgstr "Ngôn ngữ kiểm tra chính tả"
+
+msgid "About %1"
+msgstr "Thông tin về %1"
+
+msgid "About KDE"
+msgstr "Thông tin về KDE"
+
+msgctxt "Accessible description"
+msgid "Current color \"%1\""
+msgstr "Màu hiện tại \"%1\""
+
+msgid "Authors"
+msgstr "Tác giả"
+
+msgid "Be Free!"
+msgstr "Hãy tự do!"
+
+msgid ""
+"Click on the button, then enter the shortcut like you would in the program.\n"
+"Example for Ctrl+A: hold the Ctrl key and press A."
+msgstr ""
+"Bấm vào nút, rồi nhập phím tắt như bạn vẫn làm trong chương trình.\n"
+"Ví dụ với Ctrl+A: giữ phím Ctrl và nhấn A."
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Copyright"
+msgstr "Bản quyền"
+
+msgid "Credits"
+msgstr "Ghi công"
+
+msgctxt "Date is not set"
+msgid "Not set"
+msgstr "Chưa đặt"
+
+msgid "Day"
+msgstr "Ngày"
+
+msgid "Default Language"
+msgstr "Ngôn ngữ mặc định"
+
+msgid "Description"
+msgstr "Mô tả"
+
+msgid "Developer Documentation"
+msgstr "Tài liệu cho nhà phát triển"
+
+msgctxt "Displayed in place of the date if the selected day is today"
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "Donate"
+msgstr "Quyên góp"
+
+msgid "Download"
+msgstr "Tải về"
+
+msgid "Get Involved"
+msgstr "Tham gia"
+
+msgid "Homepage"
+msgstr "Trang chủ"
+
+msgid "Hours"
+msgstr "Giờ"
+
+msgid "Join us"
+msgstr "Tham gia cùng chúng tôi"
+
+msgid "KDE"
+msgstr "KDE"
+
+msgid "KDE Frameworks"
+msgstr "KDE Frameworks"
+
+msgid "KDE e.V."
+msgstr "KDE e.V."
+
+msgid ""
+"KDE is a world-wide community of software engineers, artists, writers, translators and creators who are committed to Free Software development. KDE produces the Plasma desktop environment, hundreds of applications, and the many software libraries that support them.\n"
+"\n"
+"KDE is a cooperative enterprise: no single entity controls its direction or products. Instead, we work together to achieve the common goal of building the world's finest Free Software. Everyone is welcome to join and contribute to KDE, including you."
+msgstr ""
+"KDE là một cộng đồng toàn cầu gồm các kĩ sư phần mềm, hoạ sĩ, người viết, người dịch và người sáng tạo cùng tận tâm với việc phát triển Phần mềm Tự do. KDE làm ra môi trường làm việc Plasma, hàng trăm ứng dụng và nhiều thư viện phần mềm hỗ trợ chúng.\n"
+"\n"
+"KDE là một công cuộc hợp tác: không một thực thể đơn lẻ nào kiểm soát phương hướng hay sản phẩm của KDE. Thay vào đó, chúng tôi cùng nhau làm việc để đạt mục tiêu chung là xây dựng Phần mềm Tự do tốt nhất thế giới. Ai cũng được chào đón tham gia và đóng góp cho KDE, kể cả bạn."
+
+msgid ""
+"KDE software is and will always be available free of charge, however creating it is not free.\n"
+"\n"
+"To support development the KDE community has formed the KDE e.V., a non-profit organization legally founded in Germany. KDE e.V. represents the KDE community in legal and financial matters.\n"
+"\n"
+"KDE benefits from many kinds of contributions, including financial. We use the funds to reimburse members and others for expenses they incur when contributing. Further funds are used for legal support and organizing conferences and meetings.\n"
+"\n"
+"We would like to encourage you to support our efforts with a financial donation.\n"
+"\n"
+"Thank you very much in advance for your support."
+msgstr ""
+"Phần mềm KDE hiện và sẽ luôn được cung cấp miễn phí, tuy nhiên việc tạo ra nó thì không miễn phí.\n"
+"\n"
+"Để hỗ trợ việc phát triển, cộng đồng KDE đã lập ra KDE e.V., một tổ chức phi lợi nhuận được thành lập hợp pháp tại Đức. KDE e.V. đại diện cho cộng đồng KDE trong các vấn đề pháp lý và tài chính.\n"
+"\n"
+"KDE được hưởng lợi từ nhiều hình thức đóng góp, kể cả tài chính. Chúng tôi dùng tiền quỹ để hoàn trả cho các thành viên và những người khác các chi phí họ bỏ ra khi đóng góp. Phần quỹ còn lại được dùng cho hỗ trợ pháp lý và tổ chức các hội nghị, cuộc gặp.\n"
+"\n"
+"Chúng tôi mong bạn ủng hộ nỗ lực của chúng tôi bằng một khoản quyên góp tài chính.\n"
+"\n"
+"Xin chân thành cảm ơn trước sự ủng hộ của bạn."
+
+msgid "Libraries in use"
+msgstr "Các thư viện đang dùng"
+
+msgid "License"
+msgid_plural "Licenses"
+msgstr[0] "Giấy phép"
+
+msgctxt "Linux packaging format"
+msgid "AppImage"
+msgstr "AppImage"
+
+msgctxt "Linux packaging format"
+msgid "Flatpak"
+msgstr "Flatpak"
+
+msgctxt "Linux packaging format"
+msgid "Snap"
+msgstr "Snap"
+
+msgctxt "List separator"
+msgid ", "
+msgstr ", "
+
+msgid "Mastodon"
+msgstr "Mastodon"
+
+msgid "Matrix Channel"
+msgstr "Kênh Matrix"
+
+msgid "Minutes"
+msgstr "Phút"
+
+msgid "Month"
+msgstr "Tháng"
+
+msgid "More information"
+msgstr "Thông tin thêm"
+
+msgid "Next image"
+msgstr "Ảnh tiếp"
+
+msgctxt "No selected language"
+msgid "None"
+msgstr "Không"
+
+msgctxt "No shortcut defined"
+msgid "None"
+msgstr "Không có"
+
+msgid "Open Command Bar"
+msgstr "Mở thanh lệnh"
+
+msgctxt "Placeholder message"
+msgid "Add a new word to your personal dictionary…"
+msgstr "Thêm một từ mới vào từ điển cá nhân của bạn…"
+
+msgctxt "Placeholder message"
+msgid "No shortcuts found"
+msgstr "Không tìm thấy phím tắt nào"
+
+msgid "Previous image"
+msgstr "Ảnh trước"
+
+msgid "Qt"
+msgstr "Qt"
+
+msgid "Release history"
+msgstr "Lịch sử phát hành"
+
+msgid "Report a Bug"
+msgstr "Báo cáo lỗi"
+
+msgid "Report a bug"
+msgstr "Báo cáo lỗi"
+
+msgid "Report bugs"
+msgstr "Báo cáo lỗi"
+
+msgid "Rotate left"
+msgstr "Xoay trái"
+
+msgid "Rotate right"
+msgstr "Xoay phải"
+
+msgid "Save as"
+msgstr "Lưu thành"
+
+msgid "Send an email to %1"
+msgstr "Gửi thư điện tử cho %1"
+
+msgid ""
+"Software can always be improved, and the KDE team is ready to do so. However, you - the user - must tell us when something does not work as expected or could be done better.\n"
+"\n"
+"KDE has a bug tracking system. Use the button below to file a bug, or use the program's About page to report a bug specific to this application.\n"
+"\n"
+"If you have a suggestion for improvement then you are welcome to use the bug tracking system to register your wish. Make sure you use the severity called \"Wishlist\"."
+msgstr ""
+"Phần mềm luôn có thể được cải thiện, và nhóm KDE sẵn sàng làm việc đó. Tuy nhiên, bạn - người dùng - phải cho chúng tôi biết khi có thứ gì không hoạt động như mong đợi hoặc có thể được làm tốt hơn.\n"
+"\n"
+"KDE có một hệ thống theo dõi lỗi. Hãy dùng nút bên dưới để báo cáo lỗi, hoặc dùng trang Thông tin của chương trình để báo cáo một lỗi của riêng ứng dụng này.\n"
+"\n"
+"Nếu bạn có đề xuất cải thiện thì bạn có thể dùng hệ thống theo dõi lỗi để ghi lại mong muốn của mình. Hãy nhớ dùng mức độ nghiêm trọng tên là \"Wishlist\"."
+
+msgid "Source Code"
+msgstr "Mã nguồn"
+
+msgid "Support us"
+msgstr "Ủng hộ chúng tôi"
+
+msgctxt "Time separator"
+msgid ":"
+msgstr ":"
+
+msgid "Translators"
+msgstr "Người dịch"
+
+msgid "Using %1 and built against %2"
+msgstr "Đang dùng %1 và được xây dựng dựa trên %2"
+
+msgid "Visit %1's KDE Store page"
+msgstr "Ghé thăm trang của %1 trên KDE Store"
+
+msgctxt "What the user inputs now will be taken as the new shortcut"
+msgid "Input"
+msgstr "Nhập"
+
+msgid "Year"
+msgstr "Năm"
+
+msgid "You do not have to be a software developer to be a member of the KDE team. You can join the language teams that translate program interfaces. You can provide graphics, themes, sounds, and improved documentation. You decide!"
+msgstr "Bạn không cần phải là nhà phát triển phần mềm để trở thành thành viên của nhóm KDE. Bạn có thể tham gia các nhóm ngôn ngữ dịch giao diện chương trình. Bạn có thể đóng góp đồ hoạ, chủ đề, âm thanh và tài liệu hướng dẫn tốt hơn. Bạn quyết định!"
+
+msgid "Zoom in"
+msgstr "Phóng to"
+
+msgid "Zoom out"
+msgstr "Thu nhỏ"

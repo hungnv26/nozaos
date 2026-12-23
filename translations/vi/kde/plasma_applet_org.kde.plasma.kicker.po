@@ -1,0 +1,167 @@
+# plasma_applet_org.kde.plasma.kicker: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:inmenu accessible description for opening app or file"
+msgid "Launch"
+msgstr "Khởi chạy"
+
+msgctxt "@action:inmenu accessible description for opening submenu"
+msgid "Open category"
+msgstr "Mở danh mục"
+
+msgctxt "@action:inmenu launches kmenuedit"
+msgid "Edit Applications…"
+msgstr "Sửa ứng dụng…"
+
+msgctxt "@info:status"
+msgid "No matches"
+msgstr "Không mục nào khớp"
+
+msgctxt "@info:tooltip"
+msgid "This feature uses the complementary colors from your colorscheme, which usually feature a dark background."
+msgstr "Tính năng này dùng các màu bổ sung trong bảng màu của bạn, thường có nền tối."
+
+msgctxt "@info:whatsthis Accessible description for badge"
+msgid "Newly-installed application"
+msgstr "Ứng dụng mới cài đặt"
+
+msgctxt "@info:whatsthis Accessible description for badge"
+msgid "There is a newly-installed application in this category"
+msgstr "Có một ứng dụng mới cài đặt trong danh mục này"
+
+msgctxt "@item:inlistbox"
+msgid "Description (Name)"
+msgstr "Mô tả (Tên)"
+
+msgctxt "@item:inlistbox"
+msgid "Description only"
+msgstr "Chỉ mô tả"
+
+msgctxt "@item:inlistbox"
+msgid "Name (Description)"
+msgstr "Tên (Mô tả)"
+
+msgctxt "@item:inlistbox"
+msgid "Name only"
+msgstr "Chỉ tên"
+
+msgctxt "@item:inlistbox Sort items in categories by [Recently used | Often used]"
+msgid "Often used"
+msgstr "Hay dùng"
+
+msgctxt "@item:inmenu Reset icon to default"
+msgid "Reset to default icon"
+msgstr "Đặt lại về biểu tượng mặc định"
+
+msgctxt "@label Accessible name for badge"
+msgid "Newly-installed application"
+msgstr "Ứng dụng mới cài đặt"
+
+msgctxt "@label Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Mới!"
+
+msgctxt "@label prefix for a checkbox toggling Dark Mode"
+msgid "Appearance:"
+msgstr "Diện mạo:"
+
+msgctxt "@label prefix for icon-only button"
+msgid "Icon:"
+msgstr "Biểu tượng:"
+
+msgctxt "@label:listbox"
+msgid "Show applications as:"
+msgstr "Hiện ứng dụng dưới dạng:"
+
+msgctxt "@label:listbox"
+msgid "Sort items in categories by:"
+msgstr "Sắp xếp các mục trong danh mục theo:"
+
+msgctxt "@option:check"
+msgid "Align search results to bottom"
+msgstr "Căn kết quả tìm kiếm xuống dưới"
+
+msgctxt "@option:check"
+msgid "Expand search to bookmarks, files and emails"
+msgstr "Mở rộng tìm kiếm sang dấu nhớ, tệp và thư điện tử"
+
+msgctxt "@option:check"
+msgid "Flatten sub-menus to a single level"
+msgstr "Gộp các trình đơn con thành một cấp"
+
+msgctxt "@option:check"
+msgid "Highlight newly-installed applications"
+msgstr "Tô sáng các ứng dụng mới cài đặt"
+
+msgctxt "@option:check"
+msgid "Often used applications"
+msgstr "Ứng dụng hay dùng"
+
+msgctxt "@option:check"
+msgid "Often used files"
+msgstr "Tệp hay dùng"
+
+msgctxt "@option:check"
+msgid "Often used places"
+msgstr "Địa điểm hay dùng"
+
+msgctxt "@option:check"
+msgid "Prefer Dark Mode when available"
+msgstr "Ưu tiên chế độ tối khi có"
+
+msgctxt "@option:check"
+msgid "Recent applications"
+msgstr "Ứng dụng gần đây"
+
+msgctxt "@option:check"
+msgid "Recent files"
+msgstr "Tệp gần đây"
+
+msgctxt "@option:check"
+msgid "Recent places"
+msgstr "Địa điểm gần đây"
+
+msgctxt "@option:check"
+msgid "Show icons on the root level of the menu"
+msgstr "Hiện biểu tượng ở cấp gốc của trình đơn"
+
+msgctxt "@option:check"
+msgid "Sort applications alphabetically"
+msgstr "Sắp xếp ứng dụng theo bảng chữ cái"
+
+msgctxt "@title:group accessible name for favorite group in sidebar"
+msgid "Favorites"
+msgstr "Ưa thích"
+
+msgctxt "@title:group for column with app and system action grids"
+msgid "Favorites"
+msgstr "Ưa thích"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "@title:group prefix for checkbox group"
+msgid "Behavior:"
+msgstr "Ứng xử:"
+
+msgctxt "@title:group prefix for checkbox group"
+msgid "Search:"
+msgstr "Tìm kiếm:"
+
+msgctxt "@title:group prefix for checkbox group"
+msgid "Show categories:"
+msgstr "Hiện các danh mục:"
+
+msgctxt "Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Mới!"

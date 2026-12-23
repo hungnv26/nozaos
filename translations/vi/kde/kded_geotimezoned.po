@@ -1,0 +1,21 @@
+# kded_geotimezoned: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Received no or an invalid time zone."
+msgstr "Không nhận được múi giờ nào, hoặc múi giờ không hợp lệ."
+
+msgid "Refresh is already in progress."
+msgstr "Đang cập nhật rồi."
+
+msgctxt "System clock was changed due to time zone change OSD, keep short: new time (time zone)"
+msgid "Clock changed to %1 (%2)"
+msgstr "Đồng hồ đã đổi thành %1 (%2)"

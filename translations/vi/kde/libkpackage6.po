@@ -1,0 +1,191 @@
+# libkpackage6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "  Author     : %1"
+msgstr "  Tác giả    : %1"
+
+msgid "  Description: %1"
+msgstr "  Mô tả      : %1"
+
+msgid "  Name       : %1"
+msgstr "  Tên        : %1"
+
+msgid "  Path       : %1"
+msgstr "  Đường dẫn  : %1"
+
+msgid "  Plugin     : %1"
+msgstr "  Phần cài cắm: %1"
+
+msgid "%1 already exists"
+msgstr "%1 đã tồn tại"
+
+msgid "%1 does not exist"
+msgstr "%1 không tồn tại"
+
+msgid "Absolute path to the package root. If not supplied, then the standard data directories for this KDE session will be searched instead."
+msgstr "Đường dẫn tuyệt đối đến gốc của gói. Nếu không được cung cấp, các thư mục dữ liệu chuẩn của phiên KDE này sẽ được tìm thay vào đó."
+
+msgid "Built in:"
+msgstr "Tích hợp sẵn:"
+
+msgid "Could not copy package to destination: %1"
+msgstr "Không chép được gói đến đích: %1"
+
+msgid "Could not create package root directory: %1"
+msgstr "Không tạo được thư mục gốc của gói: %1"
+
+msgid "Could not delete package from: %1"
+msgstr "Không xoá được gói khỏi: %1"
+
+msgid "Could not install dependency: '%1'"
+msgstr "Không cài được phần phụ thuộc: '%1'"
+
+msgid "Could not move package to destination: %1"
+msgstr "Không di chuyển được gói đến đích: %1"
+
+msgid "Could not open package file, unsupported archive format: %1 %2"
+msgstr "Không mở được tệp gói, định dạng kho nén không được hỗ trợ: %1 %2"
+
+msgid "Could not open package file: %1"
+msgstr "Không mở được tệp gói: %1"
+
+msgctxt "Do not translate <name>"
+msgid "Remove the package named <name>"
+msgstr "Gỡ bỏ gói có tên <name>"
+
+msgctxt "Do not translate <name>"
+msgid "Show information of package <name>"
+msgstr "Hiện thông tin của gói <name>"
+
+msgctxt "Do not translate <path>"
+msgid "Generate a SHA1 hash for the package at <path>"
+msgstr "Tạo mã băm SHA1 cho gói tại <path>"
+
+msgctxt "Do not translate <path>"
+msgid "Install the package at <path>"
+msgstr "Cài đặt gói tại <path>"
+
+msgctxt "Do not translate <path>"
+msgid "Outputs the metadata for the package <path>"
+msgstr "Xuất siêu dữ liệu của gói <path>"
+
+msgctxt "Do not translate <path>"
+msgid "Outputs the metadata for the package into <path>"
+msgstr "Xuất siêu dữ liệu của gói vào <path>"
+
+msgctxt "Do not translate <path>"
+msgid "Upgrade the package at <path>"
+msgstr "Nâng cấp gói tại <path>"
+
+msgid ""
+"Error: Can't find plugin metadata: %1\n"
+msgstr ""
+"Lỗi: Không tìm thấy siêu dữ liệu của phần cài cắm: %1\n"
+
+msgid "Error: Installation of %1 failed: %2"
+msgstr "Lỗi: Cài đặt %1 thất bại: %2"
+
+msgid "Error: Plugin %1 is not installed."
+msgstr "Lỗi: Phần cài cắm %1 chưa được cài đặt."
+
+msgid "Error: Uninstallation of %1 failed: %2"
+msgstr "Lỗi: Gỡ cài đặt %1 thất bại: %2"
+
+msgid "Failed to generate a Package hash for %1"
+msgstr "Tạo mã băm gói cho %1 thất bại"
+
+msgid "For install or remove, operates on packages installed for all users."
+msgstr "Với install hoặc remove, thao tác trên các gói được cài cho tất cả người dùng."
+
+msgid "Impossible to remove the old installation of %1 located at %2. error: %3"
+msgstr "Không thể xoá bản cài đặt cũ của %1 nằm tại %2. Lỗi: %3"
+
+msgid "KPackage Manager"
+msgstr "Trình quản lý KPackage"
+
+msgid "KPackage Structure Name"
+msgstr "Tên cấu trúc KPackage"
+
+msgid "KPackage/Generic"
+msgstr "KPackage/Generic"
+
+msgid "KPackage/GenericQML"
+msgstr "KPackage/GenericQML"
+
+msgid "List all known package types that can be installed"
+msgstr "Liệt kê tất cả các kiểu gói đã biết có thể cài đặt"
+
+msgid "List installed packages"
+msgstr "Liệt kê các gói đã cài đặt"
+
+msgid "Listing KPackageType: %1 in %2"
+msgstr "Đang liệt kê KPackageType: %1 trong %2"
+
+msgctxt "No option was given, this is the error message telling the user he needs at least one, do not translate install, remove, upgrade nor list"
+msgid "One of install, remove, upgrade or list is required."
+msgstr "Cần có một trong các lệnh install, remove, upgrade hoặc list."
+
+msgid "No such file: %1"
+msgstr "Không có tệp: %1"
+
+msgid "Not installing version %1 of %2. Version %3 already installed."
+msgstr "Không cài đặt phiên bản %1 của %2. Phiên bản %3 đã được cài đặt."
+
+msgid "Package is not considered valid"
+msgstr "Gói không được coi là hợp lệ"
+
+msgid "Package plugin id %1 contains invalid characters"
+msgstr "Mã định danh phần cài cắm gói %1 chứa ký tự không hợp lệ"
+
+msgid "Package plugin id not specified: %1"
+msgstr "Chưa chỉ định mã định danh phần cài cắm gói: %1"
+
+msgid "Package types that are installable with this tool:"
+msgstr "Các kiểu gói có thể cài đặt bằng công cụ này:"
+
+msgid "Path"
+msgstr "Đường dẫn"
+
+msgid "Provided by plugins:"
+msgstr "Được cung cấp bởi phần cài cắm:"
+
+msgid "SHA1 hash for Package at %1: '%2'"
+msgstr "Mã băm SHA1 cho gói tại %1: '%2'"
+
+msgid "Showing info for package: %1"
+msgstr "Đang hiện thông tin cho gói: %1"
+
+msgid "Successfully installed %1"
+msgstr "Cài đặt %1 thành công"
+
+msgid "Successfully uninstalled %1"
+msgstr "Gỡ cài đặt %1 thành công"
+
+msgid "Successfully upgraded %1"
+msgstr "Nâng cấp %1 thành công"
+
+msgid "The new package has a different type from the old version already installed."
+msgstr "Gói mới có kiểu khác với phiên bản cũ đã được cài đặt."
+
+msgctxt "The user entered conflicting options packageroot and global, this is the error message telling the user he can use only one"
+msgid "The packageroot and global options conflict with each other, please select only one."
+msgstr "Hai lựa chọn packageroot và global xung đột với nhau, hãy chỉ chọn một."
+
+msgid "Upgrading package from file: %1"
+msgstr "Đang nâng cấp gói từ tệp: %1"
+
+msgid "package path was deleted manually"
+msgstr "đường dẫn gói đã bị xoá thủ công"
+
+msgctxt "theme, wallpaper, etc. are keywords, but they may be translated, as both versions are recognized by the application (if translated, should be same as messages with 'package type' context below)"
+msgid "The type of package, corresponding to the service type of the package plugin, e.g. KPackage/Generic, Plasma/Theme, Plasma/Wallpaper, Plasma/Applet, etc."
+msgstr "Kiểu gói, tương ứng với kiểu dịch vụ của phần cài cắm gói, ví dụ KPackage/Generic, Plasma/Theme, Plasma/Wallpaper, Plasma/Applet, v.v."

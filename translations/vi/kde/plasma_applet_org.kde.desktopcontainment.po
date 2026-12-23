@@ -1,0 +1,309 @@
+# plasma_applet_org.kde.desktopcontainment: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&Move to Trash"
+msgstr "Chuyển vào thùng rác"
+
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Quay lại"
+
+msgctxt "@action:button opens dialog"
+msgid "Configure Preview Plugins…"
+msgstr "Cấu hình phần cài cắm xem thử…"
+
+msgctxt "@action:button tooltip"
+msgid "Show Background"
+msgstr "Hiện nền"
+
+msgctxt "@action:button tooltip hide widget background"
+msgid "Hide Background"
+msgstr "Ẩn nền"
+
+msgctxt "@action:button tooltip only Deselect all filetypes"
+msgid "Deselect All"
+msgstr "Bỏ chọn tất cả"
+
+msgctxt "@action:button tooltip only Select all filetypes"
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgctxt "@action:button tooltip only, ascending/descending"
+msgid "Switch Sort Order"
+msgstr "Đổi thứ tự sắp xếp"
+
+msgctxt "@action:button tooltip remove widget"
+msgid "Remove"
+msgstr "Xoá"
+
+msgctxt "@action:button tooltip rotate widget"
+msgid "Click and drag to rotate"
+msgstr "Bấm và kéo để xoay"
+
+msgctxt "@action:inmenu Removes the trash icon on the desktop"
+msgid "Remove Trash Icon"
+msgstr "Xoá biểu tượng thùng rác"
+
+msgctxt "@action:inmenu open file manager showing the target file or folder that this link points to"
+msgid "Show Target"
+msgstr "Hiện đích"
+
+msgctxt "@action:inmenu opens config dialog"
+msgid "Desktop and Wallpaper"
+msgstr "Bàn làm việc và hình nền"
+
+msgctxt "@info"
+msgid "There are a lot of files and folders on the desktop. This can cause bugs and performance issues. Please consider moving some of them elsewhere."
+msgstr "Có rất nhiều tệp và thư mục trên bàn làm việc. Điều này có thể gây lỗi và làm chậm máy. Hãy cân nhắc chuyển bớt một số sang nơi khác."
+
+msgctxt "@info Body text of a system notification"
+msgid "<filename>%1</filename> points to <filename>%2</filename>, but that could not be found. It may have been moved or deleted."
+msgstr "<filename>%1</filename> trỏ đến <filename>%2</filename>, nhưng không tìm thấy mục đó. Có thể nó đã bị di chuyển hoặc bị xoá."
+
+msgctxt "@info:placeholder"
+msgid "Folder is empty"
+msgstr "Thư mục trống"
+
+msgctxt "@info:placeholder custom location"
+msgid "Type path or URL…"
+msgstr "Nhập đường dẫn hoặc URL…"
+
+msgctxt "@info:placeholder custom window title"
+msgid "Enter title…"
+msgstr "Nhập tiêu đề…"
+
+msgctxt "@item:inlistbox alignment of icons"
+msgid "Left-to-Right"
+msgstr "Trái sang phải"
+
+msgctxt "@item:inlistbox alignment of icons"
+msgid "Right-to-Left"
+msgstr "Phải sang trái"
+
+msgctxt "@item:inlistbox arrangement of icons"
+msgid "In Columns"
+msgstr "Theo cột"
+
+msgctxt "@item:inlistbox arrangement of icons"
+msgid "In Rows"
+msgstr "Theo hàng"
+
+msgctxt "@item:inlistbox default title"
+msgid "Default"
+msgstr "Mặc định"
+
+msgctxt "@item:inlistbox filter mode"
+msgid "Hide matching"
+msgstr "Ẩn mục khớp"
+
+msgctxt "@item:inlistbox filter mode"
+msgid "Show all"
+msgstr "Hiện tất cả"
+
+msgctxt "@item:inlistbox filter mode"
+msgid "Show matching"
+msgstr "Hiện mục khớp"
+
+msgctxt "@item:inlistbox full path as title"
+msgid "Full path"
+msgstr "Đường dẫn đầy đủ"
+
+msgctxt "@item:inlistbox no title"
+msgid "None"
+msgstr "Không"
+
+msgctxt "@item:inlistbox title from text input field"
+msgid "Custom"
+msgstr "Tự chọn"
+
+msgctxt "@item:inmenu alignment of icons"
+msgid "Left-to-Right"
+msgstr "Trái sang phải"
+
+msgctxt "@item:inmenu alignment of icons"
+msgid "Right-to-Left"
+msgstr "Phải sang trái"
+
+msgctxt "@item:inmenu arrangement of icons"
+msgid "In Columns"
+msgstr "Theo cột"
+
+msgctxt "@item:inmenu arrangement of icons"
+msgid "In Rows"
+msgstr "Theo hàng"
+
+msgctxt "@item:inmenu opens submenu with view options like sorting"
+msgid "Icons"
+msgstr "Biểu tượng"
+
+msgctxt "@item:inrange largest icon size"
+msgid "Large"
+msgstr "Lớn"
+
+msgctxt "@item:inrange smallest icon size"
+msgid "Small"
+msgstr "Nhỏ"
+
+msgctxt "@label prefix for checkbox"
+msgid "Rename:"
+msgstr "Đổi tên:"
+
+msgctxt "@label:listbox"
+msgid "Label width:"
+msgstr "Độ rộng nhãn:"
+
+msgctxt "@label:listbox columns/rows"
+msgid "Arrangement:"
+msgstr "Sắp đặt:"
+
+msgctxt "@label:listbox filter mode"
+msgid "Files:"
+msgstr "Tệp:"
+
+msgctxt "@label:listbox sort items by field"
+msgid "Sort by:"
+msgstr "Sắp xếp theo:"
+
+msgctxt "@label:listbox, LtR/RtL"
+msgid "Sort Alignment:"
+msgstr "Căn hướng sắp xếp:"
+
+msgctxt "@label:slider"
+msgid "Icon size:"
+msgstr "Cỡ biểu tượng:"
+
+msgctxt "@label:spinbox"
+msgid "Text lines:"
+msgstr "Số dòng chữ:"
+
+msgctxt "@label:textbox"
+msgid "File name pattern:"
+msgstr "Mẫu tên tệp:"
+
+msgctxt "@label:textbox custom widget title"
+msgid "Title:"
+msgstr "Tiêu đề:"
+
+msgctxt "@label:textbox filter list by"
+msgid "File types:"
+msgstr "Kiểu tệp:"
+
+msgctxt "@option:check"
+msgid "Rename inline by clicking selected item's text"
+msgstr "Đổi tên tại chỗ bằng cách bấm vào chữ của mục đã chọn"
+
+msgctxt "@option:check"
+msgid "Show preview thumbnails"
+msgstr "Hiện hình nhỏ xem thử"
+
+msgctxt "@option:check"
+msgid "Use a custom icon"
+msgstr "Dùng biểu tượng tự chọn"
+
+msgctxt "@option:check When hovering over icons…"
+msgid "Show folder preview popups"
+msgstr "Hiện ô bật lên xem thử thư mục"
+
+msgctxt "@option:check When hovering over icons…"
+msgid "Show selection markers"
+msgstr "Hiện dấu chọn"
+
+msgctxt "@option:check When hovering over icons…"
+msgid "Show tooltips"
+msgstr "Hiện chú giải"
+
+msgctxt "@option:check lock icon positions"
+msgid "Lock in place"
+msgstr "Khoá tại chỗ"
+
+msgctxt "@option:check prefix"
+msgid "Show hidden files:"
+msgstr "Hiện tệp ẩn:"
+
+msgctxt "@option:radio"
+msgid "Desktop folder"
+msgstr "Thư mục Bàn làm việc"
+
+msgctxt "@option:radio"
+msgid "Files linked to the current activity"
+msgstr "Các tệp liên kết với Hoạt động hiện tại"
+
+msgctxt "@option:radio Typing on the desktop activates KRunner"
+msgid "Activates KRunner"
+msgstr "Kích hoạt KRunner"
+
+msgctxt "@option:radio Typing on the desktop selects items"
+msgid "Selects items"
+msgstr "Chọn các mục"
+
+msgctxt "@option:radio also label for combobox"
+msgid "Places panel item:"
+msgstr "Mục ở bảng Địa điểm:"
+
+msgctxt "@option:radio also label for text field"
+msgid "Custom location:"
+msgstr "Địa điểm tự chọn:"
+
+msgctxt "@title:column"
+msgid "Description"
+msgstr "Mô tả"
+
+msgctxt "@title:column"
+msgid "File Type"
+msgstr "Kiểu tệp"
+
+msgctxt "@title:group"
+msgid "Typing on the desktop:"
+msgstr "Khi gõ trên bàn làm việc:"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "Filter"
+msgstr "Lọc"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "Icons"
+msgstr "Biểu tượng"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "Location"
+msgstr "Địa điểm"
+
+msgctxt "@title:group form label for radiobutton group"
+msgid "Show:"
+msgstr "Hiện:"
+
+msgctxt "@title:group prefix for checkbox + button"
+msgid "Panel button:"
+msgstr "Nút trên bảng:"
+
+msgctxt "@title:group prefix for checkbox and button"
+msgid "Previews:"
+msgstr "Xem thử:"
+
+msgctxt "@title:group prefix for checkbox group"
+msgid "When hovering over icons:"
+msgstr "Khi đảo chuột trên biểu tượng:"
+
+msgctxt "@title:notifications Here 'link' refers to a symbolic link to another file or folder"
+msgid "Link Target Not Found"
+msgstr "Không tìm thấy đích của liên kết"
+
+msgctxt "@title:window"
+msgid "Preview Plugins"
+msgstr "Phần cài cắm xem thử"
+
+msgctxt "Restore from trash"
+msgid "Restore to Former Location"
+msgstr "Phục hồi về vị trí cũ"
+
+msgid "Sort Alignment"
+msgstr "Căn hướng sắp xếp"

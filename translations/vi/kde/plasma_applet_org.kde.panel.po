@@ -1,0 +1,39 @@
+# plasma_applet_org.kde.panel: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button opens widget explorer"
+msgid "Add Widgets…"
+msgstr "Thêm phụ kiện…"
+
+msgctxt "@action:inmenu opens widget alternatives explorer"
+msgid "Show Alternatives…"
+msgstr "Hiện các lựa chọn khác…"
+
+msgctxt "@action:inmenu opens widget config dialog"
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgctxt "@action:inmenu removes widget"
+msgid "Remove"
+msgstr "Xoá"
+
+msgctxt "@info:whatsthis Accessible description for entering Panel edit mode click area"
+msgid "Open Panel configuration ui"
+msgstr "Mở giao diện cấu hình bảng"
+
+msgctxt "@label:spinbox"
+msgid "Spacer width"
+msgstr "Độ rộng khoảng trống"
+
+msgctxt "@option:check Whether to allow a spacer widget to fill available space"
+msgid "Flexible size"
+msgstr "Kích thước linh hoạt"

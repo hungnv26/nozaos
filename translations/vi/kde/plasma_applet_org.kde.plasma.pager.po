@@ -1,0 +1,130 @@
+# plasma_applet_org.kde.plasma.pager: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:inmenu widget context menu"
+msgid "&Configure Activities…"
+msgstr "Cấu hình Hoạt động…"
+
+msgctxt "@action:inmenu widget context menu"
+msgid "Add Virtual Desktop"
+msgstr "Thêm bàn làm việc ảo"
+
+msgctxt "@action:inmenu widget context menu"
+msgid "Configure Virtual Desktops…"
+msgstr "Cấu hình bàn làm việc ảo…"
+
+msgctxt "@action:inmenu widget context menu"
+msgid "Remove Virtual Desktop"
+msgstr "Xoá bàn làm việc ảo"
+
+msgctxt "@action:inmenu widget context menu"
+msgid "Show Activity Manager"
+msgstr "Hiện trình quản lý Hoạt động"
+
+msgctxt "@info:tooltip"
+msgid "%1 Minimized Window:"
+msgid_plural "%1 Minimized Windows:"
+msgstr[0] "%1 cửa sổ đã thu nhỏ:"
+
+msgctxt "@info:tooltip overflow label"
+msgid "…and %1 other window"
+msgid_plural "…and %1 other windows"
+msgstr[0] "…và %1 cửa sổ khác"
+
+msgctxt "@info:tooltip start of list"
+msgid "%1 Window:"
+msgid_plural "%1 Windows:"
+msgstr[0] "%1 cửa sổ:"
+
+msgctxt "@info:whatsthis Accessible name for pager section"
+msgid "Desktop %1"
+msgstr "Bàn làm việc %1"
+
+msgctxt "@item:inlistbox The pager layout"
+msgid "Default"
+msgstr "Mặc định"
+
+msgctxt "@item:inlistbox The pager layout"
+msgid "Horizontal"
+msgstr "Ngang"
+
+msgctxt "@item:inlistbox The pager layout"
+msgid "Vertical"
+msgstr "Dọc"
+
+msgctxt "@label Start of the sentence 'Selecting current activity does nothing/shows the desktop'"
+msgid "Selecting current Activity:"
+msgstr "Khi chọn Hoạt động hiện tại:"
+
+msgctxt "@label Start of the sentence 'Selecting current virtual desktop does nothing/shows the desktop'"
+msgid "Selecting current virtual desktop:"
+msgstr "Khi chọn bàn làm việc ảo hiện tại:"
+
+msgctxt "@option:check"
+msgid "Navigation wraps around"
+msgstr "Điều hướng quay vòng"
+
+msgctxt "@option:check"
+msgid "Show application icons on window outlines"
+msgstr "Hiện biểu tượng ứng dụng trên khung cửa sổ"
+
+msgctxt "@option:check"
+msgid "Show only current screen"
+msgstr "Chỉ hiện màn hình hiện tại"
+
+msgctxt "@option:check"
+msgid "Show window outlines"
+msgstr "Hiện khung cửa sổ"
+
+msgctxt "@option:radio text display"
+msgid "Activity name"
+msgstr "Tên Hoạt động"
+
+msgctxt "@option:radio text display"
+msgid "Activity number"
+msgstr "Số Hoạt động"
+
+msgctxt "@option:radio text display"
+msgid "Desktop name"
+msgstr "Tên bàn làm việc"
+
+msgctxt "@option:radio text display"
+msgid "Desktop number"
+msgstr "Số bàn làm việc"
+
+msgctxt "@option:radio text display"
+msgid "No text"
+msgstr "Không có chữ"
+
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "Chung"
+
+msgctxt "@title:group prefix for checkbox group"
+msgid "General:"
+msgstr "Chung:"
+
+msgctxt "@title:group prefix for radiobutton group"
+msgid "Text display:"
+msgstr "Hiển thị chữ:"
+
+msgctxt "@title:listbox"
+msgid "Layout:"
+msgstr "Bố cục:"
+
+msgctxt "option:check completes the sentence 'Selecting current activity/virtual desktop does nothing'"
+msgid "Does nothing"
+msgstr "Không làm gì"
+
+msgctxt "option:check completes the sentence 'Selecting current activity/virtual desktop shows the desktop'"
+msgid "Shows the desktop"
+msgstr "Hiện bàn làm việc"

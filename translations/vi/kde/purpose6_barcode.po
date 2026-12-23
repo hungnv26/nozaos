@@ -1,0 +1,23 @@
+# purpose6_barcode: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Creating QR code failed"
+msgstr "Tạo mã QR thất bại"
+
+msgid "The QR code is too large to be displayed"
+msgstr "Mã QR quá lớn nên không hiển thị được"
+
+msgid "Type a URL or some text to generate a QR code"
+msgstr "Gõ một URL hoặc văn bản để tạo mã QR"
+
+msgid "Type a URL or some text…"
+msgstr "Gõ một URL hoặc văn bản…"

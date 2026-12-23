@@ -1,10 +1,13 @@
 {
     "KPlugin": {
         "Description": "See the installed version, get updates, or go back to the previous version",
+        "Description[vi]": "Xem phiên bản đã cài, nhận bản cập nhật, hoặc quay lại phiên bản trước",
         "Icon": "system-software-update",
-        "Name": "NozaOS Update"
+        "Name": "NozaOS Update",
+        "Name[vi]": "Cập nhật NozaOS"
     },
     "X-KDE-Keywords": "update,upgrade,version,restart,rollback,previous version,go back",
+    "X-KDE-Keywords[vi]": "cập nhật,nâng cấp,phiên bản,khởi động lại,bản trước,quay lại",
     "X-KDE-System-Settings-Parent-Category": "nozaos-update",
     "X-KDE-Weight": 10
 }

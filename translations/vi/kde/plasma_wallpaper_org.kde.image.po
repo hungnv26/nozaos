@@ -1,0 +1,145 @@
+# plasma_wallpaper_org.kde.image: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action button the thing being added is a folder"
+msgid "Add…"
+msgstr "Thêm…"
+
+msgctxt "@action:button"
+msgid "Add Folder…"
+msgstr "Thêm thư mục…"
+
+msgctxt "@action:button"
+msgid "Add Wallpaper Image…"
+msgstr "Thêm ảnh hình nền…"
+
+msgctxt "@action:button"
+msgid "Get New Wallpaper Images…"
+msgstr "Lấy ảnh hình nền mới…"
+
+msgctxt "@action:button"
+msgid "Select All Slides"
+msgstr "Chọn tất cả ảnh trình chiếu"
+
+msgctxt "@action:button"
+msgid "Unselect All Slides"
+msgstr "Bỏ chọn tất cả ảnh trình chiếu"
+
+msgctxt "@action:button Configure day-night cycle times"
+msgid "Configure…"
+msgstr "Cấu hình…"
+
+msgctxt "@action:button the new things being gotten are wallpapers"
+msgid "Get New…"
+msgstr "Lấy mới…"
+
+msgctxt "@action:button the thing being added is an image file"
+msgid "Add…"
+msgstr "Thêm…"
+
+msgctxt "@action:button the things being selected are wallpapers"
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgctxt "@action:button the things being unselected are wallpapers"
+msgid "Select None"
+msgstr "Bỏ chọn tất cả"
+
+msgctxt "@action:inmenu"
+msgid "Set as Wallpaper"
+msgstr "Đặt làm hình nền"
+
+msgctxt "@action:inmenu Set as Desktop Wallpaper"
+msgid "Desktop"
+msgstr "Bàn làm việc"
+
+msgctxt "@action:inmenu Set as Lockscreen Wallpaper"
+msgid "Lockscreen"
+msgstr "Màn hình khoá"
+
+msgctxt "@action:inmenu Set as both lockscreen and Desktop Wallpaper"
+msgid "Both"
+msgstr "Cả hai"
+
+msgctxt "@info %1 is the dbus error message"
+msgid "An error occurred while attempting to set the Plasma wallpaper:<nl/>%1"
+msgstr "Đã xảy ra lỗi khi đặt hình nền Plasma:<nl/>%1"
+
+msgctxt "@info:tooltip"
+msgid "Set all times to 0 to disable automatic wallpaper changing. You can still change wallpapers manually with the <interface>Next Wallpaper Image</interface> menu item in the desktop context menu."
+msgstr "Đặt tất cả thời gian thành 0 để tắt việc tự động đổi hình nền. Bạn vẫn có thể tự đổi hình nền bằng mục <interface>Ảnh phông nền tiếp theo</interface> trong trình đơn ngữ cảnh của bàn làm việc."
+
+msgctxt "@item:inlistbox"
+msgid "Always use dark variant"
+msgstr "Luôn dùng biến thể tối"
+
+msgctxt "@item:inlistbox"
+msgid "Always use light variant"
+msgstr "Luôn dùng biến thể sáng"
+
+msgctxt "@item:inlistbox"
+msgid "Centered"
+msgstr "Ở giữa"
+
+msgctxt "@item:inlistbox"
+msgid "Scaled"
+msgstr "Co giãn"
+
+msgctxt "@item:inlistbox"
+msgid "Scaled and cropped"
+msgstr "Co giãn và cắt xén"
+
+msgctxt "@item:inlistbox"
+msgid "Scaled, keep proportions"
+msgstr "Co giãn, giữ tỉ lệ"
+
+msgctxt "@item:inlistbox part of a sentence: 'Switch dynamic wallpapers'"
+msgid "Based on the day-night cycle"
+msgstr "Dựa theo chu kì ngày đêm"
+
+msgctxt "@item:inlistbox part of a sentence: 'Switch dynamic wallpapers'"
+msgid "Based on whether the Plasma style is light or dark "
+msgstr "Dựa theo kiểu cách Plasma là sáng hay tối "
+
+msgctxt "@label:listbox"
+msgid "Positioning:"
+msgstr "Định vị:"
+
+msgctxt "@label:listbox part of a sentence: 'Switch dynamic wallpapers [based on]'"
+msgid "Switch dynamic wallpapers:"
+msgstr "Chuyển hình nền động:"
+
+msgctxt "@title:window"
+msgid "Directory with the wallpaper to show slides from"
+msgstr "Thư mục chứa hình nền để trình chiếu"
+
+msgctxt "@title:window"
+msgid "Open Image"
+msgstr "Mở ảnh"
+
+msgid "An error occurred while attempting to open kscreenlockerrc config file."
+msgstr "Đã xảy ra lỗi khi mở tệp cấu hình kscreenlockerrc."
+
+msgid "Images"
+msgstr "Ảnh"
+
+msgid "Invalid fill mode specified: %1"
+msgstr "Chế độ lấp đầy được chỉ định không hợp lệ: %1"
+
+msgid "Media Files"
+msgstr "Tệp phương tiện"
+
+msgid "Open Folder…"
+msgstr "Mở thư mục…"
+
+msgid "Specify the fill mode (e.g., stretch, preserveAspectCrop, etc.)"
+msgstr "Chỉ định chế độ lấp đầy (vd. stretch, preserveAspectCrop, v.v.)"

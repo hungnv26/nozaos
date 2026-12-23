@@ -1,0 +1,65 @@
+# kcmshell6: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "(c) 1999-2023, The KDE Developers"
+msgstr "(c) 1999-2023, Các nhà phát triển KDE"
+
+msgid "A tool to start single system settings modules"
+msgstr "Công cụ để khởi chạy riêng từng khối thiết lập hệ thống"
+
+msgid "Configuration module to open"
+msgstr "Khối cấu hình cần mở"
+
+msgid "Daniel Molkentin"
+msgstr "Daniel Molkentin"
+
+msgid "Frans Englich"
+msgstr "Frans Englich"
+
+msgid "Internal, for testing"
+msgstr "Nội bộ, để thử nghiệm"
+
+msgid "List all possible modules"
+msgstr "Liệt kê mọi khối có thể dùng"
+
+msgid "Maintainer"
+msgstr "Bảo trì viên"
+
+msgid "Matthias Elter"
+msgstr "Matthias Elter"
+
+msgid "Matthias Ettrich"
+msgstr "Matthias Ettrich"
+
+msgid "Matthias Hoelzer-Kluepfel"
+msgstr "Matthias Hoelzer-Kluepfel"
+
+msgid "No description available"
+msgstr "Không có mô tả"
+
+msgid "Show an indicator when settings have changed from their default value"
+msgstr "Hiện dấu chỉ khi thiết lập đã thay đổi so với giá trị mặc định"
+
+msgid "Space separated arguments for the module"
+msgstr "Các đối số cho khối, phân cách bằng dấu cách"
+
+msgid "The following modules are available:"
+msgstr "Có các khối sau:"
+
+msgid "Use a specific caption for the window"
+msgstr "Dùng một đầu đề cụ thể cho cửa sổ"
+
+msgid "Use a specific icon for the window"
+msgstr "Dùng một biểu tượng cụ thể cho cửa sổ"
+
+msgid "Waldo Bastian"
+msgstr "Waldo Bastian"

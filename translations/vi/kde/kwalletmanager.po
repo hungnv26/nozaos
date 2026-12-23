@@ -1,0 +1,63 @@
+# kwalletmanager: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button Copy the password to the clipboard"
+msgid "Co&py"
+msgstr "Chép"
+
+msgctxt "@info:credit"
+msgid "George Staikos"
+msgstr "George Staikos"
+
+msgctxt "@info:credit"
+msgid "Isaac Clerencia"
+msgstr "Isaac Clerencia"
+
+msgctxt "@info:credit"
+msgid "Michael Leupold"
+msgstr "Michael Leupold"
+
+msgctxt "@info:credit"
+msgid "Valentin Rusu"
+msgstr "Valentin Rusu"
+
+msgctxt "@info:status"
+msgid "An error occurred when connecting to the KWallet service:<nl/>%1"
+msgstr "Đã xảy ra lỗi khi kết nối với dịch vụ KWallet:<nl/>%1"
+
+msgctxt "@info:tooltip"
+msgid "Delete Entry"
+msgstr "Xoá mục"
+
+msgctxt "@option:check"
+msgid "&Show values"
+msgstr "Hiện giá trị"
+
+msgctxt "@title:window"
+msgid "New Wallet"
+msgstr "Ví mới"
+
+msgid "Former Maintainer, user interface refactoring"
+msgstr "Bảo trì viên trước đây, tái cấu trúc giao diện người dùng"
+
+msgid "Ignored, for compatibility"
+msgstr "Bị bỏ qua, để tương thích"
+
+msgid "Tar archive (*.tar)"
+msgstr "Kho lưu trữ tar (*.tar)"
+
+msgid "The wallet is currently closed."
+msgstr "Ví hiện đang đóng."
+
+msgctxt "the 'kdewallet' is currently open (e.g. %1 will be replaced with current wallet name)"
+msgid "The '%1' wallet is currently open."
+msgstr "Ví '%1' hiện đang mở."

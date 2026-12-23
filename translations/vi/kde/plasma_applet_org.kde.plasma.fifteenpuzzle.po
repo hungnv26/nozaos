@@ -1,0 +1,47 @@
+# plasma_applet_org.kde.plasma.fifteenpuzzle: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@action:button"
+msgid "Choose image…"
+msgstr "Chọn ảnh…"
+
+msgctxt "@info:status The number of moves made by the player so far"
+msgid "Moves: %1"
+msgstr "Số nước đi: %1"
+
+msgctxt "@item:inlistbox file type category for file picker"
+msgid "Image Files (*.png *.jpg *.jpeg *.bmp *.svg *.svgz)"
+msgstr "Tệp ảnh (*.png *.jpg *.jpeg *.bmp *.svg *.svgz)"
+
+msgctxt "@label:chooser opens background color picker"
+msgid "Color:"
+msgstr "Màu:"
+
+msgctxt "@label:chooser opens background image file picker"
+msgid "Image:"
+msgstr "Ảnh:"
+
+msgctxt "@label:chooser opens label color picker"
+msgid "Color:"
+msgstr "Màu:"
+
+msgctxt "@label:group radio button group"
+msgid "Background:"
+msgstr "Nền:"
+
+msgctxt "@option:check Hide tile labels"
+msgid "Hide on image backgrounds"
+msgstr "Ẩn trên nền ảnh"
+
+msgctxt "@title:group formdata label"
+msgid "Tile labels:"
+msgstr "Nhãn ô:"

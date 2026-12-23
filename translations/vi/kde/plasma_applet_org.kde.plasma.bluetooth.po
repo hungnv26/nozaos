@@ -1,0 +1,198 @@
+# plasma_applet_org.kde.plasma.bluetooth: text of this KDE program that KDE has not translated into vi.
+# KDE's own translation wins wherever it has one.
+# The list of texts is made by: tools/translations.py gaps
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 connected"
+msgstr "%1 đã kết nối"
+
+msgid "%1% Battery"
+msgstr "Pin %1%"
+
+msgctxt "@action:button"
+msgid "Pair Device…"
+msgstr "Ghép đôi thiết bị…"
+
+msgctxt "@action:button Forget a Bluetooth device"
+msgid "Forget"
+msgstr "Quên"
+
+msgctxt "@action:button opens hamburger menu"
+msgid "More actions"
+msgstr "Các hành động khác"
+
+msgctxt "@action:inmenu"
+msgid "Configure &Bluetooth…"
+msgstr "Cấu hình Bluetooth…"
+
+msgctxt "@item:inmenu"
+msgid "Show badge with number of connected devices"
+msgstr "Hiện huy hiệu với số thiết bị đã kết nối"
+
+msgctxt "@label %1 is human-readable adapter name, %2 is HCI"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@label %1 is the name of a Bluetooth device"
+msgid "Could not connect to device “%1”"
+msgstr "Không kết nối được với thiết bị “%1”"
+
+msgctxt "@option:check"
+msgid "Enable Bluetooth"
+msgstr "Bật Bluetooth"
+
+msgctxt "@title:column Available but not connected Bluetooth devices"
+msgid "Available"
+msgstr "Khả dụng"
+
+msgctxt "@title:column Blocked Bluetooth devices"
+msgid "Blocked"
+msgstr "Bị chặn"
+
+msgctxt "@title:column Connected Bluetooth devices"
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Adapter"
+msgstr "Bộ điều hợp"
+
+msgid "Address"
+msgstr "Địa chỉ"
+
+msgid "Audio"
+msgstr "Âm thanh"
+
+msgid "Audio device"
+msgstr "Thiết bị âm thanh"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Bluetooth is disabled"
+msgstr "Bluetooth đang tắt"
+
+msgid "Bluetooth is disabled; middle-click to enable"
+msgstr "Bluetooth đang tắt; bấm giữa để bật"
+
+msgid "Bluetooth is offline"
+msgstr "Bluetooth đang ngoại tuyến"
+
+msgid "Browse Files"
+msgstr "Duyệt tệp"
+
+msgid "Camera"
+msgstr "Máy ảnh"
+
+msgid "Connect"
+msgstr "Kết nối"
+
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+msgid "Connection failed"
+msgstr "Kết nối thất bại"
+
+msgid "Copy"
+msgstr "Chép"
+
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+msgid "Disconnecting"
+msgstr "Đang ngắt kết nối"
+
+msgid "Drawing tablet"
+msgstr "Bảng vẽ"
+
+msgid "Enable"
+msgstr "Bật"
+
+msgid "File transfer"
+msgstr "Truyền tệp"
+
+msgid "Headset"
+msgstr "Tai nghe"
+
+msgid "Input"
+msgstr "Thiết bị nhập"
+
+msgid "Joypad"
+msgstr "Tay cầm chơi game"
+
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+msgid "Middle-click to disable Bluetooth"
+msgstr "Bấm giữa để tắt Bluetooth"
+
+msgid "Mouse"
+msgstr "Chuột"
+
+msgid "Network"
+msgstr "Mạng"
+
+msgid "No"
+msgstr "Không"
+
+msgid "No Bluetooth adapters available"
+msgstr "Không có bộ điều hợp Bluetooth nào"
+
+msgid "No adapters available"
+msgstr "Không có bộ điều hợp nào"
+
+msgid "No connected devices"
+msgstr "Không có thiết bị nào đang kết nối"
+
+msgid "No devices paired"
+msgstr "Chưa ghép đôi thiết bị nào"
+
+msgctxt "Notification when the connection failed due to Failed"
+msgid "Connection to the device failed"
+msgstr "Kết nối với thiết bị thất bại"
+
+msgctxt "Notification when the connection failed due to Failed:HostIsDown"
+msgid "The device is unreachable"
+msgstr "Không liên lạc được với thiết bị"
+
+msgctxt "Notification when the connection failed due to NotReady"
+msgid "The device is not ready"
+msgstr "Thiết bị chưa sẵn sàng"
+
+msgctxt "Number of connected devices"
+msgid "%1 connected device"
+msgid_plural "%1 connected devices"
+msgstr[0] "%1 thiết bị đã kết nối"
+
+msgid "Other device"
+msgstr "Thiết bị khác"
+
+msgid "Paired"
+msgstr "Đã ghép đôi"
+
+msgid "Phone"
+msgstr "Điện thoại"
+
+msgid "Printer"
+msgstr "Máy in"
+
+msgid "Remote Name"
+msgstr "Tên từ xa"
+
+msgid "Send File"
+msgstr "Gửi tệp"
+
+msgid "Send file"
+msgstr "Gửi tệp"
+
+msgid "Trusted"
+msgstr "Tin cậy"
+
+msgid "Yes"
+msgstr "Có"
