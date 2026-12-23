@@ -135,6 +135,7 @@ Open a pull request to have the change built without publishing it.
 The installer on the ISO is Fedora's (Anaconda). The ISO builder makes it from Fedora's packages, not from the NozaOS image, so it is set up separately:
 
 - `disk_config/iso.toml` holds what the installer asks and what it does after copying the files: it points the new system at the signed image for updates, switches time sync on and has the PC's clock read as UTC.
+- `tools/write-usb.sh` writes the ISO to a USB stick from a Mac and checks the copy.
 - `installer/product/` is the installer's NozaOS look. `.github/scripts/add-installer-branding.sh` packs it and the logo into `images/product.img` on the ISO, which the installer lays over itself when it starts.
 
 ## Trying it

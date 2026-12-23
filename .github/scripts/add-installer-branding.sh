@@ -2,7 +2,7 @@
 # Puts the NozaOS look on an installer ISO: packs installer/product/ and the
 # NozaOS logo into images/product.img on the ISO. The installer (Anaconda)
 # lays that file over itself when it starts, which replaces Fedora's logo and
-# colours.
+# colours and the version number in its headings.
 #
 # Usage: add-installer-branding.sh <iso>     (the ISO is changed in place)
 #
@@ -23,6 +23,10 @@ mkdir -p "${WORK}/tree"
 cp -a "${REPO}/installer/product/." "${WORK}/tree/"
 cp "${REPO}/system_files/usr/share/nozaos/logos/nozaos-logo-dark.svg" \
     "${WORK}/tree/usr/share/anaconda/pixmaps/nozaos-logo.svg"
+# The version the installer shows in its headings; see the note in
+# installer/product/usr/lib/systemd/system/anaconda.service.d/.
+printf '[Main]\nProduct=NozaOS\nVersion=%s\n' "$(cat "${REPO}/build_files/version")" \
+    > "${WORK}/tree/usr/share/anaconda/nozaos.buildstamp"
 (cd "${WORK}/tree" && find . | LC_ALL=C sort | cpio --quiet -o -H newc -R 0:0 | gzip -9) > "${WORK}/product.img"
 echo "product.img: $(wc -c < "${WORK}/product.img") bytes, $(find "${WORK}/tree" -type f | wc -l) files"
 

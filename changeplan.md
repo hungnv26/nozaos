@@ -36,9 +36,9 @@ installed system says NozaOS and the installer still says Fedora.
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 1a | Replace the Fedora logo and blue side panel with the NozaOS logo and colours | **Built 2026-12-23, not yet seen.** `installer/product/` and `add-installer-branding.sh` add the NozaOS look to the ISO; tried on a copy of the ISO (boot records and self-check intact). Still to do: see it in the ISO workflow's screenshot, then on the X280 from a rewritten stick |
-| 1b | Heading reads "NOZAOS 45 INSTALLATION" | 45 is Fedora's number. Looked into 2026-12-23: the installer takes it from a file that the product.img route cannot replace, and the ISO builder needs the image's own number to stay 45. One more route is left to try (pointing the installer at a second version file); each try is a 32-minute ISO build |
-| 1c | Tidy the summary screen | Time zone defaults to New York; "Kickstart insufficient" is shown where it only means "no disk chosen yet". **Partly done 2026-12-23:** the language and keyboard questions are switched on in `iso.toml` (the X280 came out with no language at all), not yet seen in a build. The default time zone is still open |
+| 1a | Replace the Fedora logo and blue side panel with the NozaOS logo and colours | **Done 2026-12-23, seen in the ISO workflow's screenshot:** the NozaOS logo on a navy-to-blue panel. `installer/product/` and `add-installer-branding.sh` add it to the ISO. Still to do: see it on the X280 from a rewritten stick |
+| 1b | Heading reads "NOZAOS 45 INSTALLATION" | 45 is Fedora's number. Looked into 2026-12-23: the installer takes it from a file that the product.img route cannot replace, and the ISO builder needs the image's own number to stay 45. **Built 2026-12-23, not yet seen:** the installer is pointed at a second version file carrying the NozaOS version (0.1); the next ISO build's screenshot shows whether it took |
+| 1c | Tidy the summary screen | Time zone defaults to New York; "Kickstart insufficient" is shown where it only means "no disk chosen yet". **Partly done 2026-12-23:** the installer now asks for a language first (seen in the ISO workflow's screenshot); the X280 had come out with no language at all. The default time zone is still open |
 | 1g | Clock wrong after installing | **Found on the X280 and fixed 2026-12-23.** The installer left time sync off and read the hardware clock as local time, so the clock was 11 hours out. `iso.toml` now switches sync on and sets UTC; fixed by hand on the X280; two checks added. The installer fix is not yet seen in a build |
 | 1d | Check the stick's boot menu and volume name | Checked 2026-12-23: the boot menu already says "Install NozaOS 45". The volume is named `Container-Installer-x86_64`; the installer finds its files by that name in three places, so renaming is left until it matters |
 | 1e | Check the progress and finish screens for Fedora wording | Not looked at yet |
@@ -171,7 +171,7 @@ Nothing is built. The README and the website present it as planned.
 | --- | --- | --- |
 | 10a | Back up `cosign.key` | **For the user.** Without it, no update can be signed in a way installed systems accept |
 | 10b | Open pull request [hungnv26/nozaos#1](https://github.com/hungnv26/nozaos/pull/1) | Dependabot's update to the ISO builder action, open since 2026-12-22. Run the Installer ISO workflow on it before merging |
-| 10c | Keep the USB writing script | The one used on 2026-12-23 is in the ignored `output/` folder and names one stick. A general version belongs in `tools/` |
+| 10c | Keep the USB writing script | **Built 2026-12-23:** `tools/write-usb.sh` takes the ISO and the stick, writes only to external removable disks up to 256 GB, and asks for the disk's name to be typed. Its listing mode is tried (it does not offer the Mac's external SSD); the writing path gets its first use when the stick is next rewritten |
 | 10d | Remove the password-free administrator rule from the X280 when testing is over | Added 2026-12-23 at the user's choice so that changes can be copied over unattended. On the X280: `sudo rm /etc/sudoers.d/nozaos-test-pc` |
 
 ## Not planned
