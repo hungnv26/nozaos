@@ -40,6 +40,28 @@ def normalise_url(url):
     return url
 
 
+# The online services that Settings > AI offers by name, in the order shown,
+# so that nobody has to know or type an address. Any other service is still
+# reached by typing its address.
+SERVICES = (
+    {"name": "Claude", "url": "https://api.anthropic.com/v1"},
+    {"name": "OpenAI", "url": "https://api.openai.com/v1"},
+    {"name": "Gemini", "url": "https://generativelanguage.googleapis.com/v1beta/openai"},
+    {"name": "OpenRouter", "url": "https://openrouter.ai/api/v1"},
+)
+
+# What a service asks for when its models are listed, on top of the interface
+# they all share. Claude's address answers chat in the shared way, but lists
+# its models only for a request that names a version of its own interface, and
+# gives twenty of them at a time unless asked for more.
+LISTING = {
+    "api.anthropic.com": {
+        "path": "/models?limit=1000",
+        "headers": {"anthropic-version": "2026-10-21"},
+    },
+}
+
+
 class ThinkFilter:
     """Drops <think>...</think> spans, which some models put in their answer.
 
@@ -110,10 +132,11 @@ class Provider:
         self.timeout = timeout
 
     # -- plumbing ---------------------------------------------------------
-    def _request(self, path, body=None):
+    def _request(self, path, body=None, extra=None):
         if not self.url:
             raise ProviderError(self.problem or _("There is no address to connect to yet."))
         headers = {"Accept": "application/json", "User-Agent": "nozaos-ai"}
+        headers.update(extra or {})
         data = None
         if body is not None:
             data = json.dumps(body).encode("utf-8")
@@ -165,10 +188,15 @@ class Provider:
         except (OSError, http.client.HTTPException) as error:
             raise self._went_quiet(error) from error
 
+    def _models_request(self):
+        host = (urllib.parse.urlsplit(self.url).hostname or "").lower()
+        listing = LISTING.get(host, {})
+        return self._request(listing.get("path", "/models"), extra=listing.get("headers"))
+
     # -- what the rest of the core uses -----------------------------------
     def models(self):
         """Names of the models the service offers."""
-        with self._open(self._request("/models")) as response:
+        with self._open(self._models_request()) as response:
             try:
                 answer = json.loads(response.read().decode("utf-8", "replace"))
             except ValueError as error:

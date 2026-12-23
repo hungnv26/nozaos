@@ -49,6 +49,10 @@ class CoreFlow(support.CoreTestCase):
         settings = self.core.get_settings()
         self.assertEqual(settings["kind"], "off")
         self.assertFalse(settings["configured"])
+        # The services to choose from come with the settings, and are not saved with them.
+        self.assertEqual(settings["services"][0], {"name": "Claude", "url": "https://api.anthropic.com/v1"})
+        self.core.set_settings({"kind": "off"})
+        self.assertNotIn("services", config.load())
         self.assertEqual(self.core.ask("c1", "hello"), {"error": core_module.NOT_SET_UP})
         self.assertIn("error", self.core.explain_checkup("c1", "disk"))
         self.assertFalse(self.core.test()["ok"])

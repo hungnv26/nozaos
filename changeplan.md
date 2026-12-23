@@ -509,3 +509,17 @@ with 13d. 13e is the large one and waits for a Windows drive. 13f needs compiled
     and has not been found: keep the output of the next run that fails.
   - `AGENTS.md` does not name `build_files/keep-base-changes.sh` in "Where things are".
     That file is the owner's to change.
+- **2026-12-24:** the user tried Claude as the online service on the X280. Two things
+  came of it:
+  - **Claude's address refused to list its models** ("anthropic-version: header is
+    required"), so both "Find models" and "Test" failed there. The request for the list
+    now names a version for that address and asks for all models, not the first twenty.
+    Seen on the X280 with the user's saved key: sixteen models listed. A chat with Claude
+    was not tried (it costs the user money): the user's own "Test" is the first one.
+  - **Settings > AI asked for an address where people expect only a key.** The online
+    service is now picked from a list (Claude, OpenAI, Gemini, OpenRouter, Another
+    service) that fills the address in; the address box shows only for "Another service".
+    Seen on the X280 in Vietnamese: Claude chosen from the saved address, and "Another
+    service" showing an empty address box. OpenAI's and Gemini's addresses were only
+    checked to answer as those services do without a key; OpenRouter's lists its models.
+    Not seen: picking a service with a mouse, and the list in the new Settings app.

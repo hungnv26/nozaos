@@ -110,6 +110,54 @@ class ModelsTest(ProviderTestCase):
         self.assertEqual(short.models(), ["other", "stand-in"])
 
 
+class ClaudeAddressTest(unittest.TestCase):
+    """Claude's address refuses to list its models unless a version is named."""
+
+    def test_the_list_of_models_names_a_version_and_asks_for_all_of_them(self):
+        claude = provider.Provider("https://api.anthropic.com/v1", "claude-opus-5-6", key="a-key")
+        request = claude._models_request()
+        self.assertEqual(request.full_url, "https://api.anthropic.com/v1/models?limit=1000")
+        self.assertEqual(request.get_header("Anthropic-version"), "2026-10-21")
+        self.assertEqual(request.get_header("Authorization"), "Bearer a-key")
+
+    def test_the_address_is_recognised_however_it_is_typed(self):
+        for address in ("https://API.Anthropic.com", "https://api.anthropic.com/v1/"):
+            with self.subTest(address=address):
+                request = provider.Provider(address, "claude-opus-5-6")._models_request()
+                self.assertEqual(request.get_header("Anthropic-version"), "2026-10-21")
+
+    def test_chat_goes_the_way_it_does_everywhere(self):
+        claude = provider.Provider("https://api.anthropic.com/v1", "claude-opus-5-6", key="a-key")
+        request = claude._request("/chat/completions", {"model": "claude-opus-5-6"})
+        self.assertEqual(request.full_url, "https://api.anthropic.com/v1/chat/completions")
+        self.assertIsNone(request.get_header("Anthropic-version"))
+
+    def test_other_services_are_asked_as_before(self):
+        for address in ("https://api.openai.com/v1", "http://192.168.1.20:11434", "https://anthropic.com.example.org/v1"):
+            with self.subTest(address=address):
+                request = provider.Provider(address, "a-model")._models_request()
+                self.assertTrue(request.full_url.endswith("/v1/models"))
+                self.assertIsNone(request.get_header("Anthropic-version"))
+
+
+class ServicesTest(unittest.TestCase):
+    """The services that Settings > AI offers by name."""
+
+    def test_each_has_a_name_and_an_address_that_is_kept_as_written(self):
+        names = [service["name"] for service in provider.SERVICES]
+        self.assertEqual(names, ["Claude", "OpenAI", "Gemini", "OpenRouter"])
+        for service in provider.SERVICES:
+            with self.subTest(service=service["name"]):
+                self.assertEqual(sorted(service), ["name", "url"])
+                self.assertTrue(service["url"].startswith("https://"))
+                self.assertEqual(provider.normalise_url(service["url"]), service["url"])
+
+    def test_claude_is_the_address_whose_list_of_models_is_asked_for_differently(self):
+        claude = provider.SERVICES[0]["url"]
+        request = provider.Provider(claude, "a-model")._models_request()
+        self.assertEqual(request.get_header("Anthropic-version"), "2026-10-21")
+
+
 class ChatTest(ProviderTestCase):
     def test_a_streamed_answer_arrives_in_pieces(self):
         pieces = []

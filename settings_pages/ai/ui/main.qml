@@ -36,6 +36,10 @@ KCM.SimpleKCM {
         })
     // The choice on screen, which may not be saved yet: "off", "online", "network".
     property string kind: "off"
+    // The online services offered by name, as the AI service lists them:
+    // [{name, url}]. Empty with a service from before the list, and then
+    // the address is typed as it always was.
+    property list<var> services: []
     // What the page is waiting for: "", "save", "test", "models", "key".
     property string busy: ""
     // The outcome of the last button pressed, shown under the buttons.
@@ -102,6 +106,7 @@ KCM.SimpleKCM {
     function load() {
         call("GetSettings", [], settings => {
             page.saved = settings;
+            page.services = settings.services ?? [];
             page.show();
             page.service = "yes";
             page.loadActivity();
@@ -142,9 +147,11 @@ KCM.SimpleKCM {
         kind = saved.kind;
         showKind();
         if (kind !== "off") {
-            fields.address = saved.url;
+            fields.setAddress(saved.url);
             fields.setModel(saved.model);
         }
+        if (kind !== "online")
+            onlineFields.setAddress("");
         onlineFields.key = "";
         networkFields.key = "";
         showSwitches();
@@ -450,7 +457,7 @@ KCM.SimpleKCM {
                 Layout.leftMargin: offChoice.indicator.width + offChoice.spacing
                 wrapMode: Text.WordWrap
                 opacity: 0.8
-                text: i18n("A service on the internet that you have an account with. It gives you an address, a key and the names of its models.")
+                text: page.services.length > 0 ? i18n("A service on the internet that you have an account with. Choose it from the list and fill in the key it gave you.") : i18n("A service on the internet that you have an account with. It gives you an address, a key and the names of its models.")
             }
 
             ServiceFields {
@@ -458,6 +465,7 @@ KCM.SimpleKCM {
                 Layout.leftMargin: offChoice.indicator.width + offChoice.spacing
                 visible: page.kind === "online"
                 addressPlaceholder: "https://…/v1"
+                services: page.services
             }
 
             QQC2.RadioButton {
@@ -746,7 +754,11 @@ KCM.SimpleKCM {
         property string addressPlaceholder
         // Another computer on the network seldom wants a key.
         property bool keyOptional: false
-        property alias address: addressField.text
+        // The services to choose from by name. With none, only the address.
+        property list<var> services: []
+        // Whether the address is typed: no list, or its last entry chosen.
+        readonly property bool typedAddress: services.length === 0 || serviceBox.currentIndex >= services.length
+        readonly property alias address: addressField.text
         // Only what is typed now. The saved key never comes back from the service.
         property alias key: keyField.text
         readonly property alias modelName: modelBox.editText
@@ -766,6 +778,35 @@ KCM.SimpleKCM {
             modelBox.editText = name;
         }
 
+        // Shows an address, and in the list the service it belongs to. With
+        // no address yet, the first service of the list is chosen.
+        function setAddress(url) {
+            addressField.text = url;
+            if (services.length === 0)
+                return;
+            const tidy = text => text.trim().toLowerCase().replace(/\/+$/, "");
+            let at = Array.from(services).findIndex(service => tidy(service.url) === tidy(url));
+            if (at < 0 && tidy(url) === "") {
+                at = 0;
+                addressField.text = services[0].url;
+            }
+            serviceBox.currentIndex = at < 0 ? services.length : at;
+        }
+
+        // What happens when a service is picked from the list.
+        function pick(index) {
+            const before = addressField.text;
+            addressField.text = index < services.length ? services[index].url : "";
+            if (addressField.text === before)
+                return;
+            // The other service's models are not this one's.
+            modelBox.model = [];
+            modelBox.editText = "";
+            page.note = "";
+            if (index >= services.length)
+                addressField.forceActiveFocus();
+        }
+
         // Fills the list, keeping the name that is in the field, and opens
         // it so that the names can be seen and one picked.
         function setModels(names) {
@@ -783,6 +824,22 @@ KCM.SimpleKCM {
         rowSpacing: Kirigami.Units.smallSpacing
 
         QQC2.Label {
+            visible: fields.services.length > 0
+            text: i18n("Service:")
+        }
+
+        QQC2.ComboBox {
+            id: serviceBox
+            Layout.fillWidth: true
+            Layout.columnSpan: 2
+            visible: fields.services.length > 0
+            model: Array.from(fields.services).map(service => service.name).concat([i18n("Another service")])
+            Accessible.name: i18n("Service")
+            onActivated: index => fields.pick(index)
+        }
+
+        QQC2.Label {
+            visible: fields.typedAddress
             text: i18n("Address:")
         }
 
@@ -790,6 +847,7 @@ KCM.SimpleKCM {
             id: addressField
             Layout.fillWidth: true
             Layout.columnSpan: 2
+            visible: fields.typedAddress
             placeholderText: fields.addressPlaceholder
             inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
             Accessible.name: i18n("Address")

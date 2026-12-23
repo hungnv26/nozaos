@@ -18,7 +18,7 @@ that string. This keeps the interface the same for QML, Python and the shell.
 
 | Method | Takes | Returns |
 | --- | --- | --- |
-| `GetSettings()` | | `{"kind", "url", "model", "share_checkups", "allow_actions", "keep_notes", "has_key", "configured"}` |
+| `GetSettings()` | | `{"kind", "url", "model", "share_checkups", "allow_actions", "keep_notes", "has_key", "configured", "services"}` |
 | `SetSettings(json)` | any of `kind`, `url`, `model`, `share_checkups`, `allow_actions`, `keep_notes` | `{"ok", "message", "settings": {…as GetSettings}}` |
 | `SetKey(key)` | the API key; empty removes it | `{"ok", "message"}` |
 | `Test()` | | `{"ok", "message"}` |
@@ -30,6 +30,11 @@ network). `url` is the address of an OpenAI-compatible service; `192.168.1.20:11
 accepted and read as `http://192.168.1.20:11434/v1`. `configured` is true when kind is not
 off and both address and model are set. The key is kept in KDE Wallet, never in a file,
 and is never returned: `has_key` only says whether there is one.
+`services` is not a setting: it lists the online services the Settings page offers by name,
+as `[{"name", "url"}]` (Claude, OpenAI, Gemini, OpenRouter), so that nobody has to type an
+address. Choosing one puts its `url` into `SetSettings`; any other service is still an address
+typed by hand. Claude's address lists its models only for a request that names a version of its
+own interface, which `Models()` and `Test()` add for that address.
 
 `message` is always a sentence that can be shown to the user as it is. Every call answers
 within about 20 seconds, because D-Bus callers give up after 25; a `Test` that is still

@@ -13,7 +13,7 @@ from . import assistant, checkups, config, keys, notes
 from .broker import Broker
 from .history import History
 from .i18n import _, ngettext
-from .provider import Provider, ProviderError
+from .provider import SERVICES, Provider, ProviderError
 
 NOT_SET_UP = _("The assistant is not set up yet. Open Settings > AI and choose where its answers come from.")
 # D-Bus callers give up after 25 seconds, so slow calls answer before that.
@@ -60,6 +60,8 @@ class Core:
         settings = config.load()
         settings["has_key"] = keys.has_key()
         settings["configured"] = config.configured(settings)
+        # Not a setting: the services the Settings page offers by name.
+        settings["services"] = [dict(service) for service in SERVICES]
         return settings
 
     def set_settings(self, changes):

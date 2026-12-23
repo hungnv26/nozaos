@@ -155,6 +155,10 @@ msgid "An online service"
 msgstr "Một dịch vụ trực tuyến"
 
 #. settings_pages/ai/ui/main.qml
+msgid "A service on the internet that you have an account with. Choose it from the list and fill in the key it gave you."
+msgstr "Một dịch vụ trên internet mà bạn có tài khoản. Hãy chọn dịch vụ đó trong danh sách và điền khoá mà dịch vụ đã cấp cho bạn."
+
+#. settings_pages/ai/ui/main.qml
 msgid "A service on the internet that you have an account with. It gives you an address, a key and the names of its models."
 msgstr "Một dịch vụ trên internet mà bạn có tài khoản. Dịch vụ đó cho bạn một địa chỉ, một khoá và tên các mô hình của nó."
 
@@ -245,6 +249,18 @@ msgstr "Hoàn tác thay đổi gần nhất"
 #. settings_pages/ai/ui/main.qml
 msgid "Nothing yet. What the assistant does on this PC, and what it was not allowed to do, is listed here."
 msgstr "Chưa có gì. Những việc trợ lý làm trên máy tính này, và những việc nó không được phép làm, sẽ được liệt kê ở đây."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Service:"
+msgstr "Dịch vụ:"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Another service"
+msgstr "Dịch vụ khác"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Service"
+msgstr "Dịch vụ"
 
 #. settings_pages/ai/ui/main.qml
 msgid "Address:"
