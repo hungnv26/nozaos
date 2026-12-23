@@ -23,7 +23,7 @@ PACKAGES=(
     # Office files, so that such files keep their layout. (Arial, Times New
     # Roman and Courier New are covered by Liberation, which the base has.)
     google-carlito-fonts
-    google-caladea-fonts
+    google-crosextra-caladea-fonts
 )
 
 dnf5 install -y "${PACKAGES[@]}"
