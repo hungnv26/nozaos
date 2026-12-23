@@ -1,3 +1,7 @@
+# The disk of the virtual machine that the boot test starts. The image, the
+# three apps NozaOS installs on first start and Wine's first-run folder need
+# more than 19 GiB together: on 2026-12-23 a 20 GiB disk ran full and Wine
+# failed for lack of space.
 [[customizations.filesystem]]
 mountpoint = "/"
-minsize = "20 GiB"
+minsize = "32 GiB"

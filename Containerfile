@@ -1,3 +1,10 @@
+# NozaOS is built twice from this file. The standard image starts from
+# kinoite-main; the one for PCs with an Nvidia graphics card starts from
+# kinoite-nvidia, the same system with Nvidia's driver built in (a system
+# whose files are a read-only image cannot have a driver added afterwards).
+# The build workflow passes the second one in; see .github/workflows/build.yml.
+ARG BASE_IMAGE=ghcr.io/ublue-os/kinoite-main
+
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
 COPY build_files /
@@ -22,7 +29,10 @@ RUN --mount=type=cache,dst=/var/cache \
 # Base image: Universal Blue Kinoite (Fedora Atomic with KDE Plasma).
 # The tag is the Fedora release. Move to the next release on purpose, after
 # testing, by changing the number here and in the "pages" stage above.
-FROM ghcr.io/ublue-os/kinoite-main:45
+FROM ${BASE_IMAGE}:45
+# Repeated so that build.sh can read it: it is how the script knows which of
+# the two versions it is building.
+ARG BASE_IMAGE
 
 ### MODIFICATIONS
 ## All changes to the image happen in build_files/build.sh.

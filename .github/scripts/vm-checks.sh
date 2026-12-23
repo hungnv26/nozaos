@@ -347,6 +347,18 @@ assistant_on_taskbar() {
 assistant_loads_cleanly() {
     ! journalctl --user -b --no-pager | grep -E 'org\.nozaos\.assistant.*(Error|is not a type|Cannot assign|ReferenceError|TypeError)'
 }
+# Ollama runs models on the PC itself (change plan 8i). It ships switched
+# off: nothing starts it until the user asks for a local model.
+ollama_installed_and_off() {
+    command -v ollama > /dev/null || { echo "ollama is not installed"; return 1; }
+    [[ "$(systemctl is-enabled ollama.service 2>&1)" == disabled ]] || { systemctl is-enabled ollama.service; return 1; }
+    if pgrep -x ollama > /dev/null; then
+        echo "ollama is running"
+        return 1
+    fi
+}
+check "Ollama is installed and switched off" ollama_installed_and_off
+check "The system knows which version it is, standard or Nvidia" grep -q -x -E 'standard|nvidia' /usr/share/nozaos/variant
 check "The AI service answers on first use" ai_service_answers
 check "The five PC check-ups give findings with no model" ai_checkups_run
 check "The assistant finds its four skills" ai_skills

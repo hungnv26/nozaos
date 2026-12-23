@@ -2,13 +2,13 @@
 
 **The AI-native Linux for people coming from Windows.**
 
-NozaOS is a desktop Linux distribution with an AI assistant designed into the system. The assistant checks what is wrong with the PC, changes settings, opens apps and finds files when asked, and asks before it changes anything. The desktop feels familiar to people coming from Windows: the same kind of taskbar, start menu, settings layout and keyboard shortcuts, with a compatibility layer for Windows apps and games. The assistant is in development; the desktop is ready to try.
+NozaOS is a desktop Linux distribution with an AI assistant designed into the system. The assistant checks what is wrong with the PC, changes settings, opens apps and finds files when asked, and asks before it changes anything. The desktop feels familiar to people coming from Windows: the same kind of taskbar, start menu, settings layout and keyboard shortcuts, with a compatibility layer for Windows apps and games. A first version of the assistant is in the image, switched off until you choose where its answers come from.
 
 It is an image-based system built on [Fedora Kinoite](https://fedoraproject.org/atomic-desktops/kinoite/) (KDE Plasma) through [Universal Blue](https://universal-blue.org/). The whole OS is defined in this repo, built by GitHub Actions, and delivered as a container image that installed machines update from.
 
 ## Status
 
-Early, but installable. The image has NozaOS branding, light and dark themes, its own window frames, icon set and start menu, a Settings app grouped the way Windows users expect, and Wine for running Windows programs. Still to come: final wallpapers, a Settings app of its own, and testing on a range of real PCs. The AI assistant is in development and is not in the image yet.
+Early, but installable. The image has NozaOS branding, light and dark themes, its own window frames, icon set and start menu, a Settings app grouped the way Windows users expect, and Wine for running Windows programs. Still to come: final wallpapers, a Settings app of its own, and testing on a range of real PCs. The AI assistant's first stage is in the image: it needs an AI service you choose, online or on another computer on your network, because no model runs on the PC itself yet.
 
 ## Direction: an AI agent built into Linux
 

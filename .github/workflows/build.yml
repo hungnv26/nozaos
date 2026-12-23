@@ -22,8 +22,20 @@ concurrency:
 
 jobs:
   build_push:
-    name: Build and push image
+    name: Build and push image (${{ matrix.title }})
     runs-on: ubuntu-26.04
+    # Two versions of NozaOS, published under one name with different tags:
+    # "latest" for most PCs, and "nvidia" with Nvidia's driver built in.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: latest
+            title: standard
+            base: ghcr.io/ublue-os/kinoite-main
+          - tag: nvidia
+            title: for Nvidia graphics cards
+            base: ghcr.io/ublue-os/kinoite-nvidia
 
     permissions:
       contents: read
@@ -55,8 +67,10 @@ jobs:
 
       - name: Default Tag
         id: gen-default-tag
+        env:
+          VERSION_TAG: ${{ matrix.tag }}
         run: |
-          DEFAULT_TAG=$(just generate-default-tag)
+          DEFAULT_TAG=$(just generate-default-tag "${VERSION_TAG}")
 
           echo "DEFAULT_TAG=${DEFAULT_TAG}" >> $GITHUB_ENV
 
@@ -69,6 +83,8 @@ jobs:
       # This actually builds the container image
       - name: Build Image
         id: build-image
+        env:
+          BASE_IMAGE: ${{ matrix.base }}
         run: |
           just build \
             ${IMAGE_NAME} \

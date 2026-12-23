@@ -24,9 +24,17 @@ PACKAGES=(
     # Roman and Courier New are covered by Liberation, which the base has.)
     google-carlito-fonts
     google-crosextra-caladea-fonts
+    # Runs AI models on the PC itself, for NozaOS Assistant (change plan 8i).
+    # Brings ollama-vulkan with it, which can use a graphics card. It is
+    # switched off below and holds no model until the user asks for one.
+    ollama
 )
 
 dnf5 install -y "${PACKAGES[@]}"
+
+# Installed, not running: a model server that nobody asked for would only
+# cost memory.
+systemctl disable ollama.service
 
 ### System files
 # Everything under system_files/ in the git repo is copied to / as is.
@@ -105,6 +113,39 @@ rm /tmp/policy.json
 # The logo is added to the hicolor icon theme by system_files/, so its cache
 # has to be rebuilt for toolkits that rely on it.
 gtk-update-icon-cache -f /usr/share/icons/hicolor
+
+### Nvidia graphics cards
+# Only in the version built on kinoite-nvidia, which has Nvidia's driver (the
+# Containerfile says which base image this build started from).
+# /usr/share/nozaos/variant says which version an installed system is.
+mkdir -p /usr/share/nozaos
+if [[ "${BASE_IMAGE:-}" == *nvidia* ]]; then
+    echo nvidia > /usr/share/nozaos/variant
+    KERNEL_VERSION="$(rpm -q --queryformat='%{VERSION}-%{RELEASE}.%{ARCH}' kernel-core)"
+    # Without the driver this version would be the standard one under
+    # another name, so stop the build here if it is missing.
+    modinfo -k "${KERNEL_VERSION}" nvidia > /dev/null
+    # Printed into the build log, for whoever needs to know what the base
+    # image brought: the driver, its kernel settings and its signing key.
+    rpm -qa > /tmp/packages.txt
+    grep -i nvidia /tmp/packages.txt | sort || true
+    ls -la /usr/lib/bootc/kargs.d/ /etc/pki/akmods/certs/ 2> /dev/null || true
+    cat /usr/lib/bootc/kargs.d/*.toml 2> /dev/null || true
+    # Fedora's free driver for Nvidia cards (nouveau) must stay out of the way
+    # of Nvidia's own. These kernel settings are applied when NozaOS is
+    # installed and on every update. Skipped if the base image has them.
+    if ! grep -q -s nouveau /usr/lib/bootc/kargs.d/*.toml; then
+        mkdir -p /usr/lib/bootc/kargs.d
+        cat > /usr/lib/bootc/kargs.d/10-nozaos-nvidia.toml << 'KARGS'
+# Keep the free Nvidia driver (nouveau) from loading, so that Nvidia's own
+# driver, which this version of NozaOS has built in, gets the card.
+kargs = ["rd.driver.blacklist=nouveau", "modprobe.blacklist=nouveau", "nvidia-drm.modeset=1"]
+match-architectures = ["x86_64"]
+KARGS
+    fi
+else
+    echo standard > /usr/share/nozaos/variant
+fi
 
 ### Boot splash
 # The boot splash starts from the initramfs, which the base image ships
