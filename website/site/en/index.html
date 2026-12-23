@@ -56,6 +56,7 @@
     <nav aria-label="Sections">
       <a href="#why">Why NozaOS</a>
       <a href="#ai">AI</a>
+      <a href="#vietnamese">Vietnamese</a>
       <a href="#status">Status</a>
       <a href="#look">Look</a>
       <a href="#try">Try it</a>
@@ -224,6 +225,45 @@
       <p class="note">Coming later: voice, help with what is on your screen, and a model that runs on the PC itself.</p>
     </section>
 
+    <section class="block wrap" id="vietnamese">
+      <p class="eyebrow">Vietnamese</p>
+      <h2>NozaOS speaks Vietnamese.</h2>
+      <p class="intro">Choose Tiếng Việt when you install, or switch one account later in Settings. The desktop, NozaOS's own apps and the assistant then work in Vietnamese, and Telex typing is switched on for you.</p>
+
+      <div class="duo">
+        <figure>
+          <img src="/img/laptop-assistant-vi.webp" width="620" height="800" loading="lazy" decoding="async"
+               alt="The NozaOS Assistant panel in Vietnamese: a slow-PC check-up reporting that memory and the processor are fine, followed by the assistant's explanation in Vietnamese, with the five PC check-up buttons and a box to type a question below.">
+        </figure>
+        <div class="points">
+          <div>
+            <h3>The desktop in Vietnamese</h3>
+            <p>The start menu, taskbar, Settings, Files, This PC and the app names are translated, with the words Vietnamese Windows users already know: Cài đặt, Thùng rác, Máy tính này.</p>
+          </div>
+          <div>
+            <h3>Telex typing, already set up</h3>
+            <p>An account in Vietnamese gets Telex typing from its first sign-in: type <code>tieengs Vieetj</code> and get &ldquo;tiếng Việt&rdquo;. Ctrl+Space switches between Vietnamese and plain typing.</p>
+          </div>
+          <div>
+            <h3>An assistant that answers in Vietnamese</h3>
+            <p>The check-ups, what they find and the questions before a change are in Vietnamese, and the assistant answers in Vietnamese too. How good its answers are depends on the AI model you choose.</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="wide">
+        <a href="/img/laptop-start-vi.webp">
+        <img src="/img/laptop-start-vi.webp" loading="lazy" decoding="async"
+             srcset="/img/laptop-start-vi-1100.webp 1100w, /img/laptop-start-vi.webp 1564w"
+             sizes="(max-width: 1200px) 100vw, 1160px" width="1564" height="880"
+             alt="The NozaOS desktop in Vietnamese: the start menu open with its search box, pinned apps such as Tệp, Cài đặt, Cửa hàng and Trình quản lý tác vụ, a list of recent files, and desktop icons named Thùng rác, Máy tính này and Mẹo dùng NozaOS.">
+        </a>
+        <figcaption><strong>The start menu in Vietnamese.</strong> The search box, the pinned apps and the desktop icons carry their Vietnamese names.</figcaption>
+      </figure>
+
+      <p class="note">Still in English: the names of some Settings pages. The installer has not been checked in Vietnamese yet. The ISO for most PCs on this page was built before the Vietnamese interface, so a PC installed from it gets Vietnamese with its first update; the Nvidia ISO already includes it.</p>
+    </section>
+
     <section class="block wrap" id="status">
       <p class="eyebrow">Status</p>
       <h2>Where it stands today.</h2>
@@ -243,6 +283,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The Store, with apps from Flathub</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Signed images, checked on every update</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The NozaOS Assistant: chat from the taskbar, five PC check-ups, and actions that ask first</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Vietnamese: the desktop, the assistant and Telex typing</span></li>
           </ul>
         </div>
 
@@ -344,7 +385,7 @@
 
       <div class="ways">
         <div class="card">
-          <span class="tag">Preview installer</span>
+          <span class="tag">For most PCs</span>
           <h3>Install from an ISO</h3>
           <p>Download the installer, write it to a USB stick of 16 GB or more, and start a 64-bit Intel or AMD PC from it. The install guide walks through each step.</p>
           <div class="get">
@@ -353,6 +394,16 @@
           </div>
           <p class="file">nozaos-x86_64.iso · 8.5 GB · built 23 December 2026</p>
           <p class="file">SHA-256 checksum: <code class="sum">c0f99532d9082d259ae082b80761f8e4713cd9641e698476e4a2bf10d27839fe</code></p>
+        </div>
+        <div class="card">
+          <span class="tag">For Nvidia graphics cards</span>
+          <h3>ISO with Nvidia's driver</h3>
+          <p>The same NozaOS with Nvidia's driver built in, for a PC with an Nvidia graphics card. Write it to a USB stick and install it the same way. Not tested yet: it has not been installed on a real Nvidia PC, and it does not pass the automated install test, which runs on a machine with no Nvidia card.</p>
+          <div class="get">
+            <a class="btn btn-primary" href="/download/2026-12-23/nozaos-nvidia-x86_64.iso" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Download the Nvidia ISO</a>
+          </div>
+          <p class="file">nozaos-nvidia-x86_64.iso · 9.4 GB · built 23 December 2026</p>
+          <p class="file">SHA-256 checksum: <code class="sum">200a61f88d745c18a213c3f9bad7f4bfa8a4f534138b9a648485ef086008f1c1</code></p>
         </div>
       </div>
     </section>

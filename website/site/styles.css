@@ -82,7 +82,7 @@ p { margin: 0; text-wrap: pretty; }
 }
 .brand { display: inline-flex; align-items: center; justify-self: start; }
 .brand img { height: 30px; width: auto; }
-.bar nav { display: flex; gap: 4px; }
+.bar nav { display: flex; gap: 4px; white-space: nowrap; }
 .bar nav a {
   padding: 8px 14px; border-radius: 10px;
   color: var(--text); text-decoration: none; font-size: .95rem; font-weight: 500;
@@ -232,7 +232,7 @@ section.block { padding: 112px 0 0; }
 .note { margin-top: 28px; font-size: .95rem; color: var(--muted); max-width: 70ch; }
 
 /* Try */
-.ways { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 640px; }
+.ways { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .ways .card h3 { margin-top: 0; }
 .tag {
   display: inline-block; margin-bottom: 14px; padding: 4px 10px; border-radius: 999px;
@@ -275,9 +275,11 @@ footer { margin-top: 72px; padding: 32px 0 56px; border-top: 1px solid var(--lin
 .legal { margin-top: 22px; max-width: 86ch; }
 
 /* ---------- Smaller screens ---------- */
-@media (max-width: 860px) {
+@media (max-width: 1040px) {
   .bar { grid-template-columns: 1fr auto; }
   .bar nav { display: none; }
+}
+@media (max-width: 860px) {
   .features, .status, .pair, .ways, .trio { grid-template-columns: minmax(0, 1fr); }
   .duo { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .duo figure { max-width: 460px; }
