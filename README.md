@@ -23,7 +23,7 @@ None of this is in the image yet. Which models to use, how they are packaged in 
 | Path | Purpose |
 |---|---|
 | `Containerfile` | Picks the base image (`kinoite-main`, pinned to a Fedora release), compiles the Settings pages and runs the build script |
-| `settings_pages/` | The pages NozaOS adds to the Settings app: **NozaOS Update** (version in use, check for updates, restart to finish, go back to the previous version) and **Windows apps** (whether Wine and Bottles are in place, run an installer, default apps). Each page is a QML file plus a few lines of C++ that register it; the only compiled code in the repo |
+| `settings_pages/` | The pages NozaOS adds to the Settings app: **NozaOS Update** (version in use, check for updates, restart to finish, go back to the previous version), **Windows apps** (whether Wine and Bottles are in place, run an installer, default apps), **Accounts** (who is signed in, with the way to KDE's pages for users, the sign-in screen and locking) and **Gaming** (Steam, controllers). Each page is a QML file plus a few lines of C++ that register it; the only compiled code in the repo |
 | `build_files/build.sh` | Every change made to the base image: files, identity, packages |
 | `build_files/branding.sh` | Rewrites `os-release` so that the system presents itself as NozaOS |
 | `build_files/version` | The NozaOS version people see ("NozaOS 0.1"). Raised by hand; `CHANGELOG.md` says what each version holds |

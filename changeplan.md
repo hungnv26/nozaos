@@ -18,7 +18,7 @@ Rules that apply to every item:
 | 2 | Real PCs | Started 2026-12-23: the USB stick boots a Lenovo X280 and reaches the installer. Nothing else checked yet |
 | 3 | Look | Wallpaper is a placeholder; some KDE names still show; one colour decision open |
 | 4 | Files and Task Manager | Only two defaults are set. The layouts in the mockups are not built |
-| 5 | Settings | Groups are renamed and reordered; Update and Windows apps pages added 2026-12-23. Accounts and Gaming groups are missing and the app is still KDE's |
+| 5 | Settings | Groups are renamed and reordered; all four missing groups (Accounts, Gaming, Windows apps, Update) added 2026-12-23. The app itself is still KDE's (5d) |
 | 6 | Keyboard shortcuts | Only Ctrl+Shift+Esc is set by NozaOS and tested |
 | 7 | Windows apps and ecosystem | Wine, Bottles, LibreOffice and Thunderbird are in, with a Games entry. Microsoft 365, an app test list and a real installer run are not |
 | 8 | Built-in AI | **Paused by the user on 2026-12-23.** Not started; the user will change this section first and say when to run it |
@@ -104,7 +104,7 @@ Wi-Fi, sound or sleep.
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 5a | Missing groups | The mockup's sidebar also has Accounts, Gaming, Windows apps and Update. None is shipped as a NozaOS group yet. Checked 2026-12-23: KDE's Settings only lists pages that are compiled plug-ins, and each plug-in names its own group, so new groups and pages need compiled code. **Partly done 2026-12-23:** the image build now has a compile stage (`settings_pages/`), and the Update and Windows apps groups are in, seen on the X280. Still missing: Accounts (KDE's Users page sits under System and cannot be moved without more code) and Gaming (waits for 7b) |
+| 5a | Missing groups | The mockup's sidebar also has Accounts, Gaming, Windows apps and Update. None is shipped as a NozaOS group yet. Checked 2026-12-23: KDE's Settings only lists pages that are compiled plug-ins, and each plug-in names its own group, so new groups and pages need compiled code. **Done 2026-12-23, seen on the X280:** the image build has a compile stage (`settings_pages/`) and all four groups are in. Accounts shows who is signed in and leads to KDE's pages for users, the sign-in screen, locking and online accounts, which stay listed in their old groups as well. Gaming leads to Steam and the controller page |
 | 5b | Update page | **Done 2026-12-23, seen on the X280:** "NozaOS Update" shows the version in use and the one waiting, with Restart now, Check for updates and Go back. Open: the buttons have not been pressed yet (2d covers a real update and going back); KDE's own "Software Update" page is still listed under System |
 | 5c | Windows apps page | **Done 2026-12-23, seen on the X280:** says whether Wine and Bottles are in place, opens Bottles, runs a chosen .exe or .msi, leads to Default apps, and says plainly that not everything runs. Open: the buttons have not been pressed yet |
 | 5d | A Settings app of NozaOS's own | **Large.** A new program that shows KDE's settings pages inside the mockup's layout (sidebar plus cards). It is compiled code, so the build needs a compile step it does not have today |

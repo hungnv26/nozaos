@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Description": "Games, the games store, and controllers",
+        "Icon": "applications-games",
+        "Name": "Gaming"
+    },
+    "X-KDE-Keywords": "games,gaming,steam,proton,controller,gamepad,joystick",
+    "X-KDE-System-Settings-Parent-Category": "nozaos-gaming",
+    "X-KDE-Weight": 10
+}

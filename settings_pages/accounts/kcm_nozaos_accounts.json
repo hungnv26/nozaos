@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Description": "Your account, how you sign in, and the other people who use this PC",
+        "Icon": "preferences-desktop-user",
+        "Name": "Accounts"
+    },
+    "X-KDE-Keywords": "account,accounts,user,users,password,sign in,login,lock,picture,avatar,other people",
+    "X-KDE-System-Settings-Parent-Category": "nozaos-accounts",
+    "X-KDE-Weight": 10
+}

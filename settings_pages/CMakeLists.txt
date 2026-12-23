@@ -15,5 +15,7 @@ include(KDECompilerSettings NO_POLICY_SCOPE)
 find_package(Qt6 REQUIRED COMPONENTS Core Qml Quick)
 find_package(KF6 REQUIRED COMPONENTS CoreAddons KCMUtils)
 
+add_subdirectory(accounts)
+add_subdirectory(gaming)
 add_subdirectory(update)
 add_subdirectory(windowsapps)

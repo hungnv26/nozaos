@@ -1,0 +1,10 @@
+# A group NozaOS adds to the Settings app. Its page is built from
+# settings_pages/ in the repo.
+[Desktop Entry]
+Type=Service
+X-KDE-System-Settings-Category=nozaos-accounts
+X-KDE-System-Settings-Parent-Category=
+X-KDE-Weight=50
+Icon=preferences-desktop-user
+
+Name=Accounts

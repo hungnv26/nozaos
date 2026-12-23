@@ -168,6 +168,8 @@ settings_page() {
 }
 check "Settings has the NozaOS Update page" settings_page kcm_nozaos_update "NozaOS Update"
 check "Settings has the Windows apps page" settings_page kcm_nozaos_windowsapps "Windows apps"
+check "Settings has the Accounts page" settings_page kcm_nozaos_accounts "Accounts"
+check "Settings has the Gaming page" settings_page kcm_nozaos_gaming "Gaming"
 if ((installed)); then
     check "The system disk has a name" system_disk_named
 fi
