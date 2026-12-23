@@ -1,0 +1,69 @@
+---
+name: Installer walkthrough
+
+# Starts an installer ISO that an earlier "Installer ISO" run built and saves
+# screenshots of the installer's screens. It builds nothing, so it takes a few
+# minutes instead of half an hour: the way to look at the installer, or to try
+# a change to .github/scripts/iso-installer-screens.sh.
+#
+# Started by hand: Actions > Installer walkthrough > Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Installer ISO run to take the ISO from (empty: the newest successful one)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  walk:
+    name: Start the installer and take screenshots
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install the virtual machine tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf socat netpbm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Fetch the ISO
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          if [[ -z "${RUN_ID}" ]]; then
+            RUN_ID="$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow installer-iso.yml \
+              --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          fi
+          echo "Taking the ISO from run ${RUN_ID}"
+          gh run download "${RUN_ID}" --repo "${GITHUB_REPOSITORY}" --name nozaos-installer-iso --dir iso
+          ls -l iso
+          (cd iso && sha256sum -c nozaos-x86_64.iso.sha256)
+
+      - name: Start the installer and take screenshots
+        run: ./.github/scripts/iso-installer-screens.sh iso/nozaos-x86_64.iso installer-screens
+
+      - name: Upload the installer's screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-screens
+          path: installer-screens
+          if-no-files-found: error
+          retention-days: 14

@@ -34,6 +34,7 @@ None of this is in the image yet. Which models to use, how they are packaged in 
 | `image-template.env` | Image name and metadata read by the `Justfile` |
 | `.github/workflows/build.yml` | Builds and publishes the image on every push to `main` and once a day |
 | `.github/workflows/installer-iso.yml` | Builds the installer ISO on demand, and installs a copy of it in a virtual machine to prove that installing works |
+| `.github/workflows/installer-walkthrough.yml` | Starts an ISO that an earlier Installer ISO run built and saves screenshots of the installer's screens, in a few minutes and without building anything |
 | `.github/workflows/boot-test.yml` | Boots the published image in a virtual machine after each pushed build, runs checks inside it and saves screenshots of the boot splash, login screen and desktop |
 | `.github/workflows/lint.yml`, `tools/lint.sh` | Static checks on every push: scripts, config files, QML and the generated artwork |
 
@@ -147,7 +148,7 @@ The installer on the ISO is Fedora's (Anaconda). The ISO builder makes it from F
 
 People who only want to install NozaOS should read [docs/user-guide.md](docs/user-guide.md).
 
-Build an installer ISO by running the **Installer ISO** workflow from the Actions tab. The ISO and its checksum are attached to the finished run as the `nozaos-installer-iso` artifact. Write the ISO to a USB stick of 16 GB or more, with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or balenaEtcher, and boot a 64-bit Intel or AMD PC from it. Installing erases the disk you choose.
+Build an installer ISO by running the **Installer ISO** workflow from the Actions tab. The ISO and its checksum are attached to the finished run as the `nozaos-installer-iso` artifact. Write the ISO to a USB stick of 8 GB or more, with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or balenaEtcher, and boot a 64-bit Intel or AMD PC from it. Installing erases the disk you choose.
 
 A machine that already runs a Fedora Atomic or Universal Blue system can switch to NozaOS without reinstalling:
 

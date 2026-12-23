@@ -4,6 +4,7 @@
 # set OUT (where screenshots go) and WORK (a scratch folder) first.
 
 MON="${WORK}/monitor.sock"
+QMP="${WORK}/qmp.sock"
 
 # Starts QEMU in the background with a 1920x1080 screen, UEFI firmware and
 # user-mode networking. Arguments are added to the command line: the drives.
@@ -28,6 +29,7 @@ start_vm() {
         -device qemu-xhci -device usb-kbd -device usb-tablet \
         -netdev user,id=net0 -device virtio-net-pci,netdev=net0 \
         -monitor "unix:${MON},server,nowait" \
+        -qmp "unix:${QMP},server,nowait" \
         -daemonize -pidfile "${WORK}/qemu.pid" \
         "$@"
 }
@@ -48,6 +50,24 @@ stop_vm() {
 # Sends one command to the QEMU monitor.
 monitor() {
     echo "$1" | socat - "UNIX-CONNECT:${MON}" > /dev/null
+}
+
+# Clicks the left mouse button at a point of the 1920x1080 screen, counted in
+# pixels from its top left corner. The monitor above can only move the mouse
+# by a distance; the second control socket can put it on a point, which the
+# VM's tablet device reports to the system as a position.
+click() {
+    local x=$(($1 * 32767 / 1919)) y=$(($2 * 32767 / 1079))
+    {
+        echo '{"execute":"qmp_capabilities"}'
+        sleep 0.2
+        echo '{"execute":"input-send-event","arguments":{"events":[{"type":"abs","data":{"axis":"x","value":'"${x}"'}},{"type":"abs","data":{"axis":"y","value":'"${y}"'}}]}}'
+        sleep 0.3
+        echo '{"execute":"input-send-event","arguments":{"events":[{"type":"btn","data":{"down":true,"button":"left"}}]}}'
+        sleep 0.1
+        echo '{"execute":"input-send-event","arguments":{"events":[{"type":"btn","data":{"down":false,"button":"left"}}]}}'
+        sleep 0.3
+    } | socat - "UNIX-CONNECT:${QMP}" > /dev/null
 }
 
 # Saves the screen as ${OUT}/<name>.png.
