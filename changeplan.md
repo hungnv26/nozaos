@@ -88,7 +88,7 @@ Wi-Fi, sound or sleep.
 | 3b | Window titles and About boxes still say "Dolphin", "System Settings" and "System Monitor" | **Done 2026-12-23 for English, seen on the X280** ("Home — Files", "Apps — Task Manager"). Method: `tools/make-app-names.py`. Open: other languages show KDE's names; Settings' own title not yet looked at on the X280 |
 | 3c | First-boot wizard says "Welcome to Plasma Desktop" | **Built 2026-12-23, not yet seen:** same method as 3b. It shows only on a system installed without an account, so it needs the install test or a fresh install |
 | 3d | Start button colour | **Decision open:** it uses brighter blues than the logo's navy so that it reads on a dark taskbar. Keep, or match the logo |
-| 3e | More icons | 96 are drawn; every other icon is KDE's Breeze. Add the ones that stand out in real use |
+| 3e | More icons | 96 are drawn; every other icon is KDE's Breeze. Add the ones that stand out in real use. **Found and fixed 2026-12-23, seen on the X280:** many Settings pages showed the same gear, the Wi-Fi strength icons showed a network card and "New Folder" showed a folder, because Plasma takes a general icon from the NozaOS set before a specific one from Breeze. The build now links 434 such Breeze icons back in (`build_files/tweaks.sh`). Drawing more icons is still open |
 
 ## 4. Files and Task Manager
 

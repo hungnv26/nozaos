@@ -170,6 +170,17 @@ check "Settings has the NozaOS Update page" settings_page kcm_nozaos_update "Noz
 check "Settings has the Windows apps page" settings_page kcm_nozaos_windowsapps "Windows apps"
 check "Settings has the Accounts page" settings_page kcm_nozaos_accounts "Accounts"
 check "Settings has the Gaming page" settings_page kcm_nozaos_gaming "Gaming"
+# Plasma takes a general icon of the first icon set before a specific one of
+# the next set; build_files/tweaks.sh links the specific ones in. The set's
+# own folders must still win.
+specific_icons() {
+    local name
+    for name in preferences-system-login network-wireless-100 folder-new; do
+        [[ "$(kiconfinder6 "${name}" 2> /dev/null)" == */"${name}.svg" ]] || return 1
+    done
+    [[ "$(kiconfinder6 folder-documents 2> /dev/null)" == /usr/share/icons/NozaOS*/places/* ]]
+}
+check "Settings pages, Wi-Fi strength and New Folder show their own icons" specific_icons
 if ((installed)); then
     check "The system disk has a name" system_disk_named
 fi

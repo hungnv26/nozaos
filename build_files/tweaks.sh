@@ -84,3 +84,104 @@ set_shortcuts org.kde.plasma-systemmonitor.desktop "Desktop Entry" "Meta+Esc,Ctr
 set_shortcuts org.kde.krunner.desktop "Desktop Entry" "Alt+Space,Alt+F2,Search,Meta+R,Meta+S"
 # The screen recorder gives up Win+R for that and keeps Win+Shift+R.
 set_shortcuts org.kde.spectacle.desktop "Desktop Action RecordRegion" "Meta+Shift+R"
+
+### Icons
+# Plasma tries a name's shorter forms inside one icon set before it looks in
+# the next set: asked for "preferences-system-login", it took NozaOS's
+# "preferences-system" gear and never reached the icon Breeze draws for the
+# sign-in page. The same put a network card where the Wi-Fi strength belongs
+# and a folder where "new folder" belongs. This links such Breeze icons into
+# the NozaOS set, under inherited/, wherever the two are of different kinds:
+# an action, a state or a settings page against a device, a place or an app.
+# Icons of the same kind stay hidden: an encrypted drive is still drawn as a
+# NozaOS drive.
+unhide_inherited_icons() {
+    local dir="/usr/share/icons/$1" parent parent_dir index list file folder extra
+    local -a folders
+    parent="$(sed -n 's/^Inherits=\([^,]*\).*/\1/p' "${dir}/index.theme")"
+    parent_dir="/usr/share/icons/${parent}"
+    if [[ -z "${parent}" || ! -f "${parent_dir}/index.theme" ]]; then
+        echo "unhide_inherited_icons: $1 has no icon set to inherit from" >&2
+        return 1
+    fi
+
+    # Start again from the set as it is shipped, so a second run adds nothing.
+    rm -rf "${dir}/inherited"
+    index="$(mktemp)"
+    awk '
+        /^\[/ { skip = ($0 ~ /^\[inherited\//) }
+        skip { next }
+        /^Directories=/ {
+            count = split(substr($0, 13), listed, ",")
+            kept = ""
+            for (i = 1; i <= count; i++) {
+                if (listed[i] != "" && listed[i] !~ /^inherited\//) {
+                    kept = kept (kept == "" ? "" : ",") listed[i]
+                }
+            }
+            print "Directories=" kept
+            next
+        }
+        { print }
+    ' "${dir}/index.theme" | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' > "${index}"
+
+    # Every Breeze file whose name NozaOS does not draw, but hides behind a
+    # shorter name of another kind. The kind is the first folder of the path.
+    list="$(mktemp)"
+    {
+        (cd "${dir}" && find . -name '*.svg' -printf 'ours\t%P\n')
+        (cd "${parent_dir}" && find . -name '*.svg' ! -path '*@*' -printf 'theirs\t%P\n')
+    } | awk -F '\t' '
+        function kind(path) { return substr(path, 1, index(path, "/") - 1) }
+        function name(path,   count, parts) {
+            count = split(path, parts, "/")
+            sub(/\.svg$/, "", parts[count])
+            return parts[count]
+        }
+        $1 == "ours" { ours[name($2)] = kind($2); next }
+        { files[++total] = $2 }
+        END {
+            for (i = 1; i <= total; i++) {
+                icon = name(files[i])
+                if (icon in ours) continue
+                short = icon
+                while (match(short, /-[^-]*$/)) {
+                    short = substr(short, 1, RSTART - 1)
+                    if (short in ours) {
+                        if (ours[short] != kind(files[i])) wanted[icon] = 1
+                        break
+                    }
+                }
+            }
+            for (i = 1; i <= total; i++) if (name(files[i]) in wanted) print files[i]
+        }
+    ' | sort > "${list}"
+    if [[ ! -s "${list}" ]]; then
+        echo "unhide_inherited_icons: found nothing to link in $1" >&2
+        return 1
+    fi
+
+    while IFS= read -r file; do
+        mkdir -p "${dir}/inherited/$(dirname "${file}")"
+        ln -s "${parent_dir}/${file}" "${dir}/inherited/${file}"
+    done < "${list}"
+
+    # List the new folders in the set's index, each described as Breeze
+    # describes the folder it mirrors.
+    mapfile -t folders < <(sed 's|/[^/]*$||' "${list}" | sort -u)
+    extra="$(printf ',inherited/%s' "${folders[@]}")"
+    sed -i "s|^Directories=.*|&${extra}|" "${index}"
+    for folder in "${folders[@]}"; do
+        printf '\n[inherited/%s]\n' "${folder}" >> "${index}"
+        awk -v section="[${folder}]" '
+            /^\[/ { inside = ($0 == section); next }
+            inside && NF && !/^#/
+        ' "${parent_dir}/index.theme" >> "${index}"
+    done
+    cat "${index}" > "${dir}/index.theme"
+    rm "${index}" "${list}"
+    echo "unhide_inherited_icons: $1 now shows $(find "${dir}/inherited" -name '*.svg' | wc -l) icon files from ${parent}"
+}
+
+unhide_inherited_icons NozaOS
+unhide_inherited_icons NozaOS-dark
