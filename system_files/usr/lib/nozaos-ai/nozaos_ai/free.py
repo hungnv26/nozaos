@@ -24,6 +24,7 @@ import os
 import pathlib
 import re
 import shutil
+import stat
 import subprocess
 import threading
 import time
@@ -33,6 +34,10 @@ from .i18n import _
 
 HELPER = "/usr/libexec/nozaos-ai-helper"
 HIDDEN_LIST = "/usr/share/nozaos/ai-hidden-paths"
+# Stand-ins for commands that cannot work in a job.
+COMMANDS = "/usr/libexec/nozaos-ai-commands"
+# The most files one command can have opened.
+OPENINGS = 5
 
 # Seconds a command may run, and characters of what it printed that the
 # model is given.
@@ -123,8 +128,10 @@ def _bus():
         return f"unix:path={socket}" if socket.exists() else ""
 
 
-def job(name, argv, seconds=TIME):
-    """The command line that runs `argv` as the person, restricted."""
+def job(name, argv, seconds=TIME, opening=None):
+    """The command line that runs `argv` as the person, restricted.
+    `opening` is the file in which the stand-ins for xdg-open and "gio open"
+    write down what the command wanted to show."""
     command = ["systemd-run", "--user", "--wait", "--pipe", "--collect", "--quiet", "--unit", name,
                # The command is the shell's to read: without this the job
                # manager fills in every $NAME itself and halves every $$.
@@ -138,6 +145,8 @@ def job(name, argv, seconds=TIME):
                "-p", "NoNewPrivileges=yes",
                "-p", "PrivatePIDs=yes",
                "-p", "UnsetEnvironment=SSH_AUTH_SOCK"]
+    if opening:
+        command += ["-E", f"NOZAOS_AI_OPEN={opening}", "-E", f"PATH={COMMANDS}:{os.environ.get('PATH') or '/usr/local/bin:/usr/bin'}"]
     for path in hidden_paths():
         command += ["-p", f"InaccessiblePaths=-{path}"]
     for entry in HIDDEN_RUNTIME:
@@ -214,6 +223,44 @@ def as_person(argv, text=None, seconds=TIME):
     """Runs a command as the person, restricted. (exit code, output)."""
     name = _name("run")
     return _follow(name, job(name, argv, seconds), ["systemctl", "--user", "stop", name + ".service"], text, seconds)
+
+
+def _written_down(wishes):
+    """The names in the file of wishes. The command could write to it, so it
+    may have put something else in its place: a link to a file that is hidden
+    from it, or a pipe on which the core would wait for ever."""
+    try:
+        handle = os.open(wishes, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    except OSError:
+        return []
+    with open(handle, "rb") as file:
+        if not stat.S_ISREG(os.fstat(handle).st_mode):
+            return []
+        return file.read(20000).split(b"\0")
+
+
+def as_person_opening(argv, seconds=TIME):
+    """The same, for a command that may want to show the person files.
+    (exit code, output, the files it named). Opening them is for
+    actions.py; what is written down here is only a wish."""
+    name = _name("run")
+    wishes = runtime() / "nozaos-ai" / f"{name}.open"
+    try:
+        wishes.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        wishes.touch(mode=0o600)
+    except OSError as error:
+        raise Failed(_("The command could not be started.")) from error
+    try:
+        code, output = _follow(name, job(name, argv, seconds, opening=wishes), ["systemctl", "--user", "stop", name + ".service"], None, seconds)
+        named = _written_down(wishes)
+    finally:
+        wishes.unlink(missing_ok=True)
+    files = []
+    for path in named:
+        path = os.fsdecode(path)
+        if path.startswith("/") and "\n" not in path and path not in files:
+            files.append(path)
+    return code, output, files[:OPENINGS]
 
 
 MARK = re.compile(r"(?:^|\n)nozaos-ai-helper: exit (\d+)\s*$")

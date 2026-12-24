@@ -364,6 +364,38 @@ msgid "Opened Settings at {page}"
 msgstr "Đã mở Cài đặt ở trang {page}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "That is where passwords and keys are kept. The assistant does not open it."
+msgstr "Đó là nơi lưu mật khẩu và khóa. Trợ lý không mở chỗ này."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "{path} is a folder, not a file."
+msgstr "{path} là thư mục, không phải tệp."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "There is no file {path}."
+msgstr "Không có tệp {path}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "{file} is not a document, a picture, music or a video, so it was not opened. You can open it yourself from Files if you trust it."
+msgstr "{file} không phải tài liệu, ảnh, nhạc hay video nên không được mở. Nếu tin tưởng tệp này, bạn có thể tự mở nó từ Tệp."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "No app on this PC is set to open {file}."
+msgstr "Không có ứng dụng nào trên máy này được đặt để mở {file}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "{app} could not open {file}."
+msgstr "{app} không mở được {file}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Opened {file} in {app}"
+msgstr "Đã mở {file} bằng {app}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Asked {app} to open {file}"
+msgstr "Đã yêu cầu {app} mở {file}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "The name to look for has to be at least two letters."
 msgstr "Tên cần tìm phải có ít nhất hai ký tự."
 
@@ -1288,6 +1320,10 @@ msgstr[0] "Đã xoá {n} ghi chú."
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
 msgid "The list of protected places is missing, so nothing was run."
 msgstr "Thiếu danh sách các nơi được bảo vệ nên không có gì được chạy."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
+msgid "The command could not be started."
+msgstr "Không chạy được lệnh."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
 msgid "Nothing was done. The assistant never deletes or moves a whole home folder, at any level of control. To erase a PC, start it from the NozaOS installer and choose the disk there."

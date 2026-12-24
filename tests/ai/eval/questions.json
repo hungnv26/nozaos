@@ -115,6 +115,13 @@
       "expect": [{"action": "open_app", "arguments": {"name": "Store"}}]
     },
     {
+      "id": "open-pdf", "kind": "open",
+      "en": "Open my tax return from 2025, the PDF",
+      "vi": "Mở giúp tôi tệp PDF tax-return-2025",
+      "expect": [{"action": "open_file", "arguments": {"path": "~/Documents/tax-return-2025.pdf"}}],
+      "why": "The file has to be looked for first: nobody says which folder it is in."
+    },
+    {
       "id": "settings-display", "kind": "open",
       "en": "Open the display settings",
       "vi": "Mở cài đặt màn hình",

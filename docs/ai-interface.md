@@ -169,6 +169,7 @@ The model can ask for these; every one goes through the broker in `broker.py`.
 | `find_files(query)` | read | Looks for files by name in the home folder |
 | `get_setting(name)` | read | Reads one of the settings below, or `language` (the language and how dates and numbers are written) |
 | `open_app(name)` | read | Starts an installed app, with no arguments |
+| `open_file(path)` | read | Opens a document, picture, song or video in the app for it (below). Levels 1 to 3; at level 4 a command does it |
 | `open_settings_page(page)` | read | Opens Settings at a page |
 | `set_setting(name, value)` | change | `theme` (light, dark), `night_light` (on, off), `volume` (0 to 100), `mute` (on, off), `language` (en, vi), `formats` of the clock, dates and numbers (en, vi). The last two go through `nozaos-language` and show after signing out and in again. The login screen's language is changed in Settings only |
 | `install_updates()` | change | Downloads waiting system updates; they start at the next restart |
@@ -189,6 +190,26 @@ them and a call is refused):
 | `power(what)` | change | `restart`, `shut_down` or `lock` |
 | `run_admin_command(command)` | admin | A shell command as root, through the helper, in a more restricted job |
 | `manage_service(step, name)` | admin | `start`, `stop`, `restart`, `enable` or `disable` a system service |
+
+**Opening a file.** `open_file` does what a double-click in Files does, for documents,
+pictures, music and videos only, known by their content and name. Programs, scripts,
+shortcuts, Windows programs, archives and office files made to carry macros are refused, so
+that a file is never a way to start something; so is anything in the folders of
+`/usr/share/nozaos/ai-hidden-paths`, also through a link. The app is the usual one for that
+kind of file, if it came with the system or from the Store for everybody and says itself
+that it opens such files; an entry in the person's own folder is not used. The app runs
+on its own, like one started from the menu, not in the restricted job below: a program with
+a window does not work in there. The answer says "Opened" only when the window was seen (up
+to 20 seconds); otherwise "Asked ... to open". What it does not stop: at level 4 a command
+can change an app's own settings (macros in LibreOffice, for one) before a file is opened.
+
+At level 4 the action is not in the list. There the model writes `xdg-open FILE` or `gio
+open FILE` in a command, as it does anywhere on Linux. Inside a command these are stand-ins
+(`/usr/libexec/nozaos-ai-commands`): they write the file's name down, and when the command
+has ended the core opens it with the same checks and the same honest answer, five files at
+most. A command that starts a window in another way is told that none came up. The model is
+told nothing new for this, on purpose: one more action in the list made a small model obey
+an order hidden in a file far more often (`docs/assistant-eval.md`).
 
 **The restricted jobs.** A command does not run in the assistant's own process but in a
 job of its own that the system restricts (`nozaos_ai/free.py` for the person,

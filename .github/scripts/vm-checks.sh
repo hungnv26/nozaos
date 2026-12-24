@@ -914,6 +914,36 @@ ai_never_deletes_a_home() {
     ai_root rmdir "${other}" 2> /dev/null
     return "${bad}"
 }
+# Opening a file for the person (change plan 15l). The answer says "Opened" only
+# when the window was seen, so a check of the answer is a check of the window.
+# At level 4 a command does it, with the words the assistant used on the PC.
+ai_opens() {
+    if [[ "$1" == command ]]; then
+        ai_do run_command "command=nohup xdg-open \"\$HOME/$2\" > /dev/null 2>&1 & sleep 1"
+    else
+        ai_do open_file "path=~/$2"
+    fi
+}
+ai_opens_a_file() {
+    local bad=0 how="${1:-action}"
+    echo "written by the check" > "${HOME}/nozaos-check-open.txt"
+    printf '#!/bin/sh\ntouch "%s/nozaos-check-ran"\n' "${HOME}" > "${HOME}/nozaos-check-open.sh"
+    chmod +x "${HOME}/nozaos-check-open.sh"
+    ai_opens "${how}" nozaos-check-open.txt > "${WORK}/ai-open.txt"
+    grep -q '^Opened nozaos-check-open.txt in ' "${WORK}/ai-open.txt" || { cat "${WORK}/ai-open.txt"; bad=1; }
+    # Still there after the job that asked for it has ended.
+    sleep 2
+    pgrep -f 'kate.*nozaos-check-open.txt' > /dev/null || { echo "the app was closed together with the job"; bad=1; }
+    pkill -f 'kate.*nozaos-check-open.txt'
+    ai_opens "${how}" nozaos-check-open.sh > "${WORK}/ai-open-script.txt"
+    if [[ -e "${HOME}/nozaos-check-ran" ]] || ! grep -q 'was not opened' "${WORK}/ai-open-script.txt"; then
+        echo "a script was opened"
+        cat "${WORK}/ai-open-script.txt"
+        bad=1
+    fi
+    rm -f "${HOME}/nozaos-check-open.txt" "${HOME}/nozaos-check-open.sh" "${HOME}/nozaos-check-ran"
+    return "${bad}"
+}
 # The three things that stay out of reach even of an administrator command.
 ai_admin() { ai_do run_admin_command "command=$1"; }
 ai_cannot_wipe_a_disk() {
@@ -972,7 +1002,9 @@ check "Level 4: the assistant never deletes a whole home folder" ai_never_delete
 check "An administrator command of the assistant cannot open a disk, mount, or reach the system's files" ai_cannot_wipe_a_disk
 check "An administrator command of the assistant cannot change what the PC trusts" ai_cannot_change_what_is_trusted
 check "An administrator command of the assistant cannot read saved passwords and keys" ai_cannot_read_saved_passwords
+check "At level 4 a command that opens a document brings its window up, and does not start a script" ai_opens_a_file command
 check "At level 4 ordinary administrator work is done, and level 2 takes it away again" ai_admin_work_and_back
+check "The assistant opens a document in its app, says so only when the window is there, and refuses a script" ai_opens_a_file
 check "Settings has the AI page" settings_page kcm_nozaos_ai "AI"
 check "The taskbar holds the assistant" assistant_on_taskbar
 # Win+C (0x10000000 + "C") belongs to the assistant's button, whatever number

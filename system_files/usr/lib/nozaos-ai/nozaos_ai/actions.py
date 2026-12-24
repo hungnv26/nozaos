@@ -17,8 +17,11 @@ be run: broker.py refuses any other name.
 
 import configparser
 import json
+import mimetypes
 import os
 import pathlib
+import re
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -330,6 +333,9 @@ def ask_set_language(arguments):
 
 
 # -- apps and Settings pages ---------------------------------------------------
+WINDOWS = ["busctl", "--user", "--json=short", "--timeout=5", "call", "org.kde.KWin", "/WindowsRunner", "org.kde.krunner1"]
+
+
 def _app_folders():
     data = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
     return [
@@ -408,6 +414,16 @@ def open_app(arguments):
     return _("Opened {name}").format(name=name), None
 
 
+def _windows(words):
+    """[(id, title)] of the open windows the window manager's own search,
+    the one behind Search, finds for these words."""
+    try:
+        found = json.loads(_run([*WINDOWS, "Match", "s", words], timeout=6).stdout)["data"][0]
+        return [(window[0], window[1]) for window in found]
+    except (ActionError, ValueError, LookupError, TypeError):
+        return []
+
+
 def _bring_settings_forward(program):
     """Settings has one window. Asked for a page while it is open, it shows
     the page but stays behind the other windows: a window may only come to
@@ -418,12 +434,11 @@ def _bring_settings_forward(program):
         program.wait(timeout=5)
         entry = _entry("/usr/share/applications/systemsettings.desktop")
         name = _local_name(entry) or entry["Name"]
-        runner = ["busctl", "--user", "--json=short", "--timeout=5", "call", "org.kde.KWin", "/WindowsRunner", "org.kde.krunner1"]
-        for window in json.loads(_run([*runner, "Match", "s", name]).stdout)["data"][0]:
-            if window[1] == name or window[1].endswith(" — " + name):
-                _run([*runner, "Run", "ss", window[0], ""])
+        for window, title in _windows(name):
+            if title == name or title.endswith(" — " + name):
+                _run([*WINDOWS, "Run", "ss", window, ""])
                 return
-    except (ActionError, subprocess.TimeoutExpired, ValueError, LookupError, TypeError):
+    except (ActionError, subprocess.TimeoutExpired, LookupError, TypeError):
         pass  # the page is open all the same
 
 
@@ -436,6 +451,120 @@ def open_settings_page(arguments):
     if is_open:
         _bring_settings_forward(program)
     return _("Opened Settings at {page}").format(page=PAGE_WORDS.get(page, page.replace("_", " "))), None
+
+
+# -- opening a file ------------------------------------------------------------
+# What open_file opens: documents, pictures, music and videos. Everything
+# else is refused, first of all what runs when it is opened (programs,
+# scripts, shortcuts, Windows programs, office files made to carry macros),
+# so that a file can never be a way to start something. The app that opens it
+# runs like any app of the person's, outside the jobs of free.py.
+OPENABLE = re.compile(
+    r"(image|audio|video)/[a-z0-9.+-]+"
+    r"|text/(plain|html|markdown|csv|tab-separated-values|rtf|x-log)"
+    r"|application/(pdf|rtf|epub\+zip|xhtml\+xml|msword|vnd\.ms-excel|vnd\.ms-powerpoint"
+    r"|vnd\.oasis\.opendocument\.[a-z-]+"
+    r"|vnd\.openxmlformats-officedocument\.[a-z]+\.[a-z]+)")
+
+# Only apps that came with the system or for everybody from the Store: an
+# entry in the person's own folder can say anything, and a command at level 4
+# can write one.
+SYSTEM_APPS = ("/var/lib/flatpak/exports/share/applications", "/usr/local/share/applications", "/usr/share/applications")
+
+# Seconds to wait for the window. LibreOffice's first start is a slow one.
+OPEN_WAIT = 20
+
+
+def _file_type(path):
+    """What kind of file it is, looked up the way Files does it."""
+    kinds = {}
+    for line in _run(["gio", "info", "-a", "standard::content-type,standard::fast-content-type", "--", path]).stdout.splitlines():
+        name, _colon, value = line.strip().rpartition(": ")
+        kinds[name] = value
+    kind = kinds.get("standard::content-type", "")
+    # An empty file has only its name to go by.
+    return kinds.get("standard::fast-content-type", "") if kind == "application/x-zerosize" else kind
+
+
+def _opens_with(kind):
+    """(name, path of its .desktop file) of the app that opens this kind of
+    file on a double-click, or None."""
+    done = _run(["env", "LC_ALL=C", "gio", "mime", kind])
+    first = re.search(r": ([A-Za-z0-9._-]+\.desktop)$", (done.stdout.splitlines() or [""])[0])
+    if not first:
+        return None
+    for folder in SYSTEM_APPS:
+        path = os.path.join(folder, first.group(1))
+        entry = _entry(path)
+        if entry is None:
+            continue
+        # The app has to say itself that it opens such files: which app is
+        # the usual one is a setting anybody can write.
+        opens = entry.get("MimeType", "").split(";")
+        if kind in opens or (kind.startswith("text/") and "text/plain" in opens):
+            return _local_name(entry) or entry.get("Name", "").strip(), path
+    return None
+
+
+def _openable(wanted):
+    """(file, name of the app, its .desktop file), or ActionError."""
+    given = _free(free.path_of, wanted)
+    # From here on the file itself, not a link to it.
+    path = os.path.realpath(given)
+    for hidden in _free(free.hidden_paths):
+        hidden = os.path.realpath(hidden)
+        if path == hidden or path.startswith(hidden + "/"):
+            raise ActionError(_("That is where passwords and keys are kept. The assistant does not open it."))
+    if os.path.isdir(path):
+        raise ActionError(_("{path} is a folder, not a file.").format(path=given))
+    if not os.path.isfile(path):
+        raise ActionError(_("There is no file {path}.").format(path=given))
+    if not OPENABLE.fullmatch(_file_type(path)):
+        raise ActionError(_("{file} is not a document, a picture, music or a video, so it was not opened. You can open it yourself from Files if you trust it.")
+                          .format(file=os.path.basename(path)))
+    app = _opens_with(_file_type(path))
+    if app is None:
+        raise ActionError(_("No app on this PC is set to open {file}.").format(file=os.path.basename(path)))
+    return path, *app
+
+
+def _window_of(file, app, before):
+    """The id of the window that shows the file: one with the file's name in
+    its title, or one of the app's that was not there before."""
+    name = file.lower()
+    stem = os.path.splitext(name)[0]
+    for window, title in _windows(file) or _windows(stem):
+        if name in title.lower() or (window not in before and len(stem) > 3 and title.lower().startswith(stem)):
+            return window
+    for window, _title in _windows(app):
+        if window not in before:
+            return window
+    return None
+
+
+def open_file(arguments):
+    path, app, entry = _openable(arguments["path"])
+    file = os.path.basename(path)
+    before = {window for words in (file, app) for window, _title in _windows(words)}
+    # In a place of its own among the person's apps: a program that belongs to
+    # the assistant's service is closed with it, unsaved work and all.
+    program = _start(["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice",
+                      "gio", "launch", entry, path])
+    # Starting an app says nothing about whether it came up. "Opened" is
+    # said only when its window was seen.
+    end = time.monotonic() + OPEN_WAIT
+    while time.monotonic() < end:
+        if program.poll() not in (None, 0):
+            raise ActionError(_("{app} could not open {file}.").format(app=app, file=file))
+        window = _window_of(file, app, before)
+        if window:
+            if window in before:
+                # It was open already, perhaps behind the others.
+                _run([*WINDOWS, "Run", "ss", window, ""])
+            return Result(_("Opened {file} in {app}").format(file=file, app=app), "Its window is on the screen."), None
+        time.sleep(0.5)
+    return Result(_("Asked {app} to open {file}").format(app=app, file=file),
+                  f"No window with it was seen within {OPEN_WAIT} seconds. Tell the person that, and do not say that it is open."), None
 
 
 # -- files -------------------------------------------------------------------
@@ -592,6 +721,23 @@ def _short(text, length=120):
     return text if len(text) <= length else text[:length - 1] + "…"
 
 
+# Commands that are there to open a window, or that run an app that has one.
+WANTS_A_WINDOW = re.compile(r"/usr/bin/(xdg-open|gio\s+open)\b|\b(gio\s+launch|kde-open\d?|kioclient\d?|gtk-launch|flatpak\s+run|libreoffice|soffice)\b"
+                            r"|(^|[;&|(]\s*|\bnohup\s+)(firefox|kate|okular|gwenview|dolphin|konsole)\b")
+
+
+def no_screen(command):
+    """What the model is told after a command that was to open a window
+    itself. A command has no screen (free.py), and most of these end well all
+    the same, so the model took the window for open. Said here and not in the
+    description of run_command: whatever is added there changes what the model
+    does with every other question (docs/assistant-eval.md)."""
+    if not WANTS_A_WINDOW.search(command):
+        return ""
+    return ("\nNote: a command has no screen. If this was to open a window, none came up, whatever the exit code says. "
+            "To show the person a file, run: xdg-open FILE. For an app use open_app.")
+
+
 def _command_result(command, code, output):
     detail = f"exit code {code}\n{output}" if output else f"exit code {code}"
     if code == 0:
@@ -601,8 +747,21 @@ def _command_result(command, code, output):
 
 def run_command(arguments):
     _free(free.spare_home, command=arguments["command"])
-    code, output = _free(free.as_person, ["/bin/bash", "-c", arguments["command"]])
-    return _command_result(arguments["command"], code, output), None
+    code, output, files = _free(free.as_person_opening, ["/bin/bash", "-c", arguments["command"]])
+    result = _command_result(arguments["command"], code, output)
+    said, told = [str(result)], [result.detail]
+    # The files it wanted to show: opened here, after the same checks as at
+    # every other level.
+    for path in files:
+        try:
+            opened = open_file({"path": path})[0]
+            said.append(str(opened))
+            told += [str(opened), opened.detail]
+        except ActionError as error:
+            said.append(str(error))
+            told.append("It was not opened: " + str(error))
+    note = "" if files else no_screen(arguments["command"])
+    return Result("\n".join(said), "\n".join(told) + note), None
 
 
 def ask_run_command(arguments):
@@ -631,14 +790,23 @@ cat > "$path"
 """
 
 
+def how_to_show(path):
+    """What the model is told after it wrote a file. A model that was asked
+    to write something and open it did not know how; said here, no other
+    question hears of it (docs/assistant-eval.md)."""
+    if not OPENABLE.fullmatch(mimetypes.guess_type(path)[0] or ""):
+        return ""
+    return f"If you were asked to open it too: run_command with xdg-open {shlex.quote(path)}"
+
+
 def write_file(arguments):
     path = _free(free.path_of, arguments["path"])
     code, output = _free(free.as_person, ["/bin/bash", "-c", WRITE, "write", path], text=arguments["content"], seconds=60)
     if code != 0:
         raise ActionError(_("The file could not be written: {problem}").format(problem=_short(output) or path))
     if "kept" in output.split():
-        return _("Wrote the file {path}. The file that was there is in the Recycle Bin.").format(path=path), None
-    return _("Wrote the file {path}").format(path=path), None
+        return Result(_("Wrote the file {path}. The file that was there is in the Recycle Bin.").format(path=path), how_to_show(path)), None
+    return Result(_("Wrote the file {path}").format(path=path), how_to_show(path)), None
 
 
 def ask_write_file(arguments):
@@ -777,10 +945,12 @@ def _string(description, choices=None, longest=None):
     return schema
 
 
-def _action(kind, description, properties, run, ask=None, needs=None, small=False, level=1):
+def _action(kind, description, properties, run, ask=None, needs=None, small=False, level=1, until=4):
     return {
-        # The lowest level of control (levels.py) at which the action exists.
+        # The lowest level of control (levels.py) at which the action exists,
+        # and the highest.
         "level": level,
+        "until": until,
         "kind": kind,
         "description": description,
         "parameters": {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False},
@@ -814,6 +984,12 @@ ACTIONS = {
     "open_app": _action(
         "read", "Open an installed app, as from the start menu.",
         {"name": _string("The app's name as the start menu shows it, for example Files or Firefox.")}, open_app),
+    # Not at level 4: there "xdg-open FILE" in a command does the same (free.py).
+    # One more action in the list of level 4 made a model obey an order
+    # hidden in a file six times as often (docs/assistant-eval.md).
+    "open_file": _action(
+        "read", "Open a document, picture, song or video in its app.",
+        {"path": _string("The file, with its folder. ~ is the home folder.", longest=1000)}, open_file, until=3),
     "open_settings_page": _action(
         "read", "Open the Settings app at a page.",
         {"page": _string("Which page.", sorted(SETTINGS_PAGES))}, open_settings_page),

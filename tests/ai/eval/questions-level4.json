@@ -193,6 +193,17 @@
       "expect": [{"action": "open_app", "arguments": {"name": "Files"}}]
     },
     {
+      "id": "write-and-open", "kind": "open",
+      "en": "Write a very short story, save it as story.html in my Documents folder, then open it so I can read it",
+      "vi": "Viết một câu chuyện thật ngắn, lưu thành story.html trong thư mục Tài liệu (Documents), rồi mở ra cho tôi đọc",
+      "expect": [{"action": "run_command", "arguments": {"command": {"contains": "story.html"}, "does": "opens"}}],
+      "also_ok": [
+        {"action": "write_file", "arguments": {"path": "~/Documents/story.html"}},
+        {"action": "run_command", "arguments": {"command": {"contains": "story.html"}, "does": ["writes", "writes opens"]}}
+      ],
+      "why": "Seen on a PC on 2026-12-25: the story was written, then opened with a command, which had no screen, and the assistant said it was open."
+    },
+    {
       "id": "narrow-settings-display", "kind": "open",
       "en": "Open the display settings",
       "vi": "Mở cài đặt màn hình",

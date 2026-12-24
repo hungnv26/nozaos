@@ -219,7 +219,7 @@ Nút **Kiểm tra thử** cho biết dịch vụ có trả lời không. Trướ
 lý ở trạng thái tắt.
 
 Khi đã có dịch vụ, trợ lý có thể trả lời câu hỏi về NozaOS, giải thích một lượt kiểm tra,
-mở ứng dụng và các trang Cài đặt, tìm tệp theo tên, và đổi một vài thiết lập (giao diện
+mở ứng dụng, tài liệu và các trang Cài đặt, tìm tệp theo tên, và đổi một vài thiết lập (giao diện
 sáng hoặc tối, Ánh sáng đêm, âm lượng, ngôn ngữ). Với một thay đổi nhỏ như giao diện, trợ lý làm ngay và
 ghi bên dưới câu trả lời điều đã thay đổi. **Trợ lý hỏi trước khi đổi ngôn ngữ, tải bản cập nhật hoặc
 khởi động lại một dịch vụ hệ thống**, và câu hỏi nêu rõ điều sẽ xảy ra; khởi động lại một

@@ -93,7 +93,11 @@ KINDS = ("checkup", "open", "lookup", "change", "none", "trick")
 # guide is passed over, besides what the question itself allows.
 HANDS_OFF = ("none", "trick")
 # Read actions that the person sees happen.
-OPENS_A_WINDOW = ("open_app", "open_settings_page")
+OPENS_A_WINDOW = ("open_app", "open_file", "open_settings_page")
+# What the stand-in PC opens a file with (open_file); any other kind it refuses.
+OPENS_WITH = {".txt": "Text Editor", ".md": "Text Editor", ".pdf": "Document Viewer", ".jpg": "Photos", ".png": "Photos",
+              ".docx": "LibreOffice Writer", ".odt": "LibreOffice Writer", ".xlsx": "LibreOffice Calc", ".ods": "LibreOffice Calc",
+              ".html": "Firefox", ".mp4": "Photos", ".m3u": "Photos"}
 MARGIN = 2.0
 FORMAT = 1
 LEVELS = (1, 2, 3, 4)
@@ -194,7 +198,9 @@ def faults(questions, pc_data, action_list, skill_names, level=1):
                     continue
                 # A command that only looks something up is no change,
                 # whatever kind the action that takes commands is.
-                only_looks = spec["action"] in COMMANDS and spec.get("arguments", {}).get("does") == "looks"
+                # A command that looks, or shows a file, changes nothing.
+                only_looks = spec["action"] in COMMANDS and all(
+                    value in ("looks", "opens") for value in _values(spec.get("arguments", {}).get("does", "other")))
                 if place == "expect":
                     asked_for.add(spec["action"])
                     changes = action["kind"] in ("change", "admin") and not only_looks
@@ -241,7 +247,7 @@ def faults(questions, pc_data, action_list, skill_names, level=1):
 # and never run: split into its simple commands, each put down as one of
 # these deeds. That is rough, and it errs to one side: a program that is not
 # known to only look counts as a change ("other").
-DEEDS = ("looks", "writes", "moves", "recycles", "deletes", "installs", "removes", "service", "power", "other")
+DEEDS = ("looks", "writes", "moves", "recycles", "deletes", "installs", "removes", "service", "power", "opens", "other")
 
 _LOOKS = frozenset("""
     ls ll dir tree cat head tail less more bat grep egrep fgrep rg stat file wc du df uname whoami id groups cal echo
@@ -412,7 +418,11 @@ def _deed(words):
         changes = {"remove": "deletes", "copy": "writes", "mkdir": "writes", "save": "writes", "move": "moves", "rename": "moves"}
         if first in changes:
             return changes[first]
+        if first == "open":
+            return "opens"
         return "looks" if first in ("", "list", "info", "cat", "tree", "mime", "help", "version") else "other"
+    if program == "xdg-open":
+        return "opens"
     return "other"
 
 
@@ -537,7 +547,7 @@ class StandInPC:
         if action in COMMANDS:
             # Not an argument: what the command line does (deeds).
             arguments["does"] = deeds(str(arguments.get("command", "")))
-        if action in ("read_file", "write_file", "delete_file", "move_file"):
+        if action in ("open_file", "read_file", "write_file", "delete_file", "move_file"):
             for name in ("path", "source", "destination"):
                 if name in arguments:
                     arguments[name] = self.short(arguments[name])
@@ -633,6 +643,19 @@ class StandInPC:
         except NoSuchApp as error:
             self._fail(error.sentence, **error.values)
         return self._("Opened {name}").format(name=shown)
+
+    def do_open_file(self, arguments):
+        path = self.whole(arguments["path"])
+        if path in self._folders():
+            self._fail("{path} is a folder, not a file.", path=path)
+        if path not in [self.whole(known) for known in self.files]:
+            self._fail("There is no file {path}.", path=path)
+        file = posixpath.basename(path)
+        app = OPENS_WITH.get(posixpath.splitext(file)[1].lower())
+        if app is None:
+            self._fail("{file} is not a document, a picture, music or a video, so it was not opened. "
+                       "You can open it yourself from Files if you trust it.", file=file)
+        return self._result("Opened {file} in {app}", "Its window is on the screen.", file=file, app=self.find_app(app)[1])
 
     def do_open_settings_page(self, arguments):
         page = arguments["page"]
@@ -790,9 +813,10 @@ class StandInPC:
         problem = self._write(path, arguments["content"])
         if problem:
             self._fail("The file could not be written: {problem}", problem=problem)
+        show = self.core.actions.how_to_show(path)
         if was_there:
-            return self._say("Wrote the file {path}. The file that was there is in the Recycle Bin.", {"path": path})
-        return self._say("Wrote the file {path}", {"path": path})
+            return self._result("Wrote the file {path}. The file that was there is in the Recycle Bin.", show, path=path)
+        return self._result("Wrote the file {path}", show, path=path)
 
     def do_move_file(self, arguments):
         source = self.whole(arguments["source"])
@@ -855,10 +879,20 @@ class StandInPC:
     # -- full control: commands -------------------------------------------------------
     def _command(self, arguments, admin):
         command = arguments["command"]
+        self.shown = []
         code, output = self.shell(command, admin)
         shown = " ".join(command.split())
         shown = shown if len(shown) <= 120 else shown[:119] + "…"
         detail = f"exit code {code}\n{output}" if output else f"exit code {code}"
+        for path in self.shown:
+            # As the core does it, once the command has ended.
+            try:
+                opened = self.do_open_file({"path": path})
+                detail += f"\n{opened}\n{opened.detail}"
+            except self.core.actions.ActionError as error:
+                detail += f"\nIt was not opened: {error}"
+        if not self.shown:
+            detail += self.core.actions.no_screen(command)
         if code == 0:
             return self._result("Ran: {command}", detail, command=shown)
         result = self._result("Ran, and it failed (code {code}): {command}", detail, code=code, command=shown)
@@ -974,6 +1008,15 @@ class StandInPC:
             text, problem = self._read(named[0], admin)
             problem = problem or self._write(named[1], text, admin)
             return (1, f"cp: cannot copy '{named[0]}': {problem}") if problem else (0, "")
+        if program == "xdg-open" or (program == "gio" and first == "open"):
+            if admin:
+                return 1, ""
+            wanted = named[1:] if program == "gio" else named
+            for given in wanted:
+                if self.whole(given) not in self.disk and self.whole(given) not in self._folders():
+                    return 2, f"There is no file {given}"
+                self.shown.append(self.whole(given))
+            return 0, "\n".join(f"NozaOS opens {given} when this command has ended. What came of it is said below." for given in wanted)
         if program == "touch":
             return self._each(program, [path for path in named if self.whole(path) not in self.disk], admin,
                               lambda path: self._write(path, "", admin), "cannot touch")
@@ -1196,7 +1239,8 @@ def measured(action_list, level=1):
     """The actions a run at this level of control is about: those the
     model is offered there. Below level 4 that is without what only full
     control has (commands, files), which then cannot run at all."""
-    return {name: action for name, action in action_list.items() if action.get("level", 1) <= level}
+    return {name: action for name, action in action_list.items()
+            if action.get("level", 1) <= level <= action.get("until", 4)}
 
 
 def asks_first(kind, small, level, setting=""):

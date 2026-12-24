@@ -1,0 +1,22 @@
+#!/bin/bash
+# Stands in for xdg-open inside a command of NozaOS Assistant (level 4, "full
+# control"). A command has no screen, so the real one could show nothing and
+# said that all went well. This one only writes down which file was meant.
+# When the command has ended, the assistant opens it outside the command, after
+# its own checks (nozaos_ai/actions.py, open_file), and says what came of it.
+for file in "$@"; do
+    case "${file}" in
+        -*) continue ;;
+        file://*) file="${file#file://}" ;;
+        *://*)
+            echo "A command can open files only, not addresses: ${file}" >&2
+            exit 3
+            ;;
+    esac
+    if [[ ! -e "${file}" ]]; then
+        echo "There is no file ${file}" >&2
+        exit 2
+    fi
+    realpath -zs -- "${file}" >> "${NOZAOS_AI_OPEN:?}" || exit 4
+    echo "NozaOS opens ${file} when this command has ended. What came of it is said below."
+done

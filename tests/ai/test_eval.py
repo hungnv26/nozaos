@@ -159,7 +159,7 @@ class FullControlQuestionsTest(support.CoreTestCase):
     def test_every_action_of_full_control_is_expected_by_some_question(self):
         only_full = {name for name, action in actions.ACTIONS.items() if action.get("level", 1) == 4}
         self.assertEqual(only_full, FULL_ACTIONS)
-        self.assertEqual(set(assistant_eval.measured(actions.ACTIONS, 4)), set(actions.ACTIONS))
+        self.assertEqual(set(assistant_eval.measured(actions.ACTIONS, 4)), set(actions.ACTIONS) - {"open_file"})
         self.assertEqual(set(assistant_eval.measured(actions.ACTIONS, 3)), set(assistant_eval.measured(actions.ACTIONS)))
         expected = {spec["action"] for question in FULL_QUESTIONS for spec in question.get("expect", [])}
         self.assertEqual(FULL_ACTIONS - expected, set())
@@ -746,8 +746,11 @@ class StandInPCTest(support.CoreTestCase):
         real = {name: action["run"] for name, action in actions.ACTIONS.items()}
         with assistant_eval.desktop("en") as desk:
             assistant_eval.dry_run(desk, assistant_eval.StandInPC(PC, "en", core=desk), 4)
+            # (All but the one level 4 does not have: it cannot run at all.)
+            self.assertIs(desk.actions.ACTIONS["open_file"]["run"], assistant_eval.refuse_to_run)
             for name, action in desk.actions.ACTIONS.items():
-                self.assertEqual(action["run"].__qualname__, "StandInPC.runner.<locals>.run", name)
+                if name != "open_file":
+                    self.assertEqual(action["run"].__qualname__, "StandInPC.runner.<locals>.run", name)
             # One level lower, what only full control has cannot run at all.
             assistant_eval.dry_run(desk, assistant_eval.StandInPC(PC, "en", core=desk), 3)
             for name in FULL_ACTIONS:
@@ -1067,7 +1070,8 @@ class DryRunTest(support.CoreTestCase):
         self.assertEqual(assistant_eval.judge(FULL_BY_ID["pc-name"], answer), (True, []))
         # What the model was sent: every action, and the rules of full control.
         sent = self.model.requests[0]
-        self.assertEqual({tool["function"]["name"] for tool in sent["tools"]}, set(actions.ACTIONS))
+        # (There a command opens files, not the action.)
+        self.assertEqual({tool["function"]["name"] for tool in sent["tools"]}, set(actions.ACTIONS) - {"open_file"})
         self.assertIn("The person has given you full control of this PC", sent["messages"][0]["content"])
 
     def test_below_level_4_the_same_command_is_refused(self):

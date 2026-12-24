@@ -195,7 +195,7 @@ from:
 **Test** says whether it answers. Until this is done, the assistant is off.
 
 With a service set up, the assistant can answer questions about NozaOS, explain a
-check-up, open apps and Settings pages, find files by name, and change a few settings
+check-up, open apps, documents and Settings pages, find files by name, and change a few settings
 (light or dark theme, Night Light, volume, language). It makes a small change such as the theme straight away
 and says under its answer what it changed. **It asks before it changes the
 language, downloads updates or restarts a system service**, and the question shows exactly what will happen; restarting

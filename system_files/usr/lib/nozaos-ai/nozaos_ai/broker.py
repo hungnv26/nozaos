@@ -86,7 +86,7 @@ class Broker:
             return []
         level = levels.clamp(settings.get("level"))
         return [name for name, action in actions.ACTIONS.items()
-                if action.get("level", 1) <= level
+                if action.get("level", 1) <= level <= action.get("until", 4)
                 and (not action["needs"] or settings.get(action["needs"]))]
 
     def tools(self, settings):
@@ -141,7 +141,7 @@ class Broker:
         self.carried.append({"action": name, "arguments": logged, "kind": action["kind"], "result": result})
         if on_note and action["kind"] != "read":
             on_note(result)
-        elif on_note and name in ("open_app", "open_settings_page"):
+        elif on_note and name in ("open_app", "open_file", "open_settings_page"):
             on_note(result)
         return result + "\n" + detail if detail else result
 

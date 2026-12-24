@@ -47,7 +47,13 @@ class FullControlCase(support.CoreTestCase):
             self.ran.append(("administrator", arguments, None))
             return self.answers.pop(0) if self.answers else (0, "")
 
-        for name, stand_in in (("as_person", person), ("as_administrator", administrator)):
+        # The files a command wanted to show, for the next command.
+        self.wishes = []
+
+        def opening(argv, seconds=free.TIME):
+            return (*person(argv), self.wishes)
+
+        for name, stand_in in (("as_person", person), ("as_person_opening", opening), ("as_administrator", administrator)):
             patch = mock.patch.object(free, name, stand_in)
             patch.start()
             self.addCleanup(patch.stop)

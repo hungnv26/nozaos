@@ -1,0 +1,8 @@
+#!/bin/bash
+# "gio open" inside a command of NozaOS Assistant: see xdg-open beside this
+# file. Everything else is the real gio.
+if [[ "${1:-}" == open ]]; then
+    shift
+    exec "$(dirname "$0")/xdg-open" "$@"
+fi
+exec /usr/bin/gio "$@"

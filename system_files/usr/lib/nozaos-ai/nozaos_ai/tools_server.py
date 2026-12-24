@@ -48,8 +48,10 @@ def offered(broker, settings):
     """The actions a coding agent gets: what the person's settings offer the
     assistant, and of that only what reads."""
     return [name for name in broker.offered(settings)
+            # A program in a terminal opens a file itself.
+            if name != "open_file"
             # Level 4 has a "read" of its own (read_file); it stays the assistant's.
-            if actions.ACTIONS[name]["kind"] == "read" and actions.ACTIONS[name].get("level", 1) == 1]
+            and actions.ACTIONS[name]["kind"] == "read" and actions.ACTIONS[name].get("level", 1) == 1]
 
 
 def tools(broker, settings):
