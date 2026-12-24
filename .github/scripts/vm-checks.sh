@@ -1306,6 +1306,142 @@ check "A notice that offers help can be worked out, and switched off" notices_wo
 check "The timer for the notices is running" notice_timer_runs
 check "Vietnamese: the ask box, the notices and the first-start page" front_door_in_vietnamese
 
+### Screen help (change plan 8h)
+# The assistant sees the screen only through its action look_at_screen. Run
+# here with nobody to say yes: the question is put, it says where the picture
+# would go, and no picture is taken. (At levels 3 and 4 nothing is asked, by
+# the owner's choice; there is nothing to check then.)
+screen_help_asks_first() {
+    if ai level | grep -q -E '^\* [34] '; then
+        return 0
+    fi
+    # Not through ai_do: that runs in the session's language, and the
+    # question is looked for in English here.
+    ai "do" look_at_screen > "${WORK}/ai-screen.txt" 2>&1
+    if ! grep -q 'Let the assistant see your screen?' "${WORK}/ai-screen.txt" ||
+        ! grep -q 'sent to your AI service' "${WORK}/ai-screen.txt" ||
+        ! grep -q 'did not allow' "${WORK}/ai-screen.txt"; then
+        cat "${WORK}/ai-screen.txt"
+        return 1
+    fi
+    ai activity | head -n 1 | grep -q -E ' no +look_at_screen ' || { ai activity | head -n 2; return 1; }
+    # The panel is told to step aside for the picture.
+    busctl --user --timeout=30 introspect org.nozaos.AI /org/nozaos/AI org.nozaos.AI1 | grep -q '^\.Aside ' ||
+        { echo "the service has no Aside signal"; return 1; }
+}
+# The picture itself, taken the way the assistant takes it: a JPEG file.
+screen_can_be_pictured() {
+    local folder start status=0
+    folder="$(mktemp -d)"
+    spectacle --background --nonotify --fullscreen --output "${folder}/screen.jpg" > /dev/null 2>&1
+    start="$(head -c 3 "${folder}/screen.jpg" 2> /dev/null | od -An -tx1 | tr -d ' \n')"
+    if [[ "${start}" != "ffd8ff" ]] || (($(stat -c %s "${folder}/screen.jpg") < 1000)); then
+        echo "no JPEG picture: starts with '${start}'"
+        status=1
+    fi
+    rm -rf "${folder}"
+    return "${status}"
+}
+screen_help_in_vietnamese() {
+    says nozaos-ai "Let the assistant see your screen?" "Cho trợ lý xem màn hình của bạn?" &&
+        says nozaos-ai "Looked at the screen." "Đã xem màn hình."
+}
+check "Looking at the screen asks first, and a missing yes takes no picture" screen_help_asks_first
+check "A picture of the screen can be taken as the assistant takes it" screen_can_be_pictured
+check "Vietnamese: screen help" screen_help_in_vietnamese
+
+### Coding agents (change plan 8j)
+# NozaOS ships no coding agent. It knows two, says whether each is installed,
+# and offers an agent its tools, which only look things up.
+agents_are_listed() {
+    local offered
+    ai agents > "${WORK}/ai-agents.txt" 2>&1 || { cat "${WORK}/ai-agents.txt"; return 1; }
+    if ! grep -q '^claude .*Claude Code (Anthropic)' "${WORK}/ai-agents.txt" ||
+        ! grep -q '^codex .*Codex (OpenAI)' "${WORK}/ai-agents.txt"; then
+        cat "${WORK}/ai-agents.txt"
+        return 1
+    fi
+    offered="$(busctl --user --timeout=30 introspect org.nozaos.AI /org/nozaos/AI org.nozaos.AI1)" || return 1
+    if ! grep -q '^\.Agents ' <<< "${offered}" || ! grep -q '^\.AgentStep ' <<< "${offered}"; then
+        echo "the service has no Agents or AgentStep"
+        return 1
+    fi
+    # None comes with the image: installing one is the person's own step.
+    if [[ -e /usr/bin/claude || -e /usr/bin/codex ]]; then
+        echo "a coding agent is part of the image"
+        return 1
+    fi
+}
+# The tools server, spoken to as an agent speaks to it: it starts, lists only
+# tools that read, hands out a guide, and refuses a change.
+tools_server_only_reads() {
+    printf '%s\n' \
+        '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check","version":"1"}}}' \
+        '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+        '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+        '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"read_skill","arguments":{"name":"nozaos-system"}}}' \
+        '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"set_setting","arguments":{"name":"theme","value":"dark"}}}' \
+        '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"run_command","arguments":{"command":"id"}}}' |
+        timeout 60 nozaos-ai tools-server > "${WORK}/ai-tools-server.txt" 2> "${WORK}/ai-tools-server.err" ||
+        { cat "${WORK}/ai-tools-server.err"; return 1; }
+    python3 - "${WORK}/ai-tools-server.txt" << 'PY'
+import json
+import sys
+
+answers = {}
+for line in open(sys.argv[1], encoding="utf-8"):
+    answer = json.loads(line)
+    answers[answer["id"]] = answer.get("result") or answer
+problems = []
+if sorted(answers) != [1, 2, 3, 4, 5]:
+    problems.append("answers to: %s" % sorted(answers))
+else:
+    if answers[1].get("serverInfo", {}).get("name") != "nozaos":
+        problems.append("the start: %s" % answers[1])
+    names = [tool["name"] for tool in answers[2].get("tools", [])]
+    changing = {"set_setting", "install_updates", "restart_service", "look_at_screen", "run_command", "write_file", "read_file"}
+    if not names or changing & set(names):
+        problems.append("tools offered: %s" % names)
+    if "read_skill" in names and (answers[3].get("isError") or "NozaOS" not in answers[3]["content"][0]["text"]):
+        problems.append("the guide: %s" % str(answers[3])[:200])
+    for number in (4, 5):
+        if not answers[number].get("isError") or not answers[number]["content"][0]["text"].startswith("Refused"):
+            problems.append("a change was not refused: %s" % str(answers[number])[:200])
+print("\n".join(problems))
+sys.exit(1 if problems else 0)
+PY
+}
+# Connecting writes what the agent's maker documents, and disconnecting takes
+# exactly that away. Tried on a stand-in in a folder of its own, so that
+# nothing of the person's is touched.
+agent_connects_and_disconnects() {
+    local home status=0
+    home="$(mktemp -d)"
+    mkdir -p "${home}/.local/bin" "${home}/.codex"
+    printf '#!/bin/sh\n' > "${home}/.local/bin/codex"
+    chmod +x "${home}/.local/bin/codex"
+    printf 'model = "x"\n' > "${home}/.codex/config.toml"
+    HOME="${home}" ai agents connect codex > /dev/null 2>&1 || status=1
+    grep -q -x '\[mcp_servers.nozaos\]' "${home}/.codex/config.toml" || status=1
+    grep -q -x 'command = "nozaos-ai"' "${home}/.codex/config.toml" || status=1
+    HOME="${home}" ai agents | grep -q "^codex .*: installed, has NozaOS's tools" || status=1
+    HOME="${home}" ai agents disconnect codex > /dev/null 2>&1 || status=1
+    [[ "$(cat "${home}/.codex/config.toml")" == 'model = "x"' ]] || status=1
+    ((status == 0)) || { echo "after connecting and disconnecting:"; cat "${home}/.codex/config.toml"; }
+    rm -rf "${home}"
+    return "${status}"
+}
+agents_in_vietnamese() {
+    says kcm_nozaos_ai "Coding agents" "Trợ lý lập trình" &&
+        says kcm_nozaos_ai "Connect" "Kết nối" &&
+        says nozaos-ai "{name} is not installed yet." "{name} chưa được cài đặt." &&
+        says nozaos-ai "Press Enter to install, or close this window to leave it. " "Nhấn Enter để cài đặt, hoặc đóng cửa sổ này để bỏ qua. "
+}
+check "The two coding agents are listed, and none is part of the image" agents_are_listed
+check "The tools a coding agent gets only look things up" tools_server_only_reads
+check "Connecting an agent writes its maker's setting and disconnecting removes it" agent_connects_and_disconnects
+check "Vietnamese: coding agents" agents_in_vietnamese
+
 ### Start-up jobs
 # Fedora's job that marks a start-up as good failed at every sign-in where the
 # boot folder is read-only (incident 2026-12-24), and nothing was looking. It

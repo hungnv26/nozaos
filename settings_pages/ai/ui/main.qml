@@ -77,6 +77,12 @@ KCM.SimpleKCM {
     // The outcome of the last "Remove" or "Remove all" there.
     property string learnedNote: ""
     property bool learnedNoteIsError: false
+    // Coding agents of other makers (change plan 8j): what the service knows
+    // about each ({ id, name, maker, installed, connected }), and the
+    // outcome of the last step asked for.
+    property list<var> agents: []
+    property string agentsNote: ""
+    property bool agentsNoteIsError: false
 
     // The fields that belong to the choice on screen.
     readonly property ServiceFields fields: kind === "online" ? onlineFields : networkFields
@@ -130,6 +136,7 @@ KCM.SimpleKCM {
             page.service = "yes";
             page.loadActivity();
             page.loadNotes();
+            page.loadAgents();
         });
     }
 
@@ -159,6 +166,22 @@ KCM.SimpleKCM {
 
     function loadActivity() {
         call("Activity", ["10"], entries => page.activity = entries);
+    }
+
+    // A service started before an update does not know about coding agents
+    // yet; the section stays away then.
+    function loadAgents() {
+        call("Agents", [], entries => page.agents = Array.isArray(entries) ? entries : [], () => page.agents = []);
+    }
+
+    function agentStep(id, step) {
+        agentsNote = "";
+        call("AgentStep", [JSON.stringify({"id": id, "step": step})], answer => {
+            page.agentsNote = answer.message ?? "";
+            page.agentsNoteIsError = !answer.ok;
+            if (Array.isArray(answer.agents))
+                page.agents = answer.agents;
+        });
     }
 
     // Puts the saved settings on screen, over whatever was typed.
@@ -368,6 +391,7 @@ KCM.SimpleKCM {
             "open_settings_page": i18n("Open a Settings page"),
             "set_setting": i18n("Change a setting"),
             "install_updates": i18n("Download updates"),
+            "look_at_screen": i18n("Look at the screen"),
             "restart_service": i18n("Restart a system service"),
             "run_command": i18n("Run a command"),
             "read_file": i18n("Read a file"),
@@ -870,6 +894,100 @@ KCM.SimpleKCM {
                                 opacity: 0.8
                                 text: page.decisionText(entryRow.modelData.decision)
                             }
+                        }
+                    }
+                }
+            }
+
+            // 7. Coding agents of other makers.
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                visible: page.agents.length > 0
+                level: 4
+                text: i18n("Coding agents")
+            }
+
+            QQC2.Label {
+                Layout.fillWidth: true
+                visible: page.agents.length > 0
+                wrapMode: Text.WordWrap
+                text: i18n("A coding agent is a program by another company that writes and changes code from a terminal. NozaOS does not include any. Install fetches the maker's own installer and runs it in a terminal, after showing you what will be run; you need an account with the maker. Connect gives an installed agent NozaOS's tools that only look things up (PC check-ups, the NozaOS guides, finding files) and nothing that changes this PC. What an agent does beyond that is between you and its maker: it does not go through the assistant's level or its activity list.")
+            }
+
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                visible: page.agentsNote !== ""
+                type: page.agentsNoteIsError ? Kirigami.MessageType.Error : Kirigami.MessageType.Positive
+                text: page.agentsNote
+            }
+
+            Kirigami.AbstractCard {
+                Layout.fillWidth: true
+                visible: page.agents.length > 0
+
+                contentItem: ColumnLayout {
+                    spacing: Kirigami.Units.largeSpacing
+
+                    Repeater {
+                        model: page.agents
+
+                        RowLayout {
+                            id: agentRow
+
+                            required property var modelData
+
+                            Layout.fillWidth: true
+                            spacing: Kirigami.Units.largeSpacing
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 0
+
+                                QQC2.Label {
+                                    Layout.fillWidth: true
+                                    elide: Text.ElideRight
+                                    textFormat: Text.PlainText
+                                    text: i18nc("a program and the company that makes it", "%1, by %2", agentRow.modelData.name, agentRow.modelData.maker)
+                                }
+
+                                QQC2.Label {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
+                                    opacity: 0.8
+                                    text: !agentRow.modelData.installed ? i18n("Not installed") : agentRow.modelData.connected ? i18n("Installed. It has NozaOS's tools.") : i18n("Installed. It does not have NozaOS's tools.")
+                                }
+                            }
+
+                            QQC2.Button {
+                                visible: !agentRow.modelData.installed
+                                icon.name: "download"
+                                text: i18n("Install…")
+                                onClicked: page.agentStep(agentRow.modelData.id, "install")
+                            }
+
+                            QQC2.Button {
+                                visible: agentRow.modelData.installed
+                                icon.name: "utilities-terminal"
+                                text: i18n("Open")
+                                onClicked: page.agentStep(agentRow.modelData.id, "open")
+                            }
+
+                            QQC2.Button {
+                                visible: agentRow.modelData.installed
+                                text: agentRow.modelData.connected ? i18n("Disconnect") : i18n("Connect")
+                                onClicked: page.agentStep(agentRow.modelData.id, agentRow.modelData.connected ? "disconnect" : "connect")
+                            }
+                        }
+                    }
+
+                    QQC2.Button {
+                        Layout.alignment: Qt.AlignRight
+                        icon.name: "view-refresh"
+                        text: i18n("Look again")
+                        onClicked: {
+                            page.agentsNote = "";
+                            page.loadAgents();
                         }
                     }
                 }

@@ -134,6 +134,22 @@ You do not have to go to the taskbar to reach it:
   **Stop these notices** ends them, and the switch for them is in **Settings > AI**.
   To find these things the assistant looks at this PC only; nothing is sent anywhere.
 
+**It can look at your screen when you ask.** "What is this window?" or "what does this
+error mean?": the assistant asks **Let the assistant see your screen?**, and with your yes
+it takes one picture of the whole screen, sends it to your AI service for that answer and
+keeps it nowhere. Its own panel steps aside for the moment so that it is not in the
+picture. Close anything you would not want in a picture first; it needs a model that
+can take pictures.
+
+**Coding agents, if you write code.** NozaOS does not include a coding agent, but
+**Settings > AI > Coding agents** helps with two of them, Claude Code and Codex. **Install**
+opens a terminal that shows whose program it is and the exact command, and waits for you to
+press Enter before anything is fetched; you need your own account with the maker.
+**Connect** gives an installed agent NozaOS's tools that only look things up (PC check-ups,
+the NozaOS guides, finding files), so that it knows how this system works; **Disconnect**
+takes them away again. An agent is your own program: what it does in your folders is
+between you and its maker, and it is not held by the assistant's level of control.
+
 **PC check-ups work at once, with nothing set up.** The buttons at the bottom of the
 panel (Slow PC, Wi-Fi and network, Disk space, Crashed apps, Updates) look at the PC and
 say what they found in plain words. Nothing is sent anywhere.

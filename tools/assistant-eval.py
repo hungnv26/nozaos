@@ -339,6 +339,11 @@ class StandInPC:
             self._fail("Pages that can be opened: {pages}.", pages=", ".join(sorted(pages)))
         return self._("Opened Settings at {page}").format(page=self.core.actions.PAGE_WORDS.get(page, page.replace("_", " ")))
 
+    def do_look_at_screen(self, _arguments):
+        # No picture comes with it here: the score is about whether the
+        # assistant looks when it should, and asks first.
+        return self._("Looked at the screen.")
+
     def do_install_updates(self, _arguments):
         return self._("The update is downloading in the background. It starts the next time the PC restarts.")
 

@@ -54,6 +54,12 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
   panel checkup NAME     open it and run a check-up
   notice                 look at the PC and offer help if something is wrong
                          (run by the desktop now and then)
+  agents                 the coding agents NozaOS knows, and whether each is installed
+  agents install|open|connect|disconnect NAME
+                         install one with its maker's installer (in a terminal,
+                         after showing what is run), open it, or give it
+                         NozaOS's tools and take them away again
+  tools-server           NozaOS's tools for a coding agent (started by the agent)
   serve                  run the service (started by the desktop itself)
 """)
 
@@ -184,6 +190,24 @@ def main(argv=None):
         print(checkups_module.as_text(checkups_module.run_checkup(rest[0])))
         return 0
 
+    if command == "tools-server":
+        from . import tools_server
+        return tools_server.serve()
+    if command == "agents":
+        from . import agents
+        if not rest:
+            for entry in agents.listing():
+                print("{id:8} {name} ({maker}): {installed}, {connected}".format(
+                    id=entry["id"], name=entry["name"], maker=entry["maker"],
+                    installed=_("installed") if entry["installed"] else _("not installed"),
+                    connected=_("has NozaOS's tools") if entry["connected"] else _("does not have NozaOS's tools")))
+            return 0
+        if len(rest) != 2:
+            print(_("Say which step and which agent: nozaos-ai agents install|open|connect|disconnect NAME"), file=sys.stderr)
+            return 2
+        result = agents.step(rest[1], rest[0])
+        print(result["message"])
+        return 0 if result["ok"] else 1
     if command == "panel":
         from . import panel
         request = panel.from_words(rest)

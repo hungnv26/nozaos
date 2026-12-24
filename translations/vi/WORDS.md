@@ -218,3 +218,4 @@ rules above; the user approved the list as it stood before these.
 | What the assistant has learned | Những gì trợ lý đã học được |
 | note (kept by the assistant) | ghi chú |
 | Stable / Testing (versions) | Ổn định / Thử nghiệm |
+| coding agent (another maker's program that writes code) | trợ lý lập trình |

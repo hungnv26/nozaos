@@ -125,6 +125,23 @@ and with `dry-run` only prints it.
 The notice about a crash is the assistant's own. Notifications that other programs show
 when they fail belong to those programs, and nothing can add a button to them.
 
+## Seeing the screen
+
+`look_at_screen` is the only way the assistant sees the screen. It is listed as a change
+although nothing on the PC changes, because a picture of the screen leaves the PC: at
+levels 1 and 2 the person is asked each time ("Let the assistant see your screen?", with
+where the picture goes), at levels 3 and 4 nothing is asked, as with everything else
+there. Each look is in the activity log and shows as a note under the answer.
+
+The service sends the signal `Aside("hide")` just before and `Aside("show")` just after,
+and the panel closes for that moment, so that the picture shows what the person was
+looking at and not the panel. The picture (JPEG, taken with the desktop's own screenshot
+program) is sent to the model as an `image_url` part of a user message placed right
+after the action's result, for this one answer. It is not written to the history, the
+log or a file, and a follow-up question does not carry it: the assistant looks again.
+A model that cannot take pictures answers with the service's own error. Reading the text
+of a picture on the PC itself, without a service, is not built.
+
 ## PC check-ups
 
 | Method | Takes | Returns |
@@ -155,6 +172,7 @@ The model can ask for these; every one goes through the broker in `broker.py`.
 | `open_settings_page(page)` | read | Opens Settings at a page |
 | `set_setting(name, value)` | change | `theme` (light, dark), `night_light` (on, off), `volume` (0 to 100), `mute` (on, off) |
 | `install_updates()` | change | Downloads waiting system updates; they start at the next restart |
+| `look_at_screen()` | change | Takes a picture of the whole screen and shows it to the model for this answer (below) |
 | `restart_service(name)` | admin | `NetworkManager`, `bluetooth` or `cups`, through the system's password dialog |
 
 These ten exist only at level 4, "full control" (below it the model is not told about
@@ -312,6 +330,45 @@ person chose, with the question it fits.
 `ClearHistory` also forgets what was carried out in each conversation (the table
 `steps`, from which notes are written); it leaves feedback and notes alone.
 
+## Coding agents
+
+A coding agent is another maker's program that writes and changes code from a terminal,
+with that maker's model behind it. NozaOS ships none. `agents.py` knows two, Claude Code
+(Anthropic) and Codex (OpenAI), and does four things with them, each only when the person
+asks (Settings > AI > Coding agents, or `nozaos-ai agents …`):
+
+| Step | What happens |
+| --- | --- |
+| `install` | A terminal opens, says whose program this is and shows the command, and waits for Enter. Only then is the maker's own installer fetched and run (`curl -fsSL https://claude.ai/install.sh \| bash`, `curl -fsSL https://chatgpt.com/codex/install.sh \| sh`). It installs for that person alone, in their home folder. Closing the window leaves everything as it was |
+| `open` | The agent in a terminal, in the home folder |
+| `connect` | Gives the agent NozaOS's tools, the way its maker documents: for Claude Code `claude mcp add --scope user --transport stdio nozaos -- nozaos-ai tools-server`, and NozaOS's guides as links in `~/.claude/skills/` (only where no skill of that name is already there); for Codex a section `[mcp_servers.nozaos]` in `~/.codex/config.toml` |
+| `disconnect` | Takes away exactly what `connect` gave: the server entry, the links that point into `/usr/share/nozaos/skills`, the section |
+
+| Call | Takes | Gives back |
+| --- | --- | --- |
+| `Agents()` | | list of `{"id", "name", "maker", "about", "installed", "connected"}` |
+| `AgentStep(json)` | `{"id": "claude"\|"codex", "step": "install"\|"open"\|"connect"\|"disconnect"}` | `{"ok", "message", "agents"}` |
+
+**The tools server.** `nozaos-ai tools-server` speaks the Model Context Protocol over its
+standard input and output (one JSON-RPC message a line; `initialize`, `ping`,
+`tools/list`, `tools/call`). The agent starts it; it is not a service and listens on
+nothing. It offers the actions of kind "read" from the list below (`run_checkup`,
+`read_skill`, `find_files`, `get_setting`, `open_app`, `open_settings_page`), under the
+person's own switches: no check-ups when they are not shared, nothing when actions are
+off. Every call goes through the permission broker and into the activity log. A call for
+anything else, at any level of control, is refused, logged as refused, and nothing runs:
+a change is asked about in a dialog that NozaOS draws, and a program in a terminal has
+none.
+
+What an agent does with its own tools (its own file edits and commands) is outside NozaOS:
+it runs as the person, under the agent's own permission rules and the person's account
+with its maker. It does not pass the assistant's level, and it is not in the activity
+list. Settings > AI says so.
+
+How each maker wants it done was read on 2026-12-24 from
+`https://code.claude.com/docs/en/setup`, `…/en/mcp`, `…/en/skills` and from
+`https://github.com/openai/codex` and `https://developers.openai.com/codex/mcp`.
+
 ## Languages
 
 Every text the core returns for a person to read is in the desktop's language: `message`
@@ -341,7 +398,8 @@ language that is and to answer in it, unless the person writes in another one.
 
 `nozaos-ai` does the same from a terminal: `status`, `set`, `set-key`, `test`, `models`,
 `ask "…"`, `checkups`, `checkup NAME`, `explain NAME`, `activity`, `undo`, `skills`,
-`panel …` and `notice` (above), and
+`panel …` and `notice` (above), `agents`, `agents install|open|connect|disconnect NAME` and
+`tools-server` (Coding agents, above), and
 for feedback and notes `helped`, `not-helped` (about the newest answer, or with a
 check-up's name about that check-up), `feedback`, `notes`, `note NAME`, `forget NAME` and
 `forget all`; `set keep_notes=no` is the switch. `helped` waits until the note is written

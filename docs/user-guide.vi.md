@@ -159,6 +159,22 @@ Bạn không cần quay về thanh tác vụ mới gặp được trợ lý:
   đặt > AI**. Để tìm ra những việc này, trợ lý chỉ xem trên máy tính này; không có gì
   được gửi đi đâu cả.
 
+**Trợ lý có thể xem màn hình khi bạn yêu cầu.** "Cửa sổ này là gì?" hay "lỗi này nghĩa là
+gì?": trợ lý hỏi **Cho trợ lý xem màn hình của bạn?**, và khi bạn đồng ý, trợ lý chụp một
+ảnh toàn bộ màn hình, gửi đến dịch vụ AI của bạn để trả lời câu hỏi đó và không lưu ảnh ở
+đâu cả. Bảng trợ lý tự lánh đi trong lúc chụp để không nằm trong ảnh. Hãy đóng trước những
+gì bạn không muốn có trong ảnh; tính năng này cần một mô hình nhận được hình ảnh.
+
+**Trợ lý lập trình, nếu bạn viết mã.** NozaOS không kèm sẵn trợ lý lập trình nào, nhưng
+**Cài đặt > AI > Trợ lý lập trình** giúp bạn với hai trợ lý: Claude Code và Codex. Nút
+**Cài đặt** mở một cửa sổ Terminal cho biết đó là chương trình của ai và đúng câu lệnh sẽ
+chạy, rồi chờ bạn nhấn Enter trước khi tải bất cứ thứ gì; bạn cần tài khoản riêng với hãng
+làm ra chương trình. Nút **Kết nối** cấp cho một trợ lý đã cài đặt các công cụ của NozaOS
+chỉ dùng để tra cứu (kiểm tra máy tính, các hướng dẫn của NozaOS, tìm tệp), để nó hiểu hệ
+thống này hoạt động thế nào; nút **Ngắt kết nối** thu lại các công cụ đó. Trợ lý lập trình
+là chương trình của riêng bạn: việc nó làm trong các thư mục của bạn là chuyện giữa bạn và
+hãng làm ra nó, và không chịu mức kiểm soát của trợ lý NozaOS.
+
 **Các lượt kiểm tra máy tính dùng được ngay, không cần thiết lập gì.** Các nút ở cuối
 bảng (Máy chậm, Wi-Fi và mạng, Dung lượng đĩa, Ứng dụng bị lỗi, Cập nhật) xem xét máy tính
 và nói điều tìm thấy bằng lời lẽ dễ hiểu. Không có gì được gửi đi đâu cả.

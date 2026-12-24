@@ -127,7 +127,8 @@ class NothingChangesWithoutAYes(BrokerTestCase):
         work.assert_called_once()
 
     def test_every_change_and_admin_action_asks(self):
-        samples = {"set_setting": {"name": "mute", "value": "on"}, "install_updates": {}, "restart_service": {"name": "cups"}}
+        samples = {"set_setting": {"name": "mute", "value": "on"}, "install_updates": {}, "look_at_screen": {},
+                   "restart_service": {"name": "cups"}}
         # What there is below full control. Level 4's own actions never ask
         # (that is the level); test_full_control.py has those.
         changing = [name for name, action in actions.ACTIONS.items() if action["kind"] != "read" and action["level"] < 4]

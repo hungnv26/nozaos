@@ -299,6 +299,7 @@ msgid "More than one app matches: {names}."
 msgstr "Có nhiều ứng dụng trùng khớp: {names}."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
 msgid "Opened {name}"
 msgstr "Đã mở {name}"
 
@@ -359,6 +360,26 @@ msgstr "Tải về bản cập nhật hệ thống ngay bây giờ?"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "They are installed next to the running system and start the next time the PC restarts."
 msgstr "Bản cập nhật được cài đặt bên cạnh hệ thống đang chạy và có hiệu lực ở lần khởi động lại máy tính tới."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "This PC has no program that takes a picture of the screen."
+msgstr "Máy tính này không có chương trình chụp ảnh màn hình."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The picture of the screen could not be taken."
+msgstr "Không chụp được ảnh màn hình."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Looked at the screen."
+msgstr "Đã xem màn hình."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Let the assistant see your screen?"
+msgstr "Cho trợ lý xem màn hình của bạn?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "A picture of the whole screen, as it is now, is sent to your AI service for this answer. It is not kept on this PC."
+msgstr "Một ảnh chụp toàn bộ màn hình, đúng như lúc này, được gửi đến dịch vụ AI của bạn để trả lời câu hỏi này. Ảnh không được lưu lại trên máy tính này."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "Restart the PC?"
@@ -523,6 +544,58 @@ msgstr "Đã xong: {step} {name}"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "Change the system service {name}?"
 msgstr "Thay đổi dịch vụ hệ thống {name}?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "This PC has no terminal to run it in."
+msgstr "Máy tính này không có Terminal để chạy."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "The terminal could not be started."
+msgstr "Không mở được Terminal."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "{name} is a program by {maker}. NozaOS did not make it and has not checked it."
+msgstr "{name} là chương trình của {maker}. NozaOS không làm ra và chưa kiểm tra chương trình này."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "This fetches and runs {maker}'s own installer:"
+msgstr "Lệnh sau tải về và chạy trình cài đặt của chính {maker}:"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "It is installed for you alone, in your home folder. To use it you need an account with {maker}."
+msgstr "Chương trình chỉ được cài đặt cho riêng bạn, trong thư mục cá nhân của bạn. Để dùng, bạn cần có tài khoản với {maker}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "Press Enter to install, or close this window to leave it. "
+msgstr "Nhấn Enter để cài đặt, hoặc đóng cửa sổ này để bỏ qua. "
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "Done. Press Enter to close this window. "
+msgstr "Xong. Nhấn Enter để đóng cửa sổ này. "
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "A terminal has opened. The installer starts when you press Enter there."
+msgstr "Một cửa sổ Terminal đã mở. Trình cài đặt bắt đầu khi bạn nhấn Enter ở đó."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "{name} is not installed yet."
+msgstr "{name} chưa được cài đặt."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "{name} did not answer."
+msgstr "{name} không trả lời."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "{name} now has NozaOS's tools. It takes effect the next time it is opened."
+msgstr "{name} đã có các công cụ của NozaOS. Thay đổi có hiệu lực từ lần mở tiếp theo."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "{name} no longer has NozaOS's tools."
+msgstr "{name} không còn các công cụ của NozaOS nữa."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/agents.py
+msgid "That is not something NozaOS can do with a coding agent."
+msgstr "NozaOS không làm được việc đó với một trợ lý lập trình."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/assistant.py
 msgid "Looked at a note from earlier on this PC: {problem}"
@@ -855,6 +928,12 @@ msgid ""
 "  panel checkup NAME     open it and run a check-up\n"
 "  notice                 look at the PC and offer help if something is wrong\n"
 "                         (run by the desktop now and then)\n"
+"  agents                 the coding agents NozaOS knows, and whether each is installed\n"
+"  agents install|open|connect|disconnect NAME\n"
+"                         install one with its maker's installer (in a terminal,\n"
+"                         after showing what is run), open it, or give it\n"
+"                         NozaOS's tools and take them away again\n"
+"  tools-server           NozaOS's tools for a coding agent (started by the agent)\n"
 "  serve                  run the service (started by the desktop itself)\n"
 msgstr ""
 "nozaos-ai [--direct] LỆNH\n"
@@ -892,6 +971,12 @@ msgstr ""
 "  panel checkup TÊN      mở bảng và chạy một lượt kiểm tra\n"
 "  notice                 xem qua máy tính và đề nghị giúp nếu có gì không ổn\n"
 "                         (hệ thống tự chạy lệnh này thỉnh thoảng)\n"
+"  agents                 các trợ lý lập trình mà NozaOS biết, và từng cái đã được cài đặt chưa\n"
+"  agents install|open|connect|disconnect TÊN\n"
+"                         cài đặt một trợ lý bằng trình cài đặt của hãng làm ra nó\n"
+"                         (trong Terminal, sau khi cho bạn xem lệnh sẽ chạy), mở nó,\n"
+"                         hoặc cấp cho nó các công cụ của NozaOS rồi thu lại\n"
+"  tools-server           các công cụ của NozaOS cho một trợ lý lập trình (do trợ lý đó khởi động)\n"
 "  serve                  chạy dịch vụ (hệ thống tự khởi động dịch vụ này)\n"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
@@ -909,6 +994,26 @@ msgstr "Thiết lập được viết theo dạng TÊN=GIÁ_TRỊ."
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Check-ups: {names}"
 msgstr "Các lượt kiểm tra: {names}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "installed"
+msgstr "đã cài đặt"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "not installed"
+msgstr "chưa cài đặt"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "has NozaOS's tools"
+msgstr "có các công cụ của NozaOS"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "does not have NozaOS's tools"
+msgstr "không có các công cụ của NozaOS"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Say which step and which agent: nozaos-ai agents install|open|connect|disconnect NAME"
+msgstr "Hãy cho biết bước nào và trợ lý nào: nozaos-ai agents install|open|connect|disconnect TÊN"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "The assistant's panel could not be reached."

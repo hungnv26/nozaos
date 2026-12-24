@@ -63,6 +63,10 @@ msgid "Download updates"
 msgstr "Tải bản cập nhật về"
 
 #. settings_pages/ai/ui/main.qml
+msgid "Look at the screen"
+msgstr "Xem màn hình"
+
+#. settings_pages/ai/ui/main.qml
 msgid "Restart a system service"
 msgstr "Khởi động lại một dịch vụ hệ thống"
 
@@ -341,6 +345,51 @@ msgstr "Hoàn tác thay đổi gần nhất"
 #. settings_pages/ai/ui/main.qml
 msgid "Nothing yet. What the assistant does on this PC, and what it was not allowed to do, is listed here."
 msgstr "Chưa có gì. Những việc trợ lý làm trên máy tính này, và những việc nó không được phép làm, sẽ được liệt kê ở đây."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Coding agents"
+msgstr "Trợ lý lập trình"
+
+#. settings_pages/ai/ui/main.qml
+msgid "A coding agent is a program by another company that writes and changes code from a terminal. NozaOS does not include any. Install fetches the maker's own installer and runs it in a terminal, after showing you what will be run; you need an account with the maker. Connect gives an installed agent NozaOS's tools that only look things up (PC check-ups, the NozaOS guides, finding files) and nothing that changes this PC. What an agent does beyond that is between you and its maker: it does not go through the assistant's level or its activity list."
+msgstr "Trợ lý lập trình là chương trình của một hãng khác, viết và sửa mã nguồn từ Terminal. NozaOS không kèm sẵn trợ lý nào. Nút Cài đặt tải trình cài đặt của chính hãng đó về và chạy trong Terminal, sau khi cho bạn xem lệnh sẽ chạy; bạn cần có tài khoản với hãng đó. Nút Kết nối cấp cho một trợ lý đã cài đặt các công cụ của NozaOS chỉ dùng để tra cứu (kiểm tra máy tính, các hướng dẫn của NozaOS, tìm tệp) và không có công cụ nào thay đổi máy tính này. Những gì một trợ lý lập trình làm ngoài phần đó là việc giữa bạn và hãng làm ra nó: không đi qua mức kiểm soát của trợ lý NozaOS và không có trong danh sách hoạt động."
+
+#. settings_pages/ai/ui/main.qml
+msgctxt "a program and the company that makes it"
+msgid "%1, by %2"
+msgstr "%1, của %2"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Not installed"
+msgstr "Chưa cài đặt"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Installed. It has NozaOS's tools."
+msgstr "Đã cài đặt. Đã có các công cụ của NozaOS."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Installed. It does not have NozaOS's tools."
+msgstr "Đã cài đặt. Chưa có các công cụ của NozaOS."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Install…"
+msgstr "Cài đặt…"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Open"
+msgstr "Mở"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Connect"
+msgstr "Kết nối"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Look again"
+msgstr "Kiểm tra lại"
 
 #. settings_pages/ai/ui/main.qml
 msgid "Service:"

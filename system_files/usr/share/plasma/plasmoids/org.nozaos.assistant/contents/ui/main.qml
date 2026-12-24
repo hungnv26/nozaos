@@ -519,6 +519,12 @@ PlasmoidItem {
         function dbusOpened(request) {
             root.handle(root.parse(String(request)) ?? {});
         }
+
+        // The assistant is about to take a picture of the screen, which the
+        // person allowed: the panel is not to be in it.
+        function dbusAside(what) {
+            root.expanded = String(what) !== "hide";
+        }
     }
 
     compactRepresentation: AskBox {

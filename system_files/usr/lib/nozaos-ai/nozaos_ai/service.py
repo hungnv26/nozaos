@@ -15,7 +15,7 @@ import dbus.mainloop.glib
 import dbus.service
 from gi.repository import GLib
 
-from . import panel
+from . import actions, agents, panel
 from .core import Core
 from .i18n import _
 
@@ -42,6 +42,7 @@ class Service(dbus.service.Object):
         self.core = Core()
         self.loop = loop
         self.last_used = time.monotonic()
+        actions.screen_hook = self.step_aside
         GLib.timeout_add_seconds(60, self._stop_when_idle)
 
     def _stop_when_idle(self):
@@ -69,6 +70,16 @@ class Service(dbus.service.Object):
     @dbus.service.signal(INTERFACE, signature="s")
     def Opened(self, request):
         """Tells the assistant's panel to open. The request is JSON; see panel.py."""
+
+    @dbus.service.signal(INTERFACE, signature="s")
+    def Aside(self, what):
+        """"hide": the panel closes for a moment, so that a picture of the
+        screen is taken without it; "show": it comes back."""
+
+    def step_aside(self, what):
+        # Called from the thread an action runs in; signals go out from the
+        # main loop.
+        GLib.idle_add(lambda: self.Aside("hide" if what == "hide" else "show") and False)
 
     @method("s")
     def Open(self, request, reply, error):
@@ -172,6 +183,17 @@ class Service(dbus.service.Object):
     @method()
     def RemoveNotes(self, reply, error):
         self._later(self.core.remove_notes, reply)
+
+    # -- coding agents ----------------------------------------------------
+    @method()
+    def Agents(self, reply, error):
+        self._later(agents.listing, reply)
+
+    @method("s")
+    def AgentStep(self, request, reply, error):
+        request = _json(request, {})
+        request = request if isinstance(request, dict) else {}
+        self._later(lambda: agents.step(str(request.get("id", "")), str(request.get("step", ""))), reply)
 
 
 def serve():
