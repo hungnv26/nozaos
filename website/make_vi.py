@@ -248,11 +248,11 @@ T = [
 ('<p class="file">SHA-256 checksum: ', '<p class="file">Mã kiểm tra SHA-256: ', 2),
 ('<span class="tag">For Nvidia graphics cards</span>', '<span class="tag">Dành cho card đồ hoạ Nvidia</span>', 1),
 ("<h3>ISO with Nvidia's driver</h3>", '<h3>Tệp ISO có sẵn trình điều khiển Nvidia</h3>', 1),
-("The same NozaOS with Nvidia's driver built in, for a PC with an Nvidia graphics card. Write it to a USB stick and install it the same way. Not tested yet: it has not been installed on a real Nvidia PC, and it does not pass the automated install test, which runs on a machine with no Nvidia card.",
- 'Vẫn là NozaOS, có sẵn trình điều khiển của Nvidia, dành cho máy tính có card đồ hoạ Nvidia. Cách ghi vào USB và cài đặt giống như bản thường. Chưa được kiểm chứng: phiên bản này chưa được cài trên máy thật có card Nvidia và chưa qua được bài thử cài đặt tự động, vốn chạy trên máy không có card Nvidia.', 1),
+("The same NozaOS with Nvidia's driver built in, for a PC with an Nvidia graphics card. Write it to a USB stick and install it the same way. It passes the automated install test, which runs on a virtual PC with no Nvidia card. It has not been tried on a real Nvidia PC yet.",
+ 'Vẫn là NozaOS, có sẵn trình điều khiển của Nvidia, dành cho máy tính có card đồ hoạ Nvidia. Cách ghi vào USB và cài đặt giống như bản thường. Phiên bản này đã qua bài thử cài đặt tự động, chạy trên máy ảo không có card Nvidia. Chưa được thử trên máy thật có card Nvidia.', 1),
 ('</svg>Download the Nvidia ISO</a>', '</svg>Tải tệp ISO cho Nvidia</a>', 1),
-('· 9.4 GB · built 23 December 2026</p>',
- '· 9,4 GB · dựng ngày 23 tháng 12 năm 2026</p>', 1),
+('· 9.7 GB · built 23 December 2026</p>',
+ '· 9,7 GB · dựng ngày 23 tháng 12 năm 2026</p>', 1),
 
 # ---------------- band
 ('<h2 id="band-title">Built in the open. Help shape it.</h2>', '<h2 id="band-title">Phát triển công khai. Cùng góp phần định hình.</h2>', 1),
