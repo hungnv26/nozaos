@@ -16,9 +16,9 @@
 <meta property="og:locale:alternate" content="vi_VN">
 <meta property="og:site_name" content="NozaOS">
 <meta property="og:title" content="NozaOS: the AI-native Linux for people coming from Windows">
-<meta property="og:description" content="A Linux desktop with an AI assistant built in: it checks your PC, explains problems in plain words and asks before any big change. A familiar taskbar and start menu, and Windows programs through Wine. Early preview, open source.">
+<meta property="og:description" content="A Linux desktop with an AI assistant at its centre: ask from the taskbar, and it checks your PC, explains problems in plain words and does the jobs you allow. A familiar taskbar and start menu, and Windows programs through Wine. Early preview, open source.">
 <meta property="og:url" content="https://nozaos.com/en/">
-<meta property="og:image" content="https://nozaos.com/img/og-home.jpg">
+<meta property="og:image" content="https://nozaos.com/img/og-home2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -56,6 +56,7 @@
     <nav aria-label="Sections">
       <a href="#why">Why NozaOS</a>
       <a href="#ai">AI</a>
+      <a href="#desktop">Desktop</a>
       <a href="#vietnamese">Vietnamese</a>
       <a href="#status">Status</a>
       <a href="#look">Look</a>
@@ -84,21 +85,21 @@
     <section class="hero wrap">
       <p class="pill"><span class="dot" aria-hidden="true"></span>Early preview &middot; AI assistant built in</p>
       <h1>The AI-native Linux for people coming from Windows.</h1>
-      <p class="lede">NozaOS is a Linux desktop with an AI assistant built in. Ask it why the PC is slow, to change a setting or to find a file; small changes can be undone with one click, and it asks before bigger ones. The taskbar, start menu and settings sit where a Windows user expects them, and it is all open source.</p>
+      <p class="lede">NozaOS is a Linux desktop with an AI assistant at its centre. Type into the Ask NozaOS box on the taskbar: why the PC is slow, to change a setting, to find a file. You choose how much it may do without asking. The taskbar, start menu and settings sit where a Windows user expects them, and it is all open source.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#try">Try the preview</a>
         <a class="btn btn-ghost" href="#status">See what works today</a>
       </div>
 
       <figure class="shot">
-        <img class="only-light" src="/img/laptop-home.webp"
-             srcset="/img/laptop-home-1100.webp 1100w, /img/laptop-home.webp 1920w"
+        <img class="only-light" src="/img/laptop2-home.webp"
+             srcset="/img/laptop2-home-1100.webp 1100w, /img/laptop2-home.webp 1920w"
              sizes="(min-width: 1160px) 1120px, 94vw" width="1920" height="1080"
-             alt="The NozaOS desktop in the light theme: the start menu open above a centred, floating taskbar, with pinned apps, a search box and a list of recent files. A tooltip on the taskbar's chat button reads: NozaOS Assistant. Ask a question, or check how this PC is doing.">
-        <img class="only-dark" src="/img/laptop-start-dark.webp" loading="lazy"
-             srcset="/img/laptop-start-dark-1100.webp 1100w, /img/laptop-start-dark.webp 1920w"
+             alt="The NozaOS desktop in the light theme: the start menu open above the taskbar, with a search box, pinned apps, a row of most used apps, recent files, and shortcuts to the Recycle Bin, This PC and NozaOS Tips. The taskbar has the Start button, an All apps button and a box that reads Ask NozaOS.">
+        <img class="only-dark" src="/img/laptop2-start-dark.webp" loading="lazy"
+             srcset="/img/laptop2-start-dark-1100.webp 1100w, /img/laptop2-start-dark.webp 1920w"
              sizes="(min-width: 1160px) 1120px, 94vw" width="1920" height="1080"
-             alt="The NozaOS desktop in the dark theme: the start menu open above a centred, floating taskbar, with pinned apps, a search box and a list of recent files.">
+             alt="The NozaOS desktop in the dark theme: the start menu open above the taskbar, with pinned apps, most used apps and recent files, and the Ask NozaOS box on the taskbar.">
       </figure>
     </section>
 
@@ -160,8 +161,8 @@
 
     <section class="block wrap" id="ai">
       <p class="eyebrow">Built-in AI</p>
-      <h2>An AI assistant, built into your PC.</h2>
-      <p class="intro">NozaOS comes with an assistant. Open it from the taskbar and ask for help in your own words: it checks what is wrong with your PC, explains it simply and can do small jobs for you.</p>
+      <h2>An AI assistant at the centre of your PC.</h2>
+      <p class="intro">NozaOS is built around its assistant. Ask from the taskbar in your own words: it checks what is wrong with your PC, explains it simply and does jobs for you, as far as you allow.</p>
 
       <div class="duo demo" data-demo>
         <figure>
@@ -172,7 +173,7 @@
         <div class="points">
           <div class="point" data-clip="/video/assistant-dark-mode-en.mp4" data-poster="/img/assistant-dark-mode-en.webp">
             <h3>Ask in your own words</h3>
-            <p>Click the chat button on the taskbar, or press Win+C, and type what you want to know, such as &ldquo;Why does my Wi-Fi keep dropping?&rdquo;</p>
+            <p>Type into the Ask NozaOS box on the taskbar and press Enter, or press Win+C. Ask what you want to know, such as &ldquo;Why does my Wi-Fi keep dropping?&rdquo;</p>
             <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Watch: &ldquo;turn on dark mode&rdquo;</button>
           </div>
           <div class="point" data-clip="/video/assistant-disk-checkup-en.mp4" data-poster="/img/assistant-disk-checkup-en.webp">
@@ -182,31 +183,101 @@
           </div>
           <div class="point" data-clip="/video/assistant-open-app-en.mp4" data-poster="/img/assistant-open-app-en.webp">
             <h3>Let it do small jobs</h3>
-            <p>Open an app, switch to the dark theme, change the volume, find a file. Small changes like these happen straight away and one button undoes the last one. Before anything bigger, it asks.</p>
+            <p>Open an app, switch to the dark theme, change the volume, find a file. At the usual setting, small changes like these happen straight away and one button undoes the last one. Before anything bigger, it asks.</p>
             <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Watch: &ldquo;open the spreadsheet app&rdquo;</button>
           </div>
         </div>
       </div>
 
-      <h3 class="sub">You stay in control.</h3>
+      <p class="note">The clips were recorded before the Ask NozaOS box took the place of the chat button on the taskbar.</p>
+
+      <h3 class="sub">Help is wherever you get stuck.</h3>
+
+      <div class="duo">
+        <figure>
+          <img src="/img/laptop2-ask.webp" width="635" height="860" loading="lazy" decoding="async"
+               alt="The NozaOS Assistant panel open above the Ask NozaOS box on the taskbar. The question reads: why is my pc slow? The answer says that memory and the processor are fine, gives three things to try and offers to check disk space. Below are the five PC check-up buttons and a box to type the next question.">
+        </figure>
+        <div class="points">
+          <div>
+            <h3>A box on the taskbar</h3>
+            <p>Ask NozaOS sits next to the Start button. Type a question, press Enter, and the answer opens above it. An empty panel offers three things to try.</p>
+          </div>
+          <div>
+            <h3>Right-click a file or folder</h3>
+            <p>Ask the assistant is on the right-click menu in Files. The assistant opens knowing which file or folder you mean. It is told the name and the place, not what is inside.</p>
+          </div>
+          <div>
+            <h3>Ask about a Settings page</h3>
+            <p>NozaOS's own Settings pages have an Ask about this page button, for when a setting is not clear.</p>
+          </div>
+          <div>
+            <h3>It can look at your screen</h3>
+            <p>Ask &ldquo;what is this window?&rdquo; and the assistant takes one picture of the screen to answer. At the usual setting it asks each time, and the picture is not kept. This needs an online AI service that can read pictures.</p>
+          </div>
+          <div>
+            <h3>It tells you when something is wrong</h3>
+            <p>When the disk is almost full, an app keeps crashing or an update has waited for days, a notification offers help. The PC works this out by itself, shows at most one a day, and one switch turns them off.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <figure>
+          <img src="/img/laptop2-files-ask.webp" loading="lazy" decoding="async" width="1600" height="900"
+               alt="The Files app with the right-click menu of the Documents folder open. The entry Ask the assistant is highlighted.">
+          <figcaption><strong>In Files.</strong> Ask the assistant is on the right-click menu.</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/laptop2-files-about.webp" loading="lazy" decoding="async" width="1600" height="900"
+               alt="The NozaOS Assistant panel open over the Files app. A line above the question box reads: About: The folder Documents, with the folder's place.">
+          <figcaption><strong>It knows what you mean.</strong> The panel opens with the folder already named.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub">You decide how far it goes.</h3>
 
       <figure class="wide">
-        <a href="/img/laptop-ai-settings.webp">
-        <img src="/img/laptop-ai-settings.webp" loading="lazy" decoding="async"
-             srcset="/img/laptop-ai-settings-1100.webp 1100w, /img/laptop-ai-settings.webp 1564w"
-             sizes="(max-width: 1200px) 100vw, 1160px" width="1564" height="960"
-             alt="The Settings page for AI in NozaOS: a choice of where the assistant's answers come from (Off, An online service, or Another computer on my network), two privacy switches, and a Recent activity list of everything the assistant did with the answer given each time.">
+        <a href="/img/laptop2-ai-levels.webp">
+        <img src="/img/laptop2-ai-levels.webp" loading="lazy" decoding="async"
+             sizes="(max-width: 1200px) 100vw, 1160px" width="1377" height="729"
+             alt="The Settings page for AI in NozaOS. Under the heading How much the assistant does on its own are four choices: Ask every time, Balanced (selected), Free hand and Full control, each with a line that says what the assistant may do. Above them are the privacy switches, and below them the notes the assistant keeps.">
         </a>
-        <figcaption><strong>Settings &gt; AI.</strong> Choose where the assistant's answers come from and what it may do, and see everything it has done.</figcaption>
+        <figcaption><strong>Settings &gt; AI.</strong> One choice sets how much the assistant does without asking. A new PC starts at Balanced.</figcaption>
       </figure>
+
+      <div class="quad">
+        <article class="card">
+          <span class="tag quiet">Level 1</span>
+          <h3>Ask every time</h3>
+          <p>The assistant asks before every change.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Level 2 &middot; the default</span>
+          <h3>Balanced</h3>
+          <p>It changes the theme, Night Light and the volume without asking. It asks before it downloads updates or restarts a service.</p>
+        </article>
+        <article class="card">
+          <span class="tag quiet">Level 3</span>
+          <h3>Free hand</h3>
+          <p>It does everything on its list without asking, and restarts the network, Bluetooth and printing services without your password.</p>
+        </article>
+        <article class="card">
+          <span class="tag quiet">Level 4</span>
+          <h3>Full control</h3>
+          <p>It can do anything you could do on the PC, and administrator work, without asking: run commands, and read, change and move files.</p>
+        </article>
+      </div>
+
+      <p class="note">Going up to Free hand or Full control asks for your password. Coming back down is one click. At every level the activity list shows what the assistant did, a changed setting can be undone and a deleted file goes to the Recycle Bin. Even at Full control the system keeps it from wiping a disk, changing which updates the PC trusts and opening the PC's password store and keys, and it never deletes a whole home folder. These guards stop mistakes; they are not a guarantee. At Full control one wrong answer from an AI model can still change or delete your own files.</p>
 
       <div class="trio">
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500v8"/><path d="M6.800 6.800a7.500 7.500 0 1 0 10.400 0"/></svg>
           </div>
-          <h3>Off until you turn it on</h3>
-          <p>On a new PC the assistant is off and nothing is sent anywhere. The check-ups work without it.</p>
+          <h3>Off until you set it up</h3>
+          <p>On a new PC the assistant is off and nothing is sent anywhere. A page at the first start lets you pick an AI service and paste its key, or skip it. The check-ups work without it.</p>
         </article>
 
         <article class="card">
@@ -214,25 +285,107 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="6.500" width="11" height="11" rx="2"/><path d="M10 3v3.500M14 3v3.500M10 17.500V21M14 17.500V21M3 10h3.500M3 14h3.500M17.500 10H21M17.500 14H21"/></svg>
           </div>
           <h3>You choose where answers come from</h3>
-          <p>The assistant needs an AI model to answer. Connect it to an online AI service you have an account with, or to another computer on your network that runs one. NozaOS does not include a model of its own yet.</p>
+          <p>The assistant needs an AI model to answer. Pick an online service from the list (Claude, OpenAI, Gemini, OpenRouter or another) and use your own account and key, or connect to another computer on your network that runs a model. NozaOS does not include a model of its own yet.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>
           </div>
-          <h3>Nothing happens behind your back</h3>
-          <p>A small change to a setting is noted under the answer and can be undone; one switch makes the assistant ask first for those too. Bigger jobs always need your yes, and one that needs administrator rights asks for your password. Settings &gt; AI lists everything the assistant did.</p>
+          <h3>Everything is on record</h3>
+          <p>Settings &gt; AI lists everything the assistant did or was refused. A changed setting is noted under the answer and can be undone. Notes about what worked on your PC stay on your PC, and you can remove them.</p>
         </article>
       </div>
 
-      <p class="note">Coming later: voice, help with what is on your screen, and a model that runs on the PC itself.</p>
+      <p class="note">For people who write code: Settings &gt; AI can install a coding agent (Claude Code or Codex) from its maker and give it NozaOS's tools that only look things up. This part is new and has not been tried with an installed agent yet.</p>
+      <p class="note">Coming later: voice, and a model that runs on the PC itself.</p>
+    </section>
+
+    <section class="block wrap" id="desktop">
+      <p class="eyebrow">The desktop</p>
+      <h2>A start menu and taskbar you already know.</h2>
+      <p class="intro">The start menu, the taskbar and the list of apps were rebuilt to work the way a Windows user expects, with NozaOS's own drawings and words.</p>
+
+      <figure class="wide">
+        <a href="/img/laptop2-allapps.webp">
+        <img src="/img/laptop2-allapps.webp" loading="lazy" decoding="async"
+             srcset="/img/laptop2-allapps-1100.webp 1100w, /img/laptop2-allapps.webp 1920w"
+             sizes="(max-width: 1200px) 100vw, 1160px" width="1920" height="1080"
+             alt="The All apps popup open above the taskbar on the NozaOS desktop: a box to type an app's name, a row of most used apps, and below it a grid of every app by name, among them Bring files from Windows, Cloud drives, Add a web app, Camera and the LibreOffice apps.">
+        </a>
+        <figcaption><strong>All apps.</strong> One button on the taskbar shows every app, with the ones you use most on top.</figcaption>
+      </figure>
+
+      <div class="features">
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4M7 13h10M7 16.500h6"/></svg>
+          </div>
+          <h3>A fuller start menu</h3>
+          <p>Pinned apps, the apps you use most, and recent files with their folder and age. All apps opens the full list by letter. What you use most is counted on the PC and never leaves it.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500v8"/><path d="M6.800 6.800a7.500 7.500 0 1 0 10.400 0"/></svg>
+          </div>
+          <h3>Power and account, where you look for them</h3>
+          <p>The power button opens Sleep, Restart and Shut down. A click on your name gives Lock, Sign out and Switch user. Documents, Downloads, Pictures and Settings sit beside them.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="1.300"/><circle cx="12" cy="6" r="1.300"/><circle cx="18" cy="6" r="1.300"/><circle cx="6" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="18" cy="12" r="1.300"/><circle cx="6" cy="18" r="1.300"/><circle cx="12" cy="18" r="1.300"/><circle cx="18" cy="18" r="1.300"/></svg>
+          </div>
+          <h3>Every app in one popup</h3>
+          <p>The All apps button opens a large panel above the taskbar: your most used apps on top, every app below, and a box to type a name. The desktop stays in view around it.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 16h10"/></svg>
+          </div>
+          <h3>A clean taskbar and desktop</h3>
+          <p>The taskbar holds Start, All apps, the Ask NozaOS box and the apps that are running; pin your own with a right-click. The desktop starts empty: the Recycle Bin, This PC and Tips have their place in the start menu.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.500 4.500 2.500-4.500 2.500z"/></svg>
+          </div>
+          <h3>The apps a Windows user looks for</h3>
+          <p>A video and music player (VLC), a paint program, a scanning app, a camera app and a remote desktop client come with NozaOS, next to Firefox, LibreOffice and Thunderbird.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.500V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9.500a2 2 0 0 0-2-2h-6l-2-2.500H6a2 2 0 0 0-2 2Z"/><path d="M12 11v5M9.500 13.500 12 16l2.500-2.500"/></svg>
+          </div>
+          <h3>Tools for moving in</h3>
+          <p>Bring files from Windows copies documents, pictures and browser bookmarks from an old Windows drive. Cloud drives puts OneDrive or Dropbox in Files. Add a web app gives a website its own window. These three are new: they have been tried with test data only, not with a real Windows disk or real accounts.</p>
+        </article>
+      </div>
+
+      <div class="pair">
+        <figure>
+          <img src="/img/laptop2-power.webp" loading="lazy" decoding="async" width="880" height="495"
+               alt="The bottom of the start menu with the power menu open: Sleep, Restart and Shut down. Beside the power button are small icons for Documents, Downloads, Pictures and Settings, and the account name is at the left.">
+          <figcaption><strong>Power.</strong> Sleep, Restart and Shut down behind one button.</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/laptop2-allapps-dark.webp" loading="lazy" decoding="async"
+               srcset="/img/laptop2-allapps-dark-1100.webp 1100w, /img/laptop2-allapps-dark.webp 1920w"
+               sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
+               alt="The All apps popup in the dark theme, with the most used apps on top and every app below.">
+          <figcaption><strong>All apps in the dark theme.</strong></figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="block wrap" id="vietnamese">
       <p class="eyebrow">Vietnamese</p>
       <h2>NozaOS speaks Vietnamese.</h2>
-      <p class="intro">Choose Tiếng Việt when you install, or switch one account later in Settings. The desktop, NozaOS's own apps and the assistant then work in Vietnamese, and Telex typing is switched on for you.</p>
+      <p class="intro">Choose Tiếng Việt when you install, or switch an account later on the Language page in Settings. The desktop, NozaOS's own apps and the assistant then work in Vietnamese, and Telex typing is switched on for you.</p>
 
       <div class="duo">
         <figure>
@@ -242,7 +395,7 @@
         <div class="points">
           <div>
             <h3>The desktop in Vietnamese</h3>
-            <p>The start menu, taskbar, Settings, Files, This PC and the app names are translated, with the words Vietnamese Windows users already know: Cài đặt, Thùng rác, Máy tính này.</p>
+            <p>The start menu, the taskbar, the All apps list, Settings, Files, This PC and the app names are translated, with the words Vietnamese Windows users already know: Cài đặt, Thùng rác, Máy tính này.</p>
           </div>
           <div>
             <h3>Telex typing, already set up</h3>
@@ -252,17 +405,21 @@
             <h3>An assistant that answers in Vietnamese</h3>
             <p>The check-ups, what they find and the questions before a change are in Vietnamese, and the assistant answers in Vietnamese too. How good its answers are depends on the AI model you choose.</p>
           </div>
+          <div>
+            <h3>Change the language by asking</h3>
+            <p>The Language page in Settings switches an account between English and Vietnamese, and the assistant can make the same change when you ask. The new language shows after you sign out and in again.</p>
+          </div>
         </div>
       </div>
 
       <figure class="wide">
-        <a href="/img/laptop-start-vi.webp">
-        <img src="/img/laptop-start-vi.webp" loading="lazy" decoding="async"
-             srcset="/img/laptop-start-vi-1100.webp 1100w, /img/laptop-start-vi.webp 1564w"
-             sizes="(max-width: 1200px) 100vw, 1160px" width="1564" height="880"
-             alt="The NozaOS desktop in Vietnamese: the start menu open with its search box, pinned apps such as Tệp, Cài đặt, Cửa hàng and Trình quản lý tác vụ, a list of recent files, and desktop icons named Thùng rác, Máy tính này and Mẹo dùng NozaOS.">
+        <a href="/img/laptop2-start-vi.webp">
+        <img src="/img/laptop2-start-vi.webp" loading="lazy" decoding="async"
+             srcset="/img/laptop2-start-vi-1100.webp 1100w, /img/laptop2-start-vi.webp 1920w"
+             sizes="(max-width: 1200px) 100vw, 1160px" width="1920" height="1080"
+             alt="The NozaOS desktop in Vietnamese: the start menu open with its search box, the headings Đã ghim, Dùng nhiều nhất and Gần đây, apps such as Tệp, Cài đặt, Cửa hàng and Trình quản lý tác vụ, the entries Thùng rác, Máy tính này and Mẹo dùng NozaOS, and the box Hỏi NozaOS on the taskbar.">
         </a>
-        <figcaption><strong>The start menu in Vietnamese.</strong> The search box, the pinned apps and the desktop icons carry their Vietnamese names.</figcaption>
+        <figcaption><strong>The start menu in Vietnamese.</strong> The headings, the app names and the Hỏi NozaOS box on the taskbar are in Vietnamese.</figcaption>
       </figure>
 
       <p class="note">Still in English: the names of some Settings pages. The installer has not been checked in Vietnamese yet.</p>
@@ -279,15 +436,18 @@
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>NozaOS branding, from the boot splash to the About page</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>NozaOS Light and NozaOS Dark themes, each with its own window frames</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A centred, floating taskbar</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A start menu with pinned apps, search, recent files and power</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A centred, floating taskbar with the Ask NozaOS box and an All apps button</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A start menu with pinned and most used apps, search, recent files, and power and account menus</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The NozaOS icon set for folders, devices and common apps</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A Settings app grouped the way Windows users expect</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A Settings app grouped the way Windows users expect, with NozaOS's own pages for AI, Language, Taskbar, Security and updates</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Wine, so Windows programs and installers open without setup</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The Store, with apps from Flathub</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Signed images, checked on every update</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The NozaOS Assistant: chat from the taskbar, five PC check-ups, and small jobs you can undo</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The NozaOS Assistant: questions from the taskbar, five PC check-ups, jobs it does for you, and four levels of control</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Ways in to the assistant from Files and Settings, help with what is on the screen, and notices that offer help</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Vietnamese: the desktop, the assistant and Telex typing</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A video and music player, a paint program, and scanning, camera and remote desktop apps</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>New, tried with test data only: files from a Windows drive, cloud drives in Files, websites as apps, and a hub for coding agents</span></li>
           </ul>
         </div>
 
@@ -295,9 +455,10 @@
           <h3>Still to come</h3>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Final wallpapers</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>A Settings app of its own</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>NozaOS's own Settings app: it is built, and not switched on yet</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Testing on a range of real PCs</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>For the assistant: voice, help with what is on your screen, and a model that runs on the PC itself</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>A stable channel: today every PC follows the newest build</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>For the assistant: voice, and a model that runs on the PC itself</span></li>
           </ul>
         </div>
       </div>
@@ -310,73 +471,73 @@
 
       <div class="pair">
         <figure>
-          <img src="/img/laptop-files.webp" loading="lazy"
-               srcset="/img/laptop-files-1100.webp 1100w, /img/laptop-files.webp 1920w"
+          <img src="/img/laptop2-files.webp" loading="lazy"
+               srcset="/img/laptop2-files-1100.webp 1100w, /img/laptop2-files.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="The NozaOS desktop in the light theme: the Files app showing the Home folder with yellow NozaOS folder icons, above a light floating taskbar.">
+               alt="The NozaOS desktop in the light theme: the Files app showing the Home folder with yellow NozaOS folder icons, above the light taskbar.">
           <figcaption><strong>NozaOS Light.</strong> The default.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop-files-dark.webp" loading="lazy"
-               srcset="/img/laptop-files-dark-1100.webp 1100w, /img/laptop-files-dark.webp 1920w"
+          <img src="/img/laptop2-files-dark.webp" loading="lazy"
+               srcset="/img/laptop2-files-dark-1100.webp 1100w, /img/laptop2-files-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="The NozaOS desktop in the dark theme: the Files app showing the Home folder in two panes, on a deep navy wallpaper with a dark floating taskbar.">
+               alt="The NozaOS desktop in the dark theme: the Files app showing the Home folder, above the dark taskbar.">
           <figcaption><strong>NozaOS Dark.</strong> One switch in Settings.</figcaption>
         </figure>
       </div>
       <div class="pair">
         <figure>
-          <img src="/img/laptop-settings.webp" loading="lazy"
-               srcset="/img/laptop-settings-1100.webp 1100w, /img/laptop-settings.webp 1920w"
+          <img src="/img/laptop2-settings.webp" loading="lazy"
+               srcset="/img/laptop2-settings-1100.webp 1100w, /img/laptop2-settings.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="The Settings app and Task Manager open side by side on the NozaOS desktop: the theme chooser offers NozaOS Light, NozaOS Dark and Automatic, and Task Manager charts processor, graphics, memory and network use.">
-          <figcaption><strong>Settings and Task Manager.</strong> Settings sit in groups such as System and Bluetooth &amp; devices.</figcaption>
+               alt="The Settings app and Task Manager open side by side on the NozaOS desktop: Settings shows the Language page with a choice of English or Tiếng Việt, and Task Manager charts processor, memory and disk use.">
+          <figcaption><strong>Settings and Task Manager.</strong> Settings sit in groups such as Apps, Accounts and Time &amp; language.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop-store.webp" loading="lazy"
-               srcset="/img/laptop-store-1100.webp 1100w, /img/laptop-store.webp 1920w"
+          <img src="/img/laptop2-store.webp" loading="lazy"
+               srcset="/img/laptop2-store-1100.webp 1100w, /img/laptop2-store.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
                alt="The Store app on the NozaOS desktop, showing its home page of popular apps and a list of categories.">
           <figcaption><strong>The Store.</strong> Apps from Flathub.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop-darkmode.webp" loading="lazy" width="960" height="540"
+          <img src="/img/laptop2-darkmode.webp" loading="lazy" width="960" height="540"
                alt="The Brightness &amp; Color panel open above the taskbar, with a brightness slider, Night Light and a Dark Mode switch.">
           <figcaption><strong>Dark mode.</strong> One switch in the Brightness &amp; Color panel on the taskbar.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop-calendar.webp" loading="lazy" width="960" height="540"
+          <img src="/img/laptop2-calendar.webp" loading="lazy" width="960" height="540"
                alt="A calendar for December 2026 open above the clock at the right end of the taskbar.">
           <figcaption><strong>Calendar.</strong> A click on the clock.</figcaption>
         </figure>
       </div>
       <div class="pair">
         <figure>
-          <img src="/img/laptop-start-dark.webp" loading="lazy"
-               srcset="/img/laptop-start-dark-1100.webp 1100w, /img/laptop-start-dark.webp 1920w"
+          <img src="/img/laptop2-start-dark.webp" loading="lazy"
+               srcset="/img/laptop2-start-dark-1100.webp 1100w, /img/laptop2-start-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="The start menu in the dark theme, with pinned apps, a search box and recent files.">
-          <figcaption><strong>Start menu in the dark theme.</strong> Pinned apps, search and recent files.</figcaption>
+               alt="The start menu in the dark theme, with a search box, pinned apps, most used apps and recent files.">
+          <figcaption><strong>Start menu in the dark theme.</strong> Pinned apps, most used apps and recent files.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop-settings-dark.webp" loading="lazy"
-               srcset="/img/laptop-settings-dark-1100.webp 1100w, /img/laptop-settings-dark.webp 1920w"
+          <img src="/img/laptop2-settings-dark.webp" loading="lazy"
+               srcset="/img/laptop2-settings-dark-1100.webp 1100w, /img/laptop2-settings-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
                alt="The Settings app and Task Manager in the dark theme, side by side on the NozaOS desktop.">
           <figcaption><strong>Settings and Task Manager in the dark theme.</strong></figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop-store-dark.webp" loading="lazy"
-               srcset="/img/laptop-store-dark-1100.webp 1100w, /img/laptop-store-dark.webp 1920w"
+          <img src="/img/laptop2-store-dark.webp" loading="lazy"
+               srcset="/img/laptop2-store-dark-1100.webp 1100w, /img/laptop2-store-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
                alt="The Store app in the dark theme, showing popular apps and a list of categories.">
           <figcaption><strong>The Store in the dark theme.</strong></figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop-desktop-dark.webp" loading="lazy"
-               srcset="/img/laptop-desktop-dark-1100.webp 1100w, /img/laptop-desktop-dark.webp 1920w"
+          <img src="/img/laptop2-desktop-dark.webp" loading="lazy"
+               srcset="/img/laptop2-desktop-dark-1100.webp 1100w, /img/laptop2-desktop-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="The empty NozaOS desktop in the dark theme: a deep navy wallpaper, desktop icons and a dark floating taskbar.">
+               alt="The empty NozaOS desktop in the dark theme: a deep navy wallpaper and a dark floating taskbar with the Ask NozaOS box.">
           <figcaption><strong>The dark desktop.</strong> Wallpaper and taskbar change with the theme.</figcaption>
         </figure>
       </div>
@@ -386,6 +547,7 @@
     <section class="block wrap" id="try">
       <p class="eyebrow">Try it</p>
       <h2>Try the preview.</h2>
+      <p class="intro">Both ISOs install the build of 23 December. NozaOS then fetches the newest build by itself and starts it the next time you restart. That first update brings the Ask NozaOS box, the new start menu and the rest of what this page shows.</p>
 
       <div class="ways">
         <div class="card">
