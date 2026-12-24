@@ -974,3 +974,12 @@ Open, with the default that will be used:
   language change was tried there too: "no" changed nothing, "yes" changed it, and back.
 - **2026-12-24, nozaos.com:** the Nvidia ISO is the tested one (run 51348924669), with its
   size, checksum and what was and was not tested, in both languages (2h).
+- **2026-12-25, the version with 14h to 18 and 17j** (`41ae8ec`): 167 of 168 startup checks
+  passed, "the assistant's service starts in the new one" among them. **Open:** "A new user
+  gets an empty desktop" failed on `~/Desktop/.directory`, a hidden file in which KDE keeps the
+  folder's icon. The picture shows an empty desktop. The check counts hidden files; changing
+  it is the owner's to decide. The X280 was updated to this version and restarted; its
+  desktop is to be looked at after a sign-in.
+- **2026-12-25, `tools/push-to-pc.sh --reset`** stopped half-way when a pushed file's folder was
+  gone from the PC (the empty `etc/skel/Desktop`), and left the rest changed. It makes the
+  folder first now; all 22 files went back on the X280.

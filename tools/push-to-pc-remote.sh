@@ -120,6 +120,8 @@ reset_etc() {
     while IFS= read -r file; do
         [[ -n "${file}" ]] || continue
         if [[ -e "/usr/etc/${file}" || -L "/usr/etc/${file}" ]]; then
+            # Its folder may be gone with it (the empty etc/skel/Desktop).
+            mkdir -p "$(dirname "/etc/${file}")"
             cp -a --remove-destination "/usr/etc/${file}" "/etc/${file}"
             restored=$((restored + 1))
         elif [[ -e "/etc/${file}" || -L "/etc/${file}" ]]; then
