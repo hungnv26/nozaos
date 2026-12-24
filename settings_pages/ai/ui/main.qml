@@ -30,7 +30,8 @@ KCM.SimpleKCM {
             "model": "",
             "share_checkups": false,
             "allow_actions": true,
-            "ask_before_changes": false,
+            "level": 2,
+            "levels": [],
             "keep_notes": true,
             "has_key": false,
             "configured": false
@@ -169,7 +170,8 @@ KCM.SimpleKCM {
     function showSwitches() {
         checkupsSwitch.checked = saved.share_checkups;
         actionsSwitch.checked = saved.allow_actions;
-        askSwitch.checked = saved.ask_before_changes === true;
+        // Only a service from before levels leaves this out; it is at 2.
+        levelChooser.show(saved.level === undefined ? 2 : saved.level);
         // Only a service from before notes leaves this out; it keeps none.
         notesSwitch.checked = saved.keep_notes === true;
     }
@@ -300,6 +302,20 @@ KCM.SimpleKCM {
             if (!answer.ok)
                 page.failed(answer.message);
         });
+    }
+
+    // The level of control is changed by the system, not saved like a
+    // setting: going up to 3 or 4 it asks for the person's password.
+    function setLevel(level) {
+        if (level === saved.level)
+            return;
+        call("SetLevel", [String(level)], answer => {
+            if (answer.settings)
+                page.saved = answer.settings;
+            page.showSwitches();
+            if (!answer.ok)
+                page.failed(answer.message);
+        }, () => page.showSwitches());
     }
 
     function undo() {
@@ -561,11 +577,79 @@ KCM.SimpleKCM {
                 onChosen: page.setOne("allow_actions", checked)
             }
 
-            SwitchRow {
-                id: askSwitch
+            // How much the assistant does without asking.
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                level: 4
+                wrapMode: Text.WordWrap
+                text: i18n("How much the assistant does on its own")
+            }
+
+            QQC2.Label {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                text: i18n("Choosing Free hand or Full control asks for your password. You can come back to a lower level at any time, without it.")
+            }
+
+            ColumnLayout {
+                id: levelChooser
+
+                // Radio buttons forget a binding once they are clicked, so
+                // they are set by hand, to what the system says the level is.
+                function show(level) {
+                    askAlways.checked = level === 1;
+                    balanced.checked = level === 2;
+                    freeHand.checked = level === 3;
+                    fullControl.checked = level === 4;
+                }
+
+                Layout.fillWidth: true
                 enabled: actionsSwitch.checked
-                label: i18n("Ask before changing a setting (theme, Night Light, volume). The assistant always asks before it downloads updates or restarts a service")
-                onChosen: page.setOne("ask_before_changes", checked)
+                spacing: Kirigami.Units.smallSpacing
+
+                QQC2.ButtonGroup {
+                    id: levelChoices
+                }
+
+                LevelRow {
+                    id: askAlways
+                    group: levelChoices
+                    name: i18n("Ask every time")
+                    about: i18n("The assistant asks before every change.")
+                    onChosen: page.setLevel(1)
+                }
+
+                LevelRow {
+                    id: balanced
+                    group: levelChoices
+                    name: i18n("Balanced")
+                    about: i18n("The assistant changes the theme, Night Light and the volume without asking. It asks before it downloads updates or restarts a service.")
+                    onChosen: page.setLevel(2)
+                }
+
+                LevelRow {
+                    id: freeHand
+                    group: levelChoices
+                    name: i18n("Free hand")
+                    about: i18n("The assistant does everything on its list without asking, and restarts the network, Bluetooth and printing services without your password.")
+                    onChosen: page.setLevel(3)
+                }
+
+                LevelRow {
+                    id: fullControl
+                    group: levelChoices
+                    name: i18n("Full control")
+                    about: i18n("The assistant can do anything you could do on this PC, and administrator work, without asking.")
+                    onChosen: page.setLevel(4)
+                }
+            }
+
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                visible: page.saved.level === 4
+                type: Kirigami.MessageType.Warning
+                text: i18n("Full control is on. A wrong answer can delete your files, and while it is on any program you run can do administrator work without your password.")
             }
 
             // 5. What the assistant has noted about this PC.
@@ -592,7 +676,7 @@ KCM.SimpleKCM {
             QQC2.Label {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
-                text: i18n("When you say that an answer helped with a problem, the assistant keeps a short note: the problem and what worked on this PC. The notes stay on this PC. The ones that fit a later question are sent along with it to the service you chose above. A note is only something the assistant reads: it cannot let the assistant do more than the switches above allow.")
+                text: i18n("When you say that an answer helped with a problem, the assistant keeps a short note: the problem and what worked on this PC. The notes stay on this PC. The ones that fit a later question are sent along with it to the service you chose above. A note is only something the assistant reads: it cannot let the assistant do more than the switches and the level above allow.")
             }
 
             SwitchRow {
@@ -899,6 +983,39 @@ KCM.SimpleKCM {
             icon.name: "view-refresh"
             text: i18n("Find models")
             onClicked: page.findModels()
+        }
+    }
+
+    // One level of control: a radio button with a line under it.
+    component LevelRow: ColumnLayout {
+        id: levelRow
+
+        property string name
+        property string about
+        property alias checked: choice.checked
+        property QQC2.ButtonGroup group
+        signal chosen
+
+        Layout.fillWidth: true
+        spacing: 0
+
+        QQC2.RadioButton {
+            id: choice
+            QQC2.ButtonGroup.group: levelRow.group
+            text: levelRow.name
+            Accessible.description: levelRow.about
+            onToggled: {
+                if (checked)
+                    levelRow.chosen();
+            }
+        }
+
+        QQC2.Label {
+            Layout.fillWidth: true
+            Layout.leftMargin: choice.indicator.width + choice.spacing
+            wrapMode: Text.WordWrap
+            opacity: 0.8
+            text: levelRow.about
         }
     }
 

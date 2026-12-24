@@ -1,0 +1,11 @@
+#!/bin/bash
+# Takes NozaOS Assistant's level of control down, or sets it to 1 or 2.
+# Run through pkexec without a password (org.nozaos.ai.lower-level): giving
+# the assistant less to do on its own needs nobody's permission. It cannot
+# raise the level to 3 or 4; /usr/libexec/nozaos-ai-level refuses that here.
+set -euo pipefail
+if [[ $# -ne 1 ]]; then
+    echo "nozaos-ai-level-lower: give one level." >&2
+    exit 2
+fi
+exec /usr/libexec/nozaos-ai-level lower "$1"

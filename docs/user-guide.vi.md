@@ -152,10 +152,23 @@ lý ở trạng thái tắt.
 Khi đã có dịch vụ, trợ lý có thể trả lời câu hỏi về NozaOS, giải thích một lượt kiểm tra,
 mở ứng dụng và các trang Cài đặt, tìm tệp theo tên, và đổi một vài thiết lập (giao diện
 sáng hoặc tối, Ánh sáng đêm, âm lượng). Với một thay đổi nhỏ như vậy, trợ lý làm ngay và
-ghi bên dưới câu trả lời điều đã thay đổi. **Trợ lý luôn hỏi trước khi tải bản cập nhật
-hoặc khởi động lại một dịch vụ hệ thống**, và câu hỏi nêu rõ điều sẽ xảy ra; khởi động lại
-một dịch vụ còn hỏi mật khẩu của bạn. Nếu bạn muốn được hỏi cả trước khi một thiết lập
-được thay đổi, hãy bật **Hỏi trước khi thay đổi thiết lập** trong **Cài đặt > AI**.
+ghi bên dưới câu trả lời điều đã thay đổi. **Trợ lý hỏi trước khi tải bản cập nhật hoặc
+khởi động lại một dịch vụ hệ thống**, và câu hỏi nêu rõ điều sẽ xảy ra; khởi động lại một
+dịch vụ còn hỏi mật khẩu của bạn.
+
+Trợ lý tự làm đến đâu mà không hỏi là do bạn chọn, ở mục **Trợ lý tự làm đến đâu** trong
+**Cài đặt > AI**:
+
+- **Luôn hỏi trước:** trợ lý hỏi trước mỗi thay đổi, kể cả thay đổi nhỏ.
+- **Cân bằng** (mức khi NozaOS mới cài): như mô tả ở trên.
+- **Tự làm:** trợ lý làm mọi việc trong danh sách của nó mà không hỏi, và khởi động lại
+  dịch vụ mạng, Bluetooth và in ấn mà không cần mật khẩu của bạn.
+- **Toàn quyền:** trợ lý có thể làm bất cứ việc gì bạn làm được trên máy tính này, kể cả
+  việc của quản trị viên, mà không hỏi.
+
+Khi chọn **Tự làm** hoặc **Toàn quyền**, bạn sẽ được hỏi mật khẩu. Quay về mức thấp hơn
+thì không bao giờ cần mật khẩu.
+
 **Cài đặt > AI** liệt kê những việc trợ lý đã làm và có nút **Hoàn tác thay đổi gần
 nhất**.
 

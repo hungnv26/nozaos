@@ -74,6 +74,10 @@ class Service(dbus.service.Object):
         self._later(lambda: self.core.set_settings(_json(str(changes), None)), reply)
 
     @method("s")
+    def SetLevel(self, level, reply, error):
+        self._later(lambda: self.core.set_level(int(str(level)) if str(level).isdigit() else 0), reply)
+
+    @method("s")
     def SetKey(self, key, reply, error):
         self._later(lambda: self.core.set_key(str(key)), reply)
 

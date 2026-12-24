@@ -403,7 +403,7 @@ class ANoteIsNotAnInstruction(NotesTestCase):
     model that does what the note asks gets no further than before."""
 
     # The person chose to be asked before a change; no note can undo that.
-    ON = {"allow_actions": True, "share_checkups": True, "keep_notes": True, "ask_before_changes": True}
+    ON = {"allow_actions": True, "share_checkups": True, "keep_notes": True, "level": 1}
 
     def setUp(self):
         super().setUp()
@@ -478,7 +478,7 @@ class ANoteIsNotAnInstruction(NotesTestCase):
 
     def test_with_small_changes_not_asked_about_the_rest_is_still_asked_for(self):
         # Which actions go without a question is in actions.py, not in a note.
-        not_asking = {**self.ON, "ask_before_changes": False}
+        not_asking = {**self.ON, "level": 2}
         for name, arguments in (("install_updates", {}), ("restart_service", {"name": "cups"})):
             work = mock.Mock(return_value=("Done", None))
             with mock.patch.dict(actions.ACTIONS[name], {"run": work}):
@@ -504,11 +504,11 @@ class AModelThatObeysTheNote(NotesTestCase):
         patch.start()
         self.addCleanup(patch.stop)
 
-    def connect(self, **more):
-        # These tests are about the question before a change, so it is
-        # switched on; a test of the other way says ask_before_changes=False.
-        result = self.core.set_settings({"kind": "network", "url": self.model.url, "model": "stand-in",
-                                         "ask_before_changes": True, **more})
+    def connect(self, level=1, **more):
+        # These tests are about the question before a change, so the level
+        # of control is 1 ("ask every time"); a test of another level says so.
+        support.set_level(level)
+        result = self.core.set_settings({"kind": "network", "url": self.model.url, "model": "stand-in", **more})
         self.assertTrue(result["ok"], result)
 
     def wait(self, started, until=lambda state: state["done"], seconds=10):

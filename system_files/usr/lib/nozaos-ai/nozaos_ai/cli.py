@@ -12,6 +12,7 @@ import sys
 import time
 
 from . import checkups as checkups_module
+from . import levels as levels_module
 from . import skills as skills_module
 from .i18n import _
 
@@ -23,8 +24,9 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
   status                 what is set up
   set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME
                          share_checkups=yes|no  allow_actions=yes|no
-                         ask_before_changes=yes|no
                          keep_notes=yes|no
+  level                  how much the assistant does without asking
+  level 1|2|3|4          change it (3 and 4 ask for your password)
   set-key                save the key for the service (asked for, not shown)
   test                   check that the service answers
   models                 list the models the service offers
@@ -53,7 +55,7 @@ class Remote:
         "models": "Models", "new_conversation": "NewConversation", "ask": "Ask", "poll": "Poll",
         "cancel": "Cancel", "answer": "Answer", "messages": "Messages", "clear_history": "ClearHistory",
         "checkups": "Checkups", "run_checkup": "RunCheckup", "explain_checkup": "ExplainCheckup",
-        "activity": "Activity", "undo": "Undo",
+        "activity": "Activity", "undo": "Undo", "set_level": "SetLevel",
         "feedback": "Feedback", "feedback_log": "FeedbackLog", "notes": "Notes",
         "remove_note": "RemoveNote", "remove_notes": "RemoveNotes",
     }
@@ -168,8 +170,9 @@ def main(argv=None):
         print(_("Check-up findings may be sent: {answer}").format(answer=yes_or_no(settings["share_checkups"])))
         print(_("Actions allowed: {answer}").format(answer=yes_or_no(settings["allow_actions"])))
         # A service that was started before an update may not know this one yet.
-        if "ask_before_changes" in settings:
-            print(_("Asks before changing a setting: {answer}").format(answer=yes_or_no(settings["ask_before_changes"])))
+        if "level" in settings:
+            print(_("Level of control: {level}, {name}").format(
+                level=settings["level"], name=levels_module.names()[levels_module.clamp(settings["level"])]))
         # A service that was started before an update may not know this one yet.
         if "keep_notes" in settings:
             print(_("Notes about what worked are kept: {answer}").format(answer=yes_or_no(settings["keep_notes"])))
@@ -181,8 +184,21 @@ def main(argv=None):
             if not equals:
                 print(_("Write {item} as NAME=VALUE.").format(item=item), file=sys.stderr)
                 return 2
-            changes[name] = boolean(value) if name in ("share_checkups", "allow_actions", "keep_notes", "ask_before_changes") else value
+            changes[name] = boolean(value) if name in ("share_checkups", "allow_actions", "keep_notes") else value
         result = core.set_settings(changes)
+        print(result["message"])
+        return 0 if result["ok"] else 1
+    if command == "level":
+        if not rest:
+            settings = core.get_settings()
+            for entry in settings.get("levels", []):
+                mark = "*" if entry["level"] == settings.get("level") else " "
+                print(f"{mark} {entry['level']}  {entry['name']}: {entry['about']}")
+            return 0
+        if len(rest) != 1 or rest[0] not in ("1", "2", "3", "4"):
+            print(_("The level has to be 1, 2, 3 or 4."), file=sys.stderr)
+            return 2
+        result = core.set_level(int(rest[0]))
         print(result["message"])
         return 0 if result["ok"] else 1
     if command == "set-key":

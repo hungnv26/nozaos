@@ -44,6 +44,9 @@ def safe_environment(home):
         # core's texts are English whatever language the desktop of whoever
         # runs the tests is in. test_i18n.py tries the other languages.
         "NOZAOS_LOCALE_DIR": str(home / "no-translations"),
+        # The level of control is read from here, not from the real PC's
+        # /etc/nozaos-ai/level. Empty means the default, level 2.
+        "NOZAOS_AI_LEVEL_DIR": str(home / "level"),
     }
 
 
@@ -83,6 +86,14 @@ class CoreTestCase(unittest.TestCase):
             path.chmod(0o755)
         os.environ["PATH"] = str(folder) + os.pathsep + os.environ.get("PATH", "")
         return folder
+
+
+def set_level(level):
+    """Puts the level of control where the core reads it, as the system's
+    own helper would after the person's password."""
+    folder = pathlib.Path(os.environ["NOZAOS_AI_LEVEL_DIR"])
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / str(os.getuid())).write_text(f"{level}\n")
 
 
 def free_port():

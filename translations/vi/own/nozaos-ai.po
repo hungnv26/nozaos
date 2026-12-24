@@ -162,10 +162,12 @@ msgid "The printing service could not be restarted."
 msgstr "Không thể khởi động lại dịch vụ in."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
 msgid "That took too long and was stopped."
 msgstr "Việc đó mất quá nhiều thời gian nên đã bị dừng."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
 msgid "{command} is not available on this PC."
 msgstr "{command} không có trên máy tính này."
 
@@ -339,6 +341,7 @@ msgid "Only these can be restarted: {names}."
 msgstr "Chỉ có thể khởi động lại: {names}."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
 msgid "It was not allowed: the password was not given."
 msgstr "Không được phép: mật khẩu chưa được nhập."
 
@@ -654,8 +657,9 @@ msgid ""
 "  status                 what is set up\n"
 "  set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
-"                         ask_before_changes=yes|no\n"
 "                         keep_notes=yes|no\n"
+"  level                  how much the assistant does without asking\n"
+"  level 1|2|3|4          change it (3 and 4 ask for your password)\n"
 "  set-key                save the key for the service (asked for, not shown)\n"
 "  test                   check that the service answers\n"
 "  models                 list the models the service offers\n"
@@ -679,8 +683,9 @@ msgstr ""
 "  status                 những gì đã được thiết lập\n"
 "  set TÊN=GIÁ_TRỊ ...    kind=off|online|network  url=ĐỊA_CHỈ  model=TÊN\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
-"                         ask_before_changes=yes|no\n"
 "                         keep_notes=yes|no\n"
+"  level                  trợ lý tự làm đến đâu mà không hỏi\n"
+"  level 1|2|3|4          đổi mức đó (mức 3 và 4 hỏi mật khẩu của bạn)\n"
 "  set-key                lưu khoá của dịch vụ (được hỏi, không hiện ra)\n"
 "  test                   kiểm tra xem dịch vụ có trả lời không\n"
 "  models                 liệt kê các mô hình mà dịch vụ cung cấp\n"
@@ -760,8 +765,8 @@ msgid "Actions allowed: {answer}"
 msgstr "Cho phép hành động: {answer}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
-msgid "Asks before changing a setting: {answer}"
-msgstr "Hỏi trước khi thay đổi thiết lập: {answer}"
+msgid "Level of control: {level}, {name}"
+msgstr "Mức kiểm soát: {level}, {name}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Notes about what worked are kept: {answer}"
@@ -770,6 +775,11 @@ msgstr "Lưu ghi chú về những gì đã hiệu quả: {answer}"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Write {item} as NAME=VALUE."
 msgstr "Hãy viết {item} theo dạng TÊN=GIÁ_TRỊ."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "The level has to be 1, 2, 3 or 4."
+msgstr "Mức phải là 1, 2, 3 hoặc 4."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Key (empty removes it): "
@@ -923,6 +933,46 @@ msgstr "Không mở được kho mật khẩu (ví KDE) nên khoá chưa đượ
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/keys.py
 msgid "The password store refused to save the key."
 msgstr "Kho mật khẩu từ chối lưu khoá."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "Ask every time"
+msgstr "Luôn hỏi trước"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "Balanced"
+msgstr "Cân bằng"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "Free hand"
+msgstr "Tự làm"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "Full control"
+msgstr "Toàn quyền"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "The assistant asks before every change."
+msgstr "Trợ lý hỏi trước mỗi thay đổi."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "The assistant changes the theme, Night Light and the volume without asking. It asks before it downloads updates or restarts a service."
+msgstr "Trợ lý đổi giao diện, Ánh sáng đêm và âm lượng mà không hỏi. Trợ lý hỏi trước khi tải bản cập nhật hoặc khởi động lại một dịch vụ."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "The assistant does everything on its list without asking, and restarts the network, Bluetooth and printing services without your password."
+msgstr "Trợ lý làm mọi việc trong danh sách của nó mà không hỏi, và khởi động lại dịch vụ mạng, Bluetooth và in ấn mà không cần mật khẩu của bạn."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "The assistant can do anything you could do on this PC, and administrator work, without asking."
+msgstr "Trợ lý có thể làm bất cứ việc gì bạn làm được trên máy tính này, kể cả việc của quản trị viên, mà không hỏi."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "The level is {level}: {name}."
+msgstr "Mức hiện tại là {level}: {name}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
+msgid "The level could not be changed."
+msgstr "Không đổi được mức."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/notes.py
 msgid "What worked on this PC: {text}"

@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
-<!-- NozaOS Assistant's administrator helper always asks for an
-     administrator's password, every time, and only for someone sitting
-     at the PC. -->
+<!-- NozaOS Assistant's administrator helper asks for an administrator's
+     password, every time, and only for someone sitting at the PC. The one
+     exception is in rules.d/49-nozaos-ai.rules: a person who raised the
+     assistant's level of control to 3 or 4, which takes the password below.
+     Lowering the level takes none. -->
 <policyconfig>
   <vendor>NozaOS</vendor>
   <action id="org.nozaos.ai.helper">
@@ -16,5 +18,31 @@
       <allow_active>auth_admin</allow_active>
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/nozaos-ai-helper</annotate>
+  </action>
+  <action id="org.nozaos.ai.raise-level">
+    <description>Let NozaOS Assistant do more on its own</description>
+    <description xml:lang="vi">Cho Trợ lý NozaOS tự làm nhiều việc hơn</description>
+    <message>You are giving NozaOS Assistant more control over this PC. Enter your password to allow it.</message>
+    <message xml:lang="vi">Bạn đang trao cho Trợ lý NozaOS nhiều quyền hơn trên máy tính này. Hãy nhập mật khẩu của bạn để cho phép.</message>
+    <icon_name>dialog-password</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/nozaos-ai-level</annotate>
+  </action>
+  <action id="org.nozaos.ai.lower-level">
+    <description>Let NozaOS Assistant do less on its own</description>
+    <description xml:lang="vi">Cho Trợ lý NozaOS tự làm ít việc hơn</description>
+    <message>NozaOS Assistant's level of control is being lowered.</message>
+    <message xml:lang="vi">Mức kiểm soát của Trợ lý NozaOS đang được hạ xuống.</message>
+    <icon_name>dialog-information</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/nozaos-ai-level-lower</annotate>
   </action>
 </policyconfig>

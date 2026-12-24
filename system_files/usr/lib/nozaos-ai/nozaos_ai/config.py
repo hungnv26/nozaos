@@ -22,11 +22,9 @@ DEFAULTS = {
     "share_checkups": False,
     # May the assistant use actions (open apps, change settings, find files)?
     "allow_actions": True,
-    # Does the assistant ask before a small change to the person's own
-    # settings (theme, Night Light, volume, mute)? Off: it makes the change,
-    # says what it changed, and the change can be put back. Whatever this
-    # says, it asks before it downloads updates or restarts a service.
-    "ask_before_changes": False,
+    # How much the assistant does without asking is not here: it is the
+    # level of control, kept where only an administrator can write. See
+    # levels.py.
     # May the assistant keep notes about what worked on this PC, and read
     # them again later? Off: no note is written and none is read. See notes.py.
     "keep_notes": True,
@@ -65,6 +63,15 @@ def save(settings):
     folder.mkdir(parents=True, exist_ok=True)
     clean = {name: settings.get(name, default) for name, default in DEFAULTS.items()}
     target = folder / "settings.json"
+    # The switch of one day, "ask before changing a setting", is kept while
+    # it says ask: levels.py reads it for someone who has chosen no level
+    # yet, and dropping it here would quietly ask them less than they chose.
+    try:
+        before = json.loads(target.read_text())
+    except (OSError, ValueError):
+        before = {}
+    if isinstance(before, dict) and before.get("ask_before_changes") is True:
+        clean["ask_before_changes"] = True
     scratch = folder / "settings.json.new"
     scratch.write_text(json.dumps(clean, indent=2) + "\n")
     scratch.replace(target)

@@ -147,11 +147,11 @@ class FlowTestCase(support.CoreTestCase):
         patch.start()
         self.addCleanup(patch.stop)
 
-    def connect(self, **more):
-        # These tests are about the question before a change, so it is
-        # switched on; a test of the other way says ask_before_changes=False.
-        result = self.core.set_settings({"kind": "network", "url": self.model.url, "model": "stand-in",
-                                         "ask_before_changes": True, **more})
+    def connect(self, level=1, **more):
+        # These tests are about the question before a change, so the level
+        # of control is 1 ("ask every time"); a test of another level says so.
+        support.set_level(level)
+        result = self.core.set_settings({"kind": "network", "url": self.model.url, "model": "stand-in", **more})
         self.assertTrue(result["ok"], result)
 
     def wait(self, started, until=lambda state: state["done"], seconds=10):

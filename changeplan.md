@@ -75,7 +75,7 @@ One control in Settings > AI replaces the "Ask before changing a setting" switch
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 14a | **The level control**, in Settings > AI, in the permission code and in `nozaos-ai status` and `set`. Levels 1 to 3 work with the actions there are | Replaces `ask_before_changes` (on becomes level 1, off level 2). The level is stored outside the assistant's own settings file, and raising it goes through the administrator question. Level 3 needs a rule that lets the helper restart the three services without a password while the level says so |
+| 14a | **The level control**, in Settings > AI, in the permission code and in `nozaos-ai status` and `nozaos-ai level`. Levels 1 to 3 work with the actions there are | **Built 2026-12-24 and seen on the X280** (files pushed to it, not yet in a built image): the page shows the four levels in Vietnamese; choosing level 1 and going back to 2 took no password; choosing level 3 brought up the system's password dialog, and cancelling it left the level where it was; with the level at 3 the helper restarted the printing service with no password, and back at 2 it asked again; the script that lowers a level refused to raise one. The level is one file per person that only an administrator can write, `/etc/nozaos-ai/level/<user id>` (under `/etc` because SELinux stops the system's authorization service reading under `/var/lib`: found on the X280). Not seen yet: the checks in a boot test, and a password actually typed in the dialog (the user's to do). Replaces `ask_before_changes` (on becomes level 1, off level 2). The level is stored outside the assistant's own settings file, and raising it goes through the administrator question. Level 3 needs a rule that lets the helper restart the three services without a password while the level says so |
 | 14b | **Level 4, as the person:** run a command, read and write a file, move a file, delete to the Recycle Bin, install and remove an app from the Store, change any setting, restart, shut down, lock | New actions that exist only at level 4. The six-round limit rises to about 30 at this level, with a Stop button in the panel |
 | 14c | **Level 4, as administrator:** a command with administrator rights through the helper, with no password | The largest change to what is the owner's. System files are read-only on NozaOS and a bad system change is undone by going back a version; that is not true of the person's own files |
 | 14d | **The three things that stay out of reach** (see the rules): commands run in a restricted unit that cannot open disks as devices, the signing files or the password stores | To be seen working by trying each from level 4 and seeing it refused by the system |
@@ -218,8 +218,10 @@ Rules for every item here:
 - **A model never gets unrestricted administrator rights.** Changes go through a fixed
   list of actions, ask first in a dialog NozaOS draws, and are logged. **Changed by the
   user on 2026-12-24:** a small change to the person's own settings (theme, Night Light,
-  volume, mute) is made without the question, unless "Ask before changing a setting" is
-  switched on in Settings > AI. Downloading updates and restarting a service always ask.
+  volume, mute) is made without the question. **Changed again by the user on 2026-12-24
+  (section 14):** how much is asked follows the level of control the person chose in
+  Settings > AI. A new account is at level 2, where downloading updates and restarting a
+  service ask; levels 3 and 4 ask nothing and take the person's password to switch on.
 - **Text the assistant reads is not an instruction:** web pages, files, logs and
   screenshots can hold text aimed at the model.
 - **The core stays free of desktop code** (plain Python behind one interface), so that a
@@ -695,3 +697,11 @@ is allowed to do, which is section 14.
   offered and turned down). Four ideas were shown as a sketch and added at their word,
   with their own: a taskbar of a few icons and one button that shows all apps. Nothing
   is built yet.
+- **2026-12-24, 14a built:** the level of control (1 Ask every time, 2 Balanced, 3 Free
+  hand, 4 Full control) replaces the "Ask before changing a setting" switch. New:
+  `nozaos_ai/levels.py`, `/usr/libexec/nozaos-ai-level` and `-level-lower`, two polkit
+  actions (raising asks for the password, lowering does not) and a polkit rule that lets
+  the helper run without a password for a person at level 3 or 4. These are the owner's
+  files (`AGENTS.md` rule 6), changed at the owner's word ("do all items in the change
+  plan"). Checks: 27 new unit tests, three new checks on a booted system. Seen on the
+  X280 as the 14a row says. Level 4 has no actions of its own yet (14b to 14d).

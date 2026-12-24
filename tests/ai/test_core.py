@@ -30,11 +30,11 @@ class CoreFlow(support.CoreTestCase):
         patch.start()
         self.addCleanup(patch.stop)
 
-    def connect(self, **more):
-        # These tests are about the question before a change, so it is
-        # switched on; a test of the other way says ask_before_changes=False.
-        result = self.core.set_settings({"kind": "network", "url": self.model.url, "model": "stand-in",
-                                         "ask_before_changes": True, **more})
+    def connect(self, level=1, **more):
+        # These tests are about the question before a change, so the level
+        # of control is 1 ("ask every time"); a test of another level says so.
+        support.set_level(level)
+        result = self.core.set_settings({"kind": "network", "url": self.model.url, "model": "stand-in", **more})
         self.assertTrue(result["ok"], result)
 
     def wait(self, started, until=lambda state: state["done"], seconds=10):
@@ -116,7 +116,7 @@ class CoreFlow(support.CoreTestCase):
         self.assertEqual(self.core.activity()[0]["decision"], "no")
 
     def test_a_small_change_is_made_at_once_when_the_person_chose_not_to_be_asked(self):
-        self.connect(ask_before_changes=False)
+        self.connect(level=2)
         started = self.core.ask("c1", "switch to the dark theme")
         asked = []
         state = self.wait(started, lambda state: asked.append(state["confirm"]) or state["done"])
@@ -125,11 +125,26 @@ class CoreFlow(support.CoreTestCase):
         self.assertEqual(state["notes"], ["The theme is now dark (it was light)"])
         self.assertEqual(self.core.activity()[0]["decision"], "allowed")
 
-    def test_the_setting_is_given_and_can_be_changed(self):
-        self.assertIs(self.core.get_settings()["ask_before_changes"], False)
-        self.assertTrue(self.core.set_settings({"ask_before_changes": True})["ok"])
-        self.assertIs(self.core.get_settings()["ask_before_changes"], True)
-        self.assertFalse(self.core.set_settings({"ask_before_changes": "yes"})["ok"])
+    def test_the_level_is_given_with_the_settings(self):
+        settings = self.core.get_settings()
+        self.assertEqual(settings["level"], 2, "a new account is at level 2")
+        self.assertEqual([entry["level"] for entry in settings["levels"]], [1, 2, 3, 4])
+        self.assertEqual([entry["password"] for entry in settings["levels"]], [False, False, True, True])
+        support.set_level(4)
+        self.assertEqual(self.core.get_settings()["level"], 4)
+
+    def test_the_level_is_not_one_of_the_settings(self):
+        # It cannot be raised the way a setting is changed.
+        self.assertFalse(self.core.set_settings({"level": 4})["ok"])
+        self.assertEqual(self.core.get_settings()["level"], 2)
+
+    def test_at_level_3_nothing_is_asked(self):
+        self.connect(level=3)
+        started = self.core.ask("c1", "switch to the dark theme")
+        asked = []
+        self.wait(started, lambda state: asked.append(state["confirm"]) or state["done"])
+        self.assertEqual([question for question in asked if question], [])
+        self.work.assert_called_once_with({"name": "theme", "value": "dark"})
 
     def test_yes_does_it_and_says_so(self):
         self.connect()

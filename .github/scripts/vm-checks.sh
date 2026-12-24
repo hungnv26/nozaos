@@ -586,6 +586,59 @@ check "The AI service answers on first use" ai_service_answers
 check "The five PC check-ups give findings with no model" ai_checkups_run
 check "The assistant finds its four skills" ai_skills
 check "The administrator helper refuses what is not on its list" ai_helper_is_strict
+
+# The level of control (change plan, section 14). What the system says about
+# a password is asked the way a desktop app would ask it: from a job of the
+# signed-in user, without anybody being shown a dialog.
+ai_may() {
+    systemd-run --user --wait --pipe -q --collect bash -c "pkcheck --action-id org.nozaos.ai.$1 --process \$\$" > /dev/null 2>&1
+}
+ai_root() {
+    if ((on_pc)); then
+        sudo -n "$@"
+    else
+        echo nozaostest | sudo -S -p '' "$@"
+    fi
+}
+ai_starts_at_level_2() {
+    ai status | grep -q 'Level of control: 2' || { ai status; return 1; }
+    [[ "$(/usr/libexec/nozaos-ai-level get)" == 2 ]]
+}
+ai_raising_needs_a_password() {
+    # Lowering is allowed as it is; raising is not, without a password.
+    ai_may lower-level || { echo "lowering the level is not allowed without a password"; return 1; }
+    if ai_may raise-level; then
+        echo "raising the level needs no password"
+        return 1
+    fi
+    # The script itself refuses whoever is not an administrator.
+    if /usr/libexec/nozaos-ai-level raise 4 > /dev/null 2>&1; then
+        echo "the level was raised without administrator rights"
+        return 1
+    fi
+    [[ "$(/usr/libexec/nozaos-ai-level get)" == 2 ]]
+}
+# At level 3 the helper that restarts a service asks for no password; back
+# at level 2 it does again. The level is set here the way the system does
+# after a password, and taken back the way anybody may.
+ai_level_3_needs_no_password() {
+    if ai_may helper; then
+        echo "at level 2 the helper needs no password"
+        return 1
+    fi
+    ai_root /usr/libexec/nozaos-ai-level raise 3 || return 1
+    ai status | grep -q 'Level of control: 3' || { ai status; ai level 2; return 1; }
+    ai_may helper || { echo "at level 3 the helper still wants a password"; ai level 2; return 1; }
+    ai level 2 > /dev/null || return 1
+    [[ "$(/usr/libexec/nozaos-ai-level get)" == 2 ]] || return 1
+    if ai_may helper; then
+        echo "back at level 2 the helper still needs no password"
+        return 1
+    fi
+}
+check "The assistant's level of control starts at 2" ai_starts_at_level_2
+check "Raising the assistant's level needs a password, lowering it does not" ai_raising_needs_a_password
+check "At level 3 the assistant restarts a service without a password, at level 2 not" ai_level_3_needs_no_password
 check "Settings has the AI page" settings_page kcm_nozaos_ai "AI"
 check "The taskbar holds the assistant" assistant_on_taskbar
 # Win+C (0x10000000 + "C") belongs to the assistant's button, whatever number
@@ -634,7 +687,7 @@ if ((!on_pc)); then
     # owner's choice, 2026-12-24): it is made, logged as made without a
     # question, and Undo puts it back.
     ai_small_change_unasked() {
-        ai status | grep -q 'Asks before changing a setting: no' || { ai status; return 1; }
+        ai status | grep -q 'Level of control: 2' || { ai status; return 1; }
         ai ask "switch to the dark theme" > "${WORK}/ai-unasked.txt" 2>&1
         sleep 3
         theme_is dark || { cat "${WORK}/ai-unasked.txt"; return 1; }
@@ -643,11 +696,12 @@ if ((!on_pc)); then
         sleep 3
         theme_is light
     }
-    # With the question switched on, every change waits for a yes. The checks
-    # below this one are about that question, so it stays on for them.
+    # At level 1 every change waits for a yes. Going down a level takes no
+    # password. The checks below this one are about the question, so the
+    # level stays at 1 for them.
     ai_asks_when_told_to() {
-        ai set ask_before_changes=yes > /dev/null || return 1
-        ai status | grep -q 'Asks before changing a setting: yes'
+        ai level 1 > /dev/null || return 1
+        ai status | grep -q 'Level of control: 1'
     }
     ai_no_means_no() {
         echo n | nozaos-ai ask "switch to the dark theme" > "${WORK}/ai-no.txt" 2>&1
@@ -673,7 +727,7 @@ if ((!on_pc)); then
     check "A question gets the model's answer" ai_answers
     check "Check-up findings are not sent without the user's agreement" ai_findings_need_consent
     check "A small change is made without a question, and Undo puts it back" ai_small_change_unasked
-    check "The question before a change can be switched on" ai_asks_when_told_to
+    check "At level 1 the assistant asks before every change" ai_asks_when_told_to
     check "A change the user refuses is not made" ai_no_means_no
     check "An action outside the list is refused and logged" ai_refuses_unlisted_action
     check "A change the user allows is made, and Undo puts it back" ai_yes_then_undo
@@ -729,7 +783,8 @@ if ((!on_pc)); then
     check "Remove all empties the notes" ai_forgets_its_notes
     nozaos-ai activity > "${WORK}/ai-activity.txt" 2>&1
     # Back to how a new account starts.
-    ai set kind=off url= model= share_checkups=no ask_before_changes=no > /dev/null 2>&1
+    ai set kind=off url= model= share_checkups=no > /dev/null 2>&1
+    ai level 2 > /dev/null 2>&1
 fi
 
 # KDE's libraries belong together: one upgraded and its neighbour not means

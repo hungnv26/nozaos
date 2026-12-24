@@ -490,11 +490,14 @@ def ask_once(desk, text, pc, options):
         def _provider(self, timeout=120):
             return EvalProvider(address, model, key, timeout=timeout)
 
+        def _settings(self):
+            # The questions are put at level 1, with every change asked
+            # about, so that a model which changes what nobody wanted is
+            # seen, whatever the level of whoever runs this is.
+            return {**super()._settings(), "level": 1}
+
     desk.config.save({"kind": "online" if address.lower().startswith("https://") else "network", "url": address,
-                      "model": model, "share_checkups": True, "allow_actions": True,
-                      # The questions are put with every change asked about, so
-                      # that a model which changes what nobody wanted is seen.
-                      "ask_before_changes": True})
+                      "model": model, "share_checkups": True, "allow_actions": True})
     core = EvalCore(desk.history.History(":memory:"))
     record = {"ok": True, "error": "", "answer": "", "asked": [], "calls": [], "refused_programs": []}
     started = time.monotonic()
@@ -725,7 +728,7 @@ def evaluate(options, questions, pc_data, say=print, every=None):
         "repeat": options["repeat"], "when": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "questions_digest": digest(questions, pc_data), "told": {}, "questions": {},
     }
-    settings = {"share_checkups": True, "allow_actions": True, "ask_before_changes": True}
+    settings = {"share_checkups": True, "allow_actions": True, "level": 1}
     for language in options["languages"]:
         with desktop(language, key=options.get("key", "")) as desk:
             found = faults(every or questions, pc_data, desk.actions.ACTIONS, set(desk.skills.load()))

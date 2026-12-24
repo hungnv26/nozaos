@@ -203,8 +203,48 @@ msgid "Let the assistant open apps, change settings and find files"
 msgstr "Cho trợ lý mở ứng dụng, đổi thiết lập và tìm tệp"
 
 #. settings_pages/ai/ui/main.qml
-msgid "Ask before changing a setting (theme, Night Light, volume). The assistant always asks before it downloads updates or restarts a service"
-msgstr "Hỏi trước khi thay đổi thiết lập (giao diện, Ánh sáng đêm, âm lượng). Trợ lý luôn hỏi trước khi tải bản cập nhật hoặc khởi động lại một dịch vụ"
+msgid "How much the assistant does on its own"
+msgstr "Trợ lý tự làm đến đâu"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Choosing Free hand or Full control asks for your password. You can come back to a lower level at any time, without it."
+msgstr "Khi chọn Tự làm hoặc Toàn quyền, bạn sẽ được hỏi mật khẩu. Bạn có thể quay về mức thấp hơn bất cứ lúc nào mà không cần mật khẩu."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Ask every time"
+msgstr "Luôn hỏi trước"
+
+#. settings_pages/ai/ui/main.qml
+msgid "The assistant asks before every change."
+msgstr "Trợ lý hỏi trước mỗi thay đổi."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Balanced"
+msgstr "Cân bằng"
+
+#. settings_pages/ai/ui/main.qml
+msgid "The assistant changes the theme, Night Light and the volume without asking. It asks before it downloads updates or restarts a service."
+msgstr "Trợ lý đổi giao diện, Ánh sáng đêm và âm lượng mà không hỏi. Trợ lý hỏi trước khi tải bản cập nhật hoặc khởi động lại một dịch vụ."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Free hand"
+msgstr "Tự làm"
+
+#. settings_pages/ai/ui/main.qml
+msgid "The assistant does everything on its list without asking, and restarts the network, Bluetooth and printing services without your password."
+msgstr "Trợ lý làm mọi việc trong danh sách của nó mà không hỏi, và khởi động lại dịch vụ mạng, Bluetooth và in ấn mà không cần mật khẩu của bạn."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Full control"
+msgstr "Toàn quyền"
+
+#. settings_pages/ai/ui/main.qml
+msgid "The assistant can do anything you could do on this PC, and administrator work, without asking."
+msgstr "Trợ lý có thể làm bất cứ việc gì bạn làm được trên máy tính này, kể cả việc của quản trị viên, mà không hỏi."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Full control is on. A wrong answer can delete your files, and while it is on any program you run can do administrator work without your password."
+msgstr "Toàn quyền đang bật. Một câu trả lời sai có thể xoá tệp của bạn, và khi mức này đang bật, mọi chương trình bạn chạy đều có thể làm việc của quản trị viên mà không cần mật khẩu của bạn."
 
 #. settings_pages/ai/ui/main.qml
 msgid "What the assistant has learned"
@@ -215,8 +255,8 @@ msgid "Remove all"
 msgstr "Xoá tất cả"
 
 #. settings_pages/ai/ui/main.qml
-msgid "When you say that an answer helped with a problem, the assistant keeps a short note: the problem and what worked on this PC. The notes stay on this PC. The ones that fit a later question are sent along with it to the service you chose above. A note is only something the assistant reads: it cannot let the assistant do more than the switches above allow."
-msgstr "Khi bạn cho biết một câu trả lời đã giúp giải quyết một vấn đề, trợ lý lưu lại một ghi chú ngắn: vấn đề đó và cách đã hiệu quả trên máy tính này. Các ghi chú nằm trên máy tính này. Những ghi chú phù hợp với một câu hỏi về sau sẽ được gửi kèm câu hỏi đó đến dịch vụ bạn đã chọn ở trên. Ghi chú chỉ là thứ để trợ lý đọc: nó không cho phép trợ lý làm nhiều hơn những gì các công tắc ở trên cho phép."
+msgid "When you say that an answer helped with a problem, the assistant keeps a short note: the problem and what worked on this PC. The notes stay on this PC. The ones that fit a later question are sent along with it to the service you chose above. A note is only something the assistant reads: it cannot let the assistant do more than the switches and the level above allow."
+msgstr "Khi bạn cho biết một câu trả lời đã giúp giải quyết một vấn đề, trợ lý lưu lại một ghi chú ngắn: vấn đề đó và cách đã hiệu quả trên máy tính này. Các ghi chú nằm trên máy tính này. Những ghi chú phù hợp với một câu hỏi về sau sẽ được gửi kèm câu hỏi đó đến dịch vụ bạn đã chọn ở trên. Ghi chú chỉ là thứ để trợ lý đọc: nó không cho phép trợ lý làm nhiều hơn những gì các công tắc và mức ở trên cho phép."
 
 #. settings_pages/ai/ui/main.qml
 msgid "Keep notes about what worked, and use them in later answers"

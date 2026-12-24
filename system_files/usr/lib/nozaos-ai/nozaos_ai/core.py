@@ -9,7 +9,7 @@ import threading
 import time
 import uuid
 
-from . import assistant, checkups, config, keys, notes
+from . import assistant, checkups, config, keys, levels, notes
 from .broker import Broker
 from .history import History
 from .i18n import _, ngettext
@@ -56,8 +56,21 @@ class Core:
         self.last_used = time.monotonic()
 
     # -- settings ---------------------------------------------------------
-    def get_settings(self):
+    def _settings(self):
+        """The settings a question is answered under: the person's own, and
+        the level of control, which is not theirs to change without the
+        system (levels.py)."""
         settings = config.load()
+        settings["level"] = levels.current()
+        return settings
+
+    def get_settings(self):
+        settings = self._settings()
+        # Not settings: the levels there are, for whoever shows them.
+        names, about = levels.names(), levels.about()
+        settings["levels"] = [
+            {"level": level, "name": names[level], "about": about[level], "password": level >= levels.PASSWORD_FROM}
+            for level in levels.LEVELS]
         settings["has_key"] = keys.has_key()
         settings["configured"] = config.configured(settings)
         # Not a setting: the services the Settings page offers by name.
@@ -69,6 +82,12 @@ class Core:
             return {"ok": False, "message": _("The settings were not understood."), "settings": self.get_settings()}
         _saved, problem = config.update(changes)
         return {"ok": not problem, "message": problem or _("Saved."), "settings": self.get_settings()}
+
+    def set_level(self, level):
+        """Changes the level of control. Going up to 3 or 4 makes the system
+        ask for the person's password; see levels.py."""
+        done, message = levels.change(level)
+        return {"ok": done, "message": message, "settings": self.get_settings()}
 
     def set_key(self, key):
         try:
@@ -127,7 +146,7 @@ class Core:
     def _start(self, conversation, text, sent=None, steps=()):
         """`steps` is what was already carried out for this question, such
         as the check-up that is about to be explained."""
-        settings = config.load()
+        settings = self._settings()
         if not config.configured(settings):
             return {"error": NOT_SET_UP}
         if not text.strip():

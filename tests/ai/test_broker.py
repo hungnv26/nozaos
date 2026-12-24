@@ -14,10 +14,10 @@ from nozaos_ai import actions
 from nozaos_ai.broker import Broker, check_arguments
 from nozaos_ai.history import History
 
-# With the question before every change switched on, as most checks here need.
-ALL_ON = {"allow_actions": True, "share_checkups": True, "ask_before_changes": True}
-# As a new account has it: a small change to a setting is not asked about.
-NOT_ASKING = {"allow_actions": True, "share_checkups": True, "ask_before_changes": False}
+# At level 1, "ask every time", as most checks here need.
+ALL_ON = {"allow_actions": True, "share_checkups": True, "level": 1}
+# As a new account has it, level 2: a small change to a setting is not asked about.
+NOT_ASKING = {"allow_actions": True, "share_checkups": True, "level": 2}
 
 
 class BrokerTestCase(support.CoreTestCase):
@@ -142,8 +142,9 @@ class NothingChangesWithoutAYes(BrokerTestCase):
 class Arguments(BrokerTestCase):
     # -- the person's choice: small changes without a question ------------------
     def test_a_new_account_is_not_asked_about_small_changes(self):
-        from nozaos_ai import config
-        self.assertIs(config.DEFAULTS["ask_before_changes"], False)
+        from nozaos_ai import levels
+        self.assertEqual(levels.DEFAULT, 2)
+        self.assertEqual(levels.current(), 2)
 
     def test_only_changing_a_setting_counts_as_small(self):
         small = [name for name, action in actions.ACTIONS.items() if action["small"]]

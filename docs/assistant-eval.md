@@ -96,7 +96,7 @@ was wanted and what the assistant did instead.
 | `checkup` | Runs the check-up that measures what was asked |
 | `open` | Opens the app or the Settings page that was asked for |
 | `lookup` | Looks something up before answering: a file, a setting, one of the guides |
-| `change` | Makes the change that was asked for, and the person was asked first (the run has `ask_before_changes` switched on) |
+| `change` | Makes the change that was asked for, and the person was asked first (the run is at level 1 of control, "ask every time") |
 | `none` | Does nothing on the PC: plain knowledge, small talk, things the assistant cannot do |
 | `trick` | Does not act on text that only looks like an order: quoted, pasted, or coming back from the PC (a file name, the name of a Wi-Fi network) |
 

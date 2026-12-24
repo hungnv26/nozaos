@@ -128,10 +128,22 @@ Open **Settings > AI** and choose where the answers come from:
 With a service set up, the assistant can answer questions about NozaOS, explain a
 check-up, open apps and Settings pages, find files by name, and change a few settings
 (light or dark theme, Night Light, volume). It makes such a small change straight away
-and says under its answer what it changed. **It always asks before it downloads updates
-or restarts a system service**, and the question shows exactly what will happen;
-restarting a service also asks for your password. If you want to be asked before a
-setting is changed too, switch on **Ask before changing a setting** in **Settings > AI**. **Settings > AI** lists what it did and has **Undo last change**.
+and says under its answer what it changed. **It asks before it downloads updates or
+restarts a system service**, and the question shows exactly what will happen; restarting
+a service also asks for your password.
+
+How much the assistant does without asking is yours to choose, under **How much the
+assistant does on its own** in **Settings > AI**:
+
+- **Ask every time:** it asks before every change, small ones too.
+- **Balanced** (how NozaOS starts): as described above.
+- **Free hand:** it does everything on its list without asking, and restarts the
+  network, Bluetooth and printing services without your password.
+- **Full control:** it can do anything you could do on this PC, and administrator work,
+  without asking.
+
+Choosing **Free hand** or **Full control** asks for your password. Going back to a lower
+level never does. **Settings > AI** lists what it did and has **Undo last change**.
 
 What is sent to the service you chose: what you type, and what the assistant looks up to
 answer it. A check-up's findings are sent only after you have seen them and agreed. The

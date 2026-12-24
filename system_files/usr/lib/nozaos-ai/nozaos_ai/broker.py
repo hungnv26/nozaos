@@ -3,14 +3,19 @@
 The rules it keeps:
   - Only actions in actions.ACTIONS exist. Any other name is refused.
   - Arguments are checked against the action's schema before anything runs.
-  - A change or an administrator action runs only after the user said yes
-    to a question worded by NozaOS's own code, never by the model.
-  - The one exception is the user's own choice (2026-12-24): an action marked
-    "small" in actions.py, which today is set_setting alone (theme, Night
-    Light, volume, mute), runs without the question unless the setting
-    "ask_before_changes" is on. It is still checked, logged, shown to the
-    user as a note, and can be put back. Nothing a model or a note says
-    changes which actions are small: that is in actions.py.
+  - Whether a change or an administrator action waits for the user's yes
+    depends on the level of control the user chose (levels.py; the owner's
+    decisions of 2026-12-24). The question is worded by NozaOS's own code,
+    never by the model.
+      1  every change and every administrator action asks
+      2  an action marked "small" in actions.py, which today is set_setting
+         alone (theme, Night Light, volume, mute), runs without the
+         question; the others ask
+      3  nothing asks
+      4  nothing asks, and the actions that exist only at level 4 are offered
+    Nothing a model or a note says changes the level or which actions are
+    small. An unasked change is still checked, logged, shown to the user as
+    a note, and can be put back where it could before.
   - Everything asked for, allowed or not, is written to the activity log.
 
 A model never gets a shell, a file to write, or administrator rights.
@@ -19,7 +24,7 @@ What the person can read (the activity log, the answer to an undo) is in
 the desktop's language. The few sentences only the model reads are English.
 """
 
-from . import actions
+from . import actions, levels
 from .actions import ActionError
 from .i18n import _
 
@@ -55,7 +60,10 @@ def needs_a_yes(action, settings):
     """Whether the user has to say yes before this action runs."""
     if action["kind"] not in ("change", "admin"):
         return False
-    if action["kind"] == "change" and action.get("small") and not settings.get("ask_before_changes", False):
+    level = levels.clamp(settings.get("level"))
+    if level >= 3:
+        return False
+    if level == 2 and action["kind"] == "change" and action.get("small"):
         return False
     return True
 
@@ -75,8 +83,10 @@ class Broker:
         """Names of the actions a model may ask for under these settings."""
         if not settings.get("allow_actions", True):
             return []
+        level = levels.clamp(settings.get("level"))
         return [name for name, action in actions.ACTIONS.items()
-                if not action["needs"] or settings.get(action["needs"])]
+                if action.get("level", 1) <= level
+                and (not action["needs"] or settings.get(action["needs"]))]
 
     def tools(self, settings):
         """The offered actions, in the form the chat interface wants."""

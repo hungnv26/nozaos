@@ -1,0 +1,26 @@
+// NozaOS Assistant's administrator helper normally asks for a password
+// every time (org.nozaos.ai.policy). A person who raised the assistant's
+// level of control to 3 ("Free hand") or 4 ("Full control"), which itself
+// took their password, has said that it need not ask: for them, and only
+// while they sit at the PC, the helper runs without one.
+//
+// The level is read from a file only an administrator can write, through
+// /usr/libexec/nozaos-ai-level. If it cannot be read, the password is asked
+// for as before.
+polkit.addRule(function(action, subject) {
+    if (action.id != "org.nozaos.ai.helper") {
+        return polkit.Result.NOT_HANDLED;
+    }
+    if (!subject.local || !subject.active) {
+        return polkit.Result.NOT_HANDLED;
+    }
+    try {
+        var level = polkit.spawn(["/usr/libexec/nozaos-ai-level", "get", subject.user]).replace(/\s/g, "");
+        if (level == "3" || level == "4") {
+            return polkit.Result.YES;
+        }
+    } catch (error) {
+        polkit.log("nozaos-ai: the level could not be read: " + error);
+    }
+    return polkit.Result.NOT_HANDLED;
+});

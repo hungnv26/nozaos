@@ -2,9 +2,12 @@
 
 Each action says what kind it is:
   read    looks something up or opens a window; runs at once
-  change  changes something of the user's own; needs their yes first
-  admin   needs administrator rights; needs their yes, and then the
-          system's own password dialog, through nozaos-ai-helper
+  change  changes something of the user's own
+  admin   needs administrator rights, through nozaos-ai-helper
+
+Whether a change or an administrator action waits for the person's yes, and
+for their password, depends on the level of control they chose: see
+levels.py and broker.py.
 
 An action has a schema for its arguments (checked before anything runs),
 a function that words the question put to the user, and a function that
@@ -406,8 +409,10 @@ def _string(description, choices=None):
     return schema
 
 
-def _action(kind, description, properties, run, ask=None, needs=None, small=False):
+def _action(kind, description, properties, run, ask=None, needs=None, small=False, level=1):
     return {
+        # The lowest level of control (levels.py) at which the action exists.
+        "level": level,
         "kind": kind,
         "description": description,
         "parameters": {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False},
@@ -415,9 +420,9 @@ def _action(kind, description, properties, run, ask=None, needs=None, small=Fals
         "ask": ask,
         # A setting that has to be on for the action to be offered at all.
         "needs": needs,
-        # A change small enough to be made without a question when the person
-        # chose that (the "ask_before_changes" setting): it touches only their
-        # own desktop and can be put back. See broker.py.
+        # A change small enough to be made without a question at level 2:
+        # it touches only the person's own desktop and can be put back. See
+        # broker.py.
         "small": small,
     }
 

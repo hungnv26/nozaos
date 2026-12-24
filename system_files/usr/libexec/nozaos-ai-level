@@ -1,0 +1,80 @@
+#!/bin/bash
+# The level of control of NozaOS Assistant, one small file per person that
+# only an administrator can write: /etc/nozaos-ai/level/<user id>. (Under /etc
+# because the system's authorization service, which reads it to decide
+# whether a password is needed, is not allowed to read under /var/lib.)
+#
+#   nozaos-ai-level get [USER]   prints 1, 2, 3 or 4 (2 when nothing is set)
+#   nozaos-ai-level raise N      sets the level of the person who asked
+#   nozaos-ai-level lower N      the same, but only down, or to 1 or 2
+#
+# "raise" is run through pkexec and asks for an administrator's password
+# every time (org.nozaos.ai.raise-level). "lower" is what
+# /usr/libexec/nozaos-ai-level-lower runs, without a password
+# (org.nozaos.ai.lower-level). The person is whoever pkexec or sudo says
+# asked; it is never taken from an argument.
+set -euo pipefail
+
+folder=/etc/nozaos-ai/level
+
+level_of() {
+    local value=""
+    if [[ -r "${folder}/$1" ]]; then
+        read -r -n 8 value < "${folder}/$1" || true
+        value="${value//[[:space:]]/}"
+    fi
+    case "${value}" in
+        1 | 2 | 3 | 4) echo "${value}" ;;
+        *) echo 2 ;;
+    esac
+}
+
+asker() {
+    local uid="${PKEXEC_UID:-${SUDO_UID:-}}"
+    if [[ ! "${uid}" =~ ^[0-9]+$ || "${uid}" == 0 ]]; then
+        echo "nozaos-ai-level: it is not known who asked." >&2
+        exit 2
+    fi
+    echo "${uid}"
+}
+
+write_level() {
+    install -d -m 755 -o root -g root /etc/nozaos-ai "${folder}"
+    printf '%s\n' "$2" > "${folder}/.$1.new"
+    chmod 644 "${folder}/.$1.new"
+    mv -f "${folder}/.$1.new" "${folder}/$1"
+}
+
+case "${1:-}" in
+    get)
+        who="${2:-$(id -u)}"
+        if [[ ! "${who}" =~ ^[0-9]+$ ]]; then
+            who="$(id -u -- "${who}" 2>/dev/null)" || { echo 2; exit 0; }
+        fi
+        level_of "${who}"
+        exit 0
+        ;;
+    raise | lower)
+        if [[ $# -ne 2 || ! "$2" =~ ^[1-4]$ ]]; then
+            echo "nozaos-ai-level: the level has to be 1, 2, 3 or 4." >&2
+            exit 2
+        fi
+        if [[ "$(id -u)" != 0 ]]; then
+            echo "nozaos-ai-level: this needs administrator rights." >&2
+            exit 2
+        fi
+        uid="$(asker)"
+        if [[ "$1" == lower ]]; then
+            now="$(level_of "${uid}")"
+            if (( $2 > 2 && $2 >= now )); then
+                echo "nozaos-ai-level: that is not lower." >&2
+                exit 2
+            fi
+        fi
+        write_level "${uid}" "$2"
+        exit 0
+        ;;
+esac
+
+echo "nozaos-ai-level: refused." >&2
+exit 2
