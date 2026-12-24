@@ -5,7 +5,7 @@ documents, and takes only that away again."""
 import io
 import json
 import os
-import pathlib
+import time
 from unittest import mock
 
 import support
@@ -202,6 +202,12 @@ esac''', "codex": "exit 0"})
             self.assertTrue(agents.step("claude", "install")["ok"])
         command = started.call_args[0][0]
         self.assertEqual(command[0], "konsole")
+        # A closed terminal is waited for, or it stays as a dead entry under the service.
+        for _try in range(50):
+            if started.return_value.wait.called:
+                break
+            time.sleep(0.02)
+        started.return_value.wait.assert_called()
         self.assertEqual(command[-3:-1], ["bash", "-c"])
 
     def test_an_unknown_agent_or_step_is_refused(self):

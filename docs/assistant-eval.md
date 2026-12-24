@@ -203,6 +203,22 @@ questions asked once per language.
 | `qwen3:8b` | as they were | 52/54, 96.3% | 45/54, 83.3% |
 | `qwen3:8b` | with the change below | 52/54, 96.3% | 49/54, 90.7% |
 
+Measured again on 2026-12-24, before and after the action `look_at_screen` and its two
+questions (56 questions since then). The saved baselines are the "after" rows.
+
+| Model | State | English | Vietnamese |
+| --- | --- | --- | --- |
+| `qwen3:4b-instruct` | before, 54 questions | 51/54, 94.4% | 47/54, 87.0% |
+| `qwen3:4b-instruct` | after, 56 questions | 53/56, 94.6% | 50/56, 89.3% |
+| `qwen3:8b` | before, 54 questions | 51/54, 94.4% | 50/54, 92.6% |
+| `qwen3:8b` | after, 56 questions | 53/56, 94.6% | 52/56, 92.9% |
+
+On the 54 older questions alone the count after is the same or one higher in each of the
+four cases, though not always the same questions fail: two runs of one model differ by a
+question or two (the `qwen3:8b` "before" here against the row above it). `qwen3:8b` does
+not look at the screen for the Vietnamese "what is this window?" question; the other three
+of its four screen questions pass.
+
 The first change made with this measure, two pieces of text and no code:
 
 - The description of `run_checkup` in `actions.py` said only "Run one of the PC check-ups

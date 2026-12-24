@@ -749,3 +749,16 @@ is allowed to do, which is section 14.
   app (5d) and a click on the Games entry (7b), both as their rows say. The boot test of
   `1e0385c` passed with 132 checks, the first run in a built image of the checks for the
   four levels (14) and the All apps button (15c).
+- **2026-12-24:** found on the X280 after trying Install for a coding agent: the terminal
+  that the assistant's service opened, once closed, stayed as a dead entry under the
+  service until the service stopped. The service now waits for it (`agents.py`); a unit
+  test checks that; seen on the X280 (asked the service to open the terminal, closed it,
+  nothing left under the service).
+- **2026-12-24:** the score with the larger local model, before and after 8h:
+  `qwen3:8b` English 51/54 → 53/56, Vietnamese 50/54 → 52/56. Both baselines are saved
+  again with the 56 questions; the table is in `docs/assistant-eval.md`.
+- **2026-12-24:** the boot test of `85b0c2c` passed: 148 checks, none failed (run
+  51491061069). It is the first run in a built image of the nine checks of section 15
+  (ask box, assistant key, notices, first-start page), the three of screen help (8h) and
+  the four of coding agents (8j). The boot test of `5f9d2b3` was cancelled by this one
+  before it ended.

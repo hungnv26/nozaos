@@ -19,6 +19,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import threading
 
 from .i18n import _
 
@@ -118,11 +119,14 @@ def _terminal(title, script):
     if not shutil.which("konsole"):
         raise AgentError(_("This PC has no terminal to run it in."))
     try:
-        subprocess.Popen(["konsole", "--workdir", str(home()), "-p", "tabtitle=" + title, "-e", "bash", "-c", script],
-                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                         start_new_session=True)
+        window = subprocess.Popen(["konsole", "--workdir", str(home()), "-p", "tabtitle=" + title, "-e", "bash", "-c", script],
+                                  stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                  start_new_session=True)
     except OSError as error:
         raise AgentError(_("The terminal could not be started.")) from error
+    # Waited for, so that a closed terminal does not stay behind as a dead
+    # entry under the service for as long as the service runs.
+    threading.Thread(target=window.wait, daemon=True).start()
 
 
 def install_script(agent):
