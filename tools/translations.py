@@ -49,6 +49,7 @@ SOURCE = ROOT / "translations"
 PLASMOIDS = ROOT / "system_files/usr/share/plasma/plasmoids"
 PAGES = ROOT / "settings_pages"
 OWN = {
+    "plasma_applet_org.nozaos.allapps": [PLASMOIDS / "org.nozaos.allapps"],
     "plasma_applet_org.nozaos.startmenu": [PLASMOIDS / "org.nozaos.startmenu"],
     "plasma_applet_org.nozaos.assistant": [PLASMOIDS / "org.nozaos.assistant"],
     "plasma_applet_org.nozaos.thispc": [PLASMOIDS / "org.nozaos.thispc"],

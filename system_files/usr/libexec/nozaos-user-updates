@@ -145,6 +145,47 @@ assistant_on_taskbar() {
     return 1
 }
 
+# The taskbar was tidied (change plan 15c): a new account has an All apps
+# button right after the search button, and no pinned apps. An account made
+# before that gets the button, if its taskbar has none, and loses its pinned
+# apps only where they are exactly the four NozaOS used to pin (Files, the
+# browser, Settings, Task Manager), in that order: somebody who pinned,
+# unpinned or moved one has a list of their own and keeps it. A taskbar that
+# no longer holds the NozaOS start menu is somebody's own and is left alone.
+# The pinned apps go at once, without a restart of the desktop.
+tidy_taskbar() {
+    local script answer tries=0
+    script='
+        var oldPins = "preferred://filemanager,preferred://browser,applications:systemsettings.desktop,applications:org.kde.plasma-systemmonitor.desktop"
+        var seen = 0, added = 0, cleared = 0
+        panels().forEach(function (panel) {
+            if (panel.widgets("org.nozaos.startmenu").length == 0) return
+            seen++
+            if (panel.widgets("org.nozaos.allapps").length == 0) {
+                var before = panel.widgets("org.kde.milou").concat(panel.widgets("org.nozaos.startmenu"))[0]
+                var button = panel.addWidget("org.nozaos.allapps")
+                button.index = before.index + 1
+                added++
+            }
+            panel.widgets("org.kde.plasma.icontasks").forEach(function (tasks) {
+                tasks.currentConfigGroup = ["General"]
+                if (String(tasks.readConfig("launchers", "")) != oldPins) return
+                tasks.writeConfig("launchers", [])
+                tasks.reloadConfig()
+                cleared++
+            })
+        })
+        print("taskbars " + seen + " buttons added " + added + " pins cleared " + cleared)
+    '
+    while ((tries++ < 6)); do
+        answer="$(busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell \
+            org.kde.PlasmaShell evaluateScript s "${script}" 2> /dev/null)"
+        [[ "${answer}" == *"taskbars "* ]] && return 0
+        sleep 5
+    done
+    return 1
+}
+
 # Win+A opens the panel in the taskbar's corner and Win+N the notifications,
 # as on Windows. Win+A is taken from Plasma's "walk through activities", if
 # the person has not moved that somewhere else; a key the person has given to
@@ -263,3 +304,4 @@ step 2026-12-assistant-on-taskbar assistant_on_taskbar
 step 2026-12-desktop-icon-names desktop_icon_names
 step 2026-12-vietnamese-typing vietnamese_typing
 step 2026-12-win-a-and-n win_a_and_n
+step 2026-12-tidy-taskbar tidy_taskbar

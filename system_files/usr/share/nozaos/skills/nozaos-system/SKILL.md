@@ -39,7 +39,7 @@ Firefox is the web browser. LibreOffice (Word, Excel and PowerPoint files), Thun
 
 ## Where things are
 - Start menu: the button in the middle of the taskbar. It has pinned apps, recent files, "All apps" and a search box for apps, files and settings. Power (sleep, restart, shut down, log out) is the button at its bottom right.
-- Taskbar: Files, the web browser, Settings and Task Manager are pinned in the middle. The network, sound, Bluetooth and battery icons and the clock are at the right end.
+- Taskbar: in the middle are Start, Search, the All apps button (nine dots: every app on one screen, with a box to type a name), the assistant, and the apps that are open. No app is pinned to begin with; right-click an app in All apps, or an open app, to pin it. The network, sound, Bluetooth and battery icons and the clock are at the right end.
 - Desktop icons: This PC, Home, Recycle Bin, NozaOS Tips.
 - Personal folders: Desktop, Documents, Downloads, Music, Pictures, Videos. They are in Files and in This PC. A USB stick appears in the list on the left of Files and in This PC.
 - Settings groups, in order: System, Bluetooth & devices, Sound & input, Network & internet, Personalization, Desktop & windows, Apps, Windows apps, AI, Accounts, Gaming, Time & language, Privacy & security, Update.

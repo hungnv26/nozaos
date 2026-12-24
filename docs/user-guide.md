@@ -68,6 +68,13 @@ If you skip the account, NozaOS asks for it at the first start.
 ## 5. First steps
 
 - **Start menu:** the button in the middle of the taskbar, or the Windows key.
+- **All apps:** the button with nine dots on the taskbar, right after search, shows
+  every app on one screen. Type a few letters of a name to narrow it down ("tep" finds
+  "Tệp" too), then click the app or press Enter. Esc, or a click beside the apps, closes
+  it.
+- **The taskbar shows the apps that are open**, and no others to begin with. To keep an
+  app there, right-click it in All apps and choose **Pin to taskbar**, or open it,
+  right-click its icon on the taskbar and pin it.
 - **Files:** Win+E. **Settings:** Win+I. **Task Manager:** Ctrl+Shift+Esc.
   **Run and search:** Win+R or Win+S. **All open windows:** Win+Tab.
 - **This PC** on the desktop shows your folders and drives.

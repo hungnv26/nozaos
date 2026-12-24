@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "Every app on this PC, on one screen",
+        "Description[vi]": "Mọi ứng dụng trên máy tính này, trên một màn hình",
+        "Icon": "nozaos-all-apps",
+        "Id": "org.nozaos.allapps",
+        "License": "Apache-2.0",
+        "Name": "All apps",
+        "Name[vi]": "Tất cả ứng dụng",
+        "Version": "1.0",
+        "Website": "https://github.com/hungnv26/nozaos"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

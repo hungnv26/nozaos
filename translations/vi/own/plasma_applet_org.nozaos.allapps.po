@@ -1,0 +1,22 @@
+# plasma_applet_org.nozaos.allapps: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/AppGrid.qml
+msgid "Pin to taskbar"
+msgstr "Ghim vào thanh tác vụ"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/AppGrid.qml
+msgid "Type an app's name"
+msgstr "Nhập tên ứng dụng"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/AppGrid.qml
+msgid "No app found"
+msgstr "Không tìm thấy ứng dụng nào"

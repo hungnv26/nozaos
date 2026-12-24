@@ -4,7 +4,7 @@ description: Where each setting is in the Settings app, the page ids that open a
 ---
 # Settings in NozaOS
 
-Settings opens with Win+I, from the start menu, or from its pin on the taskbar. For an everyday user, give the path (Settings > group > page). The commands further down are for an agent that can run them, or for someone at ease in Terminal.
+Settings opens with Win+I, from the start menu, or from the All apps button on the taskbar. For an everyday user, give the path (Settings > group > page). The commands further down are for an agent that can run them, or for someone at ease in Terminal.
 
 The groups are named and ordered by NozaOS. The pages inside them are KDE's and keep KDE's names, written here as the screen shows them in English. In another language the names are in that language.
 

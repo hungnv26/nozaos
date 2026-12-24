@@ -18,6 +18,10 @@ There are three families, each with a helper that draws the common part:
 
 Devices are drawn shape by shape in slate and blue.
 
+A button on the taskbar that is not an app is a Symbol instead: one colour,
+which the desktop swaps for the colour of the text around it, so the same
+file reads on a light and on a dark taskbar.
+
 To add an icon:
 
  1. Write a function that returns an Icon (see the ones below), or reuse a
@@ -200,6 +204,33 @@ class Icon:
                 '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"'
                 ' viewBox="0 0 64 64">\n'
                 + defs + "\n".join(self.shapes) + "\n</svg>\n")
+
+
+class Symbol:
+    """A picture in one colour, for a button on the taskbar.
+
+    The style sheet named "current-color-scheme" is the one KDE's icon code
+    rewrites with the colours in use where the icon is shown; a shape of the
+    class ColorScheme-Text is then drawn in the colour of the text there.
+    The colour written here is only what other programs fall back to.
+    """
+
+    def __init__(self):
+        self.shapes = []
+
+    def dot(self, cx, cy, r):
+        self.shapes.append(f'<circle class="ColorScheme-Text" fill="currentColor"'
+                           f' cx="{n(cx)}" cy="{n(cy)}" r="{n(r)}"/>')
+        return self
+
+    def svg(self):
+        return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                f"<!-- {MARKER} -->\n"
+                '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"'
+                ' viewBox="0 0 64 64">\n'
+                '<defs><style id="current-color-scheme" type="text/css">'
+                ".ColorScheme-Text{color:#232629;}</style></defs>\n"
+                + "\n".join(self.shapes) + "\n</svg>\n")
 
 
 # ---------------------------------------------------------------- glyphs --
@@ -616,6 +647,15 @@ def camera_app():
     return tile(("#6d7994", "#374159"), lambda bg: g_camera(WHITE, "#7cc6ff"), edge="#8490ab")
 
 
+def all_apps():
+    """The taskbar button that shows every app: three rows of three dots."""
+    symbol = Symbol()
+    for y in (16.5, 32, 47.5):
+        for x in (16.5, 32, 47.5):
+            symbol.dot(x, y, 4.6)
+    return symbol
+
+
 # ----------------------------------------------------------------- pages --
 
 PAGE_SHAPE = "M17 4H38.5L52 17.5V55a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z"
@@ -974,6 +1014,7 @@ APPS = {
                    ["org.kde.kdeconnect.app", "org.kde.kdeconnect"]),
     "nozaos-windows-apps": (lambda: app(BRAND, lambda c: g_window(c, play=True)), []),
     "nozaos-tips": (tips, []),
+    "nozaos-all-apps": (all_apps, []),
 }
 
 CODE = ["text-x-c++src", "text-x-chdr", "text-x-c++hdr", "text-x-objcsrc", "text-x-objchdr",

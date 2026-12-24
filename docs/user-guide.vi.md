@@ -72,6 +72,14 @@ Nếu bạn bỏ qua bước tạo tài khoản, NozaOS sẽ hỏi ở lần kh�
 ## 5. Những bước đầu tiên
 
 - **Menu Bắt đầu:** nút ở giữa thanh tác vụ, hoặc phím Windows.
+- **Tất cả ứng dụng:** nút có chín chấm trên thanh tác vụ, ngay sau nút tìm kiếm, hiện mọi
+  ứng dụng trên một màn hình. Nhập vài chữ cái của tên để thu hẹp danh sách (gõ "tep"
+  cũng tìm thấy "Tệp"), rồi bấm vào ứng dụng hoặc nhấn Enter. Nhấn Esc, hoặc bấm vào chỗ
+  trống bên cạnh các ứng dụng, để đóng.
+- **Thanh tác vụ hiện các ứng dụng đang mở**, và lúc đầu không có ứng dụng nào khác. Để
+  giữ một ứng dụng ở đó, bấm chuột phải vào nó trong Tất cả ứng dụng và chọn **Ghim vào
+  thanh tác vụ**, hoặc mở nó, bấm chuột phải vào biểu tượng của nó trên thanh tác vụ và
+  ghim lại.
 - **Tệp:** Win+E. **Cài đặt:** Win+I. **Trình quản lý tác vụ:** Ctrl+Shift+Esc.
   **Chạy và tìm kiếm:** Win+R hoặc Win+S. **Mọi cửa sổ đang mở:** Win+Tab.
 - **Máy tính này** trên bàn làm việc hiện các thư mục và ổ đĩa của bạn.

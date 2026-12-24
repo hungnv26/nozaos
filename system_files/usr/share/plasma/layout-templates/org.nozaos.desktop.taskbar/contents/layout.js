@@ -1,5 +1,6 @@
 // The NozaOS taskbar: a floating bar along the bottom edge. The start button,
-// search and apps sit in the centre; the system tray and clock on the right.
+// search, the button for all apps, the assistant and the apps that are open
+// sit in the centre; the system tray and clock on the right.
 
 var panel = new Panel
 panel.location = "bottom"
@@ -18,6 +19,12 @@ start.writeConfig("global", "Alt+F1")
 
 panel.addWidget("org.kde.milou")
 
+// All apps: every installed app as a grid over the whole screen. It has no
+// key of its own. An account made before this button existed gets it, and
+// loses the four apps NozaOS used to pin, from the "tidy taskbar" step of
+// /usr/libexec/nozaos-user-updates.
+panel.addWidget("org.nozaos.allapps")
+
 // NozaOS Assistant: its button opens the chat panel, and so does Win+C.
 // Nothing is sent anywhere until a provider is set up in Settings > AI.
 var assistant = panel.addWidget("org.nozaos.assistant")
@@ -28,12 +35,11 @@ var tasks = panel.addWidget("org.kde.plasma.icontasks")
 tasks.currentConfigGroup = ["General"]
 // Take only the room the icons need, so that the spacers can centre them.
 tasks.writeConfig("fill", false)
-tasks.writeConfig("launchers", [
-    "preferred://filemanager",
-    "preferred://browser",
-    "applications:systemsettings.desktop",
-    "applications:org.kde.plasma-systemmonitor.desktop"
-])
+// No app is pinned to begin with: the taskbar shows the apps that are open,
+// and every app is one click away behind the All apps button. The empty list
+// has to be written, or the widget pins its own four. Pinning by hand works
+// as ever (right-click an open app, or an app in the All apps grid).
+tasks.writeConfig("launchers", [])
 
 panel.addWidget("org.kde.plasma.panelspacer")
 
