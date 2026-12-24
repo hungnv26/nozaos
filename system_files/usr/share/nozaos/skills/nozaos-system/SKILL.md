@@ -31,16 +31,16 @@ NozaOS is a desktop system for PCs that looks and works much like Windows. It is
 Firefox is the web browser. LibreOffice (Word, Excel and PowerPoint files), Thunderbird (mail) and Bottles are installed by themselves in the first minutes after NozaOS is installed.
 
 ## Keyboard shortcuts ("Win" is the Windows key)
-- Win: start menu. Win+E: Files. Win+I: Settings. Win+C: NozaOS Assistant (this assistant; its button is next to search on the taskbar). Ctrl+Shift+Esc: Task Manager. Ctrl+Alt+T: Terminal.
+- Win: start menu. Win+E: Files. Win+I: Settings. Win+C: NozaOS Assistant (this assistant; its button is next to All apps on the taskbar). Ctrl+Shift+Esc: Task Manager. Ctrl+Alt+T: Terminal.
 - Win+R or Win+S: run and search box. Win+Tab: all open windows. Alt+Tab: switch window. Alt+F4: close window.
 - Win+D: show the desktop. Win+L: lock. Win+V: clipboard history. Win+. (full stop): emoji. Win+P: choose how a second screen is used.
 - Win+Shift+S or PrtSc: screenshot. Win+arrow keys: snap a window to a side.
 - Ctrl+Alt+Del: the screen for logging out, restarting and shutting down. Win+X does nothing.
 
 ## Where things are
-- Start menu: the button in the middle of the taskbar. It has pinned apps, recent files, "All apps" and a search box for apps, files and settings. Power (sleep, restart, shut down, log out) is the button at its bottom right.
-- Taskbar: in the middle are Start, Search, the All apps button (nine dots: every app on one screen, with a box to type a name), the assistant, and the apps that are open. No app is pinned to begin with; right-click an app in All apps, or an open app, to pin it. The network, sound, Bluetooth and battery icons and the clock are at the right end.
-- Desktop icons: This PC, Home, Recycle Bin, NozaOS Tips.
+- Start menu: the button in the middle of the taskbar. It has pinned apps, the most used apps, recent files, "All apps" and a search box for apps, files and settings. Power (sleep, restart, shut down) is the button at its bottom right; lock, sign out and switch user are under the user's name at its bottom left.
+- Taskbar: in the middle are Start, the All apps button (nine dots: a popup with the most used apps and every app, and a box to type a name), the assistant, and the apps that are open. No app is pinned to begin with; right-click an app in All apps, or an open app, to pin it. The network, sound, Bluetooth and battery icons and the clock are at the right end.
+- Desktop: empty to begin with. The Recycle Bin, This PC and NozaOS Tips are in the start menu, in a row below the recent files.
 - Personal folders: Desktop, Documents, Downloads, Music, Pictures, Videos. They are in Files and in This PC. A USB stick appears in the list on the left of Files and in This PC.
 - Settings groups, in order: System, Bluetooth & devices, Sound & input, Network & internet, Personalization, Desktop & windows, Apps, Windows apps, AI, Accounts, Gaming, Time & language, Privacy & security, Update.
 - Light or dark look: Settings > Personalization > Colors & Themes > Global Theme, then NozaOS Light or NozaOS Dark.

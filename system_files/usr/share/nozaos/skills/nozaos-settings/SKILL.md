@@ -24,15 +24,15 @@ In the order of the sidebar. A name followed by a colon is a sub-group.
 | Bluetooth & devices | Mouse & touchpad: Mouse (`kcm_mouse`), Touchpad (`kcm_touchpad`). Bluetooth (`kcm_bluetooth`). Keyboard: Keyboard (`kcm_keyboard`; layouts), Shortcuts (`kcm_keys`). Touchscreen (`kcm_touchscreen`). Disks & Cameras: Device Auto-Mount (`kcm_device_automounter`), Device Actions (`kcm_solid_actions`). Thunderbolt (`kcm_bolt`). Printers (`kcm_printer_manager`). Color Management (`kcm_colord`) |
 | Sound & input | Sound (`kcm_pulseaudio`; speakers, microphone, volume). Game Controller (`kcm_gamecontroller`). Accessibility (`kcm_access`). Drawing Tablet (`kcm_tablet`) |
 | Network & internet | Wi-Fi & Internet: Wi-Fi & Networking (`kcm_networkmanagement`; saved networks and their passwords), Proxy (`kcm_proxy`). Online Accounts (`kcm_kaccounts`) |
-| Personalization | Wallpaper (`kcm_wallpaper`). Colors & Themes: Global Theme (`kcm_lookandfeel`; NozaOS Light or NozaOS Dark), Colors (`kcm_colors`), Application Style (`kcm_style`), Plasma Style (`kcm_desktoptheme`), Window Decorations (`kcm_kwindecoration`), Icons (`kcm_icons`), Pointers (`kcm_cursortheme`), System Sounds (`kcm_soundtheme`), Splash Screen (`kcm_splashscreen`). Text & Fonts: Fonts (`kcm_fonts`), Font Management (`kcm_fontinst`). Animations (`kcm_animations`) |
-| Desktop & windows | General Behavior (`kcm_workspace`). Search: File Search (`kcm_baloofile`), Plasma Search (`kcm_plasmasearch`). Window management: Window Behavior (`kcm_kwinoptions`), Task Switcher (`kcm_kwintabbox`; Alt+Tab), Desktop Effects (`kcm_kwin_effects`), Window Rules (`kcm_kwinrules`), Virtual Desktops (`kcm_kwin_virtualdesktops`) |
+| Personalization | Wallpaper (`kcm_wallpaper`). Taskbar (`kcm_nozaos_taskbar`): show or hide the search button; hidden to begin with. Colors & Themes: Global Theme (`kcm_lookandfeel`; NozaOS Light or NozaOS Dark), Colors (`kcm_colors`), Application Style (`kcm_style`), Desktop Style (`kcm_desktoptheme`), Window Decorations (`kcm_kwindecoration`), Icons (`kcm_icons`), Pointers (`kcm_cursortheme`), System Sounds (`kcm_soundtheme`), Splash Screen (`kcm_splashscreen`). Text & Fonts: Fonts (`kcm_fonts`), Font Management (`kcm_fontinst`). Animations (`kcm_animations`) |
+| Desktop & windows | General Behavior (`kcm_workspace`). Search: File Search (`kcm_baloofile`), Search (`kcm_plasmasearch`). Window management: Window Behavior (`kcm_kwinoptions`), Task Switcher (`kcm_kwintabbox`; Alt+Tab), Desktop Effects (`kcm_kwin_effects`), Window Rules (`kcm_kwinrules`), Virtual Desktops (`kcm_kwin_virtualdesktops`) |
 | Apps | Default Applications: Default Applications (`kcm_componentchooser`; browser, mail and so on), File Associations (`kcm_filetypes`; which app opens which kind of file). Notifications (`kcm_notifications`). Activities (`kcm_activities`) |
 | Windows apps | Windows apps (`kcm_nozaos_windowsapps`): says whether Wine and Bottles are in place, opens Bottles, runs a chosen `.exe` or `.msi`, leads to Default Applications |
 | AI | AI (`kcm_nozaos_ai`): where the assistant's answers come from (off, an online service, or another computer on the network), the key, the Test button, the two privacy switches, the list of what the assistant did, and "Undo last change" |
 | Accounts | Accounts (`kcm_nozaos_accounts`): who is signed in, with buttons to Users, Login Screen, Screen Locking and Online Accounts |
 | Gaming | Gaming (`kcm_nozaos_gaming`): Steam (open it, or get it from the Store), Game Controller, and the way to Windows apps |
-| Time & language | Region & Language (`kcm_regionandlang`). Spell Check (`kcm_spellchecking`). Date & Time (`kcm_clock`). Day-Night Cycle (`kcm_nighttime`) |
-| Privacy & security | Login Screen (`kcm_plasmalogin`). Screen Locking (`kcm_screenlocker`). Application Permissions (`kcm_app-permissions`). KDE Wallet (`kcm_kwallet`; where saved passwords and keys are kept). Remote Desktop (`kcm_krdpserver`). Recent Files (`kcm_recentFiles`). User Feedback (`kcm_feedback`) |
+| Time & language | Language (`kcm_nozaos_language`): English or Vietnamese, whether dates and numbers follow the language, and the login screen's language. Region & Language (`kcm_regionandlang`): each format by itself. Spell Check (`kcm_spellchecking`). Date & Time (`kcm_clock`). Day-Night Cycle (`kcm_nighttime`) |
+| Privacy & security | Login Screen (`kcm_plasmalogin`). Screen Locking (`kcm_screenlocker`). Application Permissions (`kcm_app-permissions`). Saved Passwords (`kcm_kwallet`; where saved passwords and keys are kept). Remote Desktop (`kcm_krdpserver`). Recent Files (`kcm_recentFiles`). User Feedback (`kcm_feedback`) |
 | Update | NozaOS Update (`kcm_nozaos_update`): the version in use, Check for updates, Restart now, Go back. See the nozaos-update guide |
 
 Users, Login Screen, Screen Locking and Online Accounts are listed in their own groups (System, Privacy & security, Network & internet) and are also reached from Accounts.
@@ -52,7 +52,7 @@ Users, Login Screen, Screen Locking and Online Accounts are listed in their own 
 | Choose speakers or microphone | Settings > Sound & input > Sound |
 | Change a keyboard shortcut | Settings > Bluetooth & devices > Keyboard > Shortcuts |
 | Add a keyboard layout or language | Settings > Bluetooth & devices > Keyboard > Keyboard |
-| Change the language or date format | Settings > Time & language > Region & Language |
+| Change the language or date format | Settings > Time & language > Language. The assistant can do it directly with `set_setting`. It shows after signing out and in again |
 | Fix a wrong clock | Settings > Time & language > Date & Time, and switch on setting the date and time automatically |
 | Choose the default browser or mail app | Settings > Apps > Default Applications |
 | Stop an app starting at sign-in | Settings > System > Autostart |
@@ -106,8 +106,8 @@ Any other setting of the desktop is a key in a file in `~/.config`:
 
 NozaOS Assistant cannot run commands. It has these tools:
 
-- `get_setting` reads `theme`, `night_light`, `volume` and `mute`.
-- `set_setting` changes them: `theme` (light, dark), `night_light` (on, off), `volume` (0 to 100), `mute` (on, off). NozaOS asks the user first, and the change can be undone from Settings > AI.
+- `get_setting` reads `theme`, `night_light`, `volume`, `mute` and `language`.
+- `set_setting` changes them: `theme` (light, dark), `night_light` (on, off), `volume` (0 to 100), `mute` (on, off), `language` (en, vi: the desktop and its apps) and `formats` (en, vi: dates, times and numbers). The last two show after signing out and in again. NozaOS asks the user first, and the change can be undone from Settings > AI.
 - `open_settings_page` opens one of: about, accounts, ai, bluetooth, colors, date_and_time, default_apps, display, fonts, gaming, keyboard, language_and_region, mouse, network, night_light, notifications, power, printers, screen_lock, shortcuts, sound, startup_apps, themes, touchpad, update, users, wallpaper, wifi, windows_apps.
 
 For every other setting, tell the user the path and open the nearest page.

@@ -1,0 +1,34 @@
+# kcm_nozaos_taskbar: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "Ask about this page"
+msgstr "Hỏi về trang này"
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "The taskbar did not answer. Try again in a moment."
+msgstr "Thanh tác vụ không trả lời. Hãy thử lại sau giây lát."
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "This taskbar has no NozaOS start menu, so its buttons are not changed from here."
+msgstr "Thanh tác vụ này không có menu Bắt đầu của NozaOS, nên các nút của nó không đổi được ở đây."
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "A search button next to the start button. Without it you can still search in the start menu, or with Win+S."
+msgstr "Nút tìm kiếm bên cạnh nút Bắt đầu. Không có nút này, bạn vẫn tìm được trong menu Bắt đầu hoặc bằng Win+S."
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "Show the search button on the taskbar"
+msgstr "Hiện nút tìm kiếm trên thanh tác vụ"

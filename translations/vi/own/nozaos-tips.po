@@ -90,8 +90,8 @@ msgid "Windows key"
 msgstr "Phím Windows"
 
 #. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
-msgid "Your pinned apps, recent files and search. The power button is at its bottom right."
-msgstr "Ứng dụng đã ghim, tệp gần đây và tìm kiếm. Nút nguồn nằm ở góc dưới bên phải."
+msgid "Your pinned apps, recent files and search. Below them are the Recycle Bin, This PC and these tips; the power button is at the bottom right."
+msgstr "Các ứng dụng đã ghim, các tệp gần đây và ô tìm kiếm. Bên dưới là Thùng rác, Máy tính này và các mẹo này; nút nguồn ở góc dưới bên phải."
 
 #. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
 msgid "Assistant"
@@ -106,8 +106,8 @@ msgid "All apps"
 msgstr "Tất cả ứng dụng"
 
 #. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
-msgid "The button with nine dots on the taskbar shows every app on one screen. Type a few letters to find one; right-click an app to pin it to the taskbar."
-msgstr "Nút có chín chấm trên thanh tác vụ hiện mọi ứng dụng trên một màn hình. Nhập vài chữ để tìm; nhấp chuột phải vào một ứng dụng để ghim vào thanh tác vụ."
+msgid "The button with nine dots on the taskbar opens a popup with the apps you use most and every other app. Type a few letters to find one; right-click an app to pin it to the taskbar."
+msgstr "Nút có chín chấm trên thanh tác vụ mở một khung với các ứng dụng bạn dùng nhiều nhất và mọi ứng dụng khác. Nhập vài chữ để tìm; nhấp chuột phải vào một ứng dụng để ghim vào thanh tác vụ."
 
 #. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
 msgid "Files"

@@ -9,13 +9,137 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Unpin from Start"
-msgstr "Bỏ ghim khỏi menu Bắt đầu"
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/config/config.qml
+msgid "Start menu"
+msgstr "Menu Bắt đầu"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/ConfigGeneral.qml
+msgid "Most used:"
+msgstr "Dùng nhiều nhất:"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/ConfigGeneral.qml
+msgid "Beside the power button:"
+msgstr "Bên cạnh nút nguồn:"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/Places.qml
+msgid "Documents"
+msgstr "Tài liệu"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/Places.qml
+msgid "Downloads"
+msgstr "Tải về"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/Places.qml
+msgid "Pictures"
+msgstr "Ảnh"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/Places.qml
+msgid "Music"
+msgstr "Nhạc"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/Places.qml
+msgid "Videos"
+msgstr "Phim"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/Places.qml
+msgid "Settings"
+msgstr "Cài đặt"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Pin to Start"
-msgstr "Ghim vào menu Bắt đầu"
+msgid "Home"
+msgstr "Nhà"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgctxt "a folder, and how long ago"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "just now"
+msgstr "vừa xong"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "%1 minute ago"
+msgid_plural "%1 minutes ago"
+msgstr[0] "%1 phút trước"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "%1 hour ago"
+msgid_plural "%1 hours ago"
+msgstr[0] "%1 giờ trước"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "%1 day ago"
+msgid_plural "%1 days ago"
+msgstr[0] "%1 ngày trước"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Recycle Bin"
+msgstr "Thùng rác"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "This PC"
+msgstr "Máy tính này"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "NozaOS Tips"
+msgstr "Mẹo dùng NozaOS"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Sleep"
+msgstr "Ngủ"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Hibernate"
+msgstr "Ngủ đông"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Update and restart"
+msgstr "Cập nhật và khởi động lại"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Restart"
+msgstr "Khởi động lại"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Update and shut down"
+msgstr "Cập nhật và tắt máy"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Shut down"
+msgstr "Tắt máy"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Change account settings"
+msgstr "Thay đổi cài đặt tài khoản"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Lock"
+msgstr "Khoá"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Sign out"
+msgstr "Đăng xuất"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Switch user"
+msgstr "Đổi người dùng"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Open file location"
+msgstr "Mở vị trí tệp"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Remove from this list"
+msgstr "Xoá khỏi danh sách này"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Open"
+msgstr "Mở"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Empty Recycle Bin"
+msgstr "Dọn sạch thùng rác"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
 msgid "Search apps, files, and settings"
@@ -30,8 +154,16 @@ msgid "All apps ›"
 msgstr "Tất cả ứng dụng ›"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Most used"
+msgstr "Dùng nhiều nhất"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
 msgid "Recent"
 msgstr "Gần đây"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "More ›"
+msgstr "Xem thêm ›"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
 msgid "Files you open will show up here."
@@ -48,6 +180,10 @@ msgstr "‹ Quay lại"
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
 msgid "No results"
 msgstr "Không có kết quả"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+msgid "Account: %1"
+msgstr "Tài khoản: %1"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
 msgid "Power"

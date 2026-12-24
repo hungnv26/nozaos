@@ -1,0 +1,91 @@
+# libpwquality: what is wrong with a password, on the installer's screen for the first account.
+# Its own translation wins wherever it has one.
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "The password contains the user name in some form"
+msgstr "Mật khẩu có chứa tên người dùng dưới một dạng nào đó"
+
+msgid "The password contains words from the real name of the user in some form"
+msgstr "Mật khẩu có chứa từ trong họ tên của người dùng dưới một dạng nào đó"
+
+msgid "The password contains forbidden words in some form"
+msgstr "Mật khẩu có chứa từ bị cấm dưới một dạng nào đó"
+
+msgid "The password contains less than %ld character classes"
+msgstr "Mật khẩu có ít hơn %ld loại ký tự"
+
+msgid "The password contains less than %ld digits"
+msgstr "Mật khẩu có ít hơn %ld chữ số"
+
+msgid "The password contains less than %ld lowercase letters"
+msgstr "Mật khẩu có ít hơn %ld chữ thường"
+
+msgid "The password contains less than %ld non-alphanumeric characters"
+msgstr "Mật khẩu có ít hơn %ld ký tự đặc biệt"
+
+msgid "The password contains less than %ld uppercase letters"
+msgstr "Mật khẩu có ít hơn %ld chữ hoa"
+
+msgid "The password contains monotonic sequence longer than %ld characters"
+msgstr "Mật khẩu có dãy ký tự liên tiếp dài hơn %ld ký tự"
+
+msgid "The password contains more than %ld characters of the same class consecutively"
+msgstr "Mật khẩu có hơn %ld ký tự cùng loại liền nhau"
+
+msgid "The password contains more than %ld same characters consecutively"
+msgstr "Mật khẩu có hơn %ld ký tự giống nhau liền nhau"
+
+msgid "The password contains too few digits"
+msgstr "Mật khẩu có quá ít chữ số"
+
+msgid "The password contains too few lowercase letters"
+msgstr "Mật khẩu có quá ít chữ thường"
+
+msgid "The password contains too few non-alphanumeric characters"
+msgstr "Mật khẩu có quá ít ký tự đặc biệt"
+
+msgid "The password contains too few uppercase letters"
+msgstr "Mật khẩu có quá ít chữ hoa"
+
+msgid "The password contains too long of a monotonic character sequence"
+msgstr "Mật khẩu có dãy ký tự liên tiếp quá dài"
+
+msgid "The password contains too many characters of the same class consecutively"
+msgstr "Mật khẩu có quá nhiều ký tự cùng loại liền nhau"
+
+msgid "The password contains too many same characters consecutively"
+msgstr "Mật khẩu có quá nhiều ký tự giống nhau liền nhau"
+
+msgid "The password differs with case changes only"
+msgstr "Mật khẩu chỉ khác ở chữ hoa và chữ thường"
+
+msgid "The password does not contain enough character classes"
+msgstr "Mật khẩu không có đủ loại ký tự"
+
+msgid "The password fails the dictionary check"
+msgstr "Mật khẩu quá dễ đoán"
+
+msgid "The password is a palindrome"
+msgstr "Mật khẩu đọc xuôi hay ngược đều giống nhau"
+
+msgid "The password is just rotated old one"
+msgstr "Mật khẩu chỉ là mật khẩu cũ xoay vòng"
+
+msgid "The password is shorter than %ld characters"
+msgstr "Mật khẩu ngắn hơn %ld ký tự"
+
+msgid "The password is the same as the old one"
+msgstr "Mật khẩu giống mật khẩu cũ"
+
+msgid "The password is too short"
+msgstr "Mật khẩu quá ngắn"
+
+msgid "The password is too similar to the old one"
+msgstr "Mật khẩu quá giống mật khẩu cũ"

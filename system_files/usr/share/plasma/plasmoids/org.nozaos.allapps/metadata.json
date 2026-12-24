@@ -7,8 +7,8 @@
             }
         ],
         "Category": "Application Launchers",
-        "Description": "Every app on this PC, on one screen",
-        "Description[vi]": "Mọi ứng dụng trên máy tính này, trên một màn hình",
+        "Description": "Every app on this PC, in one popup",
+        "Description[vi]": "Mọi ứng dụng trên máy tính này, trong một khung",
         "Icon": "nozaos-all-apps",
         "Id": "org.nozaos.allapps",
         "License": "Apache-2.0",

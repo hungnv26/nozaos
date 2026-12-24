@@ -10,7 +10,8 @@ The rules it keeps:
       1  every change and every administrator action asks
       2  an action marked "small" in actions.py, which today is set_setting
          alone (theme, Night Light, volume, mute), runs without the
-         question; the others ask
+         question; the others ask, and so does the language, which is
+         a value of set_setting but no small change
       3  nothing asks
       4  nothing asks, and the actions that exist only at level 4 are offered
     Nothing a model or a note says changes the level or which actions are
@@ -56,7 +57,7 @@ def check_arguments(schema, arguments):
     return ""
 
 
-def needs_a_yes(action, settings):
+def needs_a_yes(action, settings, arguments=None):
     """Whether the user has to say yes before this action runs."""
     if action["kind"] not in ("change", "admin"):
         return False
@@ -64,7 +65,7 @@ def needs_a_yes(action, settings):
     if level >= 3:
         return False
     if level == 2 and action["kind"] == "change" and action.get("small"):
-        return False
+        return (arguments or {}).get("name") in actions.LANGUAGE_PARTS
     return True
 
 
@@ -120,7 +121,7 @@ class Broker:
             except ActionError as error:
                 self.history.log(name, arguments, action["kind"], "refused", str(error))
                 return "Refused: " + str(error)
-        if needs_a_yes(action, settings):
+        if needs_a_yes(action, settings, arguments):
             decision = self.ask(title, detail, action["kind"])
             if decision != "yes":
                 self.history.log(name, arguments, action["kind"], decision, _("not done"))

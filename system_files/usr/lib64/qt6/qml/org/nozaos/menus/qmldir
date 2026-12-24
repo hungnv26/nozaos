@@ -1,0 +1,9 @@
+module org.nozaos.menus
+AppTile 1.0 AppTile.qml
+ListRow 1.0 ListRow.qml
+AppActions 1.0 AppActions.qml
+MostUsed 1.0 MostUsed.qml
+MenuChoices 1.0 MenuChoices.qml
+MostUsedChoices 1.0 MostUsedChoices.qml
+singleton Pins 1.0 Pins.qml
+Match 1.0 match.js

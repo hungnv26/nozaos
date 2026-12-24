@@ -235,6 +235,14 @@ msgid "Mute is now {value} (it was {before})"
 msgstr "Chế độ tắt tiếng hiện đang {value} (trước đó {before})"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The language is {value}"
+msgstr "Ngôn ngữ là {value}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Dates, times and numbers are written the {value} way"
+msgstr "Ngày, giờ và số được viết theo kiểu {value}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "light"
 msgstr "sáng"
 
@@ -249,6 +257,14 @@ msgstr "bật"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "off"
 msgstr "tắt"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "English"
+msgstr "tiếng Anh"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Vietnamese"
+msgstr "tiếng Việt"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "Switch to the dark theme?"
@@ -285,6 +301,42 @@ msgstr "Tắt tiếng máy tính?"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "Turn mute off?"
 msgstr "Bật lại tiếng máy tính?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The language is now {value} (it was {before}). It shows after signing out and in again."
+msgstr "Ngôn ngữ giờ là {value} (trước đó là {before}). Thay đổi hiện ra sau khi đăng xuất rồi đăng nhập lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Dates, times and numbers are now written the {value} way. It shows after signing out and in again."
+msgstr "Ngày, giờ và số nay được viết theo kiểu {value}. Thay đổi hiện ra sau khi đăng xuất rồi đăng nhập lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The language settings could not be read."
+msgstr "Không đọc được cài đặt ngôn ngữ."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "NozaOS has these languages: {names}."
+msgstr "NozaOS có các ngôn ngữ sau: {names}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The language could not be changed: {problem}"
+msgstr "Không đổi được ngôn ngữ: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Change the language to {value}?"
+msgstr "Đổi ngôn ngữ sang {value}?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Shows after you sign out and in again. Dates and numbers stay as they are."
+msgstr "Hiện ra sau khi bạn đăng xuất rồi đăng nhập lại. Ngày tháng và số giữ nguyên."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Write dates, times and numbers the {value} way?"
+msgstr "Viết ngày, giờ và số theo kiểu {value}?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Shows after you sign out and in again."
+msgstr "Hiện ra sau khi bạn đăng xuất rồi đăng nhập lại."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "No app name was given."
@@ -1238,6 +1290,10 @@ msgid "The list of protected places is missing, so nothing was run."
 msgstr "Thiếu danh sách các nơi được bảo vệ nên không có gì được chạy."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
+msgid "Nothing was done. The assistant never deletes or moves a whole home folder, at any level of control. To erase a PC, start it from the NozaOS installer and choose the disk there."
+msgstr "Chưa làm gì cả. Trợ lý không bao giờ xoá hay di chuyển toàn bộ một thư mục nhà, dù ở mức kiểm soát nào. Để xoá sạch máy tính, hãy khởi động máy từ bộ cài NozaOS rồi chọn ổ đĩa ở đó."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
 msgid "That is not the name of a file."
 msgstr "Đó không phải là tên của một tệp."
 
@@ -1246,8 +1302,8 @@ msgid "NozaOS Assistant: key for the AI service"
 msgstr "Trợ lý NozaOS: khoá của dịch vụ AI"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/keys.py
-msgid "The password store (KDE Wallet) could not be opened, so the key was not saved."
-msgstr "Không mở được kho mật khẩu (ví KDE) nên khoá chưa được lưu."
+msgid "The password store could not be opened, so the key was not saved."
+msgstr "Không mở được kho mật khẩu nên khoá chưa được lưu."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/keys.py
 msgid "The password store refused to save the key."

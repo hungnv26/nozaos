@@ -24,3 +24,18 @@ if [ -z "$(kreadconfig6 --file plasma-localerc --group Translations --key LANGUA
     esac
     unset nozaos_lang
 fi
+
+# An account in another language than the PC's, with no formats of its own:
+# it gets the formats of its language. Without this the desktop writes the
+# PC's down in the next moment, and a Vietnamese account on an English PC has
+# an American clock from then on (Settings > Region formats, put back to the
+# defaults, leaves an account like that).
+nozaos_lang="$(kreadconfig6 --file plasma-localerc --group Translations --key LANGUAGE 2> /dev/null)"
+if [ -n "${nozaos_lang}" ] && [ -z "$(kreadconfig6 --file plasma-localerc --group Formats --key LANG 2> /dev/null)" ]; then
+    nozaos_lang="${nozaos_lang%%[_@:.]*}"
+    case "${LANG:-en}" in
+        "${nozaos_lang}"*) ;;
+        *) nozaos-language set-formats "${nozaos_lang}" 2> /dev/null || true ;;
+    esac
+fi
+unset nozaos_lang

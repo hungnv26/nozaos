@@ -213,6 +213,9 @@ class EnglishTextsTest(unittest.TestCase):
 
     def test_every_setting_has_its_sentences(self):
         for name in actions.ACTIONS["set_setting"]["parameters"]["properties"]["name"]["enum"]:
+            if name in actions.LANGUAGE_PARTS:
+                self.assertIn("{value}", actions.LANGUAGE_PARTS[name])
+                continue
             read, changed = actions.SETTING_WORDS[name]
             self.assertIn("{value}", read)
             self.assertIn("{value}", changed)

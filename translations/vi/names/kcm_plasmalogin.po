@@ -1,0 +1,23 @@
+# kcm_plasmalogin: the NozaOS names of this KDE program's things, in vi.
+# They win over KDE's own translation. Made by: tools/make-app-names.py
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open KDE Wallet Settings"
+msgstr "Mở Mật khẩu đã lưu"
+
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Áp dụng thiết lập bàn làm việc…"
+
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Áp dụng thiết lập bàn làm việc"
+
+msgid "This will make the Plasma login screen reflect your customizations to the following Plasma settings:"
+msgstr "Việc này sẽ làm cho màn hình đăng nhập theo các thiết lập sau của bạn:"
+
+msgid "Please note that theme and font files must be installed globally to be reflected on the Plasma login screen."
+msgstr "Chủ đề và phông chữ chỉ hiện trên màn hình đăng nhập khi được cài cho mọi người dùng của máy tính này."

@@ -2,11 +2,13 @@
 # Puts the NozaOS look on an installer ISO: packs installer/product/ and the
 # NozaOS logo into images/product.img on the ISO. The installer (Anaconda)
 # lays that file over itself when it starts, which replaces Fedora's logo and
-# colours and the version number in its headings.
+# colours and the version number in its headings. It also gives the installer
+# the texts it has no Vietnamese for (translations/vi/installer/).
 #
 # Usage: add-installer-branding.sh <iso>     (the ISO is changed in place)
 #
-# Needs xorriso, cpio and implantisomd5 (package "isomd5sum").
+# Needs xorriso, cpio, unsquashfs (package "squashfs-tools"), python3 and
+# implantisomd5 (package "isomd5sum").
 
 set -euo pipefail
 
@@ -27,6 +29,36 @@ cp "${REPO}/system_files/usr/share/nozaos/logos/nozaos-logo-dark.svg" \
 # installer/product/usr/lib/systemd/system/anaconda.service.d/.
 printf '[Main]\nProduct=NozaOS\nVersion=%s\n' "$(cat "${REPO}/build_files/version")" \
     > "${WORK}/tree/usr/share/anaconda/nozaos.buildstamp"
+
+### The installer in other languages: its own translation, completed with ours
+xorriso -osirrox on -indev "${ISO}" -extract /images/install.img "${WORK}/install.img" 2> /dev/null
+for po in "${REPO}"/translations/*/installer/*.po; do
+    language="$(basename "$(dirname "$(dirname "${po}")")")"
+    mo="usr/share/locale/${language}/LC_MESSAGES/$(basename "${po}" .po).mo"
+    rm -rf "${WORK}/original"
+    unsquashfs -quiet -no-progress -no-xattrs -dest "${WORK}/original" "${WORK}/install.img" "${mo}" || true
+    if [[ ! -f "${WORK}/original/${mo}" ]]; then
+        echo "${mo}: the installer has none of its own"
+        # The installer program itself does have one, so then it has moved, and
+        # ours would go to the wrong place too.
+        [[ "${mo}" != */anaconda.mo ]] || exit 1
+    fi
+    python3 "${REPO}/build_files/translations.py" merge "${po}" "${WORK}/original/${mo}" "${WORK}/tree/${mo}"
+    # The installer's folders are read-only, and stay so when taken out.
+    [[ ! -d "${WORK}/original" ]] || chmod -R u+w "${WORK}/original"
+done
+
+### The ordinary keyboard for Vietnamese, see installer-keyboard.py
+rm -rf "${WORK}/original"
+unsquashfs -quiet -no-progress -no-xattrs -dest "${WORK}/original" "${WORK}/install.img" \
+    'usr/lib/python3*/site-packages/langtable/data'
+chmod -R u+w "${WORK}/original"
+data="$(cd "${WORK}/original" && find usr -type d -path '*/langtable/data')"
+"${REPO}/.github/scripts/installer-keyboard.py" "${WORK}/original/${data}"
+mkdir -p "${WORK}/tree/${data}"
+cp "${WORK}/original/${data}/languages.xml.gz" "${WORK}/original/${data}/territories.xml.gz" "${WORK}/tree/${data}/"
+rm -f "${WORK}/install.img"
+
 (cd "${WORK}/tree" && find . | LC_ALL=C sort | cpio --quiet -o -H newc -R 0:0 | gzip -9) > "${WORK}/product.img"
 echo "product.img: $(wc -c < "${WORK}/product.img") bytes, $(find "${WORK}/tree" -type f | wc -l) files"
 

@@ -1,14 +1,14 @@
 /*
-    All apps: a button on the taskbar that shows every installed app as a
-    grid over the whole screen, with a field to type a name in.
+    All apps: a button on the taskbar that opens a popup with every installed
+    app, the ones opened most on top, and a field to type a name in.
 
     The taskbar itself holds no pinned apps, so this is the quick way to any
     app; the start menu stays what it is. The widget has no key of its own.
 
     The list of apps comes from Plasma's own launcher library
-    (org.kde.plasma.private.kicker), the one behind the start menu, and so
-    does the window that covers the screen. This file holds the list and the
-    button; AppGrid.qml draws the grid.
+    (org.kde.plasma.private.kicker), the one behind the start menu. This file
+    holds the lists and the button; AppsPopup.qml draws the popup. What the
+    popup shares with the start menu is in the org.nozaos.menus module.
 */
 pragma ComponentBehavior: Bound
 
@@ -18,6 +18,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.kicker as Kicker
+import org.nozaos.menus as Menus
 
 PlasmoidItem {
     id: root
@@ -26,28 +27,14 @@ PlasmoidItem {
 
     // The flat, sorted list of every app; null until the menus are read.
     property var appsModel: null
-    // The window with the grid; made once, when the widget is loaded.
-    property AppGrid grid: null
-
-    function toggle() {
-        if (grid) {
-            grid.toggle();
-        }
-    }
+    readonly property alias mostUsed: mostUsed
+    readonly property alias choices: choices
 
     Plasmoid.icon: "nozaos-all-apps"
-    // The grid is a window of its own, so there is no panel for the desktop
-    // to open next to the button: the widget's one view is the button.
-    preferredRepresentation: fullRepresentation
-    activationTogglesExpanded: false
-
-    // For someone who gives the button a key of their own.
-    Connections {
-        target: Plasmoid
-        function onActivated() {
-            root.toggle();
-        }
-    }
+    preferredRepresentation: compactRepresentation
+    activationTogglesExpanded: true
+    toolTipMainText: Plasmoid.title
+    toolTipSubText: Plasmoid.metaData.description
 
     Kicker.RootModel {
         id: rootModel
@@ -66,15 +53,18 @@ PlasmoidItem {
         onRefreshed: root.appsModel = modelForRow(0)
     }
 
-    Component {
-        id: gridComponent
-
-        AppGrid {
-            launcher: root
-        }
+    Menus.MenuChoices {
+        id: choices
     }
 
-    fullRepresentation: PlasmaCore.ToolTipArea {
+    Menus.MostUsed {
+        id: mostUsed
+        apps: root.appsModel
+        wanted: choices.mostUsed
+        limit: 7
+    }
+
+    compactRepresentation: MouseArea {
         id: button
 
         Layout.minimumWidth: root.vertical ? 0 : height
@@ -82,38 +72,33 @@ PlasmoidItem {
         Layout.minimumHeight: root.vertical ? width : 0
         Layout.maximumHeight: root.vertical ? width : Infinity
 
-        mainText: Plasmoid.title
-        subText: Plasmoid.metaData.description
-        // No hint while the grid covers the screen.
-        active: !root.grid || !root.grid.visible
+        // The popup closes when the button takes the focus from it; without
+        // this, the click that should close it would open it again.
+        property bool wasExpanded: false
 
-        MouseArea {
-            id: mouse
+        hoverEnabled: true
+        activeFocusOnTab: true
+        Accessible.role: Accessible.Button
+        Accessible.name: Plasmoid.title
+        Accessible.description: Plasmoid.metaData.description
+        Accessible.onPressAction: root.expanded = !root.expanded
 
+        onPressed: wasExpanded = root.expanded
+        onClicked: root.expanded = !wasExpanded
+        Keys.onReturnPressed: root.expanded = !root.expanded
+        Keys.onEnterPressed: root.expanded = !root.expanded
+        Keys.onSpacePressed: root.expanded = !root.expanded
+
+        Kirigami.Icon {
             anchors.fill: parent
-            hoverEnabled: true
-            activeFocusOnTab: true
-            Accessible.role: Accessible.Button
-            Accessible.name: Plasmoid.title
-            Accessible.description: Plasmoid.metaData.description
-            Accessible.onPressAction: root.toggle()
-
-            onClicked: root.toggle()
-            Keys.onReturnPressed: root.toggle()
-            Keys.onEnterPressed: root.toggle()
-            Keys.onSpacePressed: root.toggle()
-
-            Kirigami.Icon {
-                anchors.fill: parent
-                source: Plasmoid.icon
-                active: mouse.containsMouse
-            }
+            source: Plasmoid.icon
+            active: button.containsMouse
         }
     }
 
-    Component.onCompleted: {
-        rootModel.refresh();
-        // The button is what the window opens on: the same screen.
-        grid = gridComponent.createObject(root, { visualParent: root });
+    fullRepresentation: AppsPopup {
+        launcher: root
     }
+
+    Component.onCompleted: rootModel.refresh()
 }

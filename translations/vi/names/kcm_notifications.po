@@ -1,0 +1,13 @@
+# kcm_notifications: the NozaOS names of this KDE program's things, in vi.
+# They win over KDE's own translation. Made by: tools/make-app-names.py
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Notifications are currently not provided by Plasma."
+msgstr "Thông báo hiện không do bàn làm việc cung cấp."
+
+msgctxt "Vendor and product name"
+msgid "Notifications are currently provided by '%1 %2' instead of Plasma."
+msgstr "Thông báo hiện do '%1 %2' cung cấp thay cho bàn làm việc."

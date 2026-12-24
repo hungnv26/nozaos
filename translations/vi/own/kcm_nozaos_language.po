@@ -1,0 +1,70 @@
+# kcm_nozaos_language: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. settings_pages/language/ui/main.qml
+msgid "Ask about this page"
+msgstr "Hỏi về trang này"
+
+#. settings_pages/language/ui/main.qml
+msgid "The language settings could not be read."
+msgstr "Không đọc được cài đặt ngôn ngữ."
+
+#. settings_pages/language/ui/main.qml
+msgid "That could not be changed."
+msgstr "Không thay đổi được."
+
+#. settings_pages/language/ui/main.qml
+msgid "Sign out and in again to see the change."
+msgstr "Đăng xuất rồi đăng nhập lại để thấy thay đổi."
+
+#. settings_pages/language/ui/main.qml
+msgid "Sign out…"
+msgstr "Đăng xuất…"
+
+#. settings_pages/language/ui/main.qml
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#. settings_pages/language/ui/main.qml
+msgid "The language of the desktop, Settings and the apps, for your account."
+msgstr "Ngôn ngữ của bàn làm việc, Cài đặt và các ứng dụng, cho tài khoản của bạn."
+
+#. settings_pages/language/ui/main.qml
+msgid "Formats follow the language"
+msgstr "Định dạng theo ngôn ngữ"
+
+#. settings_pages/language/ui/main.qml
+msgid "How the clock, dates, numbers and money are written. Switched off, they stay as they are when the language changes."
+msgstr "Cách viết giờ, ngày tháng, số và tiền tệ. Khi tắt, chúng giữ nguyên lúc đổi ngôn ngữ."
+
+#. settings_pages/language/ui/main.qml
+msgid "Now: %1, %2"
+msgstr "Hiện tại: %1, %2"
+
+#. settings_pages/language/ui/main.qml
+msgid "Login screen and new accounts"
+msgstr "Màn hình đăng nhập và tài khoản mới"
+
+#. settings_pages/language/ui/main.qml
+msgid "They are in your language too."
+msgstr "Cũng dùng ngôn ngữ của bạn."
+
+#. settings_pages/language/ui/main.qml
+msgid "They are in another language. Changing it takes an administrator's password and shows after a restart."
+msgstr "Đang dùng ngôn ngữ khác. Thay đổi cần mật khẩu quản trị viên và có hiệu lực sau khi khởi động lại."
+
+#. settings_pages/language/ui/main.qml
+msgid "Change to %1"
+msgstr "Đổi sang %1"
+
+#. settings_pages/language/ui/main.qml
+msgid "More settings"
+msgstr "Thiết lập khác"

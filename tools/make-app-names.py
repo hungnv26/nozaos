@@ -60,6 +60,140 @@ NAMES = {
         (None, "Welcome to<br/><b>Plasma Desktop</b>", "Welcome to<br/><b>NozaOS</b>"),
         (None, "Make Plasma yours", "Make NozaOS yours"),
     ],
+    # Settings pages, the desktop and its panels: KDE's product names that show on
+    # a button, a title or in an explanation. Credits and log lines are left alone.
+    "kcm_desktoptheme": [
+        (
+            "@info:tooltip",
+            "Cannot delete system-installed Plasma styles",
+            "Styles that came with the system cannot be deleted",
+        ),
+        ("@info:tooltip", "Cannot delete the active Plasma style", "The style in use cannot be deleted"),
+        ("@info:tooltip", "Don’t delete this Plasma style", "Don’t delete this style"),
+        ("@info:tooltip", "Remove Plasma style", "Remove this style"),
+    ],
+    "plasma_shell_org.kde.plasma.desktop": [
+        (
+            "@info:tooltip",
+            "The current Plasma style does not support opacity options.",
+            "The current desktop style does not support opacity options.",
+        ),
+    ],
+    "kcm_kwallet": [
+        (None, "Enable the KDE wallet subsystem", "Keep passwords for apps"),
+        (None, "Use KWallet for Secret Service Interface", "Also for apps that use the Secret Service interface"),
+    ],
+    "kcm_plasmalogin": [
+        (None, "Open KDE Wallet Settings", "Open Saved Passwords"),
+        ("@action:button", "Apply Plasma Settings…", "Apply Desktop Settings…"),
+        ("@title:window", "Apply Plasma Settings", "Apply Desktop Settings"),
+        (
+            None,
+            "This will make the Plasma login screen reflect your customizations to the following Plasma settings:",
+            "This will make the sign-in screen follow your own choice of these settings:",
+        ),
+        (
+            None,
+            "Please note that theme and font files must be installed globally to be reflected on the Plasma login screen.",
+            "Themes and fonts show on the sign-in screen only when they are installed for everyone on this PC.",
+        ),
+    ],
+    "kcm_kwin_scripts": [
+        (None, "Import KWin Script", "Import Window Script"),
+        (None, "KWin Script (*.kwinscript)", "Window script (*.kwinscript)"),
+        (None, "Error when uninstalling KWin Script: %1", "Error when uninstalling the window script: %1"),
+    ],
+    "kcm_lookandfeel": [
+        (None, "Plasma Style", "Desktop Style"),
+        (None, "Reset the Plasma Desktop layout", "Reset the desktop layout"),
+        (
+            "@info",
+            "Plasma’s current appearance and theme settings will be saved in a new global theme.",
+            "The current appearance and theme settings will be saved in a new global theme.",
+        ),
+    ],
+    "kcm_notifications": [
+        (
+            None,
+            "Notifications are currently not provided by Plasma.",
+            "Notifications are currently not provided by the desktop.",
+        ),
+        (
+            "Vendor and product name",
+            "Notifications are currently provided by '%1 %2' instead of Plasma.",
+            "Notifications are currently provided by '%1 %2' instead of the desktop.",
+        ),
+    ],
+    "kcm_plasmasearch": [
+        ("@action:button in toolbar", "Configure KRunner…", "Configure Run and Search…"),
+        ("@info", "KRunner plugin installation failed", "The search plugin could not be installed"),
+        (
+            "@info:usagetip",
+            "Enable or disable plugins (used in KRunner, Application Launcher, and the Overview effect). Mark plugins as favorites and arrange them in order you want to prioritize them.",
+            "Enable or disable plugins (used in Run and Search, the start menu, and the Overview effect). Mark plugins as favorites and arrange them in order you want to prioritize them.",
+        ),
+    ],
+    "kcm_workspace": [
+        ("@title:group", "Plasma", "Desktop"),
+        (
+            "Part of the sentence 'Allow Plasma to show panel and widget tooltips'",
+            "Allow Plasma to show:",
+            "Allow the desktop to show:",
+        ),
+    ],
+    "kcmkwinscreenedges": [
+        (None, "Show KRunner", "Show Run and Search"),
+    ],
+    "kcm_keys": [
+        ("@item:intable", "Plasma Workspace", "Desktop"),
+    ],
+    "kcm_krdpserver": [
+        (
+            None,
+            "Users allowed to login, passwords are stored in KWallet",
+            "People who may sign in; their passwords are kept in Saved Passwords",
+        ),
+    ],
+    "kcm_users": [
+        (None, "What is KWallet?", "What is the password store?"),
+        (
+            "@info",
+            "Now that you have changed your login password, consider changing the password on your default KWallet to match it.",
+            "Now that you have changed your login password, consider changing the password of your password store to match it.",
+        ),
+        (
+            None,
+            "KWallet is a password manager that stores your passwords for wireless networks and other encrypted resources. It is locked with its own password which differs from your login password. If the two passwords match, it can be unlocked at login automatically so you don't have to enter the KWallet password yourself.",
+            "The password store keeps your passwords for wireless networks and other protected things. It is locked with its own password, which differs from your login password. If the two passwords match, it is unlocked when you sign in and you never have to type its password.",
+        ),
+    ],
+    "kcm_cursortheme": [
+        (
+            None,
+            "You have to restart the Plasma session for your newly applied mouse pointer theme to display correctly.",
+            "Sign out and in again for the new mouse pointer to show everywhere.",
+        ),
+    ],
+    "kcm_fonts": [
+        (
+            "@info:usagetip",
+            "Plasma is not designed to be usable with fonts smaller than 4pt. Size has been reset to 4pt.",
+            "The desktop cannot be used with fonts smaller than 4pt. Size has been reset to 4pt.",
+        ),
+    ],
+    "kcm_baloofile": [
+        (
+            "@info inlinemessage",
+            "This will disable file searching in KRunner and launcher menus, and remove extended metadata display from all KDE applications.",
+            "This will turn off finding files from the search box and the start menu, and Files will show fewer details about them.",
+        ),
+    ],
+    "plasma_applet_org.kde.desktopcontainment": [
+        ("@option:radio Typing on the desktop activates KRunner", "Activates KRunner", "Opens Run and Search"),
+    ],
+    "plasma_applet_org.kde.plasma.windowlist": [
+        ("@title:window title shown e.g. for desktop and expanded widgets", "Plasma Desktop", "Desktop"),
+    ],
 }
 
 # The same names in other languages: the NozaOS name in English -> the name
@@ -81,6 +215,40 @@ TRANSLATED = {
         "About NozaOS Tips": "Giới thiệu Mẹo dùng NozaOS",
         "Welcome to<br/><b>NozaOS</b>": "Chào mừng đến với<br/><b>NozaOS</b>",
         "Make NozaOS yours": "Biến NozaOS thành của bạn",
+        "Styles that came with the system cannot be deleted": "Không thể xoá các kiểu có sẵn trong hệ thống",
+        "The style in use cannot be deleted": "Không thể xoá kiểu đang dùng",
+        "Don’t delete this style": "Đừng xoá kiểu này",
+        "Remove this style": "Xoá kiểu này",
+        "The current desktop style does not support opacity options.": "Kiểu bàn làm việc hiện tại không hỗ trợ các lựa chọn độ mờ đục.",
+        "Keep passwords for apps": "Giữ mật khẩu cho các ứng dụng",
+        "Also for apps that use the Secret Service interface": "Cả cho các ứng dụng dùng giao diện Secret Service",
+        "Open Saved Passwords": "Mở Mật khẩu đã lưu",
+        "Apply Desktop Settings…": "Áp dụng thiết lập bàn làm việc…",
+        "Apply Desktop Settings": "Áp dụng thiết lập bàn làm việc",
+        "This will make the sign-in screen follow your own choice of these settings:": "Việc này sẽ làm cho màn hình đăng nhập theo các thiết lập sau của bạn:",
+        "Themes and fonts show on the sign-in screen only when they are installed for everyone on this PC.": "Chủ đề và phông chữ chỉ hiện trên màn hình đăng nhập khi được cài cho mọi người dùng của máy tính này.",
+        "Import Window Script": "Nhập kịch bản cửa sổ",
+        "Window script (*.kwinscript)": "Kịch bản cửa sổ (*.kwinscript)",
+        "Error when uninstalling the window script: %1": "Lỗi khi gỡ cài đặt kịch bản cửa sổ: %1",
+        "Desktop Style": "Kiểu bàn làm việc",
+        "Reset the desktop layout": "Đặt lại bố cục bàn làm việc",
+        "The current appearance and theme settings will be saved in a new global theme.": "Các thiết lập diện mạo và chủ đề hiện tại sẽ được lưu vào một chủ đề toàn cục mới.",
+        "Notifications are currently not provided by the desktop.": "Thông báo hiện không do bàn làm việc cung cấp.",
+        "Notifications are currently provided by '%1 %2' instead of the desktop.": "Thông báo hiện do '%1 %2' cung cấp thay cho bàn làm việc.",
+        "Configure Run and Search…": "Cấu hình Chạy và tìm kiếm…",
+        "The search plugin could not be installed": "Không cài đặt được phần cài cắm tìm kiếm",
+        "Enable or disable plugins (used in Run and Search, the start menu, and the Overview effect). Mark plugins as favorites and arrange them in order you want to prioritize them.": "Bật hoặc tắt các phần cài cắm (dùng trong Chạy và tìm kiếm, menu Bắt đầu và hiệu ứng Tổng quan). Đánh dấu các phần cài cắm là ưa thích và sắp xếp chúng theo thứ tự ưu tiên bạn muốn.",
+        "Desktop": "Bàn làm việc",
+        "Allow the desktop to show:": "Cho phép bàn làm việc hiện:",
+        "Show Run and Search": "Hiện Chạy và tìm kiếm",
+        "People who may sign in; their passwords are kept in Saved Passwords": "Những người được phép đăng nhập; mật khẩu của họ nằm trong Mật khẩu đã lưu",
+        "What is the password store?": "Kho mật khẩu là gì?",
+        "Now that you have changed your login password, consider changing the password of your password store to match it.": "Bạn vừa đổi mật khẩu đăng nhập, hãy cân nhắc đổi mật khẩu của kho mật khẩu cho khớp.",
+        "The password store keeps your passwords for wireless networks and other protected things. It is locked with its own password, which differs from your login password. If the two passwords match, it is unlocked when you sign in and you never have to type its password.": "Kho mật khẩu giữ các mật khẩu cho mạng không dây và những thứ được bảo vệ khác. Nó được khoá bằng mật khẩu riêng, khác với mật khẩu đăng nhập của bạn. Nếu hai mật khẩu khớp nhau, nó được mở khoá khi bạn đăng nhập và bạn không phải nhập mật khẩu của nó.",
+        "Sign out and in again for the new mouse pointer to show everywhere.": "Hãy đăng xuất rồi đăng nhập lại để con trỏ chuột mới hiện ở mọi nơi.",
+        "The desktop cannot be used with fonts smaller than 4pt. Size has been reset to 4pt.": "Không thể dùng bàn làm việc với phông chữ nhỏ hơn 4pt. Cỡ chữ đã được đặt lại thành 4pt.",
+        "This will turn off finding files from the search box and the start menu, and Files will show fewer details about them.": "Việc này sẽ tắt việc tìm tệp từ ô tìm kiếm và menu Bắt đầu, và ứng dụng Tệp sẽ hiện ít chi tiết hơn về chúng.",
+        "Opens Run and Search": "Mở Chạy và tìm kiếm",
     },
 }
 

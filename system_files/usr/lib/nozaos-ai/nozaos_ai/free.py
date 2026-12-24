@@ -6,8 +6,9 @@ The job cannot open the places where saved passwords, keys and sign-ins
 are kept (/usr/share/nozaos/ai-hidden-paths), cannot see or touch other
 running programs, cannot become administrator, cannot start jobs outside
 itself, cannot change the assistant's own log and settings, and reaches
-only a short list of desktop services. Everything else of the person's it
-can read, change and delete: that is what full control means.
+only a short list of desktop services. A whole home folder it can never delete
+(homes.py). Everything else of the person's it can read, change and
+delete: that is what full control means.
 
 The restrictions are the system's (systemd and the kernel), not a search
 for words in a command. They stop a direct attempt and a mistake. They do
@@ -27,6 +28,7 @@ import subprocess
 import threading
 import time
 
+from . import homes
 from .i18n import _
 
 HELPER = "/usr/libexec/nozaos-ai-helper"
@@ -144,6 +146,10 @@ def job(name, argv, seconds=TIME):
     from . import config
     for path in (config.config_dir(), config.data_dir()):
         command += ["-p", f"ReadOnlyPaths=-{os.path.realpath(path)}"]
+    # A command line that deletes: see homes.py.
+    if argv[:2] == ["/bin/bash", "-c"] and len(argv) == 3:
+        for path in homes.shielded(argv[2], home()):
+            command += ["-p", f"ReadOnlyPaths=-{path}"]
     bus = _bus()
     if bus:
         command += ["-E", f"DBUS_SESSION_BUS_ADDRESS={bus}"]
@@ -226,6 +232,13 @@ def as_administrator(arguments, seconds=TIME):
     if code in (126, 127):
         raise Failed(_("It was not allowed: the password was not given."))
     return code or 1, output
+
+
+def spare_home(path=None, command=None):
+    """Raises Failed when this would delete or move away a home folder."""
+    if (path is not None and homes.is_whole_home(path)) or (command is not None and homes.wipes_home(command)):
+        raise Failed(_("Nothing was done. The assistant never deletes or moves a whole home folder, at any level of control. "
+                       "To erase a PC, start it from the NozaOS installer and choose the disk there."))
 
 
 def path_of(text):

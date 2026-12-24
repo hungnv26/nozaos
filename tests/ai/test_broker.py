@@ -172,6 +172,14 @@ class Arguments(BrokerTestCase):
         self.assertEqual(self.asked, [])
         work.assert_called_once()
 
+    def test_the_language_is_asked_about_though_it_is_a_setting(self):
+        self.reply = "no"
+        for name in actions.LANGUAGE_PARTS:
+            work = self.fake("set_setting")
+            self.broker.execute("set_setting", {"name": name, "value": "vi"}, NOT_ASKING)
+            work.assert_not_called()
+        self.assertEqual(len(self.asked), len(actions.LANGUAGE_PARTS))
+
     def test_updates_and_services_ask_whatever_the_switch_says(self):
         self.reply = "no"
         for name, arguments in (("install_updates", {}), ("restart_service", {"name": "cups"})):

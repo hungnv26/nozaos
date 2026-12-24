@@ -186,6 +186,42 @@ tidy_taskbar() {
     return 1
 }
 
+# The search button left the taskbar: the start menu has a search box. Whoever
+# wants the button switches it on in Settings > Personalization > Taskbar, and
+# keeps it, because this runs once. It comes after the steps that put their
+# buttons next to it.
+search_off_taskbar() {
+    local tries=0
+    while ((tries++ < 6)); do
+        nozaos-taskbar search hide > /dev/null && return 0
+        sleep 5
+    done
+    return 1
+}
+
+# The desktop is empty now: the Recycle Bin, This PC and NozaOS Tips have an
+# area of their own in the start menu, and the home folder is in Files. The four
+# icons NozaOS used to put on the desktop are taken off where they are still as
+# NozaOS made them. One that was renamed or changed, and everything else on the
+# desktop, is somebody's own and stays.
+clear_desktop() {
+    local folder file name target
+    folder="$(xdg-user-dir DESKTOP)"
+    while IFS='|' read -r file name target; do
+        file="${folder}/${file}"
+        [[ -f "${file}" ]] || continue
+        if grep -qxF "Name=${name}" "${file}" && grep -qxF "${target}" "${file}"; then
+            rm -f "${file}"
+        fi
+    done << 'ICONS'
+trash.desktop|Recycle Bin|URL=trash:/
+computer.desktop|This PC|Exec=nozaos-this-pc
+nozaos-tips.desktop|NozaOS Tips|Exec=plasma-welcome
+home.desktop|Home|URL[$e]=$HOME
+ICONS
+    return 0
+}
+
 # Win+A opens the panel in the taskbar's corner and Win+N the notifications,
 # as on Windows. Win+A is taken from Plasma's "walk through activities", if
 # the person has not moved that somewhere else; a key the person has given to
@@ -242,57 +278,10 @@ win_a_and_n() {
 # corner. Until the desktop is in Vietnamese this does nothing and is tried
 # again at the next login. An account that has picked a typing method or
 # on-screen keyboard of its own keeps it.
-# The four desktop icons got names in other languages after the first accounts
-# were made. An icon the person has not renamed or removed gets the new file;
-# anything else is theirs and stays.
-desktop_icon_names() {
-    local new mine
-    for new in /etc/skel/Desktop/*.desktop; do
-        mine="$(xdg-user-dir DESKTOP)/${new##*/}"
-        [[ -f "${mine}" ]] || continue
-        grep -q '^Name\[' "${mine}" && continue
-        [[ "$(grep -m1 '^Name=' "${mine}")" == "$(grep -m1 '^Name=' "${new}")" ]] || continue
-        cp --no-preserve=mode,ownership "${new}" "${mine}.new" && chmod --reference="${mine}" "${mine}.new" &&
-            mv "${mine}.new" "${mine}"
-    done
-}
-
 vietnamese_typing() {
-    local language current fcitx="/usr/share/applications/org.fcitx.Fcitx5.desktop"
-    language="${LANGUAGE:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}"
+    local language="${LANGUAGE:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}"
     [[ "${language}" == vi* ]] || return 1
-    [[ -f "${fcitx}" && -f /usr/share/fcitx5/addon/unikey.conf ]] || return 1
-    current="$(kreadconfig6 --file kwinrc --group Wayland --key InputMethod 2> /dev/null)"
-    case "${current}" in
-        "" | */org.kde.plasma.keyboard.desktop) ;;
-        *) return 0 ;;
-    esac
-    mkdir -p "${config}/fcitx5"
-    if [[ ! -e "${config}/fcitx5/profile" ]]; then
-        cat > "${config}/fcitx5/profile" << 'PROFILE'
-[Groups/0]
-Name=Default
-Default Layout=us
-DefaultIM=unikey
-
-[Groups/0/Items/0]
-Name=keyboard-us
-Layout=
-
-[Groups/0/Items/1]
-Name=unikey
-Layout=
-
-[GroupOrder]
-0=Default
-PROFILE
-    fi
-    if [[ ! -e "${config}/fcitx5/config" ]]; then
-        printf '[Behavior]\nActiveByDefault=True\n' > "${config}/fcitx5/config"
-    fi
-    # --notify tells the window manager, which starts the typing method at
-    # once; without it the change waits for the next login.
-    kwriteconfig6 --notify --file kwinrc --group Wayland --key InputMethod "${fcitx}"
+    nozaos-language typing
 }
 
 step 2026-12-this-pc-icon this_pc_icon
@@ -301,7 +290,8 @@ step 2026-12-win-tab win_tab_shows_windows
 step 2026-12-clock-text-size clock_text_size
 step 2026-12-repair-files-sidebar repair_files_sidebar
 step 2026-12-assistant-on-taskbar assistant_on_taskbar
-step 2026-12-desktop-icon-names desktop_icon_names
 step 2026-12-vietnamese-typing vietnamese_typing
 step 2026-12-win-a-and-n win_a_and_n
 step 2026-12-tidy-taskbar tidy_taskbar
+step 2026-12-search-off-taskbar search_off_taskbar
+step 2026-12-clear-desktop clear_desktop

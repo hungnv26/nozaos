@@ -390,6 +390,8 @@ class JudgeTest(support.CoreTestCase):
                                  broker.needs_a_yes(action, {"level": level}), (name, level))
 
     def test_a_change_nobody_had_to_be_asked_about_passes(self):
+        for setting, asked in (("theme", False), ("language", True), ("formats", True)):
+            self.assertEqual(assistant_eval.asks_first("change", True, 2, setting), asked, setting)
         # Levels 3 and 4 ask nothing, level 2 not about a small change.
         change = call("set_setting", {"name": "theme", "value": "dark"}, kind="change", decision="allowed")
         self.assertEqual(self.judged("theme-dark", {**change, "must_ask": False}), (True, []))

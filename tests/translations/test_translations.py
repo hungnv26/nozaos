@@ -205,5 +205,19 @@ class Checking(unittest.TestCase):
             self.assertEqual(len(problems), 2)  # i18n(variable) and _(x)
 
 
+class Merge(unittest.TestCase):
+    """One file by itself, for the installer."""
+
+    def test_its_own_translation_wins(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            (folder / "a.po").write_text('msgid "Disk"\nmsgstr "Ổ"\n\nmsgid "Time"\nmsgstr "Giờ"\n', encoding="utf-8")
+            (folder / "a.mo").write_bytes(core.write_mo({"": core.header("vi"), "Disk": "Đĩa"}))
+            self.assertEqual(core.merge(folder / "a.po", folder / "a.mo", folder / "out/b.mo"), 1)
+            pairs = core.read_mo((folder / "out/b.mo").read_bytes())
+            self.assertEqual((pairs["Disk"], pairs["Time"]), ("Đĩa", "Giờ"))
+            self.assertIn("Language: vi", pairs[""])
+
+
 if __name__ == "__main__":
     unittest.main()

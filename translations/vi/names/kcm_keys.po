@@ -1,0 +1,10 @@
+# kcm_keys: the NozaOS names of this KDE program's things, in vi.
+# They win over KDE's own translation. Made by: tools/make-app-names.py
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "@item:intable"
+msgid "Plasma Workspace"
+msgstr "Bàn làm việc"

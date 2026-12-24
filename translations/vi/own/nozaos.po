@@ -9,32 +9,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. system_files/usr/bin/nozaos-games
-msgid "Games"
-msgstr "Trò chơi"
-
-#. system_files/usr/bin/nozaos-games
-msgid "Steam, the games store and launcher, is not installed yet. It runs many Windows games on NozaOS.\\n\\nGames whose anti-cheat runs inside Windows itself will not work.\\n\\nOpen Steam's page in the Store to install it?"
-msgstr "Steam, cửa hàng kiêm trình khởi chạy trò chơi, chưa được cài đặt. Nó chạy được nhiều trò chơi Windows trên NozaOS.\\n\\nTrò chơi có phần chống gian lận chạy bên trong chính Windows sẽ không hoạt động.\\n\\nMở trang của Steam trong Cửa hàng để cài đặt?"
-
-#. system_files/usr/bin/nozaos-games
-#. system_files/usr/bin/nozaos-windows-apps
-msgid "Open the Store"
-msgstr "Mở Cửa hàng"
-
-#. system_files/usr/bin/nozaos-games
-#. system_files/usr/bin/nozaos-windows-apps
-msgid "Not now"
-msgstr "Để sau"
-
-#. system_files/usr/bin/nozaos-windows-apps
-msgid "Windows apps"
-msgstr "Ứng dụng Windows"
-
-#. system_files/usr/bin/nozaos-windows-apps
-msgid "Bottles, the app that runs Windows software, is not installed yet.\\n\\nOpen its page in the Store to install it?"
-msgstr "Bottles, ứng dụng chạy phần mềm Windows, chưa được cài đặt.\\n\\nMở trang của nó trong Cửa hàng để cài đặt?"
-
 #. system_files/usr/bin/nozaos-add-web-app
 msgid "Web apps"
 msgstr "Ứng dụng web"
@@ -92,6 +66,12 @@ msgid "Open"
 msgstr "Mở"
 
 #. system_files/usr/bin/nozaos-add-web-app
+#. system_files/usr/bin/nozaos-games
+#. system_files/usr/bin/nozaos-windows-apps
+msgid "Not now"
+msgstr "Để sau"
+
+#. system_files/usr/bin/nozaos-add-web-app
 msgid "There are no web apps to remove."
 msgstr "Không có ứng dụng web nào để gỡ bỏ."
 
@@ -130,3 +110,36 @@ msgstr "Thêm ứng dụng web"
 #. system_files/usr/bin/nozaos-add-web-app
 msgid "Remove a web app"
 msgstr "Gỡ bỏ ứng dụng web"
+
+#. system_files/usr/bin/nozaos-games
+msgid "Games"
+msgstr "Trò chơi"
+
+#. system_files/usr/bin/nozaos-games
+msgid "Steam, the games store and launcher, is not installed yet. It runs many Windows games on NozaOS.\\n\\nGames whose anti-cheat runs inside Windows itself will not work.\\n\\nOpen Steam's page in the Store to install it?"
+msgstr "Steam, cửa hàng kiêm trình khởi chạy trò chơi, chưa được cài đặt. Nó chạy được nhiều trò chơi Windows trên NozaOS.\\n\\nTrò chơi có phần chống gian lận chạy bên trong chính Windows sẽ không hoạt động.\\n\\nMở trang của Steam trong Cửa hàng để cài đặt?"
+
+#. system_files/usr/bin/nozaos-games
+#. system_files/usr/bin/nozaos-windows-apps
+msgid "Open the Store"
+msgstr "Mở Cửa hàng"
+
+#. system_files/usr/bin/nozaos-windows-apps
+msgid "Windows apps"
+msgstr "Ứng dụng Windows"
+
+#. system_files/usr/bin/nozaos-windows-apps
+msgid "Bottles, the app that runs Windows software, is not installed yet.\\n\\nOpen its page in the Store to install it?"
+msgstr "Bottles, ứng dụng chạy phần mềm Windows, chưa được cài đặt.\\n\\nMở trang của nó trong Cửa hàng để cài đặt?"
+
+#. system_files/usr/libexec/nozaos-empty-recycle-bin
+msgid "Recycle Bin"
+msgstr "Thùng rác"
+
+#. system_files/usr/libexec/nozaos-empty-recycle-bin
+msgid "Delete everything in the Recycle Bin for good? This cannot be undone."
+msgstr "Xoá vĩnh viễn mọi thứ trong Thùng rác? Không thể hoàn tác việc này."
+
+#. system_files/usr/libexec/nozaos-empty-recycle-bin
+msgid "Empty Recycle Bin"
+msgstr "Dọn sạch thùng rác"

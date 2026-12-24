@@ -60,30 +60,55 @@ nghiệm.
 ## 4. Cài đặt
 
 1. Chọn ngôn ngữ. Chọn **Tiếng Việt** thì cả máy tính sẽ dùng tiếng Việt.
-2. Ở màn hình tổng quan, mở mục chọn nơi cài đặt (**Installation Destination**), chọn ổ
+2. Ở màn hình tổng quan, mở mục **Nơi cài đặt**, chọn ổ
    đĩa và xác nhận. Đây là bước xoá ổ đĩa.
-3. Mở mục tạo người dùng (**User Creation**), nhập tên và mật khẩu của bạn. Chỉnh múi
+3. Mở mục **Tạo người dùng**, nhập tên và mật khẩu của bạn. Chỉnh múi
    giờ nếu chưa đúng.
-4. Bấm nút bắt đầu cài đặt (**Begin Installation**) và chờ. Khởi động lại khi được báo,
+4. Bấm **Bắt đầu cài đặt** và chờ. Khởi động lại khi được báo,
    và rút USB ra.
 
 Nếu bạn bỏ qua bước tạo tài khoản, NozaOS sẽ hỏi ở lần khởi động đầu tiên.
 
+### Cài bên cạnh Windows, trên cùng một ổ đĩa
+
+1. **Trong Windows:** sao lưu tệp của bạn sang nơi khác, và lưu khoá khôi phục BitLocker nếu
+   bạn dùng BitLocker. Trong Disk Management, tạo ít nhất 40 GB dung lượng **Unallocated**:
+   thu nhỏ một phân vùng, hoặc xoá phân vùng không còn cần (không bao giờ xoá C:, EFI System
+   hay Recovery).
+2. **Trong bộ cài:** ở **Nơi cài đặt**, chọn ổ đĩa đó, giữ **Tự động**, không đánh dấu ô
+   **Lấy thêm dung lượng…** rồi bấm **Xong**. Nếu bộ cài báo không đủ dung lượng hoặc đề nghị
+   xoá thứ gì, hãy quay lại: chưa có gì bị thay đổi.
+3. **Sau đó** máy sẽ khởi động vào NozaOS. Muốn vào Windows, mở menu khởi động của máy (bước 3
+   ở trên) và chọn **Windows Boot Manager**. Trong menu đó NozaOS có tên là **Fedora**.
+
+Cách này đã được thử trên một máy ảo có phần thay thế cho Windows; các phân vùng và tệp của nó
+vẫn giữ nguyên. Chưa thử với một Windows thật.
+
 ## 5. Những bước đầu tiên
 
-- **Menu Bắt đầu:** nút ở giữa thanh tác vụ, hoặc phím Windows.
-- **Tất cả ứng dụng:** nút có chín chấm trên thanh tác vụ, ngay sau nút tìm kiếm, hiện mọi
-  ứng dụng trên một màn hình. Nhập vài chữ cái của tên để thu hẹp danh sách (gõ "tep"
-  cũng tìm thấy "Tệp"), rồi bấm vào ứng dụng hoặc nhấn Enter. Nhấn Esc, hoặc bấm vào chỗ
-  trống bên cạnh các ứng dụng, để đóng.
+- **Menu Bắt đầu:** nút ở giữa thanh tác vụ, hoặc phím Windows. Trong đó có các ứng dụng
+  đã ghim, các ứng dụng bạn dùng nhiều nhất và các tệp gần đây. Nút tròn ở góc dưới bên
+  phải để **Ngủ, Khởi động lại và Tắt máy**; bấm vào tên của bạn để **Khoá, Đăng xuất**
+  và mở cài đặt tài khoản. Bên cạnh nút tròn là Tài liệu, Tải về, Ảnh và Cài đặt. Trong
+  **Tất cả ứng dụng ›**, nhấn một chữ cái để tới các ứng dụng bắt đầu bằng chữ đó.
+- **Bấm chuột phải vào một ứng dụng** trong menu Bắt đầu hoặc trong Tất cả ứng dụng để
+  ghim nó vào menu Bắt đầu hay thanh tác vụ, hoặc gỡ cài đặt ứng dụng lấy từ Cửa hàng.
+  Muốn ẩn các ứng dụng dùng nhiều nhất hoặc chọn thư mục, bấm chuột phải vào nút Bắt đầu.
+- **Tất cả ứng dụng:** nút có chín chấm trên thanh tác vụ, ngay sau nút Bắt đầu, mở
+  một khung với các ứng dụng dùng nhiều nhất ở trên và mọi ứng dụng ở dưới. Nhập vài chữ cái của tên để thu hẹp danh sách (gõ "tep"
+  cũng tìm thấy "Tệp"), rồi bấm vào ứng dụng hoặc nhấn Enter. Nhấn Esc, hoặc bấm ra
+  ngoài khung, để đóng.
 - **Thanh tác vụ hiện các ứng dụng đang mở**, và lúc đầu không có ứng dụng nào khác. Để
   giữ một ứng dụng ở đó, bấm chuột phải vào nó trong Tất cả ứng dụng và chọn **Ghim vào
   thanh tác vụ**, hoặc mở nó, bấm chuột phải vào biểu tượng của nó trên thanh tác vụ và
   ghim lại.
+- **Tìm kiếm:** gõ trong menu Bắt đầu, hoặc nhấn Win+S. Nếu muốn có thêm nút tìm kiếm
+  trên thanh tác vụ, hãy bật nó trong **Cài đặt > Cá nhân hoá > Thanh tác vụ**.
 - **Tệp:** Win+E. **Cài đặt:** Win+I. **Trình quản lý tác vụ:** Ctrl+Shift+Esc.
   **Chạy và tìm kiếm:** Win+R hoặc Win+S. **Mọi cửa sổ đang mở:** Win+Tab.
-- **Máy tính này** trên bàn làm việc hiện các thư mục và ổ đĩa của bạn.
-- **Mẹo dùng NozaOS** trên bàn làm việc cho biết thứ gì nằm ở đâu.
+- **Bàn làm việc để trống** lúc đầu. **Thùng rác**, **Máy tính này** (các thư mục và ổ đĩa
+  của bạn) và **Mẹo dùng NozaOS** (thứ gì nằm ở đâu) có một hàng riêng trong menu Bắt đầu,
+  bên dưới các tệp gần đây. Bấm chuột phải vào Thùng rác để dọn sạch nó.
 - **Cửa hàng** dùng để cài ứng dụng. Vài phút sau lần khởi động đầu tiên, NozaOS tự bắt
   đầu cài LibreOffice (tệp Word, Excel và PowerPoint), Thunderbird (thư điện tử) và
   Bottles (ứng dụng Windows), tổng cộng khoảng 1,7 GB; chúng hiện trong menu Bắt đầu khi
@@ -93,16 +118,15 @@ Nếu bạn bỏ qua bước tạo tài khoản, NozaOS sẽ hỏi ở lần kh�
 
 - **Cả máy tính dùng tiếng Việt:** chọn Tiếng Việt ở bước đầu của trình cài đặt. Màn
   hình đăng nhập, bàn làm việc và các ứng dụng của NozaOS sẽ dùng tiếng Việt.
-- **Đổi một tài khoản sang tiếng Việt về sau:** Cài đặt > Thời gian và ngôn ngữ > Vùng &
-  ngôn ngữ, chọn ngôn ngữ, rồi đăng xuất và đăng nhập lại. Màn hình đăng nhập vẫn theo
-  ngôn ngữ của máy tính.
+- **Đổi một tài khoản sang tiếng Việt về sau:** Cài đặt > Thời gian và ngôn ngữ > Ngôn
+  ngữ, chọn Tiếng Việt, rồi đăng xuất và đăng nhập lại. Hoặc nhờ trợ lý: "đổi ngôn ngữ
+  sang tiếng Việt". Màn hình đăng nhập có nút riêng ở trang đó.
 - **Gõ tiếng Việt:** tài khoản dùng tiếng Việt được bật sẵn kiểu gõ Telex (Unikey) ở lần
   đăng nhập đầu tiên: gõ `tieengs Vieetj` sẽ ra "tiếng Việt". **Ctrl+Space** chuyển giữa
   gõ tiếng Việt và gõ thường. Kiểu gõ VNI và các lựa chọn khác nằm trong Cài đặt > Thời
   gian và ngôn ngữ > Cấu hình kiểu gõ, ở phần thiết lập của Unikey. Với tài khoản dùng
   tiếng Anh, bạn tự bật trong Cài đặt > Bàn phím > Bàn phím ảo: chọn Fcitx 5.
-- **Phần còn là tiếng Anh:** tên của một số trang Cài đặt, và những phần của các ứng dụng
-  mà nhà phát triển chưa dịch. Tên các thư mục trong thư mục nhà theo ngôn ngữ lúc tài
+- **Phần còn là tiếng Anh:** những phần của các ứng dụng mà nhà phát triển chưa dịch. Tên các thư mục trong thư mục nhà theo ngôn ngữ lúc tài
   khoản được tạo.
 
 ## Chương trình Windows
@@ -195,8 +219,8 @@ lý ở trạng thái tắt.
 
 Khi đã có dịch vụ, trợ lý có thể trả lời câu hỏi về NozaOS, giải thích một lượt kiểm tra,
 mở ứng dụng và các trang Cài đặt, tìm tệp theo tên, và đổi một vài thiết lập (giao diện
-sáng hoặc tối, Ánh sáng đêm, âm lượng). Với một thay đổi nhỏ như vậy, trợ lý làm ngay và
-ghi bên dưới câu trả lời điều đã thay đổi. **Trợ lý hỏi trước khi tải bản cập nhật hoặc
+sáng hoặc tối, Ánh sáng đêm, âm lượng, ngôn ngữ). Với một thay đổi nhỏ như giao diện, trợ lý làm ngay và
+ghi bên dưới câu trả lời điều đã thay đổi. **Trợ lý hỏi trước khi đổi ngôn ngữ, tải bản cập nhật hoặc
 khởi động lại một dịch vụ hệ thống**, và câu hỏi nêu rõ điều sẽ xảy ra; khởi động lại một
 dịch vụ còn hỏi mật khẩu của bạn.
 
@@ -225,6 +249,8 @@ việc của quản trị viên, tất cả đều không hỏi. Hãy biết rõ
   trắng một ổ đĩa, thay đổi việc máy tính tin tưởng bản cập nhật nào, và mở những nơi
   lưu mật khẩu và khoá. (Mật khẩu Wi-Fi đã lưu là ngoại lệ: dịch vụ mạng cho mọi chương
   trình của một quản trị viên xem chúng.)
+- Trợ lý không bao giờ xoá toàn bộ một thư mục nhà, của bạn hay của người khác, dù được yêu
+  cầu thế nào. Từng tệp và thư mục riêng lẻ thì trợ lý xoá được.
 - Nút **Dừng** trong bảng trợ lý kết thúc ngay việc trợ lý đang làm, và mọi thứ trợ lý
   đã chạy đều được liệt kê trong **Cài đặt > AI** cùng với kết quả.
 

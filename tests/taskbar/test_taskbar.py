@@ -3,7 +3,7 @@ the step that brings an older account in line with it, and which apps the
 All apps grid shows for what is typed.
 
 Nothing is built and no desktop is needed. The scripts are the real ones
-(layout.js, the script inside nozaos-user-updates, the widget's match.js);
+(layout.js, the script inside nozaos-user-updates, the menus' match.js);
 they run in Qt's own JavaScript, the one Plasma runs them in, against a
 stand-in for the desktop (fake_desktop.js). That shows what the scripts ask
 of the desktop, not that the desktop does it: the check on a booted system
@@ -29,7 +29,10 @@ REPO = HERE.parents[1]
 PLASMA = REPO / "system_files/usr/share/plasma"
 LAYOUT = PLASMA / "layout-templates/org.nozaos.desktop.taskbar/contents/layout.js"
 WIDGET = PLASMA / "plasmoids/org.nozaos.allapps"
+# What the All apps popup and the start menu share.
+MENUS = REPO / "system_files/usr/lib64/qt6/qml/org/nozaos/menus"
 STEPS = REPO / "system_files/usr/libexec/nozaos-user-updates"
+SWITCH = REPO / "system_files/usr/bin/nozaos-taskbar"
 ICONS = REPO / "system_files/usr/share/icons"
 PO = REPO / "translations/vi/own/plasma_applet_org.nozaos.allapps.po"
 
@@ -151,14 +154,17 @@ class TheLayoutOfANewAccount(unittest.TestCase):
     def test_one_taskbar(self):
         self.assertEqual(len(self.result["panels"]), 1)
 
-    def test_the_all_apps_button_is_right_after_search(self):
+    def test_the_all_apps_button_is_right_after_start(self):
         order = self.panel["order"]
         self.assertEqual(order.count(ALL_APPS), 1)
-        self.assertEqual(order.index(ALL_APPS), order.index(SEARCH) + 1, order)
+        self.assertEqual(order.index(ALL_APPS), order.index(START) + 1, order)
+
+    def test_there_is_no_search_button(self):
+        self.assertNotIn(SEARCH, self.panel["order"])
 
     def test_the_rest_keeps_its_order(self):
         order = [kind for kind in self.panel["order"] if kind in (START, SEARCH, ALL_APPS, ASSISTANT, TASKS, TRAY, CLOCK)]
-        self.assertEqual(order, [START, SEARCH, ALL_APPS, ASSISTANT, TASKS, TRAY, CLOCK])
+        self.assertEqual(order, [START, ALL_APPS, ASSISTANT, TASKS, TRAY, CLOCK])
 
     def test_nothing_is_pinned(self):
         # Written, and empty: left unwritten, the task list pins four apps
@@ -239,9 +245,50 @@ class TheStepForOlderAccounts(unittest.TestCase):
         self.assertIn(f'var oldPins = "{OLD_PINS}"', the_step())
 
 
+def the_switch(what):
+    """The script nozaos-taskbar hands to the desktop."""
+    found = re.search(r"^script='\n(.*?)\n'\n", SWITCH.read_text(encoding="utf-8"), re.S | re.M)
+    if found is None:
+        raise AssertionError("no script in nozaos-taskbar")
+    return f'var what = "{what}"\n{found.group(1)}'
+
+
+class TheSearchButton(unittest.TestCase):
+    WITH = [SPACER, START, SEARCH, ALL_APPS, ASSISTANT, TASKS, SPACER, TRAY, CLOCK]
+    WITHOUT = [kind for kind in WITH if kind != SEARCH]
+
+    def after(self, what, *panels):
+        result = on_a_desktop(the_switch(what), [taskbar(*kinds, pins="") for kinds in panels])
+        return result["printed"], [panel["order"] for panel in result["panels"]]
+
+    def test_hide_and_show(self):
+        self.assertEqual(self.after("hide", self.WITH), ("search-button hidden", [self.WITHOUT]))
+        self.assertEqual(self.after("show", self.WITHOUT), ("search-button shown", [self.WITH]))
+
+    def test_what_is_so_already_stays(self):
+        self.assertEqual(self.after("hide", self.WITHOUT), ("search-button hidden", [self.WITHOUT]))
+        moved = [START, ALL_APPS, SEARCH, TASKS]
+        self.assertEqual(self.after("show", moved), ("search-button shown", [moved]))
+
+    def test_get_changes_nothing(self):
+        self.assertEqual(self.after("get", self.WITH), ("search-button shown", [self.WITH]))
+        self.assertEqual(self.after("get", self.WITHOUT), ("search-button hidden", [self.WITHOUT]))
+
+    def test_every_nozaos_taskbar_and_no_other(self):
+        own = ["org.kde.plasma.kickoff", SEARCH, TASKS]
+        self.assertEqual(self.after("hide", self.WITH, own, self.WITH), ("search-button hidden", [self.WITHOUT, own, self.WITHOUT]))
+        self.assertEqual(self.after("hide", own), ("search-button none", [own]))
+
+    def test_the_step_comes_after_the_ones_that_place_their_button(self):
+        steps = re.findall(r"(?m)^step (\S+)", STEPS.read_text(encoding="utf-8"))
+        mine = steps.index("2026-12-search-off-taskbar")
+        self.assertGreater(mine, steps.index("2026-12-tidy-taskbar"))
+        self.assertGreater(mine, steps.index("2026-12-assistant-on-taskbar"))
+
+
 def ranks(cases):
     """What match.js makes of [typed, name, kind] cases."""
-    module = (WIDGET / "contents/ui/match.js").as_uri()
+    module = (MENUS / "match.js").as_uri()
     harness = "\n".join(
         [
             f'.import "{module}" as Match',
@@ -281,6 +328,23 @@ class WhatTheGridShows(unittest.TestCase):
         for (typed, name, kind, wanted), answer in zip(cases, got):
             with self.subTest(typed=typed, name=name, kind=kind):
                 self.assertEqual(answer, wanted)
+
+
+class TheListByLetter(unittest.TestCase):
+    def ask(self, function, values):
+        harness = "\n".join([
+            f'.import "{(MENUS / "match.js").as_uri()}" as Match',
+            f"function run() {{ return {json.dumps(values)}.map(function (one) {{ return Match.{function}(one) }}) }}",
+        ])
+        return run_qml({"harness.js": harness, "run.qml": RUN_QML.format(module="harness.js")})
+
+    def test_the_heading_of_a_name(self):
+        names = ["Files", "Ảnh", "Điện thoại", "Ổ đĩa đám mây", "ứng dụng", "7-Zip", "(x)", "", None]
+        self.assertEqual(self.ask("letter", names), ["F", "A", "D", "O", "U", "#", "#", "#", "#"])
+
+    def test_an_app_has_one_id_whichever_list_it_comes_from(self):
+        ids = ["org.kde.dolphin.desktop", "applications:org.kde.dolphin.desktop", "preferred://browser", "", None]
+        self.assertEqual(self.ask("appId", ids), ["applications:org.kde.dolphin.desktop"] * 2 + ["preferred://browser", "", ""])
 
 
 class TheWidgetAsPackaged(unittest.TestCase):

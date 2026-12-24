@@ -118,7 +118,7 @@ fi
 
 step "App menu entries (desktop-file-validate)"
 if need desktop-file-validate; then
-    for file in system_files/usr/share/applications/*.desktop system_files/etc/skel/Desktop/*.desktop; do
+    for file in system_files/usr/share/applications/*.desktop; do
         # Desktop links use keys only KDE knows; the validator rejects those.
         grep -q '^Type=Link' "${file}" && continue
         desktop-file-validate "${file}" || bad "${file}"
@@ -132,7 +132,7 @@ if [[ -x "${qmllint}" ]]; then
     echo "${#qml[@]} files"
     # Warnings are printed for the reader; only errors fail the check. The
     # "unqualified" warnings are about i18n(), which Plasma provides at run time.
-    "${qmllint}" -I /usr/lib64/qt6/qml --unqualified disable "${qml[@]}" || bad "qmllint found errors"
+    "${qmllint}" -I /usr/lib64/qt6/qml -I system_files/usr/lib64/qt6/qml --unqualified disable "${qml[@]}" || bad "qmllint found errors"
 else
     bad "qmllint is not installed"
 fi

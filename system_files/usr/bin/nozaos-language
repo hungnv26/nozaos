@@ -1,0 +1,10 @@
+#!/usr/bin/python3
+"""Changes the language of an account. See `nozaos-language --help`."""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "lib" / "nozaos-language"))
+
+from nozaos_language import main  # noqa: E402
+
+sys.exit(main())

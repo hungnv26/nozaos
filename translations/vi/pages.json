@@ -1,0 +1,201 @@
+{
+  "kcm_animations": {
+    "name": "Hiệu ứng chuyển động",
+    "description": "Tốc độ và kiểu của hiệu ứng chuyển động"
+  },
+  "kcm_app-permissions": {
+    "name": "Quyền của ứng dụng",
+    "description": "Mỗi ứng dụng được phép dùng những gì"
+  },
+  "kcm_audio_information": {
+    "name": "Âm thanh",
+    "description": "Thông tin về thiết bị âm thanh"
+  },
+  "kcm_audiocd": {
+    "name": "Đĩa CD nhạc",
+    "description": "Đọc và chép đĩa CD nhạc"
+  },
+  "kcm_block_devices": {
+    "name": "Thiết bị lưu trữ",
+    "description": "Danh sách ổ đĩa và phân vùng"
+  },
+  "kcm_bluetooth": {
+    "name": "Bluetooth",
+    "description": "Ghép đôi và quản lý thiết bị"
+  },
+  "kcm_bolt": {
+    "name": "Thunderbolt",
+    "description": "Quản lý thiết bị Thunderbolt"
+  },
+  "kcm_cddb": {
+    "name": "Tra cứu đĩa CD",
+    "description": "Tìm tên bài hát của đĩa CD trên mạng"
+  },
+  "kcm_cellular_network": {
+    "name": "Mạng di động",
+    "description": "Quản lý kết nối mạng di động"
+  },
+  "kcm_colord": {
+    "name": "Quản lý màu",
+    "description": "Cấu hình màu của màn hình và máy in"
+  },
+  "kcm_componentchooser": {
+    "name": "Ứng dụng mặc định",
+    "description": "Trình duyệt, thư, nhạc, video và hơn nữa"
+  },
+  "kcm_cursortheme": {
+    "name": "Con trỏ chuột",
+    "description": "Hình dạng và kích cỡ con trỏ"
+  },
+  "kcm_desktoptheme": {
+    "name": "Kiểu bàn làm việc",
+    "description": "Chọn kiểu của thanh tác vụ và bảng"
+  },
+  "kcm_device_automounter": {
+    "name": "Ổ đĩa di động",
+    "description": "Sẵn sàng dùng ổ USB ngay khi cắm vào"
+  },
+  "kcm_disks": {
+    "name": "Tình trạng ổ đĩa",
+    "description": "Tình trạng các ổ đĩa trong máy tính này"
+  },
+  "kcm_edid": {
+    "name": "Dữ liệu màn hình (EDID)",
+    "description": "Thông tin màn hình tự báo cho máy tính"
+  },
+  "kcm_kaccounts": {
+    "name": "Tài khoản trực tuyến",
+    "description": "Google, Nextcloud và các tài khoản khác"
+  },
+  "kcm_krdpserver": {
+    "name": "Máy tính từ xa",
+    "description": "Cho phép máy tính khác xem và điều khiển máy tính này"
+  },
+  "kcm_krunnersettings": {
+    "name": "Chạy và tìm kiếm"
+  },
+  "kcm_kscreen": {
+    "name": "Hiển thị",
+    "description": "Độ phân giải, tỷ lệ, cách sắp xếp các màn hình"
+  },
+  "kcm_kup": {
+    "name": "Sao lưu",
+    "description": "Giữ bản sao các tệp của bạn trên một ổ đĩa khác"
+  },
+  "kcm_kwallet": {
+    "name": "Mật khẩu đã lưu",
+    "description": "Nơi ứng dụng giữ các mật khẩu bạn cho phép chúng nhớ"
+  },
+  "kcm_kwin_scripts": {
+    "name": "Kịch bản cửa sổ",
+    "description": "Quản lý kịch bản cửa sổ"
+  },
+  "kcm_mobile_hotspot": {
+    "name": "Điểm phát Wi-Fi",
+    "description": "Chia sẻ kết nối qua Wi-Fi"
+  },
+  "kcm_mobile_power": {
+    "name": "Năng lượng",
+    "description": "Thiết lập nguồn điện"
+  },
+  "kcm_mobile_wifi": {
+    "name": "Wi-Fi",
+    "description": "Thiết lập mạng không dây"
+  },
+  "kcm_mobile_wired": {
+    "name": "Mạng có dây",
+    "description": "Thiết lập mạng có dây"
+  },
+  "kcm_networkmanagement": {
+    "name": "Wi-Fi và mạng",
+    "description": "Kết nối, mật khẩu, VPN"
+  },
+  "kcm_nightlight": {
+    "name": "Ánh sáng đêm",
+    "description": "Màu ấm hơn vào buổi tối"
+  },
+  "kcm_nighttime": {
+    "name": "Chu kỳ ngày và đêm",
+    "description": "Giờ bắt đầu ban ngày và ban đêm"
+  },
+  "kcm_plasmakeyboard": {
+    "name": "Bàn phím trên màn hình",
+    "description": "Thiết lập bàn phím trên màn hình"
+  },
+  "kcm_plasmalogin": {
+    "name": "Màn hình đăng nhập",
+    "description": "Giao diện, và đăng nhập không cần mật khẩu"
+  },
+  "kcm_plasmasearch": {
+    "name": "Tìm kiếm",
+    "description": "Thiết lập tìm kiếm"
+  },
+  "kcm_powerdevilprofilesconfig": {
+    "name": "Nguồn và pin",
+    "description": "Ngủ, tắt màn hình, chế độ nguồn"
+  },
+  "kcm_printer_manager": {
+    "name": "Máy in",
+    "description": "Thêm và quản lý máy in"
+  },
+  "kcm_proxy": {
+    "name": "Proxy",
+    "description": "Máy chủ đứng giữa máy tính này và internet"
+  },
+  "kcm_pulseaudio": {
+    "name": "Âm thanh",
+    "description": "Đầu ra, đầu vào, âm lượng ứng dụng"
+  },
+  "kcm_push_notifications": {
+    "name": "Dịch vụ thông báo đẩy",
+    "description": "Thông báo từ các dịch vụ trên mạng"
+  },
+  "kcm_qtquicksettings": {
+    "name": "Vẽ cửa sổ"
+  },
+  "kcm_screenlocker": {
+    "name": "Màn hình khoá",
+    "description": "Khi nào màn hình khoá, và nó hiện gì"
+  },
+  "kcm_sensors": {
+    "name": "Cảm biến",
+    "description": "Nhiệt độ và quạt"
+  },
+  "kcm_soundtheme": {
+    "name": "Âm thanh hệ thống",
+    "description": "Âm thanh đi kèm thông báo"
+  },
+  "kcm_updates": {
+    "name": "Cập nhật phần mềm",
+    "description": "Cách nhận bản cập nhật phần mềm"
+  },
+  "kcm_vaapi": {
+    "name": "Tăng tốc video (VA-API)",
+    "description": "Thông tin về việc tăng tốc video"
+  },
+  "kcm_webshortcuts": {
+    "name": "Từ khoá tìm kiếm trên web",
+    "description": "Tìm trên một trang web bằng từ khoá ngắn"
+  },
+  "settings-appearance-font": {
+    "name": "Chữ và phông chữ"
+  },
+  "settings-appearance-themes": {
+    "name": "Màu sắc và giao diện"
+  },
+  "settings-applications-defaults": {
+    "name": "Ứng dụng mặc định"
+  },
+  "settings-applications-permissions": {
+    "name": "Quyền của ứng dụng"
+  },
+  "settings-hardware-removable-storage": {
+    "name": "Ổ đĩa và máy ảnh"
+  },
+  "settings-network-networksettings": {
+    "name": "Wi-Fi và internet"
+  },
+  "settings-workspace-session": {
+    "name": "Phiên làm việc"
+  }
+}

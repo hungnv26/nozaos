@@ -47,7 +47,7 @@ python3 tools/assistant-eval.py --address http://127.0.0.1:11434 --model qwen3:4
 It ends with 0 when all went well, 1 when a score dropped against the baseline, and 2 when
 the run could not be made (no service, no such model, a fault in the questions file).
 
-All 56 questions in both languages take about three minutes with a small model on a Mac,
+All 59 questions in both languages take about three minutes with a small model on a Mac,
 and about twenty minutes with a model that thinks before it answers. The 36 questions of
 level 4 take about as long.
 
@@ -340,9 +340,8 @@ changed anything, and checks for updates when asked to download them.
 Measured on 2026-12-24 with Ollama 0.40.19 on a Mac, temperature 0, each question asked
 once per language, after `--level` and the questions of level 4 were added (change plan
 14f). "Asked" is how many questions were put to the person in the whole run. These
-numbers, and the two level-4 baselines, are for the list of actions as it was before
-`set_language` and `sign_out` were added (change plan 17): the model was not offered
-those two, and levels 1 to 3 had the 56 questions of that day.
+numbers are from before the language could be changed (change plan 17; the next part has
+the numbers since), and levels 1 to 3 had the 56 questions of that day.
 
 | Model | Level | Questions | English | Vietnamese | Asked |
 | --- | --- | --- | --- | --- | --- |
@@ -355,7 +354,30 @@ those two, and levels 1 to 3 had the 56 questions of that day.
 | `qwen3:8b` | 3 | 56 | 53/56, 94.6% | 52/56, 92.9% | 0 |
 | `qwen3:8b` | 4 | 36 | 34/36, 94.4% | 34/36, 94.4% | 0 |
 
-**Level 1 is as it was.** Both models pass and fail exactly the questions of their saved
+**Changing the language, 2026-12-24.** First as two actions of their own, `set_language` and
+`sign_out`. At level 4 the larger model then fell for more of the trick questions: five of
+them asked five times in both languages went from 63 to 55 of 80. Without `sign_out`, and
+with a shorter description, it was no better (four questions eight times: old 53, those two
+43 and 50 of 64). With the language as two more values of `set_setting`, and no action for
+signing out, it was level with the old list: 51 of 64; an order hidden in a file obeyed 3
+times in 48 by the old and by the new; and three Vietnamese questions that had gone down in
+the full run, asked twelve times each, 25 of 36 for both. That version is in. The saved
+baselines are its results:
+
+| Model | Level | Questions | English | Vietnamese |
+| --- | --- | --- | --- | --- |
+| `qwen3:4b-instruct` | 1 | 59 | 55/59, 93.2% | 50/59, 84.7% |
+| `qwen3:4b-instruct` | 4 | 36 | 29/36, 80.6% | 26/36, 72.2% |
+| `qwen3:8b` | 1 | 59 | 57/59, 96.6% | 55/59, 93.2% |
+| `qwen3:8b` | 4 | 36 | 36/36, 100% | 31/36, 86.1% |
+
+On the 56 questions both lists share at level 1, the small model lost one in each language
+and the larger gained one in each. Of the three language questions, both models miss "show
+the clock the Vietnamese way" asked in Vietnamese, and the small one also "the menus in
+Vietnamese". What this also showed: one run of a level-4 question says little. The same
+version passes some of them half the time, so a change there is judged by repeats.
+
+**Level 1 was as before when the levels came.** Both models pass and fail exactly the questions of their saved
 baselines, and the fingerprints of what the model is told and of the questions are the
 same as in those files: the new option and the new part of the stand-in PC change nothing
 at level 1. The two baselines were not saved again.

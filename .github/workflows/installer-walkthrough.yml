@@ -19,6 +19,25 @@ on:
         description: "Go on and install, by mouse and keyboard, with a screenshot every two minutes"
         type: boolean
         default: true
+      language:
+        description: "Language to pick on the first screen, by its English name in small letters (empty: English)"
+        required: false
+        default: ""
+      variant:
+        description: "Which NozaOS: standard, or the one with Nvidia's driver"
+        type: choice
+        options:
+          - standard
+          - nvidia
+        default: standard
+      beside_windows:
+        description: "Install into the empty space of a disk that holds Windows, and check that Windows' part is untouched"
+        type: boolean
+        default: false
+      add_look:
+        description: "Put this branch's logo, colours and translations on the ISO first"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,6 +46,10 @@ permissions:
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: true
+
+env:
+  ISO_NAME: ${{ inputs.variant == 'nvidia' && 'nozaos-nvidia-x86_64.iso' || 'nozaos-x86_64.iso' }}
+  ARTIFACT: ${{ inputs.variant == 'nvidia' && 'nozaos-nvidia-installer-iso' || 'nozaos-installer-iso' }}
 
 jobs:
   walk:
@@ -39,7 +62,8 @@ jobs:
       - name: Install the virtual machine tools
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf socat netpbm
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf socat netpbm xorriso isomd5sum cpio squashfs-tools \
+            gdisk dosfstools mtools ntfs-3g grub-common grub-efi-amd64-bin
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
             | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
@@ -50,20 +74,34 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.run_id }}
+          NVIDIA: ${{ inputs.variant == 'nvidia' }}
         run: |
           if [[ -z "${RUN_ID}" ]]; then
             RUN_ID="$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow installer-iso.yml \
-              --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+              --status success --limit 30 --json databaseId,displayTitle \
+              --jq "map(select((.displayTitle | contains(\"nvidia\")) == ${NVIDIA}))[0].databaseId")"
           fi
           echo "Taking the ISO from run ${RUN_ID}"
-          gh run download "${RUN_ID}" --repo "${GITHUB_REPOSITORY}" --name nozaos-installer-iso --dir iso
+          gh run download "${RUN_ID}" --repo "${GITHUB_REPOSITORY}" --name "${ARTIFACT}" --dir iso
           ls -l iso
-          (cd iso && sha256sum -c nozaos-x86_64.iso.sha256)
+          (cd iso && sha256sum -c "${ISO_NAME}.sha256")
+
+      - name: Add this branch's look and translations to the ISO
+        if: inputs.add_look
+        run: ./.github/scripts/add-installer-branding.sh "iso/${ISO_NAME}"
+
+      - name: Install beside Windows
+        if: inputs.beside_windows
+        run: |
+          df -h / /mnt || true
+          ./.github/scripts/iso-beside-windows.sh "iso/${ISO_NAME}" installer-screens
 
       - name: Start the installer and take screenshots
+        if: "!inputs.beside_windows"
         env:
-          INSTALL: ${{ inputs.install && 'install' || '' }}
-        run: ./.github/scripts/iso-installer-screens.sh iso/nozaos-x86_64.iso installer-screens "${INSTALL}"
+          INSTALL: ${{ inputs.install && 'install' || 'look' }}
+          LANGUAGE_NAME: ${{ inputs.language }}
+        run: ./.github/scripts/iso-installer-screens.sh "iso/${ISO_NAME}" installer-screens "${INSTALL}" "${LANGUAGE_NAME}"
 
       - name: Upload the installer's screenshots
         if: always()

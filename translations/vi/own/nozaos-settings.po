@@ -293,6 +293,14 @@ msgid "Accent color and color scheme"
 msgstr "Màu nhấn và bảng màu"
 
 #. settings_app/texts.cpp
+msgid "Taskbar"
+msgstr "Thanh tác vụ"
+
+#. settings_app/texts.cpp
+msgid "Show or hide the search button"
+msgstr "Hiện hoặc ẩn nút tìm kiếm"
+
+#. settings_app/texts.cpp
 msgid "Fonts"
 msgstr "Phông chữ"
 
@@ -417,12 +425,20 @@ msgid "Clock, time zone"
 msgstr "Đồng hồ, múi giờ"
 
 #. settings_app/texts.cpp
-msgid "Language and region"
-msgstr "Ngôn ngữ và khu vực"
+msgid "Language"
+msgstr "Ngôn ngữ"
 
 #. settings_app/texts.cpp
-msgid "Language, numbers, dates, currency"
-msgstr "Ngôn ngữ, số, ngày tháng, tiền tệ"
+msgid "The language of the desktop, and its dates and numbers"
+msgstr "Ngôn ngữ của bàn làm việc, ngày tháng và số"
+
+#. settings_app/texts.cpp
+msgid "Region formats"
+msgstr "Định dạng vùng"
+
+#. settings_app/texts.cpp
+msgid "Each format by itself: numbers, dates, currency, paper"
+msgstr "Từng định dạng riêng: số, ngày tháng, tiền tệ, khổ giấy"
 
 #. settings_app/texts.cpp
 msgid "Typing"

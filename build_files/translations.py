@@ -372,6 +372,21 @@ def install(source, locale_dir, report=print, keep_originals=False, qt_dir=None)
     return written
 
 
+def merge(po, original, out):
+    """One translation file by itself: the original with the texts of the .po
+    that it does not have. For the installer, which is not in the image. A
+    program with no translation of its own gets just the texts of the .po."""
+    original = Path(original)
+    pairs = read_mo(original.read_bytes()) if original.is_file() else {"": header(Path(out).parent.parent.name)}
+    before = len(pairs)
+    for key, value in pairs_from_po(Path(po).read_text(encoding="utf-8"), str(po)).items():
+        if key:
+            pairs.setdefault(key, value)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    Path(out).write_bytes(write_mo(pairs))
+    return len(pairs) - before
+
+
 def main(arguments):
     keep = "--keep-originals" in arguments
     arguments = [argument for argument in arguments if argument != "--keep-originals"]
@@ -380,6 +395,9 @@ def main(arguments):
         count = install(arguments[1], arguments[2], report=quiet.append, keep_originals=keep)
         added = sum(int(line.split(": ")[1].split(" ")[0]) for line in quiet)
         print(f"translations: {count} files written, {added} texts added")
+        return 0
+    if len(arguments) == 4 and arguments[0] == "merge":
+        print(f"{arguments[3]}: {merge(*arguments[1:])} texts added")
         return 0
     print(__doc__, file=sys.stderr)
     return 2

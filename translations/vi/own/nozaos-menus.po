@@ -1,0 +1,42 @@
+# nozaos-menus: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/AppActions.qml
+msgid "Unpin from Start"
+msgstr "Bỏ ghim khỏi menu Bắt đầu"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/AppActions.qml
+msgid "Pin to Start"
+msgstr "Ghim vào menu Bắt đầu"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/AppActions.qml
+msgid "Pin to taskbar"
+msgstr "Ghim vào thanh tác vụ"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/AppActions.qml
+msgid "Don't show in this list"
+msgstr "Không hiện trong danh sách này"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/AppActions.qml
+msgid "Uninstall"
+msgstr "Gỡ cài đặt"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/MostUsedChoices.qml
+msgid "Show the apps I use most"
+msgstr "Hiện các ứng dụng tôi dùng nhiều nhất"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/MostUsedChoices.qml
+msgid "In the start menu and in All apps. What you use is counted on this PC and stays on it."
+msgstr "Trong menu Bắt đầu và trong Tất cả ứng dụng. Việc bạn dùng gì được đếm trên máy tính này và chỉ ở lại đây."
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/MostUsedChoices.qml
+msgid "Clear most used apps and recent files"
+msgstr "Xoá ứng dụng dùng nhiều nhất và tệp gần đây"

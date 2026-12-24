@@ -2,13 +2,14 @@
     The NozaOS start menu.
 
     The button in the taskbar opens a menu with a search field, the pinned
-    apps, the files opened last, and the user's name with a power button.
-    "All apps" swaps the pinned apps for the full list; typing swaps them for
-    search results.
+    apps, the apps opened most, the files opened last, and a row with the
+    user's name, a few folders and the power button. "All apps" swaps all of
+    that for the full list by letter; typing swaps it for search results.
 
     The lists of apps, files, results and power actions come from Plasma's own
     launcher library (org.kde.plasma.private.kicker), the one behind its stock
-    menus. This file holds those lists; StartMenu.qml draws them.
+    menus. This file holds those lists; StartMenu.qml draws them. What the
+    menu shares with the All apps popup is in the org.nozaos.menus module.
 */
 pragma ComponentBehavior: Bound
 
@@ -18,6 +19,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.kicker as Kicker
+import org.nozaos.menus as Menus
 
 PlasmoidItem {
     id: root
@@ -29,7 +31,8 @@ PlasmoidItem {
     readonly property alias pinnedModel: pinnedModel
     readonly property alias runnerModel: runnerModel
     readonly property alias recentModel: recentModel
-    readonly property alias systemModel: systemModel
+    readonly property alias mostUsed: mostUsed
+    readonly property alias choices: choices
 
     Plasmoid.icon: Plasmoid.configuration.icon
     // A button that opens the menu, except when the widget is placed on the
@@ -74,8 +77,15 @@ PlasmoidItem {
         shownItems: Kicker.RecentUsageModel.OnlyDocs
     }
 
-    Kicker.SystemModel {
-        id: systemModel
+    Menus.MenuChoices {
+        id: choices
+    }
+
+    Menus.MostUsed {
+        id: mostUsed
+        apps: root.allAppsModel
+        wanted: choices.mostUsed
+        limit: 6
     }
 
     compactRepresentation: MouseArea {
@@ -110,5 +120,12 @@ PlasmoidItem {
     Component.onCompleted: {
         pinnedModel.favorites = Plasmoid.configuration.favoriteApps;
         rootModel.refresh();
+        // For "Pin to Start" in the All apps popup.
+        Menus.Pins.list = pinnedModel;
+    }
+    Component.onDestruction: {
+        if (Menus.Pins.list === pinnedModel) {
+            Menus.Pins.list = null;
+        }
     }
 }

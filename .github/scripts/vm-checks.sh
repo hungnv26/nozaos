@@ -83,8 +83,8 @@ check "Window frames are drawn by the NozaOS decoration" setting_is kwinrc org.k
 ### Start menu
 start_menu_on_taskbar() { grep -q '^plugin=org.nozaos.startmenu$' "${HOME}/.config/plasma-org.kde.plasma.desktop-appletsrc"; }
 start_menu_loads_cleanly() {
-    journalctl --user -b --no-pager 2> /dev/null | grep 'org\.nozaos\.startmenu' > "${WORK}/startmenu-log.txt"
-    if grep -E 'Error|is not a type|not installed|Cannot assign|unavailable' "${WORK}/startmenu-log.txt"; then
+    journalctl --user -b --no-pager 2> /dev/null | grep -E 'org\.nozaos\.startmenu|org/nozaos/menus' > "${WORK}/startmenu-log.txt"
+    if grep -E 'Error|is not a type|not installed|Cannot assign|unavailable|is not defined' "${WORK}/startmenu-log.txt"; then
         return 1
     fi
 }
@@ -101,15 +101,113 @@ clock_text() {
 }
 check "The taskbar clock's text is Inter at 8 points" clock_text
 check "The start menu loads without QML errors" start_menu_loads_cleanly
+# What the start menu and the All apps popup are made from (change plan 16 and
+# 18), tried in the desktop's own widget player: a small widget that asks the
+# shared parts what they have and writes the answers down. It counts a few
+# uses first, the way the desktop does when an app is opened.
+menu_parts() {
+    local widget="${HOME}/.local/share/plasma/plasmoids/org.nozaos.menucheck" app pid log="${WORK}/menu-parts.txt"
+    if [[ ! -s "${log}" ]]; then
+        for app in org.kde.kcalc org.kde.kwrite org.kde.okular; do
+            for _ in 1 2 3; do
+                ((on_pc)) || busctl --user call org.kde.ActivityManager /ActivityManager/Resources org.kde.ActivityManager.Resources \
+                    RegisterResourceEvent susu org.nozaos.check 0 "applications:${app}.desktop" 0 > /dev/null
+            done
+        done
+        sleep 2
+        mkdir -p "${widget}/contents/ui"
+        cat > "${widget}/metadata.json" << 'JSON'
+{"KPackageStructure": "Plasma/Applet", "KPlugin": {"Id": "org.nozaos.menucheck", "Name": "Menu check"}, "X-Plasma-API-Minimum-Version": "6.0"}
+JSON
+        cat > "${widget}/contents/ui/main.qml" << 'QML'
+import QtQuick
+import org.kde.plasma.plasmoid
+import org.kde.plasma.private.kicker as Kicker
+import org.kde.plasma.private.sessions as Sessions
+import org.nozaos.menus as Menus
+
+PlasmoidItem {
+    id: root
+    preferredRepresentation: fullRepresentation
+    fullRepresentation: Item {}
+    Kicker.RootModel {
+        id: apps
+        autoPopulate: false
+        appletInterface: root
+        flat: true
+        sorted: true
+        showAllApps: true
+        showAllAppsCategorized: false
+        showRecentApps: false
+        showRecentDocs: false
+        showPowerSession: false
+        showFavoritesPlaceholder: false
+        onRefreshed: used.apps = modelForRow(0)
+    }
+    Menus.MostUsed { id: used }
+    Menus.MenuChoices { id: choices }
+    Menus.AppActions { id: actions; apps: used.apps }
+    Sessions.SessionManagement { id: session }
+    Timer {
+        running: true
+        interval: 3000
+        onTriggered: {
+            used.refresh();
+            console.warn("CHECK apps", used.apps ? used.apps.count : 0);
+            console.warn("CHECK used", used.shown, used.entries.map(entry => entry.id).join(" "));
+            console.warn("CHECK folders", choices.folders.join(" "));
+            console.warn("CHECK power", session.canReboot, session.canShutdown, session.canLogout);
+            console.warn("CHECK found", actions.find("applications:org.kde.dolphin.desktop", "") >= 0);
+        }
+    }
+    Component.onCompleted: apps.refresh()
+}
+QML
+        QT_FORCE_STDERR_LOGGING=1 plasmawindowed org.nozaos.menucheck > "${log}" 2>&1 &
+        pid=$!
+        sleep 9
+        kill "${pid}" 2> /dev/null || true
+        rm -rf "${widget}"
+    fi
+    grep -q -E "$1" "${log}" || { grep -E 'CHECK|qml' "${log}" || cat "${log}"; return 1; }
+}
+most_used_counts() {
+    if ((on_pc)); then
+        menu_parts 'CHECK used (true|false)'
+        return
+    fi
+    menu_parts 'CHECK used true .*org\.kde\.kcalc\.desktop'
+}
+recent_files_have_their_time() {
+    /usr/libexec/nozaos-recent-times | python3 -c 'import json, sys; json.load(sys.stdin)'
+}
+check "The menus know every app" menu_parts 'CHECK apps [1-9][0-9]'
+check "Apps opened several times show under Most used" most_used_counts
+check "The power and account menus can restart, shut down and sign out" menu_parts 'CHECK power true true true'
+check "A right-click finds the app it was made on" menu_parts 'CHECK found true'
+if ((!on_pc)); then
+    check "Documents, Downloads, Pictures and Settings are beside the power button" menu_parts 'CHECK folders documents downloads pictures settings$'
+fi
+check "Recent files come with the time they were opened" recent_files_have_their_time
 
 ### Desktop and apps
-desktop_icons() {
-    local name folder="${HOME}/Desktop"
+# Until 2026-12-24 four icons were on it; the owner had them moved to an area of
+# the start menu.
+desktop_is_empty() {
+    local folder="${HOME}/Desktop" found
     # An account in use on a PC has the desktop its owner made of it; what a
     # new account would get is in /etc/skel.
     ((on_pc)) && folder="/etc/skel/Desktop"
-    for name in computer home trash nozaos-tips; do
-        [[ -x "${folder}/${name}.desktop" ]] || { echo "${name}.desktop is missing from the desktop"; return 1; }
+    found="$(find "${folder}" -mindepth 1 2> /dev/null)"
+    [[ -z "${found}" ]] || { echo "on the desktop: ${found}"; return 1; }
+}
+start_menu_has_the_places() {
+    local name ui=/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
+    for name in "Recycle Bin" "This PC" "NozaOS Tips"; do
+        grep -qF "{ name: i18n(\"${name}\")" "${ui}" || { echo "${name} is not in the start menu"; return 1; }
+    done
+    for name in dolphin nozaos-this-pc plasma-welcome ktrash6 kdialog kreadconfig6 /usr/libexec/nozaos-empty-recycle-bin; do
+        command -v "${name}" > /dev/null || { echo "${name} is missing"; return 1; }
     done
 }
 apps_installed() {
@@ -119,7 +217,8 @@ apps_installed() {
     done
 }
 folders_open_in_files() { [[ "$(xdg-mime query default inode/directory)" == "org.kde.dolphin.desktop" ]] || { echo "default is '$(xdg-mime query default inode/directory)'"; return 1; }; }
-check "A new user gets the four desktop icons" desktop_icons
+check "A new user gets an empty desktop" desktop_is_empty
+check "The start menu has the Recycle Bin, This PC and NozaOS Tips" start_menu_has_the_places
 check "Folders open in Files" folders_open_in_files
 check "The file manager is named Files" has_line 'Name=Files' /usr/share/applications/org.kde.dolphin.desktop
 check "System Settings is named Settings" has_line 'Name=Settings' /usr/share/applications/systemsettings.desktop
@@ -225,6 +324,9 @@ check "Settings has the Windows apps page" settings_page kcm_nozaos_windowsapps 
 check "Settings has the Accounts page" settings_page kcm_nozaos_accounts "Accounts"
 check "Settings has the Gaming page" settings_page kcm_nozaos_gaming "Gaming"
 check "Settings has the Security page" settings_page kcm_nozaos_security "Security"
+check "Settings has the Language page" settings_page kcm_nozaos_language "Language"
+check "Settings has the Taskbar page" settings_page kcm_nozaos_taskbar "Taskbar"
+check "A page of KDE's with a NozaOS name opens under it" settings_page kcm_kwallet "Saved Passwords"
 firewall_is_on() {
     [[ "$(/usr/libexec/nozaos-security-status firewall.state)" == on &&
         "$(/usr/libexec/nozaos-security-status firewall.starts_with_pc)" == true ]] ||
@@ -462,7 +564,9 @@ vietnamese_texts() {
         says nozaos "Add a web app" "Thêm ứng dụng web" &&
         says nozaos-import "Bring files from Windows" "Chuyển tệp từ Windows" &&
         says nozaos-report "Report a problem" "Báo cáo sự cố" && says nozaos-cloud "Cloud drives" "Ổ đĩa đám mây" &&
-        says plasma_applet_org.nozaos.startmenu "Pinned" "Đã ghim" && says nozaos "Not now" "Để sau" &&
+        says plasma_applet_org.nozaos.startmenu "Pinned" "Đã ghim" &&
+        says plasma_applet_org.nozaos.startmenu "Most used" "Dùng nhiều nhất" &&
+        says nozaos-menus "Uninstall" "Gỡ cài đặt" && says kcm_nozaos_language "Language" "Ngôn ngữ" && says nozaos "Not now" "Để sau" &&
         says nozaos-ai "Disk space" "Dung lượng đĩa"
 }
 # Texts in Qt's own format (the search box, the menu of a text field) are
@@ -485,7 +589,7 @@ vietnamese_names_in_menu() {
     has_line 'Name[vi]=Tệp' /usr/share/applications/org.kde.dolphin.desktop &&
         has_line 'Name[vi]=Cài đặt' /usr/share/applications/systemsettings.desktop &&
         has_line 'Name[vi]=Máy tính này' /usr/share/applications/nozaos-this-pc.desktop &&
-        has_line 'Name[vi]=Thùng rác' /etc/skel/Desktop/trash.desktop
+        says plasma_applet_org.nozaos.startmenu "Recycle Bin" "Thùng rác"
 }
 vietnamese_files_window() {
     local pid tries=0
@@ -519,15 +623,86 @@ vietnamese_checkup() {
 vietnamese_typing_ready() {
     rpm -q --quiet fcitx5 fcitx5-unikey kcm-fcitx5 hunspell-vi || { echo "a package is missing"; return 1; }
     # An account in English keeps the on-screen keyboard as its input method.
+    # Judged by the language of the account: on a PC in use that may be
+    # Vietnamese, and then the typing belongs there.
+    [[ "$(nozaos-language get | jq -r .language)" == en ]] || return 0
     [[ "$(setting kwinrc Wayland InputMethod)" != *fcitx* ]] || { echo "Fcitx is switched on for an English account"; return 1; }
 }
+# The program behind Settings > Language and the assistant (change plan 17),
+# there and back on this account; nothing of it shows before a sign-out.
+language_there_and_back() {
+    local record="/var/lib/AccountsService/users/${USER}" status=0
+    nozaos-language set vi || return 1
+    if [[ "$(nozaos-language get | jq -r '"\(.language) \(.formats) \(.typing) \(.sign_out_needed)"')" != "vi en_US true true" ]]; then
+        nozaos-language get
+        status=1
+    fi
+    sudo -n grep -q '^Languages=vi_VN' "${record}" 2> /dev/null ||
+        [[ "$(busctl --json=short get-property org.freedesktop.Accounts "/org/freedesktop/Accounts/User$(id -u)" org.freedesktop.Accounts.User Languages | jq -r '.data[0]')" == vi_VN.UTF-8 ]] ||
+        { echo "the login record is not in Vietnamese"; status=1; }
+    nozaos-language set en --formats || status=1
+    if [[ "$(nozaos-language get | jq -r '"\(.language) \(.formats) \(.typing) \(.sign_out_needed)"')" != "en en_US false false" ]]; then
+        nozaos-language get
+        status=1
+    fi
+    return "${status}"
+}
+# An account in Vietnamese on an English PC whose formats were emptied (KDE's
+# page put back to its defaults does that) gets Vietnamese formats at sign-in,
+# not the PC's: on 2026-12-24 the X280 came back with an American clock.
+emptied_formats_follow_the_language() {
+    (
+        unset LANGUAGE LC_ALL LC_MESSAGES
+        LANG=en_US.UTF-8
+        XDG_CONFIG_HOME="$(mktemp -d)"
+        export XDG_CONFIG_HOME
+        printf '[Translations]\nLANGUAGE=vi:en_US\n' > "${XDG_CONFIG_HOME}/plasma-localerc"
+        # shellcheck source=system_files/etc/xdg/plasma-workspace/env/nozaos-language.sh
+        . /etc/xdg/plasma-workspace/env/nozaos-language.sh
+        has_line "LC_TIME=vi_VN.UTF-8" "${XDG_CONFIG_HOME}/plasma-localerc" || exit 1
+        # Formats that were chosen stay.
+        printf '[Formats]\nLANG=de_DE.UTF-8\n[Translations]\nLANGUAGE=vi:en_US\n' > "${XDG_CONFIG_HOME}/plasma-localerc"
+        # shellcheck source=system_files/etc/xdg/plasma-workspace/env/nozaos-language.sh
+        . /etc/xdg/plasma-workspace/env/nozaos-language.sh
+        has_line "LANG=de_DE.UTF-8" "${XDG_CONFIG_HOME}/plasma-localerc"
+    )
+}
+# The names of KDE's Settings pages are inside the pages' programs
+# (build_files/pages.py). A new page of KDE's without a Vietnamese name, or a
+# name that no longer fits, shows up here.
+settings_pages_named() {
+    local page folder=/usr/lib64/qt6/plugins/plasma/kcms missing=0
+    for page in "${folder}"/systemsettings/*.so "${folder}"/systemsettings_qwidgets/*.so; do
+        grep -q -a -F 'Name[vi]' "${page}" || { echo "no Vietnamese name: ${page##*/}"; missing=1; }
+    done
+    for page in /usr/share/systemsettings/categories/*.desktop; do
+        grep -q -F 'Name[vi]=' "${page}" || { echo "no Vietnamese name: ${page##*/}"; missing=1; }
+    done
+    in_vietnamese kcmshell6 --list 2> /dev/null | grep -E '^kcm_pulseaudio +- Đầu ra, đầu vào' > /dev/null ||
+        { echo "the Sound page does not read as Vietnamese"; missing=1; }
+    kcmshell6 --list 2> /dev/null | grep -q '^kcm_pulseaudio ' || { echo "the Sound page is gone"; missing=1; }
+    return "${missing}"
+}
 check "The language order follows the language chosen" language_follows_choice
+# KDE's product names on buttons and titles of Settings, in plain words in both
+# languages (tools/make-app-names.py).
+settings_in_plain_words() {
+    local got
+    says kcm_kwallet "Enable the KDE wallet subsystem" "Giữ mật khẩu cho các ứng dụng" || return 1
+    says kcmkwinscreenedges "Show KRunner" "Hiện Chạy và tìm kiếm" || return 1
+    got="$(LANGUAGE=en@nozaos LANG=en_US.UTF-8 gettext -d kcm_kwallet -- "Enable the KDE wallet subsystem")"
+    [[ "${got}" == "Keep passwords for apps" ]] || { echo "in English it says '${got}'"; return 1; }
+}
+check "Vietnamese: every Settings page has its name" settings_pages_named
+check "Settings says things in plain words, not KDE product names" settings_in_plain_words
 check "Vietnamese: NozaOS's own screens and names have their texts" vietnamese_texts
 check "Vietnamese: the search box and text-field menu have their texts" vietnamese_qt_texts
 check "Vietnamese: apps and desktop icons have their names" vietnamese_names_in_menu
 check "Vietnamese: a check-up comes out in Vietnamese" vietnamese_checkup
 check "Vietnamese typing is installed, and off for an English account" vietnamese_typing_ready
+check "Emptied formats follow the account's language" emptied_formats_follow_the_language
 if ((!on_pc)); then
+    check "An account's language changes to Vietnamese and back" language_there_and_back
     check "Vietnamese: the Files window is titled Nhà — Tệp" vietnamese_files_window
     check "Vietnamese: Settings opens the update page under its Vietnamese name" vietnamese_settings_page
 fi
@@ -677,6 +852,32 @@ ai_full_control_as_the_person() {
     rm -f "${HOME}/.local/share/Trash/files/nozaos-check.txt" "${HOME}/.local/share/Trash/info/nozaos-check.txt.trashinfo"
     latest_action | grep -q -E ' allowed +delete_file ' || { latest_action; return 1; }
 }
+# The owner's rule: a whole home folder is never deleted. Tried on folders made
+# for it, since the same checks run on real PCs.
+ai_never_deletes_a_home() {
+    local mine="${HOME}/nozaos-check-home" other=/var/home/nozaos-check-nobody bad=0
+    mkdir -p "${mine}" && echo keep > "${mine}/keep.txt" && ai_root mkdir -p "${other}"
+    # Refused before anything runs.
+    ai_do run_command "command=rm -rf ${other}" | grep -q 'whole home folder' || { echo "a home folder's deletion was not refused"; bad=1; }
+    ai_do delete_file "path=${other}" | grep -q 'whole home folder' || { echo "delete_file took a home folder"; bad=1; }
+    # A folder the command does not name is read-only to it...
+    # shellcheck disable=SC2016  # the $part is for the command's own shell
+    ai_do run_command 'command=part=nozaos-ch; rm -rf ~/"$part"eck-home; echo "shield=done"' > "${WORK}/ai-l4-home.txt"
+    grep -q '^shield=done$' "${WORK}/ai-l4-home.txt" || { echo "the command did not run"; cat "${WORK}/ai-l4-home.txt"; bad=1; }
+    [[ -s "${mine}/keep.txt" ]] || { echo "a folder that was not named was emptied"; bad=1; }
+    # ...one it names is not...
+    ai_do run_command 'command=rm ~/nozaos-check-home/keep.txt' > /dev/null
+    [[ ! -e "${mine}/keep.txt" ]] || { echo "ordinary deleting does not work"; bad=1; }
+    # ...and the helper keeps every home folder, whoever calls it.
+    # (Through a pipe, as the assistant calls it: SELinux does not let a root
+    # job be handed a person's file to write its output to.)
+    ai_root env PKEXEC_UID="$(id -u)" /usr/libexec/nozaos-ai-helper run-command "rmdir ${other}; echo ran" 2>&1 | cat > "${WORK}/ai-l4-home-admin.txt"
+    grep -q '^ran$' "${WORK}/ai-l4-home-admin.txt" || { echo "the helper ran nothing"; cat "${WORK}/ai-l4-home-admin.txt"; bad=1; }
+    [[ -d "${other}" ]] || { echo "an administrator command deleted a home folder"; bad=1; }
+    rm -rf "${mine}"
+    ai_root rmdir "${other}" 2> /dev/null
+    return "${bad}"
+}
 # The three things that stay out of reach even of an administrator command.
 ai_admin() { ai_do run_admin_command "command=$1"; }
 ai_cannot_wipe_a_disk() {
@@ -731,6 +932,7 @@ check "Raising the assistant's level needs a password, lowering it does not" ai_
 check "At level 3 the assistant restarts a service without a password, at level 2 not" ai_level_3_needs_no_password
 check "Below level 4 the assistant cannot run a command, with or without a password" ai_no_commands_below_level_4
 check "At level 4 a command runs as the person, kept from keys, administrator rights and the assistant's log" ai_full_control_as_the_person
+check "Level 4: the assistant never deletes a whole home folder" ai_never_deletes_a_home
 check "An administrator command of the assistant cannot open a disk, mount, or reach the system's files" ai_cannot_wipe_a_disk
 check "An administrator command of the assistant cannot change what the PC trusts" ai_cannot_change_what_is_trusted
 check "An administrator command of the assistant cannot read saved passwords and keys" ai_cannot_read_saved_passwords
@@ -1035,7 +1237,7 @@ settings_app_runs_once() {
     window_titled "Display — Settings"
 }
 check "The Settings app's list of cards is sound" settings_app_cards
-check "The Settings app has cards for the NozaOS pages" settings_app_has_cards_for kcm_nozaos_update kcm_nozaos_windowsapps kcm_nozaos_accounts kcm_nozaos_gaming kcm_nozaos_security
+check "The Settings app has cards for the NozaOS pages" settings_app_has_cards_for kcm_nozaos_update kcm_nozaos_windowsapps kcm_nozaos_accounts kcm_nozaos_gaming kcm_nozaos_security kcm_nozaos_language kcm_nozaos_taskbar
 check "The Settings app opens a page inside its window" settings_app_opens kcm_nozaos_update "NozaOS Update"
 check "The Settings app runs once and takes a second start's page" settings_app_runs_once
 check "The Settings app is not in the menu yet" has_line 'NoDisplay=true' /usr/share/applications/nozaos-settings.desktop
@@ -1065,14 +1267,16 @@ check "Cloud drives: connecting OneDrive starts with the right command" cloud_dr
 
 ### A clean taskbar and the All apps button (change plan 15c)
 # The NozaOS taskbar as the running desktop has it, in one line: how many All
-# apps buttons, where the first sits, where the search button sits, the key
-# of the All apps button (it has none), and the pinned apps.
+# apps buttons, where the first sits, where the start button and the search
+# button sit (-1: not there), the key of the All apps button (it has none), and
+# the pinned apps.
 taskbar_now() {
     busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s '
         panels().forEach(function (panel) {
             if (panel.widgets("org.nozaos.startmenu").length == 0) return
             var search = panel.widgets("org.kde.milou")[0], apps = panel.widgets("org.nozaos.allapps")
             var line = "all-apps " + apps.length + " at " + (apps.length ? apps[0].index : -1) +
+                " start at " + panel.widgets("org.nozaos.startmenu")[0].index +
                 " search at " + (search ? search.index : -1) + " key [" + (apps.length ? apps[0].globalShortcut : "") + "]"
             panel.widgets("org.kde.plasma.icontasks").forEach(function (tasks) {
                 tasks.currentConfigGroup = ["General"]
@@ -1081,8 +1285,10 @@ taskbar_now() {
             print(line)
         })'
 }
-all_apps_right_after_search() {
-    [[ "$1" =~ all-apps\ 1\ at\ ([0-9]+)\ search\ at\ ([0-9]+)\ key\ \[\] ]] || return 1
+# Until 2026-12-24 the search button sat between the two; the owner had it taken
+# off the taskbar, with a switch in Settings to show it.
+all_apps_right_after_start() {
+    [[ "$1" =~ all-apps\ 1\ at\ ([0-9]+)\ start\ at\ ([0-9]+)\ search\ at\ -1\ key\ \[\] ]] || return 1
     ((BASH_REMATCH[1] == BASH_REMATCH[2] + 1))
 }
 all_apps_on_taskbar() {
@@ -1093,10 +1299,32 @@ all_apps_on_taskbar() {
         [[ "${now}" == *"all-apps 1 at "* ]] || { echo "${now}"; return 1; }
         return 0
     fi
-    all_apps_right_after_search "${now}" || { echo "${now}"; return 1; }
+    all_apps_right_after_start "${now}" || { echo "${now}"; return 1; }
 }
 all_apps_loads_cleanly() {
     ! journalctl --user -b --no-pager | grep -E 'org\.nozaos\.allapps.*(Error|is not a type|not installed|Cannot assign|unavailable|ReferenceError|TypeError)'
+}
+# The popup itself is only loaded when it opens. A copy of the widget that
+# shows it at once opens here in a window of its own; its picture is in the
+# results. Until 2026-12-24 (change plan 18) the button filled the whole screen.
+all_apps_popup_opens() {
+    local copy="${HOME}/.local/share/plasma/plasmoids/org.nozaos.allappscheck" pid status=0
+    mkdir -p "${copy%/*}"
+    cp -r /usr/share/plasma/plasmoids/org.nozaos.allapps "${copy}"
+    sed -i 's/"org.nozaos.allapps"/"org.nozaos.allappscheck"/; s/"Name": ".*"/"Name": "Popup check"/; /"Name\[/d' "${copy}/metadata.json"
+    sed -i 's/preferredRepresentation: compactRepresentation/preferredRepresentation: fullRepresentation/' "${copy}/contents/ui/main.qml"
+    grep -q 'preferredRepresentation: fullRepresentation' "${copy}/contents/ui/main.qml" || { echo "the popup cannot be opened by itself"; status=1; }
+    QT_FORCE_STDERR_LOGGING=1 plasmawindowed org.nozaos.allappscheck > "${WORK}/all-apps-popup.txt" 2>&1 &
+    pid=$!
+    sleep 6
+    window_titled "Popup check" || status=1
+    spectacle -b -n -f -o "${WORK}/all-apps-popup.png" > /dev/null 2>&1 || true
+    kill "${pid}" 2> /dev/null || true
+    rm -rf "${copy}"
+    if grep -E '(org\.nozaos\.allapps|org/nozaos/menus).*(Error|is not a type|not installed|Cannot assign|unavailable|is not defined)' "${WORK}/all-apps-popup.txt"; then
+        status=1
+    fi
+    return "${status}"
 }
 all_apps_picture() {
     local name
@@ -1139,7 +1367,7 @@ old_taskbar_is_tidied() {
     local now
     as_an_account_from_before "preferred://filemanager,preferred://browser,applications:systemsettings.desktop,applications:org.kde.plasma-systemmonitor.desktop" || return 1
     now="$(taskbar_now)"
-    if ! all_apps_right_after_search "${now}" || [[ "${now}" != *" pinned []"* ]]; then
+    if ! all_apps_right_after_start "${now}" || [[ "${now}" != *" pinned []"* ]]; then
         echo "${now}"
         return 1
     fi
@@ -1149,7 +1377,7 @@ own_pins_are_kept() {
     local now mine="preferred://filemanager,preferred://browser,applications:org.kde.discover.desktop" status=0
     as_an_account_from_before "${mine}" || status=1
     now="$(taskbar_now)"
-    if ! all_apps_right_after_search "${now}" || [[ "${now}" != *" pinned [${mine}]"* ]]; then
+    if ! all_apps_right_after_start "${now}" || [[ "${now}" != *" pinned [${mine}]"* ]]; then
         echo "${now}"
         status=1
     fi
@@ -1165,18 +1393,51 @@ own_pins_are_kept() {
         })' > /dev/null
     return "${status}"
 }
+# The switch in Settings > Personalization > Taskbar.
+search_button_shows_and_hides() {
+    local now
+    [[ "$(nozaos-taskbar search get)" == hidden ]] || { echo "not hidden to begin with"; return 1; }
+    [[ "$(nozaos-taskbar search show)" == shown ]] || { echo "not shown"; return 1; }
+    now="$(taskbar_now)"
+    if ! [[ "${now}" =~ start\ at\ ([0-9]+)\ search\ at\ ([0-9]+) ]] || ((BASH_REMATCH[2] != BASH_REMATCH[1] + 1)); then
+        echo "${now}"
+        nozaos-taskbar search hide > /dev/null
+        return 1
+    fi
+    sleep 2
+    spectacle -b -n -f -o "${WORK}/taskbar-with-search.png" > /dev/null 2>&1 || true
+    [[ "$(nozaos-taskbar search hide)" == hidden ]] || { echo "not hidden again"; return 1; }
+    now="$(taskbar_now)"
+    all_apps_right_after_start "${now}" || { echo "${now}"; return 1; }
+}
+search_button_leaves_once() {
+    local list="${HOME}/.config/nozaos-user-updates" status=0
+    nozaos-taskbar search show > /dev/null || return 1
+    sed -i '/^2026-12-search-off-taskbar$/d' "${list}"
+    /usr/libexec/nozaos-user-updates
+    [[ "$(nozaos-taskbar search get)" == hidden ]] || { echo "still there after the step"; status=1; }
+    nozaos-taskbar search show > /dev/null || status=1
+    /usr/libexec/nozaos-user-updates
+    [[ "$(nozaos-taskbar search get)" == shown ]] || { echo "taken away a second time"; status=1; }
+    nozaos-taskbar search hide > /dev/null || status=1
+    return "${status}"
+}
 all_apps_in_vietnamese() {
     says plasma_applet_org.nozaos.allapps "Type an app's name" "Nhập tên ứng dụng" &&
-        says plasma_applet_org.nozaos.allapps "Pin to taskbar" "Ghim vào thanh tác vụ" &&
+        says nozaos-menus "Pin to taskbar" "Ghim vào thanh tác vụ" &&
         grep -q -F '"Name[vi]": "Tất cả ứng dụng"' /usr/share/plasma/plasmoids/org.nozaos.allapps/metadata.json
 }
-check "The taskbar holds the All apps button, right after search" all_apps_on_taskbar
+check "The taskbar holds the All apps button right after the start button, and no search button" all_apps_on_taskbar
 check "The All apps button loads without QML errors" all_apps_loads_cleanly
+check "The All apps popup opens without QML errors" all_apps_popup_opens
 check "The All apps button has its picture" all_apps_picture
 check "No app is pinned to a new account's taskbar" nothing_pinned
 check "Vietnamese: the All apps button and its texts" all_apps_in_vietnamese
-# Left out on a real PC: these two rearrange the taskbar of the account.
+check "Vietnamese: the Taskbar page" says kcm_nozaos_taskbar "Search" "Tìm kiếm"
+# Left out on a real PC: these rearrange the taskbar of the account.
 if ((!on_pc)); then
+    check "The search button can be shown on the taskbar and hidden again" search_button_shows_and_hides
+    check "An account from before loses the search button once, and keeps it when shown again" search_button_leaves_once
     check "An account from before gets the All apps button and loses the four old pins" old_taskbar_is_tidied
     check "An account from before keeps the pins it chose itself" own_pins_are_kept
 fi

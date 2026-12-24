@@ -1,0 +1,37 @@
+# cracklib: why a password is easy to guess, on the installer's screen for the first account.
+# Its own translation wins wherever it has one.
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "error loading dictionary"
+msgstr "không nạp được từ điển"
+
+msgid "it does not contain enough DIFFERENT characters"
+msgstr "mật khẩu không có đủ ký tự KHÁC nhau"
+
+msgid "it is WAY too short"
+msgstr "mật khẩu ngắn quá mức"
+
+msgid "it is all whitespace"
+msgstr "mật khẩu chỉ toàn dấu cách"
+
+msgid "it is based on a (reversed) dictionary word"
+msgstr "mật khẩu dựa trên một từ trong từ điển (viết ngược)"
+
+msgid "it is based on a dictionary word"
+msgstr "mật khẩu dựa trên một từ trong từ điển"
+
+msgid "it is based on your username"
+msgstr "mật khẩu dựa trên tên người dùng của bạn"
+
+msgid "it is too short"
+msgstr "mật khẩu quá ngắn"
+
+msgid "it is too simplistic/systematic"
+msgstr "mật khẩu quá đơn giản hoặc theo quy luật"

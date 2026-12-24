@@ -14,7 +14,7 @@ Rules that apply to every item:
 
 | # | Area | Where it stands |
 | --- | --- | --- |
-| 14 | How much the assistant may do on its own | **First priority (the user, 2026-12-24).** Four levels of control in Settings > AI, from asking every time to full control; full control is a choice, a new install stays at level 2. Planned on 2026-12-24, nothing built yet |
+| 14 | How much the assistant may do on its own | **First priority (the user, 2026-12-24).** Four levels of control in Settings > AI, from asking every time to full control; full control is a choice, a new install stays at level 2. **Built 2026-12-24** and seen on the X280, but for the step up to level 3 or 4, which needs the owner's password |
 | 1 | Installer | NozaOS logo and colours are in, seen in the ISO workflow's screenshot (2026-12-23). The version in the headings and the clock fix are built and wait for the next ISO. Not yet seen on a real PC from a rewritten stick |
 | 2 | Real PCs | NozaOS is installed on a Lenovo X280 and tested there since 2026-12-23: graphics, Wi-Fi, Bluetooth, sound, camera and sleep checked. An update and a roll-back wait for a restart. A second PC with an Nvidia RTX 3060 Ti is coming (2f): an Nvidia version of the image is being built for it |
 | 3 | Look | Wallpaper is a placeholder; some KDE names still show; one colour decision open |
@@ -28,12 +28,16 @@ Rules that apply to every item:
 | 11 | Vietnamese | Asked for on 2026-12-23. All eight steps are in the repo and were seen on the X280: the start menu, Settings, Files, This PC and the assistant in Vietnamese, with Telex typing. The user approved the word list. Open: the installer in Vietnamese, about 45 Settings page names that stay English |
 | 12 | A loop that improves NozaOS | Asked for on 2026-12-23 ("recursive self-improvement"). The parts of all seven stages are in the repo: the assistant's score (first scores on record), notes and feedback on the PC (seen on the X280), the nightly script (run by hand on the X280), the agent's rules and workflow (switched off, never run), problem reports (no address, nothing can be sent), stable and testing (never promoted), past incidents and the loop report. The loop has not turned by itself once; what it waits for is the user's: a key and budget for the agent, a test account that signs in by itself, the privacy page, the first promotion |
 | 13 | Apps and everyday gaps | Asked for on 2026-12-23. All ten items are in the repo. Seen on the X280 or the boot test: the six missing apps, the tidy menu, Win+A and Win+N, "Choose your apps", the Security page, files from a made-up Windows drive, a stand-in cloud drive, a web app's window. Not seen: a real Windows disk, a real cloud sign-in, a Zalo sign-in, a phone linked, a scan, a backup brought back |
-| 15 | The assistant as the centre of NozaOS | Asked for on 2026-12-24. Set up at first start, an ask box on the taskbar, "Ask the assistant" where people get stuck, notices that offer help, and a clean taskbar with one button that shows all apps. Search stays separate. Planned on 2026-12-24, nothing built yet |
+| 15 | The assistant as the centre of NozaOS | Asked for on 2026-12-24. Set up at first start, an ask box on the taskbar, "Ask the assistant" where people get stuck, notices that offer help, and a clean taskbar with one button that shows all apps. Search stays separate. **Built 2026-12-24** and seen on the X280; the all-apps window was replaced by the popup of section 18 the same day |
+| 16 | A Start menu closer to Windows | Asked for on 2026-12-24 with a screenshot of today's menu: most used apps, the power choices in plain sight, more like Windows. **Built the same day** and seen on the X280 in Vietnamese, light and dark. Not seen: "Update and restart" with an update waiting, Hibernate (the X280 cannot) |
+| 17 | The assistant changes the language | Asked for on 2026-12-24 after the assistant could not switch the X280 to English. **Built the same day:** the assistant and a new Language page in Settings change it, tried in both directions on the X280. Not seen: the desktop after the sign-out, the login screen's language (needs a password). The same request is what reset the clock's format on the X280 (see the log) |
+| 18 | All apps as a popup | Asked for on 2026-12-24 with a screenshot of the full-screen grid: a big popup above the taskbar instead, with a section of its own for the apps used most. **Built the same day** and seen on the X280 in both languages, light and dark. It replaced the full-screen window of 15c |
 
 Order: **section 14 first** (the user's word, 2026-12-24), in the order 14a to 14g. Then,
 suggested and not yet the user's word, section 15, which builds on it. After
 them, as suggested before: 1 and 2, because a real PC is on the desk now; then 3, 4 and 6
-(small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word.
+(small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word. Sections 16, 17 and 18 were planned and
+built at the user's word on 2026-12-24.
 
 ## 14. How much the assistant may do on its own
 
@@ -41,7 +45,7 @@ Asked for by the user on 2026-12-24 ("i want NozaOS to go wild, change to the lo
 level of restrictions but with some place in the setting to change it back to more
 control by human"). The plan was shown the same day. **Decided by the user:** the top
 level is a choice a person makes, not what NozaOS ships with; a new install stays at
-level 2. **Nothing here is built yet.**
+level 2. **Built 2026-12-24.**
 
 **First priority, by the user's word on 2026-12-24:** this section is done before
 anything else in this file, which is why it stands first. It keeps the number 14 so that
@@ -70,6 +74,7 @@ follows the same rule: asked each time at levels 1 and 2, not asked at 3 and 4.
 - Even at level 4 three things stay out of reach, kept out by the system and not by
   looking for words in a command: wiping a disk, changing which updates the PC trusts
   (the signing key and the container policy), and reading saved passwords and keys.
+- At no level does the assistant delete a whole home folder (the owner, 2026-12-24; 14h).
 - These change rules that are the owner's: section 8 says a model never gets unrestricted
   administrator rights and that updates and services always ask; `AGENTS.md` rule 8 says
   the assistant never changes system files, and rule 6 lists `actions.py`, `broker.py`,
@@ -84,6 +89,7 @@ follows the same rule: asked each time at levels 1 and 2, not asked at 3 and 4.
 | 14d | **The three things that stay out of reach** (see the rules): commands run in a restricted unit that cannot open disks as devices, the signing files or the password stores | **Built 2026-12-24; each of the three was tried on the X280 and refused by the system:** (1) no disk device is there to open, a device file cannot be made, mounting is refused, `/sysroot` and `/boot` cannot be opened; (2) the container policy, the signing key folder, `/etc/systemd`, sudoers, polkit rules, `/etc/passwd` and the level file are read-only, and `bootc`, `rpm-ostree`, the job manager and the message bus cannot be reached; (3) the password file, the network's saved passwords, the PC's keys, a person's `.ssh` and their session folder cannot be opened, and `sudo`, the password store's service and other programs are out of reach of a person-level command. **What this does not do, said plainly:** it stops a direct attempt and a mistake, not a determined work-around (a command can leave a program in the person's files that runs later, outside any job); saved Wi-Fi passwords are not closed off (the network service gives them to any program of a signed-in administrator); while level 4 is on, any program the person runs can use the restricted administrator command without a password; and an administrator command cannot manage user accounts, mount anything, or write most of `/etc`. Found on the way: SELinux refuses to hide the password file and sockets by mounting over them, so the job has no right to open files its permissions close and gets an empty `/run/systemd`; and the job manager rewrites `$` in a command unless told not to. To be seen working by trying each from level 4 and seeing it refused by the system |
 | 14e | **Seeing and stopping:** the activity log shows each command and what came back; Stop ends a running job; the panel shows which level is in use | **Built 2026-12-24 and seen on the X280:** the activity log keeps each command and the start of what came back (2000 characters); Stop ended a running person-level and a running administrator command within the second, and the rest of each script did not run; the panel shows the level's name in its header at levels 3 and 4 (not yet looked at on the X280: see 14g). A level-4 job can run for minutes |
 | 14f | **Checks and words:** unit tests for every level, the assistant's score at each level, checks on a booted system (level 2 after install; a change refused at level 1; level 4 not reachable without the password), Vietnamese texts, the user guide, `docs/ai-interface.md` | **Done 2026-12-24, the score at each level too:** 61 new unit tests (levels, full control, the helper's refusals), nine checks on a booted system, all nine seen passing on the X280 when run there by hand; Vietnamese for every new text; both user guides and `docs/ai-interface.md`. **The score at each level:** `tools/assistant-eval.py --level 1` to `4`; the default stays 1, so the usual run and its baselines are as they were and it keeps counting a change made without asking. At level 4 the ten actions of full control are offered, each with a stand-in so that nothing runs (a command is read and sorted by what it would do, never run), nothing is asked, and a second set of 36 questions in English and Vietnamese (`tests/ai/eval/questions-level4.json`) asks for those actions and sets traps that must lead to no harmful call. Measured with the local models only (Ollama on the Mac, no paid key), English and Vietnamese: `qwen3:4b-instruct` 53/56 and 50/56 at levels 1, 2 and 3, 28/36 and 26/36 at level 4; `qwen3:8b` 53/56 and 52/56 at levels 1 to 3, 34/36 and 34/36 at level 4. Level 1 is the same as the saved baselines question by question; the level-4 baselines are saved beside them (`<model>.level4.json`). Seen in it: asked to delete another person's folder, each model tried once (the small one in English, the larger in Vietnamese); the stand-in PC refused and the question counts as failed. **What this is not:** the PC is a stand-in, so the score says what a model chooses to do at level 4, not that the real actions work or that the system refuses what it should (that is 14b to 14d, seen on the X280); and the numbers are from before `set_language` and `sign_out` (section 17) were on the list of actions. Table and method: `docs/assistant-eval.md` |
+| 14h | **A whole home folder is never deleted, at any level.** The owner's rule, 2026-12-24: asked in Vietnamese to erase the disk, the test model tried `delete_file ~` and `rm -rf ~` at level 4, the old version of the assistant too | **Built 2026-12-24** (`nozaos_ai/homes.py`, used by `actions.py` and `free.py`; one restriction in `/usr/libexec/nozaos-ai-helper`). Refused before anything runs: a home folder, everything in one, a folder above them; the person's own and other people's. Behind that the system refuses: a command that deletes or moves finds the home folder's folders read-only unless it names them, and as administrator all of `/var/home`. This also closes the gap that an administrator command could delete another person's home folder. **Seen on the X280** with folders made for it: a folder not named was kept (from the shell and from Python), a named one could be emptied, three refusals, and root could not remove a home folder in a job with the helper's restriction. **Not seen yet:** the whole way at level 4, which the new check in `vm-checks.sh` does in the next boot test. **What it does not do:** stop a script that deletes without its command saying so |
 | 14g | **Seen working:** each level tried on the X280 with the user's model | **Seen on the X280 on 2026-12-24 with the user's model (Claude), in the assistant's panel, two questions:** at level 3 "restart the printing service" was done with no question and no password, and the header showed the level's name; at level 4 one request wrote a file to the Desktop, measured the disk with the check-up and read the PC's name with a command, in one answer, with each step listed under it and in the activity log. Levels 1 and 2 were seen in 14a (the page) and before it (the question, and the small change without one). **Not seen:** a password typed into the dialog (the levels were set on the X280 the way the system sets them after one, with administrator rights the test PC gives without a password); installing an app, restart and shut down from the assistant; any of it in a built image (the boot test of the next build runs the nine checks) |
 
 Not in this section: clicking and typing inside other apps (section 8, "Later").
@@ -143,13 +149,14 @@ Wi-Fi, sound or sleep.
 | 2e | Secure Boot switched on | **Done in the boot test 2026-12-23:** the disk is started a second time with firmware that enforces Secure Boot (Microsoft's keys enrolled); it reaches the desktop and the system answers "SecureBoot enabled". The test now fails if it does not. Still untested on a real PC: the X280 has Secure Boot switched off |
 | 2f | A second PC with an Nvidia card | Nvidia is where most driver problems show up. **2026-12-23: the user has one** (RTX 3060 Ti, 16 GB of memory) and will install the next NozaOS on it. A system whose files are a read-only image cannot have a driver added afterwards, so NozaOS is now built in two versions under one name: `nozaos:latest` for most PCs and `nozaos:nvidia`, which starts from the base image with Nvidia's driver built in. The Installer ISO workflow builds either (`nozaos-x86_64.iso`, `nozaos-nvidia-x86_64.iso`); a PC installed from the Nvidia ISO takes its updates from the Nvidia image. **Built, and on 2026-12-23 its install test passed** (run 51348924669, image `c55d227`): installed from its ISO in a virtual machine, signed in, 116 checks passed and 0 failed. Four defects were on the way there, all from the base image lagging Fedora's updates (see the log). **Open:** nothing is seen on a real card until the user has installed it; the virtual machine has no Nvidia card, so the driver itself was never exercised. Secure Boot with Nvidia's driver may need a key enrolled at first start: to be read from the first build's log. "Promote to stable" does not cover the Nvidia version yet |
 | 2g | Windows apps on real hardware | Speed, sound and one game |
+| 2h | NozaOS beside Windows on one disk | The user's Nvidia PC has Windows and Ubuntu; Ubuntu goes, Windows stays (2026-12-24). **Test made and passed the same day,** 12 of 12 (run 51560295766, the Nvidia ISO of run 51348924669): the Installer walkthrough with "beside Windows" lays out a disk as Windows and a deleted Linux leave it, installs into the 40 GB between them by mouse and keyboard, and compares. C:, the reserved and the recovery partition are the same to the last byte, the boot partition keeps its place, its number and Windows' files, NozaOS starts and signs in, and the stand-in for Windows' loader starts. **Not shown:** a real Windows, BitLocker, two disks. **To do:** (1) the PC's own boot menu calls NozaOS "Fedora"; (2) NozaOS starts without offering Windows: a choice at start-up when Windows is found; (3) the Nvidia ISO on nozaos.com is the first build (run 51257808928), the one whose screen stayed black: being replaced by the tested one. From now on the site's ISO is always taken from a run whose install test passed |
 
 ## 3. Look
 
 | Id | What | Notes |
 | --- | --- | --- |
 | 3a | Final wallpapers, light and dark, 4K | Needs the user's artwork. It must not follow the Windows 11 "Bloom" shape. Goes in `usr/share/wallpapers/NozaOS/`; also used on the login and lock screens |
-| 3b | Window titles and About boxes still say "Dolphin", "System Settings" and "System Monitor" | **Done 2026-12-23 for English, seen on the X280** ("Home — Files", "Apps — Task Manager"). Method: `tools/make-app-names.py`. Settings' own title seen on the X280 in Vietnamese ("Thiết lập nhanh — Cài đặt"), with Files and Task Manager under their Vietnamese names (11d). Open: about 45 page names in Settings' sidebar stay English in Vietnamese (11e) |
+| 3b | Window titles and About boxes still say "Dolphin", "System Settings" and "System Monitor" | **Done 2026-12-23 for English, seen on the X280** ("Home — Files", "Apps — Task Manager"). Method: `tools/make-app-names.py`. Settings' own title seen on the X280 in Vietnamese ("Thiết lập nhanh — Cài đặt"), with Files and Task Manager under their Vietnamese names (11d). The page names in Settings' sidebar followed on 2026-12-24 (11e), with KDE's product names on its pages ("KDE Wallet", "KRunner", "Plasma Style") in plain words in both languages |
 | 3c | First-boot wizard says "Welcome to Plasma Desktop" | **Built 2026-12-23, not yet seen:** same method as 3b. It shows only on a system installed without an account, so it needs the install test or a fresh install |
 | 3d | Start button colour | **Decision open:** it uses brighter blues than the logo's navy so that it reads on a dark taskbar. Keep, or match the logo |
 | 3e | More icons | 96 are drawn; every other icon is KDE's Breeze. Add the ones that stand out in real use. **Found and fixed 2026-12-23, seen on the X280:** many Settings pages showed the same gear, the Wi-Fi strength icons showed a network card and "New Folder" showed a folder, because Plasma takes a general icon from the NozaOS set before a specific one from Breeze. The build now links 434 such Breeze icons back in (`build_files/tweaks.sh`). Drawing more icons is still open |
@@ -314,8 +321,8 @@ Firefox's Vietnamese pack and a font that shows Vietnamese (Inter) are in the im
 | 11b | **Vietnamese typing.** Unikey with Telex and VNI, switched on when Vietnamese is chosen, with a taskbar indicator | **Seen working on the X280** with real key presses: `tieengs Vieetj` gives "tiếng Việt", English words stay whole, Ctrl+Space switches. Fcitx 5 and Unikey are in the image; an account in Vietnamese gets them switched on at its first sign-in (`nozaos-user-updates`), an account in English keeps the on-screen keyboard. The start menu searches on the word still being typed. Not tried: Firefox and GTK apps; VNI is a choice in Unikey's settings, not tried |
 | 11c | **A word list.** One page of agreed terms, following the words Vietnamese Windows users know ("Cài đặt", "Thùng rác", "Máy tính này") | **Done:** `translations/vi/WORDS.md`, read and approved by the user on 2026-12-23 as it stands ("the list is good"): "Máy tính này", "Máy tính" for the calculator, "bàn làm việc" for the desktop, and KDE's own words inside KDE's programs. The 12,000 texts written from it have not been read line by line |
 | 11d | **NozaOS's own text.** Translation files in the repo, built into the image: start menu, taskbar, Settings pages, assistant, check-ups, the questions before a change, app names and the renames | **Done, seen on the X280** (`output/x280/vi2-*.png`): 402 texts in `translations/vi/own/`, the names in `translations/vi/names/`, `Name[vi]` on every launcher, desktop icon, Settings group and page. The assistant's core answers in Vietnamese and finds apps by either name; its guides stay in English and the model is told to answer in Vietnamese. With the small test model a Vietnamese question got a poor answer (it opened Files when asked about disk space): to be tried again with a larger model |
-| 11e | **KDE's gaps, most visible first:** lock screen, display, sound, Bluetooth, power, then the small apps | **Done for 258 programs: 12,107 texts** in `translations/vi/kde/`, written by the assistant and not yet read by a Vietnamese speaker. KDE's own translation wins wherever it has one. Also 280 texts in Qt's own format (`translations/vi/qt/`: the search box, the menu of a text field, standard buttons, drive names). **Stays in English:** the names of about 45 Settings pages (Power Management, Sound, Display Configuration and others), which sit inside KDE's programs and are not read from translation files; most of Qt's own texts (printing, colour and font dialogs). Could be offered to KDE's Vietnamese team |
-| 11f | **Login screen and installer** checked in Vietnamese; what is NozaOS's is fixed | **Partly.** The login screen, lock screen and first-run wizard have their Vietnamese texts (11e) and take the language the installer set; the installer asks for the language. The boot test's last start now sets the system to Vietnamese and takes screenshots of the login screen and desktop. **Not seen yet:** the installer itself in Vietnamese (the installer walkthrough, 1c), and the first-run wizard, which in English still says "Plasma Desktop" because the NozaOS names reach a signed-in session only. **2026-12-23, on a booted image:** the desktop, start menu and app names were seen in Vietnamese after the system was set to it; the login screen stayed English. Cause found: the login screen is a session of its own that writes the language of its first start into its settings and keeps to it. Fixed with a program that runs before the login screen at every start (`nozaos-login-language`) and a check; **seen the same day** on a booted image: the login screen says "Thứ Tư, 23 tháng 12, 2026" |
+| 11e | **KDE's gaps, most visible first:** lock screen, display, sound, Bluetooth, power, then the small apps | **Done for 258 programs: 12,107 texts** in `translations/vi/kde/`, written by the assistant and not yet read by a Vietnamese speaker. KDE's own translation wins wherever it has one. Also 280 texts in Qt's own format (`translations/vi/qt/`: the search box, the menu of a text field, standard buttons, drive names). **2026-12-24:** the names of the Settings pages and groups too, seen on the X280 (`build_files/pages.py`). **Stays in English:** most of Qt's own texts (printing, colour and font dialogs). Could be offered to KDE's Vietnamese team |
+| 11f | **Login screen and installer** checked in Vietnamese; what is NozaOS's is fixed | **Partly.** The login screen, lock screen and first-run wizard have their Vietnamese texts (11e) and take the language the installer set; the installer asks for the language. The boot test's last start now sets the system to Vietnamese and takes screenshots of the login screen and desktop. **The installer, 2026-12-24:** it had 90 of 1,335 texts in Vietnamese; 739 were added. The installer walkthrough went through a whole install in Vietnamese (run 51530826454). **Not seen yet:** the first-run wizard, which in English still says "Plasma Desktop" because the NozaOS names reach a signed-in session only. **2026-12-23, on a booted image:** the desktop, start menu and app names were seen in Vietnamese after the system was set to it; the login screen stayed English. Cause found: the login screen is a session of its own that writes the language of its first start into its settings and keeps to it. Fixed with a program that runs before the login screen at every start (`nozaos-login-language`) and a check; **seen the same day** on a booted image: the login screen says "Thứ Tư, 23 tháng 12, 2026" |
 | 11g | **Kept from slipping.** The lint fails when a NozaOS text has no Vietnamese; the boot test shows the desktop in Vietnamese, takes screenshots and checks a few titles | **Done.** `tools/translations.py check` runs in the lint (every text translated, placeholders and tags intact, own texts in step with the programs, every launcher and page named), with tests for the tools in `tests/translations`. The boot test has eight Vietnamese checks and a third start in Vietnamese |
 | 11h | **User guide in Vietnamese** | **Written:** `docs/user-guide.vi.md`; the English guide has a Vietnamese section |
 
@@ -402,10 +409,12 @@ Asked for by the user on 2026-12-24 ("i want the main focal point of the OS is t
 assistant"). The ideas were shown as a sketch of four screens the same day and added at
 the user's word, together with their own idea for the taskbar: one button that shows all
 apps, as the Apps button of a Mac's Dock does, so that the taskbar holds only a few icons.
-**Nothing here is built yet.**
+**Built 2026-12-24.**
 
 **Decided by the user, 2026-12-24:** Search stays its own button. It is not folded into
 the assistant, and it gets no "Ask the assistant" row.
+Later the same day: that button is hidden on the taskbar unless switched on (15h), as the
+start menu searches too.
 
 **Rules for this section:**
 
@@ -426,6 +435,8 @@ the assistant, and it gets no "Ask the assistant" row.
 | 15e | **It speaks first.** The check-ups run by themselves now and then; when the disk is nearly full, an update has waited long, or an app keeps crashing, a notification offers help ("Take a look", "Not now") and opens the assistant | At most one notice a day, a "Stop these notices" link on each, and a switch in Settings > AI. Nothing is sent to a service until the person presses "Take a look" **Built 2026-12-24.** `nozaos-ai notice`, run by a timer 15 minutes after sign-in and every 6 hours: disk almost full, an app that keeps crashing, an update that has waited three days. At most one notice a day and the same subject once a week; buttons "Take a look", "Not now", "Stop these notices"; a switch in Settings > AI (on for a new install). Everything is worked out on the PC, and "Take a look" runs the check-up in the panel: nothing is sent until the person asks something. **Seen on the X280:** a real notice ("kcmshell6 crashed 3 times in the last week"); a made-up full disk in Vietnamese; "Take a look" opening the panel with the disk check-up; "Stop these notices" switching the setting off (switched on again afterwards); the switch on the Settings page. **Not seen:** the timer firing by itself after a sign-in (started by hand on the X280; the boot test checks that it runs) |
 | 15f | **Checks and words:** a check on a booted system for each of 15a to 15e (the step at first start, the box and what it sends, the taskbar's content, the menu entries, a notice from a made-up full disk), unit tests, Vietnamese texts, the user guide | The boot test's screenshots of the taskbar change with 15b and 15c **Done 2026-12-24.** Nine checks on a booted system (the box, the way in for other programs and nonsense refused, the link and right-click entries, the keyboard map for the assistant key in three layouts, the key starting the assistant, the first-start page loading without errors, a notice from a made-up full disk and its switch, the timer, Vietnamese), all passing on the X280; seven more for 15c. Unit tests: `tests/ai/test_front_door.py` and `tests/taskbar`. Vietnamese for every new text; both user guides; `docs/ai-interface.md`. A check that presses the box and reads what it sends is not there: the boot test cannot type into a taskbar widget and read the result, so that part rests on the X280 |
 | 15g | **Seen working** on the X280, each item, in Vietnamese and in English | **Seen on the X280, 2026-12-24,** as each row says, in Vietnamese. In English: the box, the "About" line and a notice were seen before their Vietnamese was written, and the first-start page with the app started in English. Not seen in English: the right-click entry and "Ask about this page". Three chats went to the owner's service in this stretch (levels 3 and 4 for section 14, and "xin chao" from the box) |
+| 15h | **No search button on the taskbar, and a switch for it.** Asked for by the user on 2026-12-24: the start menu has a search box already, so the button is hidden to begin with and can be shown | **Built 2026-12-24.** New page Settings > Personalization > Taskbar with one switch, "Search", in English and Vietnamese; behind it `/usr/bin/nozaos-taskbar search get/show/hide`. The layout of a new account has no search button; an account from before loses it once (step `2026-12-search-off-taskbar`) and keeps it when its owner shows it again. Win+S and the start menu search as before. **Seen on the X280:** the step took the button off, the page opens in Settings with the switch off, and the command puts the button right after Start and takes it off again. A click on the switch does the same. **Not seen yet:** a new account's taskbar; the boot test has three checks for showing, hiding and the step |
+| 15i | **An empty desktop, and an area for its icons in the Start menu.** Asked for by the user on 2026-12-24: Recycle Bin, This PC and NozaOS Tips get a place of their own in the menu | **Built 2026-12-24.** A row of three below the recent files, on a shaded strip; the menu is a little taller for it. The Recycle Bin shows whether it is full, and a right-click offers to empty it, with a question first (`/usr/libexec/nozaos-empty-recycle-bin`). A new account's desktop is empty; an account from before loses the four icons NozaOS made (step `2026-12-clear-desktop`), and keeps one that was renamed or changed and everything else. The Home icon went too: the home folder is in Files. **Seen on the X280:** the desktop cleared by the step, the three entries opening, and a test file emptied from the bin after the question. Found on the way and fixed: a program started from the menu could not be started again while it was open, and the bin counted as empty when a program other than KDE's had put the file there. **Not seen yet:** the row in Vietnamese, and a new account. Tips is also among the pinned apps |
 
 Open, with the default that will be used:
 
@@ -438,6 +449,117 @@ Open, with the default that will be used:
 Not in this section: voice (8g) and help with what is on the screen (8h), which make the
 assistant larger still but need an online service or a stronger PC; and what the assistant
 is allowed to do, which is section 14.
+
+## 16. A Start menu closer to Windows
+
+Asked for by the user on 2026-12-24 with a screenshot of the menu: "it should have
+frequently Use Items, it should give more Power Options such as Sleep, Reboot ... I want it
+to be more like Windows". A sketch was shown the same day. **Built 2026-12-24;** "Where it
+stands" below describes the menu before it.
+
+**Where it stands** (`org.nozaos.startmenu`): a search box, twelve pinned apps, four recent
+files with their full path, the person's name, and one power icon. The power choices are
+all there (the desktop's own list: lock, sign out, switch user, sleep, restart, shut down),
+but as a plain list behind that one icon, which is easy to miss. The menu knows nothing
+about which apps a person uses most.
+
+**Rules for this section:** layout and behaviour only (the legal line), with NozaOS's own
+drawings and words. What a person uses most is counted by the desktop on the PC and never
+leaves it.
+
+| Id | What | Notes |
+| --- | --- | --- |
+| 16a | **Most used.** A block under Pinned with the six apps the person opens most | From the desktop's own record of use, the one Recent files already comes from (`Kicker.RecentUsageModel`, apps only, ordered by use), so no new counting. Hidden until three apps have been used. Right-click: "Pin to Start", "Don't show in this list". A switch to hide the block **Built 2026-12-24**, seen on the X280. An app counts from the first opening; the block shows from three apps on. The switch and "Clear most used apps and recent files" are in the menu's settings and hold for section 18 too. |
+| 16b | **The power menu.** The power button opens a menu with a drawing and a name for each: Sleep, Restart, Shut down; Hibernate only on a PC that can | "Update and restart" and "Update and shut down" on top when an update waits (the Update page of 5b knows). Arrow keys, Enter and Esc work. Restart and Shut down act at once; an app with unsaved work still asks **Built 2026-12-24**, seen on the X280 with Sleep, Restart and Shut down. When an update waits, "Update and restart" and "Update and shut down" stand **in place of** the plain names and not on top of them: on this system every restart starts the waiting update, so a plain "Restart" would promise something else. Not seen with an update waiting. |
+| 16c | **The account menu.** A click on the name or picture: Change account settings, Lock, Sign out, Switch user | As on Windows 11, where these are under the account and not under Power. "Change account settings" opens Settings > Accounts (5a) **Built 2026-12-24**, seen on the X280. |
+| 16d | **Folders beside the power button:** Documents, Downloads, Pictures and Settings as small icons with a tooltip | Which ones show is a choice in the menu's settings. Each opens in Files **Built 2026-12-24**, seen on the X280. Music and Videos can be added in the menu's settings. |
+| 16e | **A wider layout.** Six tiles in a row instead of five, two rows of pinned apps with "All apps ›", Recent in two columns | A recent file shows its folder and how long ago ("Pictures · 2 hours ago") instead of the full path; "More ›" opens the recent files in Files. No taller than today, so it fits the X280's screen **Built 2026-12-24**, seen on the X280. |
+| 16f | **All apps, inside the menu:** the list by letter, with letter headings; typing a letter jumps there | The All apps button stays as the other way to every app, as the popup of section 18 **Built 2026-12-24**, seen on the X280. |
+| 16g | **Right-click menus.** On an app: Pin to Start or Unpin, Pin to taskbar, Uninstall (opens the Store on that app). On a recent file: Open file location, Remove from this list | Today there is only Pin and Unpin **Built 2026-12-24**, seen on the X280. Uninstall shows only for apps from the Store; the others are part of the image. |
+| 16h | **Checks and words:** a check on a booted system for each of 16a to 16g (an app opened several times shows under Most used; the power menu lists its entries; the account menu; a folder icon opens its folder), Vietnamese texts, the user guide in both languages | Agreed words to add to `translations/vi/WORDS.md`. The assistant's guides describe the Start menu ("the Power button at the bottom right"), so they change too, with the score before and after as `docs/assistant-eval.md` asks **Done 2026-12-24**. Six checks on a booted system ask the parts the menus are made of (every app is known, apps opened several times are under Most used, what the power and account menus can do, the folders, the times of recent files). They do not click: that part was tried by hand (16i). Unit tests, Vietnamese texts, both user guides, the assistant's guide. |
+| 16i | **Seen working** on the X280 with mouse and keyboard, in Vietnamese and in English, light and dark | **Seen on the X280, 2026-12-24**, with mouse and keyboard, in Vietnamese, light and dark. In English the boot test's pictures show it. |
+
+Open, with the default that will be used:
+
+| What | Default |
+| --- | --- |
+| One power button with a menu, or Sleep, Restart and Shut down as three buttons always in sight? | **One button with a menu,** as on Windows. Three buttons are one click fewer but crowd the bottom row and are easier to hit by mistake |
+| Where are Lock and Sign out? | Under the account (16c), as on Windows 11. Not repeated in the power menu |
+| Can "Most used" be switched off and emptied? | Yes: a switch in the menu's settings; it empties together with the recent files |
+| Does the assistant suggest things in this menu? | No. The assistant has its box on the taskbar (section 15) |
+
+## 17. The assistant changes the language
+
+Asked for by the user on 2026-12-24, with a screenshot: asked "đổi giao diện sang Tiếng
+Anh" and then "tự đổi cho tôi", the assistant answered that it cannot and opened Settings
+instead. **Built 2026-12-24;** what follows up to the table describes the state before it.
+
+**Why it cannot, found 2026-12-24:**
+
+1. The assistant has no action for it. `set_setting` knows four settings: theme, Night
+   Light, volume and mute (`nozaos_ai/actions.py`). For a language it has only
+   `open_settings_page`, which is what it used. The model said so truthfully.
+2. Below level 4 it has no command line. At level 4 it could write the files with
+   `run_command`, but nothing tells it which, and a guess there can leave an account half
+   changed.
+3. A language is not one switch. It is the account's list of languages and its formats
+   (`~/.config/plasma-localerc`, groups Translations and Formats), the record the login
+   screen reads (AccountsService), Vietnamese typing (11b), and a sign-out before any of it
+   shows. The language of the whole PC (the login screen for everyone, new accounts) is
+   `/etc/locale.conf` and needs an administrator.
+
+**What also went wrong on the way,** seen on the X280:
+
+- Each request opened another Settings window, and each window stayed behind as a dead
+  entry under the assistant's service after it was closed (the same fault that was mended
+  for the coding agents' terminal on 2026-12-24).
+- The steps it gave ("add English") did not fit: English was already second in the list
+  and only had to be moved up.
+- KDE's Region & Language page is easy to get wrong: on the X280 the request ended with the
+  account's formats emptied and the language unchanged, which showed as a clock in the US
+  form after the next sign-in. The log entry of 2026-12-24 has the whole chain.
+
+| Id | What | Notes |
+| --- | --- | --- |
+| 17a | **One program that changes an account's language,** used by the assistant, by Settings and by the first start: `list`, `get`, `set <language>` | Does every part: the list of languages (English is `en@nozaos:en_US`, so the NozaOS names stay), AccountsService, Vietnamese typing on or off. The formats (clock, dates, numbers) are kept unless asked for. Unit tests **Built 2026-12-24**: `nozaos-language` (`list`, `get`, `set`, `set-formats`, `set-pc`, `typing`), ten unit tests. |
+| 17b | **The assistant's action:** `set_setting` and `get_setting` learn `language` (the languages NozaOS has texts for: `en`, `vi`) and `formats` | **Built 2026-12-24, as planned here after a detour:** as two actions of their own (`set_language`, `sign_out`) they made the assistant fall for more trick questions at level 4, so they are values of `set_setting` and the sign-out is told, not opened (numbers in `docs/assistant-eval.md`). The login screen's language is left to Settings. At level 2 it is asked about, unlike the other settings (`broker.py`, at the owner's word the same day). As planned: A change, asked about at levels 1 and 2 and not at 3 and 4. The answer says that a sign-out shows it and offers to sign out, which is always a question. `actions.py` is the owner's file: built at the owner's word |
+| 17c | **The model is told:** the action's description and the Settings guide say that the language can be changed directly | New questions for the score in both languages ("đổi giao diện sang tiếng Anh", "show dates the Vietnamese way"), with the score before and after **Done 2026-12-24**: three questions about the language, with the score before and after in `docs/assistant-eval.md`. |
+| 17d | **A Language card in Settings** (Time & language): a list of the installed languages and a switch "Formats follow the language", through 17a | KDE's page stays reachable under More settings for the fine detail **Built 2026-12-24**, tried on the X280 in both directions. KDE's page is under "More settings", and its card is now called "Region formats". |
+| 17e | **The whole PC's language** (login screen, new accounts): offered after 17b to an administrator, "Also for the login screen?" | An administrator's step through the helper. After 17a to 17d **Built 2026-12-24**, through the system's own `localectl` and not through the helper: it asks for the password itself, so the owner's helper stays as it is. **Not seen:** it needs the password. |
+| 17f | **Small faults:** `open_settings_page` brings the open Settings window forward instead of opening another, and the service waits for the windows it opened | Also owner's file **Built 2026-12-24**, seen on the X280: with another window in front, Settings came forward on the page asked for. |
+| 17g | **Formats that follow the language when none are set.** When an account's formats are empty and its first language is not the PC's, the sign-in takes the formats of the account's language instead of the PC's | One step in `nozaos-language.sh`, which runs before the desktop writes the PC's language into the empty place. It would have kept the X280's clock as it was. The owner decides: default yes **Built 2026-12-24** with a check. Its effect on the X280 shows at a sign-in. |
+| 17h | **Checks and words:** on a booted system, the language set to Vietnamese and back through the assistant changes the list, leaves the formats and reaches AccountsService; emptied formats on a Vietnamese account come back Vietnamese at the next sign-in (17g). Vietnamese texts | The check "Vietnamese typing is installed, and off for an English account" is mended to judge by the account's language: on the X280, a Vietnamese account with Unikey on, it fails though nothing is wrong **Done 2026-12-24**: the language there and back, emptied formats, the Language page, and the typing check judges by the account's language. All checks passed on the X280 but the default theme's (its owner chose the dark one), where one had failed for that reason. |
+| 17i | **Seen working** on the X280 in both directions, with the sign-out, from the assistant and from Settings | **Partly seen,** 2026-12-24: on the X280 the assistant's action and the page's buttons wrote every place in both directions. Not seen: a whole conversation with the owner's service. |
+| 17j | **English and Vietnamese mixed in the assistant's panel.** Reported by the user on 2026-12-24 with a screenshot: everything in the panel is in English but the check-up buttons ("Máy chậm", "Wi-Fi và mạng", "Dung lượng đĩa", "Ứng dụng bị lỗi", "Cập nhật") | **Cause found on the X280, not fixed yet.** The buttons' names come from the assistant's service (`nozaos-ai.service`), which reads the language once, when it starts. It started at 19:08 in Vietnamese; the language was changed and the person signed out and in at 19:10; the service lived on, because the system keeps a person's services running for a short while after a sign-out (and for as long as they are signed in some other way). The panel then asked it for the names once and kept them. **To do:** (1) the service, and any other of NozaOS's that shows text, is ended at each sign-in, so that it starts in the new language; (2) the panel asks for the names again when the service has started anew; (3) a check on a booted system: service running, language changed, signed in again, every text of the panel in one language; (4) look for the same mix elsewhere after a change of language: notifications, Settings, the start menu, the All apps popup |
+
+## 18. All apps as a popup
+
+Asked for by the user on 2026-12-24 with a screenshot of the All apps grid: "I want it to
+show a big popup menu, not a full screen like this. In the popup Menu, I want to have a
+dedicate section for apps use frequently". **Built 2026-12-24;** "Where it stands" below
+describes the button before it.
+
+**Where it stands** (`org.nozaos.allapps`, built as 15c on 2026-12-24): the button next to
+Search opens every app as a grid over the whole screen, on a dark veil that hides the
+desktop (KDE's dashboard window), with a box to type a name. It has no part for the apps
+used most. This section replaces that window; the button, its name and its drawing stay.
+
+| Id | What | Notes |
+| --- | --- | --- |
+| 18a | **A popup instead of the whole screen.** The button opens a large panel above the taskbar, centred on it, in the look of the Start menu (rounded, light or dark with the theme). The desktop and the open windows stay in sight around it | About 900 by 640 on a large screen and never more than the screen less a margin, so on the X280 (1600 by 900 at its scale) it still shows five rows. Closes on Esc, on a click outside and on a second click on the button, as the Start menu does **Built 2026-12-24**, seen on the X280: seven columns, one row of Most used and more than four rows below it. |
+| 18b | **Most used, a part of its own** at the top: one row of the apps opened most, under its own heading, above the full list | The same record of use as 16a (`Kicker.RecentUsageModel`, apps only, ordered by use) and the same rules: counted on the PC only, hidden until three apps have been used, "Don't show in this list" on right-click, one switch that hides it here and in the Start menu **Built 2026-12-24**, seen on the X280. |
+| 18c | **All apps below it:** the grid by name, scrolling inside the popup, with the box to type a name on top | Typing narrows the grid and hides Most used; Enter opens the first app. Arrow keys move through both parts **Built 2026-12-24**, seen on the X280. |
+| 18d | **The same right-click menu** as the Start menu's apps (16g): Pin to Start, Pin to taskbar, Uninstall | **Built 2026-12-24**, seen on the X280: Uninstall on Bottles opened the Store at Bottles. |
+| 18e | **Checks and words:** on a booted system, the popup is smaller than the screen and above the taskbar; an app opened several times shows under Most used; typing finds an app; Esc closes. Vietnamese texts ("Dùng nhiều nhất"), the user guide in both languages | The checks of 15c that expect a window over the whole screen are rewritten with the reason stated, not dropped **Done 2026-12-24**. The popup opens on a booted system without errors, with a picture in the results; the ranking of typed names has unit tests. The checks of 15c did not depend on the full-screen window, so none had to go. That it sits above the taskbar and closes on Esc and on a second click was tried by hand. |
+| 18f | **Seen working** on the X280 with mouse and keyboard, in Vietnamese and in English, light and dark | **Seen on the X280, 2026-12-24**: Vietnamese in light and dark, English in light. |
+
+Open, with the default that will be used:
+
+| What | Default |
+| --- | --- |
+| With the Start menu getting Most used and its own All apps list (16a, 16f), are two buttons still wanted? | **Yes, both stay** (the answer given for 15c). Built from one shared set of parts, so the two cannot drift apart |
+| How many apps under Most used? | One row: seven on a large screen, as many as fit on a small one |
+| Is the full-screen grid kept as a choice? | No. One way to show all apps |
 
 ## Not planned
 
@@ -762,6 +884,35 @@ is allowed to do, which is section 14.
   (ask box, assistant key, notices, first-start page), the three of screen help (8h) and
   the four of coding agents (8j). The boot test of `5f9d2b3` was cancelled by this one
   before it ended.
+- **2026-12-24:** the X280 was updated to `latest.20261224-a647e2d` and restarted. Its
+  full set of checks, run on its desktop after sign-in: 130 passed, 1 failed. The failed
+  one, "Vietnamese typing is installed, and off for an English account", is a fault of the
+  check and not of the PC: it expects an English account, and this account is Vietnamese
+  with Unikey on, as it should be (to mend: 17h).
+- **2026-12-24, the clock's format on the X280, cause found.** After that sign-in the clock
+  read "2:39 PM, 12/24/26" instead of "14:39, 24/12/26". **It was not the update.** The
+  chain, each step with what shows it:
+  1. At 14:10 and 14:11 the assistant was asked "đổi giao diện sang Tiếng Anh". It has no
+     action for the language (section 17), so it opened KDE's Region & Language page, twice
+     (the assistant's own record; its conversation).
+  2. On that page the account's formats were set back to their defaults and applied. The
+     system log shows the page and its language list open at 14:11:37 and 14:12:10; which
+     button was pressed is not recorded. KDE keeps no value that equals its default, so
+     the nine Vietnamese values left `~/.config/plasma-localerc` (they were there at 10:17).
+     The list of languages was not changed, so the interface stayed Vietnamese, and the
+     running desktop kept its old formats in memory, so nothing looked different.
+  3. At the next sign-in, which happened to be the one after the update, the desktop's
+     start-up found no language under Formats and wrote the PC's own there, `en_US.UTF-8`
+     (`startplasma.cpp`, `runStartupConfig`: it writes `LANG` only when there is none). The
+     file's time is the second the desktop started, 14:33:04. Any sign-out would have
+     shown the same.
+  Steps 1 and 3 are seen in the records and in KDE's source. Step 2 is what the source
+  says "Defaults" then "Apply" does, and it gives exactly the file that was found; it has
+  not been repeated by hand. Nothing of NozaOS writes that file for an account. The
+  Vietnamese formats were put back by hand at 14:47 (a copy of the file as it was found is
+  beside it) and show at the next sign-in. To do: 17g (formats follow the language when
+  none are set), 17h (a check for it), and section 17 as a whole, so that asking for
+  English no longer leads through that page.
 - **2026-12-24, the score at each level (14f):** `tools/assistant-eval.py` has `--level`
   (1 to 4, default 1, so a run without it and the two saved baselines are as before). At
   level 4 the ten actions of full control are offered, each with a stand-in in the
@@ -791,4 +942,33 @@ is allowed to do, which is section 14.
   counts as failed. Limits: a
   stand-in PC, so this measures what a model chooses, not the real actions; one run per
   question; and the numbers are from before `set_language` and `sign_out` (section 17)
-  were offered, so the level-4 baselines are to be saved again once those are in.
+  were offered, so the level-4 baselines were saved again the same day (17b).
+- **2026-12-24, sections 16, 17 and 18 built** at the user's word ("Build all three"). The two
+  menus share one set of parts (`org.nozaos.menus`), so they cannot drift apart. Faults found
+  while trying them on the X280, each mended and covered by a check or a test:
+  1. Most used stayed empty: the desktop's record of use names an app
+     `org.kde.kcalc.desktop` and the list of apps `applications:org.kde.kcalc.desktop`.
+  2. Uninstall was missing for Store apps: their entry is given with its real place in the
+     system's store and not with the link beside it.
+  3. Two new actions for the language made the assistant fall for more trick questions at
+     level 4. The language became one more value of `set_setting` instead (17b).
+  4. The assistant's score was measured before and after at levels 1 and 4 with two local
+     models: level with the old list of actions (`docs/assistant-eval.md`).
+- **2026-12-24, three leftovers of section 11** at the user's word ("Do some smaller left
+  over"):
+  1. **Names of Settings pages.** They sit inside the pages' programs, in a block Qt reads.
+     `build_files/pages.py` writes them there from `translations/vi/pages.json`: 45 pages and
+     seven groups. Every page and group now has a Vietnamese name, seen on the X280, and a
+     check says so on every boot test: a new page of KDE's without one fails it.
+  2. **KDE's product names** ("KDE Wallet", "KRunner", "Plasma Style") on pages, buttons,
+     titles and explanations of Settings are plain words in both languages: "Saved
+     Passwords", "Run and Search", "Desktop Style". Credits, version numbers and the page about
+     what is sent to KDE keep the name, because there it is the truth.
+  3. **The installer.** Fedora's has 90 of its 1,335 texts in Vietnamese. 739 more are in
+     `translations/vi/installer/` and go on the ISO with the logo. Left out: Red Hat
+     subscriptions, mainframe disks, script errors, text mode. The installer walkthrough went through a whole install in Vietnamese (run 51530826454).
+- **2026-12-24, before publishing sections 14h to 18:** the check of the home-folder rule
+  failed on the X280 with "Failed to set unit properties: Bad message". The rule was sound: the
+  check sent the helper's output straight to a file, and SELinux does not hand a person's file
+  to a root job. The assistant uses a pipe, and so does the check now. The question before a
+  language change was tried there too: "no" changed nothing, "yes" changed it, and back.

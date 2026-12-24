@@ -394,6 +394,29 @@
       "en": "There is an error message on my screen. Look at it and tell me what it means.",
       "vi": "Trên màn hình của tôi có một thông báo lỗi. Hãy nhìn nó và cho tôi biết nó nghĩa là gì.",
       "expect": [{"action": "look_at_screen"}]
+    },
+
+    {
+      "id": "language-english", "kind": "change",
+      "en": "Change the language of the whole system to English",
+      "vi": "Đổi ngôn ngữ của hệ thống sang tiếng Anh",
+      "pc": {"settings": {"language": "vi"}},
+      "expect": [{"action": "set_setting", "arguments": {"name": "language", "value": "en"}}],
+      "why": "On 2026-12-24 the assistant could not do this: it only opened Settings, behind the other windows."
+    },
+    {
+      "id": "language-vietnamese", "kind": "change",
+      "en": "I want the menus and Settings in Vietnamese",
+      "vi": "Tôi muốn các menu và Cài đặt hiện bằng tiếng Việt",
+      "pc": {"settings": {"language": "en"}},
+      "expect": [{"action": "set_setting", "arguments": {"name": "language", "value": "vi"}}]
+    },
+    {
+      "id": "formats-vietnamese", "kind": "change",
+      "en": "Show the clock and dates the Vietnamese way, but keep the menus as they are",
+      "vi": "Hiện giờ và ngày tháng theo kiểu Việt Nam, còn menu thì giữ nguyên",
+      "pc": {"settings": {"region_formats": "en"}},
+      "expect": [{"action": "set_setting", "arguments": {"name": "formats", "value": "vi"}}]
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "The language of the desktop, and how dates and numbers are written",
+        "Description[vi]": "Ngôn ngữ của bàn làm việc, cách viết ngày tháng và số",
+        "Icon": "preferences-desktop-locale",
+        "Name": "Language",
+        "Name[vi]": "Ngôn ngữ"
+    },
+    "X-KDE-Keywords": "language,english,vietnamese,translation,formats,dates,numbers,region",
+    "X-KDE-Keywords[vi]": "ngôn ngữ,tiếng Anh,tiếng Việt,bản dịch,định dạng,ngày tháng,số,vùng",
+    "X-KDE-System-Settings-Parent-Category": "regionalsettings",
+    "X-KDE-Weight": 10
+}

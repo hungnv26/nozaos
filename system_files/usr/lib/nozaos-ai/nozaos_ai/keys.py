@@ -38,7 +38,7 @@ def _collection():
         bus = secretstorage.dbus_init()
     except Exception as error:  # every failure here means "no usable store"
         raise KeyStoreError(
-            _("The password store (KDE Wallet) could not be opened, so the key was not saved.")
+            _("The password store could not be opened, so the key was not saved.")
         ) from error
     try:
         try:
@@ -47,7 +47,7 @@ def _collection():
                 collection.unlock()
         except Exception as error:
             raise KeyStoreError(
-                _("The password store (KDE Wallet) could not be opened, so the key was not saved.")
+                _("The password store could not be opened, so the key was not saved.")
             ) from error
         yield collection
     finally:

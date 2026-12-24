@@ -1,0 +1,14 @@
+# kcm_workspace: the NozaOS names of this KDE program's things, in vi.
+# They win over KDE's own translation. Made by: tools/make-app-names.py
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "@title:group"
+msgid "Plasma"
+msgstr "Bàn làm việc"
+
+msgctxt "Part of the sentence 'Allow Plasma to show panel and widget tooltips'"
+msgid "Allow Plasma to show:"
+msgstr "Cho phép bàn làm việc hiện:"

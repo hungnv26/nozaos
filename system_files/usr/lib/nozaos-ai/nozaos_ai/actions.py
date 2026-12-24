@@ -16,11 +16,13 @@ be run: broker.py refuses any other name.
 """
 
 import configparser
+import json
 import os
 import pathlib
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 
 from . import checkups, free, skills
@@ -50,7 +52,7 @@ SETTINGS_PAGES = {
     "night_light": "kcm_nightlight",
     "notifications": "kcm_notifications",
     "date_and_time": "kcm_clock",
-    "language_and_region": "kcm_regionandlang",
+    "language_and_region": "kcm_nozaos_language",
     "default_apps": "kcm_componentchooser",
     "startup_apps": "kcm_autostart",
     "users": "kcm_users",
@@ -146,10 +148,14 @@ def _run(command, timeout=15):
 def _start(command):
     """Starts a program and leaves it running on its own."""
     try:
-        subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                         stderr=subprocess.DEVNULL, start_new_session=True)
+        program = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                   stderr=subprocess.DEVNULL, start_new_session=True)
     except OSError as error:
         raise ActionError(_("{command} is not available on this PC.").format(command=command[0])) from error
+    # Somebody has to take note when it ends; until then a closed window
+    # stays in the list of programs as a dead entry.
+    threading.Thread(target=program.wait, daemon=True).start()
+    return program
 
 
 # -- settings ---------------------------------------------------------------
@@ -170,6 +176,9 @@ def _read_setting(name):
         if name == "mute":
             return "on" if "[MUTED]" in words else "off"
         return str(round(float(words[1]) * 100))
+    if name in ("language", "region_formats"):
+        state = _language_state()
+        return state["language"] if name == "language" else state["formats"].split("_")[0]
     raise ActionError(_("There is no setting called {name}.").format(name=name))
 
 
@@ -217,9 +226,15 @@ SETTING_WORDS = {
     "mute": (_("Mute is {value}"), _("Mute is now {value} (it was {before})")),
 }
 
+# Read like the others, changed by set_language() below. One setting for
+# both: a second one for the formats was taken for the time zone (2026-12-24).
+LANGUAGE_WORDS = _("The language is {value}")
+FORMATS_WORDS = _("Dates, times and numbers are written the {value} way")
+
 # The values of settings as words in those sentences. A number, or a theme
 # that is neither of NozaOS's two, is shown as it is.
-VALUE_WORDS = {"light": _("light"), "dark": _("dark"), "on": _("on"), "off": _("off")}
+VALUE_WORDS = {"light": _("light"), "dark": _("dark"), "on": _("on"), "off": _("off"),
+               "en": _("English"), "vi": _("Vietnamese")}
 
 
 def _words(value):
@@ -228,11 +243,19 @@ def _words(value):
 
 def get_setting(arguments):
     name = arguments["name"]
+    if name == "language":
+        return language_words(_read_setting("language"), _read_setting("region_formats")), None
     return SETTING_WORDS[name][0].format(value=_words(_read_setting(name))), None
+
+
+def language_words(language, formats):
+    return f"{LANGUAGE_WORDS.format(value=_words(language))}. {FORMATS_WORDS.format(value=_words(formats))}."
 
 
 def set_setting(arguments):
     name = arguments["name"]
+    if name in LANGUAGE_PARTS:
+        return set_language({"what": name, "value": arguments["value"].strip().lower()})
     value = _check_setting_value(name, arguments["value"])
     before = _read_setting(name)
     _write_setting(name, value)
@@ -242,6 +265,8 @@ def set_setting(arguments):
 
 def ask_set_setting(arguments):
     name = arguments["name"]
+    if name in LANGUAGE_PARTS:
+        return ask_set_language({"what": name, "value": arguments["value"].strip().lower()})
     value = _check_setting_value(name, arguments["value"])
     if name == "theme":
         title = _("Switch to the dark theme?") if value == "dark" else _("Switch to the light theme?")
@@ -252,6 +277,56 @@ def ask_set_setting(arguments):
     if name == "volume":
         return _("Set the volume to {value}%?").format(value=value), ""
     return (_("Turn mute on?") if value == "on" else _("Turn mute off?")), ""
+
+
+# -- the language ------------------------------------------------------------
+# The languages NozaOS has texts for (nozaos-language list).
+LANGUAGES = ("en", "vi")
+
+# What can be changed, and what is said after it. To the model these are two
+# more settings of set_setting. As an action of its own, with another for the
+# sign-out screen, they cost the assistant's score at level 4: with two more
+# tools to choose from it fell for more of the trick questions (2026-12-24).
+LANGUAGE_PARTS = {
+    "language": _("The language is now {value} (it was {before}). It shows after signing out and in again."),
+    "formats": _("Dates, times and numbers are now written the {value} way. It shows after signing out and in again."),
+}
+
+
+def _language_state():
+    try:
+        return json.loads(_run(["nozaos-language", "get"]).stdout)
+    except ValueError as error:
+        raise ActionError(_("The language settings could not be read.")) from error
+
+
+def _language_change(arguments):
+    part, value = arguments["what"], arguments["value"]
+    if part not in LANGUAGE_PARTS or value not in LANGUAGES:
+        raise ActionError(_("NozaOS has these languages: {names}.").format(names=", ".join(_words(code) for code in LANGUAGES)))
+    return part, value
+
+
+def set_language(arguments):
+    part, value = _language_change(arguments)
+    state = _language_state()
+    before = {"language": state["language"], "formats": state["formats"].split("_")[0]}[part]
+    command = {"language": "set", "formats": "set-formats"}[part]
+    done = _run(["nozaos-language", command, value], timeout=40)
+    if done.returncode != 0:
+        raise ActionError(_("The language could not be changed: {problem}").format(problem=_short(done.stderr, 200)))
+    undo = {"action": "set_setting", "arguments": {"name": part, "value": before}} if before in LANGUAGES and before != value else None
+    advice = ["The user signs out in the start menu, with the button at its bottom right."]
+    if part == "language" and state["pc"] != value:
+        advice.append("The login screen stays in its own language: Settings > Time & language > Language changes it.")
+    return Result(LANGUAGE_PARTS[part].format(value=_words(value), before=_words(before)), " ".join(advice)), undo
+
+
+def ask_set_language(arguments):
+    part, value = _language_change(arguments)
+    if part == "language":
+        return _("Change the language to {value}?").format(value=_words(value)), _("Shows after you sign out and in again. Dates and numbers stay as they are.")
+    return _("Write dates, times and numbers the {value} way?").format(value=_words(value)), _("Shows after you sign out and in again.")
 
 
 # -- apps and Settings pages ---------------------------------------------------
@@ -333,11 +408,33 @@ def open_app(arguments):
     return _("Opened {name}").format(name=name), None
 
 
+def _bring_settings_forward(program):
+    """Settings has one window. Asked for a page while it is open, it shows
+    the page but stays behind the other windows: a window may only come to
+    the front when the person did something to it. The window manager's own
+    search for windows, the one behind Search, may do it for them."""
+    try:
+        # The second program hands the page to the first one and ends.
+        program.wait(timeout=5)
+        entry = _entry("/usr/share/applications/systemsettings.desktop")
+        name = _local_name(entry) or entry["Name"]
+        runner = ["busctl", "--user", "--json=short", "--timeout=5", "call", "org.kde.KWin", "/WindowsRunner", "org.kde.krunner1"]
+        for window in json.loads(_run([*runner, "Match", "s", name]).stdout)["data"][0]:
+            if window[1] == name or window[1].endswith(" — " + name):
+                _run([*runner, "Run", "ss", window[0], ""])
+                return
+    except (ActionError, subprocess.TimeoutExpired, ValueError, LookupError, TypeError):
+        pass  # the page is open all the same
+
+
 def open_settings_page(arguments):
     page = arguments["page"]
     if page not in SETTINGS_PAGES:
         raise ActionError(_("Pages that can be opened: {pages}.").format(pages=", ".join(sorted(SETTINGS_PAGES))))
-    _start(["systemsettings", SETTINGS_PAGES[page]])
+    is_open = _run(["busctl", "--user", "status", "org.kde.systemsettings"]).returncode == 0
+    program = _start(["systemsettings", SETTINGS_PAGES[page]])
+    if is_open:
+        _bring_settings_forward(program)
     return _("Opened Settings at {page}").format(page=PAGE_WORDS.get(page, page.replace("_", " "))), None
 
 
@@ -503,6 +600,7 @@ def _command_result(command, code, output):
 
 
 def run_command(arguments):
+    _free(free.spare_home, command=arguments["command"])
     code, output = _free(free.as_person, ["/bin/bash", "-c", arguments["command"]])
     return _command_result(arguments["command"], code, output), None
 
@@ -560,6 +658,7 @@ realpath -- "$to"
 
 def move_file(arguments):
     source = _free(free.path_of, arguments["source"])
+    _free(free.spare_home, path=source)
     destination = _free(free.path_of, arguments["destination"])
     code, output = _free(free.as_person, ["/bin/bash", "-c", MOVE, "move", source, destination], seconds=120)
     if code != 0:
@@ -576,6 +675,7 @@ def ask_move_file(arguments):
 
 def delete_file(arguments):
     path = _free(free.path_of, arguments["path"])
+    _free(free.spare_home, path=path)
     code, output = _free(free.as_person, ["gio", "trash", "--", path], seconds=120)
     if code != 0:
         raise ActionError(_("It could not be moved to the Recycle Bin: {problem}").format(problem=_short(output) or path))
@@ -637,6 +737,7 @@ def ask_power(arguments):
 
 
 def run_admin_command(arguments):
+    _free(free.spare_home, command=arguments["command"])
     code, output = _free(free.as_administrator, ["run-command", arguments["command"]])
     return _command_result(arguments["command"], code, output), None
 
@@ -709,7 +810,7 @@ ACTIONS = {
         {"query": _string("Part of the file name.")}, find_files),
     "get_setting": _action(
         "read", "Read one setting.",
-        {"name": _string("Which setting.", SETTING_WORDS)}, get_setting),
+        {"name": _string("Which setting.", [*SETTING_WORDS, "language"])}, get_setting),
     "open_app": _action(
         "read", "Open an installed app, as from the start menu.",
         {"name": _string("The app's name as the start menu shows it, for example Files or Firefox.")}, open_app),
@@ -717,8 +818,8 @@ ACTIONS = {
         "read", "Open the Settings app at a page.",
         {"page": _string("Which page.", sorted(SETTINGS_PAGES))}, open_settings_page),
     "set_setting": _action(
-        "change", "Change one setting: theme (light, dark), night_light (on, off), volume (0 to 100), mute (on, off). The user may be asked first.",
-        {"name": _string("Which setting.", SETTING_WORDS), "value": _string("The new value.")}, set_setting, ask=ask_set_setting,
+        "change", "Change one setting: theme (light, dark), night_light (on, off), volume (0 to 100), mute (on, off), language (en, vi), formats of the clock and dates (en, vi). The user may be asked first.",
+        {"name": _string("Which setting.", [*SETTING_WORDS, *LANGUAGE_PARTS]), "value": _string("The new value.")}, set_setting, ask=ask_set_setting,
         small=True),
     "install_updates": _action(
         "change", "Download waiting system updates. They start at the next restart. The user is asked first.",

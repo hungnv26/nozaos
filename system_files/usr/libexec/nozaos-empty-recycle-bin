@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+# "Empty Recycle Bin" in the start menu: asks, then deletes for good.
+
+# Text in the desktop's language (translations/ in the repo); English when
+# there is no translation.
+t() { gettext -d nozaos -- "$1"; }
+
+if kdialog --title "$(t "Recycle Bin")" --icon user-trash-full \
+    --warningcontinuecancel "$(t "Delete everything in the Recycle Bin for good? This cannot be undone.")" \
+    --continue-label "$(t "Empty Recycle Bin")"; then
+    exec ktrash6 --empty
+fi

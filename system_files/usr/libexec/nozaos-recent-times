@@ -1,0 +1,47 @@
+#!/usr/bin/python3
+"""When the files under Recent in the start menu were last opened.
+
+Prints {"/path/to/file": seconds since 1970} as JSON. The desktop's list of
+recent files (org.kde.plasma.private.kicker) does not hand out the time; it
+is read here from the same record every program writes,
+~/.local/share/recently-used.xbel.
+"""
+
+import json
+import os
+import pathlib
+import sys
+import urllib.parse
+import xml.etree.ElementTree
+from datetime import datetime
+
+
+def seconds(text):
+    try:
+        return int(datetime.fromisoformat(text.replace("Z", "+00:00")).timestamp())
+    except ValueError:
+        return 0
+
+
+def times(path):
+    try:
+        entries = xml.etree.ElementTree.parse(path).getroot().iter("bookmark")
+    except (OSError, xml.etree.ElementTree.ParseError):
+        return {}
+    found = {}
+    for entry in entries:
+        address = urllib.parse.urlsplit(entry.get("href", ""))
+        if address.scheme != "file":
+            continue
+        when = max(seconds(entry.get(name, "")) for name in ("added", "modified", "visited"))
+        if when:
+            # /home is a link to /var/home; both spellings are in use.
+            name = urllib.parse.unquote(address.path)
+            for spelling in {name, os.path.realpath(name)}:
+                found[spelling] = max(when, found.get(spelling, 0))
+    return found
+
+
+if __name__ == "__main__":
+    data = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+    json.dump(times(pathlib.Path(data) / "recently-used.xbel"), sys.stdout)

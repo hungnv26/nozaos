@@ -1,0 +1,48 @@
+#!/usr/bin/bash
+# Shows or hides the Search button on the NozaOS taskbar of this account.
+#
+#   nozaos-taskbar search get     prints "shown", "hidden" or "none"
+#   nozaos-taskbar search show    puts it right after the start button
+#   nozaos-taskbar search hide    takes it off
+#
+# It is hidden to begin with: the start menu has a search box, and Win+S opens
+# search with or without the button. Used by Settings > Personalization >
+# Taskbar and by nozaos-user-updates. "none" means that there is no taskbar with
+# the NozaOS start menu: such a taskbar is somebody's own and is left alone.
+#
+# The desktop keeps its widgets in memory, so the running desktop is asked. When
+# it does not answer, this ends with 1.
+
+set -u
+
+case "${1:-} ${2:-}" in
+    "search get" | "search show" | "search hide") what="$2" ;;
+    *)
+        sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'
+        exit 2
+        ;;
+esac
+
+script='
+    var bars = 0, shown = 0
+    panels().forEach(function (panel) {
+        var start = panel.widgets("org.nozaos.startmenu")[0]
+        if (!start) return
+        bars++
+        var buttons = panel.widgets("org.kde.milou")
+        if (what == "hide") {
+            buttons.forEach(function (button) { button.remove() })
+            return
+        }
+        if (what == "show" && buttons.length == 0) {
+            buttons = [panel.addWidget("org.kde.milou")]
+            buttons[0].index = start.index + 1
+        }
+        if (buttons.length > 0) shown++
+    })
+    print("search-button " + (bars == 0 ? "none" : shown > 0 ? "shown" : "hidden"))
+'
+answer="$(busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell \
+    org.kde.PlasmaShell evaluateScript s "var what = \"${what}\"${script}" 2> /dev/null)"
+[[ "${answer}" =~ search-button\ (none|shown|hidden) ]] || exit 1
+echo "${BASH_REMATCH[1]}"

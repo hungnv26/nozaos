@@ -178,6 +178,12 @@
                     "icon": "preferences-desktop-color"
                 },
                 {
+                    "page": "kcm_nozaos_taskbar",
+                    "name": "Taskbar",
+                    "description": "Show or hide the search button",
+                    "icon": "preferences-desktop-theme-windowdecorations"
+                },
+                {
                     "page": "kcm_fonts",
                     "name": "Fonts",
                     "description": "Typeface and size of text",
@@ -283,9 +289,15 @@
                     "icon": "preferences-system-time"
                 },
                 {
+                    "page": "kcm_nozaos_language",
+                    "name": "Language",
+                    "description": "The language of the desktop, and its dates and numbers",
+                    "icon": "preferences-desktop-locale"
+                },
+                {
                     "page": "kcm_regionandlang",
-                    "name": "Language and region",
-                    "description": "Language, numbers, dates, currency",
+                    "name": "Region formats",
+                    "description": "Each format by itself: numbers, dates, currency, paper",
                     "icon": "preferences-desktop-locale"
                 },
                 {

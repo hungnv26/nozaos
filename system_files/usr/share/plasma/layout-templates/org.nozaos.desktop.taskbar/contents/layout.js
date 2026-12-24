@@ -1,6 +1,8 @@
 // The NozaOS taskbar: a floating bar along the bottom edge. The start button,
-// search, the button for all apps, the assistant and the apps that are open
-// sit in the centre; the system tray and clock on the right.
+// the button for all apps, the assistant and the apps that are open sit in the
+// centre; the system tray and clock on the right. There is no search button to
+// begin with, as the start menu has a search box: Settings > Personalization >
+// Taskbar shows it (/usr/bin/nozaos-taskbar).
 
 var panel = new Panel
 panel.location = "bottom"
@@ -16,8 +18,6 @@ var start = panel.addWidget("org.nozaos.startmenu")
 // Alt+F1 opens it, as it does Plasma's own menu; the Windows key does too.
 start.currentConfigGroup = ["Shortcuts"]
 start.writeConfig("global", "Alt+F1")
-
-panel.addWidget("org.kde.milou")
 
 // All apps: every installed app as a grid over the whole screen. It has no
 // key of its own. An account made before this button existed gets it, and

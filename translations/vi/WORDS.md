@@ -80,6 +80,11 @@ changed in the `.po` files next to this page with a search and replace.
 | Pinned | Đã ghim |
 | Pin / Unpin | Ghim / Bỏ ghim |
 | All apps | Tất cả ứng dụng |
+| Most used | Dùng nhiều nhất |
+| Open file location | Mở vị trí tệp |
+| Uninstall | Gỡ cài đặt |
+| Update and restart | Cập nhật và khởi động lại |
+| Hibernate | Ngủ đông |
 | Recommended | Đề xuất |
 | Search | Tìm kiếm |
 | Type here to search | Nhập để tìm kiếm |

@@ -1,7 +1,7 @@
 /*
     This PC: the user's folders and the computer's drives in one window.
 
-    It is opened by the "This PC" icon on the desktop and in the start menu
+    It is opened by the "This PC" entries in the start menu
     (nozaos-this-pc), which shows this widget in a window of its own. A click
     on a folder or drive opens it in Files.
 

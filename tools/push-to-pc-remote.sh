@@ -59,6 +59,8 @@ put_files() {
     rm -rf "$(dirname "$0")/translations"
     tar -xf "$(dirname "$0")/translations.tar" -C "$(dirname "$0")" --warning=no-timestamp
     python3 "$(dirname "$0")/translations.py" install --keep-originals "$(dirname "$0")/translations" /usr/share/locale
+    python3 "$(dirname "$0")/pages.py" install "$(dirname "$0")/translations" \
+        /usr/lib64/qt6/plugins/plasma/kcms /usr/share || true
     # "Icon cache"
     if command -v gtk-update-icon-cache > /dev/null; then
         gtk-update-icon-cache -q -f /usr/share/icons/hicolor

@@ -162,6 +162,11 @@ ln -sfn NozaOS /usr/share/wallpapers/Fedora
 # NozaOS in other languages (translations/ in the repo): its own programs,
 # the NozaOS names of KDE's things, and the text KDE has not translated yet.
 python3 /ctx/translations.py install /ctx/translations /usr/share/locale
+# The names of KDE's Settings pages, which are inside the pages' programs. A
+# page that cannot be named keeps its English name; that must not stop an
+# update, and the check on the booted image names it.
+python3 /ctx/pages.py install /ctx/translations /usr/lib64/qt6/plugins/plasma/kcms /usr/share ||
+    echo "WARNING: some Settings pages keep their old names, see above"
 
 ### Trimming
 # KDE's tool for switching debug output on shows up as a page in Settings.

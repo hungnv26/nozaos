@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Link
-Name=Recycle Bin
-Name[vi]=Thùng rác
-Comment=Deleted files
-Comment[vi]=Các tệp đã xoá
-Icon=user-trash-full
-EmptyIcon=user-trash
-URL=trash:/

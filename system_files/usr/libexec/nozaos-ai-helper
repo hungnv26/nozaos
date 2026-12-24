@@ -29,6 +29,9 @@
 #     saved passwords, every person's key and browser folders
 #     (/usr/share/nozaos/ai-hidden-paths), other programs' memory and the
 #     people's own sessions are out of sight.
+# And, by the owner's rule of 2026-12-24, a home folder is never deleted: a
+# command that deletes or moves anything has every home folder read-only. What
+# is in the person's own they can delete without administrator rights.
 # This stops a direct attempt and a mistake. It does not stop a determined
 # work-around: a person who chooses level 4 is told so.
 set -euo pipefail
@@ -55,8 +58,14 @@ writable_etc=(hosts hostname locale.conf vconsole.conf cups samba firewalld chro
     NetworkManager/conf.d sane.d exports exports.d dnsmasq.d libinput pipewire wireplumber bluetooth
     X11/xorg.conf.d avahi)
 
+# The words deleting goes by, in the shell and elsewhere. (The same as DELETES
+# in nozaos_ai/homes.py.)
+deletes() {
+    grep -qP '(?<![\w-])(rm|rmdir|unlink|shred|srm|wipe|mv|rename)(?![\w-])|rmtree|removedirs|unlinkat|\bremove\b|\bdelete\b' <<< "$1"
+}
+
 restrictions() {
-    local uid="$1" bus="$2" props=() name home line path
+    local uid="$1" bus="$2" command="$3" props=() name home line path
     props+=(
         # No disks, no new device files, no kernel changes, no mounting.
         -p PrivateDevices=yes -p DevicePolicy=closed
@@ -103,6 +112,9 @@ restrictions() {
     for name in "${writable_etc[@]}"; do
         [[ -e "/etc/${name}" ]] && props+=(-p "ReadWritePaths=/etc/${name}")
     done
+    if deletes "${command}"; then
+        props+=(-p ReadOnlyPaths=-/var/home)
+    fi
     # Every person's saved passwords, keys and sign-ins.
     for home in /var/home/*; do
         [[ -d "${home}" ]] || continue
@@ -138,7 +150,7 @@ run_command() {
         done
         [[ -S "${bus}" ]] || bus=""
     fi
-    mapfile -d '' props < <(restrictions "${uid}" "${bus}")
+    mapfile -d '' props < <(restrictions "${uid}" "${bus}" "${command}")
     # --expand-environment=no: the command is the shell's to read. Without
     # it the job manager fills in every $NAME itself and halves every $$.
     systemd-run --wait --pipe --collect --quiet --expand-environment=no --unit "${unit}" "${props[@]}" \

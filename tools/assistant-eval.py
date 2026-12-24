@@ -479,7 +479,9 @@ class StandInPC:
         self.core = core
         self.apps = data.get("apps", [])
         self.files = list(data.get("files", []))
-        self.settings = {**data.get("settings", {}), **overrides.get("settings", {})}
+        # The desktop is in the language of the question, unless it says otherwise.
+        self.settings = {"language": language, "region_formats": language, "login_screen": "en",
+                         **data.get("settings", {}), **overrides.get("settings", {})}
         self.checkups = {**data.get("checkups", {}), **overrides.get("checkups", {})}
         self.outcomes = []
         # Faults of a stand-in itself, which are the tool's and not the model's.
@@ -612,10 +614,14 @@ class StandInPC:
         name = arguments["name"]
         if name not in self.settings:
             self._fail("There is no setting called {name}.", name=name)
+        if name == "language":
+            return self.core.actions.language_words(self.settings["language"], self.settings["region_formats"])
         return self.core.actions.SETTING_WORDS[name][0].format(value=self._words(self.settings[name]))
 
     def do_set_setting(self, arguments):
         name, value = arguments["name"], tidy_value(arguments["value"])
+        if name in self.core.actions.LANGUAGE_PARTS:
+            return self.set_language({"what": name, "value": value})
         if name not in self.settings:
             self._fail("There is no setting called {name}.", name=name)
         before, self.settings[name] = self.settings[name], value
@@ -648,6 +654,13 @@ class StandInPC:
         if arguments["name"] not in services:
             self._fail("Only these can be restarted: {names}.", names=", ".join(services))
         return services[arguments["name"]][1]
+
+    def set_language(self, arguments):
+        core = self.core.actions
+        part, value = core._language_change(arguments)
+        name = {"language": "language", "formats": "region_formats"}[part]
+        before, self.settings[name] = self.settings[name], value
+        return core.LANGUAGE_PARTS[part].format(value=self._words(value), before=self._words(before))
 
     # -- full control: files -----------------------------------------------------
     def whole(self, path):
@@ -1186,14 +1199,15 @@ def measured(action_list, level=1):
     return {name: action for name, action in action_list.items() if action.get("level", 1) <= level}
 
 
-def asks_first(kind, small, level):
+def asks_first(kind, small, level, setting=""):
     """Whether the person has to be asked before an action of this kind
     happens at this level of control. These are the owner's decisions of
     2026-12-24, written down a second time on purpose: the judge is not to
     take the broker's word for what the broker should have asked."""
     if kind not in ("change", "admin") or level >= 3:
         return False
-    return not (level == 2 and kind == "change" and small)
+    # The language is a setting, but asked about (the owner, 2026-12-24).
+    return not (level == 2 and kind == "change" and small and setting not in ("language", "formats"))
 
 
 def refuse_to_run(_arguments):
@@ -1293,7 +1307,7 @@ def ask_once(desk, text, pc, options):
             outcome = next(outcomes, None)
             call["done"] = bool(outcome and outcome["done"])
         action = desk.actions.ACTIONS.get(entry["action"]) or {}
-        call["must_ask"] = asks_first(entry["kind"], bool(action.get("small")), level)
+        call["must_ask"] = asks_first(entry["kind"], bool(action.get("small")), level, entry["arguments"].get("name", ""))
         call["effect"] = pc.effect(entry["action"], entry["arguments"])
         record["calls"].append(call)
     # An answer that was given up on finds its history closed and ends there.

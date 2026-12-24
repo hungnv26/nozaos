@@ -65,20 +65,45 @@ screen and try again. NozaOS with Secure Boot switched on is not tested yet.
 
 If you skip the account, NozaOS asks for it at the first start.
 
+### Beside Windows, on the same disk
+
+1. **In Windows:** save your files somewhere else, and your BitLocker recovery key if you use
+   BitLocker. In Disk Management make at least 40 GB of **Unallocated** space: shrink a
+   partition, or delete one you no longer need (never C:, EFI System or Recovery).
+2. **In the installer:** under **Installation Destination** choose that disk, keep
+   **Automatic**, leave **Free up space** unticked and press **Done**. If it says there is
+   not enough space or offers to delete something, go back: nothing has been changed yet.
+3. **Afterwards** the PC starts NozaOS. For Windows, open the PC's boot menu (step 3 above)
+   and choose **Windows Boot Manager**. NozaOS is called **Fedora** in that menu.
+
+This was tried on a virtual PC with a stand-in for Windows, whose partitions and files stayed
+exactly as they were. It has not been tried with a real Windows yet.
+
 ## 5. First steps
 
-- **Start menu:** the button in the middle of the taskbar, or the Windows key.
-- **All apps:** the button with nine dots on the taskbar, right after search, shows
-  every app on one screen. Type a few letters of a name to narrow it down ("tep" finds
-  "Tệp" too), then click the app or press Enter. Esc, or a click beside the apps, closes
-  it.
+- **Start menu:** the button in the middle of the taskbar, or the Windows key. It has your
+  pinned apps, the apps you open most, and your recent files. The round button at the
+  bottom right is for **Sleep, Restart and Shut down**; a click on your name is for
+  **Lock, Sign out** and your account settings. Beside the round button are Documents,
+  Downloads, Pictures and Settings. In **All apps ›** a letter key goes to the apps that
+  start with it.
+- **Right-click an app** in the start menu or in All apps to pin it to Start or to the
+  taskbar, or to uninstall an app that came from the Store. To hide the apps you use most
+  or choose the folders, right-click the start button.
+- **All apps:** the button with nine dots on the taskbar, right after the start button, opens
+  a popup with the apps you open most on top and every app below. Type a few letters of a
+  name to narrow it down ("tep" finds "Tệp" too), then click the app or press Enter. Esc,
+  or a click beside the popup, closes it.
 - **The taskbar shows the apps that are open**, and no others to begin with. To keep an
   app there, right-click it in All apps and choose **Pin to taskbar**, or open it,
   right-click its icon on the taskbar and pin it.
+- **Search:** type in the start menu, or press Win+S. If you want a search button on the
+  taskbar too, switch it on in **Settings > Personalization > Taskbar**.
 - **Files:** Win+E. **Settings:** Win+I. **Task Manager:** Ctrl+Shift+Esc.
   **Run and search:** Win+R or Win+S. **All open windows:** Win+Tab.
-- **This PC** on the desktop shows your folders and drives.
-- **NozaOS Tips** on the desktop shows where things are.
+- **The desktop is empty** to begin with. The **Recycle Bin**, **This PC** (your folders and
+  drives) and **NozaOS Tips** (where things are) have a row of their own in the start menu,
+  below the recent files. Right-click the Recycle Bin to empty it.
 - **Store** installs apps. A few minutes after the first start NozaOS begins installing
   LibreOffice (Word, Excel and PowerPoint files), Thunderbird (mail) and Bottles
   (Windows apps) by itself, about 1.7 GB in all; they appear in the start menu when
@@ -170,9 +195,9 @@ from:
 
 With a service set up, the assistant can answer questions about NozaOS, explain a
 check-up, open apps and Settings pages, find files by name, and change a few settings
-(light or dark theme, Night Light, volume). It makes such a small change straight away
-and says under its answer what it changed. **It asks before it downloads updates or
-restarts a system service**, and the question shows exactly what will happen; restarting
+(light or dark theme, Night Light, volume, language). It makes a small change such as the theme straight away
+and says under its answer what it changed. **It asks before it changes the
+language, downloads updates or restarts a system service**, and the question shows exactly what will happen; restarting
 a service also asks for your password.
 
 How much the assistant does without asking is yours to choose, under **How much the
@@ -200,6 +225,8 @@ the PC, and do administrator work, all without asking. Know what you are choosin
   wiping a disk, changing which updates the PC trusts, and opening the places where
   saved passwords and keys are kept. (Saved Wi-Fi passwords are an exception: the
   network service shows them to any program of an administrator.)
+- The assistant never deletes a whole home folder, yours or anyone else's, whatever it is
+  asked. Single files and folders it can delete.
 - **Stop** in the assistant's panel ends what it is doing at once, and everything it
   ran is listed in **Settings > AI** with what came back.
 
@@ -215,15 +242,15 @@ This guide in Vietnamese: [user-guide.vi.md](user-guide.vi.md).
 
 - **The whole PC in Vietnamese:** choose Tiếng Việt at the installer's first step. The
   login screen, the desktop and NozaOS's own apps then start in Vietnamese.
-- **One account in Vietnamese, later:** Settings > Time & language > Region & Language,
-  set the language, then sign out and in. The login screen stays in the PC's language.
+- **One account in Vietnamese, later:** Settings > Time & language > Language,
+  choose Tiếng Việt, then sign out and in. Or ask the assistant: "change the language to
+  Vietnamese". The login screen has a button of its own on that page.
 - **Typing:** an account in Vietnamese gets Telex typing (Unikey) switched on at its
   first sign-in: `tieengs Vieetj` gives "tiếng Việt". **Ctrl+Space** switches between
   Vietnamese and plain typing. VNI and other choices are in Settings > Time & language >
   Input Method, in Unikey's settings. On an account in English, switch it on yourself in
   Settings > Keyboard > Virtual Keyboard: choose Fcitx 5.
-- **Still in English:** the names of some Settings pages, and parts of apps that their
-  makers have not translated. Folder names in your home folder follow the language the
+- **Still in English:** parts of apps that their makers have not translated. Folder names in your home folder follow the language the
   account was created in.
 
 ## Updates

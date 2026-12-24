@@ -41,9 +41,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "build_files"))
+import pages  # noqa: E402  (the names of KDE's Settings pages, build_files/pages.py)
 import translations as core  # noqa: E402  (the installer, build_files/translations.py)
 
 SOURCE = ROOT / "translations"
+# KDE's own product names, which no page of Settings should be called by.
+KDE_WORDS = ("KDE", "Plasma", "KWin", "KRunner", "Breeze")
 
 # NozaOS's own programs: translation file name -> where its text is.
 PLASMOIDS = ROOT / "system_files/usr/share/plasma/plasmoids"
@@ -56,11 +59,14 @@ OWN = {
     "kcm_nozaos_accounts": [PAGES / "accounts"],
     "kcm_nozaos_ai": [PAGES / "ai"],
     "kcm_nozaos_gaming": [PAGES / "gaming"],
+    "kcm_nozaos_language": [PAGES / "language"],
     "kcm_nozaos_security": [PAGES / "security"],
+    "kcm_nozaos_taskbar": [PAGES / "taskbar"],
     "kcm_nozaos_update": [PAGES / "update"],
     "kcm_nozaos_windowsapps": [PAGES / "windowsapps"],
     "nozaos-ai": [ROOT / "system_files/usr/lib/nozaos-ai"],
     "nozaos-cloud": [ROOT / "system_files/usr/lib/nozaos-cloud"],
+    "nozaos-menus": [ROOT / "system_files/usr/lib64/qt6/qml/org/nozaos/menus"],
     "nozaos-import": [ROOT / "system_files/usr/lib/nozaos-import"],
     "nozaos-report": [ROOT / "system_files/usr/lib/nozaos-report"],
     "nozaos-webapp": [ROOT / "webapp"],
@@ -74,7 +80,6 @@ OWN = {
 # which therefore need the same keys in every language.
 NAMED = [
     "system_files/usr/share/applications/*.desktop",
-    "system_files/etc/skel/Desktop/*.desktop",
     "system_files/usr/share/systemsettings/categories/*.desktop",
     "system_files/usr/share/plasma/plasma-welcome/*.desktop",
     "system_files/usr/share/plasma/plasmoids/*/metadata.json",
@@ -329,6 +334,28 @@ def check_named(problems):
                         problems.append(f"{shown}: no {key}[{language}]")
 
 
+def check_pages(problems):
+    """KDE's Settings pages: every page has a name that is a clean, short line."""
+    files = {language: SOURCE / language / "pages.json" for language in languages()}
+    for language, path in files.items():
+        shown = path.relative_to(ROOT)
+        if not path.is_file():
+            problems.append(f"{shown}: missing")
+            continue
+        listed = json.loads(path.read_text(encoding="utf-8"))
+        for page in pages.NAMES:
+            if page not in listed:
+                problems.append(f"{shown}: {page} has a NozaOS name but none in {language}")
+        for page, texts in listed.items():
+            for key in ("name", "description"):
+                text = texts.get(key, "-" if key == "description" else "")
+                if not text or text != text.strip() or "\n" in text or len(text) > 80:
+                    problems.append(f"{shown}: {page}: the {key} is empty, untidy or too long")
+            for word in KDE_WORDS:
+                if word in texts.get("name", ""):
+                    problems.append(f"{shown}: {page}: the name says {word}")
+
+
 def check():
     problems = []
     count = 0
@@ -366,6 +393,7 @@ def check():
                 if key not in texts:
                     problems.append(f"{path.relative_to(ROOT)}: {key[1][:60]!r} is no longer in the program (run tools/translations.py update)")
     check_named(problems)
+    check_pages(problems)
     for problem in problems[:200]:
         print(problem)
     if len(problems) > 200:

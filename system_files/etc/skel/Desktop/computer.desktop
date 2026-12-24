@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=This PC
-Name[vi]=Máy tính này
-Comment=Drives and folders on this computer
-Comment[vi]=Các ổ đĩa và thư mục trên máy tính này
-Icon=computer
-Exec=nozaos-this-pc

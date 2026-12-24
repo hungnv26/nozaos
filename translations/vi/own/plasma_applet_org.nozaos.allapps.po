@@ -9,14 +9,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/AppGrid.qml
-msgid "Pin to taskbar"
-msgstr "Ghim vào thanh tác vụ"
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/config/config.qml
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/AppsPopup.qml
+msgid "All apps"
+msgstr "Tất cả ứng dụng"
 
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/AppGrid.qml
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/AppsPopup.qml
 msgid "Type an app's name"
 msgstr "Nhập tên ứng dụng"
 
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/AppGrid.qml
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/AppsPopup.qml
+msgid "Most used"
+msgstr "Dùng nhiều nhất"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/AppsPopup.qml
 msgid "No app found"
 msgstr "Không tìm thấy ứng dụng nào"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.allapps/contents/ui/ConfigGeneral.qml
+msgid "Most used:"
+msgstr "Dùng nhiều nhất:"
