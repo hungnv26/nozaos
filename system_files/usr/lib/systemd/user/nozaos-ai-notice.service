@@ -3,6 +3,7 @@
 # anywhere. Settings > AI has the switch. See nozaos_ai/notices.py.
 [Unit]
 Description=NozaOS Assistant: offer help when something is wrong
+PartOf=graphical-session.target
 
 [Service]
 Type=oneshot

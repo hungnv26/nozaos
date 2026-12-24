@@ -20,7 +20,12 @@ if [ -z "$(kreadconfig6 --file plasma-localerc --group Translations --key LANGUA
     case "${nozaos_lang}" in
         "" | C | POSIX | en_US) export LANGUAGE="en@nozaos:en_US" ;;
         en_*) export LANGUAGE="en@nozaos:${nozaos_lang}:en_US" ;;
-        *) unset LANGUAGE ;;
+        *)
+            unset LANGUAGE
+            # What the last session left with the job manager, which starts
+            # the desktop and may outlive a sign-out.
+            systemctl --user unset-environment LANGUAGE 2> /dev/null || true
+            ;;
     esac
     unset nozaos_lang
 fi
@@ -39,3 +44,9 @@ if [ -n "${nozaos_lang}" ] && [ -z "$(kreadconfig6 --file plasma-localerc --grou
     esac
 fi
 unset nozaos_lang
+
+# The assistant's service reads the language when it starts. One left from
+# before (a quick sign-out and in, a sign-in over the network) would put its
+# old language into a panel in the new one: it starts again when it is asked
+# for. The time limit is so that signing in never waits for it.
+timeout 5 systemctl --user stop nozaos-ai.service nozaos-ai-notice.service 2> /dev/null || true

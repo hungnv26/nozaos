@@ -3,6 +3,9 @@
 [Unit]
 Description=NozaOS AI core
 Documentation=https://github.com/hungnv26/nozaos/blob/main/docs/ai-interface.md
+# It ends when the person signs out. The language is read when it starts, so
+# one that lived on would answer a desktop in another language in the old one.
+PartOf=graphical-session.target
 
 [Service]
 Type=dbus

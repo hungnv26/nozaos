@@ -40,6 +40,8 @@ PlasmoidItem {
     }
     // One entry per check-up: { name, title, about }.
     property var checkups: []
+    // The same as the service sent it, to see whether it has changed.
+    property string checkupsText: ""
     // How many check-ups are running right now.
     property int checking: 0
 
@@ -172,11 +174,15 @@ PlasmoidItem {
             }
             settings = reply;
             service = "ready";
-            if (checkups.length === 0)
-                call("Checkups", [], list => {
+            // Every time, because the service words them: it may have started
+            // anew, in another language, since they were last asked for.
+            call("Checkups", [], list => {
+                if (list !== checkupsText) {
+                    checkupsText = list;
                     checkups = parse(list) ?? [];
-                    tryWaiting();
-                });
+                }
+                tryWaiting();
+            });
             tryWaiting();
         });
     }

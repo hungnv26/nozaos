@@ -547,6 +547,10 @@ language_order_for() {
         # As for an account that has chosen nothing itself yet.
         XDG_CONFIG_HOME="$(mktemp -d)"
         export XDG_CONFIG_HOME
+        # Only what it works out is asked about here: the session of the
+        # person at the PC keeps its language and its services.
+        # shellcheck disable=SC2329  # called by the script below
+        systemctl() { :; }
         # shellcheck source=system_files/etc/xdg/plasma-workspace/env/nozaos-language.sh
         . /etc/xdg/plasma-workspace/env/nozaos-language.sh
         [[ "${LANGUAGE:-}" == "$2" ]] || { echo "LANG=$1 gives LANGUAGE='${LANGUAGE:-}', expected '$2'"; exit 1; }
@@ -683,6 +687,38 @@ settings_pages_named() {
     kcmshell6 --list 2> /dev/null | grep -q '^kcm_pulseaudio ' || { echo "the Sound page is gone"; missing=1; }
     return "${missing}"
 }
+# The assistant's service words the names of its check-ups. One that lived
+# through a sign-out put Vietnamese buttons into an English panel (change
+# plan 17j). Here: a service left in Vietnamese, then what a sign-in in
+# English does.
+checkup_names() { busctl --user --timeout=30 --json=short call org.nozaos.AI /org/nozaos/AI org.nozaos.AI1 Checkups | jq -r '.data[0] | fromjson | .[].title'; }
+assistant_follows_the_language() {
+    local before vietnamese english bad=0
+    [[ "$(systemctl --user show -p PartOf --value nozaos-ai.service)" == *graphical-session.target* ]] ||
+        { echo "the service does not end with the session"; bad=1; }
+    before="$(systemctl --user show-environment | grep -E '^LANGUAGE=' | cut -d= -f2-)"
+    systemctl --user stop nozaos-ai.service
+    systemctl --user set-environment LANGUAGE=vi
+    vietnamese="$(checkup_names)"
+    systemctl --user set-environment "LANGUAGE=en@nozaos:en_US"
+    env LANG=en_US.UTF-8 XDG_CONFIG_HOME="$(mktemp -d)" sh -c '. /etc/xdg/plasma-workspace/env/nozaos-language.sh'
+    english="$(checkup_names)"
+    # As it was.
+    systemctl --user stop nozaos-ai.service
+    if [[ -n "${before}" ]]; then
+        systemctl --user set-environment "LANGUAGE=${before}"
+    else
+        systemctl --user unset-environment LANGUAGE
+    fi
+    grep -q -P '[^\x00-\x7F]' <<< "${vietnamese}" || { echo "not Vietnamese to begin with: ${vietnamese}"; bad=1; }
+    [[ -n "${english}" ]] || { echo "no names after the sign-in"; bad=1; }
+    if grep -P '[^\x00-\x7F]' <<< "${english}"; then
+        echo "still in the old language after a sign-in"
+        bad=1
+    fi
+    return "${bad}"
+}
+check "After a change of language the assistant's service starts in the new one" assistant_follows_the_language
 check "The language order follows the language chosen" language_follows_choice
 # KDE's product names on buttons and titles of Settings, in plain words in both
 # languages (tools/make-app-names.py).
