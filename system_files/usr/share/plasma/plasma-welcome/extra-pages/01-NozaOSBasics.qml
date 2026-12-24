@@ -24,6 +24,10 @@ Welcome.ScrollablePage {
     readonly property list<var> places: [
         { name: i18nd("nozaos-tips", "Start menu"), keys: i18nd("nozaos-tips", "Windows key"), icon: "nozaos-start-here", app: "",
           text: i18nd("nozaos-tips", "Your pinned apps, recent files and search. The power button is at its bottom right.") },
+        { name: i18nd("nozaos-tips", "Assistant"), keys: "Win + C", icon: "dialog-messages", app: "nozaos-assistant",
+          text: i18nd("nozaos-tips", "Type a question into \"Ask NozaOS…\" on the taskbar and press Enter. Stuck on a file? Right-click it and choose \"Ask the assistant\". The NozaOS pages of Settings have \"Ask about this page\".") },
+        { name: i18nd("nozaos-tips", "All apps"), keys: "", icon: "nozaos-all-apps", app: "",
+          text: i18nd("nozaos-tips", "The button with nine dots on the taskbar shows every app on one screen. Type a few letters to find one; right-click an app to pin it to the taskbar.") },
         { name: i18nd("nozaos-tips", "Files"), keys: "Win + E", icon: "system-file-manager", app: "org.kde.dolphin",
           text: i18nd("nozaos-tips", "Your folders and drives. USB sticks and other disks appear in the list on the left.") },
         { name: i18nd("nozaos-tips", "Settings"), keys: "Win + I", icon: "preferences-system", app: "systemsettings",

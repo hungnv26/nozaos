@@ -1,0 +1,14 @@
+// The assistant key of newer keyboards.
+//
+// Most keyboards send it as Win + Shift + F23, a few as a key of its own.
+// Either way it arrives as a key the desktop has no name for, so no app can
+// be started with it. Here it becomes F35, a key no keyboard has, and the
+// NozaOS assistant listens for F35 (nozaos-assistant.desktop).
+//
+// F23 pressed by itself (the "touchpad off" key of some laptops) is left as
+// it was: only the level reached with Win + Shift changes.
+partial alphanumeric_keys
+xkb_symbols "assistant" {
+    key <FK23> { [ NoSymbol, F35 ] };
+    key <I591> { [ F35 ] };
+};

@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. settings_pages/gaming/ui/main.qml
+msgid "Ask about this page"
+msgstr "Hỏi về trang này"
+
+#. settings_pages/gaming/ui/main.qml
 msgid "Games"
 msgstr "Trò chơi"
 

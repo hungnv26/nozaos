@@ -18,12 +18,12 @@ that string. This keeps the interface the same for QML, Python and the shell.
 
 | Method | Takes | Returns |
 | --- | --- | --- |
-| `GetSettings()` | | `{"kind", "url", "model", "share_checkups", "allow_actions", "keep_notes", "level", "levels", "has_key", "configured", "services"}` |
-| `SetSettings(json)` | any of `kind`, `url`, `model`, `share_checkups`, `allow_actions`, `keep_notes` | `{"ok", "message", "settings": {…as GetSettings}}` |
+| `GetSettings()` | | `{"kind", "url", "model", "share_checkups", "allow_actions", "keep_notes", "notices", "level", "levels", "has_key", "configured", "services"}` |
+| `SetSettings(json)` | any of `kind`, `url`, `model`, `share_checkups`, `allow_actions`, `keep_notes`, `notices` | `{"ok", "message", "settings": {…as GetSettings}}` |
 | `SetKey(key)` | the API key; empty removes it | `{"ok", "message"}` |
 | `SetLevel(level)` | `1`, `2`, `3` or `4` | `{"ok", "message", "settings"}`; going up to 3 or 4 shows the system's password dialog first |
 | `Test()` | | `{"ok", "message"}` |
-| `Models()` | | `{"ok", "models": [names], "message"}` |
+| `Models()` | | `{"ok", "models": [names], "starter", "message"}` |
 
 `kind` is `"off"` (no model; the default), `"online"` (a service on the internet; the
 address must start with `https://`) or `"network"` (another computer on the user's own
@@ -36,6 +36,11 @@ as `[{"name", "url"}]` (Claude, OpenAI, Gemini, OpenRouter), so that nobody has 
 address. Choosing one puts its `url` into `SetSettings`; any other service is still an address
 typed by hand. Claude's address lists its models only for a request that names a version of its
 own interface, which `Models()` and `Test()` add for that address.
+`starter` is the model the first-start page ("Meet your assistant" in the Tips app) puts
+first for someone who has never chosen one: the newest of the service's everyday models,
+or `""` when the list has none it knows. It is a suggestion; nothing is set by it.
+`notices` (on by default) lets the assistant offer help in a notification; see "Opening the
+panel from outside, and notices" below.
 
 `message` is always a sentence that can be shown to the user as it is. Every call answers
 within about 20 seconds, because D-Bus callers give up after 25; a `Test` that is still
@@ -81,6 +86,44 @@ An answer arrives over time. Call `Poll` a few times a second until `done` is tr
 - **Treat `text` as untrusted.** It is Markdown written by a model that may have read text
   from anywhere. Do not let it load pictures or other remote content, and open only
   http and https links, on the user's click.
+
+## Opening the panel from outside, and notices
+
+| Method or signal | Takes | Returns |
+| --- | --- | --- |
+| `Open(json)` | any of `ask`, `fill`, `about`, `checkup` | `{"ok": true}`; sends `Opened` |
+| `Opened(json)` (signal) | | the request, cleaned |
+
+The taskbar's "Ask NozaOS…" box, the right-click entry in Files, "Ask about this page" in
+Settings and the notices all end in the same place: the assistant's panel on the taskbar,
+which listens for `Opened` and opens. `ask` is a question to ask at once, `fill` puts words
+into the field without asking, `about` is a line that says what the person was looking at
+(a file's name and folder, or a Settings page) and is sent together with their next
+question, `checkup` runs a check-up in the panel. The service passes on only these four,
+each as one line and cut to a length (2000 characters for a question, 600 for `about`), and
+only a check-up it knows.
+
+`nozaos-ai panel` is the same from a command: `panel` alone opens it, `panel ask "…"`,
+`panel fill "…"`, `panel checkup NAME`, `panel file PATH` (makes the `about` line for a
+file or folder; the file is not read), `panel page NAME` (a Settings page) and
+`panel link nozaos-ask:?…`. A link is how other apps and web pages reach the assistant
+(`nozaos-assistant.desktop` handles the `nozaos-ask:` scheme), so a link never asks by
+itself: a question in it only fills the field, and the person presses Enter. The same
+entry carries the assistant key of newer keyboards: `/etc/xkb` turns the key into F35,
+which no keyboard has, and the entry is started by F35.
+
+**Notices.** `nozaos-ai notice`, run by `nozaos-ai-notice.timer` 15 minutes after sign-in
+and then every 6 hours, runs three check-ups on the PC (disk, crashes, updates) and shows
+one notification when the disk is almost full, an app keeps crashing, or an update has
+waited three days for a restart: at most one a day, and the same subject at most once a
+week. It has three buttons. "Take a look" opens the panel with that check-up, which runs
+on the PC; nothing goes to a service until the person asks something there. "Not now"
+closes it. "Stop these notices" sets `notices` to off, as the switch in Settings > AI
+does. `nozaos-ai notice pretend disk|crashes|updates` shows what one looks like,
+and with `dry-run` only prints it.
+
+The notice about a crash is the assistant's own. Notifications that other programs show
+when they fail belong to those programs, and nothing can add a button to them.
 
 ## PC check-ups
 
@@ -297,7 +340,8 @@ language that is and to answer in it, unless the person writes in another one.
 ## The command
 
 `nozaos-ai` does the same from a terminal: `status`, `set`, `set-key`, `test`, `models`,
-`ask "…"`, `checkups`, `checkup NAME`, `explain NAME`, `activity`, `undo`, `skills`, and
+`ask "…"`, `checkups`, `checkup NAME`, `explain NAME`, `activity`, `undo`, `skills`,
+`panel …` and `notice` (above), and
 for feedback and notes `helped`, `not-helped` (about the newest answer, or with a
 check-up's name about that check-up), `feedback`, `notes`, `note NAME`, `forget NAME` and
 `forget all`; `set keep_notes=no` is the switch. `helped` waits until the note is written

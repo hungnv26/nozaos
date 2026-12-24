@@ -1,0 +1,9 @@
+[Unit]
+Description=NozaOS Assistant: look at the PC now and then
+
+[Timer]
+OnStartupSec=15min
+OnUnitInactiveSec=6h
+
+[Install]
+WantedBy=timers.target

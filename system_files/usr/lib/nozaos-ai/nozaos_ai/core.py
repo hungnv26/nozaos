@@ -13,7 +13,7 @@ from . import assistant, checkups, config, free, keys, levels, notes
 from .broker import Broker
 from .history import History
 from .i18n import _, ngettext
-from .provider import SERVICES, Provider, ProviderError
+from .provider import SERVICES, Provider, ProviderError, starter
 
 NOT_SET_UP = _("The assistant is not set up yet. Open Settings > AI and choose where its answers come from.")
 # D-Bus callers give up after 25 seconds, so slow calls answer before that.
@@ -137,6 +137,8 @@ class Core:
         result = self._patiently(lambda: {"ok": True, "models": provider.models(), "message": ""},
                                  _("The service did not answer in time."))
         result.setdefault("models", [])
+        # The one to offer first, for a set-up in one step.
+        result["starter"] = starter(settings["url"], result["models"])
         return result
 
     # -- conversations ------------------------------------------------------

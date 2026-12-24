@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. settings_pages/ai/ui/main.qml
+msgid "Ask about this page"
+msgstr "Hỏi về trang này"
+
+#. settings_pages/ai/ui/main.qml
 msgid "Saved."
 msgstr "Đã lưu."
 
@@ -241,6 +245,10 @@ msgstr "Cho trợ lý giải thích các lượt kiểm tra máy tính (gửi k�
 #. settings_pages/ai/ui/main.qml
 msgid "Let the assistant open apps, change settings and find files"
 msgstr "Cho trợ lý mở ứng dụng, đổi thiết lập và tìm tệp"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Let the assistant offer help in a notification when the disk is almost full, an app keeps crashing or an update is waiting (it looks at this PC only; nothing is sent)"
+msgstr "Cho phép trợ lý đề nghị giúp đỡ bằng một thông báo khi ổ đĩa sắp đầy, một ứng dụng liên tục bị lỗi hoặc có bản cập nhật đang chờ (trợ lý chỉ xem trên máy tính này; không có gì được gửi đi)"
 
 #. settings_pages/ai/ui/main.qml
 msgid "How much the assistant does on its own"

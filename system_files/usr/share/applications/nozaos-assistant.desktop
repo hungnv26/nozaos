@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=NozaOS Assistant
+Name[vi]=Trợ lý NozaOS
+GenericName=Assistant
+GenericName[vi]=Trợ lý
+Comment=Ask a question about this PC
+Comment[vi]=Hỏi về máy tính này
+Icon=dialog-messages
+Exec=nozaos-ai panel link %u
+MimeType=x-scheme-handler/nozaos-ask;
+Categories=Utility;
+Keywords=ai;assistant;help;ask;chat;
+Keywords[vi]=ai;trợ lý;giúp;hỏi;trò chuyện;
+StartupNotify=false
+X-KDE-Shortcuts=F35,Meta+Shift+F35

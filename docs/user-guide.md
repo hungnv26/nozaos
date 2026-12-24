@@ -116,17 +116,37 @@ Windows catalogue.
 
 ## NozaOS Assistant
 
-The speech-bubble button on the taskbar, next to search, opens **NozaOS Assistant**. So does
-**Win+C**.
+The box **Ask NozaOS…** on the taskbar is **NozaOS Assistant**. Click it, type a question
+in your own words ("turn on dark mode", "why is my PC slow?") and press Enter: the panel
+opens with the question already asked. **Win+C** opens the panel too, and so does the
+assistant key that newer keyboards have. On a narrow screen the box is a speech-bubble
+button instead.
+
+You do not have to go to the taskbar to reach it:
+
+- **In Files**, right-click a file or folder and choose **Ask the assistant**. The panel
+  opens knowing which file you mean (its name and folder; the file itself is not read
+  unless you ask for that and your level allows it).
+- **In Settings**, the NozaOS pages have **Ask about this page** at the top right.
+- **A notification may offer help** when the disk is almost full, an app keeps crashing,
+  or an update has waited days for a restart. **Take a look** opens the assistant with
+  that check-up; **Not now** closes it. There is at most one such notice a day.
+  **Stop these notices** ends them, and the switch for them is in **Settings > AI**.
+  To find these things the assistant looks at this PC only; nothing is sent anywhere.
 
 **PC check-ups work at once, with nothing set up.** The buttons at the bottom of the
 panel (Slow PC, Wi-Fi and network, Disk space, Crashed apps, Updates) look at the PC and
 say what they found in plain words. Nothing is sent anywhere.
 
-**To ask questions, the assistant needs an AI service.** NozaOS does not come with one.
-Open **Settings > AI** and choose where the answers come from:
+**To ask questions, the assistant needs an AI service.** NozaOS does not come with one;
+you use an account of your own, and the service charges you for what you use. The quick
+way is the page **Meet your assistant** in the **NozaOS Tips** app, which opens at your
+first sign-in: pick the service, paste the key from your account, and press **Save and
+try**. Everything else is in **Settings > AI**, where you choose where the answers come
+from:
 
-- **An online service:** the address, key and model name the service gives you.
+- **An online service:** pick it from the list (or "Another service" and its address), then the key
+  and the model.
 - **Another computer on my network:** the address of a computer at home or at work that
   runs AI models (for example `192.168.1.20:11434`), and a model that it has.
 

@@ -50,6 +50,27 @@ SERVICES = (
     {"name": "OpenRouter", "url": "https://openrouter.ai/api/v1"},
 )
 
+# Which model to offer first when a service is set up in one step (the
+# first start). Names change too often to write one down: of the models the
+# service lists, the newest whose name starts with the first of these that
+# any name starts with. The person can pick another.
+STARTERS = {
+    "api.anthropic.com": ("claude-sonnet", "claude-opus", "claude-haiku", "claude"),
+    "api.openai.com": ("gpt-5", "gpt-4o", "gpt-4", "gpt"),
+    "generativelanguage.googleapis.com": ("models/gemini-2.5-flash", "gemini-2.5-flash", "models/gemini", "gemini"),
+}
+
+
+def starter(url, names):
+    """The model to offer first of `names`, "" when there is nothing to go by."""
+    host = urllib.parse.urlsplit(url).hostname or ""
+    for start in STARTERS.get(host, ()):
+        fitting = sorted(name for name in names if name.startswith(start))
+        if fitting:
+            return fitting[-1]
+    return ""
+
+
 # What a service asks for when its models are listed, on top of the interface
 # they all share. Claude's address answers chat in the shared way, but lists
 # its models only for a request that names a version of its own interface, and

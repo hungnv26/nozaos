@@ -1,0 +1,11 @@
+# The assistant looks at the PC (disk space, crashed apps, updates) and
+# offers help in a notification when something is wrong. Nothing is sent
+# anywhere. Settings > AI has the switch. See nozaos_ai/notices.py.
+[Unit]
+Description=NozaOS Assistant: offer help when something is wrong
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nozaos-ai notice
+# The notice waits for a click for a quarter of an hour.
+TimeoutStartSec=20min

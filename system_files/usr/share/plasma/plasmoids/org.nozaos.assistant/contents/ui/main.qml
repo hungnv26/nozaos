@@ -1,9 +1,14 @@
 /*
     The NozaOS Assistant.
 
-    A button on the taskbar that opens a panel with a conversation, the PC
-    check-ups and a field to type in. This file holds what the panel shows and
-    talks to the AI core; AssistantPanel.qml and the files it uses draw it.
+    A box on the taskbar to type a question into ("Ask NozaOS…"), and a panel
+    with a conversation, the PC check-ups and a field to type in. This file
+    holds what the panel shows and talks to the AI core; AskBox.qml draws the
+    box, AssistantPanel.qml and the files it uses draw the panel.
+
+    The panel can also be opened from outside (a file's right-click menu, a
+    Settings page, a notice that offers help): the AI core passes such a
+    request on as its signal "Opened"; see handle() and nozaos_ai/panel.py.
 
     The AI core is a service of its own (docs/ai-interface.md). Every call to
     it takes strings and gives one string back, most of them JSON. An answer
@@ -51,6 +56,16 @@ PlasmoidItem {
     // The question with Allow and Don't allow that is open, if any.
     property string confirmId: ""
     property int confirmKey: -1
+
+    // What came with a request from outside the panel (see handle()):
+    // what the person was looking at, which goes along with their next
+    // question and is shown above the field until then;
+    property string about: ""
+    // words for the field, which the panel takes as soon as it is there;
+    property string draft: ""
+    // and a question, or a check-up, that waits for the service.
+    property string waitingQuestion: ""
+    property string waitingCheckup: ""
 
     property int lastKey: 0
     readonly property alias messages: messages
@@ -158,8 +173,49 @@ PlasmoidItem {
             settings = reply;
             service = "ready";
             if (checkups.length === 0)
-                call("Checkups", [], list => checkups = parse(list) ?? []);
+                call("Checkups", [], list => {
+                    checkups = parse(list) ?? [];
+                    tryWaiting();
+                });
+            tryWaiting();
         });
+    }
+
+    // A request from outside the panel, or from the box on the taskbar:
+    // { ask, fill, about, checkup }, each of them optional. The panel opens.
+    function handle(request) {
+        if (typeof request.about === "string" && request.about !== "")
+            about = request.about;
+        if (typeof request.fill === "string" && request.fill !== "")
+            draft = request.fill;
+        if (typeof request.checkup === "string" && request.checkup !== "")
+            waitingCheckup = request.checkup;
+        if (typeof request.ask === "string" && request.ask !== "")
+            waitingQuestion = request.ask;
+        expanded = true;
+        if (service === "ready")
+            tryWaiting();
+        refresh();
+    }
+
+    // Asks the question, and runs the check-up, that a request left waiting.
+    function tryWaiting() {
+        if (service !== "ready")
+            return;
+        if (waitingCheckup !== "" && checkups.length > 0) {
+            const wanted = checkups.find(entry => entry.name === waitingCheckup);
+            waitingCheckup = "";
+            if (wanted)
+                runCheckup(wanted.name, wanted.title ?? wanted.name);
+        }
+        if (waitingQuestion === "" || answering)
+            return;
+        const question = waitingQuestion;
+        waitingQuestion = "";
+        // Not set up: the question stays in the field, under the notice
+        // that says what is missing.
+        if (!send(question))
+            draft = question;
     }
 
     function retry() {
@@ -196,6 +252,7 @@ PlasmoidItem {
             call("Cancel", [request], null, () => {});
         endAnswer("");
         messages.clear();
+        about = "";
         conversation = "";
         if (service === "ready")
             call("NewConversation", [], id => conversation = id);
@@ -206,8 +263,11 @@ PlasmoidItem {
         const question = text.trim();
         if (question === "" || answering || !configured || service !== "ready")
             return false;
-        append("user", { "text": question });
-        startAnswer("Ask", () => [conversation, question], null);
+        // What the person was looking at goes first, on a line of its own.
+        const whole = about !== "" ? i18n("About: %1", about) + "\n" + question : question;
+        about = "";
+        append("user", { "text": whole });
+        startAnswer("Ask", () => [conversation, whole], null);
         return true;
     }
 
@@ -298,6 +358,7 @@ PlasmoidItem {
         request = "";
         answerKey = -1;
         asking = false;
+        tryWaiting();
     }
 
     function stop() {
@@ -446,6 +507,22 @@ PlasmoidItem {
         id: commands
         engine: "executable"
         onNewData: (source, data) => disconnectSource(source)
+    }
+
+    // "Opened": something outside the panel asks for it (panel.py).
+    DBus.SignalWatcher {
+        busType: DBus.BusType.Session
+        service: "org.nozaos.AI"
+        path: "/org/nozaos/AI"
+        iface: "org.nozaos.AI1"
+
+        function dbusOpened(request) {
+            root.handle(root.parse(String(request)) ?? {});
+        }
+    }
+
+    compactRepresentation: AskBox {
+        assistant: root
     }
 
     fullRepresentation: AssistantPanel {

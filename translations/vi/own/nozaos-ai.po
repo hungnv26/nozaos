@@ -714,6 +714,7 @@ msgid "Moving closer to the router helps."
 msgstr "Hãy đưa máy tính lại gần router hơn."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/checkups.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
 msgid "The disk is almost full: {free} free of {total}."
 msgstr "Đĩa sắp đầy: còn trống {free} trên {total}."
 
@@ -824,7 +825,7 @@ msgid ""
 "  status                 what is set up\n"
 "  set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
-"                         keep_notes=yes|no\n"
+"                         keep_notes=yes|no  notices=yes|no\n"
 "  level                  how much the assistant does without asking\n"
 "  level 1|2|3|4          change it (3 and 4 ask for your password)\n"
 "  do ACTION [NAME=VALUE ...]\n"
@@ -846,6 +847,14 @@ msgid ""
 "  note NAME              show one note\n"
 "  forget NAME            remove one note; \"forget all\" removes every note\n"
 "  skills                 list the guides the assistant can read\n"
+"  panel                  open the assistant's panel on the taskbar\n"
+"  panel ask \"QUESTION\"   open it and ask\n"
+"  panel fill \"WORDS\"     open it with these words in the field\n"
+"  panel file PATH        open it knowing which file you mean\n"
+"  panel page NAME        open it knowing which Settings page you mean\n"
+"  panel checkup NAME     open it and run a check-up\n"
+"  notice                 look at the PC and offer help if something is wrong\n"
+"                         (run by the desktop now and then)\n"
 "  serve                  run the service (started by the desktop itself)\n"
 msgstr ""
 "nozaos-ai [--direct] LỆNH\n"
@@ -853,7 +862,7 @@ msgstr ""
 "  status                 những gì đã được thiết lập\n"
 "  set TÊN=GIÁ_TRỊ ...    kind=off|online|network  url=ĐỊA_CHỈ  model=TÊN\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
-"                         keep_notes=yes|no\n"
+"                         keep_notes=yes|no  notices=yes|no\n"
 "  level                  trợ lý tự làm đến đâu mà không hỏi\n"
 "  level 1|2|3|4          đổi mức đó (mức 3 và 4 hỏi mật khẩu của bạn)\n"
 "  do HÀNH_ĐỘNG [TÊN=GIÁ_TRỊ ...]\n"
@@ -875,6 +884,14 @@ msgstr ""
 "  note TÊN               xem một ghi chú\n"
 "  forget TÊN             xoá một ghi chú; \"forget all\" xoá mọi ghi chú\n"
 "  skills                 liệt kê các hướng dẫn mà trợ lý có thể đọc\n"
+"  panel                  mở bảng trợ lý trên thanh tác vụ\n"
+"  panel ask \"CÂU HỎI\"    mở bảng và hỏi\n"
+"  panel fill \"CHỮ\"       mở bảng với những chữ này trong ô nhập\n"
+"  panel file ĐƯỜNG_DẪN   mở bảng và cho trợ lý biết bạn nói về tệp nào\n"
+"  panel page TÊN         mở bảng và cho trợ lý biết bạn nói về trang Cài đặt nào\n"
+"  panel checkup TÊN      mở bảng và chạy một lượt kiểm tra\n"
+"  notice                 xem qua máy tính và đề nghị giúp nếu có gì không ổn\n"
+"                         (hệ thống tự chạy lệnh này thỉnh thoảng)\n"
 "  serve                  chạy dịch vụ (hệ thống tự khởi động dịch vụ này)\n"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
@@ -892,6 +909,10 @@ msgstr "Thiết lập được viết theo dạng TÊN=GIÁ_TRỊ."
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Check-ups: {names}"
 msgstr "Các lượt kiểm tra: {names}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "The assistant's panel could not be reached."
+msgstr "Không mở được bảng trợ lý."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "The AI service could not be reached. Try: nozaos-ai --direct {command}"
@@ -952,6 +973,10 @@ msgstr "Mức kiểm soát: {level}, {name}"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Notes about what worked are kept: {answer}"
 msgstr "Lưu ghi chú về những gì đã hiệu quả: {answer}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Notices that offer help: {answer}"
+msgstr "Thông báo đề nghị giúp đỡ: {answer}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Write {item} as NAME=VALUE."
@@ -1190,6 +1215,78 @@ msgstr "Một vấn đề trên máy tính này"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/notes.py
 msgid "The answer that helped: {text}"
 msgstr "Câu trả lời hữu ích: {text}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "NozaOS Assistant"
+msgstr "Trợ lý NozaOS"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "The disk is almost full"
+msgstr "Ổ đĩa sắp đầy"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "An app keeps crashing"
+msgstr "Một ứng dụng liên tục bị lỗi"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "An update is waiting"
+msgstr "Có bản cập nhật đang chờ"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "An update has been waiting for a restart for {days} days."
+msgstr "Một bản cập nhật đã chờ khởi động lại {days} ngày nay."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "Take a look"
+msgstr "Xem thử"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "Not now"
+msgstr "Để sau"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "Stop these notices"
+msgstr "Tắt các thông báo này"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "The assistant can help with this."
+msgstr "Trợ lý có thể giúp bạn việc này."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "These notices are switched off"
+msgstr "Đã tắt các thông báo này"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "Settings > AI switches them on again."
+msgstr "Bật lại trong Cài đặt > AI."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "Notices are switched off."
+msgstr "Thông báo đang tắt."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "Subjects: {names}"
+msgstr "Các chủ đề: {names}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+msgid "Nothing to tell."
+msgstr "Không có gì cần báo."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/panel.py
+msgid "folder"
+msgstr "thư mục"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/panel.py
+msgid "file"
+msgstr "tệp"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/panel.py
+msgid "The {kind} \"{name}\" in {folder}"
+msgstr "{kind} \"{name}\" trong {folder}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/panel.py
+msgid "The Settings page \"{name}\""
+msgstr "Trang Cài đặt \"{name}\""
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
 msgid "That address is not written the way an address should be."

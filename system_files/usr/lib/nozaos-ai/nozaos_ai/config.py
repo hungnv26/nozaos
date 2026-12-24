@@ -28,6 +28,10 @@ DEFAULTS = {
     # May the assistant keep notes about what worked on this PC, and read
     # them again later? Off: no note is written and none is read. See notes.py.
     "keep_notes": True,
+    # May the assistant look at the PC now and then and offer help in a
+    # notification (a full disk, an app that keeps crashing, an update that
+    # waits)? Nothing is sent anywhere for that. See notices.py.
+    "notices": True,
 }
 
 

@@ -1,0 +1,6 @@
+// NozaOS: the usual keyboard rules, plus one small addition for every
+// keyboard: the assistant key (see ../symbols/nozaos).
+! include %S/evdev
+
+! model		=	symbols
+  *		=	+nozaos(assistant)

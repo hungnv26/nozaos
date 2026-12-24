@@ -9,6 +9,70 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "Meet your assistant"
+msgstr "Làm quen với trợ lý"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "The box \"Ask NozaOS…\" on the taskbar takes questions in your own words: \"turn on dark mode\", \"why is my PC slow?\", \"where is my download?\". To answer, the assistant needs an AI service that you have an account with. You can skip this and set it up later in Settings > AI; the PC check-ups work without it."
+msgstr "Ô \"Hỏi NozaOS…\" trên thanh tác vụ nhận câu hỏi bằng lời của chính bạn: \"bật chế độ tối\", \"sao máy tôi chậm?\", \"tệp tôi vừa tải về ở đâu?\". Để trả lời, trợ lý cần một dịch vụ AI mà bạn có tài khoản. Bạn có thể bỏ qua bước này và thiết lập sau trong Cài đặt > AI; các lượt kiểm tra máy tính vẫn chạy được mà không cần dịch vụ."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "The AI service is not running on this PC."
+msgstr "Dịch vụ AI không chạy trên máy tính này."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "Asking the service…"
+msgstr "Đang hỏi dịch vụ…"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "The service listed no models."
+msgstr "Dịch vụ không liệt kê mô hình nào."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "Trying the model…"
+msgstr "Đang thử mô hình…"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "The assistant is ready. Try it: type a question into \"Ask NozaOS…\" on the taskbar."
+msgstr "Trợ lý đã sẵn sàng. Hãy thử: nhập một câu hỏi vào ô \"Hỏi NozaOS…\" trên thanh tác vụ."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "The assistant is set up on this PC. Settings > AI changes the service, the model and how much it may do."
+msgstr "Trợ lý đã được thiết lập trên máy tính này. Cài đặt > AI là nơi đổi dịch vụ, mô hình và mức độ trợ lý được phép làm."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "AI service:"
+msgstr "Dịch vụ AI:"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "Key:"
+msgstr "Khoá:"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "Paste the key from your account with the service"
+msgstr "Dán khoá lấy từ tài khoản của bạn ở dịch vụ"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "Model:"
+msgstr "Mô hình:"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "Save and try"
+msgstr "Lưu và thử"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "More choices in Settings > AI"
+msgstr "Thêm lựa chọn trong Cài đặt > AI"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "The key is kept in this PC's password store. Your questions go to the service you picked, under its own terms, and that service charges you for what you use. NozaOS adds nothing to it and sees none of it."
+msgstr "Khoá được giữ trong kho mật khẩu của máy tính này. Câu hỏi của bạn được gửi đến dịch vụ bạn chọn, theo điều khoản của chính dịch vụ đó, và dịch vụ đó tính tiền cho phần bạn dùng. NozaOS không thêm gì vào và không nhìn thấy gì trong đó."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml
+msgid "Not now? Go on to the next page. Nothing is sent anywhere until a service is set up."
+msgstr "Chưa muốn làm bây giờ? Hãy sang trang kế tiếp. Không có gì được gửi đi đâu cho đến khi một dịch vụ được thiết lập."
+
 #. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
 msgid "Where things are"
 msgstr "Mọi thứ nằm ở đâu"
@@ -28,6 +92,22 @@ msgstr "Phím Windows"
 #. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
 msgid "Your pinned apps, recent files and search. The power button is at its bottom right."
 msgstr "Ứng dụng đã ghim, tệp gần đây và tìm kiếm. Nút nguồn nằm ở góc dưới bên phải."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Assistant"
+msgstr "Trợ lý"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "Type a question into \"Ask NozaOS…\" on the taskbar and press Enter. Stuck on a file? Right-click it and choose \"Ask the assistant\". The NozaOS pages of Settings have \"Ask about this page\"."
+msgstr "Nhập câu hỏi vào ô \"Hỏi NozaOS…\" trên thanh tác vụ rồi nhấn Enter. Gặp khó với một tệp? Nhấp chuột phải vào tệp và chọn \"Hỏi trợ lý\". Các trang của NozaOS trong Cài đặt có nút \"Hỏi về trang này\"."
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "All apps"
+msgstr "Tất cả ứng dụng"
+
+#. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
+msgid "The button with nine dots on the taskbar shows every app on one screen. Type a few letters to find one; right-click an app to pin it to the taskbar."
+msgstr "Nút có chín chấm trên thanh tác vụ hiện mọi ứng dụng trên một màn hình. Nhập vài chữ để tìm; nhấp chuột phải vào một ứng dụng để ghim vào thanh tác vụ."
 
 #. system_files/usr/share/plasma/plasma-welcome/extra-pages/01-NozaOSBasics.qml
 msgid "Files"

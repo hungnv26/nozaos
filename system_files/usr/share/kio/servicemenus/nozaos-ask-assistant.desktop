@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Service
+MimeType=all/all;
+Actions=ask
+X-KDE-Priority=TopLevel
+
+[Desktop Action ask]
+Name=Ask the assistant
+Name[vi]=Hỏi trợ lý
+Icon=dialog-messages
+Exec=nozaos-ai panel file %f

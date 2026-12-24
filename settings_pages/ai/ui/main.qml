@@ -15,11 +15,27 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasma5support as P5Support
 import org.kde.kcmutils as KCM
 import org.kde.plasma.workspace.dbus as DBus
 
 KCM.SimpleKCM {
     id: page
+
+    // Opens the assistant, which is told which page this is.
+    actions: [
+        Kirigami.Action {
+            text: i18n("Ask about this page")
+            icon.name: "dialog-messages"
+            onTriggered: assistantOpener.connectSource("nozaos-ai panel page '" + page.title.replace(/'/g, "'\\''") + "'")
+        }
+    ]
+
+    P5Support.DataSource {
+        id: assistantOpener
+        engine: "executable"
+        onNewData: (source, data) => disconnectSource(source)
+    }
 
     // Does the AI service answer? "": not asked yet, "yes", "no".
     property string service: ""
@@ -33,6 +49,7 @@ KCM.SimpleKCM {
             "level": 2,
             "levels": [],
             "keep_notes": true,
+            "notices": true,
             "has_key": false,
             "configured": false
         })
@@ -174,6 +191,8 @@ KCM.SimpleKCM {
         levelChooser.show(saved.level === undefined ? 2 : saved.level);
         // Only a service from before notes leaves this out; it keeps none.
         notesSwitch.checked = saved.keep_notes === true;
+        // Only a service from before notices leaves this out; it shows none.
+        noticesSwitch.checked = saved.notices === true;
     }
 
     function choose(newKind) {
@@ -587,6 +606,12 @@ KCM.SimpleKCM {
                 id: actionsSwitch
                 label: i18n("Let the assistant open apps, change settings and find files")
                 onChosen: page.setOne("allow_actions", checked)
+            }
+
+            SwitchRow {
+                id: noticesSwitch
+                label: i18n("Let the assistant offer help in a notification when the disk is almost full, an app keeps crashing or an update is waiting (it looks at this PC only; nothing is sent)")
+                onChosen: page.setOne("notices", checked)
             }
 
             // How much the assistant does without asking.

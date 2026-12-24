@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. settings_pages/security/ui/main.qml
+msgid "Ask about this page"
+msgstr "Hỏi về trang này"
+
+#. settings_pages/security/ui/main.qml
 msgid "The firewall was not changed: administrator rights were not given."
 msgstr "Tường lửa không thay đổi: chưa được cấp quyền quản trị viên."
 

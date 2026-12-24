@@ -15,6 +15,7 @@ import dbus.mainloop.glib
 import dbus.service
 from gi.repository import GLib
 
+from . import panel
 from .core import Core
 from .i18n import _
 
@@ -63,6 +64,17 @@ class Service(dbus.service.Object):
             GLib.idle_add(lambda: reply(text) and False)
 
         threading.Thread(target=run, daemon=True).start()
+
+    # -- the panel --------------------------------------------------------
+    @dbus.service.signal(INTERFACE, signature="s")
+    def Opened(self, request):
+        """Tells the assistant's panel to open. The request is JSON; see panel.py."""
+
+    @method("s")
+    def Open(self, request, reply, error):
+        self.last_used = time.monotonic()
+        self.Opened(json.dumps(panel.clean(_json(request, {}))))
+        reply(json.dumps({"ok": True}))
 
     # -- settings ---------------------------------------------------------
     @method()

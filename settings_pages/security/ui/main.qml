@@ -24,6 +24,21 @@ import org.kde.plasma.plasma5support as P5Support
 KCM.SimpleKCM {
     id: page
 
+    // Opens the assistant, which is told which page this is.
+    actions: [
+        Kirigami.Action {
+            text: i18n("Ask about this page")
+            icon.name: "dialog-messages"
+            onTriggered: assistantOpener.connectSource("nozaos-ai panel page '" + page.title.replace(/'/g, "'\\''") + "'")
+        }
+    ]
+
+    P5Support.DataSource {
+        id: assistantOpener
+        engine: "executable"
+        onNewData: (source, data) => disconnectSource(source)
+    }
+
     // What nozaos-security-status printed, or null until it has answered.
     property var protection: null
     // True while the status script is running, and whether to run it once

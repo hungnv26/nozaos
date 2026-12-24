@@ -9,6 +9,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AskBox.qml
+msgid "Ask a question about this PC"
+msgstr "Hỏi về máy tính này"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AskBox.qml
+msgid "Ask NozaOS…"
+msgstr "Hỏi NozaOS…"
+
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "Retry"
 msgstr "Thử lại"
@@ -63,8 +71,29 @@ msgid "It needs an AI service to answer; the PC check-ups below work without one
 msgstr "Trợ lý cần một dịch vụ AI để trả lời; các lượt kiểm tra máy tính bên dưới vẫn dùng được khi không có dịch vụ."
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Turn on dark mode"
+msgstr "Bật chế độ tối"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Why is my PC slow?"
+msgstr "Sao máy tôi chậm?"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Open Files"
+msgstr "Mở ứng dụng Tệp"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "PC check-ups"
 msgstr "Kiểm tra máy tính"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "About: %1"
+msgstr "Về: %1"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Leave this out"
+msgstr "Bỏ phần này"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "Ask about this PC"

@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. settings_pages/windowsapps/ui/main.qml
+msgid "Ask about this page"
+msgstr "Hỏi về trang này"
+
+#. settings_pages/windowsapps/ui/main.qml
 msgid "Choose a Windows program or installer"
 msgstr "Chọn một chương trình hoặc trình cài đặt Windows"
 

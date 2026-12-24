@@ -36,6 +36,16 @@ PlasmaExtras.Representation {
             input.clear();
     }
 
+    // Words that came from outside the panel go into the field.
+    function takeDraft() {
+        if (assistant.draft === "")
+            return;
+        input.text = assistant.draft;
+        input.cursorPosition = input.length;
+        assistant.draft = "";
+        input.forceActiveFocus();
+    }
+
     Window.onVisibilityChanged: {
         if (Window.visibility !== Window.Hidden)
             assistant.refresh();
@@ -55,6 +65,10 @@ PlasmaExtras.Representation {
         function onAdded() {
             conversation.follow = true;
             conversation.toEnd();
+        }
+
+        function onDraftChanged() {
+            panel.takeDraft();
         }
     }
 
@@ -237,10 +251,14 @@ PlasmaExtras.Representation {
                 running: visible
             }
 
-            PlasmaExtras.PlaceholderMessage {
+            ColumnLayout {
                 anchors.centerIn: parent
                 width: parent.width - Kirigami.Units.gridUnit * 4
                 visible: panel.empty && panel.assistant.service !== "starting"
+                spacing: Kirigami.Units.largeSpacing
+
+            PlasmaExtras.PlaceholderMessage {
+                Layout.fillWidth: true
                 iconName: panel.unreachable ? "data-warning" : "dialog-messages"
                 text: panel.unreachable ? i18n("The AI service is not running on this PC.")
                     : panel.assistant.configured ? i18n("How can I help?")
@@ -249,6 +267,23 @@ PlasmaExtras.Representation {
                     : panel.assistant.configured ? i18n("Ask a question about this PC, or pick a check-up below.")
                     : i18n("It needs an AI service to answer; the PC check-ups below work without one.")
                 helpfulAction: panel.unreachable ? retryAction : panel.assistant.configured ? null : settingsAction
+            }
+
+                // Three things to try, for someone who has not asked yet.
+                Repeater {
+                    model: panel.ready && panel.assistant.configured
+                        ? [i18n("Turn on dark mode"), i18n("Why is my PC slow?"), i18n("Open Files")] : []
+
+                    PlasmaComponents.Button {
+                        required property string modelData
+
+                        Layout.alignment: Qt.AlignHCenter
+                        text: modelData
+                        icon.name: "go-next"
+                        enabled: !panel.assistant.answering
+                        onClicked: panel.assistant.send(modelData)
+                    }
+                }
             }
         }
 
@@ -298,7 +333,39 @@ PlasmaExtras.Representation {
     footer: PlasmaExtras.PlasmoidHeading {
         position: PlasmaComponents.ToolBar.Footer
 
-        contentItem: RowLayout {
+        contentItem: ColumnLayout {
+            spacing: Kirigami.Units.smallSpacing
+
+            // What the person was looking at when they asked for the
+            // assistant; it goes along with the next question.
+            RowLayout {
+                Layout.fillWidth: true
+                visible: panel.assistant.about !== ""
+                spacing: Kirigami.Units.smallSpacing
+
+                PlasmaComponents.Label {
+                    Layout.fillWidth: true
+                    text: i18n("About: %1", panel.assistant.about)
+                    textFormat: Text.PlainText
+                    font: Kirigami.Theme.smallFont
+                    elide: Text.ElideMiddle
+                    opacity: 0.75
+                }
+
+                PlasmaComponents.ToolButton {
+                    icon.name: "dialog-close"
+                    text: i18n("Leave this out")
+                    display: PlasmaComponents.AbstractButton.IconOnly
+                    onClicked: panel.assistant.about = ""
+
+                    PlasmaComponents.ToolTip.text: text
+                    PlasmaComponents.ToolTip.visible: hovered
+                    PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+                }
+            }
+
+          RowLayout {
+            Layout.fillWidth: true
             spacing: Kirigami.Units.smallSpacing
 
             PlasmaComponents.ScrollView {
@@ -339,8 +406,12 @@ PlasmaExtras.Representation {
                     input.forceActiveFocus();
                 }
             }
+          }
         }
     }
 
-    Component.onCompleted: input.forceActiveFocus()
+    Component.onCompleted: {
+        input.forceActiveFocus();
+        takeDraft();
+    }
 }

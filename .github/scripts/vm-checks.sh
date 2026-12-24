@@ -1181,6 +1181,131 @@ if ((!on_pc)); then
     check "An account from before keeps the pins it chose itself" own_pins_are_kept
 fi
 
+### The assistant as the centre of the desktop (change plan 15a, 15b, 15d, 15e)
+# The box on the taskbar is the assistant's own widget in its small form
+# (its QML errors are looked for by "The assistant loads without QML errors").
+ask_box_is_there() {
+    local ui=/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui
+    [[ -s "${ui}/AskBox.qml" ]] || { echo "AskBox.qml is missing"; return 1; }
+    grep -q 'compactRepresentation: AskBox' "${ui}/main.qml" || { echo "main.qml does not show the box"; return 1; }
+}
+# Other programs open the panel through the service: it must offer the way
+# in, and a request that is not understood must be refused, not passed on.
+panel_can_be_opened_from_outside() {
+    local offered
+    offered="$(busctl --user --timeout=30 introspect org.nozaos.AI /org/nozaos/AI org.nozaos.AI1)" || return 1
+    grep -q '^\.Open ' <<< "${offered}" || { echo "the service has no Open"; return 1; }
+    grep -q '^\.Opened ' <<< "${offered}" || { echo "the service has no Opened signal"; return 1; }
+    if ai panel nonsense words > /dev/null 2>&1; then
+        echo "'nozaos-ai panel nonsense words' was accepted"
+        return 1
+    fi
+}
+# A link (nozaos-ask:) goes to the assistant's own entry among the apps, and
+# Files offers "Ask the assistant" on a right-click.
+assistant_entries() {
+    local handler menu=/usr/share/kio/servicemenus/nozaos-ask-assistant.desktop
+    handler="$(xdg-mime query default x-scheme-handler/nozaos-ask)"
+    [[ "${handler}" == "nozaos-assistant.desktop" ]] || { echo "nozaos-ask: links go to '${handler}'"; return 1; }
+    has_line 'Exec=nozaos-ai panel link %u' /usr/share/applications/nozaos-assistant.desktop || return 1
+    has_line 'Exec=nozaos-ai panel file %f' "${menu}" || return 1
+    has_line 'Name[vi]=Hỏi trợ lý' "${menu}"
+}
+# The assistant key of newer keyboards. It arrives as Win + Shift + F23 (key
+# code 193 + 8), or as a key of its own (583 + 8), and the desktop has no
+# name for what the stock keyboard map makes of it; NozaOS's addition to the
+# map turns both into F35, and F35 starts the assistant. Seen on the X280
+# before this was added: the key did nothing at all.
+assistant_key_in_the_map() {
+    python3 - << 'PYTHON'
+import ctypes, ctypes.util, sys
+xkb = ctypes.CDLL(ctypes.util.find_library("xkbcommon") or "libxkbcommon.so.0")
+class Names(ctypes.Structure):
+    _fields_ = [(name, ctypes.c_char_p) for name in ("rules", "model", "layout", "variant", "options")]
+xkb.xkb_context_new.restype = ctypes.c_void_p
+xkb.xkb_context_new.argtypes = [ctypes.c_int]
+xkb.xkb_keymap_new_from_names.restype = ctypes.c_void_p
+xkb.xkb_keymap_new_from_names.argtypes = [ctypes.c_void_p, ctypes.POINTER(Names), ctypes.c_int]
+xkb.xkb_keymap_key_get_syms_by_level.argtypes = [
+    ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
+    ctypes.POINTER(ctypes.POINTER(ctypes.c_uint32))]
+F23, F35 = 0xFFD4, 0xFFE0
+problems = []
+for layout in (b"us", b"us,vn", b"de"):
+    keymap = xkb.xkb_keymap_new_from_names(xkb.xkb_context_new(0), ctypes.byref(Names(b"evdev", None, layout, None, None)), 0)
+    if not keymap:
+        sys.exit(f"the keyboard map for {layout.decode()} does not compile")
+    def sym(code, level):
+        syms = ctypes.POINTER(ctypes.c_uint32)()
+        count = xkb.xkb_keymap_key_get_syms_by_level(keymap, code, 0, level, ctypes.byref(syms))
+        return syms[0] if count == 1 else 0
+    got = (sym(193 + 8, 0), sym(193 + 8, 1), sym(583 + 8, 0))
+    if got != (F23, F35, F35):
+        problems.append(f"{layout.decode()}: F23 alone, with Win + Shift, and the assistant key give {[hex(s) for s in got]}")
+if problems:
+    sys.exit("; ".join(problems))
+PYTHON
+}
+# F35 (0x01000052) and, for a desktop that keeps Win + Shift with it,
+# Win + Shift + F35 belong to the assistant's entry.
+assistant_key_starts_assistant() {
+    local key answer
+    for key in "$((0x01000052))" "$((0x13000052))"; do
+        answer="$(busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel action i "${key}" 2>&1)"
+        [[ "${answer}" == *'"nozaos-assistant.desktop"'* ]] || { echo "key ${key} runs: ${answer}"; return 1; }
+    done
+}
+# The first-start page of the Tips app. The app is started here and stopped
+# again by its process number; its own lines are read for the page's errors.
+meet_your_assistant_page() {
+    local page=/usr/share/plasma/plasma-welcome/extra-pages/00-NozaOSAssistant.qml log="${WORK}/tips.log" app status=0
+    [[ -s "${page}" ]] || { echo "the page is missing"; return 1; }
+    QT_FORCE_STDERR_LOGGING=1 plasma-welcome > "${log}" 2>&1 &
+    app=$!
+    sleep 8
+    kill -0 "${app}" 2> /dev/null || { echo "the Tips app did not stay open"; status=1; }
+    kill "${app}" 2> /dev/null
+    wait "${app}" 2> /dev/null
+    if grep -E '00-NozaOSAssistant.*(Error|is not a type|not installed|Cannot assign|unavailable|ReferenceError|TypeError)' "${log}"; then
+        status=1
+    fi
+    return "${status}"
+}
+# The notices that offer help: what one would say is worked out here without
+# showing anything ("dry-run"), the setting can be switched off and on, and
+# the desktop runs the look by a timer.
+notices_work() {
+    local line was
+    line="$(ai notice pretend disk dry-run)" || return 1
+    [[ "${line}" == *"The disk is almost full"*"Take a look"* ]] || { echo "the notice reads: ${line}"; return 1; }
+    was="$(ai status | grep -c 'Notices that offer help: yes')"
+    ai set notices=no > /dev/null || return 1
+    line="$(ai notice pretend disk dry-run)"
+    if ((was)); then ai set notices=yes > /dev/null; fi
+    [[ "${line}" == "Notices are switched off." ]] || { echo "switched off, it still says: ${line}"; return 1; }
+}
+notice_timer_runs() {
+    systemctl --user is-active --quiet nozaos-ai-notice.timer || { echo "the timer is $(systemctl --user is-active nozaos-ai-notice.timer)"; return 1; }
+}
+front_door_in_vietnamese() {
+    says plasma_applet_org.nozaos.assistant "Ask NozaOS…" "Hỏi NozaOS…" &&
+        says plasma_applet_org.nozaos.assistant "Why is my PC slow?" "Sao máy tôi chậm?" &&
+        says nozaos-ai "Take a look" "Xem thử" &&
+        says nozaos-ai "Stop these notices" "Tắt các thông báo này" &&
+        says nozaos-tips "Meet your assistant" "Làm quen với trợ lý" &&
+        says kcm_nozaos_update "Ask about this page" "Hỏi về trang này" &&
+        has_line 'Name[vi]=Trợ lý NozaOS' /usr/share/applications/nozaos-assistant.desktop
+}
+check "The taskbar's assistant is the Ask NozaOS box" ask_box_is_there
+check "Other programs can open the assistant's panel, and nonsense is refused" panel_can_be_opened_from_outside
+check "Links to the assistant and the right-click entry in Files are in place" assistant_entries
+check "The keyboard map turns the assistant key into F35" assistant_key_in_the_map
+check "The assistant key starts the assistant" assistant_key_starts_assistant
+check "The Tips app has the Meet your assistant page, without errors" meet_your_assistant_page
+check "A notice that offers help can be worked out, and switched off" notices_work
+check "The timer for the notices is running" notice_timer_runs
+check "Vietnamese: the ask box, the notices and the first-start page" front_door_in_vietnamese
+
 ### Start-up jobs
 # Fedora's job that marks a start-up as good failed at every sign-in where the
 # boot folder is read-only (incident 2026-12-24), and nothing was looking. It

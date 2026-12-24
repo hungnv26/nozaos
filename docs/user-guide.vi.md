@@ -140,17 +140,37 @@ mới của các bộ phần mềm văn phòng, thiết kế lớn cũng vậy. 
 
 ## Trợ lý NozaOS
 
-Nút hình bong bóng thoại trên thanh tác vụ, cạnh nút tìm kiếm, mở **Trợ lý NozaOS**. Phím
-**Win+C** cũng vậy.
+Ô **Hỏi NozaOS…** trên thanh tác vụ chính là **Trợ lý NozaOS**. Bấm vào ô, nhập câu hỏi
+bằng lời của chính bạn ("bật chế độ tối", "sao máy tôi chậm?") rồi nhấn Enter: bảng trợ lý
+mở ra với câu hỏi đã được hỏi sẵn. Phím **Win+C** cũng mở bảng này, và phím trợ lý trên
+các bàn phím đời mới cũng vậy. Trên màn hình hẹp, ô này thu lại thành một nút hình bong
+bóng thoại.
+
+Bạn không cần quay về thanh tác vụ mới gặp được trợ lý:
+
+- **Trong ứng dụng Tệp**, nhấp chuột phải vào một tệp hoặc thư mục rồi chọn **Hỏi trợ
+  lý**. Bảng mở ra và đã biết bạn nói về tệp nào (tên và thư mục của nó; nội dung tệp
+  không được đọc, trừ khi bạn yêu cầu và mức bạn chọn cho phép).
+- **Trong Cài đặt**, các trang của NozaOS có nút **Hỏi về trang này** ở góc trên bên phải.
+- **Một thông báo có thể đề nghị giúp đỡ** khi ổ đĩa sắp đầy, một ứng dụng liên tục bị
+  lỗi, hoặc một bản cập nhật đã chờ khởi động lại nhiều ngày. **Xem thử** mở trợ lý với
+  lượt kiểm tra đó; **Để sau** đóng thông báo. Mỗi ngày có nhiều nhất một thông báo như
+  vậy. **Tắt các thông báo này** chấm dứt chúng, và công tắc của chúng nằm trong **Cài
+  đặt > AI**. Để tìm ra những việc này, trợ lý chỉ xem trên máy tính này; không có gì
+  được gửi đi đâu cả.
 
 **Các lượt kiểm tra máy tính dùng được ngay, không cần thiết lập gì.** Các nút ở cuối
 bảng (Máy chậm, Wi-Fi và mạng, Dung lượng đĩa, Ứng dụng bị lỗi, Cập nhật) xem xét máy tính
 và nói điều tìm thấy bằng lời lẽ dễ hiểu. Không có gì được gửi đi đâu cả.
 
-**Để đặt câu hỏi, trợ lý cần một dịch vụ AI.** NozaOS không kèm sẵn dịch vụ nào. Mở **Cài
-đặt > AI** và chọn câu trả lời đến từ đâu:
+**Để đặt câu hỏi, trợ lý cần một dịch vụ AI.** NozaOS không kèm sẵn dịch vụ nào; bạn
+dùng tài khoản của chính mình, và dịch vụ tính tiền cho phần bạn dùng. Cách nhanh nhất là
+trang **Làm quen với trợ lý** trong ứng dụng **Mẹo dùng NozaOS**, ứng dụng này tự mở ở lần
+đăng nhập đầu tiên: chọn dịch vụ, dán khoá lấy từ tài khoản của bạn, rồi bấm **Lưu và
+thử**. Mọi thứ khác nằm trong **Cài đặt > AI**, nơi bạn chọn câu trả lời đến từ đâu:
 
-- **Một dịch vụ trực tuyến:** địa chỉ, khoá và tên mô hình mà dịch vụ cấp cho bạn.
+- **Một dịch vụ trực tuyến:** chọn dịch vụ trong danh sách (hoặc "Dịch vụ khác" và địa chỉ
+  của nó), rồi đến khoá và mô hình.
 - **Một máy tính khác trong mạng của tôi:** địa chỉ của một máy tính ở nhà hoặc ở chỗ làm
   đang chạy các mô hình AI (ví dụ `192.168.1.20:11434`), và một mô hình mà máy đó có.
 

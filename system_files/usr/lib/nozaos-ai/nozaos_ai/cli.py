@@ -24,7 +24,7 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
   status                 what is set up
   set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME
                          share_checkups=yes|no  allow_actions=yes|no
-                         keep_notes=yes|no
+                         keep_notes=yes|no  notices=yes|no
   level                  how much the assistant does without asking
   level 1|2|3|4          change it (3 and 4 ask for your password)
   do ACTION [NAME=VALUE ...]
@@ -46,6 +46,14 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
   note NAME              show one note
   forget NAME            remove one note; "forget all" removes every note
   skills                 list the guides the assistant can read
+  panel                  open the assistant's panel on the taskbar
+  panel ask "QUESTION"   open it and ask
+  panel fill "WORDS"     open it with these words in the field
+  panel file PATH        open it knowing which file you mean
+  panel page NAME        open it knowing which Settings page you mean
+  panel checkup NAME     open it and run a check-up
+  notice                 look at the PC and offer help if something is wrong
+                         (run by the desktop now and then)
   serve                  run the service (started by the desktop itself)
 """)
 
@@ -176,6 +184,24 @@ def main(argv=None):
         print(checkups_module.as_text(checkups_module.run_checkup(rest[0])))
         return 0
 
+    if command == "panel":
+        from . import panel
+        request = panel.from_words(rest)
+        if request is None:
+            print(USAGE, file=sys.stderr)
+            return 2
+        if not panel.send(request):
+            print(_("The assistant's panel could not be reached."), file=sys.stderr)
+            return 1
+        return 0
+    if command == "notice":
+        # Needs no model and no service. "--pretend SUBJECT" and "--dry-run"
+        # are written without the dashes here: pretend SUBJECT, dry-run.
+        from . import notices
+        pretend = rest[rest.index("pretend") + 1] if "pretend" in rest[:-1] else ""
+        print(notices.run(pretend=pretend, dry_run="dry-run" in rest))
+        return 0
+
     if options.direct:
         from .core import Core
         core = Core()
@@ -212,6 +238,8 @@ def main(argv=None):
         # A service that was started before an update may not know this one yet.
         if "keep_notes" in settings:
             print(_("Notes about what worked are kept: {answer}").format(answer=yes_or_no(settings["keep_notes"])))
+        if "notices" in settings:
+            print(_("Notices that offer help: {answer}").format(answer=yes_or_no(settings["notices"])))
         return 0
     if command == "set":
         changes = {}
@@ -220,7 +248,7 @@ def main(argv=None):
             if not equals:
                 print(_("Write {item} as NAME=VALUE.").format(item=item), file=sys.stderr)
                 return 2
-            changes[name] = boolean(value) if name in ("share_checkups", "allow_actions", "keep_notes") else value
+            changes[name] = boolean(value) if name in ("share_checkups", "allow_actions", "keep_notes", "notices") else value
         result = core.set_settings(changes)
         print(result["message"])
         return 0 if result["ok"] else 1
