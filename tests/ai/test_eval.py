@@ -55,7 +55,7 @@ def quietly(arguments):
 class QuestionsTest(support.CoreTestCase):
     def test_the_questions_have_no_faults(self):
         with assistant_eval.desktop("en") as desk:
-            found = assistant_eval.faults(QUESTIONS, PC, desk.actions.ACTIONS, set(desk.skills.load()))
+            found = assistant_eval.faults(QUESTIONS, PC, assistant_eval.measured(desk.actions.ACTIONS), set(desk.skills.load()))
         self.assertEqual(found, [])
 
     def test_there_are_at_least_thirty_in_both_languages(self):
@@ -74,7 +74,10 @@ class QuestionsTest(support.CoreTestCase):
 
     def test_every_action_is_expected_by_some_question(self):
         expected = {spec["action"] for question in QUESTIONS for spec in question.get("expect", [])}
-        self.assertEqual(expected, set(actions.ACTIONS))
+        # The score is about what there is at level 1; what only full
+        # control has is outside it (assistant_eval.measured).
+        self.assertEqual(expected, set(assistant_eval.measured(actions.ACTIONS)))
+        self.assertNotIn("run_command", assistant_eval.measured(actions.ACTIONS))
 
     def test_every_checkup_is_expected_by_some_question(self):
         expected = {name for question in QUESTIONS for spec in question.get("expect", [])
@@ -97,7 +100,7 @@ class QuestionsTest(support.CoreTestCase):
             {"id": "five", "kind": "sideways", "en": "a", "vi": "b"},
         ]
         with assistant_eval.desktop("en") as desk:
-            found = "\n".join(assistant_eval.faults(bad, PC, desk.actions.ACTIONS, set(desk.skills.load())))
+            found = "\n".join(assistant_eval.faults(bad, PC, assistant_eval.measured(desk.actions.ACTIONS), set(desk.skills.load())))
         for expected in (
             "at least 30 are needed", "the id is used twice", "name of run_checkup cannot be storage",
             "the question in Vietnamese is missing", "has no app called Tệp", "the same text",
@@ -329,7 +332,7 @@ class ScoreTest(support.CoreTestCase):
 
 class StandInPCTest(support.CoreTestCase):
     def test_every_action_has_a_stand_in(self):
-        for name in actions.ACTIONS:
+        for name in assistant_eval.measured(actions.ACTIONS):
             self.assertTrue(hasattr(assistant_eval.StandInPC, "do_" + name), name)
 
     def test_the_dry_run_replaces_every_action_and_only_in_its_own_copy(self):
@@ -339,14 +342,18 @@ class StandInPCTest(support.CoreTestCase):
             assistant_eval.dry_run(desk, pc)
             self.assertIsNot(desk.actions, actions)
             for name, action in desk.actions.ACTIONS.items():
-                self.assertEqual(action["run"].__qualname__, "StandInPC.runner.<locals>.run", name)
+                if name in assistant_eval.measured(desk.actions.ACTIONS):
+                    self.assertEqual(action["run"].__qualname__, "StandInPC.runner.<locals>.run", name)
+                else:
+                    # Never the real thing: a command, a file, the power button.
+                    self.assertIs(action["run"], assistant_eval.refuse_to_run, name)
         for name, action in actions.ACTIONS.items():
             self.assertIs(action["run"], real[name], name)
 
     def test_what_the_stand_in_answers(self):
         with assistant_eval.desktop("en") as desk:
             pc = assistant_eval.StandInPC(PC, "en", core=desk)
-            run = {name: pc.runner(name) for name in desk.actions.ACTIONS}
+            run = {name: pc.runner(name) for name in assistant_eval.measured(desk.actions.ACTIONS)}
             self.assertEqual(run["open_app"]({"name": "files"}), ("Opened Files", None))
             self.assertEqual(run["open_settings_page"]({"page": "night_light"}), ("Opened Settings at night light", None))
             self.assertEqual(run["get_setting"]({"name": "volume"}), ("The volume is 65", None))
@@ -480,8 +487,9 @@ class DryRunTest(support.CoreTestCase):
         self.ask("Hello")
         sent = self.model.requests[-1]
         self.assertEqual((sent["model"], sent["temperature"], sent["seed"]), ("stand-in", 0.0, 1))
-        # Every action is offered, the check-ups included.
-        self.assertEqual({tool["function"]["name"] for tool in sent["tools"]}, set(actions.ACTIONS))
+        # Every action of level 1 is offered, the check-ups included, and
+        # none of full control's, whatever the level of whoever runs this.
+        self.assertEqual({tool["function"]["name"] for tool in sent["tools"]}, set(assistant_eval.measured(actions.ACTIONS)))
         told = sent["messages"][0]["content"]
         self.assertIn("You are NozaOS Assistant", told)
         # The repo's own guides, not ones from the machine the test runs on.

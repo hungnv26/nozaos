@@ -1,18 +1,197 @@
 #!/bin/bash
 # The only things NozaOS Assistant can do with administrator rights.
 #
-# Run through pkexec, so the system's own password dialog comes first (see
-# /usr/share/polkit-1/actions/org.nozaos.ai.policy). The list below is fixed:
-# anything else is refused, whatever asks for it.
+# Run through pkexec, so the system's own authorization comes first (see
+# /usr/share/polkit-1/actions/org.nozaos.ai.policy): a password, unless the
+# person raised the assistant's level of control to 3 or 4, which itself
+# took their password (/usr/libexec/nozaos-ai-level).
+#
+#   restart-service NAME     NetworkManager, bluetooth or cups. Any level.
+#   service STEP UNIT        start, stop, restart, enable or disable a
+#                            system service. Level 4 only.
+#   run-command COMMAND      a shell command as root, restricted (below).
+#                            Level 4 only.
+#   stop-commands            ends the commands this person's assistant is
+#                            running.
+#
+# Anything else is refused, whatever asks for it. The level is the one of
+# the person pkexec says asked; it is never taken from an argument.
+#
+# What "restricted" means for run-command, and why. Even with full control
+# three things stay out of the assistant's reach, kept out by the system
+# and not by looking for words in the command:
+#   - wiping a disk: the command has no disk devices, cannot make device
+#     files, cannot mount, and cannot reach the boot and system partitions;
+#   - changing what the PC trusts for updates: the signing key, the
+#     container policy and nearly all of /etc are read-only, and the
+#     update and job services cannot be reached;
+#   - reading saved passwords and keys: the password files, the network's
+#     saved passwords, every person's key and browser folders
+#     (/usr/share/nozaos/ai-hidden-paths), other programs' memory and the
+#     people's own sessions are out of sight.
+# This stops a direct attempt and a mistake. It does not stop a determined
+# work-around: a person who chooses level 4 is told so.
 set -euo pipefail
 
-if [[ $# -eq 2 && "$1" == "restart-service" ]]; then
-    case "$2" in
-        NetworkManager | bluetooth | cups)
-            exec systemctl restart "$2.service"
-            ;;
-    esac
-fi
+refuse() {
+    echo "nozaos-ai-helper: refused${1:+: $1}." >&2
+    exit 2
+}
 
-echo "nozaos-ai-helper: refused." >&2
-exit 2
+# Who asked, and their level of control.
+asker() {
+    local uid="${PKEXEC_UID:-}"
+    [[ "${uid}" =~ ^[0-9]+$ && "${uid}" != 0 ]] || refuse "it is not known who asked"
+    echo "${uid}"
+}
+
+needs_full_control() {
+    [[ "$(/usr/libexec/nozaos-ai-level get "$1")" == 4 ]] || refuse "this needs the level Full control"
+}
+
+# The parts of /etc a command may change: settings of services, not what
+# decides who is trusted, what runs at start-up or as whom.
+writable_etc=(hosts hostname locale.conf vconsole.conf cups samba firewalld chrony.conf fonts flatpak
+    NetworkManager/conf.d sane.d exports exports.d dnsmasq.d libinput pipewire wireplumber bluetooth
+    X11/xorg.conf.d avahi)
+
+restrictions() {
+    local uid="$1" bus="$2" props=() name home line path
+    props+=(
+        # No disks, no new device files, no kernel changes, no mounting.
+        -p PrivateDevices=yes -p DevicePolicy=closed
+        -p ProtectKernelModules=yes -p ProtectKernelTunables=yes -p ProtectKernelLogs=yes -p ProtectClock=yes
+        # Without the last three, being root opens no file its permissions
+        # close: the password file, which nobody may read, and people's
+        # private folders.
+        -p "CapabilityBoundingSet=~CAP_SYS_ADMIN CAP_SYS_PTRACE CAP_SYS_MODULE CAP_SYS_RAWIO CAP_MKNOD CAP_SYS_BOOT CAP_MAC_ADMIN CAP_MAC_OVERRIDE CAP_BPF CAP_PERFMON CAP_SYS_TIME CAP_AUDIT_CONTROL CAP_LINUX_IMMUTABLE CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER"
+        -p "SystemCallFilter=~@mount @module @reboot @swap @raw-io @cpu-emulation @obsolete"
+        -p SystemCallErrorNumber=EPERM
+        -p NoNewPrivileges=yes -p RestrictNamespaces=yes -p RestrictSUIDSGID=yes
+        # No sight of other programs, so none of their memory either.
+        -p PrivatePIDs=yes
+        # Stopped, or out of time, means ended at once: with the usual
+        # polite signal a script would carry on with its next line.
+        -p RuntimeMaxSec=300 -p KillSignal=SIGKILL
+        -p WorkingDirectory=/var/tmp
+        # The system as shipped, the boot files and the update store.
+        -p InaccessiblePaths=-/sysroot -p InaccessiblePaths=-/boot -p InaccessiblePaths=-/efi
+        # /etc is read-only but for the list above. (The password file is
+        # in it: it cannot be given other permissions either.)
+        -p ReadOnlyPaths=/etc
+        -p ReadOnlyPaths=-/var/usrlocal -p ReadOnlyPaths=-/var/spool/cron -p ReadOnlyPaths=-/var/spool/at
+        -p ReadOnlyPaths=-/var/lib/polkit-1
+        -p ReadOnlyPaths=-/run/udev -p ReadOnlyPaths=-/run/polkit-1
+        # Password and key stores of the system.
+        -p InaccessiblePaths=-/etc/NetworkManager/system-connections -p InaccessiblePaths=-/var/lib/NetworkManager
+        -p InaccessiblePaths=-/var/lib/iwd -p InaccessiblePaths=-/etc/wpa_supplicant -p InaccessiblePaths=-/var/lib/bluetooth
+        -p InaccessiblePaths=-/etc/ssh -p InaccessiblePaths=-/etc/pki/tls/private
+        -p InaccessiblePaths=-/var/lib/sss -p InaccessiblePaths=-/var/lib/fprint -p InaccessiblePaths=-/var/lib/sddm
+        -p InaccessiblePaths=-/root -p InaccessiblePaths=-/var/roothome
+        # The people's own sessions.
+        -p InaccessiblePaths=-/run/user
+        # The services that could do any of this for it: the job manager
+        # (only its log, name look-up and name service stay), the message
+        # bus (a narrowed copy is given instead), containers.
+        -p TemporaryFileSystem=/run/systemd:ro
+        -p BindReadOnlyPaths=-/run/systemd/journal -p BindReadOnlyPaths=-/run/systemd/resolve
+        -p BindReadOnlyPaths=-/run/systemd/userdb -p BindReadOnlyPaths=-/run/systemd/system
+        -p InaccessiblePaths=-/run/dbus
+        -p InaccessiblePaths=-/run/docker.sock -p InaccessiblePaths=-/run/podman -p InaccessiblePaths=-/run/containerd
+        -p InaccessiblePaths=-/proc/kcore
+    )
+    for name in "${writable_etc[@]}"; do
+        [[ -e "/etc/${name}" ]] && props+=(-p "ReadWritePaths=/etc/${name}")
+    done
+    # Every person's saved passwords, keys and sign-ins.
+    for home in /var/home/*; do
+        [[ -d "${home}" ]] || continue
+        while IFS= read -r line; do
+            [[ -z "${line}" || "${line}" == \#* || "${line}" == /* || "${line}" == *..* ]] && continue
+            for path in "${home}"/${line}; do
+                [[ -e "${path}" || -L "${path}" ]] && props+=(-p "InaccessiblePaths=-${path}")
+            done
+        done < /usr/share/nozaos/ai-hidden-paths
+    done
+    if [[ -n "${bus}" ]]; then
+        props+=(-E "DBUS_SYSTEM_BUS_ADDRESS=unix:path=${bus}")
+    fi
+    printf '%s\0' "${props[@]}"
+}
+
+run_command() {
+    local uid="$1" command="$2" unit="nozaos-ai-admin-$1-$$" bus="" proxy="" code=0 props=()
+    [[ -r /usr/share/nozaos/ai-hidden-paths ]] || refuse "the list of protected places is missing"
+    # A few system services stay in reach, through a narrowed copy of the
+    # message bus: the PC's name, its clock and language, the firewall.
+    if command -v xdg-dbus-proxy > /dev/null; then
+        install -d -m 700 /run/nozaos-ai
+        bus="/run/nozaos-ai/bus-$$"
+        rm -f "${bus}"
+        xdg-dbus-proxy unix:path=/run/dbus/system_bus_socket "${bus}" --filter \
+            --talk=org.freedesktop.hostname1 --talk=org.freedesktop.timedate1 \
+            --talk=org.freedesktop.locale1 --talk=org.fedoraproject.FirewallD1 < /dev/null > /dev/null 2>&1 &
+        proxy=$!
+        for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+            [[ -S "${bus}" ]] && break
+            sleep 0.1
+        done
+        [[ -S "${bus}" ]] || bus=""
+    fi
+    mapfile -d '' props < <(restrictions "${uid}" "${bus}")
+    # --expand-environment=no: the command is the shell's to read. Without
+    # it the job manager fills in every $NAME itself and halves every $$.
+    systemd-run --wait --pipe --collect --quiet --expand-environment=no --unit "${unit}" "${props[@]}" \
+        -- /bin/bash -c "${command}" || code=$?
+    if [[ -n "${proxy}" ]]; then
+        kill "${proxy}" 2> /dev/null || true
+        rm -f "/run/nozaos-ai/bus-$$"
+    fi
+    # The command ran; this line tells its own result from pkexec's.
+    printf '\nnozaos-ai-helper: exit %s\n' "${code}"
+    exit 0
+}
+
+case "${1:-}" in
+    restart-service)
+        [[ $# -eq 2 ]] || refuse
+        case "$2" in
+            NetworkManager | bluetooth | cups)
+                exec systemctl restart "$2.service"
+                ;;
+        esac
+        refuse
+        ;;
+    service)
+        [[ $# -eq 3 ]] || refuse
+        uid="$(asker)"
+        needs_full_control "${uid}"
+        [[ "$2" =~ ^(start|stop|restart|enable|disable)$ ]] || refuse
+        [[ "$3" =~ ^[A-Za-z0-9][A-Za-z0-9@._-]{0,79}\.(service|socket|timer)$ ]] || refuse "that is not the name of a service"
+        case "$3" in
+            # Stopping these ends the session of whoever is at the PC, or
+            # this helper's own way of being asked.
+            dbus* | polkit.service | systemd-logind.service | systemd-journald* | systemd-udevd* | nozaos-ai-admin-*)
+                refuse "that service is not to be changed"
+                ;;
+        esac
+        code=0
+        systemctl "$2" "$3" 2>&1 || code=$?
+        printf '\nnozaos-ai-helper: exit %s\n' "${code}"
+        exit 0
+        ;;
+    run-command)
+        [[ $# -eq 2 && -n "$2" ]] || refuse
+        uid="$(asker)"
+        needs_full_control "${uid}"
+        run_command "${uid}" "$2"
+        ;;
+    stop-commands)
+        [[ $# -eq 1 ]] || refuse
+        uid="$(asker)"
+        systemctl stop "nozaos-ai-admin-${uid}-*.service" 2> /dev/null || true
+        exit 0
+        ;;
+esac
+
+refuse

@@ -27,6 +27,9 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
                          keep_notes=yes|no
   level                  how much the assistant does without asking
   level 1|2|3|4          change it (3 and 4 ask for your password)
+  do ACTION [NAME=VALUE ...]
+                         one of the assistant's actions, done the way the
+                         assistant would at your level (asked first, or not)
   set-key                save the key for the service (asked for, not shown)
   test                   check that the service answers
   models                 list the models the service offers
@@ -113,6 +116,39 @@ def follow(core, started):
         time.sleep(0.15)
 
 
+def do_action(rest):
+    """One action through the permission broker, as the assistant would
+    do it for this person: the same list, the same level, the same log.
+    The question, where the level asks one, is put here in the terminal."""
+    from . import config, levels
+    from .broker import Broker
+    from .history import History
+    if not rest:
+        print(_("Say which action: nozaos-ai do ACTION [NAME=VALUE ...]"), file=sys.stderr)
+        return 2
+    arguments = {}
+    for item in rest[1:]:
+        name, sign, value = item.partition("=")
+        if not sign:
+            print(_("Settings are written NAME=VALUE."), file=sys.stderr)
+            return 2
+        arguments[name] = value
+
+    def ask(title, detail, _kind):
+        print(f"\n{title}\n{detail}".rstrip())
+        try:
+            choice = input(_("Allow? [y/N] ")).strip().lower()
+        except EOFError:
+            choice = ""
+        return "yes" if choice in ("y", "yes") else "no"
+
+    settings = config.load()
+    settings["level"] = levels.current()
+    result = Broker(History(), ask).execute(rest[0], arguments, settings)
+    print(result)
+    return 1 if result.startswith(("Refused", "It did not work", "The user did not allow")) else 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="nozaos-ai", usage=USAGE, add_help=True)
     parser.add_argument("--direct", action="store_true")
@@ -188,6 +224,8 @@ def main(argv=None):
         result = core.set_settings(changes)
         print(result["message"])
         return 0 if result["ok"] else 1
+    if command == "do":
+        return do_action(rest)
     if command == "level":
         if not rest:
             settings = core.get_settings()

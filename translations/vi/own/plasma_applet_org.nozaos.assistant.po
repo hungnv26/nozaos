@@ -22,6 +22,10 @@ msgid "NozaOS Assistant"
 msgstr "Trợ lý NozaOS"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "The assistant acts without asking first. You can change this in Settings > AI."
+msgstr "Trợ lý hành động mà không hỏi trước. Bạn có thể đổi điều này trong Cài đặt > AI."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "New chat"
 msgstr "Trò chuyện mới"
 

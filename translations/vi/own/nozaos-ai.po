@@ -162,11 +162,13 @@ msgid "The printing service could not be restarted."
 msgstr "Không thể khởi động lại dịch vụ in."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
 msgid "That took too long and was stopped."
 msgstr "Việc đó mất quá nhiều thời gian nên đã bị dừng."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
 msgid "{command} is not available on this PC."
 msgstr "{command} không có trên máy tính này."
@@ -341,6 +343,7 @@ msgid "Only these can be restarted: {names}."
 msgstr "Chỉ có thể khởi động lại: {names}."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
 msgid "It was not allowed: the password was not given."
 msgstr "Không được phép: mật khẩu chưa được nhập."
@@ -356,6 +359,170 @@ msgstr "Tải về bản cập nhật hệ thống ngay bây giờ?"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "They are installed next to the running system and start the next time the PC restarts."
 msgstr "Bản cập nhật được cài đặt bên cạnh hệ thống đang chạy và có hiệu lực ở lần khởi động lại máy tính tới."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Restart the PC?"
+msgstr "Khởi động lại máy tính?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The PC restarts in a few seconds."
+msgstr "Máy tính sẽ khởi động lại sau vài giây."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Shut the PC down?"
+msgstr "Tắt máy tính?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The PC shuts down in a few seconds."
+msgstr "Máy tính sẽ tắt sau vài giây."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Lock the screen?"
+msgstr "Khoá màn hình?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The screen is locked."
+msgstr "Màn hình đã được khoá."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Ran: {command}"
+msgstr "Đã chạy: {command}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Ran, and it failed (code {code}): {command}"
+msgstr "Đã chạy nhưng không thành công (mã {code}): {command}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "There is no command to run."
+msgstr "Không có lệnh nào để chạy."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Run this command?"
+msgstr "Chạy lệnh này?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The file could not be read: {problem}"
+msgstr "Không đọc được tệp: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Read the file {path}"
+msgstr "Đã đọc tệp {path}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The file could not be written: {problem}"
+msgstr "Không ghi được tệp: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Wrote the file {path}. The file that was there is in the Recycle Bin."
+msgstr "Đã ghi tệp {path}. Tệp cũ nằm trong Thùng rác."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Wrote the file {path}"
+msgstr "Đã ghi tệp {path}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Write the file {path}?"
+msgstr "Ghi tệp {path}?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "It could not be moved: {problem}"
+msgstr "Không di chuyển được: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Moved {source} to {destination}"
+msgstr "Đã chuyển {source} đến {destination}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Move {source}?"
+msgstr "Di chuyển {source}?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "To {destination}"
+msgstr "Đến {destination}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "It could not be moved to the Recycle Bin: {problem}"
+msgstr "Không chuyển được vào Thùng rác: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Moved to the Recycle Bin: {path}"
+msgstr "Đã chuyển vào Thùng rác: {path}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Move {path} to the Recycle Bin?"
+msgstr "Chuyển {path} vào Thùng rác?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "It can be taken back out of the Recycle Bin."
+msgstr "Bạn có thể lấy lại từ Thùng rác."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "An app is named by its id in the Store, like org.videolan.VLC."
+msgstr "Ứng dụng được gọi bằng mã của nó trong Cửa hàng, ví dụ org.videolan.VLC."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The app could not be installed: {problem}"
+msgstr "Không cài được ứng dụng: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Installed the app {app}"
+msgstr "Đã cài ứng dụng {app}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Install the app {app} from the Store?"
+msgstr "Cài ứng dụng {app} từ Cửa hàng?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The app could not be removed: {problem}"
+msgstr "Không gỡ được ứng dụng: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Removed the app {app}"
+msgstr "Đã gỡ ứng dụng {app}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Remove the app {app}?"
+msgstr "Gỡ ứng dụng {app}?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "What you made with it stays."
+msgstr "Những gì bạn đã tạo bằng ứng dụng này vẫn còn."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "The screen could not be locked."
+msgstr "Không khoá được màn hình."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "That could not be started."
+msgstr "Không bắt đầu được việc đó."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Only these: {names}."
+msgstr "Chỉ có thể là: {names}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Work that is not saved can be lost."
+msgstr "Những gì chưa lưu có thể bị mất."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Run this command with administrator rights?"
+msgstr "Chạy lệnh này với quyền quản trị viên?"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "That is not the name of a system service."
+msgstr "Đó không phải là tên của một dịch vụ hệ thống."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "It did not work: {problem}"
+msgstr "Không thành công: {problem}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Done: {step} {name}"
+msgstr "Đã xong: {step} {name}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Change the system service {name}?"
+msgstr "Thay đổi dịch vụ hệ thống {name}?"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/assistant.py
 msgid "Looked at a note from earlier on this PC: {problem}"
@@ -660,6 +827,9 @@ msgid ""
 "                         keep_notes=yes|no\n"
 "  level                  how much the assistant does without asking\n"
 "  level 1|2|3|4          change it (3 and 4 ask for your password)\n"
+"  do ACTION [NAME=VALUE ...]\n"
+"                         one of the assistant's actions, done the way the\n"
+"                         assistant would at your level (asked first, or not)\n"
 "  set-key                save the key for the service (asked for, not shown)\n"
 "  test                   check that the service answers\n"
 "  models                 list the models the service offers\n"
@@ -686,6 +856,9 @@ msgstr ""
 "                         keep_notes=yes|no\n"
 "  level                  trợ lý tự làm đến đâu mà không hỏi\n"
 "  level 1|2|3|4          đổi mức đó (mức 3 và 4 hỏi mật khẩu của bạn)\n"
+"  do HÀNH_ĐỘNG [TÊN=GIÁ_TRỊ ...]\n"
+"                         một hành động của trợ lý, được làm đúng như trợ lý\n"
+"                         sẽ làm ở mức của bạn (có hỏi trước hay không)\n"
 "  set-key                lưu khoá của dịch vụ (được hỏi, không hiện ra)\n"
 "  test                   kiểm tra xem dịch vụ có trả lời không\n"
 "  models                 liệt kê các mô hình mà dịch vụ cung cấp\n"
@@ -707,6 +880,14 @@ msgstr ""
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Allow? [y/N] "
 msgstr "Cho phép? [y/N] "
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Say which action: nozaos-ai do ACTION [NAME=VALUE ...]"
+msgstr "Hãy cho biết hành động: nozaos-ai do HÀNH_ĐỘNG [TÊN=GIÁ_TRỊ ...]"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Settings are written NAME=VALUE."
+msgstr "Thiết lập được viết theo dạng TÊN=GIÁ_TRỊ."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Check-ups: {names}"
@@ -921,6 +1102,14 @@ msgstr "Không có ghi chú nào để xoá."
 msgid "Removed one note."
 msgid_plural "Removed {n} notes."
 msgstr[0] "Đã xoá {n} ghi chú."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
+msgid "The list of protected places is missing, so nothing was run."
+msgstr "Thiếu danh sách các nơi được bảo vệ nên không có gì được chạy."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
+msgid "That is not the name of a file."
+msgstr "Đó không phải là tên của một tệp."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/keys.py
 msgid "NozaOS Assistant: key for the AI service"

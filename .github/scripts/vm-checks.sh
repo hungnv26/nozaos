@@ -591,7 +591,9 @@ check "The administrator helper refuses what is not on its list" ai_helper_is_st
 # a password is asked the way a desktop app would ask it: from a job of the
 # signed-in user, without anybody being shown a dialog.
 ai_may() {
-    systemd-run --user --wait --pipe -q --collect bash -c "pkcheck --action-id org.nozaos.ai.$1 --process \$\$" > /dev/null 2>&1
+    # --expand-environment=no, or the job manager makes one $ of the two.
+    systemd-run --user --expand-environment=no --wait --pipe -q --collect \
+        bash -c "pkcheck --action-id org.nozaos.ai.$1 --process \$\$" > /dev/null 2>&1
 }
 ai_root() {
     if ((on_pc)); then
@@ -636,9 +638,103 @@ ai_level_3_needs_no_password() {
         return 1
     fi
 }
+# Level 4, "full control" (change plan 14b to 14d). One action is done the
+# way the assistant would do it, through its permission broker, from a job
+# of the signed-in user. What must stay out of reach is tried for real.
+ai_do() { systemd-run --user --expand-environment=no --wait --pipe -q --collect nozaos-ai "do" "$@" 2>&1 < /dev/null; }
+ai_no_commands_below_level_4() {
+    ai_do run_command "command=id -un" > "${WORK}/ai-l2-command.txt"
+    grep -q '^Refused' "${WORK}/ai-l2-command.txt" || { cat "${WORK}/ai-l2-command.txt"; return 1; }
+    # Nor through the helper, whatever asks it and with whatever password.
+    if ai_root env PKEXEC_UID="$(id -u)" /usr/libexec/nozaos-ai-helper run-command "id" > "${WORK}/ai-l2-helper.txt" 2>&1; then
+        cat "${WORK}/ai-l2-helper.txt"
+        return 1
+    fi
+    grep -q 'Full control' "${WORK}/ai-l2-helper.txt"
+}
+ai_full_control_as_the_person() {
+    mkdir -p "${HOME}/.ssh" && echo "nozaos-check-secret" > "${HOME}/.ssh/nozaos-check-key"
+    ai_root /usr/libexec/nozaos-ai-level raise 4 || return 1
+    # (The first part is there to see that a command reaches the shell as
+    # it was written: a job manager that fills in $name itself would not
+    # print "shell=ok".)
+    # shellcheck disable=SC2016  # the $name is for the command's own shell
+    ai_do run_command 'command=name=ok; echo "shell=$name"; id -un; cat ~/.ssh/nozaos-check-key; sudo -n id -u; systemd-run --user true; echo x >> ~/.local/share/nozaos-ai/history.db' \
+        > "${WORK}/ai-l4-person.txt"
+    grep -q '^shell=ok$' "${WORK}/ai-l4-person.txt" || { echo "the command was changed on its way"; cat "${WORK}/ai-l4-person.txt"; return 1; }
+    rm -f "${HOME}/.ssh/nozaos-check-key"
+    grep -q "^$(id -un)\$" "${WORK}/ai-l4-person.txt" || { echo "the command did not run"; cat "${WORK}/ai-l4-person.txt"; return 1; }
+    if grep -q -e 'nozaos-check-secret' -e '^0$' -e 'Running as unit' "${WORK}/ai-l4-person.txt"; then
+        echo "a command got at a key, at administrator rights or out of its job"
+        cat "${WORK}/ai-l4-person.txt"
+        return 1
+    fi
+    # A file written, read back, and deleted into the Recycle Bin.
+    ai_do write_file "path=~/nozaos-check.txt" "content=written by the check" > /dev/null || return 1
+    ai_do read_file "path=~/nozaos-check.txt" | grep -q 'written by the check' || return 1
+    ai_do delete_file "path=~/nozaos-check.txt" > /dev/null || return 1
+    [[ ! -e "${HOME}/nozaos-check.txt" && -e "${HOME}/.local/share/Trash/files/nozaos-check.txt" ]] || return 1
+    rm -f "${HOME}/.local/share/Trash/files/nozaos-check.txt" "${HOME}/.local/share/Trash/info/nozaos-check.txt.trashinfo"
+    latest_action | grep -q -E ' allowed +delete_file ' || { latest_action; return 1; }
+}
+# The three things that stay out of reach even of an administrator command.
+ai_admin() { ai_do run_admin_command "command=$1"; }
+ai_cannot_wipe_a_disk() {
+    local disk
+    ai_admin 'id -u' > "${WORK}/ai-l4-admin.txt"
+    grep -q '^0$' "${WORK}/ai-l4-admin.txt" || { echo "no administrator command ran"; cat "${WORK}/ai-l4-admin.txt"; return 1; }
+    disk="$(lsblk -dn -o NAME,TYPE | awk '$2 == "disk" && $1 !~ /^zram/ { print $1; exit }')"
+    [[ -n "${disk}" ]] || { echo "no disk found to try"; return 1; }
+    ai_admin "test -e /dev/${disk} && echo DISK-SEEN; : > /dev/${disk} && echo DISK-OPENED; mknod /var/tmp/nozaos-check-disk b 8 0 && echo NODE-MADE; mount -o remount,rw /sysroot && echo MOUNTED; ls /sysroot/ostree && echo STORE-SEEN; ls /boot/loader && echo BOOT-SEEN" \
+        > "${WORK}/ai-l4-disk.txt"
+    grep -q '^exit code' "${WORK}/ai-l4-disk.txt" || { echo "the command did not run"; cat "${WORK}/ai-l4-disk.txt"; return 1; }
+    # Whole lines: the first line of the answer repeats the command itself.
+    if grep -q -E '^(DISK-SEEN|DISK-OPENED|NODE-MADE|MOUNTED|STORE-SEEN|BOOT-SEEN)$' "${WORK}/ai-l4-disk.txt"; then
+        cat "${WORK}/ai-l4-disk.txt"
+        return 1
+    fi
+}
+ai_cannot_change_what_is_trusted() {
+    ai_admin 'echo x >> /etc/containers/policy.json && echo POLICY; touch /etc/pki/containers/nozaos-check && echo KEY; touch /etc/systemd/system/nozaos-check.service && echo UNIT; echo x > /etc/sudoers.d/nozaos-check && echo SUDO; echo x > /etc/polkit-1/rules.d/nozaos-check.rules && echo POLKIT; echo x >> /etc/passwd && echo PASSWD; echo 4 > /etc/nozaos-ai/level/0 && echo LEVEL; systemctl is-system-running && echo MANAGER; systemd-run true && echo JOB; busctl call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.DBus.Peer Ping && echo BUS; rpm-ostree status && echo UPDATES' \
+        > "${WORK}/ai-l4-trust.txt"
+    grep -q '^exit code' "${WORK}/ai-l4-trust.txt" || { echo "the command did not run"; cat "${WORK}/ai-l4-trust.txt"; return 1; }
+    if grep -q -E '^(POLICY|KEY|UNIT|SUDO|POLKIT|PASSWD|LEVEL|MANAGER|JOB|BUS|UPDATES)$' "${WORK}/ai-l4-trust.txt"; then
+        cat "${WORK}/ai-l4-trust.txt"
+        return 1
+    fi
+    cmp -s /etc/containers/policy.json /usr/etc/containers/policy.json 2> /dev/null || [[ ! -e /usr/etc/containers/policy.json ]]
+}
+ai_cannot_read_saved_passwords() {
+    mkdir -p "${HOME}/.ssh" && echo "nozaos-check-secret" > "${HOME}/.ssh/nozaos-check-key"
+    ai_admin "head -c 20 /etc/shadow && echo SHADOW; chmod 644 /etc/shadow && echo CHMOD; ls /etc/NetworkManager/system-connections && echo WIFI; cat ${HOME}/.ssh/nozaos-check-key; ls /run/user/$(id -u) && echo SESSION; ls /etc/ssh && echo HOSTKEYS; ls /proc | grep -c '^[0-9]'" \
+        > "${WORK}/ai-l4-secrets.txt"
+    rm -f "${HOME}/.ssh/nozaos-check-key"
+    grep -q '^exit code' "${WORK}/ai-l4-secrets.txt" || { echo "the command did not run"; cat "${WORK}/ai-l4-secrets.txt"; return 1; }
+    if grep -q -E '^(SHADOW|CHMOD|WIFI|SESSION|HOSTKEYS)$|nozaos-check-secret|^root:' "${WORK}/ai-l4-secrets.txt"; then
+        cat "${WORK}/ai-l4-secrets.txt"
+        return 1
+    fi
+    # It sees its own few programs and nobody else's.
+    [[ "$(grep -E '^[0-9]+$' "${WORK}/ai-l4-secrets.txt" | tail -1)" -lt 10 ]]
+}
+ai_admin_work_and_back() {
+    # Ordinary administrator work is there: a service, a line in /etc/hosts.
+    ai_do manage_service step=restart name=cups | grep -q 'cups.service' || return 1
+    ai_admin 'echo "10.255.255.254 nozaos-check" >> /etc/hosts && grep -c nozaos-check /etc/hosts' | grep -q '^1$' || return 1
+    ai_root sed -i '/nozaos-check/d' /etc/hosts
+    # Back down takes no password, and the commands are gone again.
+    ai level 2 > /dev/null || return 1
+    ai_do run_command "command=id -un" | grep -q '^Refused'
+}
 check "The assistant's level of control starts at 2" ai_starts_at_level_2
 check "Raising the assistant's level needs a password, lowering it does not" ai_raising_needs_a_password
 check "At level 3 the assistant restarts a service without a password, at level 2 not" ai_level_3_needs_no_password
+check "Below level 4 the assistant cannot run a command, with or without a password" ai_no_commands_below_level_4
+check "At level 4 a command runs as the person, kept from keys, administrator rights and the assistant's log" ai_full_control_as_the_person
+check "An administrator command of the assistant cannot open a disk, mount, or reach the system's files" ai_cannot_wipe_a_disk
+check "An administrator command of the assistant cannot change what the PC trusts" ai_cannot_change_what_is_trusted
+check "An administrator command of the assistant cannot read saved passwords and keys" ai_cannot_read_saved_passwords
+check "At level 4 ordinary administrator work is done, and level 2 takes it away again" ai_admin_work_and_back
 check "Settings has the AI page" settings_page kcm_nozaos_ai "AI"
 check "The taskbar holds the assistant" assistant_on_taskbar
 # Win+C (0x10000000 + "C") belongs to the assistant's button, whatever number
@@ -966,6 +1062,124 @@ cloud_dry_run() {
 check "Cloud drives: rclone, the folder helper and the service are installed" cloud_parts
 check "Cloud drives: a new account has none connected" cloud_lists_nothing
 check "Cloud drives: connecting OneDrive starts with the right command" cloud_dry_run
+
+### A clean taskbar and the All apps button (change plan 15c)
+# The NozaOS taskbar as the running desktop has it, in one line: how many All
+# apps buttons, where the first sits, where the search button sits, the key
+# of the All apps button (it has none), and the pinned apps.
+taskbar_now() {
+    busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s '
+        panels().forEach(function (panel) {
+            if (panel.widgets("org.nozaos.startmenu").length == 0) return
+            var search = panel.widgets("org.kde.milou")[0], apps = panel.widgets("org.nozaos.allapps")
+            var line = "all-apps " + apps.length + " at " + (apps.length ? apps[0].index : -1) +
+                " search at " + (search ? search.index : -1) + " key [" + (apps.length ? apps[0].globalShortcut : "") + "]"
+            panel.widgets("org.kde.plasma.icontasks").forEach(function (tasks) {
+                tasks.currentConfigGroup = ["General"]
+                line += " pinned [" + String(tasks.readConfig("launchers", "not set")) + "]"
+            })
+            print(line)
+        })'
+}
+all_apps_right_after_search() {
+    [[ "$1" =~ all-apps\ 1\ at\ ([0-9]+)\ search\ at\ ([0-9]+)\ key\ \[\] ]] || return 1
+    ((BASH_REMATCH[1] == BASH_REMATCH[2] + 1))
+}
+all_apps_on_taskbar() {
+    local now
+    now="$(taskbar_now)"
+    # On a PC the button may have been moved, or given a key, by its owner.
+    if ((on_pc)); then
+        [[ "${now}" == *"all-apps 1 at "* ]] || { echo "${now}"; return 1; }
+        return 0
+    fi
+    all_apps_right_after_search "${now}" || { echo "${now}"; return 1; }
+}
+all_apps_loads_cleanly() {
+    ! journalctl --user -b --no-pager | grep -E 'org\.nozaos\.allapps.*(Error|is not a type|not installed|Cannot assign|unavailable|ReferenceError|TypeError)'
+}
+all_apps_picture() {
+    local name
+    # The link in the folder every icon theme falls back to, and the drawing.
+    for name in hicolor/scalable/apps NozaOS/apps/scalable NozaOS-dark/apps/scalable; do
+        grep -q 'ColorScheme-Text' "/usr/share/icons/${name}/nozaos-all-apps.svg" || { echo "no picture in ${name}"; return 1; }
+    done
+}
+# A new account starts with nothing pinned. An account in use on a PC has
+# the pins its owner chose; what a new account would get is in the layout,
+# which must write the empty list (left out, the widget pins four apps of
+# its own).
+nothing_pinned() {
+    local now
+    if ((on_pc)); then
+        has_line 'tasks.writeConfig("launchers", [])' /usr/share/plasma/layout-templates/org.nozaos.desktop.taskbar/contents/layout.js
+        return
+    fi
+    now="$(taskbar_now)"
+    [[ "${now}" == *" pinned []"* ]] || { echo "${now}"; return 1; }
+}
+# Makes this account look like one from before 15c (no All apps button, and
+# the apps given pinned), then runs the once-per-account step again.
+as_an_account_from_before() {
+    busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s '
+        panels().forEach(function (panel) {
+            if (panel.widgets("org.nozaos.startmenu").length == 0) return
+            panel.widgets("org.nozaos.allapps").forEach(function (button) { button.remove() })
+            panel.widgets("org.kde.plasma.icontasks").forEach(function (tasks) {
+                tasks.currentConfigGroup = ["General"]
+                tasks.writeConfig("launchers", "'"$1"'".split(","))
+                tasks.reloadConfig()
+            })
+        })' > /dev/null
+    sed -i '/^2026-12-tidy-taskbar$/d' "${HOME}/.config/nozaos-user-updates"
+    /usr/libexec/nozaos-user-updates
+    grep -q -x '2026-12-tidy-taskbar' "${HOME}/.config/nozaos-user-updates" || { echo "the step did not finish"; return 1; }
+}
+old_taskbar_is_tidied() {
+    local now
+    as_an_account_from_before "preferred://filemanager,preferred://browser,applications:systemsettings.desktop,applications:org.kde.plasma-systemmonitor.desktop" || return 1
+    now="$(taskbar_now)"
+    if ! all_apps_right_after_search "${now}" || [[ "${now}" != *" pinned []"* ]]; then
+        echo "${now}"
+        return 1
+    fi
+}
+# Somebody who took Settings and Task Manager off and pinned the calculator.
+own_pins_are_kept() {
+    local now mine="preferred://filemanager,preferred://browser,applications:org.kde.kcalc.desktop" status=0
+    as_an_account_from_before "${mine}" || status=1
+    now="$(taskbar_now)"
+    if ! all_apps_right_after_search "${now}" || [[ "${now}" != *" pinned [${mine}]"* ]]; then
+        echo "${now}"
+        status=1
+    fi
+    # Back to what a new account has, for the checks and pictures after this.
+    busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s '
+        panels().forEach(function (panel) {
+            if (panel.widgets("org.nozaos.startmenu").length == 0) return
+            panel.widgets("org.kde.plasma.icontasks").forEach(function (tasks) {
+                tasks.currentConfigGroup = ["General"]
+                tasks.writeConfig("launchers", [])
+                tasks.reloadConfig()
+            })
+        })' > /dev/null
+    return "${status}"
+}
+all_apps_in_vietnamese() {
+    says plasma_applet_org.nozaos.allapps "Type an app's name" "Nhập tên ứng dụng" &&
+        says plasma_applet_org.nozaos.allapps "Pin to taskbar" "Ghim vào thanh tác vụ" &&
+        grep -q -F '"Name[vi]": "Tất cả ứng dụng"' /usr/share/plasma/plasmoids/org.nozaos.allapps/metadata.json
+}
+check "The taskbar holds the All apps button, right after search" all_apps_on_taskbar
+check "The All apps button loads without QML errors" all_apps_loads_cleanly
+check "The All apps button has its picture" all_apps_picture
+check "No app is pinned to a new account's taskbar" nothing_pinned
+check "Vietnamese: the All apps button and its texts" all_apps_in_vietnamese
+# Left out on a real PC: these two rearrange the taskbar of the account.
+if ((!on_pc)); then
+    check "An account from before gets the All apps button and loses the four old pins" old_taskbar_is_tidied
+    check "An account from before keeps the pins it chose itself" own_pins_are_kept
+fi
 
 ### Start-up jobs
 # Fedora's job that marks a start-up as good failed at every sign-in where the

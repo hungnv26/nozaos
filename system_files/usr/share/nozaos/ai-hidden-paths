@@ -1,0 +1,42 @@
+# What a command run by NozaOS Assistant at level 4 ("full control") cannot
+# open in a person's home folder: where saved passwords, keys and sign-ins
+# are kept. One path per line, from the home folder; * stands for any name.
+#
+# Read by /usr/lib/nozaos-ai/nozaos_ai/free.py (commands as the person) and
+# by /usr/libexec/nozaos-ai-helper (commands as administrator). The system
+# hides these from the command; nothing looks for words in the command.
+.ssh
+.gnupg
+.pki
+.password-store
+.netrc
+.git-credentials
+.aws
+.azure
+.kube
+.docker
+.local/share/kwalletd
+.local/share/keyrings
+.config/rclone
+.config/gh
+.config/Bitwarden
+.config/keepassxc
+.mozilla
+.thunderbird
+.config/google-chrome
+.config/chromium
+.config/BraveSoftware
+.config/microsoft-edge
+.config/vivaldi
+.config/opera
+.var/app/org.mozilla.*
+.var/app/com.google.Chrome*
+.var/app/org.chromium.*
+.var/app/io.github.ungoogled_software.*
+.var/app/com.brave.*
+.var/app/com.microsoft.Edge*
+.var/app/com.vivaldi.*
+.var/app/com.opera.*
+.var/app/com.bitwarden.*
+.var/app/org.keepassxc.*
+.var/app/org.kde.kwalletmanager*

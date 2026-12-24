@@ -143,7 +143,24 @@ assistant does on its own** in **Settings > AI**:
   without asking.
 
 Choosing **Free hand** or **Full control** asks for your password. Going back to a lower
-level never does. **Settings > AI** lists what it did and has **Undo last change**.
+level never does.
+
+**Full control** is for people who want the assistant to really work on the PC: it can
+run commands, read and write your files, install and remove apps, restart or shut down
+the PC, and do administrator work, all without asking. Know what you are choosing:
+
+- A wrong answer from the model can change or delete your files. Deleting goes to the
+  Recycle Bin when the assistant does it the proper way, but a command can delete for good.
+- While Full control is on, any program you run can do administrator work without your
+  password.
+- Some things stay out of the assistant's reach even then, kept out by the system:
+  wiping a disk, changing which updates the PC trusts, and opening the places where
+  saved passwords and keys are kept. (Saved Wi-Fi passwords are an exception: the
+  network service shows them to any program of an administrator.)
+- **Stop** in the assistant's panel ends what it is doing at once, and everything it
+  ran is listed in **Settings > AI** with what came back.
+
+**Settings > AI** lists what it did and has **Undo last change**.
 
 What is sent to the service you chose: what you type, and what the assistant looks up to
 answer it. A check-up's findings are sent only after you have seen them and agreed. The

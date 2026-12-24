@@ -22,7 +22,7 @@ import shutil
 import subprocess
 import time
 
-from . import checkups, skills
+from . import checkups, free, skills
 from .i18n import _, language
 
 HELPER = "/usr/libexec/nozaos-ai-helper"
@@ -118,6 +118,18 @@ SERVICES = {
 
 class ActionError(Exception):
     """The action could not be done. The message is for the user and the model."""
+
+
+class Result(str):
+    """What an action did, in a few words for the person, with `detail`
+    for the model and the log: what a command printed, what a file holds."""
+
+    detail = ""
+
+    def __new__(cls, text, detail=""):
+        result = super().__new__(cls, text)
+        result.detail = detail
+        return result
 
 
 def _run(command, timeout=15):
@@ -402,10 +414,206 @@ def ask_install_updates(_arguments):
             _("They are installed next to the running system and start the next time the PC restarts."))
 
 
-def _string(description, choices=None):
+# -- full control: level 4 only (levels.py, free.py) ---------------------------------
+POWER = {
+    "restart": (["systemctl", "reboot"], _("Restart the PC?"), _("The PC restarts in a few seconds.")),
+    "shut_down": (["systemctl", "poweroff"], _("Shut the PC down?"), _("The PC shuts down in a few seconds.")),
+    "lock": (["busctl", "--user", "call", "org.freedesktop.ScreenSaver", "/ScreenSaver", "org.freedesktop.ScreenSaver", "Lock"],
+             _("Lock the screen?"), _("The screen is locked.")),
+}
+SERVICE_STEPS = ("start", "stop", "restart", "enable", "disable")
+
+
+def _free(work, *arguments, **named):
+    try:
+        return work(*arguments, **named)
+    except free.Failed as error:
+        raise ActionError(str(error)) from error
+
+
+def _short(text, length=120):
+    text = " ".join(text.split())
+    return text if len(text) <= length else text[:length - 1] + "…"
+
+
+def _command_result(command, code, output):
+    detail = f"exit code {code}\n{output}" if output else f"exit code {code}"
+    if code == 0:
+        return Result(_("Ran: {command}").format(command=_short(command)), detail)
+    return Result(_("Ran, and it failed (code {code}): {command}").format(code=code, command=_short(command)), detail)
+
+
+def run_command(arguments):
+    code, output = _free(free.as_person, ["/bin/bash", "-c", arguments["command"]])
+    return _command_result(arguments["command"], code, output), None
+
+
+def ask_run_command(arguments):
+    if not arguments["command"].strip():
+        raise ActionError(_("There is no command to run."))
+    return _("Run this command?"), arguments["command"]
+
+
+def read_file(arguments):
+    path = _free(free.path_of, arguments["path"])
+    code, output = _free(free.as_person, ["head", "-c", str(free.FILE), "--", path], seconds=30)
+    if code != 0:
+        raise ActionError(_("The file could not be read: {problem}").format(problem=_short(output) or path))
+    return Result(_("Read the file {path}").format(path=path), output), None
+
+
+WRITE = """set -e
+path="$1"
+mkdir -p -- "$(dirname -- "$path")"
+if [ -e "$path" ] || [ -L "$path" ]; then
+    [ -d "$path" ] && { echo "that is a folder"; exit 3; }
+    gio trash -- "$path"
+    echo kept
+fi
+cat > "$path"
+"""
+
+
+def write_file(arguments):
+    path = _free(free.path_of, arguments["path"])
+    code, output = _free(free.as_person, ["/bin/bash", "-c", WRITE, "write", path], text=arguments["content"], seconds=60)
+    if code != 0:
+        raise ActionError(_("The file could not be written: {problem}").format(problem=_short(output) or path))
+    if "kept" in output.split():
+        return _("Wrote the file {path}. The file that was there is in the Recycle Bin.").format(path=path), None
+    return _("Wrote the file {path}").format(path=path), None
+
+
+def ask_write_file(arguments):
+    return _("Write the file {path}?").format(path=_free(free.path_of, arguments["path"])), _short(arguments["content"], 300)
+
+
+MOVE = """set -e
+from="$1"; to="$2"
+[ -e "$from" ] || [ -L "$from" ] || { echo "there is no such file"; exit 4; }
+if [ -d "$to" ]; then to="$to/$(basename -- "$from")"; fi
+if [ -e "$to" ] || [ -L "$to" ]; then echo "there is already something with that name"; exit 5; fi
+mkdir -p -- "$(dirname -- "$to")"
+mv -n -- "$from" "$to"
+realpath -- "$to"
+"""
+
+
+def move_file(arguments):
+    source = _free(free.path_of, arguments["source"])
+    destination = _free(free.path_of, arguments["destination"])
+    code, output = _free(free.as_person, ["/bin/bash", "-c", MOVE, "move", source, destination], seconds=120)
+    if code != 0:
+        raise ActionError(_("It could not be moved: {problem}").format(problem=_short(output) or source))
+    now = output.splitlines()[-1] if output else destination
+    return (_("Moved {source} to {destination}").format(source=source, destination=now),
+            {"action": "move_file", "arguments": {"source": now, "destination": source}})
+
+
+def ask_move_file(arguments):
+    return (_("Move {source}?").format(source=_free(free.path_of, arguments["source"])),
+            _("To {destination}").format(destination=_free(free.path_of, arguments["destination"])))
+
+
+def delete_file(arguments):
+    path = _free(free.path_of, arguments["path"])
+    code, output = _free(free.as_person, ["gio", "trash", "--", path], seconds=120)
+    if code != 0:
+        raise ActionError(_("It could not be moved to the Recycle Bin: {problem}").format(problem=_short(output) or path))
+    return _("Moved to the Recycle Bin: {path}").format(path=path), None
+
+
+def ask_delete_file(arguments):
+    return (_("Move {path} to the Recycle Bin?").format(path=_free(free.path_of, arguments["path"])),
+            _("It can be taken back out of the Recycle Bin."))
+
+
+def _app_id(arguments):
+    if not free.APP_ID.match(arguments["id"]):
+        raise ActionError(_("An app is named by its id in the Store, like org.videolan.VLC."))
+    return arguments["id"]
+
+
+def install_app(arguments):
+    app = _app_id(arguments)
+    code, output = _free(free.as_person, ["flatpak", "install", "-y", "--noninteractive", "flathub", app], seconds=1800)
+    if code != 0:
+        raise ActionError(_("The app could not be installed: {problem}").format(problem=_short(output, 300) or app))
+    return Result(_("Installed the app {app}").format(app=app), output[-600:]), None
+
+
+def ask_install_app(arguments):
+    return _("Install the app {app} from the Store?").format(app=_app_id(arguments)), ""
+
+
+def remove_app(arguments):
+    app = _app_id(arguments)
+    code, output = _free(free.as_person, ["flatpak", "uninstall", "-y", "--noninteractive", app], seconds=600)
+    if code != 0:
+        raise ActionError(_("The app could not be removed: {problem}").format(problem=_short(output, 300) or app))
+    return Result(_("Removed the app {app}").format(app=app), output[-600:]), None
+
+
+def ask_remove_app(arguments):
+    return _("Remove the app {app}?").format(app=_app_id(arguments)), _("What you made with it stays.")
+
+
+def power(arguments):
+    command, _question, done = POWER[arguments["what"]]
+    if arguments["what"] == "lock":
+        if _run(command).returncode != 0:
+            raise ActionError(_("The screen could not be locked."))
+        return done, None
+    # A little later, so that this answer is finished and kept first.
+    started = _run(["systemd-run", "--user", "--collect", "--quiet", "--on-active=6", *command])
+    if started.returncode != 0:
+        raise ActionError(_("That could not be started."))
+    return done, None
+
+
+def ask_power(arguments):
+    if arguments["what"] not in POWER:
+        raise ActionError(_("Only these: {names}.").format(names=", ".join(POWER)))
+    return POWER[arguments["what"]][1], _("Work that is not saved can be lost.") if arguments["what"] != "lock" else ""
+
+
+def run_admin_command(arguments):
+    code, output = _free(free.as_administrator, ["run-command", arguments["command"]])
+    return _command_result(arguments["command"], code, output), None
+
+
+def ask_run_admin_command(arguments):
+    if not arguments["command"].strip():
+        raise ActionError(_("There is no command to run."))
+    return _("Run this command with administrator rights?"), arguments["command"]
+
+
+def _service_name(arguments):
+    name = arguments["name"]
+    if arguments["step"] not in SERVICE_STEPS or not free.SERVICE_NAME.match(name):
+        raise ActionError(_("That is not the name of a system service."))
+    return name if name.endswith((".service", ".socket", ".timer")) else name + ".service"
+
+
+def manage_service(arguments):
+    name = _service_name(arguments)
+    code, output = _free(free.as_administrator, ["service", arguments["step"], name], seconds=150)
+    if code != 0:
+        raise ActionError(_("It did not work: {problem}").format(problem=_short(output, 300) or name))
+    return Result(_("Done: {step} {name}").format(step=arguments["step"], name=name), output), None
+
+
+def ask_manage_service(arguments):
+    return _("Change the system service {name}?").format(name=_service_name(arguments)), arguments["step"]
+
+
+def _string(description, choices=None, longest=None):
     schema = {"type": "string", "description": description}
     if choices:
         schema["enum"] = list(choices)
+    if longest:
+        # Longer than the 300 characters broker.py allows an argument.
+        schema["maxLength"] = longest
     return schema
 
 
@@ -459,4 +667,40 @@ ACTIONS = {
     "restart_service": _action(
         "admin", "Restart a system service that has stopped working. The user is asked first and has to give their password.",
         {"name": _string("Which service.", SERVICES)}, restart_service, ask=ask_restart_service),
+
+    # Full control. These exist only for a person who chose level 4; below
+    # it the model is not told about them and a call to one is refused.
+    "run_command": _action(
+        "change", "Run a shell command (bash) as the person, in their home folder, and get what it printed. Use it for anything the other tools do not cover: any setting, any program, any file work. It cannot open saved passwords and keys, cannot become administrator and cannot see other running programs. It stops after five minutes.",
+        {"command": _string("The command line.", longest=2000)}, run_command, ask=ask_run_command, level=4),
+    "read_file": _action(
+        "read", "Read a text file (its first 20000 characters).",
+        {"path": _string("The file. ~ is the home folder.", longest=1000)}, read_file, level=4),
+    "write_file": _action(
+        "change", "Write a text file. A file that is already there goes to the Recycle Bin first.",
+        {"path": _string("The file. ~ is the home folder.", longest=1000), "content": _string("The whole text of the file.", longest=free.FILE)},
+        write_file, ask=ask_write_file, level=4),
+    "move_file": _action(
+        "change", "Move or rename a file or folder. Nothing is overwritten.",
+        {"source": _string("What to move.", longest=1000), "destination": _string("The new place or name.", longest=1000)},
+        move_file, ask=ask_move_file, level=4),
+    "delete_file": _action(
+        "change", "Move a file or folder to the Recycle Bin. Use this, not rm, to delete.",
+        {"path": _string("What to delete.", longest=1000)}, delete_file, ask=ask_delete_file, level=4),
+    "install_app": _action(
+        "change", "Install an app from the Store (Flathub).",
+        {"id": _string("The app's id, like org.videolan.VLC. Find one with: flatpak search NAME")}, install_app, ask=ask_install_app, level=4),
+    "remove_app": _action(
+        "change", "Remove an app that came from the Store.",
+        {"id": _string("The app's id. List them with: flatpak list --app")}, remove_app, ask=ask_remove_app, level=4),
+    "power": _action(
+        "change", "Restart the PC, shut it down, or lock the screen. Only when the person asks for exactly that.",
+        {"what": _string("Which.", POWER)}, power, ask=ask_power, level=4),
+    "run_admin_command": _action(
+        "admin", "Run a shell command with administrator rights (as root). Only when run_command cannot do it. It cannot open disks as devices, change what the PC trusts for updates, read saved passwords, or talk to the service manager: use manage_service for services and install_updates for updates. Most of /etc is read-only to it.",
+        {"command": _string("The command line.", longest=2000)}, run_admin_command, ask=ask_run_admin_command, level=4),
+    "manage_service": _action(
+        "admin", "Start, stop, restart, enable or disable a system service.",
+        {"step": _string("What to do.", SERVICE_STEPS), "name": _string("The service, like sshd or cups.")},
+        manage_service, ask=ask_manage_service, level=4),
 }

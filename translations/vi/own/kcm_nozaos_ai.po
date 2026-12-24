@@ -63,6 +63,46 @@ msgid "Restart a system service"
 msgstr "Khởi động lại một dịch vụ hệ thống"
 
 #. settings_pages/ai/ui/main.qml
+msgid "Run a command"
+msgstr "Chạy một lệnh"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Read a file"
+msgstr "Đọc một tệp"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Write a file"
+msgstr "Ghi một tệp"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Move a file"
+msgstr "Di chuyển một tệp"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Move to the Recycle Bin"
+msgstr "Chuyển vào Thùng rác"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Install an app"
+msgstr "Cài một ứng dụng"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove an app"
+msgstr "Gỡ một ứng dụng"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Restart, shut down or lock"
+msgstr "Khởi động lại, tắt máy hoặc khoá"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Run a command as administrator"
+msgstr "Chạy một lệnh với quyền quản trị viên"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Change a system service"
+msgstr "Thay đổi một dịch vụ hệ thống"
+
+#. settings_pages/ai/ui/main.qml
 msgid "%1: %2"
 msgstr "%1: %2"
 

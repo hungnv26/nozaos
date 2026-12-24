@@ -451,12 +451,27 @@ class NoPrograms:
         subprocess.Popen = self._popen
 
 
+def measured(action_list):
+    """The actions the score is about: those there are at level 1 of
+    control, at which the questions are put. What only full control has
+    (commands, files) is not offered to the model here, and has no
+    questions and no stand-in."""
+    return {name: action for name, action in action_list.items() if action.get("level", 1) <= 1}
+
+
+def refuse_to_run(_arguments):
+    raise RuntimeError("an action outside the score run was about to really run")
+
+
 def dry_run(desk, pc):
     """Replaces the work of every action of this desktop's core by the
     stand-in PC. The core in `desk` is a copy of its own (see desktop), so
-    this is never undone: a late answer cannot reach the real thing either."""
+    this is never undone: a late answer cannot reach the real thing either.
+    An action the run does not offer has no stand-in; it is made unable to
+    run at all."""
+    stand_ins = measured(desk.actions.ACTIONS)
     for name, action in desk.actions.ACTIONS.items():
-        action["run"] = pc.runner(name)
+        action["run"] = pc.runner(name) if name in stand_ins else refuse_to_run
 
 
 def what_the_model_is_told(desk, settings):
@@ -731,7 +746,7 @@ def evaluate(options, questions, pc_data, say=print, every=None):
     settings = {"share_checkups": True, "allow_actions": True, "level": 1}
     for language in options["languages"]:
         with desktop(language, key=options.get("key", "")) as desk:
-            found = faults(every or questions, pc_data, desk.actions.ACTIONS, set(desk.skills.load()))
+            found = faults(every or questions, pc_data, measured(desk.actions.ACTIONS), set(desk.skills.load()))
             if found:
                 raise EvalError("The questions need mending:\n  " + "\n  ".join(found))
             if not result["told"]:

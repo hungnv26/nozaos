@@ -55,6 +55,10 @@ CREATE TABLE IF NOT EXISTS feedback (
 """
 
 
+# Characters of a result the activity log keeps: enough for the start of
+# what a command printed.
+LOGGED = 2000
+
 class History:
     def __init__(self, path=None):
         if path is None:
@@ -178,7 +182,7 @@ class History:
         with self.lock:
             cursor = self.db.execute(
                 "INSERT INTO activity (created, action, arguments, kind, decision, result, undo) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (time.time(), action, json.dumps(arguments, sort_keys=True), kind, decision, result[:500],
+                (time.time(), action, json.dumps(arguments, sort_keys=True), kind, decision, result[:LOGGED],
                  json.dumps(undo) if undo else None),
             )
             self.db.commit()

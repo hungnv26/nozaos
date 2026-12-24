@@ -349,10 +349,22 @@ KCM.SimpleKCM {
             "open_settings_page": i18n("Open a Settings page"),
             "set_setting": i18n("Change a setting"),
             "install_updates": i18n("Download updates"),
-            "restart_service": i18n("Restart a system service")
+            "restart_service": i18n("Restart a system service"),
+            "run_command": i18n("Run a command"),
+            "read_file": i18n("Read a file"),
+            "write_file": i18n("Write a file"),
+            "move_file": i18n("Move a file"),
+            "delete_file": i18n("Move to the Recycle Bin"),
+            "install_app": i18n("Install an app"),
+            "remove_app": i18n("Remove an app"),
+            "power": i18n("Restart, shut down or lock"),
+            "run_admin_command": i18n("Run a command as administrator"),
+            "manage_service": i18n("Change a system service")
         };
         const what = names[entry.action] ?? entry.action;
-        const details = Object.values(entry.arguments ?? {}).map(value => String(value)).filter(text => text !== "").join(", ");
+        // A long argument (a file's text) is shown by its start.
+        const details = Object.values(entry.arguments ?? {}).map(value => String(value).replace(/\s+/g, " "))
+            .filter(text => text !== "").map(text => text.length > 120 ? text.slice(0, 120) + "…" : text).join(", ");
         return details === "" ? what : i18n("%1: %2", what, details);
     }
 

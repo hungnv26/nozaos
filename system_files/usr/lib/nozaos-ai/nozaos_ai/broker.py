@@ -48,7 +48,7 @@ def check_arguments(schema, arguments):
                 value = arguments[name]
             else:
                 return _("The argument {name} has to be text.").format(name=name)
-        if len(value) > 300:
+        if len(value) > properties[name].get("maxLength", 300):
             return _("The argument {name} is too long.").format(name=name)
         choices = properties[name].get("enum")
         if choices and value not in choices:
@@ -126,18 +126,23 @@ class Broker:
                 self.history.log(name, arguments, action["kind"], decision, _("not done"))
                 return "The user did not allow this. Do not ask again; tell them how to do it themselves if that helps."
 
+        # What goes into the log: a file's whole text is not kept there.
+        logged = {key: value if len(value) <= 500 else value[:500] + "…" for key, value in arguments.items()}
         try:
             result, undo = action["run"](arguments)
         except ActionError as error:
-            self.history.log(name, arguments, action["kind"], decision, _("failed: {problem}").format(problem=error))
+            self.history.log(name, logged, action["kind"], decision, _("failed: {problem}").format(problem=error))
             return "It did not work: " + str(error)
-        self.history.log(name, arguments, action["kind"], decision, result, undo)
-        self.carried.append({"action": name, "arguments": dict(arguments), "kind": action["kind"], "result": result})
+        # A command's output, for the model and (the start of it) the log.
+        detail = getattr(result, "detail", "")
+        result = str(result)
+        self.history.log(name, logged, action["kind"], decision, (result + "\n" + detail).strip() if detail else result, undo)
+        self.carried.append({"action": name, "arguments": logged, "kind": action["kind"], "result": result})
         if on_note and action["kind"] != "read":
             on_note(result)
         elif on_note and name in ("open_app", "open_settings_page"):
             on_note(result)
-        return result
+        return result + "\n" + detail if detail else result
 
     def undo(self):
         """Puts back the last change that can be put back."""

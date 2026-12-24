@@ -85,6 +85,24 @@ PlasmaExtras.Representation {
                 elide: Text.ElideRight
             }
 
+            // Shown while nothing is asked before the assistant acts
+            // (levels 3 and 4 of control).
+            PlasmaComponents.Label {
+                visible: panel.assistant.level >= 3 && text !== ""
+                text: panel.assistant.levelName
+                textFormat: Text.PlainText
+                font: Kirigami.Theme.smallFont
+                color: panel.assistant.level >= 4 ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.neutralTextColor
+
+                PlasmaComponents.ToolTip.text: i18n("The assistant acts without asking first. You can change this in Settings > AI.")
+                PlasmaComponents.ToolTip.visible: levelHover.hovered
+                PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+
+                HoverHandler {
+                    id: levelHover
+                }
+            }
+
             PlasmaComponents.ToolButton {
                 text: i18n("New chat")
                 icon.name: "list-add"

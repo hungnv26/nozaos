@@ -169,6 +169,21 @@ Trợ lý tự làm đến đâu mà không hỏi là do bạn chọn, ở mục
 Khi chọn **Tự làm** hoặc **Toàn quyền**, bạn sẽ được hỏi mật khẩu. Quay về mức thấp hơn
 thì không bao giờ cần mật khẩu.
 
+**Toàn quyền** dành cho người muốn trợ lý thật sự làm việc trên máy tính: trợ lý có thể
+chạy lệnh, đọc và ghi tệp của bạn, cài và gỡ ứng dụng, khởi động lại hoặc tắt máy, và làm
+việc của quản trị viên, tất cả đều không hỏi. Hãy biết rõ điều bạn đang chọn:
+
+- Một câu trả lời sai của mô hình có thể thay đổi hoặc xoá tệp của bạn. Khi trợ lý xoá
+  đúng cách thì tệp vào Thùng rác, nhưng một lệnh có thể xoá hẳn.
+- Khi Toàn quyền đang bật, mọi chương trình bạn chạy đều có thể làm việc của quản trị
+  viên mà không cần mật khẩu của bạn.
+- Ngay cả khi đó, vài thứ vẫn nằm ngoài tầm với của trợ lý, do hệ thống giữ lại: xoá
+  trắng một ổ đĩa, thay đổi việc máy tính tin tưởng bản cập nhật nào, và mở những nơi
+  lưu mật khẩu và khoá. (Mật khẩu Wi-Fi đã lưu là ngoại lệ: dịch vụ mạng cho mọi chương
+  trình của một quản trị viên xem chúng.)
+- Nút **Dừng** trong bảng trợ lý kết thúc ngay việc trợ lý đang làm, và mọi thứ trợ lý
+  đã chạy đều được liệt kê trong **Cài đặt > AI** cùng với kết quả.
+
 **Cài đặt > AI** liệt kê những việc trợ lý đã làm và có nút **Hoàn tác thay đổi gần
 nhất**.
 

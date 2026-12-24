@@ -9,7 +9,7 @@ import threading
 import time
 import uuid
 
-from . import assistant, checkups, config, keys, levels, notes
+from . import assistant, checkups, config, free, keys, levels, notes
 from .broker import Broker
 from .history import History
 from .i18n import _, ngettext
@@ -246,6 +246,8 @@ class Core:
                 request.done = True
                 request.confirm = None
                 request.finished_at = request.finished_at or time.monotonic()
+            # A command the assistant is running (level 4) is ended too.
+            free.stop_all()
         return {"ok": True}
 
     def answer(self, request_id, choice):

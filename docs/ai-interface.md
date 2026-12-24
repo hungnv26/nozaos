@@ -114,6 +114,52 @@ The model can ask for these; every one goes through the broker in `broker.py`.
 | `install_updates()` | change | Downloads waiting system updates; they start at the next restart |
 | `restart_service(name)` | admin | `NetworkManager`, `bluetooth` or `cups`, through the system's password dialog |
 
+These ten exist only at level 4, "full control" (below it the model is not told about
+them and a call is refused):
+
+| Action | Kind | What it does |
+| --- | --- | --- |
+| `run_command(command)` | change | A shell command as the person, in a restricted job (below) |
+| `read_file(path)` | read | The first 20000 characters of a text file |
+| `write_file(path, content)` | change | Writes a text file; a file already there goes to the Recycle Bin first |
+| `move_file(source, destination)` | change | Moves or renames; nothing is overwritten; can be undone |
+| `delete_file(path)` | change | Moves to the Recycle Bin |
+| `install_app(id)`, `remove_app(id)` | change | An app from the Store, by its Flathub id |
+| `power(what)` | change | `restart`, `shut_down` or `lock` |
+| `run_admin_command(command)` | admin | A shell command as root, through the helper, in a more restricted job |
+| `manage_service(step, name)` | admin | `start`, `stop`, `restart`, `enable` or `disable` a system service |
+
+**The restricted jobs.** A command does not run in the assistant's own process but in a
+job of its own that the system restricts (`nozaos_ai/free.py` for the person,
+`/usr/libexec/nozaos-ai-helper` for the administrator). Nothing looks for words in a
+command; the system keeps things out of reach:
+
+| | As the person | As administrator |
+| --- | --- | --- |
+| Saved passwords, keys, sign-ins | The folders in `/usr/share/nozaos/ai-hidden-paths` cannot be opened; the password store's service and the key agents cannot be reached | The same folders for every person; the password file; the network's saved passwords; the PC's own keys; people's private folders and sessions |
+| Other running programs | Not visible, so their memory is not either | The same |
+| Becoming administrator | Not possible (`sudo` and the like do nothing) | Is root, without the rights that mount, load kernel parts, open devices, or open a file its permissions close |
+| Disks | As for any program of the person | No disk devices, no new device files, no mounting; the boot and system partitions cannot be opened |
+| What the PC trusts for updates | Cannot change it (not an administrator) | `/etc` is read-only but for a short list of service settings; the update service cannot be reached |
+| Starting work outside the job | The job manager cannot be reached | The same; of the system's services only the PC's name, clock, language and firewall can be reached |
+| The assistant's own settings, log and level | Read-only | Read-only |
+
+A command runs for five minutes at most; Stop (`Cancel`) ends a running command at once.
+The helper's `run-command` and `service` work only for a person whose level is 4,
+whoever calls it and whatever password was given.
+
+**What this does not do.** It stops a direct attempt and a mistake, not a determined
+work-around: a command can leave a program in the person's files that runs later,
+outside any job. Saved Wi-Fi passwords are not closed off: the network service gives them
+to any program of a signed-in administrator. And while a person is at level 3 or 4, any
+program they run can use the helper without a password (at level 3: restart the three
+services; at level 4: the restricted administrator command). The person is told so
+where they choose the level.
+
+At level 4 the model is told different rules (`RULES_FULL` in `assistant.py`) and may ask
+for actions up to 30 times in one answer instead of 6. `nozaos-ai do ACTION NAME=VALUE`
+does one action through the same broker, level and log, without a model.
+
 Read actions run at once. Whether a change or admin action waits for the user's yes (see
 `confirm` above) follows the **level of control**, which the person chooses in
 Settings > AI:

@@ -27,6 +27,12 @@ PlasmoidItem {
     // What GetSettings returned last.
     property var settings: ({})
     readonly property bool configured: settings.configured === true
+    // The level of control (1 to 4) and its name, as Settings > AI has it.
+    readonly property int level: settings.level ?? 2
+    readonly property string levelName: {
+        const found = (settings.levels ?? []).find(entry => entry.level === level);
+        return found ? found.name : "";
+    }
     // One entry per check-up: { name, title, about }.
     property var checkups: []
     // How many check-ups are running right now.

@@ -128,8 +128,9 @@ class ActivityTest(HistoryTestCase):
         self.assertEqual(self.history.activity()[0]["decision"], "refused")
 
     def test_a_very_long_result_is_cut(self):
-        self.history.log("find_files", {"query": "a"}, "read", "allowed", "x" * 2000)
-        self.assertEqual(len(self.history.activity()[0]["result"]), 500)
+        # Long enough for the start of what a command printed (level 4).
+        self.history.log("find_files", {"query": "a"}, "read", "allowed", "x" * 9000)
+        self.assertEqual(len(self.history.activity()[0]["result"]), 2000)
 
     def test_nothing_to_undo(self):
         self.assertIsNone(self.history.last_undo())
