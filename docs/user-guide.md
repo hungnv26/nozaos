@@ -144,7 +144,8 @@ Windows catalogue.
 The box **Ask NozaOS…** on the taskbar is **NozaOS Assistant**. Click it, type a question
 in your own words ("turn on dark mode", "why is my PC slow?") and press Enter: the panel
 opens with the question already asked. **Win+C** opens the panel too, and so does the
-assistant key that newer keyboards have. On a narrow screen the box is a speech-bubble
+assistant key that newer keyboards have. The speech bubble at the left end of the box is a
+button: click it to open the chat, and once more to close it. On a narrow screen the box is a speech-bubble
 button instead.
 
 You do not have to go to the taskbar to reach it:

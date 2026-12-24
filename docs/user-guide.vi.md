@@ -167,7 +167,8 @@ mới của các bộ phần mềm văn phòng, thiết kế lớn cũng vậy. 
 Ô **Hỏi NozaOS…** trên thanh tác vụ chính là **Trợ lý NozaOS**. Bấm vào ô, nhập câu hỏi
 bằng lời của chính bạn ("bật chế độ tối", "sao máy tôi chậm?") rồi nhấn Enter: bảng trợ lý
 mở ra với câu hỏi đã được hỏi sẵn. Phím **Win+C** cũng mở bảng này, và phím trợ lý trên
-các bàn phím đời mới cũng vậy. Trên màn hình hẹp, ô này thu lại thành một nút hình bong
+các bàn phím đời mới cũng vậy. Hình bong bóng ở đầu trái của ô là một nút: bấm để mở cuộc
+trò chuyện, bấm lần nữa để đóng. Trên màn hình hẹp, ô này thu lại thành một nút hình bong
 bóng thoại.
 
 Bạn không cần quay về thanh tác vụ mới gặp được trợ lý:

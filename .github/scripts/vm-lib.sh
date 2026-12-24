@@ -85,6 +85,15 @@ shot() {
     fi
 }
 
+# Keeps a part of the screen (left, top, width, height), to be compared with
+# another by "same".
+part() {
+    monitor "screendump ${WORK}/part.ppm"
+    sleep 1
+    pnmcut -left "$2" -top "$3" -width "$4" -height "$5" "${WORK}/part.ppm" > "${WORK}/$1.part" || true
+}
+same() { cmp -s "${WORK}/$1.part" "${WORK}/$2.part"; }
+
 # Types lower-case letters, digits and a few signs, one key at a time.
 type_text() {
     local text="$1" i char key

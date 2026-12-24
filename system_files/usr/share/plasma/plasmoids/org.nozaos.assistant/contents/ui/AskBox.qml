@@ -1,6 +1,7 @@
 /*
     What the assistant shows on the taskbar: a box to type a question into,
-    "Ask NozaOS…". Enter opens the panel with the question already asked.
+    "Ask NozaOS…". Enter opens the panel with the question already asked. The
+    picture at its left end is a button: a click opens the panel, or closes it.
 
     Where there is no room for a box (a narrow screen, or a taskbar that
     stands on its side) it is the button it used to be; a click opens the
@@ -33,16 +34,58 @@ Item {
     Layout.minimumHeight: vertical ? width : 0
     Layout.maximumHeight: vertical ? width : Infinity
 
+    // The field has the cursor, and the keyboard is with the taskbar.
+    readonly property bool typing: field.activeFocus && Window.active
+
     // A taskbar does not take the keyboard unless a widget on it says that
-    // it is being typed into; only then can the field have it.
+    // it is being typed into; only then can the field have it. It listens
+    // for the change, so the word is taken back first: said twice in a row,
+    // the second one would go unheard, and what is typed would go to
+    // whatever had the keyboard before, with the cursor blinking here.
     function type() {
+        if (typing)
+            return;
+        Plasmoid.status = PlasmaCore.Types.PassiveStatus;
         Plasmoid.status = PlasmaCore.Types.AcceptingInputStatus;
         field.forceActiveFocus(Qt.MouseFocusReason);
+    }
+
+    // Gives the keyboard back. Always before the panel opens: the desktop
+    // notes this state then and restores it when the panel closes, and the
+    // taskbar would take the keyboard again with nobody typing.
+    function release() {
+        field.focus = false;
+        Plasmoid.status = PlasmaCore.Types.PassiveStatus;
+    }
+
+    Window.onActiveChanged: {
+        // Another window was clicked, or opened.
+        if (!Window.active && field.activeFocus)
+            release();
+    }
+
+    // Opens the panel, or closes it. It closes by itself as soon as the
+    // taskbar is pressed, so what counts is how it was before that.
+    component PanelButton: MouseArea {
+        property bool wasOpen: false
+
+        hoverEnabled: true
+        Accessible.role: Accessible.Button
+        Accessible.name: Plasmoid.title
+        Accessible.onPressAction: box.toggle(box.assistant.expanded)
+        onPressed: wasOpen = box.assistant.expanded
+        onClicked: box.toggle(wasOpen)
+    }
+
+    function toggle(wasOpen) {
+        release();
+        box.assistant.expanded = !wasOpen;
     }
 
     function submit() {
         const question = field.text.trim();
         field.clear();
+        release();
         if (question === "")
             box.assistant.expanded = true;
         else
@@ -56,13 +99,9 @@ Item {
         mainText: Plasmoid.title
         subText: i18n("Ask a question about this PC")
 
-        MouseArea {
+        PanelButton {
             id: buttonMouse
             anchors.fill: parent
-            hoverEnabled: true
-            Accessible.role: Accessible.Button
-            Accessible.name: Plasmoid.title
-            onClicked: box.assistant.expanded = !box.assistant.expanded
 
             Kirigami.Icon {
                 anchors.fill: parent
@@ -81,9 +120,9 @@ Item {
         anchors.bottomMargin: Math.round(parent.height * 0.16)
         visible: box.wide
         radius: height / 2
-        color: Qt.alpha(Kirigami.Theme.textColor, field.activeFocus || frameHover.hovered ? 0.1 : 0.06)
+        color: Qt.alpha(Kirigami.Theme.textColor, box.typing || frameHover.hovered ? 0.1 : 0.06)
         border.width: 1
-        border.color: field.activeFocus ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.18)
+        border.color: box.typing ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.18)
 
         HoverHandler {
             id: frameHover
@@ -95,14 +134,37 @@ Item {
             onPressed: box.type()
         }
 
-        Kirigami.Icon {
+        // The picture, a button of its own.
+        PlasmaCore.ToolTipArea {
             id: picture
             anchors.left: parent.left
-            anchors.leftMargin: Kirigami.Units.largeSpacing
-            anchors.verticalCenter: parent.verticalCenter
-            width: Kirigami.Units.iconSizes.small
-            height: width
-            source: Plasmoid.icon
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.margins: 2
+            width: Math.round(height * 1.25)
+            mainText: Plasmoid.title
+            subText: box.assistant.expanded ? i18n("Close the chat") : i18n("Open the chat")
+
+            PanelButton {
+                id: pictureMouse
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: height / 2
+                    color: Qt.alpha(Kirigami.Theme.highlightColor,
+                        pictureMouse.pressed || box.assistant.expanded ? 0.45 : pictureMouse.containsMouse ? 0.35 : 0.18)
+                }
+
+                Kirigami.Icon {
+                    anchors.centerIn: parent
+                    width: Kirigami.Units.iconSizes.small
+                    height: width
+                    source: Plasmoid.icon
+                    active: pictureMouse.containsMouse
+                }
+            }
         }
 
         PlasmaComponents.TextField {
@@ -120,14 +182,14 @@ Item {
 
             onPressed: box.type()
             onActiveFocusChanged: {
-                if (!activeFocus)
+                if (!activeFocus && !box.assistant.expanded)
                     Plasmoid.status = PlasmaCore.Types.PassiveStatus;
             }
             Keys.onReturnPressed: box.submit()
             Keys.onEnterPressed: box.submit()
             Keys.onEscapePressed: {
                 clear();
-                focus = false;
+                box.release();
             }
         }
     }

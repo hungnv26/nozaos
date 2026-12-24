@@ -14,6 +14,14 @@ msgid "Ask a question about this PC"
 msgstr "Hỏi về máy tính này"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AskBox.qml
+msgid "Close the chat"
+msgstr "Đóng cuộc trò chuyện"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AskBox.qml
+msgid "Open the chat"
+msgstr "Mở cuộc trò chuyện"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AskBox.qml
 msgid "Ask NozaOS…"
 msgstr "Hỏi NozaOS…"
 

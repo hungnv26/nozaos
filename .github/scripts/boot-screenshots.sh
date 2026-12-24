@@ -122,6 +122,54 @@ sleep 4
 monitor "sendkey alt-f4"
 sleep 4
 shot "keys-0-empty-desktop"
+
+# The assistant's box on the taskbar, by mouse and keyboard. Used a second
+# time it once looked ready while the keys went to the desktop. Compared are
+# parts of the screen: the grey "Ask NozaOS…" goes away when a letter arrives
+# in the box, and stays when it went elsewhere. The picture at the box's left
+# end is a button that opens the chat and closes it.
+assistant_box() {
+    click 1010 1048
+    sleep 2
+    monitor "sendkey ret"
+    sleep 5
+    monitor "sendkey esc"
+    sleep 3
+    click 1010 1048
+    sleep 2
+    part box-before 960 1036 140 24
+    type_text "mmmmmmmm"
+    sleep 2
+    part box-after 960 1036 140 24
+    shot "ask-1-typed"
+    monitor "sendkey esc"
+    sleep 3
+    part screen-before 900 700 200 200
+    click 899 1048
+    sleep 5
+    part screen-open 900 700 200 200
+    shot "ask-2-opened-by-its-picture"
+    click 899 1048
+    sleep 4
+    part screen-closed 900 700 200 200
+    monitor "sendkey esc"
+    sleep 2
+    local name
+    for name in box-before box-after screen-before screen-open screen-closed; do
+        [[ -s "${WORK}/${name}.part" ]] || echo "FAIL  No picture to judge the assistant's box by: ${name}"
+    done
+    if same box-before box-after; then
+        echo "FAIL  Typing into the taskbar's Ask NozaOS box a second time does not arrive there"
+    fi
+    if same screen-before screen-open; then
+        echo "FAIL  The assistant's picture on the taskbar does not open the chat"
+    fi
+    if ! same screen-before screen-closed; then
+        echo "FAIL  The assistant's picture on the taskbar does not close the chat"
+    fi
+}
+assistant_box > "${OUT}/vm/ask-box.txt"
+cat "${OUT}/vm/ask-box.txt"
 monitor "sendkey meta_l-r"
 sleep 6
 shot "keys-1-win-r-run-box"
@@ -252,7 +300,8 @@ if [[ ! -f "${OUT}/vm/results.txt" ]] || ! grep -q '^DONE' "${OUT}/vm/results.tx
     exit 1
 fi
 cat "${OUT}/vm/results.txt"
-if grep -q '^FAIL' "${OUT}/vm/results.txt"; then
+cat "${OUT}/vm/ask-box.txt"
+if grep -q '^FAIL' "${OUT}/vm/results.txt" "${OUT}/vm/ask-box.txt"; then
     exit 1
 fi
 exit "${secure_boot}"

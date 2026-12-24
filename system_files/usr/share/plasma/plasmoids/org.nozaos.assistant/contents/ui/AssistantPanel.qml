@@ -36,6 +36,18 @@ PlasmaExtras.Representation {
             input.clear();
     }
 
+    // Typing always lands in the field, also after a click on an answer or a
+    // button took the cursor away from it. (Keys come here when nothing
+    // with the cursor wanted them.)
+    Keys.onPressed: event => {
+        const shortcut = event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier);
+        if (!input.enabled || input.activeFocus || shortcut || event.text.trim() === "" || event.text < " " || event.key === Qt.Key_Delete)
+            return;
+        event.accepted = true;
+        input.forceActiveFocus();
+        input.insert(input.cursorPosition, event.text);
+    }
+
     // Words that came from outside the panel go into the field.
     function takeDraft() {
         if (assistant.draft === "")
@@ -377,6 +389,12 @@ PlasmaExtras.Representation {
 
                     enabled: panel.ready && panel.assistant.configured
                     wrapMode: TextEdit.Wrap
+                    // It could not take the cursor before the service had
+                    // answered.
+                    onEnabledChanged: {
+                        if (enabled)
+                            forceActiveFocus();
+                    }
                     placeholderText: panel.assistant.configured || !panel.ready ? i18n("Ask about this PC")
                         : i18n("Set up the assistant in Settings > AI to ask questions")
 
