@@ -90,4 +90,26 @@
       }, { threshold: 0.5 }).observe(video);
     }
   }
+
+  // Clips that stand alone (the Full control demo): each plays while it is on
+  // screen and stops when it leaves; a reader's pause is kept, and nothing
+  // plays by itself for a reader who asked for less motion.
+  var solos = document.querySelectorAll("video[data-onscreen]");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (solos.length && !still && "IntersectionObserver" in window) {
+    var watch = function (clip) {
+      var byReader = false, byPage = false;
+      clip.addEventListener("pause", function () { if (!byPage) byReader = true; byPage = false; });
+      clip.addEventListener("play", function () { byReader = false; });
+      new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) {
+          if (!byReader) { var p = clip.play(); if (p && p.catch) p.catch(function () {}); }
+        } else if (!clip.paused) {
+          byPage = true;
+          clip.pause();
+        }
+      }, { threshold: 0.5 }).observe(clip);
+    };
+    for (var s = 0; s < solos.length; s++) watch(solos[s]);
+  }
 })();
