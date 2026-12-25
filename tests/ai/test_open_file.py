@@ -162,6 +162,7 @@ class WhatACommandShows(unittest.TestCase):
     open" write the file down, and the core opens it after the command."""
 
     COMMANDS = pathlib.Path(__file__).resolve().parents[2] / "system_files/usr/libexec/nozaos-ai-commands"
+    WATCH = COMMANDS.parents[1] / "lib/nozaos-ai/watch.bash"
 
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -169,10 +170,13 @@ class WhatACommandShows(unittest.TestCase):
         self.home = pathlib.Path(os.path.realpath(folder.name))
         (self.home / "The Lighthouse Cat.docx").write_text("x")
 
-        def plain_job(_name, argv, _seconds=0, opening=None):
+        def plain_job(_name, argv, _seconds=0, opening=None, watched=None):
             """The command without its restrictions, with the same surroundings."""
-            return ["env", f"NOZAOS_AI_OPEN={opening}", f"PATH={self.COMMANDS}:{os.environ['PATH']}", f"HOME={self.home}", *argv]
+            return ["env", f"NOZAOS_AI_OPEN={opening}", *([f"BASH_ENV={self.WATCH}", f"NOZAOS_AI_PARTS={watched}"] if watched else []), f"PATH={self.COMMANDS}:{os.environ['PATH']}", f"HOME={self.home}", *argv]
 
+        hidden = mock.patch.dict(os.environ, {"NOZAOS_AI_HIDDEN_LIST": str(self.COMMANDS.parents[1] / "share/nozaos/ai-hidden-paths")})
+        hidden.start()
+        self.addCleanup(hidden.stop)
         for target, name, value in ((free, "job", plain_job), (free, "runtime", lambda: self.home / "run")):
             patch = mock.patch.object(target, name, value)
             patch.start()
@@ -194,10 +198,33 @@ class WhatACommandShows(unittest.TestCase):
         _result, files = self.run_it('cd ~ && gio open "The Lighthouse Cat.docx"')
         self.assertEqual(files, [str(self.home / "The Lighthouse Cat.docx")])
 
+    def test_after_a_text_the_model_is_told_how_to_make_a_word_file(self):
+        for path, ending in (("/h/a.txt", ".docx"), ("/h/a.md", ".docx"), ("/h/a.HTML", ".docx"), ("/h/a.csv", ".xlsx")):
+            self.assertIn(f"ends in {ending}", actions.how_to_show(path), path)
+        self.assertNotIn("write_file again", actions.how_to_show("/h/a.docx"))
+
     def test_after_writing_a_document_the_model_is_told_how_to_show_it(self):
         self.assertIn("xdg-open '/home/a/My story.html'", actions.how_to_show("/home/a/My story.html"))
         for path in ("/home/a/run.sh", "/home/a/notes", "/home/a/tool.py", "/home/a/menu.desktop"):
             self.assertEqual(actions.how_to_show(path), "", path)
+
+    def test_a_part_that_failed_is_told(self):
+        result, _files = self.run_it("ls ~/nowhere 2>&1 | tail -5")
+        self.assertTrue(result.startswith("Ran, but a part of it failed: ls"), result)
+        self.assertIn("exit code 0", result.detail)
+        self.assertIn("ls ~/nowhere 2>&1 (code", result.detail)
+        for command in ("echo a; echo b", "echo a | grep b; true", "ls ~/nowhere || echo none", "ls ~/nowhere 2>/dev/null; true", "yes | head -n 1"):
+            result, _files = self.run_it(command)
+            self.assertTrue(result.startswith("Ran: "), (command, result, result.detail))
+        # The whole failed: said once, as before.
+        result, _files = self.run_it("ls ~/nowhere")
+        self.assertTrue(result.startswith("Ran, and it failed"), result)
+        self.assertNotIn("Part of this", result.detail)
+        self.assertEqual(list((self.home / "run/nozaos-ai").iterdir()), [])
+
+    def test_a_shell_that_prints_every_step_is_left_alone(self):
+        result, _files = self.run_it("set -x; echo a")
+        self.assertNotIn("nozaos", result.detail)
 
     def test_a_refusal_is_told(self):
         result, _files = self.run_it('xdg-open ~/"The Lighthouse Cat.docx"', mock.Mock(side_effect=actions.ActionError("not a document")))
@@ -222,10 +249,12 @@ class WhatACommandShows(unittest.TestCase):
         self.assertEqual(len(self.run_it("xdg-open ~/*.txt")[1]), free.OPENINGS)
 
     def test_a_window_that_a_command_opens_itself_is_said_not_to_be_there(self):
-        for command in ("flatpak run org.libreoffice.LibreOffice --headless --convert-to docx a.html", "libreoffice a.docx",
+        for command in ("flatpak run org.libreoffice.LibreOffice a.html", "libreoffice a.docx",
                         "/usr/bin/xdg-open a.docx", "firefox ~/story.html", "cd ~ && nohup kate a.txt &"):
             self.assertIn("a command has no screen", actions.no_screen(command), command)
-        for command in ("ls ~/Documents", "gio trash a.txt", "flatpak list --app", "echo open", "rm ~/firefox.txt", "ls ~/.config/kate"):
+        for command in ("ls ~/Documents", "gio trash a.txt", "flatpak list --app", "echo open", "rm ~/firefox.txt", "ls ~/.config/kate",
+                        # These want no window (change plan 19e).
+                        "flatpak run org.libreoffice.LibreOffice --headless --convert-to docx a.html", "soffice --headless --convert-to pdf a.docx", "firefox --version"):
             self.assertEqual(actions.no_screen(command), "", command)
 
 

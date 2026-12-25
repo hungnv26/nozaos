@@ -490,6 +490,10 @@ msgid "The screen is locked."
 msgstr "Màn hình đã được khoá."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "Ran, but a part of it failed: {command}"
+msgstr "Đã chạy nhưng có một phần không thành công: {command}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "Ran: {command}"
 msgstr "Đã chạy: {command}"
 
@@ -512,6 +516,10 @@ msgstr "Không đọc được tệp: {problem}"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "Read the file {path}"
 msgstr "Đã đọc tệp {path}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+msgid "A file of this kind cannot be written as text: {path}. A Word file (.docx) or a spreadsheet (.xlsx) can. For a PDF, write a Word file and then run: soffice --headless --convert-to pdf FILE"
+msgstr "Không thể ghi loại tệp này dưới dạng văn bản: {path}. Tệp Word (.docx) hoặc bảng tính (.xlsx) thì được. Muốn có PDF, hãy ghi một tệp Word rồi chạy: soffice --headless --convert-to pdf FILE"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
 msgid "The file could not be written: {problem}"
@@ -562,6 +570,7 @@ msgid "It can be taken back out of the Recycle Bin."
 msgstr "Bạn có thể lấy lại từ Thùng rác."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/actions.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/free.py
 msgid "An app is named by its id in the Store, like org.videolan.VLC."
 msgstr "Ứng dụng được gọi bằng mã của nó trong Cửa hàng, ví dụ org.videolan.VLC."
 

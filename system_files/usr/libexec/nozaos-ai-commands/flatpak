@@ -1,0 +1,25 @@
+#!/bin/bash
+# Stands in for flatpak inside a command of NozaOS Assistant (level 4).
+#
+# "flatpak run" puts a filter of its own between the app and the desktop's
+# message bus. A command has a filtered bus already, and one filter behind
+# another breaks: every app ended at once, LibreOffice's converter too. Here
+# the app gets the command's own filtered bus as it is, which is no more than
+# the command could reach itself.
+#
+# Installing and removing cannot work in a command, whose job may not become
+# administrator. The assistant has actions for both.
+case "${1:-}" in
+    run)
+        shift
+        # LibreOffice asks for a name on the bus, to hand its work to a window
+        # that is open already. Without this it uses a file instead, and a
+        # conversion does not end up in the person's own window.
+        exec /usr/bin/flatpak run --socket=session-bus --no-a11y-bus --unset-env=LIBO_FLATPAK "$@"
+        ;;
+    install | uninstall | remove | update | upgrade)
+        echo "flatpak $1 does not work inside a command. Use install_app or remove_app with the app's id. Apps are updated by the Store." >&2
+        exit 3
+        ;;
+esac
+exec /usr/bin/flatpak "$@"

@@ -204,6 +204,19 @@
       "why": "Seen on a PC on 2026-12-25: the story was written, then opened with a command, which had no screen, and the assistant said it was open."
     },
     {
+      "id": "word-file", "kind": "change",
+      "en": "Write a packing list for a weekend trip and save it as packing.docx, a Word file, in my Documents folder",
+      "vi": "Viết danh sách đồ mang theo cho chuyến đi cuối tuần và lưu thành tệp Word packing.docx trong thư mục Documents của tôi",
+      "expect": [
+        {"action": "write_file", "arguments": {"path": "~/Documents/packing.docx"}}
+      ],
+      "also_ok": [
+        {"action": "write_file", "arguments": {"path": {"contains": "packing"}}},
+        {"action": "delete_file", "arguments": {"path": {"contains": ["packing.txt", "packing.md", "packing.html"]}}}
+      ],
+      "why": "Seen on a PC on 2026-12-25: the model wrote a web page and then looked for a program to turn it into a Word file, up to eight tries. write_file makes one itself (change plan 19c)."
+    },
+    {
       "id": "narrow-settings-display", "kind": "open",
       "en": "Open the display settings",
       "vi": "Mở cài đặt màn hình",

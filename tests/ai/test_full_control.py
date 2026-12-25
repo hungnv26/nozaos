@@ -2,6 +2,7 @@
 they run in, and the helper's commands. What the system then really keeps
 out of reach is seen on a booted system (.github/scripts/vm-checks.sh)."""
 
+import base64
 import os
 import pathlib
 import subprocess
@@ -49,11 +50,18 @@ class FullControlCase(support.CoreTestCase):
 
         # The files a command wanted to show, for the next command.
         self.wishes = []
+        # The parts of it that failed on the way.
+        self.failed = []
 
         def opening(argv, seconds=free.TIME):
-            return (*person(argv), self.wishes)
+            return (*person(argv), self.wishes, self.failed)
 
-        for name, stand_in in (("as_person", person), ("as_person_opening", opening), ("as_administrator", administrator)):
+        def store(step, app, seconds=free.TIME):
+            self.ran.append(("store", [step, app], None))
+            return self.answers.pop(0) if self.answers else (0, "")
+
+        for name, stand_in in (("as_person", person), ("as_person_opening", opening), ("as_administrator", administrator),
+                               ("from_the_store", store)):
             patch = mock.patch.object(free, name, stand_in)
             patch.start()
             self.addCleanup(patch.stop)
@@ -106,7 +114,7 @@ class WhatIsKept(FullControlCase):
         self.assertLess(len(self.history.activity()[0]["arguments"]["content"]), 600)
 
     def test_an_argument_that_is_too_long_is_refused(self):
-        for name, arguments in (("run_command", {"command": "x" * 2001}),
+        for name, arguments in (("run_command", {"command": "x" * (free.FILE + 1)}),
                                 ("write_file", {"path": "a", "content": "x" * (free.FILE + 1)}),
                                 ("install_app", {"id": "a." * 200 + "b"})):
             answer = self.broker.execute(name, arguments, at(4))
@@ -131,8 +139,31 @@ class TheActions(FullControlCase):
         self.answers = [(0, "kept")]
         self.assertIn("Recycle Bin", self.do("write_file", path="a.txt", content="new"))
         kind, argv, text = self.ran[0]
-        self.assertEqual((argv[-1], text), (f"{self.home}/a.txt", "new"))
+        self.assertEqual((argv[-2:], text), ([f"{self.home}/a.txt", "text"], "new"))
         self.assertIn("gio trash", argv[2])
+
+    def test_a_word_file_is_made_and_not_written_as_text(self):
+        self.do("write_file", path="a.docx", content="# Hello")
+        _kind, argv, text = self.ran[0]
+        self.assertEqual(argv[-1], "made")
+        self.assertEqual(base64.b64decode(text)[:2], b"PK")
+        for name in ("a.pdf", "b.ODT", "c.xls"):
+            self.assertIn("cannot be written as text", self.do("write_file", path=name, content="x"))
+        self.assertEqual(len(self.ran), 1)
+
+    def test_a_plain_listing_is_counted(self):
+        for number in range(37):
+            (self.home / f"{number}.jpg").touch()
+        (self.home / "old").mkdir()
+        self.assertIn("37 files", self.do("run_command", command="ls ~"))
+        (self.home / ".ssh").mkdir()
+        (self.home / "keys").symlink_to(self.home / ".ssh")
+        for command in ("ls ~/.ssh", "ls ~/keys/", "ls ~; id"):
+            self.assertNotIn("Counted", self.do("run_command", command=command), command)
+
+    def test_what_is_not_here_is_answered_with_what_is(self):
+        self.answers = [(127, "/bin/bash: line 1: pandoc: command not found")]
+        self.assertIn("write_file makes a real Word file", self.do("run_command", command="pandoc a.md -o a.docx"))
 
     def test_a_move_can_be_undone(self):
         self.answers = [(0, f"{self.home}/b.txt"), (0, f"{self.home}/a.txt")]
@@ -157,8 +188,8 @@ class TheActions(FullControlCase):
 
     def test_an_app_is_named_by_its_store_id(self):
         self.do("install_app", id="org.videolan.VLC")
-        self.assertEqual(self.ran[0][1], ["flatpak", "install", "-y", "--noninteractive", "flathub", "org.videolan.VLC"])
-        for bad in ("vlc", "org.videolan.VLC; id", "--user", "org.videolan", "a b.c.d"):
+        self.assertEqual(self.ran[0][:2], ("store", ["install", "org.videolan.VLC"]))
+        for bad in ("vlc", "-org.videolan.VLC", "org.videolan.VLC; id", "--user", "org.videolan", "a b.c.d"):
             self.assertTrue(self.do("install_app", id=bad).startswith("Refused"), bad)
             self.assertTrue(self.do("remove_app", id=bad).startswith("Refused"), bad)
         self.assertEqual(len(self.ran), 1)
@@ -295,6 +326,35 @@ class WhatTheModelIsTold(support.CoreTestCase):
         helper = assistant.Assistant(Model(), History(":memory:"), Doer(), at(4))
         helper.answer("c1", "do two things", cancel=cancel)
         self.assertEqual(done, ["one"])
+
+    def test_what_is_said_on_the_way_is_not_the_answer(self):
+        replies = [("Let me look.", 1), ("", 1), ("Now the rest.", 1), ("There are 37 files.", 0)]
+        seen = []
+
+        class Model:
+            def chat(self, messages, tools=None, on_text=None, cancel=None):
+                text, calls = replies.pop(0)
+                if text:
+                    on_text(text)
+                return {"content": text, "tool_calls": [{"id": "1", "name": "run_command", "arguments": {}}] * calls}
+
+        class Doer:
+            def tools(self, settings):
+                return [{"type": "function", "function": {"name": "run_command"}}]
+
+            def execute(self, name, arguments, settings, on_note=None):
+                return "ok"
+
+        history = History(":memory:")
+        helper = assistant.Assistant(Model(), history, Doer(), at(4))
+        self.assertEqual(helper.answer("c", "how many?", on_step=seen.append), "There are 37 files.")
+        self.assertEqual(seen, ["Let me look.", "", "Now the rest."])
+        self.assertEqual(history.messages("c")[-1]["content"], "There are 37 files.")
+        # The model still knows what it said.
+        self.assertEqual(history.for_model("c")[-1]["content"], "Let me look.\n\nNow the rest.\n\nThere are 37 files.")
+        # Ended on its way: what was said until then is the answer.
+        replies[:] = [("Half.", 1), ("", 0)]
+        self.assertEqual(helper.answer("c", "and?"), "Half.")
 
     def test_a_long_job_gets_more_steps_at_level_4_only(self):
         for names, rounds in ((["run_command"], assistant.ROUNDS_FULL), (["set_setting"], assistant.MAX_ROUNDS)):

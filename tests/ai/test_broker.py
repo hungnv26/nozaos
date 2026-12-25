@@ -202,6 +202,13 @@ class Arguments(BrokerTestCase):
         self.assertEqual(self.asked, [])
         work.assert_not_called()
 
+    def test_a_command_may_be_longer_than_the_model_is_told(self):
+        # Told 20000 for 2000, a local model did worse at other questions (docs/assistant-eval.md).
+        action = actions.ACTIONS["run_command"]
+        self.assertEqual(action["parameters"]["properties"]["command"]["maxLength"], 2000)
+        self.assertEqual(check_arguments(action["parameters"], {"command": "a" * 20000}, action["accepts"]), "")
+        self.assertIn("too long", check_arguments(action["parameters"], {"command": "a" * 20001}, action["accepts"]))
+
     def test_numbers_are_accepted_as_text(self):
         arguments = {"name": "volume", "value": 30}
         self.assertEqual(check_arguments(actions.ACTIONS["set_setting"]["parameters"], arguments), "")

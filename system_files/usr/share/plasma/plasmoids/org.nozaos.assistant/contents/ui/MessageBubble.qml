@@ -1,8 +1,9 @@
 /*
     One message in the conversation: what the user wrote, on the right, or
     what the assistant answered, on the left. Under an answer, in small grey
-    lines, what the assistant did while answering, and under a finished
-    answer "Helped" and "Did not help".
+    lines, what the assistant said and did on the way to it. When the answer
+    is finished they fold away behind "Steps taken", and "Helped" and "Did not
+    help" come under it.
 
     An answer is shown as Markdown; everything else is plain text.
 */
@@ -19,7 +20,9 @@ Item {
     required property int key
     required property string kind
     required property string text
-    required property string notes
+    // What was said and done on the way, in order, as JSON:
+    // [{"kind": "said" or "did", "text"}].
+    required property string steps
     required property string error
     required property bool busy
     // The id the answer has at the AI core; empty for what the user wrote
@@ -35,6 +38,10 @@ Item {
     readonly property bool mine: kind === "user"
     // A whole answer that arrived can be said to have helped or not.
     readonly property bool finished: !mine && !busy && error === "" && text !== "" && answerId !== ""
+    readonly property var stepList: JSON.parse(steps)
+    // One thing that was done is as short as the line that would hide it.
+    readonly property bool folds: !busy && (stepList.length > 1 || (stepList.length === 1 && stepList[0].kind === "said"))
+    property bool unfolded: false
     readonly property real pad: Kirigami.Units.largeSpacing
     readonly property real widest: Math.round(width * 0.9)
 
@@ -148,18 +155,32 @@ Item {
             }
         }
 
+        PlasmaComponents.ToolButton {
+            visible: bubble.folds
+            text: i18n("Steps taken (%1)", bubble.stepList.length)
+            icon.name: bubble.unfolded ? "arrow-down" : LayoutMirroring.enabled ? "arrow-left" : "arrow-right"
+            font: Kirigami.Theme.smallFont
+            opacity: 0.8
+            Accessible.role: Accessible.Button
+            Accessible.checkable: true
+            Accessible.checked: bubble.unfolded
+            onClicked: bubble.unfolded = !bubble.unfolded
+        }
+
         Repeater {
-            model: bubble.notes === "" ? [] : bubble.notes.split("\n")
+            model: bubble.folds && !bubble.unfolded ? [] : bubble.stepList
 
             PlasmaComponents.Label {
-                required property string modelData
+                required property var modelData
 
-                x: Kirigami.Units.smallSpacing
+                x: Kirigami.Units.smallSpacing + (modelData.kind === "did" ? Kirigami.Units.largeSpacing : 0)
                 width: bubble.widest - x
-                text: modelData
+                text: modelData.text
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
-                font: Kirigami.Theme.smallFont
+                font.family: Kirigami.Theme.smallFont.family
+                font.pointSize: Kirigami.Theme.smallFont.pointSize
+                font.italic: modelData.kind === "said"
                 opacity: 0.65
             }
         }

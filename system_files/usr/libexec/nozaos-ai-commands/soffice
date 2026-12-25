@@ -1,0 +1,22 @@
+#!/bin/bash
+# LibreOffice's command inside a command of NozaOS Assistant (level 4). It is
+# an app from the Store here, so there is no soffice of its own; everybody who
+# writes a script expects one. It is for converting: a command has no screen.
+app=org.libreoffice.LibreOffice
+if ! /usr/bin/flatpak info "${app}" > /dev/null 2>&1; then
+    echo "LibreOffice is not installed on this PC. Its id in the Store is ${app}." >&2
+    exit 127
+fi
+# A web page is opened as a web page, which cannot be saved as a Word file.
+writer=()
+target=''
+page=''
+previous=''
+for argument in "$@"; do
+    [[ "${previous}" == --convert-to ]] && target="${argument%%:*}"
+    [[ "${argument,,}" == *.htm || "${argument,,}" == *.html ]] && page=yes
+    previous="${argument}"
+done
+[[ -n "${page}" && "${target}" =~ ^(docx?|odt|rtf)$ ]] && writer=(--writer)
+# Settings of its own, inside the app's own /tmp: LibreOffice may be open.
+exec "$(dirname "$0")/flatpak" run "${app}" -env:UserInstallation=file:///tmp/nozaos-assistant "${writer[@]}" "$@"

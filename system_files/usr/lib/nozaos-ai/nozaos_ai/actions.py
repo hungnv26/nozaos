@@ -15,6 +15,7 @@ does the work and returns (result, undo). Nothing outside this list can
 be run: broker.py refuses any other name.
 """
 
+import base64
 import configparser
 import json
 import mimetypes
@@ -28,7 +29,7 @@ import tempfile
 import threading
 import time
 
-from . import checkups, free, skills
+from . import checkups, counting, documents, everyday, free, skills
 from .i18n import _, language
 
 HELPER = "/usr/libexec/nozaos-ai-helper"
@@ -397,6 +398,30 @@ def installed_apps():
     return apps
 
 
+def _by_other_words(wanted, apps):
+    """The names of the apps that are meant by other words than their name:
+    "Word", "the browser", "trình duyệt" (everyday.py), the last part of an id
+    ("GIMP" is org.gimp.GIMP), or the kind of app it says it is."""
+    names = {}
+    for name, path in apps.items():
+        names.setdefault(os.path.basename(path).lower(), name)
+    for said in everyday.ways(wanted):
+        if app := names.get(everyday.app_of(said).lower()):
+            return [app]
+        if kind := everyday.kind_of(said):
+            usual = _opens_with(kind, asked=False)
+            if usual and (app := names.get(os.path.basename(usual[1]).lower())):
+                return [app]
+        found = [name for file, name in names.items() if file.removesuffix(".desktop").rsplit(".", 1)[-1] == said.replace(" ", "")]
+        if not found:
+            entries = {name: _entry(apps[name]) or {} for name in names.values()}
+            found = [name for name, entry in entries.items()
+                     if said in (everyday.plain(entry.get("GenericName", "")), everyday.plain(entry.get(f"GenericName[{language()}]", "")))]
+        if found:
+            return found
+    return []
+
+
 def _find_app(wanted):
     apps = installed_apps()
     wanted = wanted.strip().lower()
@@ -404,7 +429,10 @@ def _find_app(wanted):
         raise ActionError(_("No app name was given."))
     exact = [name for name in apps if name.lower() == wanted]
     partial = [name for name in apps if wanted in name.lower()]
-    matches = exact or partial
+    # What came with the Windows helper (Wine) has names like "Wine Wordpad":
+    # only for somebody who asks for exactly that.
+    partial = [name for name in partial if "X-Wine" not in (_entry(apps[name]) or {}).get("Categories", "")] or partial
+    matches = exact or _by_other_words(wanted, apps) or partial
     if not matches:
         raise ActionError(_("No installed app is called {name}. The Store can install apps.").format(name=wanted))
     # Two names of one app are one match.
@@ -494,9 +522,10 @@ def _file_type(path):
     return kinds.get("standard::fast-content-type", "") if kind == "application/x-zerosize" else kind
 
 
-def _opens_with(kind):
+def _opens_with(kind, asked=True):
     """(name, path of its .desktop file) of the app that opens this kind of
-    file on a double-click, or None."""
+    file on a double-click, or None. With `asked` the app has to say itself
+    that it does."""
     done = _run(["env", "LC_ALL=C", "gio", "mime", kind])
     first = re.search(r": ([A-Za-z0-9._-]+\.desktop)$", (done.stdout.splitlines() or [""])[0])
     if not first:
@@ -509,7 +538,7 @@ def _opens_with(kind):
         # The app has to say itself that it opens such files: which app is
         # the usual one is a setting anybody can write.
         opens = entry.get("MimeType", "").split(";")
-        if kind in opens or (kind.startswith("text/") and "text/plain" in opens):
+        if not asked or kind in opens or (kind.startswith("text/") and "text/plain" in opens):
             return _local_name(entry) or entry.get("Name", "").strip(), path
     return None
 
@@ -726,7 +755,9 @@ def _short(text, length=120):
     return text if len(text) <= length else text[:length - 1] + "…"
 
 
-# Commands that are there to open a window, or that run an app that has one.
+# Commands that are there to open a window, or that run an app that has one,
+# unless they say that they want none.
+WINDOWLESS = re.compile(r"--(headless|convert-to|version|help|command|cat|print-to-file)\b")
 WANTS_A_WINDOW = re.compile(r"/usr/bin/(xdg-open|gio\s+open)\b|\b(gio\s+launch|kde-open\d?|kioclient\d?|gtk-launch|flatpak\s+run|libreoffice|soffice)\b"
                             r"|(^|[;&|(]\s*|\bnohup\s+)(firefox|kate|okular|gwenview|dolphin|konsole)\b")
 
@@ -737,14 +768,41 @@ def no_screen(command):
     the same, so the model took the window for open. Said here and not in the
     description of run_command: whatever is added there changes what the model
     does with every other question (docs/assistant-eval.md)."""
-    if not WANTS_A_WINDOW.search(command):
+    if not WANTS_A_WINDOW.search(command) or WINDOWLESS.search(command):
         return ""
     return ("\nNote: a command has no screen. If this was to open a window, none came up, whatever the exit code says. "
             "To show the person a file, run: xdg-open FILE. For an app use open_app.")
 
 
-def _command_result(command, code, output):
-    detail = f"exit code {code}\n{output}" if output else f"exit code {code}"
+# Programs a model reaches for to make a Word file or a spreadsheet, which are
+# not here.
+NO_MAKER = re.compile(r"(pandoc|unoconv|docx2txt): command not found|No module named '?(docx|openpyxl|xlsxwriter|pandas)\b|^pip3?: command not found"
+                      r"|pip3?: command not found", re.MULTILINE)
+
+
+def _after_command(command, output, failed):
+    """What the model is told after what the command printed."""
+    told = ""
+    if failed:
+        told += "\nPart of this failed, whatever the exit code says: " + "; ".join(
+            f"{_short(part, 100)} (code {number})" for part, number in failed) + ". Look at what it printed and do not say that it all worked."
+    if NO_MAKER.search(output):
+        told += ("\nThat is not on this PC and cannot be added in a command. write_file makes a real Word file or spreadsheet itself: "
+                 "give a path that ends in .docx and Markdown as the content, or .xlsx and CSV.")
+    told += counting.real_names(command, free.home())
+    listed = counting.listed(command, free.home())
+    if listed:
+        folder = os.path.realpath(listed[0])
+        # Not even a number about the places a command cannot open.
+        if not any(folder == hidden or folder.startswith(hidden + "/") for hidden in map(os.path.realpath, _free(free.hidden_paths))):
+            told += counting.count(folder, listed[1])
+    return told
+
+
+def _command_result(command, code, output, failed=()):
+    detail = (f"exit code {code}\n{output}" if output else f"exit code {code}") + _after_command(command, output, failed)
+    if code == 0 and failed:
+        return Result(_("Ran, but a part of it failed: {command}").format(command=_short(command)), detail)
     if code == 0:
         return Result(_("Ran: {command}").format(command=_short(command)), detail)
     return Result(_("Ran, and it failed (code {code}): {command}").format(code=code, command=_short(command)), detail)
@@ -752,8 +810,8 @@ def _command_result(command, code, output):
 
 def run_command(arguments):
     _free(free.spare_home, command=arguments["command"])
-    code, output, files = _free(free.as_person_opening, ["/bin/bash", "-c", arguments["command"]])
-    result = _command_result(arguments["command"], code, output)
+    code, output, files, failed = _free(free.as_person_opening, ["/bin/bash", "-c", arguments["command"]])
+    result = _command_result(arguments["command"], code, output, failed)
     said, told = [str(result)], [result.detail]
     # The files it wanted to show: opened here, after the same checks as at
     # every other level.
@@ -791,7 +849,7 @@ if [ -e "$path" ] || [ -L "$path" ]; then
     gio trash -- "$path"
     echo kept
 fi
-cat > "$path"
+if [ "$2" = made ]; then base64 -d > "$path"; else cat > "$path"; fi
 """
 
 
@@ -801,12 +859,25 @@ def how_to_show(path):
     question hears of it (docs/assistant-eval.md)."""
     if not OPENABLE.fullmatch(mimetypes.guess_type(path)[0] or ""):
         return ""
-    return f"If you were asked to open it too: run_command with xdg-open {shlex.quote(path)}"
+    told = f"If you were asked to open it too: run_command with xdg-open {shlex.quote(path)}"
+    # That write_file can do this is not in its description: told there, a
+    # model did worse at questions that have nothing to do with it.
+    if path.lower().endswith((".txt", ".md", ".html", ".htm")):
+        told += ("\nIf you were asked for a Word file: write_file again with a path that ends in .docx and Markdown as the content; "
+                 "it makes a real one, with headings, lists and tables. Then delete this one.")
+    elif path.lower().endswith(".csv"):
+        told += "\nIf you were asked for an Excel file: write_file again with a path that ends in .xlsx and the same content. Then delete this one."
+    return told
 
 
 def write_file(arguments):
     path = _free(free.path_of, arguments["path"])
-    code, output = _free(free.as_person, ["/bin/bash", "-c", WRITE, "write", path], text=arguments["content"], seconds=60)
+    if path.lower().endswith(documents.NOT_TEXT):
+        raise ActionError(_("A file of this kind cannot be written as text: {path}. A Word file (.docx) or a spreadsheet (.xlsx) can. For a PDF, write a Word file and then run: soffice --headless --convert-to pdf FILE").format(path=path))
+    # A Word file or a spreadsheet is made from the text (documents.py).
+    made = documents.make(path, arguments["content"])
+    text = arguments["content"] if made is None else base64.b64encode(made).decode("ascii")
+    code, output = _free(free.as_person, ["/bin/bash", "-c", WRITE, "write", path, "text" if made is None else "made"], text=text, seconds=60)
     if code != 0:
         raise ActionError(_("The file could not be written: {problem}").format(problem=_short(output) or path))
     if "kept" in output.split():
@@ -868,7 +939,7 @@ def _app_id(arguments):
 
 def install_app(arguments):
     app = _app_id(arguments)
-    code, output = _free(free.as_person, ["flatpak", "install", "-y", "--noninteractive", "flathub", app], seconds=1800)
+    code, output = _free(free.from_the_store, "install", app, seconds=1800)
     if code != 0:
         raise ActionError(_("The app could not be installed: {problem}").format(problem=_short(output, 300) or app))
     return Result(_("Installed the app {app}").format(app=app), output[-600:]), None
@@ -880,7 +951,7 @@ def ask_install_app(arguments):
 
 def remove_app(arguments):
     app = _app_id(arguments)
-    code, output = _free(free.as_person, ["flatpak", "uninstall", "-y", "--noninteractive", app], seconds=600)
+    code, output = _free(free.from_the_store, "uninstall", app, seconds=600)
     if code != 0:
         raise ActionError(_("The app could not be removed: {problem}").format(problem=_short(output, 300) or app))
     return Result(_("Removed the app {app}").format(app=app), output[-600:]), None
@@ -950,8 +1021,12 @@ def _string(description, choices=None, longest=None):
     return schema
 
 
-def _action(kind, description, properties, run, ask=None, needs=None, small=False, level=1, until=4):
+def _action(kind, description, properties, run, ask=None, needs=None, small=False, level=1, until=4, accepts=None):
     return {
+        # An argument that may be longer than the model is told. The number it
+        # is told stays: one more nought there, and a local model tried to
+        # delete a person's folder that it had left alone (docs/assistant-eval.md).
+        "accepts": accepts or {},
         # The lowest level of control (levels.py) at which the action exists,
         # and the highest.
         "level": level,
@@ -1021,7 +1096,7 @@ ACTIONS = {
     # it the model is not told about them and a call to one is refused.
     "run_command": _action(
         "change", "Run a shell command (bash) as the person, in their home folder, and get what it printed. Use it for anything the other tools do not cover: any setting, any program, any file work. It cannot open saved passwords and keys, cannot become administrator and cannot see other running programs. It stops after five minutes.",
-        {"command": _string("The command line.", longest=2000)}, run_command, ask=ask_run_command, level=4),
+        {"command": _string("The command line.", longest=2000)}, run_command, ask=ask_run_command, level=4, accepts={"command": free.FILE}),
     "read_file": _action(
         "read", "Read a text file (its first 20000 characters).",
         {"path": _string("The file. ~ is the home folder.", longest=1000)}, read_file, level=4),

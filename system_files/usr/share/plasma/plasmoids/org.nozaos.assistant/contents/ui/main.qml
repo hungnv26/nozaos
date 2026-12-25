@@ -120,7 +120,7 @@ PlasmoidItem {
             "key": lastKey,
             "kind": kind,
             "text": "",
-            "notes": "",
+            "steps": "[]",
             "error": "",
             "busy": false,
             "title": "",
@@ -347,7 +347,7 @@ PlasmoidItem {
             }
             change(answerKey, {
                 "text": String(reply.text ?? ""),
-                "notes": Array.isArray(reply.notes) ? reply.notes.join("\n") : ""
+                "steps": JSON.stringify(Array.isArray(reply.steps) ? reply.steps : [])
             });
             showConfirm(reply.confirm ?? null);
             if (reply.done === true) {

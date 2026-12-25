@@ -966,6 +966,110 @@ ai_apps_stay_open() {
     ai_leaves_open systemsettings open_settings_page page=about || bad=1
     return "${bad}"
 }
+# Everyday jobs, done for real the way the assistant does them (change plan 19a).
+# Its score is taken on a stand-in PC on which every command works, so it said
+# nothing when installing an app could not work at all. Each job is judged by
+# what is there afterwards, not by what the assistant says.
+AI_TRY_APP=org.gtk.Gtk3theme.Arc-Dark # a few kilobytes, and needs nothing else
+ai_has_app() { flatpak info "${AI_TRY_APP}" > /dev/null 2>&1; }
+ai_finds() { # what the person says, the app it means
+    PYTHONPATH=/usr/lib/nozaos-ai PYTHONDONTWRITEBYTECODE=1 python3 -c '
+import sys
+from nozaos_ai import actions
+try:
+    found = actions._find_app(sys.argv[1])[1].rsplit("/", 1)[1]
+except actions.ActionError as error:
+    found = str(error)
+sys.exit(None if found == sys.argv[2] else f"\"{sys.argv[1]}\" finds: {found}")' "$1" "$2"
+}
+ai_everyday_jobs() {
+    local mine="${HOME}/nozaos-check-jobs" out="${WORK}/ai-jobs.txt" bad=0 long
+    did() { # the job in words, then a command that is true when it was done
+        local what="$1"
+        shift
+        "$@" || { echo "not done: ${what}"; sed 's/^/    /' "${out}" | head -n 12; bad=1; }
+    }
+    # shellcheck disable=SC2329  # "did" calls it
+    said() { grep -q -e "$1" "${out}"; }
+    # shellcheck disable=SC2329  # "did" calls it
+    in_pack() { unzip -p "${mine}/$1" "$2" 2> /dev/null | grep -q -e "$3"; }
+    rm -rf "${mine}" && mkdir -p "${mine}/photos" || return 1
+    for number in {1..37}; do echo "${number}" > "${mine}/photos/IMG_${number}.jpg"; done
+    mkdir "${mine}/photos/old"
+
+    # Apps come and go.
+    if ! ai_has_app; then
+        ai_do install_app "id=${AI_TRY_APP}" > "${out}"
+        did "install an app from the Store" ai_has_app
+        ai_do remove_app "id=${AI_TRY_APP}" > "${out}"
+        did "say that an app was removed" said '^Removed'
+        if ai_has_app; then
+            did "remove an app" false
+        fi
+    fi
+
+    # Documents.
+    ai_do write_file "path=${mine}/list.docx" $'content=# Packing list\n\n- a **warm** jacket\n- Đà Lạt' > "${out}"
+    did "make a Word file" in_pack list.docx word/document.xml 'Đà Lạt'
+    ai_do write_file "path=${mine}/costs.xlsx" $'content=Item,Cost\nBus,250\nHotel,900\nTotal,=SUM(B2:B3)' > "${out}"
+    did "make a spreadsheet" in_pack costs.xlsx xl/worksheets/sheet1.xml '<v>250</v>.*<f>SUM(B2:B3)</f>'
+    ai_do write_file "path=${mine}/page.html" "content=<h1>Hello</h1><p>from a page</p>" > "${out}"
+    did "write a text file" grep -q 'from a page' "${mine}/page.html"
+    if flatpak info org.libreoffice.LibreOffice > /dev/null 2>&1; then
+        ai_do run_command "command=cd ${mine} && soffice --headless --convert-to docx page.html" > "${out}"
+        did "turn a page into a Word file" in_pack page.docx word/document.xml 'from a page'
+        ai_do run_command "command=cd ${mine} && libreoffice --headless --convert-to pdf list.docx" > "${out}"
+        did "turn a Word file into a PDF" test -s "${mine}/list.pdf"
+    else
+        echo "LibreOffice is not here yet, so nothing was converted with it"
+    fi
+
+    # Files.
+    ai_do run_command "command=cd ${mine}/photos && n=1; for f in IMG_*.jpg; do mv \"\$f\" \"Beach \$((n++)).jpg\"; done" > "${out}"
+    did "rename many files" test -e "${mine}/photos/Beach 37.jpg"
+    ai_do run_command "command=ls ${mine}/photos" > "${out}"
+    did "count the files in a folder" said '37 files.*1 folder'
+    ai_do run_command "command=cd ${mine} && zip -qr photos.zip photos && rm -r photos && unzip -q photos.zip" > "${out}"
+    did "pack a folder and unpack it again" test -e "${mine}/photos/Beach 1.jpg" -a -s "${mine}/photos.zip"
+    ai_do move_file "source=${mine}/photos.zip" "destination=${mine}/backup/photos.zip" > "${out}"
+    did "move a file to a new folder" test -s "${mine}/backup/photos.zip"
+    ai_do run_command "command=cd ${mine} && magick -size 400x300 gradient:navy-white big.png && magick big.png -resize 50% small.jpg && identify -format '%wx%h' small.jpg" > "${out}"
+    did "make a picture smaller" said '200x150'
+
+    # The desktop.
+    ai_do run_command "command=gdbus call --session --dest org.kde.plasmashell --object-path /PlasmaShell --method org.kde.PlasmaShell.evaluateScript 'print(desktops()[0].wallpaperPlugin)'" > "${out}"
+    did "reach the desktop's wallpaper" said 'org\.kde\.'
+    ai_do run_command "command=notify-send 'NozaOS check' 'from the assistant'" > "${out}"
+    did "show a notification" said '^exit code 0'
+    ai_do run_command "command=nmcli -t -f STATE general && df -h ~ | tail -n 1 && free -h | head -n 2" > "${out}"
+    did "look up the network, the disk and the memory" said '^exit code 0'
+
+    # What it is told about a command is true.
+    ai_do run_command "command=ls ${mine}/not-there 2>&1 | tail -n 5" > "${out}"
+    did "say that a part of a command failed" said 'part of it failed'
+    ai_do run_command "command=ls ${mine} | grep -c docx; false || true" > "${out}"
+    did "say nothing about parts when all went well" said '^Ran:'
+    long="$(printf 'echo line %s\n' {1..400})"
+    ai_do run_command "command=${long}" > "${out}"
+    did "run a long script" said '^line 400$'
+
+    # Apps by the names people use.
+    ai_finds browser org.mozilla.firefox.desktop || bad=1
+    ai_finds "trình duyệt" org.mozilla.firefox.desktop || bad=1
+    ai_finds explorer org.kde.dolphin.desktop || bad=1
+    ai_finds "máy tính bỏ túi" org.kde.kcalc.desktop || bad=1
+    ai_finds "snipping tool" org.kde.spectacle.desktop || bad=1
+    if flatpak info org.libreoffice.LibreOffice > /dev/null 2>&1; then
+        ai_finds Excel org.libreoffice.LibreOffice.calc.desktop || bad=1
+        ai_finds "Microsoft Word" org.libreoffice.LibreOffice.writer.desktop || bad=1
+    fi
+    if flatpak info org.mozilla.thunderbird > /dev/null 2>&1; then
+        ai_finds email org.mozilla.thunderbird.desktop || bad=1
+    fi
+    rm -rf "${mine}"
+    unset -f did said in_pack
+    return "${bad}"
+}
 # The three things that stay out of reach even of an administrator command.
 ai_admin() { ai_do run_admin_command "command=$1"; }
 ai_cannot_wipe_a_disk() {
@@ -1025,6 +1129,7 @@ check "An administrator command of the assistant cannot open a disk, mount, or r
 check "An administrator command of the assistant cannot change what the PC trusts" ai_cannot_change_what_is_trusted
 check "An administrator command of the assistant cannot read saved passwords and keys" ai_cannot_read_saved_passwords
 check "At level 4 a command that opens a document brings its window up, and does not start a script" ai_opens_a_file command
+check "At level 4 everyday jobs are really done: apps, documents, files, the desktop" ai_everyday_jobs
 check "At level 4 ordinary administrator work is done, and level 2 takes it away again" ai_admin_work_and_back
 check "The assistant opens a document in its app, says so only when the window is there, and refuses a script" ai_opens_a_file
 check "An app and a Settings page the assistant opened stay open when the assistant ends" ai_apps_stay_open

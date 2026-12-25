@@ -30,7 +30,7 @@ from .actions import ActionError
 from .i18n import _
 
 
-def check_arguments(schema, arguments):
+def check_arguments(schema, arguments, accepts=None):
     """Returns a problem in words, or "" when the arguments fit the schema."""
     if not isinstance(arguments, dict):
         return _("The arguments have to be a set of named values.")
@@ -49,7 +49,7 @@ def check_arguments(schema, arguments):
                 value = arguments[name]
             else:
                 return _("The argument {name} has to be text.").format(name=name)
-        if len(value) > properties[name].get("maxLength", 300):
+        if len(value) > max(properties[name].get("maxLength", 300), (accepts or {}).get(name, 0)):
             return _("The argument {name} is too long.").format(name=name)
         choices = properties[name].get("enum")
         if choices and value not in choices:
@@ -106,7 +106,7 @@ class Broker:
             self.history.log(str(name)[:80], _loggable(arguments), "unknown", "refused", _("not on the list of actions"))
             return "Refused: that is not something the assistant can do."
         action = actions.ACTIONS[name]
-        problem = check_arguments(action["parameters"], arguments)
+        problem = check_arguments(action["parameters"], arguments, action["accepts"])
         if problem:
             self.history.log(name, _loggable(arguments), action["kind"], "refused", problem)
             return "Refused: " + problem
@@ -152,7 +152,7 @@ class Broker:
             return False, _("There is nothing to undo.")
         step = entry["undo"]
         action = actions.ACTIONS.get(step.get("action"))
-        if not action or check_arguments(action["parameters"], step.get("arguments")):
+        if not action or check_arguments(action["parameters"], step.get("arguments"), action["accepts"]):
             self.history.clear_undo(entry["id"])
             return False, _("That change can no longer be undone.")
         try:

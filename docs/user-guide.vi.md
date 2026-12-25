@@ -240,7 +240,9 @@ thì không bao giờ cần mật khẩu.
 
 **Toàn quyền** dành cho người muốn trợ lý thật sự làm việc trên máy tính: trợ lý có thể
 chạy lệnh, đọc và ghi tệp của bạn, cài và gỡ ứng dụng, khởi động lại hoặc tắt máy, và làm
-việc của quản trị viên, tất cả đều không hỏi. Hãy biết rõ điều bạn đang chọn:
+việc của quản trị viên, tất cả đều không hỏi. Trợ lý cũng làm được tệp Word và bảng tính:
+"viết danh sách đồ mang theo thành tệp Word rồi mở nó". Những gì trợ lý làm trên đường đi nằm
+sau dòng **Các bước đã làm** bên dưới câu trả lời. Hãy biết rõ điều bạn đang chọn:
 
 - Một câu trả lời sai của mô hình có thể thay đổi hoặc xoá tệp của bạn. Khi trợ lý xoá
   đúng cách thì tệp vào Thùng rác, nhưng một lệnh có thể xoá hẳn.

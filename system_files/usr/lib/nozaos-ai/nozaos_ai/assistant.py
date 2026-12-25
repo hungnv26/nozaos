@@ -140,11 +140,14 @@ class Assistant:
         # The ids of the notes the last answer was given.
         self.notes_used = []
 
-    def answer(self, conversation, text, sent=None, on_text=None, on_note=None, cancel=None):
+    def answer(self, conversation, text, sent=None, on_text=None, on_note=None, on_step=None, cancel=None):
         """Answers `text` in a conversation and stores both sides.
 
         `sent` is what the model gets when it differs from what the person
-        typed (a check-up's facts, for one). Returns the answer's text.
+        typed (a check-up's facts, for one). Returns the answer's text: what
+        the model said last. What it said before, on its way from one action
+        to the next ("Let me look at the folder first"), is told to
+        `on_step`, and is no part of the answer.
         """
         tools = self.broker.tools(self.settings)
         names = [tool["function"]["name"] for tool in tools]
@@ -158,7 +161,7 @@ class Assistant:
             for entry in found:
                 on_note(_("Looked at a note from earlier on this PC: {problem}").format(problem=entry["problem"]))
 
-        pieces = []
+        pieces, earlier = [], []
 
         def forward(piece):
             pieces.append(piece)
@@ -209,12 +212,22 @@ class Assistant:
                 ]})
             if cancel is not None and cancel.is_set():
                 break
-            if pieces and not pieces[-1].endswith("\n"):
-                forward("\n\n")
+            said = "".join(pieces)
+            pieces.clear()
+            if said.strip():
+                earlier.append(said.strip())
+            # Also when nothing was said: the next words are a new answer.
+            if on_step:
+                on_step(said)
 
         answer = "".join(pieces).strip()
+        # Ended in the middle of its work: what it said until then is all
+        # there is.
+        whole = "\n\n".join([*earlier, *([answer] if answer else [])])
+        answer = answer or whole
         if answer:
-            self.history.add(conversation, "assistant", answer)
+            # The person gets the answer, the model remembers all it said.
+            self.history.add(conversation, "assistant", answer, whole if whole != answer else None)
         return answer
 
 

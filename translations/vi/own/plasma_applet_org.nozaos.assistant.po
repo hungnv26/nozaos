@@ -175,6 +175,10 @@ msgstr "Hữu ích"
 msgid "Did not help"
 msgstr "Không hữu ích"
 
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/MessageBubble.qml
+msgid "Steps taken (%1)"
+msgstr "Các bước đã làm (%1)"
+
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
 msgid "The AI service gave an answer that could not be read."
 msgstr "Dịch vụ AI trả về một câu trả lời không đọc được."

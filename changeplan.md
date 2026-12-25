@@ -565,6 +565,31 @@ Open, with the default that will be used:
 | How many apps under Most used? | One row: seven on a large screen, as many as fit on a small one |
 | Is the full-screen grid kept as a choice? | No. One way to show all apps |
 
+## 19. The assistant gets everyday jobs done
+
+Asked for by the user on 2026-12-25 ("the AI agent level 4 still struggle with alot issue"),
+after the website's recordings at full control and the assistant's own log on the X280. All
+eight **approved by the user the same day**, the changes to `nozaos_ai/actions.py` and
+`nozaos_ai/free.py` included. What stays as it is: saved passwords and keys, disks, what the
+PC trusts for updates, and whole home folders are out of reach.
+
+**Why the tests did not show it:** the assistant's score runs on a stand-in PC on which every
+command works. It says whether the model chose well, not whether the job can be done.
+
+| Id | What | Notes |
+| --- | --- | --- |
+| 19a | **A test of real jobs**: everyday jobs done the way the assistant does them, on a real NozaOS, with no model | **Built 2026-12-25.** `ai_everyday_jobs` in `.github/scripts/vm-checks.sh`, 14 seconds: installs and removes a tiny theme from the Store, makes a Word file and a spreadsheet, converts with LibreOffice where it is installed, renames, counts, packs, moves, shrinks a picture, reaches the desktop, finds apps by everyday names. Judged by what is there afterwards. Seen failing on the X280 before the fixes (nine jobs and eight names) and passing after them. Not yet run in a startup test |
+| 19b | **Installing and removing apps works at full control.** The Store's installer needs a setuid helper, and a command's job forbids that | **Built and seen on the X280 2026-12-25**, by the check and by the user's model. The two flatpak commands run in a job of their own without the restrictions (`free.from_the_store`): fixed command lines, no shell, only an app id that looks like one, always from Flathub. Everything else stays in the restricted job |
+| 19c | **Word files and spreadsheets are made directly**, and LibreOffice's converter works in a command | **Built and seen on the X280 2026-12-25.** `nozaos_ai/documents.py`; the user's model made a packing list with headings and bullets in four steps (before: up to eight; two when the description of `write_file` says so, which made a local model worse, see 19h) and a spreadsheet asked for in Vietnamese. The converter failed because flatpak's filter of the message bus does not work behind ours; stand-ins for `flatpak`, `soffice` and `libreoffice` give the app our narrowed bus as it is, so it reaches nothing more: the password store and the job manager were tried from inside and refused |
+| 19d | **Apps are found by the names people use**, in both languages: "GIMP", "Excel", "email", "trình duyệt" | **Built and seen on the X280 2026-12-25.** `nozaos_ai/everyday.py`. A program that is not on the PC ("Chrome") is not swapped for another |
+| 19e | **A failure is not called a success**: a failed part of a joined command is said, the note about windows comes only where it fits, and long scripts are taken | **Built and seen on the X280 2026-12-25.** `watch.bash` and `nozaos_ai/parts.py`; a unit test runs 22 kinds of command with and without it and wants the same result. A command may be 20,000 characters long (was 2,000); the model is still told 2,000 (19h) |
+| 19f | **Clean answers in the panel**: what the assistant says while working folds away behind the result | **Built and seen on the X280 2026-12-25.** "Steps taken (3)" under the answer opens them. The model still remembers all it said |
+| 19g | **Exact counts** when it lists a folder | **Built and seen on the X280 2026-12-25:** 37 files of four kinds, counted right. Nothing is counted in the hidden places. The same day the website recordings showed 16 for 15 in Vietnamese: the model tries two folder names at once (`ls A \|\| ls B`), which got no count. Now the one that was listed is counted, and "Tải về" is answered with the folder's name on the disk, `~/Downloads` |
+| 19h | **Seen working**: the score before and after, and the recorded jobs again on the X280 with the user's model | **Done 2026-12-25.** Scores as before with both local models, question for question; the first two versions scored lower and were changed (`docs/assistant-eval.md`). The recorded jobs were done by the user's model on the X280 and recorded again for the website, in both languages. Six of eight paid chats used |
+
+Not in this section: reminders and timers ("remind me at 5"). A command cannot reach the job
+manager, on purpose, so that needs an action of its own.
+
 ## Not planned
 
 - **"NozaOS | Settings" title bars** as drawn in the mockups: apps get a normal title bar with icon and name.

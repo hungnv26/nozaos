@@ -62,6 +62,7 @@ An answer arrives over time. Call `Poll` a few times a second until `done` is tr
 ```json
 {
   "text": "the whole answer so far, not just the new part",
+  "steps": [{"kind": "said", "text": "Let me switch the theme."}, {"kind": "did", "text": "Switched to the dark theme"}],
   "done": false,
   "ok": true,
   "error": "",
@@ -70,6 +71,11 @@ An answer arrives over time. Call `Poll` a few times a second until `done` is tr
 }
 ```
 
+- `text` is the answer only. What the model says on its way from one action to the next is
+  in `text` while it is being written, and moves to `steps` when the action starts: `text`
+  is then empty again. So replace what you show with `text`; do not add to it.
+- `steps` is what was said and done on the way, in order, as plain text. The panel shows it
+  while the assistant works and folds it away when the answer is finished.
 - `notes` lists what the assistant did while answering, in plain words. That includes
   "Looked at a note from earlier on this PC: …" for each kept note the answer was given
   (see "Helped or not, and what the assistant has learned" below; the two kinds of note
@@ -183,7 +189,7 @@ them and a call is refused):
 | --- | --- | --- |
 | `run_command(command)` | change | A shell command as the person, in a restricted job (below) |
 | `read_file(path)` | read | The first 20000 characters of a text file |
-| `write_file(path, content)` | change | Writes a text file; a file already there goes to the Recycle Bin first |
+| `write_file(path, content)` | change | Writes a text file; a name in `.docx` or `.xlsx` makes a real Word file or spreadsheet (below); a file already there goes to the Recycle Bin first |
 | `move_file(source, destination)` | change | Moves or renames; nothing is overwritten; can be undone |
 | `delete_file(path)` | change | Moves to the Recycle Bin |
 | `install_app(id)`, `remove_app(id)` | change | An app from the Store, by its Flathub id |
@@ -210,6 +216,47 @@ has ended the core opens it with the same checks and the same honest answer, fiv
 most. A command that starts a window in another way is told that none came up. The model is
 told nothing new for this, on purpose: one more action in the list made a small model obey
 an order hidden in a file far more often (`docs/assistant-eval.md`).
+
+**Word files and spreadsheets.** `write_file` makes them itself (`nozaos_ai/documents.py`):
+a `.docx` from Markdown or HTML (headings, bold and italic, lists, boxes to tick, tables), an
+`.xlsx` from CSV or from the tables in Markdown (numbers as numbers, `=SUM(B2:B5)` as a
+formula, a sheet for each table). Nothing else has to be installed. The description of
+`write_file` does not say so, on purpose (`docs/assistant-eval.md`): the model hears it in the
+answer to a text file it wrote. For the same reason a command may be 20,000 characters long
+while the model is told 2,000 (`accepts` in `actions.py`). Other office files and PDF
+are refused with a word about how to get one: LibreOffice converts inside a command, as
+`soffice` or `libreoffice` with `--headless --convert-to`.
+
+**Store apps inside a command.** `flatpak`, `soffice` and `libreoffice` are stand-ins too.
+`flatpak run` gives the app the command's own narrowed message bus as it is, because
+flatpak's own filter does not work behind another one. Installing and removing cannot work
+inside a command and says so.
+
+**Installing and removing apps.** `install_app` and `remove_app` are the one thing done for
+the person outside the restricted job (`free.from_the_store`): flatpak unpacks an app with a
+helper that becomes administrator for a moment, and the job forbids that. What runs are two
+fixed command lines with no shell; the model chooses the app's id only, which has to look
+like one. The source is always Flathub.
+
+**What the model is told after a command.** Four things a model got wrong are said by the
+system, after what the command printed. They are said in the result only, where no other
+question hears of them:
+
+- Which parts failed. A shell gives the result of the last part, so `ls nowhere | tail` ended
+  well. The command's shell writes down how each part ended (`watch.bash`, through `BASH_ENV`)
+  and `nozaos_ai/parts.py` picks out what failed; the person reads "Ran, but a part of it
+  failed". Left out: a `grep` that finds nothing, a program nobody reads on from (`yes | head`),
+  and a part whose errors the command itself hides. What happens inside `( )` and
+  `$( )` is seen as one part.
+- How many files a folder holds, after a plain `ls` of one folder, or of the first of several
+  that is there (`ls A || ls B`; `nozaos_ai/counting.py`); never for the hidden places.
+- The name on the disk, when a command calls a folder "Tải về" or "Tài liệu" and there is none.
+- That a missing `pandoc` or `python-docx` is not needed.
+
+**Apps by everyday names.** `open_app` looks for the app's own name first, then for what
+people say in English or Vietnamese ("Word", "the browser", "bảng tính"; the list is
+`nozaos_ai/everyday.py`), the end of its id ("GIMP"), and the kind of app it says it is. A
+program that is not on the PC is never swapped for another one.
 
 **The restricted jobs.** A command does not run in the assistant's own process but in a
 job of its own that the system restricts (`nozaos_ai/free.py` for the person,

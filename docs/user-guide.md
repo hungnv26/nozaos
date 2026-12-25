@@ -216,7 +216,9 @@ level never does.
 
 **Full control** is for people who want the assistant to really work on the PC: it can
 run commands, read and write your files, install and remove apps, restart or shut down
-the PC, and do administrator work, all without asking. Know what you are choosing:
+the PC, and do administrator work, all without asking. It can make Word files and
+spreadsheets too: "write a packing list as a Word file and open it". What it did on the way
+is behind **Steps taken** under its answer. Know what you are choosing:
 
 - A wrong answer from the model can change or delete your files. Deleting goes to the
   Recycle Bin when the assistant does it the proper way, but a command can delete for good.

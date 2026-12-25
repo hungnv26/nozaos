@@ -12,7 +12,7 @@ from unittest import mock
 import support
 import standin
 
-from nozaos_ai import actions, config
+from nozaos_ai import actions, assistant, config
 from nozaos_ai import core as core_module
 from nozaos_ai.core import Core
 from nozaos_ai.history import History
@@ -157,6 +157,30 @@ class CoreFlow(support.CoreTestCase):
         self.assertTrue(state["text"].startswith("Done: The theme is now dark"))
         self.assertIsNone(state["confirm"])
         self.assertEqual(self.core.activity()[0]["decision"], "yes")
+
+    def test_the_steps_are_told_apart_from_the_answer(self):
+        class Helper:
+            notes_used = ()
+
+            def __init__(self, *_parts):
+                pass
+
+            def answer(self, _conversation, _text, sent=None, on_text=None, on_note=None, on_step=None, cancel=None):
+                on_text("First this.")
+                on_note("Did one")
+                on_note("Did two")
+                on_step("First this.")
+                on_note("Did three")
+                on_step("")
+                on_text("All done.")
+                return "All done."
+
+        self.connect()
+        with mock.patch.object(assistant, "Assistant", Helper):
+            state = self.wait(self.core.ask("c", "go"))
+        self.assertEqual(state["text"], "All done.")
+        self.assertEqual([(step["kind"], step["text"]) for step in state["steps"]],
+                         [("said", "First this."), ("did", "Did one"), ("did", "Did two"), ("did", "Did three")])
 
     def test_no_answer_in_time_counts_as_no(self):
         self.connect()

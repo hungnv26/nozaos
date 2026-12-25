@@ -29,13 +29,17 @@ import subprocess
 import threading
 import time
 
-from . import homes
+from . import homes, parts
 from .i18n import _
 
 HELPER = "/usr/libexec/nozaos-ai-helper"
 HIDDEN_LIST = "/usr/share/nozaos/ai-hidden-paths"
 # Stand-ins for commands that cannot work in a job.
 COMMANDS = "/usr/libexec/nozaos-ai-commands"
+# What a command's shell reads first, to write down which parts failed.
+WATCH = "/usr/lib/nozaos-ai/watch.bash"
+# A shell that prints every step would print that writing down too.
+TRACED = re.compile(r"\bset\s+-\w*x|xtrace|\bbash\s+-\w*x")
 # The most files one command can have opened.
 OPENINGS = 5
 
@@ -62,7 +66,7 @@ TALK = ("org.kde.KWin", "org.kde.plasmashell", "org.freedesktop.Notifications", 
 # A system service the assistant may be told to manage is named like this.
 # The helper checks again.
 SERVICE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9@._-]{0,79}$")
-APP_ID = re.compile(r"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+){2,}$")
+APP_ID = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+){2,}$")
 
 _lock = threading.Lock()
 _running = {}
@@ -128,10 +132,11 @@ def _bus():
         return f"unix:path={socket}" if socket.exists() else ""
 
 
-def job(name, argv, seconds=TIME, opening=None):
+def job(name, argv, seconds=TIME, opening=None, watched=None):
     """The command line that runs `argv` as the person, restricted.
     `opening` is the file in which the stand-ins for xdg-open and "gio open"
-    write down what the command wanted to show."""
+    write down what the command wanted to show, `watched` the one in which the
+    shell writes down how each part ended (watch.bash)."""
     command = ["systemd-run", "--user", "--wait", "--pipe", "--collect", "--quiet", "--unit", name,
                # The command is the shell's to read: without this the job
                # manager fills in every $NAME itself and halves every $$.
@@ -147,6 +152,8 @@ def job(name, argv, seconds=TIME, opening=None):
                "-p", "UnsetEnvironment=SSH_AUTH_SOCK"]
     if opening:
         command += ["-E", f"NOZAOS_AI_OPEN={opening}", "-E", f"PATH={COMMANDS}:{os.environ.get('PATH') or '/usr/local/bin:/usr/bin'}"]
+    if watched:
+        command += ["-E", f"BASH_ENV={WATCH}", "-E", f"NOZAOS_AI_PARTS={watched}"]
     for path in hidden_paths():
         command += ["-p", f"InaccessiblePaths=-{path}"]
     for entry in HIDDEN_RUNTIME:
@@ -189,7 +196,8 @@ def _follow(name, command, stop, text=None, seconds=TIME):
             _running.pop(name, None)
     output = output or ""
     if len(output) > OUTPUT:
-        output = output[:OUTPUT // 2] + "\n[...]\n" + output[-OUTPUT // 2:]
+        lines = output.count("\n") + (not output.endswith("\n"))
+        output = output[:OUTPUT // 2] + f"\n[... left out here; {lines} lines in all ...]\n" + output[-OUTPUT // 2:]
     return process.returncode, output.strip()
 
 
@@ -225,9 +233,27 @@ def as_person(argv, text=None, seconds=TIME):
     return _follow(name, job(name, argv, seconds), ["systemctl", "--user", "stop", name + ".service"], text, seconds)
 
 
-def _written_down(wishes):
-    """The names in the file of wishes. The command could write to it, so it
-    may have put something else in its place: a link to a file that is hidden
+def from_the_store(step, app, seconds=TIME):
+    """Installs or removes one app. (exit code, output).
+
+    The one thing of the person's that runs without the restrictions of
+    job(): flatpak unpacks an app with a helper that becomes administrator
+    for a moment, and a restricted job may not. So nothing here is a model's
+    to choose but the app's id, which is checked: two fixed command lines,
+    no shell. The system asks for what it always asks when the person
+    installs an app in the Store."""
+    if step not in ("install", "uninstall") or not APP_ID.fullmatch(app):
+        raise Failed(_("An app is named by its id in the Store, like org.videolan.VLC."))
+    name = _name("store")
+    command = ["systemd-run", "--user", "--wait", "--pipe", "--collect", "--quiet", "--unit", name, "--expand-environment=no",
+               "-p", f"WorkingDirectory={home()}", "-p", f"RuntimeMaxSec={seconds}",
+               "--", "/usr/bin/flatpak", step, "-y", "--noninteractive", *(["flathub"] if step == "install" else []), app]
+    return _follow(name, command, ["systemctl", "--user", "stop", name + ".service"], None, seconds)
+
+
+def _written_down(wishes, longest=20000):
+    """What is in a file the command wrote, such as the names in the file of
+    wishes. The command could write to it, so it may have put something else in its place: a link to a file that is hidden
     from it, or a pipe on which the core would wait for ever."""
     try:
         handle = os.open(wishes, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
@@ -236,31 +262,38 @@ def _written_down(wishes):
     with open(handle, "rb") as file:
         if not stat.S_ISREG(os.fstat(handle).st_mode):
             return []
-        return file.read(20000).split(b"\0")
+        return file.read(longest).split(b"\0")
 
 
 def as_person_opening(argv, seconds=TIME):
     """The same, for a command that may want to show the person files.
-    (exit code, output, the files it named). Opening them is for
-    actions.py; what is written down here is only a wish."""
+    (exit code, output, the files it named, the parts that failed on the
+    way). Opening them is for actions.py; what is written down here is only
+    a wish."""
     name = _name("run")
     wishes = runtime() / "nozaos-ai" / f"{name}.open"
+    watched = runtime() / "nozaos-ai" / f"{name}.parts" if not TRACED.search(argv[-1]) else None
     try:
         wishes.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         wishes.touch(mode=0o600)
+        if watched:
+            watched.touch(mode=0o600)
     except OSError as error:
         raise Failed(_("The command could not be started.")) from error
     try:
-        code, output = _follow(name, job(name, argv, seconds, opening=wishes), ["systemctl", "--user", "stop", name + ".service"], None, seconds)
+        code, output = _follow(name, job(name, argv, seconds, opening=wishes, watched=watched), ["systemctl", "--user", "stop", name + ".service"], None, seconds)
         named = _written_down(wishes)
+        ended = [record.decode("utf-8", "replace") for record in _written_down(watched, 1000000)] if watched else []
     finally:
         wishes.unlink(missing_ok=True)
+        if watched:
+            watched.unlink(missing_ok=True)
     files = []
     for path in named:
         path = os.fsdecode(path)
         if path.startswith("/") and "\n" not in path and path not in files:
             files.append(path)
-    return code, output, files[:OPENINGS]
+    return code, output, files[:OPENINGS], parts.failed(ended, argv[-1], code)
 
 
 MARK = re.compile(r"(?:^|\n)nozaos-ai-helper: exit (\d+)\s*$")

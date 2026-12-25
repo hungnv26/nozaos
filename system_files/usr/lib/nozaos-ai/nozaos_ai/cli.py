@@ -105,10 +105,12 @@ def follow(core, started):
     shown, notes = 0, 0
     while True:
         state = core.poll(started["request"])
-        if len(state["text"]) > shown:
-            sys.stdout.write(state["text"][shown:])
+        # Everything it says, in one piece: a terminal cannot fold anything away.
+        said = "".join(step["text"] + "\n\n" for step in state["steps"] if step["kind"] == "said") + state["text"]
+        if len(said) > shown:
+            sys.stdout.write(said[shown:])
             sys.stdout.flush()
-            shown = len(state["text"])
+            shown = len(said)
         for note in state["notes"][notes:]:
             print(f"\n[{note}]")
         notes = len(state["notes"])

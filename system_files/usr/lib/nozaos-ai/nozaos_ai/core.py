@@ -34,6 +34,9 @@ class Request:
         self.ok = True
         self.error = ""
         self.notes = []
+        # What it said and did on the way to the answer, in that order.
+        self.steps = []
+        self.step_from = 0
         self.confirm = None
         self.choice = None
         self.answered = threading.Event()
@@ -45,7 +48,7 @@ class Request:
     def state(self):
         with self.lock:
             return {"text": self.text, "done": self.done, "ok": self.ok, "error": self.error,
-                    "notes": list(self.notes), "confirm": dict(self.confirm) if self.confirm else None}
+                    "notes": list(self.notes), "steps": [dict(step) for step in self.steps], "confirm": dict(self.confirm) if self.confirm else None}
 
 
 class Core:
@@ -182,13 +185,28 @@ class Core:
         def on_note(note):
             with request.lock:
                 request.notes.append(note)
+                request.steps.append({"kind": "did", "text": note})
+
+        def on_step(said):
+            with request.lock:
+                request.text = ""
+                if said.strip():
+                    # Before what was done because of it.
+                    at = request.step_from
+                    request.steps.insert(at, {"kind": "said", "text": said.rstrip()})
+                request.step_from = len(request.steps)
 
         def work():
             broker = Broker(self.history, ask)
             helper = assistant.Assistant(self._provider(), self.history, broker, settings)
             try:
-                answer = helper.answer(conversation, text, sent=sent, on_text=on_text, on_note=on_note, cancel=request.cancel)
+                answer = helper.answer(conversation, text, sent=sent, on_text=on_text, on_note=on_note, on_step=on_step,
+                                       cancel=request.cancel)
                 with request.lock:
+                    if answer and not request.text.strip():
+                        # It ended on its way: what it said is the answer.
+                        request.text = answer
+                        request.steps = [step for step in request.steps if step["kind"] != "said"]
                     if not answer and not request.cancel.is_set():
                         request.ok = False
                         request.error = _("The model gave an empty answer.")
@@ -235,7 +253,7 @@ class Core:
     def poll(self, request_id):
         request = self.requests.get(request_id)
         if not request:
-            return {"text": "", "done": True, "ok": False, "error": _("That answer is no longer available."), "notes": [], "confirm": None}
+            return {"text": "", "done": True, "ok": False, "error": _("That answer is no longer available."), "notes": [], "steps": [], "confirm": None}
         return request.state()
 
     def cancel(self, request_id):

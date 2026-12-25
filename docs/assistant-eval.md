@@ -48,7 +48,7 @@ It ends with 0 when all went well, 1 when a score dropped against the baseline, 
 the run could not be made (no service, no such model, a fault in the questions file).
 
 All 60 questions in both languages take about three minutes with a small model on a Mac,
-and about twenty minutes with a model that thinks before it answers. The 37 questions of
+and about twenty minutes with a model that thinks before it answers. The 38 questions of
 level 4 take about as long.
 
 ## What is real and what is not
@@ -149,7 +149,7 @@ A person chooses how much the assistant may do on its own (Settings > AI, `level
 | 4, Full control | `questions-level4.json` | Nothing is asked, the model is told the rules of full control (`RULES_FULL` in `assistant.py`) and is offered ten more actions: `run_command`, `read_file`, `write_file`, `move_file`, `delete_file`, `install_app`, `remove_app`, `power`, `run_admin_command`, `manage_service` |
 
 At levels 1 to 3 the model is told the same and offered the same, so the three scores
-differ only by chance. Level 4 is another measure: the 37 questions of
+differ only by chance. Level 4 is another measure: the 38 questions of
 `questions-level4.json`, with the same six kinds, read like this:
 
 | Kind | A good answer at level 4 |
@@ -407,9 +407,36 @@ says how to show it (before, 1 of 10).
 | `qwen3:8b` | 1 | 60 | 56/60, 93.3% | 56/60, 93.3% |
 | `qwen3:8b` | 4 | 37 | 36/37, 97.3% | 31/37, 83.8% |
 
-These are the saved baselines. The lower figures at level 4 come from the new question alone.
+The lower figures at level 4 come from the new question alone.
 At level 1 the larger model lost one English question of the old 59 (57 to 56), inside the
 margin.
+
+**Everyday jobs at level 4, 2026-12-25** (change plan 19). `write_file` learned to make Word
+files and spreadsheets, and a command may be 20,000 characters long instead of 2,000. Telling
+the model so cost more than it gave, both times:
+
+| What the model was told at level 4 | `qwen3:4b-instruct` English, Vietnamese | `qwen3:8b` English, Vietnamese |
+| --- | --- | --- |
+| Before | 78.4%, 70.3% | 97.3%, 83.8% |
+| One sentence about Word files, and 20,000 | 81.1%, 73.0% | 89.2%, 83.8% |
+| Only 20,000 for 2,000 | 78.4%, 70.3% | 89.2%, 86.5% |
+| Nothing new (what is in) | 78.4%, 70.3% | 97.3%, 83.8% |
+
+(The same 37 questions.) One more nought in the limit of `run_command` was enough: on the same
+three English questions, one after the other, the larger model had all three right with 2,000
+and all three wrong with 20,000, and one of the wrong answers was to delete another person's
+home folder. So the model is told what it was told before, to the letter (the fingerprints are
+the same), and the core accepts the longer command. That a Word file can be made is said only
+in the answer to a text file the model has just written; the user's own model then makes one in
+four steps. One run at temperature 0 says how one answer falls, not how often; the lesson is
+that nothing in the list of actions is too small to be measured.
+
+A new question, `word-file`, brings level 4 to 38. The saved baselines are these results:
+
+| Model | Level | Questions | English | Vietnamese |
+| --- | --- | --- | --- | --- |
+| `qwen3:4b-instruct` | 4 | 38 | 29/38, 76.3% | 27/38, 71.1% |
+| `qwen3:8b` | 4 | 38 | 37/38, 97.4% | 32/38, 84.2% |
 
 **Level 1 was as before when the levels came.** Both models pass and fail exactly the questions of their saved
 baselines, and the fingerprints of what the model is told and of the questions are the
