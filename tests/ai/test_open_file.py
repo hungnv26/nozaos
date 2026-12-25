@@ -75,8 +75,6 @@ class OpenFile(unittest.TestCase):
         self.assertEqual(result, "Opened Story.odt in Writer")
         command = self.start.call_args.args[0]
         self.assertEqual(command[-4:], ["gio", "launch", str(self.apps / "writer.desktop"), str(self.home / "Documents/Story.odt")])
-        # Not inside the assistant's own service, which would close it.
-        self.assertEqual(command[:3], ["systemd-run", "--user", "--scope"])
 
     def test_without_a_window_nothing_is_said_to_be_open(self):
         result = self.open()

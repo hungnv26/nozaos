@@ -223,6 +223,24 @@ class Arguments(BrokerTestCase):
             self.assertIn("did not work", answer)
             start.assert_called_once()
 
+    def test_what_is_opened_does_not_close_with_the_assistant(self):
+        # Every action that opens something: the assistant's service ends by
+        # itself when it is not used, and closes what belongs to it.
+        with mock.patch.object(actions.subprocess, "Popen") as started, \
+                mock.patch.object(actions, "_run", return_value=mock.Mock(returncode=1, stdout="")), \
+                mock.patch.object(actions, "OPEN_WAIT", 0), \
+                mock.patch.object(actions, "_openable", return_value=("/home/x/a.txt", "Kate", "/usr/share/applications/kate.desktop")), \
+                mock.patch.object(actions, "installed_apps", return_value={"Files": "/usr/share/applications/org.kde.dolphin.desktop"}):
+            for action, arguments, program in (
+                    (actions.open_app, {"name": "Files"}, ["gio", "launch", "/usr/share/applications/org.kde.dolphin.desktop"]),
+                    (actions.open_settings_page, {"page": "update"}, ["systemsettings", "kcm_nozaos_update"]),
+                    (actions.open_file, {"path": "~/a.txt"}, ["gio", "launch", "/usr/share/applications/kate.desktop", "/home/x/a.txt"])):
+                action(arguments)
+                command = started.call_args.args[0]
+                self.assertEqual(command[:3], ["systemd-run", "--user", "--scope"], action.__name__)
+                self.assertIn("--slice=app.slice", command)
+                self.assertEqual(command[-len(program):], program)
+
 
 class Undo(BrokerTestCase):
     def test_the_last_change_can_be_put_back_once(self):

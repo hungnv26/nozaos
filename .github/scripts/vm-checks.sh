@@ -944,6 +944,28 @@ ai_opens_a_file() {
     rm -f "${HOME}/nozaos-check-open.txt" "${HOME}/nozaos-check-open.sh" "${HOME}/nozaos-check-ran"
     return "${bad}"
 }
+# What the assistant opened belongs to the person and stays when the assistant's
+# own job ends (change plan 15m). A program the person had open is left alone.
+ai_leaves_open() {
+    local program="$1" bad=0
+    shift
+    pgrep -u "$(id -u)" -x "${program}" > /dev/null && return 0
+    ai_do "$@" > "${WORK}/ai-leaves-open.txt"
+    sleep 3
+    pgrep -u "$(id -u)" -x "${program}" > /dev/null || {
+        echo "${program} was closed together with the assistant's job"
+        cat "${WORK}/ai-leaves-open.txt"
+        bad=1
+    }
+    pkill -u "$(id -u)" -x "${program}"
+    return "${bad}"
+}
+ai_apps_stay_open() {
+    local bad=0
+    ai_leaves_open kcalc open_app name=Calculator || bad=1
+    ai_leaves_open systemsettings open_settings_page page=about || bad=1
+    return "${bad}"
+}
 # The three things that stay out of reach even of an administrator command.
 ai_admin() { ai_do run_admin_command "command=$1"; }
 ai_cannot_wipe_a_disk() {
@@ -1005,6 +1027,7 @@ check "An administrator command of the assistant cannot read saved passwords and
 check "At level 4 a command that opens a document brings its window up, and does not start a script" ai_opens_a_file command
 check "At level 4 ordinary administrator work is done, and level 2 takes it away again" ai_admin_work_and_back
 check "The assistant opens a document in its app, says so only when the window is there, and refuses a script" ai_opens_a_file
+check "An app and a Settings page the assistant opened stay open when the assistant ends" ai_apps_stay_open
 check "Settings has the AI page" settings_page kcm_nozaos_ai "AI"
 check "The taskbar holds the assistant" assistant_on_taskbar
 # Win+C (0x10000000 + "C") belongs to the assistant's button, whatever number

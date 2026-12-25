@@ -168,7 +168,7 @@ The model can ask for these; every one goes through the broker in `broker.py`.
 | `read_skill(name)` | read | Reads one of the guides in `/usr/share/nozaos/skills` |
 | `find_files(query)` | read | Looks for files by name in the home folder |
 | `get_setting(name)` | read | Reads one of the settings below, or `language` (the language and how dates and numbers are written) |
-| `open_app(name)` | read | Starts an installed app, with no arguments |
+| `open_app(name)` | read | Starts an installed app, with no arguments. Like everything the assistant opens, it stays open when the assistant ends |
 | `open_file(path)` | read | Opens a document, picture, song or video in the app for it (below). Levels 1 to 3; at level 4 a command does it |
 | `open_settings_page(page)` | read | Opens Settings at a page |
 | `set_setting(name, value)` | change | `theme` (light, dark), `night_light` (on, off), `volume` (0 to 100), `mute` (on, off), `language` (en, vi), `formats` of the clock, dates and numbers (en, vi). The last two go through `nozaos-language` and show after signing out and in again. The login screen's language is changed in Settings only |

@@ -148,10 +148,18 @@ def _run(command, timeout=15):
     return done
 
 
+# Starts an app in a place of its own among the person's apps, as the start
+# menu does. A program that belongs to the assistant's service is closed with
+# it, unsaved work and all, and the service ends by itself when nobody has used
+# the assistant for a while. The app takes the place of systemd-run, so waiting
+# for one waits for the other.
+OWN_PLACE = ["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice"]
+
+
 def _start(command):
-    """Starts a program and leaves it running on its own."""
+    """Starts an app and leaves it running on its own."""
     try:
-        program = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+        program = subprocess.Popen([*OWN_PLACE, *command], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                    stderr=subprocess.DEVNULL, start_new_session=True)
     except OSError as error:
         raise ActionError(_("{command} is not available on this PC.").format(command=command[0])) from error
@@ -546,10 +554,7 @@ def open_file(arguments):
     path, app, entry = _openable(arguments["path"])
     file = os.path.basename(path)
     before = {window for words in (file, app) for window, _title in _windows(words)}
-    # In a place of its own among the person's apps: a program that belongs to
-    # the assistant's service is closed with it, unsaved work and all.
-    program = _start(["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice",
-                      "gio", "launch", entry, path])
+    program = _start(["gio", "launch", entry, path])
     # Starting an app says nothing about whether it came up. "Opened" is
     # said only when its window was seen.
     end = time.monotonic() + OPEN_WAIT
