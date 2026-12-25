@@ -203,21 +203,24 @@ section.block { padding: 112px 0 0; }
   background: var(--surface-2);
 }
 .demo .points { gap: 10px; }
-/* The Full control clip: a wide video above three points. */
+/* The Full control clips: a wide video above three points; each point plays its clip. */
 .clip { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; }
 .clip video {
-  display: block; width: 100%; height: auto; aspect-ratio: 1280 / 956;
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
   border-radius: 18px; border: 1px solid var(--line-2); box-shadow: var(--shadow-md);
   background: var(--surface-2);
 }
 .clip figcaption { margin-top: 12px; font-size: .95rem; color: var(--muted); }
 .clip figcaption strong { color: var(--text); font-weight: 600; }
-.clip .points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.clip .points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .clip .points h3 { font-size: 1.15rem; }
 .clip .points p { font-size: 1rem; }
 .clip + .note { margin-top: 24px; }
-.demo .point { padding: 18px 20px; border-radius: var(--radius); border: 1px solid transparent; }
-.demo .point.on { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow-md); }
+.demo .point, .clip .point { padding: 18px 20px; border-radius: var(--radius); border: 1px solid transparent; }
+.demo .point.on, .clip .point.on { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow-md); }
+.clip .point { display: flex; flex-direction: column; align-items: flex-start; }
+.clip .point .watch { margin-top: auto; }
+.clip .point p { margin-bottom: 16px; }
 .watch {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 14px 8px 10px;
   font: inherit; font-size: .95rem; font-weight: 600; color: var(--link); cursor: pointer;
@@ -326,8 +329,8 @@ footer { margin-top: 72px; padding: 32px 0 56px; border-top: 1px solid var(--lin
   .duo figure { max-width: 460px; }
   .demo figure { max-width: 560px; }
   .clip figure { max-width: none; }
-  .clip .points { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .demo .point { padding: 16px; }
+  .clip .points { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .demo .point, .clip .point { padding: 16px; }
   .block h3.sub { margin-top: 56px; }
   section.block { padding-top: 84px; }
   .hero { padding-top: 60px; }
