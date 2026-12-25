@@ -32,12 +32,15 @@ Rules that apply to every item:
 | 16 | A Start menu closer to Windows | Asked for on 2026-12-24 with a screenshot of today's menu: most used apps, the power choices in plain sight, more like Windows. **Built the same day** and seen on the X280 in Vietnamese, light and dark. Not seen: "Update and restart" with an update waiting, Hibernate (the X280 cannot) |
 | 17 | The assistant changes the language | Asked for on 2026-12-24 after the assistant could not switch the X280 to English. **Built the same day:** the assistant and a new Language page in Settings change it, tried in both directions on the X280. Not seen: the desktop after the sign-out, the login screen's language (needs a password). The same request is what reset the clock's format on the X280 (see the log) |
 | 18 | All apps as a popup | Asked for on 2026-12-24 with a screenshot of the full-screen grid: a big popup above the taskbar instead, with a section of its own for the apps used most. **Built the same day** and seen on the X280 in both languages, light and dark. It replaced the full-screen window of 15c |
+| 19 | The assistant gets everyday jobs done | Asked for on 2026-12-25. All eight items **built the same day** and seen on the X280; the test of real jobs passed in the startup test of `33e437c` |
+| 20 | Ideas taken from Omarchy | Asked for on 2026-12-26. Seven items, from a spending meter to working inside apps. **Not started;** building waits for the user's word |
 
 Order: **section 14 first** (the user's word, 2026-12-24), in the order 14a to 14g. Then,
 suggested and not yet the user's word, section 15, which builds on it. After
 them, as suggested before: 1 and 2, because a real PC is on the desk now; then 3, 4 and 6
 (small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word. Sections 16, 17 and 18 were planned and
-built at the user's word on 2026-12-24.
+built at the user's word on 2026-12-24, section 19 on 2026-12-25. Section 20 waits for the
+user's word, in the order 20a to 20g.
 
 ## 14. How much the assistant may do on its own
 
@@ -578,7 +581,7 @@ command works. It says whether the model chose well, not whether the job can be 
 
 | Id | What | Notes |
 | --- | --- | --- |
-| 19a | **A test of real jobs**: everyday jobs done the way the assistant does them, on a real NozaOS, with no model | **Built 2026-12-25.** `ai_everyday_jobs` in `.github/scripts/vm-checks.sh`, 14 seconds: installs and removes a tiny theme from the Store, makes a Word file and a spreadsheet, converts with LibreOffice where it is installed, renames, counts, packs, moves, shrinks a picture, reaches the desktop, finds apps by everyday names. Judged by what is there afterwards. Seen failing on the X280 before the fixes (nine jobs and eight names) and passing after them. Not yet run in a startup test |
+| 19a | **A test of real jobs**: everyday jobs done the way the assistant does them, on a real NozaOS, with no model | **Built 2026-12-25.** `ai_everyday_jobs` in `.github/scripts/vm-checks.sh`, 14 seconds: installs and removes a tiny theme from the Store, makes a Word file and a spreadsheet, converts with LibreOffice where it is installed, renames, counts, packs, moves, shrinks a picture, reaches the desktop, finds apps by everyday names. Judged by what is there afterwards. Seen failing on the X280 before the fixes (nine jobs and eight names) and passing after them. Passed in the startup test of `33e437c` too |
 | 19b | **Installing and removing apps works at full control.** The Store's installer needs a setuid helper, and a command's job forbids that | **Built and seen on the X280 2026-12-25**, by the check and by the user's model. The two flatpak commands run in a job of their own without the restrictions (`free.from_the_store`): fixed command lines, no shell, only an app id that looks like one, always from Flathub. Everything else stays in the restricted job |
 | 19c | **Word files and spreadsheets are made directly**, and LibreOffice's converter works in a command | **Built and seen on the X280 2026-12-25.** `nozaos_ai/documents.py`; the user's model made a packing list with headings and bullets in four steps (before: up to eight; two when the description of `write_file` says so, which made a local model worse, see 19h) and a spreadsheet asked for in Vietnamese. The converter failed because flatpak's filter of the message bus does not work behind ours; stand-ins for `flatpak`, `soffice` and `libreoffice` give the app our narrowed bus as it is, so it reaches nothing more: the password store and the job manager were tried from inside and refused |
 | 19d | **Apps are found by the names people use**, in both languages: "GIMP", "Excel", "email", "trình duyệt" | **Built and seen on the X280 2026-12-25.** `nozaos_ai/everyday.py`. A program that is not on the PC ("Chrome") is not swapped for another |
@@ -589,6 +592,47 @@ command works. It says whether the model chose well, not whether the job can be 
 
 Not in this section: reminders and timers ("remind me at 5"). A command cannot reach the job
 manager, on purpose, so that needs an action of its own.
+
+## 20. Ideas taken from Omarchy
+
+Asked for by the user on 2026-12-26 ("find out what are worth to build in NozaOS"), after a
+comparison with the AI of Omarchy, another Linux desktop. Added to this file at the user's
+word the same day, in this order. **Nothing here is started; building waits for the user's
+word.** The notes are proposals until then.
+
+**The comparison in short:** Omarchy opens other makers' coding agents for programmers, mostly
+in a mode that does not ask. NozaOS has one assistant of its own for everyday Windows
+switchers, with levels, a log and undo. What is worth taking is what helps those people.
+Omarchy was read (its manual and parts of its public code), not run.
+
+| Id | What | Size | Notes |
+| --- | --- | --- | --- |
+| 20a | **Spending meter.** Usage of each answer and of the month, an estimated cost, a monthly limit the person sets, and price labels where a model is chosen | Medium | NozaOS counts nothing today. The counts come from the AI service's own answer; to be checked for each service on the list. The cost is an estimate from a dated price list in the image; a model that is not on it shows its usage only. A warning before the limit, and at the limit the assistant stops asking the service until the person says go on. The counts stay on the PC. To look into at the same time: whether Claude's own interface, which can reuse what was already sent, makes long chats cheaper |
+| 20b | **Copy Vietnamese text from pictures** | Small | The Screenshot app on the X280 has a text reader built in, with English data only (its files were looked at; the reader itself has not been tried). Adds Fedora's `tesseract-langpack-vie`. Afterwards the assistant could read a picture's text on the PC, the part 8h left out |
+| 20c | **"About me" box** in Settings > AI: the person's own standing instructions, such as "always answer in Vietnamese" | Small | Goes to the AI service with each question, and the page says so. It cannot raise the level or switch off a question |
+| 20d | **Reminders and timers:** "remind me at 5 to call Mum" | Medium | An action of its own, because a command cannot reach the job manager (section 19). With a list and a way to cancel. They must outlast a sign-out and a restart; one that was missed while the PC was off is shown at the next sign-in |
+| 20e | **Better crash help:** a notice right after an app crashes, "Ask why", and a way to silence one app | Medium | Today crashes are looked at every six hours, and only an app that keeps crashing is named. The same crash is told once, not again and again. The guide for finding causes gets clearer rules: evidence first, and what is known kept apart from what is guessed. Works without a model as far as the check-up does |
+| 20f | **Local AI and voice**, in three steps: a model that fits the PC (8i), talking to the assistant by holding a button (8g), then spoken answers (8g) | Large | **Waits for the Nvidia PC.** Omarchy's own figures for Vietnamese speech: the larger model gets about 1 word in 10 wrong and takes about 2.4 GB of the card's memory, measured on a much faster card; the smaller one, without a card, gets about 1 in 5 wrong, too many for the X280. To be measured on the user's card (8 GB) before anything is promised. Dictation into any text field stays out (section 8) |
+| 20g | **Working inside apps:** the assistant presses buttons and fills in fields | Large, the riskiest | A small trial first, on two or three apps, to see whether KDE's and other apps give their buttons' names; Omarchy's version is built for another desktop. Rules from the start: a button is found by its name, never by guessing a place on the screen; password fields are refused; deleting, sending and buying always ask; text on the screen is never an instruction |
+
+**Open, for the user before 20g:** level 4 asks nothing today. "Deleting, sending and buying
+always ask" would be a question at level 4 too.
+
+**Before building:**
+
+- **Owner's files.** 20d and 20g, and possibly 20e, change `nozaos_ai/actions.py` or
+  `nozaos_ai/broker.py`. 20b and 20f change `build_files/`. The checks on a booted system,
+  which every item needs, are in `.github/`.
+- **The assistant's score.** 20c, 20d, 20e and 20g change what the model is told, so they come
+  with the score before and after in both languages, on the Mac's local models and not on
+  the user's key.
+- **Every item:** Vietnamese for each new text, a check, and seen working on a real PC.
+- **Omarchy's code** has the MIT licence: parts may be reused with its notice. Its name and
+  logo may not be used.
+
+Left out on purpose: a long list of coding agents and switching between accounts (8j has two
+agents, enough for these users); agents that do not ask by default; themes, games, pictures
+and music made by AI.
 
 ## Not planned
 
@@ -1016,3 +1060,5 @@ manager, on purpose, so that needs an action of its own.
   `test_the_senders_address_is_nowhere_on_disk_or_in_the_log` counts the server's log lines
   right after the last answer; the line can come a moment later (2 of 3 seen once). To do: let
   the test wait for the third line.
+- **2026-12-26:** the user asked for a comparison with Omarchy's AI and what is worth taking
+  from it, then to add the seven steps to this file. Added as section 20; nothing is started.
