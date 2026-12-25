@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="NozaOS">
 <meta property="og:title" content="NozaOS: Linux tích hợp AI cho người chuyển từ Windows">
-<meta property="og:description" content="Hệ điều hành Linux lấy trợ lý AI làm trung tâm: hỏi ngay từ thanh tác vụ, trợ lý kiểm tra máy, giải thích sự cố bằng lời lẽ dễ hiểu và làm những việc bạn cho phép. Thanh tác vụ và menu Bắt đầu quen thuộc, chạy chương trình Windows qua Wine. Bản thử nghiệm sớm, mã nguồn mở.">
+<meta property="og:description" content="Hệ điều hành Linux lấy trợ lý AI làm trung tâm: nói điều bạn muốn ngay từ thanh tác vụ, trợ lý sắp xếp tệp, viết tài liệu, cài ứng dụng hoặc kiểm tra máy, trong phạm vi bạn cho phép. Thanh tác vụ và menu Bắt đầu quen thuộc, chạy chương trình Windows qua Wine. Bản thử nghiệm sớm, mã nguồn mở.">
 <meta property="og:url" content="https://nozaos.com/">
 <meta property="og:image" content="https://nozaos.com/img/og-home2.jpg">
 <meta property="og:image:width" content="1200">
@@ -86,10 +86,10 @@
     <section class="hero wrap">
       <p class="pill"><span class="dot" aria-hidden="true"></span>Bản thử nghiệm sớm &middot; tích hợp sẵn trợ lý AI</p>
       <h1>Linux tích hợp AI cho người chuyển từ Windows.</h1>
-      <p class="lede">NozaOS là hệ điều hành Linux lấy trợ lý AI làm trung tâm. Hãy gõ vào ô Hỏi NozaOS trên thanh tác vụ: vì sao máy chạy chậm, nhờ đổi một cài đặt, tìm một tệp. Bạn quyết định trợ lý được tự làm đến đâu mà không cần hỏi. Thanh tác vụ, menu Bắt đầu và phần cài đặt nằm đúng ở nơi người dùng Windows quen tìm, và toàn bộ là mã nguồn mở.</p>
+      <p class="lede">NozaOS là hệ điều hành Linux lấy trợ lý AI làm trung tâm. Hãy gõ điều bạn muốn vào ô Hỏi NozaOS trên thanh tác vụ: sắp xếp một thư mục, viết một tài liệu, cài một ứng dụng. Khi bật mức Toàn quyền, trợ lý làm trọn việc đó mà không hỏi lại; trợ lý được làm đến đâu là do bạn quyết định. Thanh tác vụ, menu Bắt đầu và phần cài đặt nằm đúng ở nơi người dùng Windows quen tìm, và toàn bộ là mã nguồn mở.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#try">Dùng thử NozaOS</a>
-        <a class="btn btn-ghost" href="#status">Xem những gì đã có</a>
+        <a class="btn btn-ghost" href="#ai">Xem trợ lý làm việc</a>
       </div>
 
       <figure class="shot">
@@ -162,35 +162,37 @@
 
     <section class="block wrap" id="ai">
       <p class="eyebrow">AI tích hợp sẵn</p>
-      <h2>Trợ lý AI ở trung tâm chiếc máy tính của bạn.</h2>
-      <p class="intro">NozaOS được xây dựng quanh trợ lý của mình. Hãy hỏi ngay từ thanh tác vụ bằng lời lẽ của chính bạn: trợ lý kiểm tra xem máy đang gặp vấn đề gì, giải thích dễ hiểu và làm việc giúp bạn, trong phạm vi bạn cho phép.</p>
+      <h2>Nói một lần. Trợ&nbsp;lý làm trọn việc.</h2>
+      <p class="intro">NozaOS được xây dựng quanh trợ lý của mình. Khi bật mức Toàn quyền, bạn gõ điều mình muốn vào ô Hỏi NozaOS và trợ lý làm trọn việc đó, không hỏi lại một câu nào. Dưới đây là ba việc thường ngày, mỗi việc chỉ cần một câu.</p>
 
-      <div class="duo demo" data-demo>
+      <div class="duo clip" data-demo>
         <figure>
-          <video width="880" height="880" muted playsinline controls preload="metadata"
-                 poster="/img/assistant-dark-mode-vi.webp" src="/video/assistant-dark-mode-vi.mp4"
-                 aria-label="Đoạn ghi màn hình: Trợ lý NozaOS thực hiện ví dụ được chọn bên cạnh."></video>
+          <video width="1600" height="900" muted playsinline controls preload="metadata"
+                 poster="/img/full-control-files-vi.webp" src="/video/full-control-files-vi.mp4"
+                 aria-label="Bản ghi màn hình: ở mức Toàn quyền, Trợ lý NozaOS làm việc được chọn bên dưới."></video>
+          <figcaption><strong>Ghi trên một máy Lenovo</strong> với mức kiểm soát đặt ở Toàn quyền. Một số đoạn chờ được tua nhanh; các bước đúng như đã diễn ra.</figcaption>
         </figure>
         <div class="points">
-          <div class="point" data-clip="/video/assistant-dark-mode-vi.mp4" data-poster="/img/assistant-dark-mode-vi.webp">
-            <h3>Hỏi bằng lời lẽ của bạn</h3>
-            <p>Gõ vào ô Hỏi NozaOS trên thanh tác vụ rồi nhấn Enter, hoặc nhấn Win+C. Hãy hỏi điều bạn muốn biết, chẳng hạn &ldquo;Vì sao Wi-Fi của tôi hay bị rớt?&rdquo;</p>
-            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: &ldquo;bật chế độ tối&rdquo;</button>
+          <div class="point" data-clip="/video/full-control-files-vi.mp4" data-poster="/img/full-control-files-vi.webp">
+            <h3>Dọn một thư mục</h3>
+            <p>&ldquo;Sắp xếp thư mục Tải về của tôi thành các thư mục theo loại tệp.&rdquo; Trợ lý xem 15 tệp trong đó, tạo năm thư mục và chuyển từng tệp vào đúng chỗ, trong khoảng mười giây. Không tệp nào bị xoá.</p>
+            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: sắp xếp thư mục Tải về</button>
           </div>
-          <div class="point" data-clip="/video/assistant-disk-checkup-vi.mp4" data-poster="/img/assistant-disk-checkup-vi.webp">
-            <h3>Kiểm tra máy chỉ với một lần bấm</h3>
-            <p>Năm mục kiểm tra xem xét máy chạy chậm, Wi-Fi và mạng, dung lượng ổ đĩa, ứng dụng bị lỗi và bản cập nhật, rồi cho bạn biết kết quả bằng lời lẽ dễ hiểu. Các mục này hoạt động ngay cả khi AI đang tắt.</p>
-            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: kiểm tra dung lượng đĩa</button>
+          <div class="point" data-clip="/video/full-control-document-vi.mp4" data-poster="/img/full-control-document-vi.webp">
+            <h3>Viết một tài liệu</h3>
+            <p>&ldquo;Viết danh sách đồ cần mang cho chuyến đi Đà Lạt 3 ngày thành tệp Word trong thư mục Tài liệu rồi mở lên.&rdquo; Trợ lý viết danh sách, lưu thành tệp Word và mở trong LibreOffice Writer, sẵn sàng để bạn sửa.</p>
+            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: viết một tệp Word</button>
           </div>
-          <div class="point" data-clip="/video/assistant-open-app-vi.mp4" data-poster="/img/assistant-open-app-vi.webp">
-            <h3>Nhờ trợ lý làm những việc nhỏ</h3>
-            <p>Mở một ứng dụng, chuyển sang giao diện tối, chỉnh âm lượng, tìm một tệp. Ở mức thông thường, những thay đổi nhỏ như vậy được làm ngay và một nút bấm sẽ hoàn tác thay đổi gần nhất. Với việc lớn hơn, trợ lý hỏi trước.</p>
-            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: &ldquo;mở ứng dụng bảng tính&rdquo;</button>
+          <div class="point" data-clip="/video/full-control-app-vi.mp4" data-poster="/img/full-control-app-vi.webp">
+            <h3>Cài một ứng dụng</h3>
+            <p>&ldquo;Cài GIMP rồi mở lên.&rdquo; Trợ lý tìm ứng dụng trong Store, cài và mở nó. Trên máy này việc đó mất khoảng nửa phút.</p>
+            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: cài GIMP rồi mở lên</button>
           </div>
         </div>
       </div>
+      <p class="note">Đổi tên một thư mục ảnh theo ngày chụp cũng diễn ra như vậy. Câu trả lời cho biết việc gì đã được làm, và mục &ldquo;Các bước đã làm&rdquo; bên dưới mở ra danh sách các bước. Các đoạn ghi này dùng bản sửa của trợ lý ngày 25 tháng 12 năm 2026. Các ISO bên dưới cũ hơn một ngày, nên máy mới cài sẽ nhận các bản sửa đó ở lần cập nhật đầu tiên, khi bản dựng ấy được phát hành.</p>
 
-      <p class="note">Các đoạn ghi hình được quay trước khi ô Hỏi NozaOS thay cho nút trò chuyện trên thanh tác vụ.</p>
+      <p class="note">Toàn quyền là mức cao nhất trong bốn mức, và chính bạn bật nó bằng mật khẩu của mình. Máy mới bắt đầu ở mức Cân bằng, là mức hỏi trước khi làm việc lớn. <a href="#levels">Xem bốn mức</a>.</p>
 
       <h3 class="sub">Trợ giúp có mặt ở mọi nơi bạn gặp khó.</h3>
 
@@ -202,7 +204,11 @@
         <div class="points">
           <div>
             <h3>Một ô ngay trên thanh tác vụ</h3>
-            <p>Ô Hỏi NozaOS nằm cạnh nút Bắt đầu. Gõ câu hỏi, nhấn Enter, và câu trả lời mở ra ngay phía trên. Khi bảng còn trống, trợ lý gợi ý ba việc để thử.</p>
+            <p>Ô Hỏi NozaOS nằm cạnh nút Bắt đầu. Gõ câu hỏi bằng lời lẽ của chính bạn rồi nhấn Enter, hoặc nhấn Win+C, và câu trả lời mở ra ngay phía trên. Khi bảng còn trống, trợ lý gợi ý ba việc để thử.</p>
+          </div>
+          <div>
+            <h3>Kiểm tra máy chỉ với một lần bấm</h3>
+            <p>Năm mục kiểm tra xem xét máy chạy chậm, Wi-Fi và mạng, dung lượng ổ đĩa, ứng dụng bị lỗi và bản cập nhật, rồi cho bạn biết kết quả bằng lời lẽ dễ hiểu. Các mục này hoạt động ngay cả khi AI đang tắt.</p>
           </div>
           <div>
             <h3>Bấm chuột phải vào tệp hoặc thư mục</h3>
@@ -236,7 +242,7 @@
         </figure>
       </div>
 
-      <h3 class="sub">Bạn quyết định trợ lý làm đến đâu.</h3>
+      <h3 class="sub" id="levels">Bạn quyết định trợ lý làm đến đâu.</h3>
 
       <figure class="wide">
         <a href="/img/laptop2-ai-levels-vi.webp">
@@ -271,36 +277,6 @@
       </div>
 
       <p class="note">Nâng lên mức Tự làm hoặc Toàn quyền sẽ hỏi mật khẩu của bạn. Hạ xuống chỉ cần một lần bấm. Ở mọi mức, danh sách hoạt động cho thấy trợ lý đã làm gì, cài đặt đã đổi có thể hoàn tác và tệp bị xoá được đưa vào Thùng rác. Ngay cả ở mức Toàn quyền, hệ thống vẫn không cho trợ lý xoá sạch ổ đĩa, đổi việc máy tin những bản cập nhật nào, hay mở kho mật khẩu và các khoá của máy, và trợ lý không bao giờ xoá cả một thư mục nhà. Những lớp chặn này ngăn được sai sót; chúng không phải là sự bảo đảm tuyệt đối. Ở mức Toàn quyền, một câu trả lời sai của mô hình AI vẫn có thể sửa hoặc xoá các tệp của chính bạn.</p>
-
-      <h3 class="sub">Toàn quyền trong thực tế: nói một lần, việc được làm xong.</h3>
-      <p class="intro">Ở mức Toàn quyền, bạn nói điều mình muốn và trợ lý làm trọn việc đó, không hỏi lại một câu nào. Dưới đây là ba việc thường ngày, mỗi việc chỉ cần một câu.</p>
-
-      <div class="duo clip" data-demo>
-        <figure>
-          <video width="1600" height="900" muted playsinline controls preload="metadata"
-                 poster="/img/full-control-files-vi.webp" src="/video/full-control-files-vi.mp4"
-                 aria-label="Bản ghi màn hình: ở mức Toàn quyền, Trợ lý NozaOS làm việc được chọn bên dưới."></video>
-          <figcaption><strong>Ghi trên một máy Lenovo</strong> với mức kiểm soát đặt ở Toàn quyền. Một số đoạn chờ được tua nhanh; các bước đúng như đã diễn ra.</figcaption>
-        </figure>
-        <div class="points">
-          <div class="point" data-clip="/video/full-control-files-vi.mp4" data-poster="/img/full-control-files-vi.webp">
-            <h3>Dọn một thư mục</h3>
-            <p>&ldquo;Sắp xếp thư mục Tải về của tôi thành các thư mục theo loại tệp.&rdquo; Trợ lý xem 15 tệp trong đó, tạo năm thư mục và chuyển từng tệp vào đúng chỗ, trong khoảng mười giây. Không tệp nào bị xoá.</p>
-            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: sắp xếp thư mục Tải về</button>
-          </div>
-          <div class="point" data-clip="/video/full-control-document-vi.mp4" data-poster="/img/full-control-document-vi.webp">
-            <h3>Viết một tài liệu</h3>
-            <p>&ldquo;Viết danh sách đồ cần mang cho chuyến đi Đà Lạt 3 ngày thành tệp Word trong thư mục Tài liệu rồi mở lên.&rdquo; Trợ lý viết danh sách, lưu thành tệp Word và mở trong LibreOffice Writer, sẵn sàng để bạn sửa.</p>
-            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: viết một tệp Word</button>
-          </div>
-          <div class="point" data-clip="/video/full-control-app-vi.mp4" data-poster="/img/full-control-app-vi.webp">
-            <h3>Cài một ứng dụng</h3>
-            <p>&ldquo;Cài GIMP rồi mở lên.&rdquo; Trợ lý tìm ứng dụng trong Store, cài và mở nó. Trên máy này việc đó mất khoảng nửa phút.</p>
-            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: cài GIMP rồi mở lên</button>
-          </div>
-        </div>
-      </div>
-      <p class="note">Đổi tên một thư mục ảnh theo ngày chụp cũng diễn ra như vậy. Câu trả lời cho biết việc gì đã được làm, và mục &ldquo;Các bước đã làm&rdquo; bên dưới mở ra danh sách các bước. Các đoạn ghi này dùng bản sửa của trợ lý ngày 25 tháng 12 năm 2026. Các ISO bên dưới cũ hơn một ngày, nên máy mới cài sẽ nhận các bản sửa đó ở lần cập nhật đầu tiên, khi bản dựng ấy được phát hành.</p>
 
       <div class="trio">
         <article class="card">
