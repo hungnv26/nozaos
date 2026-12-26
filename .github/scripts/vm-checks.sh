@@ -1733,6 +1733,26 @@ look_goes_by_the_bars_that_are_there() {
     [[ "${now}" == *org.nozaos.startmenu* && "${now}" != *org.nozaos.logomenu* ]] || { echo "Standard was asked for and there is: ${now}"; status=1; }
     return "${status}"
 }
+# The first page of Settings changes the theme and nothing else; the rest of
+# the look has to come along by itself.
+theme_brings_its_bars() {
+    local status=0 now look
+    local -A theme=([minimal]=org.nozaos.minimal.light.desktop [nozaos]=org.nozaos.light.desktop)
+    for look in minimal nozaos; do
+        plasma-apply-lookandfeel --apply "${theme[${look}]}" > /dev/null 2>&1 || status=1
+        for _ in {1..60}; do
+            grep -q "\"bars\": \"${look}\"" "${HOME}/.config/nozaos-look/state.json" && break
+            sleep 0.5
+        done
+        # Waits until the switch is through.
+        now="$(nozaos-look set "${look}" 2>&1) $(bars_now)"
+        case "${look}" in
+            minimal) [[ "${now}" == *logomenu* && "${now}" != *startmenu* ]] || { echo "minimal: ${now}"; status=1; } ;;
+            nozaos) [[ "${now}" == *startmenu* && "${now}" != *logomenu* ]] || { echo "standard: ${now}"; status=1; } ;;
+        esac
+    done
+    return "${status}"
+}
 assistant_keeps_the_look() {
     local status=0
     nozaos-look set minimal > /dev/null 2>&1 || status=1
@@ -1761,6 +1781,25 @@ check "The All apps button has its picture" all_apps_picture
 check "No app is pinned to a new account's taskbar" nothing_pinned
 check "Vietnamese: the All apps button and its texts" all_apps_in_vietnamese
 check "Vietnamese: the Taskbar page" says kcm_nozaos_taskbar "Search" "Tìm kiếm"
+# KDE's own theme page is switched off: it can delete the taskbar.
+look_has_one_page() {
+    local pages status=0
+    pages="$(systemsettings --list 2> /dev/null)"
+    grep -q -w kcm_nozaos_look <<< "${pages}" || { echo "Settings has no Look page"; status=1; }
+    ! grep -q -w kcm_lookandfeel <<< "${pages}" || { echo "KDE's theme page is in Settings"; status=1; }
+    return "${status}"
+}
+check "The look is changed on one page only" look_has_one_page
+# Fedora's and KDE's own themes are not offered anywhere.
+only_own_themes() {
+    local found
+    found="$(plasma-apply-lookandfeel --list 2> /dev/null | sort | tr '\n' ' ')"
+    [[ "${found}" == "org.nozaos.dark.desktop org.nozaos.light.desktop org.nozaos.minimal.dark.desktop org.nozaos.minimal.light.desktop " ]] ||
+        { echo "the themes are: ${found}"; return 1; }
+    # A theme takes what it does not have itself from this one.
+    [[ -d /usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents ]] || { echo "Breeze's parts are gone"; return 1; }
+}
+check "The only themes are NozaOS's two looks, light and dark" only_own_themes
 check "The Minimal look has its square app style" square_app_style
 check "Vietnamese: the Look page and the Minimal look's menus" look_in_vietnamese
 # Left out on a real PC: these rearrange the taskbar of the account.
@@ -1771,6 +1810,7 @@ if ((!on_pc)); then
     check "The Minimal look's bars load without QML errors" look_loads_cleanly
     check "A wallpaper of the person's own stays when the look changes" look_keeps_a_chosen_wallpaper
     check "The assistant changes light and dark inside the look the person has" assistant_keeps_the_look
+    check "A theme picked elsewhere in Settings brings the bars of its look" theme_brings_its_bars
     check "A look that KDE's own theme page brought is noticed, and Standard comes back whole" look_goes_by_the_bars_that_are_there
     check "An account from before gets the All apps button and loses the four old pins" old_taskbar_is_tidied
     check "An account from before keeps the pins it chose itself" own_pins_are_kept

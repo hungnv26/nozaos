@@ -712,8 +712,16 @@ of misty hills. In light and dark.
   the other look's, and `nozaos-look` went on believing in the old ones: Standard's theme came
   back with the dock, and the user's pinned apps were gone. `nozaos-look` now goes by the bars
   that are there. Repeated on the X280 with KDE's own command, there and back; a check for the
-  test PC and five tests came with it. That page still deletes pinned apps when that box is
-  ticked. Whether "Theme" should stay in Settings next to "Look" is open.
+  test PC and five tests came with it. At the user's word the "Theme" page is gone from
+  Settings and from the search (2026-12-26); Look is the only place to switch. With it went
+  the easy way to other themes and "change only when the PC is idle"; the change at sunset
+  is on the first page of Settings.
+- **Only the two looks are left as themes** (at the user's word, 2026-12-26): Fedora's three
+  and KDE's Breeze Dark and Breeze Twilight are deleted when the image is built. Breeze itself
+  stays as files that a theme can borrow parts from, and no list shows it. The first page of
+  Settings still picks between the four; picking the other look there changed the colours
+  only, and now brings its bars as well. Colour schemes, icon sets, window frames and KDE's
+  wallpapers were not touched.
 - **Win+N** (notifications) was missing in Minimal, and in a taskbar built anew. Both have it
   now, new bars from the desktop's next start; tried on the X280.
 - **Not seen:** the look after signing out and in (needs the user's password), after an update,

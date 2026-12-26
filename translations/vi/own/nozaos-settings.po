@@ -277,14 +277,6 @@ msgid "The picture behind your windows"
 msgstr "Bức ảnh phía sau các cửa sổ của bạn"
 
 #. settings_app/texts.cpp
-msgid "Theme"
-msgstr "Giao diện"
-
-#. settings_app/texts.cpp
-msgid "Light or dark, and the whole look at once"
-msgstr "Sáng hoặc tối, và đổi toàn bộ giao diện cùng lúc"
-
-#. settings_app/texts.cpp
 msgid "Look"
 msgstr "Diện mạo"
 

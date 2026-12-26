@@ -143,6 +143,26 @@ set_shortcuts org.kde.krunner.desktop "Desktop Entry" "Alt+Space,Alt+F2,Search,M
 # The screen recorder gives up Win+R for that and keeps Win+Shift+R.
 set_shortcuts org.kde.spectacle.desktop "Desktop Action RecordRegion" "Meta+Shift+R"
 
+### Themes
+# Two looks, each light and dark, are all there is to pick from. Fedora's
+# themes go. KDE's "Breeze" stays as a store that a theme without a part of
+# its own takes it from; without this line in its description no list shows it.
+themes=/usr/share/plasma/look-and-feel
+rm -rf "${themes}"/org.fedoraproject.*.desktop "${themes}"/org.kde.breeze{dark,twilight}.desktop
+python3 - "${themes}/org.kde.breeze.desktop/metadata.json" << 'PYTHON'
+import json
+import pathlib
+import sys
+
+file = pathlib.Path(sys.argv[1])
+about = json.loads(file.read_text(encoding="utf-8"))
+about.pop("KPackageStructure", None)
+file.write_text(json.dumps(about, ensure_ascii=False, indent=4), encoding="utf-8")
+PYTHON
+# Fedora's defaults, which count where NozaOS says nothing, name its theme.
+sed -i 's/^LookAndFeelPackage=org\.fedoraproject\..*/LookAndFeelPackage=org.nozaos.light.desktop/' \
+    /usr/share/kde-settings/kde-profile/default/xdg/kdeglobals
+
 ### Icons
 # Plasma tries a name's shorter forms inside one icon set before it looks in
 # the next set: asked for "preferences-system-login", it took NozaOS's

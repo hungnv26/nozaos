@@ -342,6 +342,41 @@ class OtherPage(There):
         self.assertEqual(self.text().count("org.nozaos.logomenu"), 1)
 
 
+class Followed(There):
+    """A theme picked on the first page of Settings."""
+
+    test_there_and_back = test_bars_that_do_not_come_up_put_everything_back = None
+    test_a_desktop_that_does_not_start_puts_everything_back = None
+    test_a_theme_that_cannot_be_applied_leaves_the_desktop_running = None
+
+    def setUp(self):
+        super().setUp()
+        self.widgets = [look.MUST_HAVE["minimal"]]
+
+    def pick(self, package):
+        self.write("kdeglobals", ["KDE"], "LookAndFeelPackage", package)
+        look.follow()
+
+    def test_the_other_looks_theme_brings_its_bars(self):
+        self.pick("org.nozaos.minimal.dark.desktop")
+        self.assertIn("org.nozaos.logomenu", self.text())
+        self.assertEqual(look.state()["bars"], "minimal")
+        self.assertIn("org.example.mine", (look.HOME / "nozaos.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.calls.count("stop"), 1)
+
+    def test_a_theme_of_the_same_look_or_of_somebody_else_leaves_the_bars(self):
+        for package in ("org.nozaos.dark.desktop", "org.example.theme"):
+            self.pick(package)
+        self.assertNotIn("stop", self.calls)
+        self.assertEqual(self.text(), DESKTOP)
+
+    def test_bars_mixed_by_hand_are_left_alone(self):
+        look.keep_state(bars="minimal")
+        self.pick("org.nozaos.minimal.dark.desktop")
+        self.assertNotIn("stop", self.calls)
+        self.assertEqual(self.text(), DESKTOP)
+
+
 class SlowPc(There):
     """See-through bars on a PC without a graphics chip (21j)."""
 

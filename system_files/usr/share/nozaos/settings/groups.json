@@ -172,12 +172,6 @@
                     "icon": "preferences-desktop-theme-global"
                 },
                 {
-                    "page": "kcm_lookandfeel",
-                    "name": "Theme",
-                    "description": "Light or dark, and the whole look at once",
-                    "icon": "preferences-desktop-theme-global"
-                },
-                {
                     "page": "kcm_colors",
                     "name": "Colors",
                     "description": "Accent color and color scheme",

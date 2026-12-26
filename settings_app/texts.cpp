@@ -70,8 +70,6 @@ QStringList textsOfTheDataFile()
         i18n("Personalization"),
         i18n("Wallpaper"),
         i18n("The picture behind your windows"),
-        i18n("Theme"),
-        i18n("Light or dark, and the whole look at once"),
         i18n("Look"),
         i18n("Standard or Minimal, light or dark, accent color"),
         i18n("Colors"),

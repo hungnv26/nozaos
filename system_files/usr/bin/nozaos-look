@@ -20,8 +20,9 @@ is stopped while its files are changed; the bars are away for a few seconds.
 Open windows stay open.
 
 "follow" is not for people: the service nozaos-look-follow runs it when a
-theme was applied by something else, such as the change at sunset, to bring
-the chosen accent colour back.
+theme was applied by something else. The first page of Settings can pick the
+other look's theme: its bars then come along, as they do with "set". The
+change at sunset gets the chosen accent colour back.
 """
 
 import fcntl
@@ -577,7 +578,20 @@ def set_look(words):
 
 
 def follow():
-    """A theme was applied by something else: give the accent its shade."""
+    """A theme was applied by something else: bring the rest of its look, and
+    give the accent its shade."""
+    for _ in range(3):  # another one may be picked while this is at work
+        package = read_setting("kdeglobals", ["KDE"], "LookAndFeelPackage")
+        picked = next((look for (look, _), name in PACKAGES.items() if name == package), None)
+        # Compared with what was set last, not with the bars: somebody may have
+        # put a start menu on the minimal look's bars by hand.
+        before = state()["bars"]
+        if picked in (None, before):
+            break
+        _, mode, accent = current()
+        change_look(before, picked, mode, accent, mode, accent)
+        plain_on_slow_pc(picked)
+        refresh_icons()
     look, mode, accent = current()
     if look == "minimal":
         apply_accent(mode, accent)
@@ -617,12 +631,17 @@ def main(words):
     elif words == ["follow"] or (words[:1] == ["set"] and len(words) > 1):
         HOME.mkdir(parents=True, exist_ok=True)
         with open(HOME / "lock", "w", encoding="utf-8") as lock:
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
-                if words == ["follow"]:
-                    return 0
-                raise Failed("The look is being changed already.") from None
+            until = time.monotonic() + (0 if words == ["follow"] else 30)
+            while True:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if words == ["follow"]:
+                        return 0
+                    if time.monotonic() > until:
+                        raise Failed("The look is being changed already.") from None
+                    time.sleep(0.2)
             if words == ["follow"]:
                 follow()
             else:

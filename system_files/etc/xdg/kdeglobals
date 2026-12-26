@@ -23,3 +23,9 @@ DefaultLightLookAndFeel=org.nozaos.light.desktop
 DefaultDarkLookAndFeel=org.nozaos.dark.desktop
 widgetStyle=Breeze
 SingleClick=false
+
+# KDE's own theme page is switched off: next to Personalization > Look it was
+# a second way to change the look, and one that can delete the taskbar with
+# the pinned apps on it. The sunset change is on the first page of Settings.
+[KDE Control Module Restrictions]
+kcm_lookandfeel=false

@@ -92,6 +92,15 @@ class TheListIsSound(unittest.TestCase):
         twice = sorted({page for page in pages if pages.count(page) > 1})
         self.assertEqual(twice, [])
 
+    def test_the_look_is_changed_in_one_place_only(self):
+        # KDE's own theme page deletes the taskbar and the pinned apps when it
+        # brings another look (2026-12-26).
+        pages = [card["page"] for _, card in cards()]
+        self.assertIn("kcm_nozaos_look", pages)
+        self.assertNotIn("kcm_lookandfeel", pages)
+        defaults = (REPO / "system_files/etc/xdg/kdeglobals").read_text(encoding="utf-8")
+        self.assertIn("\n[KDE Control Module Restrictions]\nkcm_lookandfeel=false\n", defaults)
+
     def test_one_group_takes_the_pages_without_a_card(self):
         # Without it, a page KDE adds later would be reachable nowhere.
         rest = [group for group in groups() if group.get("rest")]
