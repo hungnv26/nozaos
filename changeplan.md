@@ -34,13 +34,14 @@ Rules that apply to every item:
 | 18 | All apps as a popup | Asked for on 2026-12-24 with a screenshot of the full-screen grid: a big popup above the taskbar instead, with a section of its own for the apps used most. **Built the same day** and seen on the X280 in both languages, light and dark. It replaced the full-screen window of 15c |
 | 19 | The assistant gets everyday jobs done | Asked for on 2026-12-25. All eight items **built the same day** and seen on the X280; the test of real jobs passed in the startup test of `33e437c` |
 | 20 | Ideas taken from Omarchy | Asked for on 2026-12-26. Seven items, from a spending meter to working inside apps. **Not started;** building waits for the user's word |
+| 21 | A second look: NozaOS Minimal | Asked for on 2026-12-26, with a mockup the user chose: a top bar and a dock, square corners, fine icons, light and dark, and a page in Settings to switch between the two looks. **Not started;** building waits for the user's word |
 
 Order: **section 14 first** (the user's word, 2026-12-24), in the order 14a to 14g. Then,
 suggested and not yet the user's word, section 15, which builds on it. After
 them, as suggested before: 1 and 2, because a real PC is on the desk now; then 3, 4 and 6
 (small, visible); then 7 and 9; then the large one, 5d. Section 8 waits for the user's word. Sections 16, 17 and 18 were planned and
-built at the user's word on 2026-12-24, section 19 on 2026-12-25. Section 20 waits for the
-user's word, in the order 20a to 20g.
+built at the user's word on 2026-12-24, section 19 on 2026-12-25. Sections 20 and 21
+wait for the user's word, each in the order of its ids.
 
 ## 14. How much the assistant may do on its own
 
@@ -634,6 +635,56 @@ Left out on purpose: a long list of coding agents and switching between accounts
 agents, enough for these users); agents that do not ask by default; themes, games, pictures
 and music made by AI.
 
+## 21. A second look: NozaOS Minimal
+
+Asked for by the user on 2026-12-26 ("a new theme that is very minimalistic UI, UX and also I
+can switch back and forth between the 2"). Three mockups were drawn the same day; the user
+asked for the second to be "similar to the macos, except all square corners" with "similar
+fonts", and for the third to be "more elegant". The third, called "Refined", was added to
+this file at the user's word and is the target. **Nothing here is started; building waits for
+the user's word.**
+
+**What it is:** a top bar with the logo and the open app's menus, a dock at the bottom with
+"Ask NozaOS" in it, square corners everywhere, window buttons as three small squares on the
+left, frosted panels, a quiet blue used only for what is selected or active, and a wallpaper
+of misty hills. In light and dark.
+
+**Proposed, and used unless the user says otherwise:**
+
+- Today's look stays the default. Minimal is a choice, for new and existing accounts.
+- The keyboard shortcuts are the same in both looks.
+- One set of parts, two sets of values: the menus, the search and the assistant are the same
+  programs in both looks, so that a mended fault is mended in both.
+- The look's own legal line: the layout may be like the Mac's. Apple's name, logo, icons,
+  wallpapers, button colours and fonts are never used. The font is Inter, with Inter Display
+  for large text; both are in the image already.
+
+| Id | What | Size | Notes |
+| --- | --- | --- | --- |
+| 21a | **Try the uncertain parts first**, on the X280, before anything is drawn for real | Small | Four questions. Which apps show their menus in the top bar (KDE has the part for it; Firefox and LibreOffice may not)? How smooth is the frosted effect on the X280's graphics? Can the buttons and fields inside KDE's apps be made square, or only the windows around them? Can the bars be swapped without signing out? The answers may change the items below |
+| 21b | **Colours, window frames and panels**, light and dark | Medium | Two colour schemes, a square frame with the buttons on the left, square panel and popup backgrounds. Four accent colours: blue, graphite, pine, copper. Made by the tools in `tools/`, as today's are |
+| 21c | **Wallpaper**, light and dark, 4K | Small | Drawn by a script for the mockup, so there is no question of rights; to be redrawn at full size. Separate from 3a, which is today's look |
+| 21d | **Icons** | Large | Pale square tiles with a fine line drawing and one soft colour. The app icons first (87 files, some of them the same picture under two names), then folders and places (42), then file types (184) and devices (44); until a group is done it uses today's icons. Apps from other makers keep their own |
+| 21e | **The top bar:** the logo with its menu (About this PC, Settings, Store, Task Manager, Sleep, Restart, Shut down, Lock, Sign out), the open app's menus, sound, Wi-Fi, search, date and time | Medium | An app that does not hand over its menus keeps them in its window, and the bar shows only its name |
+| 21f | **The dock:** all apps, "Ask NozaOS", pinned and open apps, Recycle Bin; the popup of all apps above it | Medium | The popup of section 18 and the ask box of section 15 in the new clothes |
+| 21g | **Search in the middle of the screen**, with the most used apps; the Windows key opens it | Medium | In this look it takes the Start menu's place. Win+C still opens the assistant |
+| 21h | **The switch:** a "Look" page in Settings > Personalization with two pictures, light or dark, and the accent colour | Medium | KDE's own switch either leaves the bars alone or resets them, so NozaOS gets its own command. Each look remembers its bars and pinned apps. A wallpaper the person chose is never replaced. A switch that fails half-way goes back to the look before |
+| 21i | **The assistant and day/night** know both looks | Small | Today "dark" always means today's look, so asking for it would leave Minimal. Also new: "switch to the minimal look" |
+| 21j | **Slower PCs:** plain panels in place of frosted ones where the graphics are too slow | Small | How to tell is decided by what 21a finds |
+| 21k | **Seen working:** switched there and back on the X280 with pinned apps and a wallpaper of one's own, in both languages, light and dark, signed out and in; after an update too | Medium | Checks on a booted system for the switch in both directions; the user guide in both languages |
+
+**What the mockup promises and the real thing will not keep:** Files and Settings are KDE's
+apps. They get the colours, icons and frames, not exactly the layout that was drawn. The login
+screen comes before anybody has signed in, so it stays the same for both looks.
+
+**Before building:** 21b, 21c, 21d and 21g may touch `build_files/`, 21i changes
+`nozaos_ai/actions.py`, and every check is in `.github/`: the owner's files. 21i changes what
+the model is told, so it comes with the assistant's score before and after, in both
+languages, on the Mac's local models.
+
+**What it costs from then on:** every change to a bar, a menu or an icon has to be made and
+looked at in two looks.
+
 ## Not planned
 
 - **"NozaOS | Settings" title bars** as drawn in the mockups: apps get a normal title bar with icon and name.
@@ -1062,3 +1113,7 @@ and music made by AI.
   the test wait for the third line.
 - **2026-12-26:** the user asked for a comparison with Omarchy's AI and what is worth taking
   from it, then to add the seven steps to this file. Added as section 20; nothing is started.
+- **2026-12-26:** the user asked for a second, minimal look to switch to and from. Of three
+  mockups the last ("Refined") was chosen and added as section 21; nothing is started. The
+  mockup's pictures and the scripts that drew them are on the owner's Mac
+  (`output/mockup-minimal`), not in the repo.
