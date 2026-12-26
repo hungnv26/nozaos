@@ -45,6 +45,11 @@ dock.height = 56
 dock.floating = true
 dock.alignment = "center"
 dock.lengthMode = "fit"
+// It slides away while a window is over its place and comes back with the mouse
+// at the bottom edge. A dock that always stays keeps its strip free over the
+// whole width: empty to its left and right under every maximised window.
+// Settings > Personalization > Taskbar changes it (/usr/bin/nozaos-taskbar).
+dock.hiding = "dodgewindows"
 
 dock.addWidget("org.nozaos.allapps")
 

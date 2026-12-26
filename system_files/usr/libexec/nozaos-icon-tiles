@@ -1,0 +1,256 @@
+#!/usr/bin/python3
+"""Puts the logos of other makers' apps on the tile that NozaOS's own apps have.
+
+  nozaos-icon-tiles            the apps this account has got from elsewhere:
+                               the Store, web apps, Windows programs
+  nozaos-icon-tiles --system   the apps that are part of NozaOS; run while the
+                               image is built (build_files/tweaks.sh)
+
+NozaOS draws the icons of its own apps. Every other app comes with a logo in a
+shape of its own (Firefox a round one), which stood out in the taskbar. The
+logo itself is not changed or redrawn: it is set, smaller, on an empty tile
+like the ones the drawn icons have: square in the Minimal look, with round
+corners and white in the Standard one. An app whose icon is a picture file rather
+than a name (a web app) is left as it is.
+
+Each of NozaOS's four icon sets has a folder "tiles" for this, once in /usr and
+once in the account; KDE reads both as one set.
+
+The service nozaos-icon-tiles runs this at sign-in and when an app was
+installed or removed.
+"""
+
+import base64
+import gzip
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ElementTree
+from pathlib import Path
+
+HOME_DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+SYSTEM = Path("/usr/share")
+FRAMES = SYSTEM / "nozaos/icon-tiles"
+# Where apps come from that are not part of the image.
+ELSEWHERE = [HOME_DATA, HOME_DATA / "flatpak/exports/share", Path("/var/lib/flatpak/exports/share")]
+# Each icon set, and the one of KDE's that lies under it.
+SETS = {"NozaOS": "breeze", "NozaOS-dark": "breeze-dark", "NozaOS-minimal": "breeze", "NozaOS-minimal-dark": "breeze-dark"}
+# The mark in an empty tile, with the length of the logo's sides; the tile is
+# 64 by 64 and the logo goes in the middle.
+LOGO = re.compile(r"<!-- logo (\d+) -->")
+# How many pixels a picture needs. Of a much larger one the fine parts would
+# flicker.
+SIZES = {"scalable": 64, "small": 32}
+TOO_LARGE = 3_000_000
+SVG, XLINK = "http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"
+ElementTree.register_namespace("", SVG)
+ElementTree.register_namespace("xlink", XLINK)
+
+
+# ---- Which apps
+
+def entry(path):
+    """The main part of an app's .desktop file."""
+    found, inside = {}, False
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return found
+    for line in lines:
+        if line.startswith("["):
+            inside = line.strip() == "[Desktop Entry]"
+        elif inside and "=" in line:
+            key, _, text = line.partition("=")
+            found.setdefault(key.strip(), text.strip())
+    return found
+
+
+def shown(app):
+    """Whether the menus show it."""
+    only = app.get("OnlyShowIn", "")
+    return (app.get("Type") == "Application" and "true" not in (app.get("NoDisplay"), app.get("Hidden"))
+            and (not only or "KDE" in only.split(";")) and "KDE" not in app.get("NotShowIn", "").split(";"))
+
+
+def icon_names(places):
+    """The icon names of the apps in these places."""
+    names = set()
+    for place in places:
+        for path in sorted((place / "applications").rglob("*.desktop")):
+            app = entry(path)
+            name = app.get("Icon", "")
+            if shown(app) and re.fullmatch(r"[\w.+ -]+", name) and not name.startswith("."):
+                names.add(re.sub(r"\.(png|svg|xpm)$", "", name))
+    return names
+
+
+def drawn(theme):
+    """The names NozaOS has a picture of its own for."""
+    top = SYSTEM / "icons" / theme
+    return {path.stem for part in ("apps", "places", "devices", "mimetypes") for path in (top / part).rglob("*.svg")}
+
+
+# ---- Its logo
+
+def png_size(data):
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+def pictures(name, places, parent):
+    """What there is for this name, as (width, bytes); a drawing has width 0.
+    In the order KDE looks: the set underneath first, then the app's own."""
+    under = SYSTEM / "icons" / parent
+    groups = [[under / part / size / f"{name}.svg" for part in ("apps", "categories", "applets") for size in ("64", "48", "32")]]
+    for place in places:
+        groups.append([path for path in sorted((place / "icons/hicolor").glob(f"*/*/{name}.*")) if path.parts[-3] != "symbolic"])
+        groups.append([place / "pixmaps" / (name + ending) for ending in (".svg", ".png")])
+    for group in groups:
+        found = []
+        for path in group:
+            try:
+                if path.stem != name or path.stat().st_size > TOO_LARGE:
+                    continue
+                data = path.read_bytes()
+                if data[:2] == b"\x1f\x8b":
+                    data = gzip.decompress(data)
+            except (OSError, EOFError):
+                continue
+            if data[:8] == b"\x89PNG\r\n\x1a\n":
+                found.append((png_size(data)[0], data))
+            elif b"<svg" in data:
+                found.append((0, data))
+        if found:
+            return found
+    return []
+
+
+def number(text):
+    found = re.match(r"\s*([\d.]+)", text or "")
+    return float(found[1]) if found else 0
+
+
+def from_drawing(data, at, side):
+    """The drawing's shapes, moved and scaled into the square."""
+    try:
+        root = ElementTree.fromstring(data)
+    except ElementTree.ParseError:
+        return None
+    box = [float(part) for part in re.findall(r"-?[\d.]+(?:e-?\d+)?", root.get("viewBox") or "")]
+    if len(box) != 4:
+        box = [0, 0, number(root.get("width")), number(root.get("height"))]
+    if min(box[2:]) <= 0 or root.tag != f"{{{SVG}}}svg":
+        return None
+    scale = side / max(box[2:])
+    x, y = (at + (side - length * scale) / 2 - start * scale for length, start in ((box[2], box[0]), (box[3], box[1])))
+    group = ElementTree.Element(f"{{{SVG}}}g", {key: text for key, text in root.attrib.items() if key in (
+        "fill", "stroke", "style", "class", "fill-rule", "stroke-width", "stroke-linecap", "stroke-linejoin", "opacity", "color")})
+    group.set("transform", f"translate({x:g} {y:g}) scale({scale:g})")
+    # What a drawing program noted for itself stays behind.
+    group.extend(part for part in root if str(part.tag).startswith(f"{{{SVG}}}") and part.tag != f"{{{SVG}}}metadata")
+    return ElementTree.tostring(group, encoding="unicode")
+
+
+def from_picture(data, at, side):
+    width, height = png_size(data)
+    if min(width, height) <= 0:
+        return None
+    scale = side / max(width, height)
+    w, h = width * scale, height * scale
+    return (f'<image xmlns:xlink="{XLINK}" x="{at + (side - w) / 2:g}" y="{at + (side - h) / 2:g}" width="{w:g}" height="{h:g}" '
+            f'xlink:href="data:image/png;base64,{base64.b64encode(data).decode()}"/>')
+
+
+def logo(found, side, wanted):
+    """The best of the pictures for this size: one that is just large enough,
+    else the drawing, else the largest."""
+    at = (64 - side) / 2
+    fitting = sorted(((width, data) for width, data in found if wanted <= width <= 2 * wanted), key=lambda one: one[0])
+    drawings = [one for one in found if one[0] == 0]
+    rest = sorted((one for one in found if one[0]), key=lambda one: (one[0] < wanted, abs(one[0] - wanted)))
+    for width, data in fitting + drawings + rest:
+        made = from_picture(data, at, side) if width else from_drawing(data, at, side)
+        if made:
+            return made
+    return None
+
+
+# ---- The tiles
+
+def tiles(theme, names, places):
+    """{"scalable/firefox.svg": text, ...} for the names NozaOS does not draw."""
+    made = {}
+    for name in sorted(names - drawn(theme)):
+        found = pictures(name, places, SETS[theme])
+        for size, wanted in SIZES.items():
+            frame = (FRAMES / theme / f"{size}.svg").read_text(encoding="utf-8")
+            place = LOGO.search(frame)
+            inside = logo(found, int(place[1]), wanted)
+            if inside:
+                made[f"{size}/{name}.svg"] = frame[:place.start()] + inside + frame[place.end():]
+    return made
+
+
+def put(folder, made):
+    """Makes the folder hold exactly these files; True when that changed it."""
+    there = {str(path.relative_to(folder)): path for path in folder.rglob("*.svg")} if folder.exists() else {}
+    changed = False
+    for name in there.keys() - made.keys():
+        there[name].unlink()
+        changed = True
+    for name, text in made.items():
+        path = folder / name
+        if name in there and path.read_text(encoding="utf-8") == text:
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        changed = True
+    return changed
+
+
+def tell_the_desktop():
+    for group in range(6):
+        subprocess.run(["busctl", "--user", "emit", "/KIconLoader", "org.kde.KIconLoader", "iconChanged", "i", str(group)],
+                       capture_output=True, timeout=10, check=False)
+
+
+def last_changes():
+    """When an app last came or went in each of the places."""
+    return [path.stat().st_mtime_ns if path.exists() else 0 for path in (place / "applications" for place in ELSEWHERE)]
+
+
+def make(system):
+    apps = [SYSTEM] if system else ELSEWHERE
+    top = SYSTEM if system else HOME_DATA
+    changed = False
+    for theme in SETS:
+        names = icon_names(apps)
+        if not system:
+            names -= {path.stem for path in (SYSTEM / "icons" / theme / "tiles").rglob("*.svg")}
+        made = tiles(theme, names, [SYSTEM] if system else [*ELSEWHERE, SYSTEM])
+        changed |= put(top / "icons" / theme / "tiles", made)
+        if system:
+            print(f"nozaos-icon-tiles: {theme} has {len(made) // len(SIZES)} logos of other makers on its tile")
+    return changed
+
+
+def main(words):
+    if words not in ([], ["--system"]):
+        print(__doc__.split("\n\n")[1], file=sys.stderr)
+        return 2
+    if words:
+        make(system=True)
+        return 0
+    # The service that starts this does not notice what happens while it is at
+    # work: look again, as the last thing, until nothing has.
+    for _ in range(10):
+        before = last_changes()
+        if make(system=False):
+            tell_the_desktop()
+        if last_changes() == before:
+            break
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

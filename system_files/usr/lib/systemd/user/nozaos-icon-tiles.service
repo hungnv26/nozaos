@@ -1,0 +1,9 @@
+[Unit]
+Description=Puts the logos of newly installed apps on the tile that NozaOS apps have
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+# The Store writes an app's entry before its pictures are all in place.
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/libexec/nozaos-icon-tiles

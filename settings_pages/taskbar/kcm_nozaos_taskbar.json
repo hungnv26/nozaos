@@ -1,13 +1,13 @@
 {
     "KPlugin": {
-        "Description": "Which buttons the taskbar shows",
-        "Description[vi]": "Các nút hiện trên thanh tác vụ",
+        "Description": "When the taskbar hides, and which buttons it shows",
+        "Description[vi]": "Khi nào thanh tác vụ ẩn đi, và các nút hiện trên đó",
         "Icon": "preferences-desktop-theme-windowdecorations",
         "Name": "Taskbar",
         "Name[vi]": "Thanh tác vụ"
     },
-    "X-KDE-Keywords": "taskbar,search,button,hide,show,panel",
-    "X-KDE-Keywords[vi]": "thanh tác vụ,tìm kiếm,nút,ẩn,hiện",
+    "X-KDE-Keywords": "taskbar,dock,search,button,hide,auto hide,show,panel",
+    "X-KDE-Keywords[vi]": "thanh tác vụ,thanh ứng dụng,tìm kiếm,nút,ẩn,tự động ẩn,hiện",
     "X-KDE-System-Settings-Parent-Category": "appearance",
     "X-KDE-Weight": 15
 }

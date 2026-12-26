@@ -75,7 +75,7 @@ QStringList textsOfTheDataFile()
         i18n("Colors"),
         i18n("Accent color and color scheme"),
         i18n("Taskbar"),
-        i18n("Show or hide the search button"),
+        i18n("When it hides, and the search button"),
         i18n("Fonts"),
         i18n("Typeface and size of text"),
         i18n("Mouse pointer"),

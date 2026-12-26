@@ -211,7 +211,11 @@ unhide_inherited_icons() {
         (cd "${dir}" && find -L . -name '*.svg' -printf 'ours\t%P\n')
         (cd "${parent_dir}" && find . -name '*.svg' ! -path '*@*' -printf 'theirs\t%P\n')
     } | awk -F '\t' '
-        function kind(path) { return substr(path, 1, index(path, "/") - 1) }
+        function kind(path) {
+            path = substr(path, 1, index(path, "/") - 1)
+            # An app of another maker on a NozaOS tile is still an app.
+            return path == "tiles" ? "apps" : path
+        }
         function name(path,   count, parts) {
             count = split(path, parts, "/")
             sub(/\.svg$/, "", parts[count])
@@ -273,6 +277,12 @@ unhide_inherited_icons() {
     rm "${index}" "${list}"
     echo "unhide_inherited_icons: $1 now shows $(find "${dir}/inherited" -name '*.svg' | wc -l) icon files from ${parent}"
 }
+
+# Every app is on a tile of the same shape, also the ones NozaOS has no
+# drawing for (Firefox, LibreOffice): their own logo, unchanged, on an empty
+# tile. Before the step below, which looks at all names in a set.
+# Apps from the Store get theirs on the PC (nozaos-icon-tiles.service).
+/usr/libexec/nozaos-icon-tiles --system
 
 unhide_inherited_icons NozaOS
 unhide_inherited_icons NozaOS-dark

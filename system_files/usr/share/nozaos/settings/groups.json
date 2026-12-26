@@ -180,7 +180,7 @@
                 {
                     "page": "kcm_nozaos_taskbar",
                     "name": "Taskbar",
-                    "description": "Show or hide the search button",
+                    "description": "When it hides, and the search button",
                     "icon": "preferences-desktop-theme-windowdecorations"
                 },
                 {

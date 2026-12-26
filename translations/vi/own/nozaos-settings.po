@@ -297,8 +297,8 @@ msgid "Taskbar"
 msgstr "Thanh tác vụ"
 
 #. settings_app/texts.cpp
-msgid "Show or hide the search button"
-msgstr "Hiện hoặc ẩn nút tìm kiếm"
+msgid "When it hides, and the search button"
+msgstr "Khi nào ẩn đi, và nút tìm kiếm"
 
 #. settings_app/texts.cpp
 msgid "Fonts"

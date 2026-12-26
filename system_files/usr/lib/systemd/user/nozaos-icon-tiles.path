@@ -1,0 +1,7 @@
+[Unit]
+Description=Notices when an app is installed or removed, for its icon
+
+[Path]
+PathChanged=/var/lib/flatpak/exports/share/applications
+PathChanged=%h/.local/share/flatpak/exports/share/applications
+PathChanged=%h/.local/share/applications

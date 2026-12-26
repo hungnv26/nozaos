@@ -245,12 +245,46 @@ class TheStepForOlderAccounts(unittest.TestCase):
         self.assertIn(f'var oldPins = "{OLD_PINS}"', the_step())
 
 
-def the_switch(what):
+def the_switch(what, about="search"):
     """The script nozaos-taskbar hands to the desktop."""
-    found = re.search(r"^script='\n(.*?)\n'\n", SWITCH.read_text(encoding="utf-8"), re.S | re.M)
+    start = {"search": "^", "hide": r'^\[\[ "\$1" == hide \]\] && '}[about]
+    found = re.search(start + r"script='\n(.*?)\n'\n", SWITCH.read_text(encoding="utf-8"), re.S | re.M)
     if found is None:
         raise AssertionError("no script in nozaos-taskbar")
     return f'var what = "{what}"\n{found.group(1)}'
+
+
+class WhenTheBarHides(unittest.TestCase):
+    BAR = [SPACER, START, ALL_APPS, ASSISTANT, TASKS, SPACER, TRAY, CLOCK]
+    TOP = ["org.nozaos.logomenu", SPACER, TRAY, "org.nozaos.search", CLOCK]
+    DOCK = [ALL_APPS, ASSISTANT, TASKS, "org.nozaos.recyclebin"]
+
+    def after(self, what, *panels, was="none"):
+        """What it says, and how each bar hides afterwards."""
+        script = (f'panels().forEach(function (panel) {{ panel.hiding = "{was}" }})\n' + the_switch(what, "hide")
+                  + '\nprint(";" + panels().map(function (panel) { return panel.hiding }).join(" "))')
+        return on_a_desktop(script, [taskbar(*kinds, pins="") for kinds in panels])["printed"]
+
+    def test_each_way(self):
+        for what, hiding in (("never", "none"), ("covered", "dodgewindows"), ("always", "autohide")):
+            with self.subTest(what=what):
+                self.assertEqual(self.after(what, self.BAR, was="autohide"), f"hide-bar {what};{hiding}")
+
+    def test_in_the_minimal_look_it_is_the_dock(self):
+        self.assertEqual(self.after("covered", self.TOP, self.DOCK), "hide-bar covered;none dodgewindows")
+
+    def test_get_changes_nothing(self):
+        self.assertEqual(self.after("get", self.BAR, was="dodgewindows"), "hide-bar covered;dodgewindows")
+        self.assertEqual(self.after("get", self.BAR, was="windowsgobelow"), "hide-bar other;windowsgobelow")
+
+    def test_somebody_s_own_bar_is_left_alone(self):
+        own = ["org.kde.plasma.kickoff", TASKS, CLOCK]
+        self.assertEqual(self.after("always", own), "hide-bar none;none")
+
+    def test_a_new_dock_gives_way_and_a_new_taskbar_stays(self):
+        dock = PLASMA / "layout-templates/org.nozaos.desktop.minimal/contents/layout.js"
+        self.assertIn('\ndock.hiding = "dodgewindows"\n', dock.read_text(encoding="utf-8"))
+        self.assertNotIn("hiding", LAYOUT.read_text(encoding="utf-8"))
 
 
 class TheSearchButton(unittest.TestCase):

@@ -1,14 +1,23 @@
 #!/usr/bin/bash
-# Shows or hides the Search button on the NozaOS taskbar of this account.
+# Changes the NozaOS taskbar of this account, or the dock of the Minimal look.
 #
 #   nozaos-taskbar search get     prints "shown", "hidden" or "none"
 #   nozaos-taskbar search show    puts it right after the start button
 #   nozaos-taskbar search hide    takes it off
+#   nozaos-taskbar hide get       prints "never", "covered", "always", "other"
+#                                 or "none"
+#   nozaos-taskbar hide never     the bar always stays; windows stop above it
+#   nozaos-taskbar hide covered   it slides away while a window is over its place
+#   nozaos-taskbar hide always    it shows only with the mouse at that edge
 #
-# It is hidden to begin with: the start menu has a search box, and Win+S opens
-# search with or without the button. Used by Settings > Personalization >
-# Taskbar and by nozaos-user-updates. "none" means that there is no taskbar with
-# the NozaOS start menu: such a taskbar is somebody's own and is left alone.
+# The search button is hidden to begin with: the start menu has a search box,
+# and Win+S opens search with or without the button. The taskbar stays to begin
+# with, as on Windows; the dock gives way to windows, because it is short and
+# would otherwise keep the whole width of the screen beside it empty.
+#
+# Used by Settings > Personalization > Taskbar and by nozaos-user-updates.
+# "none" means that there is no bar of NozaOS's: such a bar is somebody's own
+# and is left alone. "other" is a way of hiding that was set by hand.
 #
 # The desktop keeps its widgets in memory, so the running desktop is asked. When
 # it does not answer, this ends with 1.
@@ -17,8 +26,9 @@ set -u
 
 case "${1:-} ${2:-}" in
     "search get" | "search show" | "search hide") what="$2" ;;
+    "hide get" | "hide never" | "hide covered" | "hide always") what="$2" ;;
     *)
-        sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'
+        sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
         exit 2
         ;;
 esac
@@ -42,7 +52,22 @@ script='
     })
     print("search-button " + (bars == 0 ? "none" : shown > 0 ? "shown" : "hidden"))
 '
+[[ "$1" == hide ]] && script='
+    var modes = {never: "none", covered: "dodgewindows", always: "autohide"}
+    var found = "none"
+    panels().forEach(function (panel) {
+        var ours = ["org.nozaos.startmenu", "org.nozaos.allapps", "org.nozaos.assistant"].some(function (type) {
+            return panel.widgets(type).length > 0
+        })
+        // The bar with the open apps; the thin one at the top of the Minimal
+        // look is not meant.
+        if (!ours || panel.widgets("org.kde.plasma.icontasks").length == 0) return
+        if (what != "get") panel.hiding = modes[what]
+        found = Object.keys(modes).filter(function (word) { return modes[word] == panel.hiding })[0] || "other"
+    })
+    print("hide-bar " + found)
+'
 answer="$(busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell \
     org.kde.PlasmaShell evaluateScript s "var what = \"${what}\"${script}" 2> /dev/null)"
-[[ "${answer}" =~ search-button\ (none|shown|hidden) ]] || exit 1
-echo "${BASH_REMATCH[1]}"
+[[ "${answer}" =~ (search-button|hide-bar)\ ([a-z]+) ]] || exit 1
+echo "${BASH_REMATCH[2]}"

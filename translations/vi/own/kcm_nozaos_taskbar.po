@@ -18,8 +18,40 @@ msgid "The taskbar did not answer. Try again in a moment."
 msgstr "Thanh tác vụ không trả lời. Hãy thử lại sau giây lát."
 
 #. settings_pages/taskbar/ui/main.qml
-msgid "This taskbar has no NozaOS start menu, so its buttons are not changed from here."
-msgstr "Thanh tác vụ này không có menu Bắt đầu của NozaOS, nên các nút của nó không đổi được ở đây."
+msgid "This taskbar is not one NozaOS made, so it is not changed from here."
+msgstr "Thanh tác vụ này không phải do NozaOS tạo ra, nên không đổi được ở đây."
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "Hide the taskbar"
+msgstr "Ẩn thanh tác vụ"
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "A hidden taskbar comes back when you move the mouse to the bottom edge of the screen. In the Minimal look this is about the dock."
+msgstr "Thanh tác vụ đang ẩn hiện lại khi bạn đưa chuột xuống mép dưới màn hình. Trong diện mạo Tối giản, đây là thanh ứng dụng."
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "Never"
+msgstr "Không bao giờ"
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "It always stays, and windows stop above it."
+msgstr "Thanh luôn hiện, và các cửa sổ dừng ở phía trên nó."
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "When a window needs the room"
+msgstr "Khi cửa sổ cần chỗ"
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "Windows can use the whole height of the screen."
+msgstr "Các cửa sổ dùng được hết chiều cao màn hình."
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "Always"
+msgstr "Luôn luôn"
+
+#. settings_pages/taskbar/ui/main.qml
+msgid "It only shows while the mouse is at the bottom edge."
+msgstr "Thanh chỉ hiện khi chuột ở mép dưới màn hình."
 
 #. settings_pages/taskbar/ui/main.qml
 msgid "Search"

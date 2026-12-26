@@ -724,10 +724,22 @@ of misty hills. In light and dark.
   wallpapers were not touched.
 - **Win+N** (notifications) was missing in Minimal, and in a taskbar built anew. Both have it
   now, new bars from the desktop's next start; tried on the X280.
+- **The bar gives windows its room** (asked for by the user on 2026-12-27: the bar takes a
+  strip of the screen that is empty at its left and right). The dock of Minimal now slides away
+  while a window is over its place and comes back with the mouse at the bottom edge or with
+  Win+C. Settings > Personalization > Taskbar has the choice for both looks: never, when a
+  window needs the room, always. In Standard it stays "never", as on Windows. Seen on the X280
+  in both looks with a maximised window; the Settings page was drawn in a container only.
+- **Every app on the same kind of tile** (same request: Firefox did not match). An app NozaOS has
+  no drawing for keeps its own logo, unchanged, on an empty tile: square in Minimal, white with
+  round corners in Standard. `/usr/libexec/nozaos-icon-tiles` makes them, for the apps of the
+  image when it is built and for apps from the Store when they are installed. On the X280 17
+  apps of the image and 11 from the Store. Left as they are: Files (a folder in Standard), web
+  apps, whose icon is a picture file, and pictures that programs show inside their own windows.
 - **Not seen:** the look after signing out and in (needs the user's password), after an update,
   and the new checks on a booted system (they run with the next build that is pushed). The
   same checks were run by hand on the X280 and passed. Apps from other
-  makers keep their own icons and, in part, round corners.
+  makers keep, in part, round corners.
 
 **What the mockup promises and the real thing will not keep:** Files and Settings are KDE's
 apps. They get the colours, icons and frames, not exactly the layout that was drawn. The login

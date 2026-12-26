@@ -99,6 +99,9 @@ exactly as they were. It has not been tried with a real Windows yet.
   right-click its icon on the taskbar and pin it.
 - **Search:** type in the start menu, or press Win+S. If you want a search button on the
   taskbar too, switch it on in **Settings > Personalization > Taskbar**.
+- **To give windows the whole height of the screen,** let the taskbar hide: on the same page,
+  pick **When a window needs the room** or **Always**. It comes back when you move the mouse
+  to the bottom edge.
 - **Files:** Win+E. **Settings:** Win+I. **Task Manager:** Ctrl+Shift+Esc.
   **Run and search:** Win+R or Win+S. **All open windows:** Win+Tab.
 - **The desktop is empty** to begin with. The **Recycle Bin**, **This PC** (your folders and
@@ -123,7 +126,9 @@ NozaOS starts in the **Standard** look: a taskbar at the bottom with the start m
 - **In the Minimal look:** the logo at the top left has About this PC, Settings, Store,
   Sleep, Restart, Shut down, Lock and Sign out. Beside it are the menus of the app you are
   using; Firefox, LibreOffice and some others keep their menus in their own window. The dock
-  has all apps, Ask NozaOS, your apps and the Recycle Bin. The three squares at the top left
+  has all apps, Ask NozaOS, your apps and the Recycle Bin. It slides away while a window is
+  over its place; move the mouse to the bottom edge to see it, or keep it there for good in
+  Settings > Personalization > Taskbar. The three squares at the top left
   of a window close it, minimize it and make it fill the screen.
 - **The keys are the same in both looks.** Only the Windows key opens something else: in the
   Minimal look, a search box in the middle of the screen.

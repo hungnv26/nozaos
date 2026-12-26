@@ -1607,6 +1607,25 @@ search_button_shows_and_hides() {
     now="$(taskbar_now)"
     all_apps_right_after_start "${now}" || { echo "${now}"; return 1; }
 }
+# The same page: when the bar hides. A maximised window then has the whole
+# height of the screen, which the picture shows.
+taskbar_hides_and_stays() {
+    local way status=0
+    [[ "$(nozaos-taskbar hide get)" == never ]] || { echo "to begin with: $(nozaos-taskbar hide get)"; status=1; }
+    for way in always covered; do
+        [[ "$(nozaos-taskbar hide "${way}")" == "${way}" ]] || { echo "not set to ${way}"; status=1; }
+        [[ "$(nozaos-taskbar hide get)" == "${way}" ]] || { echo "${way} did not stay"; status=1; }
+    done
+    dolphin --new-window "${HOME}" > /dev/null 2>&1 &
+    sleep 5
+    busctl --user call org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component \
+        invokeShortcut s "Window Maximize" > /dev/null
+    sleep 2
+    spectacle -b -n -f -o "${WORK}/taskbar-gives-way.png" > /dev/null 2>&1 || true
+    kill %% 2> /dev/null
+    [[ "$(nozaos-taskbar hide never)" == never ]] || { echo "not back to never"; status=1; }
+    return "${status}"
+}
 search_button_leaves_once() {
     local list="${HOME}/.config/nozaos-user-updates" status=0
     nozaos-taskbar search show > /dev/null || return 1
@@ -1670,6 +1689,8 @@ look_there_and_back() {
         [[ "${now}" == *"${word}"* ]] || { echo "no ${word} in ${now}"; status=1; }
     done
     [[ "${now}" != *org.nozaos.startmenu* ]] || { echo "the taskbar is still there"; status=1; }
+    # A new dock gives way to windows; it kept the strip beside it empty.
+    [[ "$(nozaos-taskbar hide get)" == covered ]] || { echo "the dock hides: $(nozaos-taskbar hide get)"; status=1; }
     setting_is kdeglobals KDE LookAndFeelPackage org.nozaos.minimal.light.desktop || status=1
     setting_is kwinrc org.kde.kdecoration2 ButtonsOnLeft XIA || status=1
     # The Windows key and Win+C belong to the new bars.
@@ -1780,7 +1801,7 @@ check "The All apps popup opens without QML errors" all_apps_popup_opens
 check "The All apps button has its picture" all_apps_picture
 check "No app is pinned to a new account's taskbar" nothing_pinned
 check "Vietnamese: the All apps button and its texts" all_apps_in_vietnamese
-check "Vietnamese: the Taskbar page" says kcm_nozaos_taskbar "Search" "Tìm kiếm"
+check "Vietnamese: the Taskbar page" says kcm_nozaos_taskbar "Hide the taskbar" "Ẩn thanh tác vụ"
 # KDE's own theme page is switched off: it can delete the taskbar.
 look_has_one_page() {
     local pages status=0
@@ -1800,11 +1821,53 @@ only_own_themes() {
     [[ -d /usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents ]] || { echo "Breeze's parts are gone"; return 1; }
 }
 check "The only themes are NozaOS's two looks, light and dark" only_own_themes
+# An app NozaOS has no drawing for has its own logo on a tile like the others',
+# the ones of the image in /usr and those from the Store in the account.
+other_apps_on_tiles() {
+    local theme found status=0
+    for theme in NozaOS NozaOS-dark NozaOS-minimal NozaOS-minimal-dark; do
+        grep -q 'xlink:href="data:image/png\|<g ' "/usr/share/icons/${theme}/tiles/scalable/firefox.svg" ||
+            { echo "no Firefox on a tile in ${theme}"; status=1; }
+    done
+    found="$(kiconfinder6 firefox 2> /dev/null)"
+    [[ "${found}" == */tiles/*/firefox.svg ]] || { echo "Firefox is drawn from ${found}"; status=1; }
+    systemctl --user is-active --quiet nozaos-icon-tiles.path || { echo "newly installed apps are not noticed"; status=1; }
+    return "${status}"
+}
+app_from_elsewhere_gets_its_tile() {
+    local data="${HOME}/.local/share" name=org.nozaos.tiletest status=1
+    mkdir -p "${data}/applications" "${data}/icons/hicolor/scalable/apps"
+    cp /usr/share/icons/breeze/apps/48/kolourpaint.svg "${data}/icons/hicolor/scalable/apps/${name}.svg" || return 1
+    printf '[Desktop Entry]\nType=Application\nName=Tile test\nExec=true\nIcon=%s\n' "${name}" > "${data}/applications/${name}.desktop"
+    for _ in {1..30}; do
+        [[ -s "${data}/icons/NozaOS/tiles/scalable/${name}.svg" ]] && status=0 && break
+        sleep 0.5
+    done
+    ((status == 0)) || { echo "no tile for it after 15 seconds"; systemctl --user status nozaos-icon-tiles.service --no-pager | tail -n 5; }
+    # And loses it. systemd does not watch the folders in the instant in which
+    # the service ends, so wait for it; what happens while the tiles are being
+    # made is tried in tests/look/test_icon_tiles.py.
+    for _ in {1..20}; do
+        [[ "$(systemctl --user show nozaos-icon-tiles.service -p ActiveState --value)" == inactive ]] && break
+        sleep 0.5
+    done
+    sleep 1
+    rm -f "${data}/applications/${name}.desktop" "${data}/icons/hicolor/scalable/apps/${name}.svg"
+    for _ in {1..30}; do
+        [[ -e "${data}/icons/NozaOS/tiles/scalable/${name}.svg" ]] || break
+        sleep 0.5
+    done
+    [[ ! -e "${data}/icons/NozaOS/tiles/scalable/${name}.svg" ]] || { echo "the tile outlived the app"; status=1; }
+    return "${status}"
+}
+check "Apps of other makers have their logo on a tile" other_apps_on_tiles
+check "An app installed later gets its tile by itself" app_from_elsewhere_gets_its_tile
 check "The Minimal look has its square app style" square_app_style
 check "Vietnamese: the Look page and the Minimal look's menus" look_in_vietnamese
 # Left out on a real PC: these rearrange the taskbar of the account.
 if ((!on_pc)); then
     check "The search button can be shown on the taskbar and hidden again" search_button_shows_and_hides
+    check "The taskbar can hide when a window needs the room, and stay again" taskbar_hides_and_stays
     check "An account from before loses the search button once, and keeps it when shown again" search_button_leaves_once
     check "The look changes to Minimal and back, and the pinned apps are kept" look_there_and_back
     check "The Minimal look's bars load without QML errors" look_loads_cleanly
