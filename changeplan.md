@@ -707,6 +707,15 @@ of misty hills. In light and dark.
 - **Found on the way, in today's look:** the taskbar's sound icon was the picture for a sound
   file. It was hidden behind a wider name; the rule in `tweaks.sh` and the check of the
   icons cover it now.
+- **Found the same evening, and mended:** Settings has a second page that changes the look,
+  "Theme" (KDE's own). With "Desktop and window layout" ticked it deletes the bars and builds
+  the other look's, and `nozaos-look` went on believing in the old ones: Standard's theme came
+  back with the dock, and the user's pinned apps were gone. `nozaos-look` now goes by the bars
+  that are there. Repeated on the X280 with KDE's own command, there and back; a check for the
+  test PC and five tests came with it. That page still deletes pinned apps when that box is
+  ticked. Whether "Theme" should stay in Settings next to "Look" is open.
+- **Win+N** (notifications) was missing in Minimal, and in a taskbar built anew. Both have it
+  now, new bars from the desktop's next start; tried on the X280.
 - **Not seen:** the look after signing out and in (needs the user's password), after an update,
   and the new checks on a booted system (they run with the next build that is pushed). The
   same checks were run by hand on the X280 and passed. Apps from other

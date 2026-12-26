@@ -1692,6 +1692,8 @@ look_there_and_back() {
     setting_is kdeglobals KDE LookAndFeelPackage org.nozaos.light.desktop || status=1
     # The second time the minimal look comes back from what was put away.
     nozaos-look set minimal > /dev/null 2>&1 || status=1
+    sleep 3
+    grep -q '^activate widget [0-9]*=Meta+N,' "${HOME}/.config/kglobalshortcutsrc" || { echo "nothing opens with Win+N in the minimal look"; status=1; }
     [[ "$(bars_now)" == *top:org.nozaos.logomenu*bottom:org.nozaos.recyclebin* ]] || { echo "the second time: $(bars_now)"; status=1; }
     nozaos-look set nozaos blue > /dev/null 2>&1 || nozaos-look set nozaos > /dev/null 2>&1 || status=1
     return "${status}"
@@ -1712,6 +1714,23 @@ look_keeps_a_chosen_wallpaper() {
     nozaos-look set nozaos > /dev/null 2>&1 || status=1
     grep -q "^Image=.*/mine.png" "${file}" || { grep '^Image=' "${file}"; status=1; }
     plasma-apply-wallpaperimage /usr/share/wallpapers/NozaOS > /dev/null || status=1
+    return "${status}"
+}
+# KDE's own theme page can throw the bars away and bring another look's, and
+# tells nozaos-look nothing (2026-12-26: Standard's theme with the dock).
+look_goes_by_the_bars_that_are_there() {
+    local status=0 now
+    plasma-apply-lookandfeel --apply org.nozaos.minimal.light.desktop --resetLayout > /dev/null 2>&1 || status=1
+    # The desktop writes its file a while after the bars have changed.
+    for _ in {1..40}; do
+        now="$(nozaos-look get)"
+        [[ "${now}" == "minimal light "* ]] && break
+        sleep 0.5
+    done
+    [[ "${now}" == "minimal light "* ]] || { echo "after KDE's page brought the dock: ${now}"; status=1; }
+    nozaos-look set nozaos > /dev/null 2>&1 || status=1
+    now="$(bars_now)"
+    [[ "${now}" == *org.nozaos.startmenu* && "${now}" != *org.nozaos.logomenu* ]] || { echo "Standard was asked for and there is: ${now}"; status=1; }
     return "${status}"
 }
 assistant_keeps_the_look() {
@@ -1752,6 +1771,7 @@ if ((!on_pc)); then
     check "The Minimal look's bars load without QML errors" look_loads_cleanly
     check "A wallpaper of the person's own stays when the look changes" look_keeps_a_chosen_wallpaper
     check "The assistant changes light and dark inside the look the person has" assistant_keeps_the_look
+    check "A look that KDE's own theme page brought is noticed, and Standard comes back whole" look_goes_by_the_bars_that_are_there
     check "An account from before gets the All apps button and loses the four old pins" old_taskbar_is_tidied
     check "An account from before keeps the pins it chose itself" own_pins_are_kept
 fi

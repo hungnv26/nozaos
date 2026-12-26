@@ -63,6 +63,10 @@ MUST_HAVE = {
 }
 
 
+# The widget that tells one look's bars from the other's.
+TELLING = {"nozaos": "org.nozaos.startmenu", "minimal": "org.nozaos.logomenu"}
+
+
 # In a session KDE looks here before /etc/xdg for what a theme has set. Without
 # it (a service, a terminal over the network) the wrong colours are read.
 os.environ["XDG_CONFIG_DIRS"] = f"{CONFIG}/kdedefaults:" + (os.environ.get("XDG_CONFIG_DIRS") or "/etc/xdg")
@@ -128,6 +132,16 @@ def take_out(groups, views):
             {"bars": [g for g in groups if mine(g[0])], "views": [g for g in views if view(g[0])]})
 
 
+def look_of(groups):
+    """The look whose bars are in the desktop's file. None when that cannot be
+    told: no bars yet, or the person took the telling widget off."""
+    bars = panels(groups)
+    found = {value(lines, "plugin") for name, lines in groups
+             if len(name) == 4 and name[0] == "Containments" and name[1] in bars and name[2] == "Applets"}
+    looks = [look for look, widget in TELLING.items() if widget in found]
+    return looks[0] if len(looks) == 1 else None
+
+
 def numbers(groups):
     """Every number the desktop has given to a bar, a desktop or a widget."""
     found = set()
@@ -166,6 +180,19 @@ def renumber(kept, taken):
         "bars": [(renamed(name), [changed(line) for line in lines]) for name, lines in kept["bars"]],
         "views": [((name[0], "Panel " + new(name[1][len("Panel "):]), *name[2:]), lines) for name, lines in kept["views"]],
     }
+
+
+def with_win_n(bars):
+    """Win+N opens the notifications, in both looks. The desktop reads this
+    key only when it starts; one the person set or emptied is left alone."""
+    names = {name for name, _ in bars}
+    out = []
+    for name, lines in bars:
+        out.append((name, lines))
+        keys = (*name, "Shortcuts")
+        if value(lines, "plugin") == "org.kde.plasma.notifications" and keys not in names:
+            out.append((keys, ["global=Meta+N"]))
+    return out
 
 
 def widget_keys(kept):
@@ -272,6 +299,32 @@ def widgets_on_bars(wait=45):
     return None
 
 
+def win_n_from_next_start(wait=8):
+    """The same key for bars that were just made. Their notifications widget
+    comes a moment after them, and has the key when the desktop next starts."""
+    script = """
+        var found = 0
+        panels().forEach(function (panel) {
+            panel.widgets("org.kde.plasma.systemtray").forEach(function (tray) {
+                tray.currentConfigGroup = ["Applets"]
+                String(tray.configGroups).split(",").forEach(function (id) {
+                    tray.currentConfigGroup = ["Applets", id]
+                    if (tray.readConfig("plugin", "") != "org.kde.plasma.notifications") return
+                    found++
+                    tray.currentConfigGroup = ["Applets", id, "Shortcuts"]
+                    if (tray.readConfig("global", "") == "") tray.writeConfig("global", "Meta+N")
+                })
+            })
+        })
+        print("notifications " + found)"""
+    until = time.monotonic() + wait
+    while time.monotonic() < until:
+        answer = ask_desktop(script)
+        if not answer or "notifications 0" not in answer:
+            return
+        time.sleep(0.5)
+
+
 def stop_desktop(wait=6):
     """Ends the desktop. One that has only just started can hang while it ends
     (its printer widget waits for a thread that waits for it); it has written
@@ -327,6 +380,15 @@ def keep_state(**changes):
     whole.replace(HOME / "state.json")
 
 
+def bars_there():
+    """The look of the bars that are really there. KDE's own theme page can
+    exchange them too, and what was written down here is then wrong."""
+    try:
+        return look_of(read_groups((CONFIG / BARS).read_text(encoding="utf-8")))
+    except OSError:
+        return None
+
+
 def current():
     package = read_setting("kdeglobals", ["KDE"], "LookAndFeelPackage")
     mode = next((mode for (_, mode), name in PACKAGES.items() if name == package), None)
@@ -335,7 +397,7 @@ def current():
         parts = re.findall(r"\d+", read_setting("kdeglobals", ["Colors:Window"], "BackgroundNormal"))
         mode = "dark" if len(parts) >= 3 and sum(map(int, parts[:3])) < 384 else "light"
     kept = state()
-    return kept["bars"], mode, kept["accent"]
+    return bars_there() or kept["bars"], mode, kept["accent"]
 
 
 # ---- Changing it
@@ -403,9 +465,14 @@ def change_bars(old, new):
     file, view_file = CONFIG / BARS, CONFIG / VIEWS
     groups = read_groups(file.read_text(encoding="utf-8"))
     views = read_groups(view_file.read_text(encoding="utf-8")) if view_file.exists() else []
+    # The desktop writes its file late: KDE's theme page may have brought the
+    # new look's bars a moment ago. They are not put away as the old look's.
+    already = look_of(groups) == new
+    shown = groups, views
     groups, views, kept = take_out(groups, views)
     HOME.mkdir(parents=True, exist_ok=True)
-    (HOME / f"{old}.json").write_text(json.dumps(kept), encoding="utf-8")
+    if not already:
+        (HOME / f"{old}.json").write_text(json.dumps(kept), encoding="utf-8")
     for key in widget_keys(kept):
         run("busctl", "--user", "call", "org.kde.kglobalaccel", "/kglobalaccel", "org.kde.KGlobalAccel",
             "unregister", "ss", "plasmashell", key, ok=True)
@@ -418,8 +485,10 @@ def change_bars(old, new):
         pass
     if not first_time:
         put_away = renumber(put_away, numbers(groups))
-        groups += put_away["bars"]
+        groups += with_win_n(put_away["bars"])
         views += put_away["views"]
+    elif already:
+        (groups, views), first_time = shown, False
     groups = change_wallpaper(groups, new)
     file.write_text(write_groups(groups), encoding="utf-8")
     view_file.write_text(write_groups(views), encoding="utf-8")
@@ -456,6 +525,7 @@ def change_look(old, new, mode, accent, mode_before, accent_before="blue"):
         if first_time:
             ask_desktop(f'loadTemplate("{TEMPLATES[new]}")')
             there = widgets_on_bars() or set()
+            win_n_from_next_start()
         # Bars that were put away are the person's own: they are there when
         # anything is on them.
         if not there or (first_time and not MUST_HAVE[new] <= there):
@@ -501,7 +571,7 @@ def set_look(words):
             apply_theme(look, mode)
         if look == "minimal":
             apply_accent(mode, accent)
-        keep_state(accent=accent)
+        keep_state(bars=look, accent=accent)
     refresh_icons()
     print(*current())
 

@@ -122,6 +122,18 @@ class Files(unittest.TestCase):
         self.assertEqual(look.widget_keys(kept), ["activate widget 4", "activate widget 20"])
 
 
+class WinN(unittest.TestCase):
+    def test_bars_without_the_key_get_it_once(self):
+        bars = look.take_out(groups(DESKTOP), [])[2]["bars"]
+        self.assertEqual(look.with_win_n(bars), bars)
+        without = [(name, lines) for name, lines in bars if lines != ["global=Meta+N"]]
+        self.assertEqual(look.with_win_n(without), bars)
+
+    def test_a_key_the_person_emptied_stays_empty(self):
+        bars = look.take_out(groups(DESKTOP.replace("Meta+N", "")), [])[2]["bars"]
+        self.assertEqual(look.with_win_n(bars), bars)
+
+
 class Numbers(unittest.TestCase):
     def kept(self):
         return look.take_out(groups(DESKTOP), groups(VIEWS))[2]
@@ -215,7 +227,8 @@ class There(unittest.TestCase):
         if "loadTemplate" in script:
             self.calls.append(script)
             with open(self.config / look.BARS, "a", encoding="utf-8") as file:
-                file.write(DOCK.format(2, 4))
+                file.write(DOCK.format(2, 4) if "minimal" in script else
+                           "[Containments][2]\nplugin=org.kde.panel\n\n[Containments][2][Applets][4]\nplugin=org.nozaos.startmenu\n")
         return ""
 
     def text(self, name=look.BARS):
@@ -276,6 +289,57 @@ class There(unittest.TestCase):
             look.change_look("nozaos", "minimal", "dark", "blue", "light")
         self.assertNotIn("stop", self.calls)
         self.check_everything_is_as_before()
+
+
+class OtherPage(There):
+    """KDE's own theme page can exchange the bars as well, and says nothing to
+    nozaos-look (found 2026-12-26 on the X280: Standard with the dock)."""
+
+    test_there_and_back = test_bars_that_do_not_come_up_put_everything_back = None
+    test_a_desktop_that_does_not_start_puts_everything_back = None
+    test_a_theme_that_cannot_be_applied_leaves_the_desktop_running = None
+
+    def setUp(self):
+        super().setUp()
+        self.standard = self.text()
+        (self.config / look.BARS).write_text(
+            DESKTOP[:DESKTOP.index("[Containments][2]\n")] + DOCK.format(148, 149), encoding="utf-8")
+
+    def test_it_goes_by_the_bars_that_are_there(self):
+        self.assertEqual(look.state()["bars"], "nozaos")
+        self.assertEqual(look.current()[0], "minimal")
+        (self.config / look.BARS).write_text(self.standard, encoding="utf-8")
+        look.keep_state(bars="minimal")
+        self.assertEqual(look.current()[0], "nozaos")
+
+    def test_bars_nobody_can_tell_leave_it_to_what_was_written_down(self):
+        look.keep_state(bars="minimal")
+        for text in ("", self.standard + DOCK.format(148, 149), self.standard.replace("org.nozaos.startmenu", "x")):
+            (self.config / look.BARS).write_text(text, encoding="utf-8")
+            self.assertEqual(look.current()[0], "minimal")
+        (self.config / look.BARS).unlink()
+        self.assertEqual(look.current()[0], "minimal")
+
+    def test_back_to_standard_brings_the_taskbar(self):
+        self.widgets = [{"org.nozaos.startmenu"}]
+        with mock.patch("builtins.print"):
+            look.set_look(["nozaos", "light"])
+        self.assertNotIn("org.nozaos.logomenu", self.text())
+        self.assertIn('loadTemplate("org.nozaos.desktop.taskbar")', self.calls)
+        self.assertIn("org.nozaos.logomenu", (look.HOME / "minimal.json").read_text(encoding="utf-8"))
+
+    def test_setting_the_look_that_is_there_writes_it_down(self):
+        with mock.patch("builtins.print"):
+            look.set_look(["minimal"])
+        self.assertNotIn("stop", self.calls)
+        self.assertEqual(look.state()["bars"], "minimal")
+
+    def test_bars_that_changed_a_moment_ago_are_not_put_away_as_the_old_ones(self):
+        self.widgets = [look.MUST_HAVE["minimal"]]
+        look.change_look("nozaos", "minimal", "light", "blue", "light")
+        self.assertFalse((look.HOME / "nozaos.json").exists())
+        self.assertFalse([call for call in self.calls if "loadTemplate" in call])
+        self.assertEqual(self.text().count("org.nozaos.logomenu"), 1)
 
 
 class SlowPc(There):
