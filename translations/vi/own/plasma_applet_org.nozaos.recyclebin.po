@@ -1,0 +1,26 @@
+# plasma_applet_org.nozaos.recyclebin: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.recyclebin/contents/ui/main.qml
+msgid "Open"
+msgstr "Mở"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.recyclebin/contents/ui/main.qml
+msgid "Empty Recycle Bin"
+msgstr "Dọn sạch Thùng rác"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.recyclebin/contents/ui/main.qml
+msgid "It is empty"
+msgstr "Đang trống"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.recyclebin/contents/ui/main.qml
+msgid "Holds deleted files"
+msgstr "Có tệp đã xoá"

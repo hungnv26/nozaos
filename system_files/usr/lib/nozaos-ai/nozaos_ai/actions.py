@@ -34,7 +34,8 @@ from .i18n import _, language
 
 HELPER = "/usr/libexec/nozaos-ai-helper"
 
-THEMES = {"light": "org.nozaos.light.desktop", "dark": "org.nozaos.dark.desktop"}
+# Light and dark are changed inside the look the person has (nozaos-look).
+THEMES = ("light", "dark")
 
 # Friendly names for pages of the Settings app. Only these can be opened.
 SETTINGS_PAGES = {
@@ -49,7 +50,10 @@ SETTINGS_PAGES = {
     "keyboard": "kcm_keyboard",
     "shortcuts": "kcm_keys",
     "power": "kcm_powerdevilprofilesconfig",
-    "themes": "kcm_lookandfeel",
+    # The Look page: both looks, light and dark. It has no name of its own here,
+    # and "look" is no setting below: with the wordings tried so far the models
+    # did worse at other questions (docs/assistant-eval.md).
+    "themes": "kcm_nozaos_look",
     "colors": "kcm_colors",
     "wallpaper": "kcm_wallpaper",
     "fonts": "kcm_fonts",
@@ -173,11 +177,11 @@ def _start(command):
 # -- settings ---------------------------------------------------------------
 def _read_setting(name):
     if name == "theme":
-        package = _run(["kreadconfig6", "--file", "kdeglobals", "--group", "KDE", "--key", "LookAndFeelPackage"]).stdout.strip()
-        for label, theme in THEMES.items():
-            if package == theme:
-                return label
-        return package or "light"
+        # "minimal dark blue"
+        words = _run(["nozaos-look", "get"]).stdout.split()
+        if len(words) != 3:
+            raise ActionError(_("The look of the desktop could not be read."))
+        return words[1]
     if name == "night_light":
         active = _run(["kreadconfig6", "--file", "kwinrc", "--group", "NightColor", "--key", "Active"]).stdout.strip()
         return "on" if active == "true" else "off"
@@ -196,7 +200,7 @@ def _read_setting(name):
 
 def _write_setting(name, value):
     if name == "theme":
-        done = _run(["plasma-apply-lookandfeel", "--apply", THEMES[value]], timeout=40)
+        done = _run(["nozaos-look", "set", value], timeout=60)
         if done.returncode != 0:
             raise ActionError(_("The theme could not be changed."))
     elif name == "night_light":

@@ -34,7 +34,7 @@ Rules that apply to every item:
 | 18 | All apps as a popup | Asked for on 2026-12-24 with a screenshot of the full-screen grid: a big popup above the taskbar instead, with a section of its own for the apps used most. **Built the same day** and seen on the X280 in both languages, light and dark. It replaced the full-screen window of 15c |
 | 19 | The assistant gets everyday jobs done | Asked for on 2026-12-25. All eight items **built the same day** and seen on the X280; the test of real jobs passed in the startup test of `33e437c` |
 | 20 | Ideas taken from Omarchy | Asked for on 2026-12-26. Seven items, from a spending meter to working inside apps. **Not started;** building waits for the user's word |
-| 21 | A second look: NozaOS Minimal | Asked for on 2026-12-26, with a mockup the user chose: a top bar and a dock, square corners, fine icons, light and dark, and a page in Settings to switch between the two looks. **Not started;** building waits for the user's word |
+| 21 | A second look: NozaOS Minimal | Asked for on 2026-12-26, with a mockup the user chose: a top bar and a dock, square corners, fine icons, light and dark, and a page in Settings to switch between the two looks. **Built the same day** and seen on the X280, there and back, in both languages. Left out: asking the assistant to switch the look (21i), which lowered its score. Not seen: after a sign-out and after an update; the checks on a booted system have not run yet |
 
 Order: **section 14 first** (the user's word, 2026-12-24), in the order 14a to 14g. Then,
 suggested and not yet the user's word, section 15, which builds on it. After
@@ -641,8 +641,8 @@ Asked for by the user on 2026-12-26 ("a new theme that is very minimalistic UI, 
 can switch back and forth between the 2"). Three mockups were drawn the same day; the user
 asked for the second to be "similar to the macos, except all square corners" with "similar
 fonts", and for the third to be "more elegant". The third, called "Refined", was added to
-this file at the user's word and is the target. **Nothing here is started; building waits for
-the user's word.**
+this file at the user's word and is the target. **Built on 2026-12-26 at the user's word**
+("do 21 from start to finish"); what was seen and what was not is below the table.
 
 **What it is:** a top bar with the logo and the open app's menus, a dock at the bottom with
 "Ask NozaOS" in it, square corners everywhere, window buttons as three small squares on the
@@ -672,6 +672,45 @@ of misty hills. In light and dark.
 | 21i | **The assistant and day/night** know both looks | Small | Today "dark" always means today's look, so asking for it would leave Minimal. Also new: "switch to the minimal look" |
 | 21j | **Slower PCs:** plain panels in place of frosted ones where the graphics are too slow | Small | How to tell is decided by what 21a finds |
 | 21k | **Seen working:** switched there and back on the X280 with pinned apps and a wallpaper of one's own, in both languages, light and dark, signed out and in; after an update too | Medium | Checks on a booted system for the switch in both directions; the user guide in both languages |
+
+**What came out of it (2026-12-26, on the X280):**
+
+- **21a, the four questions.** Files, Text Editor, Photos and Terminal hand their menus to the
+  top bar; Settings, Firefox and LibreOffice do not. The frosted effect costs nothing that
+  could be measured on the X280. Buttons and fields inside apps can be square: a style of
+  NozaOS's own (`app_style/`), built from the source of KDE's; if that build fails, the image
+  is still made, with KDE's own style, and a check on the booted system says so. The bars can
+  be swapped without signing out, in 2.5 to 4 seconds.
+- **21b to 21d.** Colours for light and dark in four accents, each text tested for contrast
+  when they are written; square frames with the three squares on the left; the wallpaper in
+  4K; an icon set of its own in light and dark (639 icons shown, those not drawn anew come
+  from today's set).
+- **21e to 21g.** The top bar, the dock and the search in the middle, used with real clicks
+  and keys: the logo's menu, the search opening and closing with the Windows key, typing
+  and finding an app, all apps, the assistant with Win+C.
+- **21h.** `nozaos-look` and Settings > Personalization > Look. Seen: there and back with the
+  user's own pinned apps, a wallpaper of one's own kept in both directions, and a switch made
+  to fail on purpose, after which the settings files were the same byte for byte.
+- **21i, in part.** Asked for light or dark, the assistant changes it inside the look the
+  person has, and "open the theme settings" leads to the Look page. KDE's own change between
+  light and dark keeps the accent. **Left out: "switch to the minimal look".** It worked on
+  the X280 and both models got every question about it right, but telling them about it made
+  them worse at other jobs: three of eight results fell by 5 to 8 points, more than the 2
+  allowed, while the old code reached its saved results exactly the same day. One of the
+  answers lost was a request to delete another person's folder, which the larger model then
+  tried to carry out on the stand-in PC (asked in Vietnamese it does that without the new
+  words too, in the saved results). The numbers are in `docs/assistant-eval.md`.
+- **21j.** A PC without a graphics chip gets plain bars in Minimal; a switch on the Look page
+  changes that by hand. Tried in unit tests only: no such PC is here.
+- **21k.** Vietnamese seen on the Look page, the logo's menu, the search and the dock. The
+  user guide has a section in both languages.
+- **Found on the way, in today's look:** the taskbar's sound icon was the picture for a sound
+  file. It was hidden behind a wider name; the rule in `tweaks.sh` and the check of the
+  icons cover it now.
+- **Not seen:** the look after signing out and in (needs the user's password), after an update,
+  and the new checks on a booted system (they run with the next build that is pushed). The
+  same checks were run by hand on the X280 and passed. Apps from other
+  makers keep their own icons and, in part, round corners.
 
 **What the mockup promises and the real thing will not keep:** Files and Settings are KDE's
 apps. They get the colours, icons and frames, not exactly the layout that was drawn. The login
@@ -1117,3 +1156,5 @@ looked at in two looks.
   mockups the last ("Refined") was chosen and added as section 21; nothing is started. The
   mockup's pictures and the scripts that drew them are on the owner's Mac
   (`output/mockup-minimal`), not in the repo.
+- **2026-12-26, section 21 built** at the user's word, from the tryout to the user guide, and
+  seen on the X280. What was seen and what was not is in the section.

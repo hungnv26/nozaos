@@ -14,6 +14,7 @@ import Qt.labs.qmlmodels
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.extras as PlasmaExtras
+import org.nozaos.menus as Menus
 
 PlasmaExtras.Representation {
     id: panel
@@ -329,6 +330,11 @@ PlasmaExtras.Representation {
 
                         text: modelData.title ?? ""
                         closable: false
+                        Component.onCompleted: {
+                            if (Menus.Look.square) {
+                                (background as Rectangle).radius = 0;
+                            }
+                        }
                         checkable: false
                         enabled: panel.ready && panel.assistant.checking === 0
                         onClicked: panel.assistant.runCheckup(modelData.name, text)

@@ -12,6 +12,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.nozaos.menus as Menus
 import org.kde.plasma.components as PlasmaComponents
 
 Item {
@@ -90,7 +91,7 @@ Item {
             x: bubble.mine ? parent.width - width : 0
             width: Math.min(bubble.widest, Math.ceil(inner.implicitWidth) + 2 * bubble.pad)
             height: inner.implicitHeight + 2 * bubble.pad
-            radius: Kirigami.Units.cornerRadius * 2
+            radius: Menus.Look.corner(Kirigami.Units.cornerRadius * 2)
             color: bubble.error !== "" ? Kirigami.Theme.negativeBackgroundColor
                 : bubble.mine ? Qt.alpha(Kirigami.Theme.highlightColor, 0.22)
                 : Qt.alpha(Kirigami.Theme.textColor, 0.06)

@@ -1,0 +1,7 @@
+[Unit]
+Description=Notices when a theme is applied, for the accent colour of the NozaOS Minimal look
+
+[Path]
+# KDE writes the theme's name here each time one is applied, also when it
+# changes to light or dark by itself.
+PathChanged=%h/.config/kdedefaults/package

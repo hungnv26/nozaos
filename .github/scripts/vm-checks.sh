@@ -326,6 +326,7 @@ check "Settings has the Gaming page" settings_page kcm_nozaos_gaming "Gaming"
 check "Settings has the Security page" settings_page kcm_nozaos_security "Security"
 check "Settings has the Language page" settings_page kcm_nozaos_language "Language"
 check "Settings has the Taskbar page" settings_page kcm_nozaos_taskbar "Taskbar"
+check "Settings has the Look page" settings_page kcm_nozaos_look "Look"
 check "A page of KDE's with a NozaOS name opens under it" settings_page kcm_kwallet "Saved Passwords"
 firewall_is_on() {
     [[ "$(/usr/libexec/nozaos-security-status firewall.state)" == on &&
@@ -354,12 +355,12 @@ check "The system knows which versions it follows" follows_a_channel
 # own folders must still win.
 specific_icons() {
     local name
-    for name in preferences-system-login network-wireless-100 folder-new; do
+    for name in preferences-system-login network-wireless-100 folder-new audio-volume-high; do
         [[ "$(kiconfinder6 "${name}" 2> /dev/null)" == */"${name}.svg" ]] || return 1
     done
     [[ "$(kiconfinder6 folder-documents 2> /dev/null)" == /usr/share/icons/NozaOS*/places/* ]]
 }
-check "Settings pages, Wi-Fi strength and New Folder show their own icons" specific_icons
+check "Settings pages, Wi-Fi strength, the sound volume and New Folder show their own icons" specific_icons
 if ((installed)); then
     check "The system disk has a name" system_disk_named
 fi
@@ -1433,7 +1434,7 @@ settings_app_runs_once() {
     window_titled "Display — Settings"
 }
 check "The Settings app's list of cards is sound" settings_app_cards
-check "The Settings app has cards for the NozaOS pages" settings_app_has_cards_for kcm_nozaos_update kcm_nozaos_windowsapps kcm_nozaos_accounts kcm_nozaos_gaming kcm_nozaos_security kcm_nozaos_language kcm_nozaos_taskbar
+check "The Settings app has cards for the NozaOS pages" settings_app_has_cards_for kcm_nozaos_update kcm_nozaos_windowsapps kcm_nozaos_accounts kcm_nozaos_gaming kcm_nozaos_security kcm_nozaos_language kcm_nozaos_taskbar kcm_nozaos_look
 check "The Settings app opens a page inside its window" settings_app_opens kcm_nozaos_update "NozaOS Update"
 check "The Settings app runs once and takes a second start's page" settings_app_runs_once
 check "The Settings app is not in the menu yet" has_line 'NoDisplay=true' /usr/share/applications/nozaos-settings.desktop
@@ -1618,6 +1619,117 @@ search_button_leaves_once() {
     nozaos-taskbar search hide > /dev/null || status=1
     return "${status}"
 }
+### The two looks (change plan 21)
+# What is on the bars right now, one word each, and the pinned apps.
+bars_now() {
+    busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s '
+        panels().forEach(function (panel) {
+            panel.widgets().forEach(function (widget) {
+                var line = panel.location + ":" + widget.type
+                if (widget.type == "org.kde.plasma.icontasks") {
+                    widget.currentConfigGroup = ["General"]
+                    line += "[" + widget.readConfig("launchers", "") + "]"
+                }
+                print(line + " ")
+            })
+        })'
+}
+pin_on_bars() {
+    busctl --user --timeout=20 call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s '
+        panels().forEach(function (panel) {
+            panel.widgets("org.kde.plasma.icontasks").forEach(function (tasks) {
+                tasks.currentConfigGroup = ["General"]
+                tasks.writeConfig("launchers", ["applications:org.kde.kcalc.desktop"])
+                tasks.reloadConfig()
+            })
+        })' > /dev/null
+}
+square_app_style() {
+    local style=/usr/lib64/qt6/plugins/styles/nozaos-square6.so
+    [[ -s "${style}" ]] || { echo "${style} is missing: app_style/build.sh gave up, the build's log says why"; return 1; }
+    grep -a -q NozaOSSquare "${style}" || { echo "it does not carry its name"; return 1; }
+    # Every program it needs is there, in the version it was built with.
+    if ldd -r "${style}" 2>&1 | grep -E "not found|undefined symbol"; then return 1; fi
+}
+# There and back, with everything in between that a person would notice.
+look_there_and_back() {
+    local before now bars status=0 word
+    before="$(nozaos-look get)" || { echo "${before}"; return 1; }
+    [[ "${before}" == "nozaos light "* ]] || { echo "it is ${before} to begin with"; return 1; }
+    bars="$(bars_now)"
+    if ((!on_pc)); then
+        pin_on_bars
+        sleep 1
+        bars="$(bars_now)"
+        [[ "${bars}" == *org.kde.kcalc.desktop* ]] || { echo "could not pin an app"; status=1; }
+    fi
+    now="$(nozaos-look set minimal 2>&1)" || { echo "${now}"; return 1; }
+    now="$(bars_now)"
+    for word in top:org.nozaos.logomenu top:org.kde.plasma.appmenu top:org.nozaos.search top:org.kde.plasma.systemtray \
+        bottom:org.nozaos.allapps bottom:org.nozaos.assistant bottom:org.kde.plasma.icontasks bottom:org.nozaos.recyclebin; do
+        [[ "${now}" == *"${word}"* ]] || { echo "no ${word} in ${now}"; status=1; }
+    done
+    [[ "${now}" != *org.nozaos.startmenu* ]] || { echo "the taskbar is still there"; status=1; }
+    setting_is kdeglobals KDE LookAndFeelPackage org.nozaos.minimal.light.desktop || status=1
+    setting_is kwinrc org.kde.kdecoration2 ButtonsOnLeft XIA || status=1
+    # The Windows key and Win+C belong to the new bars.
+    sleep 3
+    grep -q '^activate widget [0-9]*=Alt+F1,' "${HOME}/.config/kglobalshortcutsrc" || { echo "nothing opens with the Windows key"; status=1; }
+    grep -q '^activate widget [0-9]*=Meta+C,' "${HOME}/.config/kglobalshortcutsrc" || { echo "nothing opens with Win+C"; status=1; }
+    spectacle -b -n -f -o "${WORK}/look-minimal-light.png" > /dev/null 2>&1 || true
+    if ((!on_pc)); then
+        [[ "$(nozaos-look see-through get)" == off ]] || { echo "see-through bars although nothing here has a graphics chip"; status=1; }
+    fi
+    now="$(nozaos-look set dark pine 2>&1)"
+    [[ "${now}" == "minimal dark pine" ]] || { echo "asked for dark and pine: ${now}"; status=1; }
+    setting_is kdeglobals General ColorScheme NozaOSMinimalDarkPine || status=1
+    sleep 2
+    spectacle -b -n -f -o "${WORK}/look-minimal-dark.png" > /dev/null 2>&1 || true
+    now="$(nozaos-look set nozaos light 2>&1)" || { echo "${now}"; return 1; }
+    [[ "${now}" == "nozaos light "* ]] || { echo "back: ${now}"; status=1; }
+    now="$(bars_now)"
+    [[ "${now}" == "${bars}" ]] || { echo "the taskbar was ${bars} and came back as ${now}"; status=1; }
+    setting_is kdeglobals KDE LookAndFeelPackage org.nozaos.light.desktop || status=1
+    # The second time the minimal look comes back from what was put away.
+    nozaos-look set minimal > /dev/null 2>&1 || status=1
+    [[ "$(bars_now)" == *top:org.nozaos.logomenu*bottom:org.nozaos.recyclebin* ]] || { echo "the second time: $(bars_now)"; status=1; }
+    nozaos-look set nozaos blue > /dev/null 2>&1 || nozaos-look set nozaos > /dev/null 2>&1 || status=1
+    return "${status}"
+}
+look_loads_cleanly() {
+    if journalctl --user -b --no-pager 2> /dev/null | grep -E 'org\.nozaos\.(logomenu|search|recyclebin)' |
+        grep -E 'Error|is not a type|not installed|Cannot assign|unavailable|is not defined'; then
+        return 1
+    fi
+}
+look_keeps_a_chosen_wallpaper() {
+    local file="${HOME}/.config/plasma-org.kde.plasma.desktop-appletsrc" status=0
+    cp /usr/share/wallpapers/NozaOS/contents/images/3840x2160.* "${WORK}/mine.png" || return 1
+    plasma-apply-wallpaperimage "${WORK}/mine.png" > /dev/null || return 1
+    sleep 2
+    nozaos-look set minimal > /dev/null 2>&1 || status=1
+    grep -q "^Image=.*/mine.png" "${file}" || { grep '^Image=' "${file}"; status=1; }
+    nozaos-look set nozaos > /dev/null 2>&1 || status=1
+    grep -q "^Image=.*/mine.png" "${file}" || { grep '^Image=' "${file}"; status=1; }
+    plasma-apply-wallpaperimage /usr/share/wallpapers/NozaOS > /dev/null || status=1
+    return "${status}"
+}
+assistant_keeps_the_look() {
+    local status=0
+    nozaos-look set minimal > /dev/null 2>&1 || status=1
+    # Dark must not bring the taskbar back.
+    ai_do set_setting name=theme value=dark > /dev/null || status=1
+    [[ "$(nozaos-look get)" == "minimal dark "* ]] || { echo "after asking for dark: $(nozaos-look get)"; status=1; }
+    ai_do set_setting name=theme value=light > /dev/null || status=1
+    [[ "$(nozaos-look get)" == "minimal light "* ]] || { echo "after asking for light: $(nozaos-look get)"; status=1; }
+    nozaos-look set nozaos > /dev/null 2>&1 || status=1
+    return "${status}"
+}
+look_in_vietnamese() {
+    says kcm_nozaos_look "Minimal" "Tối giản" && says nozaos-menus "Shut down" "Tắt máy" &&
+        says plasma_applet_org.nozaos.logomenu "About this PC" "Giới thiệu về máy tính này" &&
+        says plasma_applet_org.nozaos.search "Most used" "Dùng nhiều nhất"
+}
 all_apps_in_vietnamese() {
     says plasma_applet_org.nozaos.allapps "Type an app's name" "Nhập tên ứng dụng" &&
         says nozaos-menus "Pin to taskbar" "Ghim vào thanh tác vụ" &&
@@ -1630,10 +1742,16 @@ check "The All apps button has its picture" all_apps_picture
 check "No app is pinned to a new account's taskbar" nothing_pinned
 check "Vietnamese: the All apps button and its texts" all_apps_in_vietnamese
 check "Vietnamese: the Taskbar page" says kcm_nozaos_taskbar "Search" "Tìm kiếm"
+check "The Minimal look has its square app style" square_app_style
+check "Vietnamese: the Look page and the Minimal look's menus" look_in_vietnamese
 # Left out on a real PC: these rearrange the taskbar of the account.
 if ((!on_pc)); then
     check "The search button can be shown on the taskbar and hidden again" search_button_shows_and_hides
     check "An account from before loses the search button once, and keeps it when shown again" search_button_leaves_once
+    check "The look changes to Minimal and back, and the pinned apps are kept" look_there_and_back
+    check "The Minimal look's bars load without QML errors" look_loads_cleanly
+    check "A wallpaper of the person's own stays when the look changes" look_keeps_a_chosen_wallpaper
+    check "The assistant changes light and dark inside the look the person has" assistant_keeps_the_look
     check "An account from before gets the All apps button and loses the four old pins" old_taskbar_is_tidied
     check "An account from before keeps the pins it chose itself" own_pins_are_kept
 fi

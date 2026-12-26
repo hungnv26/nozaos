@@ -100,6 +100,9 @@ changed in the `.po` files next to this page with a search and replace.
 | administrator | quản trị viên |
 | PC | máy tính |
 | theme, light / dark | giao diện, sáng / tối |
+| look, Standard / Minimal | diện mạo, Tiêu chuẩn / Tối giản (2026-12-26; not yet read by the user. Not "giao diện", which is light or dark) |
+| top bar / dock (of the Minimal look) | thanh trên cùng / thanh ứng dụng (2026-12-26; not yet read by the user) |
+| accent color | màu nhấn |
 | wallpaper | hình nền |
 | Night Light | Ánh sáng đêm |
 | volume / mute | âm lượng / tắt tiếng |

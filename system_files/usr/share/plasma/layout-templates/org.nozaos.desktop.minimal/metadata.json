@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "",
+        "Description": "A bar at the top with the menus, search and clock, and a dock for the apps at the bottom",
+        "EnabledByDefault": true,
+        "Id": "org.nozaos.desktop.minimal",
+        "License": "Apache-2.0",
+        "Name": "NozaOS Minimal Bars",
+        "Website": "https://github.com/hungnv26/nozaos"
+    },
+    "X-Plasma-ContainmentCategories": [
+        "panel"
+    ],
+    "X-Plasma-Shell": "plasmashell"
+}

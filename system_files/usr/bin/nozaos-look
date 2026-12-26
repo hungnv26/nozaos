@@ -1,0 +1,575 @@
+#!/usr/bin/python3
+"""Changes how the desktop looks: which look, light or dark, the accent colour.
+
+  nozaos-look get                    prints look, mode and accent: "nozaos light blue"
+  nozaos-look set WORD...            any of: nozaos minimal, light dark, and an
+                                     accent: blue graphite pine copper
+  nozaos-look see-through get|on|off whether bars let the desktop show through
+
+"nozaos" is the look with the taskbar; "minimal" has a bar at the top and a
+dock below. The accent colours belong to the minimal look.
+
+Each look keeps what the person made of it: when the other one comes, its bars
+are put away with everything on them (pinned apps, order, keys) in
+~/.config/nozaos-look, and come back as they were. A wallpaper the person
+chose stays; only NozaOS's own is exchanged. If the bars do not come up, all
+files are put back and the desktop starts as it was before.
+
+The desktop keeps its bars in memory and writes them out when it ends, so it
+is stopped while its files are changed; the bars are away for a few seconds.
+Open windows stay open.
+
+"follow" is not for people: the service nozaos-look-follow runs it when a
+theme was applied by something else, such as the change at sunset, to bring
+the chosen accent colour back.
+"""
+
+import fcntl
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+HOME = CONFIG / "nozaos-look"
+BARS = "plasma-org.kde.plasma.desktop-appletsrc"
+VIEWS = "plasmashellrc"
+# What a change of look can touch, for putting it all back.
+FILES = [BARS, VIEWS, "kdeglobals", "kwinrc", "plasmarc", "kcminputrc", "ksplashrc", "kdedefaults"]
+ACCENTS = Path("/usr/share/nozaos/accents.json")
+
+LOOKS = ("nozaos", "minimal")
+MODES = ("light", "dark")
+PACKAGES = {
+    ("nozaos", "light"): "org.nozaos.light.desktop",
+    ("nozaos", "dark"): "org.nozaos.dark.desktop",
+    ("minimal", "light"): "org.nozaos.minimal.light.desktop",
+    ("minimal", "dark"): "org.nozaos.minimal.dark.desktop",
+}
+TEMPLATES = {"nozaos": "org.nozaos.desktop.taskbar", "minimal": "org.nozaos.desktop.minimal"}
+WALLPAPERS = {"nozaos": "/usr/share/wallpapers/NozaOS/", "minimal": "/usr/share/wallpapers/NozaOS-minimal/"}
+# The order of the buttons on a window's title bar: close, minimise and
+# maximise at the left in the minimal look. None: the system's own order.
+BUTTONS = {"nozaos": {"ButtonsOnLeft": None, "ButtonsOnRight": None},
+           "minimal": {"ButtonsOnLeft": "XIA", "ButtonsOnRight": ""}}
+# A look's bars are there when these are on them.
+MUST_HAVE = {
+    "nozaos": {"org.nozaos.startmenu"},
+    "minimal": {"org.nozaos.logomenu", "org.nozaos.search", "org.kde.plasma.icontasks"},
+}
+
+
+# In a session KDE looks here before /etc/xdg for what a theme has set. Without
+# it (a service, a terminal over the network) the wrong colours are read.
+os.environ["XDG_CONFIG_DIRS"] = f"{CONFIG}/kdedefaults:" + (os.environ.get("XDG_CONFIG_DIRS") or "/etc/xdg")
+
+
+class Failed(Exception):
+    """The change could not be made; the message is for the person."""
+
+
+# ---- The desktop's files
+
+def read_groups(text):
+    """A KDE settings file as [(group, [line, ...])], in order. A group is a
+    tuple: "[Containments][2][General]" is ("Containments", "2", "General")."""
+    groups, name, lines = [], (), []
+    for line in text.splitlines():
+        if line.startswith("[") and line.rstrip().endswith("]"):
+            groups.append((name, lines))
+            name, lines = tuple(re.findall(r"\[([^\]]*)\]", line)), []
+        elif line.strip():
+            lines.append(line)
+    groups.append((name, lines))
+    return [(name, lines) for name, lines in groups if name or lines]
+
+
+def write_groups(groups):
+    out = []
+    for name, lines in groups:
+        if name:
+            out.append("".join(f"[{part}]" for part in name))
+        out += lines + [""]
+    return "\n".join(out)
+
+
+def value(lines, key, otherwise=None):
+    for line in lines:
+        found, _, rest = line.partition("=")
+        if found == key:
+            return rest
+    return otherwise
+
+
+def panels(groups):
+    """The numbers of the bars in the desktop's file."""
+    return {name[1] for name, lines in groups
+            if len(name) == 2 and name[0] == "Containments" and value(lines, "plugin") == "org.kde.panel"}
+
+
+def tray_parts(groups, bars):
+    """The numbers of the lists of tray icons that belong to these bars. Some
+    versions of Plasma keep them next to the bars instead of inside."""
+    return {value(lines, "SystrayContainmentId") for name, lines in groups
+            if name[:1] == ("Containments",) and name[1:2] and name[1] in bars} - {None, ""}
+
+
+def take_out(groups, views):
+    """Splits both files into what stays and what belongs to the bars."""
+    bars = panels(groups)
+    bars |= tray_parts(groups, bars)
+    mine = lambda name: len(name) >= 2 and name[0] == "Containments" and name[1] in bars  # noqa: E731
+    view = lambda name: len(name) >= 2 and name[0] == "PlasmaViews" and name[1].startswith("Panel ")  # noqa: E731
+    return ([g for g in groups if not mine(g[0])], [g for g in views if not view(g[0])],
+            {"bars": [g for g in groups if mine(g[0])], "views": [g for g in views if view(g[0])]})
+
+
+def numbers(groups):
+    """Every number the desktop has given to a bar, a desktop or a widget."""
+    found = set()
+    for name, _ in groups:
+        for kind, number in zip(name, name[1:]):
+            if kind in ("Containments", "Applets") and number.isdigit():
+                found.add(int(number))
+    return found
+
+
+def renumber(kept, taken):
+    """Gives put-away bars new numbers where the desktop has used theirs for
+    something else in the meantime."""
+    old = numbers(kept["bars"])
+    if not old & taken:
+        return kept
+    step = max(old | taken) + 1 - min(old)
+    new = lambda text: str(int(text) + step) if text.isdigit() and int(text) in old else text  # noqa: E731
+
+    def renamed(name):
+        parts = list(name)
+        for i in range(1, len(parts)):
+            if name[i - 1] in ("Containments", "Applets"):
+                parts[i] = new(parts[i])
+        return tuple(parts)
+
+    def changed(line):
+        key, equals, rest = line.partition("=")
+        if key == "AppletOrder":
+            rest = ";".join(new(part) for part in rest.split(";"))
+        elif key == "SystrayContainmentId":
+            rest = new(rest)
+        return key + equals + rest
+
+    return {
+        "bars": [(renamed(name), [changed(line) for line in lines]) for name, lines in kept["bars"]],
+        "views": [((name[0], "Panel " + new(name[1][len("Panel "):]), *name[2:]), lines) for name, lines in kept["views"]],
+    }
+
+
+def widget_keys(kept):
+    """The names under which KDE's list of keys knows the widgets of these
+    bars. A name left behind would keep Win+C for a widget that is gone."""
+    return [f"activate widget {name[-2]}" for name, lines in kept["bars"]
+            if name[-1] == "Shortcuts" and len(name) >= 5 and name[-3] == "Applets" and value(lines, "global")]
+
+
+def own_wallpaper(image):
+    """True for a wallpaper that came with NozaOS, or none chosen at all."""
+    path = (image or "").removeprefix("file://").rstrip("/")
+    return path in ("", "NozaOS", "NozaOS-minimal") or bool(re.match(r"/usr/share/wallpapers/NozaOS(-minimal)?(/|$)", path))
+
+
+def change_wallpaper(groups, look):
+    """Puts the look's wallpaper on every desktop that has one of NozaOS's."""
+    bars = panels(groups)
+    desktops = [name[1] for name, lines in groups
+                if len(name) == 2 and name[0] == "Containments" and name[1] not in bars
+                and value(lines, "wallpaperplugin", "org.kde.image") == "org.kde.image" and value(lines, "plugin")]
+    out = list(groups)
+    for number in desktops:
+        where = ("Containments", number, "Wallpaper", "org.kde.image", "General")
+        lines = next((lines for name, lines in out if name == where), None)
+        if lines is not None and not own_wallpaper(value(lines, "Image")):
+            continue
+        rest = [line for line in lines or [] if line.partition("=")[0] not in ("Image", "PreviewImage")]
+        rest.append("Image=file://" + WALLPAPERS[look])
+        if lines is None:
+            after = next(i for i, (name, _) in enumerate(out) if name == ("Containments", number))
+            out.insert(after + 1, (where, rest))
+        else:
+            out = [(name, rest if name == where else old) for name, old in out]
+    return out
+
+
+# ---- Talking to the desktop
+
+def run(*command, timeout=40, ok=False):
+    done = subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
+    if done.returncode and not ok:
+        raise Failed(f"{command[0]}: {(done.stderr or done.stdout).strip()[-300:]}")
+    return done.stdout.strip()
+
+
+def read_setting(file, group, key):
+    command = ["kreadconfig6", "--file", file]
+    for part in group:
+        command += ["--group", part]
+    return run(*command, "--key", key, ok=True)
+
+
+def write_setting(file, group, key, text):
+    """Writes a setting for this account."""
+    command = ["kwriteconfig6", "--notify", "--file", file]
+    for part in group:
+        command += ["--group", part]
+    run(*command, "--key", key, "--", text, ok=True)
+
+
+def without(groups, group, key):
+    """The groups with one setting taken out, and any mark saying so."""
+    names = (key, f"{key}[$d]")
+    return [(name, [line for line in lines if line.partition("=")[0] not in names] if name == tuple(group) else lines)
+            for name, lines in groups]
+
+
+def drop_setting(file, group, key):
+    """Takes a setting out, so that the system's own default counts again.
+    (kwriteconfig6 --delete leaves a mark that hides that default too.)"""
+    path = CONFIG / file
+    if path.exists():
+        groups = read_groups(path.read_text(encoding="utf-8"))
+        rest = without(groups, group, key)
+        if rest != groups:
+            path.write_text(write_groups(rest), encoding="utf-8")
+
+
+def set_or_drop(file, group, key, text):
+    if text is None:
+        drop_setting(file, group, key)
+    else:
+        write_setting(file, group, key, text)
+
+
+def ask_desktop(script, timeout=20):
+    answer = subprocess.run(
+        ["busctl", "--user", f"--timeout={timeout}", "call", "org.kde.plasmashell", "/PlasmaShell",
+         "org.kde.PlasmaShell", "evaluateScript", "s", script],
+        capture_output=True, text=True, check=False)
+    return answer.stdout if answer.returncode == 0 else None
+
+
+def widgets_on_bars(wait=45):
+    """What is on the bars right now; waits for a desktop that is starting."""
+    until = time.monotonic() + wait
+    script = 'print("bars " + panels().map(function (p) { return p.widgets().map(function (w) { return w.type }).join(" ") }).join(" "))'
+    while time.monotonic() < until:
+        answer = ask_desktop(script)
+        if answer and "bars" in answer:
+            return set(re.findall(r"[\w.]+", answer.partition("bars")[2]))
+        time.sleep(0.5)
+    return None
+
+
+def stop_desktop(wait=6):
+    """Ends the desktop. One that has only just started can hang while it ends
+    (its printer widget waits for a thread that waits for it); it has written
+    its files by then, and is not waited for any longer."""
+    run("systemctl", "--user", "stop", "--no-block", "plasma-plasmashell.service")
+    until = time.monotonic() + wait
+    killed = False
+    while run("systemctl", "--user", "is-active", "plasma-plasmashell.service", ok=True) not in ("inactive", "failed"):
+        if time.monotonic() > until:
+            if killed:
+                raise Failed("the desktop did not stop")
+            run("systemctl", "--user", "kill", "--signal=KILL", "plasma-plasmashell.service", ok=True)
+            killed, until = True, time.monotonic() + wait
+        time.sleep(0.1)
+
+
+def start_desktop():
+    # A desktop that was started three times within a minute is not started
+    # again; somebody trying out both looks gets there quickly.
+    run("systemctl", "--user", "reset-failed", "plasma-plasmashell.service", ok=True)
+    run("systemctl", "--user", "start", "plasma-plasmashell.service", timeout=60)
+
+
+def refresh_icons():
+    """Says once more that the icons changed. The window manager hears it from
+    the theme before the new icon set can be read, and went on drawing the old
+    look's icons in title bars."""
+    for group in range(6):
+        run("busctl", "--user", "emit", "/KIconLoader", "org.kde.KIconLoader", "iconChanged", "i", str(group), ok=True)
+
+
+# ---- What is set now
+
+def accents():
+    try:
+        return json.loads(ACCENTS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def state():
+    try:
+        kept = json.loads((HOME / "state.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        kept = {}
+    return {"bars": "nozaos", "accent": "blue", **kept}
+
+
+def keep_state(**changes):
+    HOME.mkdir(parents=True, exist_ok=True)
+    whole = HOME / "state.new"
+    whole.write_text(json.dumps({**state(), **changes}), encoding="utf-8")
+    whole.replace(HOME / "state.json")
+
+
+def current():
+    package = read_setting("kdeglobals", ["KDE"], "LookAndFeelPackage")
+    mode = next((mode for (_, mode), name in PACKAGES.items() if name == package), None)
+    if mode is None:
+        # Somebody else's theme: go by whether its windows are dark.
+        parts = re.findall(r"\d+", read_setting("kdeglobals", ["Colors:Window"], "BackgroundNormal"))
+        mode = "dark" if len(parts) >= 3 and sum(map(int, parts[:3])) < 384 else "light"
+    kept = state()
+    return kept["bars"], mode, kept["accent"]
+
+
+# ---- Changing it
+
+def put_files_back(folder):
+    for name in FILES:
+        here, there = CONFIG / name, folder / name
+        if here.is_dir():
+            shutil.rmtree(here)
+        elif here.exists():
+            here.unlink()
+        if there.is_dir():
+            shutil.copytree(there, here)
+        elif there.exists():
+            shutil.copy2(there, here)
+
+
+def back_up(folder):
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    for name in FILES:
+        here = CONFIG / name
+        if here.is_dir():
+            shutil.copytree(here, folder / name)
+        elif here.exists():
+            shutil.copy2(here, folder / name)
+
+
+def scheme_of(mode, accent):
+    """The minimal look has a colour scheme for each accent; blue is the one
+    its theme brings along."""
+    return "NozaOSMinimal" + mode.capitalize() + ("" if accent == "blue" else accent.capitalize())
+
+
+def apply_accent(mode, accent):
+    scheme = scheme_of(mode, accent)
+    if read_setting("kdeglobals", ["General"], "ColorScheme") != scheme:
+        run("plasma-apply-colorscheme", scheme)
+
+
+def apply_theme(look, mode):
+    run("plasma-apply-lookandfeel", "--apply", PACKAGES[(look, mode)], timeout=60)
+    # What the change at sunset goes back and forth between.
+    for key, which in (("DefaultLightLookAndFeel", "light"), ("DefaultDarkLookAndFeel", "dark")):
+        set_or_drop("kdeglobals", ["KDE"], key, None if look == "nozaos" else PACKAGES[(look, which)])
+
+
+def own_buttons(look):
+    """The order of the title bar's buttons where the person changed it."""
+    path = CONFIG / "kwinrc"
+    groups = read_groups(path.read_text(encoding="utf-8")) if path.exists() else []
+    lines = next((lines for name, lines in groups if name == ("org.kde.kdecoration2",)), [])
+    own = {key: value(lines, key) for key in BUTTONS[look]}
+    return {key: text for key, text in own.items() if text is not None and text != BUTTONS[look][key]}
+
+
+def change_buttons(look, own):
+    for key, text in {**BUTTONS[look], **own}.items():
+        set_or_drop("kwinrc", ["org.kde.kdecoration2"], key, text)
+
+
+def change_bars(old, new):
+    """Puts the old look's bars away and the new look's back. The desktop is
+    stopped when this is called and stopped when it returns."""
+    file, view_file = CONFIG / BARS, CONFIG / VIEWS
+    groups = read_groups(file.read_text(encoding="utf-8"))
+    views = read_groups(view_file.read_text(encoding="utf-8")) if view_file.exists() else []
+    groups, views, kept = take_out(groups, views)
+    HOME.mkdir(parents=True, exist_ok=True)
+    (HOME / f"{old}.json").write_text(json.dumps(kept), encoding="utf-8")
+    for key in widget_keys(kept):
+        run("busctl", "--user", "call", "org.kde.kglobalaccel", "/kglobalaccel", "org.kde.KGlobalAccel",
+            "unregister", "ss", "plasmashell", key, ok=True)
+    first_time = True
+    try:
+        put_away = json.loads((HOME / f"{new}.json").read_text(encoding="utf-8"))
+        put_away = {part: [(tuple(name), lines) for name, lines in put_away[part]] for part in ("bars", "views")}
+        first_time = not put_away["bars"]
+    except (OSError, ValueError, KeyError):
+        pass
+    if not first_time:
+        put_away = renumber(put_away, numbers(groups))
+        groups += put_away["bars"]
+        views += put_away["views"]
+    groups = change_wallpaper(groups, new)
+    file.write_text(write_groups(groups), encoding="utf-8")
+    view_file.write_text(write_groups(views), encoding="utf-8")
+    return first_time
+
+
+def change_look(old, new, mode, accent, mode_before, accent_before="blue"):
+    before = HOME / "before"
+    back_up(before)
+    # The accent belongs to the look: a colour the person gave today's look
+    # comes back with it.
+    own = {"nozaos_accent": read_setting("kdeglobals", ["General"], "AccentColor")} if old == "nozaos" else {}
+    own[f"{old}_buttons"] = own_buttons(old)
+    stopped = False
+    try:
+        if old == "nozaos" and own["nozaos_accent"]:
+            drop_setting("kdeglobals", ["General"], "AccentColor")
+        apply_theme(new, mode)
+        if new == "minimal":
+            apply_accent(mode, accent)
+        else:
+            colour = state().get("nozaos_accent")
+            drop_setting("kdeglobals", ["General"], "AccentColor")
+            if colour:
+                run("plasma-apply-colorscheme", "--accent-color", colour, ok=True)
+        change_buttons(new, state().get(f"{new}_buttons") or {})
+        stopped = True
+        stop_desktop()
+        first_time = change_bars(old, new)
+        start_desktop()
+        there = widgets_on_bars()
+        if there is None:
+            raise Failed("the desktop did not start")
+        if first_time:
+            ask_desktop(f'loadTemplate("{TEMPLATES[new]}")')
+            there = widgets_on_bars() or set()
+        # Bars that were put away are the person's own: they are there when
+        # anything is on them.
+        if not there or (first_time and not MUST_HAVE[new] <= there):
+            raise Failed("the bars did not come up")
+        keep_state(bars=new, accent=accent, **own)
+    except (Failed, OSError, subprocess.TimeoutExpired, StopIteration) as problem:
+        if stopped:
+            stop_desktop()
+        put_files_back(before)
+        run("plasma-apply-lookandfeel", "--apply", PACKAGES[(old, mode_before)], timeout=60, ok=True)
+        # That writes the theme's own values over what was just put back.
+        put_files_back(before)
+        if old == "minimal":
+            run("plasma-apply-colorscheme", scheme_of(mode_before, accent_before), ok=True)
+        (HOME / f"{old}.json").unlink(missing_ok=True)
+        if stopped:
+            start_desktop()
+        raise Failed(f"The look was not changed; everything is as it was. ({problem})") from problem
+    finally:
+        run("busctl", "--user", "call", "org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure", ok=True)
+    (HOME / f"{new}.json").unlink(missing_ok=True)
+
+
+def set_look(words):
+    look, mode, accent = old = current()
+    for word in words:
+        if word in LOOKS:
+            look = word
+        elif word in MODES:
+            mode = word
+        elif word in accents():
+            accent = word
+        else:
+            raise SystemExit(f"nozaos-look: there is no look, mode or accent called \"{word}\"")
+    if accent != old[2] and look != "minimal":
+        raise Failed("The accent colours belong to the minimal look.")
+    if look != old[0]:
+        change_look(old[0], look, mode, accent, *old[1:])
+        plain_on_slow_pc(look)
+    else:
+        # Also when somebody picked another theme on KDE's own page.
+        if read_setting("kdeglobals", ["KDE"], "LookAndFeelPackage") != PACKAGES[(look, mode)]:
+            apply_theme(look, mode)
+        if look == "minimal":
+            apply_accent(mode, accent)
+        keep_state(accent=accent)
+    refresh_icons()
+    print(*current())
+
+
+def follow():
+    """A theme was applied by something else: give the accent its shade."""
+    look, mode, accent = current()
+    if look == "minimal":
+        apply_accent(mode, accent)
+
+
+# ---- See-through bars
+
+def see_through(what=None):
+    if what in ("on", "off"):
+        write_setting("kwinrc", ["Plugins"], "blurEnabled", "true" if what == "on" else "false")
+        run("busctl", "--user", "call", "org.kde.KWin", "/Effects", "org.kde.kwin.Effects",
+            "loadEffect" if what == "on" else "unloadEffect", "s", "blur", ok=True)
+    answer = run("busctl", "--user", "call", "org.kde.KWin", "/Effects", "org.kde.kwin.Effects", "isEffectLoaded", "s", "blur", ok=True)
+    return "on" if "true" in answer else "off"
+
+
+def plain_on_slow_pc(look):
+    """A PC that draws its screen without a graphics chip gets plain bars in
+    the minimal look. What the person has chosen comes first."""
+    if look != "minimal":
+        if state().get("plain_by_itself"):
+            see_through("on")
+            drop_setting("kwinrc", ["Plugins"], "blurEnabled")
+            keep_state(plain_by_itself=False)
+        return
+    if read_setting("kwinrc", ["Plugins"], "blurEnabled"):
+        return
+    about = run("busctl", "--user", "call", "org.kde.KWin", "/KWin", "org.kde.KWin", "supportInformation", ok=True)
+    if re.search(r"renderer string: [^\\\n]*(llvmpipe|softpipe|swrast|SVGA3D)", about):
+        see_through("off")
+        keep_state(plain_by_itself=True)
+
+
+def main(words):
+    if words == ["get"]:
+        print(*current())
+    elif words == ["follow"] or (words[:1] == ["set"] and len(words) > 1):
+        HOME.mkdir(parents=True, exist_ok=True)
+        with open(HOME / "lock", "w", encoding="utf-8") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                if words == ["follow"]:
+                    return 0
+                raise Failed("The look is being changed already.") from None
+            if words == ["follow"]:
+                follow()
+            else:
+                set_look(words[1:])
+    elif words[:1] == ["see-through"] and words[1:] in (["get"], ["on"], ["off"]):
+        print(see_through(words[1]))
+        if words[1] != "get":
+            keep_state(plain_by_itself=False)
+    else:
+        print(__doc__.split("\n\n")[1], file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (Failed, subprocess.TimeoutExpired) as problem:
+        print(problem, file=sys.stderr)
+        sys.exit(1)

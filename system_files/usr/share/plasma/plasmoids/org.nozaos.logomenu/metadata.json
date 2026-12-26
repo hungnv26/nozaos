@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "This PC, power and the name of the app in use, for a bar at the top",
+        "Description[vi]": "Máy tính này, nguồn và tên ứng dụng đang dùng, cho thanh ở trên cùng",
+        "Icon": "nozaos-start-here",
+        "Id": "org.nozaos.logomenu",
+        "License": "Apache-2.0",
+        "Name": "Logo Menu",
+        "Name[vi]": "Menu logo",
+        "Version": "1.0",
+        "Website": "https://github.com/hungnv26/nozaos"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

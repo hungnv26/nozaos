@@ -7,3 +7,5 @@ MenuChoices 1.0 MenuChoices.qml
 MostUsedChoices 1.0 MostUsedChoices.qml
 singleton Pins 1.0 Pins.qml
 Match 1.0 match.js
+singleton Look 1.0 Look.qml
+PowerActions 1.0 PowerActions.qml

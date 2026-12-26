@@ -221,6 +221,35 @@ shot "dark-3-desktop"
 monitor "sendkey meta_l"
 sleep 6
 shot "dark-4-start"
+monitor "sendkey esc"
+sleep 3
+
+# The Minimal look, set from a terminal, then its search (the Windows key) and
+# the assistant, and back again for the starts below. Not in the Vietnamese
+# session further down: its Telex typing would make another word of "look".
+launch "terminal"
+sleep 12
+type_text "nozaos-look set minimal"
+monitor "sendkey ret"
+sleep 30
+shot "minimal-1-terminal"
+monitor "sendkey meta_l"
+sleep 6
+shot "minimal-2-search"
+monitor "sendkey esc"
+sleep 3
+monitor "sendkey meta_l-c"
+sleep 6
+shot "minimal-3-assistant"
+monitor "sendkey meta_l-c"
+sleep 3
+# In the new look the terminal is opened anew, with the look's own search.
+launch "terminal"
+sleep 12
+type_text "nozaos-look set nozaos"
+monitor "sendkey ret"
+sleep 30
+shot "minimal-4-back"
 
 stop_vm
 

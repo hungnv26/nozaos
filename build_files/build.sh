@@ -126,6 +126,8 @@ cp -avf "/ctx/system_files"/. /
 # The Settings pages and the web app program, compiled in the
 # Containerfile's "pages" stage.
 cp -avf /pages/. /
+# The square app style of the Minimal look, from the "style" stage.
+cp -avf /style/. /
 
 # NozaOS's own programs are Python (the AI core, the file import, the
 # problem report, ...), one folder each. /usr cannot be written on an

@@ -109,6 +109,26 @@ exactly as they were. It has not been tried with a real Windows yet.
   (Windows apps) by itself, about 1.7 GB in all; they appear in the start menu when
   they are ready.
 
+## Two looks: Standard and Minimal
+
+NozaOS starts in the **Standard** look: a taskbar at the bottom with the start menu. The
+**Minimal** look has a thin bar at the top, a dock at the bottom and square corners.
+
+- **To change it:** Settings > Personalization > **Look**, then click one of the two pictures.
+  It takes a few seconds; the bars go away and come back, and open windows stay open.
+- **Your things stay.** Each look keeps its own pinned apps, for when you come back to it. A
+  wallpaper you chose yourself stays in both.
+- **On the same page:** light or dark, the accent color of the Minimal look (blue, graphite,
+  pine or copper), and see-through bars. Switch those off if windows move slowly.
+- **In the Minimal look:** the logo at the top left has About this PC, Settings, Store,
+  Sleep, Restart, Shut down, Lock and Sign out. Beside it are the menus of the app you are
+  using; Firefox, LibreOffice and some others keep their menus in their own window. The dock
+  has all apps, Ask NozaOS, your apps and the Recycle Bin. The three squares at the top left
+  of a window close it, minimize it and make it fill the screen.
+- **The keys are the same in both looks.** Only the Windows key opens something else: in the
+  Minimal look, a search box in the middle of the screen.
+- The sign-in screen is the same for both.
+
 ## Windows programs
 
 Double-click a `.exe` or `.msi` file to run it. **Windows apps** in the start menu

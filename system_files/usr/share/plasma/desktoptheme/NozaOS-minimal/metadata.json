@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Square bars, popups, buttons and fields; everything else as in Breeze. Follows the colour scheme.",
+        "Id": "NozaOS-minimal",
+        "License": "Apache-2.0",
+        "Name": "NozaOS Minimal",
+        "Website": "https://github.com/hungnv26/nozaos"
+    },
+    "X-Plasma-API": "5.0"
+}

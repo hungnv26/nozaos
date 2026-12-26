@@ -40,9 +40,18 @@ RUN --mount=type=cache,dst=/var/cache \
     cmake --build /tmp/build-settings && \
     DESTDIR=/pages cmake --install /tmp/build-settings
 
+# The style apps are drawn in with the NozaOS Minimal look: KDE's own, with
+# square corners (app_style/build.sh). In a stage of its own, so that it is made
+# at the same time as the pages, and again only when it changed.
+FROM ghcr.io/ublue-os/kinoite-main:45 AS style
+COPY app_style /src
+RUN --mount=type=cache,dst=/var/cache \
+    --mount=type=tmpfs,dst=/tmp \
+    /src/build.sh /style
+
 # Base image: Universal Blue Kinoite (Fedora Atomic with KDE Plasma).
 # The tag is the Fedora release. Move to the next release on purpose, after
-# testing, by changing the number here and in the "pages" stage above.
+# testing, by changing the number here and in the two stages above.
 FROM ${BASE_IMAGE}:45
 # Repeated so that build.sh can read it: it is how the script knows which of
 # the two versions it is building.
@@ -53,6 +62,7 @@ ARG BASE_IMAGE
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=bind,from=pages,source=/pages,target=/pages \
+    --mount=type=bind,from=style,source=/style,target=/style \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \

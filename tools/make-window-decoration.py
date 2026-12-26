@@ -14,7 +14,10 @@ frames from SVG files. A theme is a folder with
 
 Aurorae themes have fixed colours, so there are two: NozaOS for the light
 theme and NozaOS-dark for the dark one. Their colours match the title bar
-colours of the NozaOS colour schemes.
+colours of the NozaOS colour schemes. The NozaOS Minimal look has two of its
+own, NozaOS-minimal and NozaOS-minimal-dark: square corners, a thin line
+around the window, the title in the middle and three small squares at the left
+to close, minimise and maximise.
 
 Pass --preview <folder> to also write a picture of a whole window in each
 theme, for checking shapes by eye.
@@ -50,6 +53,24 @@ THEMES = {
         "hover": "#293047", "pressed": "#343c57",
     },
 }
+# What the Minimal look has different.
+MINIMAL = {"radius": 0, "title": 32, "button": 21, "square": 11}
+THEMES.update({
+    "NozaOS-minimal": {
+        "label": "NozaOS Minimal",
+        "comment": "Title bar and buttons for the NozaOS Minimal Light theme",
+        "bar": "#f6f8fa", "bar_inactive": "#fafbfc",
+        "text": (30, 36, 44), "text_inactive": (122, 131, 143),
+        "accent": "#2b5c97", "on_accent": "#ffffff", "quiet": "#a3abb6", "line": ("#1e2d46", 0.22), **MINIMAL,
+    },
+    "NozaOS-minimal-dark": {
+        "label": "NozaOS Minimal Dark",
+        "comment": "Title bar and buttons for the NozaOS Minimal Dark theme",
+        "bar": "#1d2026", "bar_inactive": "#1a1d22",
+        "text": (238, 240, 243), "text_inactive": (143, 151, 163),
+        "accent": "#93bdee", "on_accent": "#12161c", "quiet": "#6b7380", "line": ("#ffffff", 0.16), **MINIMAL,
+    },
+})
 CLOSE_HOVER = "#d92d3a"
 CLOSE_PRESSED = "#b3232f"
 
@@ -67,11 +88,12 @@ def stops(strength, scale=lambda p: p):
     return "".join(f'<stop offset="{scale(p):.4f}" style="stop-color:#000;stop-opacity:{a * strength:.4f}"/>' for p, a in SHADOW)
 
 
-def frame(prefix, x0, y0, bar, strength, edge_w=EDGE, edge_h=EDGE):
+def frame(prefix, x0, y0, bar, strength, edge_w=EDGE, edge_h=EDGE, radius=RADIUS, title=TITLE, line=None):
     """The nine pieces of a window frame, with the shadow in the outer PAD
     pixels. The side and bottom pieces hold nothing but shadow: the window
-    has no border there."""
-    p, r, t = PAD, RADIUS, TITLE
+    has no border there. "line" (colour, opacity) draws a thin line around
+    the window, on the shadow's side of its edge."""
+    p, r, t = PAD, radius, title
     side = p + r          # width of the left and right pieces
     top = p + t           # height of the top pieces
     gid = prefix.replace("-", "_")
@@ -121,25 +143,42 @@ def frame(prefix, x0, y0, bar, strength, edge_w=EDGE, edge_h=EDGE):
               f'<rect width="{r}" height="{p}" style="fill:url(#{gid}_down)"/>'
               f'<rect x="{r}" width="{p}" height="{p}" style="fill:url(#{gid}_br)"/>'),
     ]
+    if line:
+        style = f'style="fill:{line[0]};opacity:{line[1]}"'
+        lines = {
+            "topleft": f'<path {style} d="M {p - 1},{top} V {p - 1} H {side} V {p} H {p} V {top} Z"/>',
+            "top": f'<rect y="{p - 1}" width="{edge_w}" height="1" {style}/>',
+            "topright": f'<path {style} d="M 0,{p - 1} H {r + 1} V {top} H {r} V {p} H 0 Z"/>',
+            "left": f'<rect x="{p - 1}" width="1" height="{edge_h}" {style}/>',
+            "right": f'<rect x="{r}" width="1" height="{edge_h}" {style}/>',
+            "bottomleft": f'<rect x="{p - 1}" width="{r + 1}" height="1" {style}/>',
+            "bottom": f'<rect width="{edge_w}" height="1" {style}/>',
+            "bottomright": f'<rect width="{r + 1}" height="1" {style}/>',
+        }
+        for i, text in enumerate(out):
+            for name, shape in lines.items():
+                if f'id="{prefix}-{name}"' in text:
+                    out[i] = text[:-len("</g>")] + shape + "</g>"
     return defs, out
 
 
 def decoration(theme):
-    width = 2 * (PAD + RADIUS) + EDGE
-    height = PAD + TITLE + EDGE + PAD
+    radius, title = theme.get("radius", RADIUS), theme.get("title", TITLE)
+    width = 2 * (PAD + radius) + EDGE
+    height = PAD + title + EDGE + PAD
     gap = 8
     defs, body = [], []
     for i, (prefix, bar, strength) in enumerate((
             ("decoration", theme["bar"], 1.0),
             ("decoration-inactive", theme["bar_inactive"], 0.6))):
-        d, b = frame(prefix, i * (width + gap), 0, bar, strength)
+        d, b = frame(prefix, i * (width + gap), 0, bar, strength, radius=radius, title=title, line=theme.get("line"))
         defs += d
         body += b
     # A maximised window has a plain bar: no corners, no shadow.
     y = height + gap
-    body.append(f'<rect id="decoration-maximized-center" x="0" y="{y}" width="{EDGE}" height="{TITLE}" style="fill:{theme["bar"]}"/>')
-    body.append(f'<rect id="decoration-maximized-inactive-center" x="{EDGE + gap}" y="{y}" width="{EDGE}" height="{TITLE}" style="fill:{theme["bar_inactive"]}"/>')
-    w, h = 2 * width + gap, y + TITLE
+    body.append(f'<rect id="decoration-maximized-center" x="0" y="{y}" width="{EDGE}" height="{title}" style="fill:{theme["bar"]}"/>')
+    body.append(f'<rect id="decoration-maximized-inactive-center" x="{EDGE + gap}" y="{y}" width="{EDGE}" height="{title}" style="fill:{theme["bar_inactive"]}"/>')
+    w, h = 2 * width + gap, y + title
     return (HEADER + f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">\n'
             + "<defs>\n" + "\n".join(defs) + "\n</defs>\n" + "\n".join(body) + "\n</svg>\n")
 
@@ -201,10 +240,62 @@ def button(kind, theme):
             + "\n".join(body) + "\n</svg>\n")
 
 
+def square_button(kind, theme):
+    """A button of the Minimal look: a small square. The one that closes is
+    filled with the accent colour, the others are empty. Under the pointer
+    each shows its sign."""
+    w, t, size = theme["button"], theme["title"], theme["square"]
+    x, y = (w - size) // 2, (t - size) // 2
+    cx, cy = x + size / 2, y + size / 2
+    text = rgb(theme["text"])
+    # "currentColor" is the accent the person chose, where the program that
+    # draws the frame passes it on, and the look's own blue where it does not.
+    accent = 'class="ColorScheme-Highlight" style="{}:currentColor"'
+    signs = {
+        "close": f"M {cx - 2.5},{cy - 2.5} L {cx + 2.5},{cy + 2.5} M {cx + 2.5},{cy - 2.5} L {cx - 2.5},{cy + 2.5}",
+        "minimize": f"M {cx - 3},{cy} H {cx + 3}",
+        "maximize": f"M {cx - 3},{cy} H {cx + 3} M {cx},{cy - 3} V {cy + 3}",
+        "restore": f"M {cx - 3},{cy} H {cx + 3}",
+    }
+
+    def filled(paint):
+        return f'<rect x="{x}" y="{y}" width="{size}" height="{size}" {paint}/>'
+
+    def hollow(colour, opacity=1):
+        return (f'<rect x="{x + 0.5}" y="{y + 0.5}" width="{size - 1}" height="{size - 1}" '
+                f'style="fill:none;stroke:{colour};stroke-width:1;opacity:{opacity}"/>')
+
+    def sign(colour):
+        return f'<path d="{signs[kind]}" style="fill:none;stroke:{colour};stroke-width:1.2"/>'
+
+    full = kind == "close"
+    red = f'style="fill:{CLOSE_HOVER}"' if full else f'style="fill:{text}"'
+    dark_red = f'style="fill:{CLOSE_PRESSED}"' if full else f'style="fill:{text};opacity:0.75"'
+    over = "#ffffff" if full else theme["bar"]
+    # A maximised window's square has a smaller one inside.
+    inner = (f'<rect x="{x + 3}" y="{y + 3}" width="{size - 6}" height="{size - 6}" style="fill:{text}"/>'
+             if kind == "restore" else "")
+    rest = filled(accent.format("fill")) if full else hollow(text, 0.75) + inner
+    states = [
+        ("active", rest), ("hover", filled(red) + sign(over)), ("pressed", filled(dark_red) + sign(over)),
+        ("deactivated", hollow(text, 0.3)),
+        ("inactive", hollow(theme["quiet"])), ("hover-inactive", filled(red) + sign(over)),
+        ("pressed-inactive", filled(dark_red) + sign(over)), ("deactivated-inactive", hollow(theme["quiet"], 0.4)),
+    ]
+    body = [f'<g id="{state}-center" transform="translate({i * (w + 4)},0)">'
+            f'<rect width="{w}" height="{t}" style="{CLEAR}"/>{inside}</g>' for i, (state, inside) in enumerate(states)]
+    full_w = len(states) * (w + 4) - 4
+    return (HEADER + f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {full_w} {t}" width="{full_w}" height="{t}">\n'
+            f'<defs><style type="text/css" id="current-color-scheme">.ColorScheme-Highlight {{ color:{theme["accent"]}; }}</style></defs>\n'
+            + "\n".join(body) + "\n</svg>\n")
+
+
 def settings(name, theme):
     r, g, b = theme["text"]
     ri, gi, bi = theme["text_inactive"]
-    return f"""# Generated by tools/make-window-decoration.py; do not edit by hand.
+    minimal = "square" in theme
+    title, button_w = theme.get("title", TITLE), theme.get("button", BUTTON_W)
+    text = f"""# Generated by tools/make-window-decoration.py; do not edit by hand.
 
 [General]
 ActiveTextColor={r},{g},{b},255
@@ -229,13 +320,13 @@ TitleEdgeLeftMaximized=10
 TitleEdgeRightMaximized=0
 TitleBorderLeft=8
 TitleBorderRight=8
-TitleHeight={TITLE}
-ButtonWidth={BUTTON_W}
-ButtonWidthMinimize={BUTTON_W}
-ButtonWidthMaximizeRestore={BUTTON_W}
-ButtonWidthClose={BUTTON_W}
+TitleHeight={title}
+ButtonWidth={button_w}
+ButtonWidthMinimize={button_w}
+ButtonWidthMaximizeRestore={button_w}
+ButtonWidthClose={button_w}
 ButtonWidthMenu={ICON}
-ButtonHeight={TITLE}
+ButtonHeight={title}
 ButtonSpacing=0
 ButtonMarginTop=0
 ButtonMarginTopMaximized=0
@@ -245,6 +336,11 @@ PaddingRight={PAD}
 PaddingBottom={PAD}
 PaddingLeft={PAD}
 """
+    if minimal:
+        # The title in the middle, a little room before the first square.
+        text = text.replace("TitleAlignment=Left", "TitleAlignment=Center").replace("Left=10\n", "Left=7\n")
+        text = text.replace("LeftMaximized=10\n", "LeftMaximized=7\n")
+    return text
 
 
 def metadata(name, theme):
@@ -292,7 +388,7 @@ for name, theme in THEMES.items():
     folder = f"{OUT}/{name}"
     write(f"{folder}/decoration.svg", decoration(theme))
     for kind in ("close", "minimize", "maximize", "restore"):
-        write(f"{folder}/{kind}.svg", button(kind, theme))
+        write(f"{folder}/{kind}.svg", (square_button if "square" in theme else button)(kind, theme))
     write(f"{folder}/{name}rc", settings(name, theme))
     write(f"{folder}/metadata.desktop", metadata(name, theme))
 

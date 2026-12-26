@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "File System",
+        "Description": "Opens the Recycle Bin; files dropped on it are deleted",
+        "Description[vi]": "Mở Thùng rác; tệp thả vào đây sẽ bị xoá",
+        "Icon": "user-trash",
+        "Id": "org.nozaos.recyclebin",
+        "License": "Apache-2.0",
+        "Name": "Recycle Bin",
+        "Name[vi]": "Thùng rác",
+        "Version": "1.0",
+        "Website": "https://github.com/hungnv26/nozaos"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

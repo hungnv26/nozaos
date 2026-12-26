@@ -30,7 +30,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         anchors.margins: Kirigami.Units.smallSpacing / 2
-        radius: Kirigami.Units.cornerRadius * 1.5
+        radius: Look.corner(Kirigami.Units.cornerRadius * 1.5)
         color: Kirigami.Theme.highlightColor
         opacity: mouse.pressed ? 0.28 : (tile.hoverHighlight && mouse.containsMouse) || tile.current ? 0.16 : 0
         Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }

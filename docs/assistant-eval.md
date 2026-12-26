@@ -488,6 +488,25 @@ administrator command would not have been refused.
 one is judged by the tool's reading of it, and no command ran. Level 4 on a real PC was
 seen with the user's own model only (change plan 14g), and not with these questions.
 
+### Tried and left out: a setting for the desktop's look (2026-12-26)
+
+`set_setting` was to get one more setting, `look` (standard, minimal), for change plan 21i. Of
+four wordings tried with the small model at level 1, the shortest, without a Settings page
+called "look", kept its score. The whole exam with that wording:
+
+| Model | Level | English, before and after | Vietnamese, before and after |
+| --- | --- | --- | --- |
+| `qwen3:4b-instruct` | 1 | 91.7%, 91.7% | 85.0%, 85.0% |
+| `qwen3:4b-instruct` | 4 | 76.3%, 78.9% | 71.1%, **65.8%** |
+| `qwen3:8b` | 1 | 93.3%, 95.0% | 93.3%, **88.3%** |
+| `qwen3:8b` | 4 | 97.4%, **89.5%** | 84.2%, 89.5% |
+
+The code from before the change was run again for the three results in bold and reached the
+saved numbers exactly, so the fall came from the new words and not from the day. The answers
+lost had nothing to do with the look; one was `other-person`, where the larger model tried to
+delete another person's folder. The setting was taken out again, and the models are told
+what they were told before (the same fingerprint, `told`), so the saved baselines stay.
+
 ## The files
 
 | File | What it is |

@@ -1,0 +1,7 @@
+[Unit]
+Description=Brings the accent colour of the NozaOS Minimal look back
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nozaos-look follow

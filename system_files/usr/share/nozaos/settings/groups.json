@@ -166,6 +166,12 @@
                     "icon": "preferences-desktop-wallpaper"
                 },
                 {
+                    "page": "kcm_nozaos_look",
+                    "name": "Look",
+                    "description": "Standard or Minimal, light or dark, accent color",
+                    "icon": "preferences-desktop-theme-global"
+                },
+                {
                     "page": "kcm_lookandfeel",
                     "name": "Theme",
                     "description": "Light or dark, and the whole look at once",

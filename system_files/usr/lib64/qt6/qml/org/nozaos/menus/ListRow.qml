@@ -36,7 +36,7 @@ Item {
         anchors.fill: parent
         anchors.topMargin: 1
         anchors.bottomMargin: 1
-        radius: Kirigami.Units.cornerRadius * 1.5
+        radius: Look.corner(Kirigami.Units.cornerRadius * 1.5)
         color: Kirigami.Theme.highlightColor
         opacity: mouse.pressed ? 0.28 : (row.hoverHighlight && mouse.containsMouse) || row.current ? 0.16 : 0
     }

@@ -114,6 +114,27 @@ vẫn giữ nguyên. Chưa thử với một Windows thật.
   Bottles (ứng dụng Windows), tổng cộng khoảng 1,7 GB; chúng hiện trong menu Bắt đầu khi
   đã sẵn sàng.
 
+## Hai diện mạo: Tiêu chuẩn và Tối giản
+
+NozaOS bắt đầu với diện mạo **Tiêu chuẩn**: thanh tác vụ ở dưới với menu Bắt đầu. Diện mạo
+**Tối giản** có một thanh mỏng ở trên, một thanh ứng dụng ở dưới và các góc vuông.
+
+- **Cách đổi:** Cài đặt > Cá nhân hoá > **Diện mạo**, rồi bấm vào một trong hai bức ảnh.
+  Việc này mất vài giây; các thanh biến mất rồi hiện lại, các cửa sổ đang mở vẫn mở.
+- **Những gì của bạn được giữ nguyên.** Mỗi diện mạo giữ các ứng dụng đã ghim riêng, để dùng
+  lại khi bạn quay về. Hình nền do bạn tự chọn được giữ ở cả hai.
+- **Trên cùng trang đó:** sáng hoặc tối, màu nhấn của diện mạo Tối giản (xanh dương, than chì,
+  xanh thông hoặc đồng), và thanh trong suốt. Hãy tắt thanh trong suốt nếu cửa sổ di chuyển
+  chậm.
+- **Trong diện mạo Tối giản:** logo ở góc trên bên trái có Giới thiệu về máy tính này, Cài
+  đặt, Cửa hàng, Ngủ, Khởi động lại, Tắt máy, Khoá và Đăng xuất. Bên cạnh là các menu của ứng
+  dụng đang dùng; Firefox, LibreOffice và một số ứng dụng khác giữ menu trong cửa sổ của
+  chúng. Thanh ứng dụng có tất cả ứng dụng, Hỏi NozaOS, các ứng dụng của bạn và Thùng rác. Ba
+  ô vuông ở góc trên bên trái của cửa sổ dùng để đóng, thu nhỏ và phóng to cửa sổ.
+- **Phím tắt giống nhau ở cả hai diện mạo.** Chỉ có phím Windows mở thứ khác: trong diện mạo
+  Tối giản, đó là ô tìm kiếm ở giữa màn hình.
+- Màn hình đăng nhập giống nhau cho cả hai.
+
 ## Tiếng Việt
 
 - **Cả máy tính dùng tiếng Việt:** chọn Tiếng Việt ở bước đầu của trình cài đặt. Màn

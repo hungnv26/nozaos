@@ -187,7 +187,8 @@ unhide_inherited_icons() {
     # shorter name of another kind. The kind is the first folder of the path.
     list="$(mktemp)"
     {
-        (cd "${dir}" && find . -name '*.svg' -printf 'ours\t%P\n')
+        # -L: whole folders of the dark set are links to the light one's.
+        (cd "${dir}" && find -L . -name '*.svg' -printf 'ours\t%P\n')
         (cd "${parent_dir}" && find . -name '*.svg' ! -path '*@*' -printf 'theirs\t%P\n')
     } | awk -F '\t' '
         function kind(path) { return substr(path, 1, index(path, "/") - 1) }
@@ -196,6 +197,10 @@ unhide_inherited_icons() {
             sub(/\.svg$/, "", parts[count])
             return parts[count]
         }
+        BEGIN {
+            count = split("text application image audio inode video message model multipart", list, " ")
+            for (i = 1; i <= count; i++) kinds[list[i]] = 1
+        }
         $1 == "ours" { ours[name($2)] = kind($2); next }
         { files[++total] = $2 }
         END {
@@ -203,12 +208,20 @@ unhide_inherited_icons() {
                 icon = name(files[i])
                 if (icon in ours) continue
                 short = icon
+                hidden = 0
                 while (match(short, /-[^-]*$/)) {
                     short = substr(short, 1, RSTART - 1)
                     if (short in ours) {
                         if (ours[short] != kind(files[i])) wanted[icon] = 1
+                        hidden = 1
                         break
                     }
+                }
+                # Down to one word that is also a kind of file, Plasma takes
+                # the picture for such files: the sound volume in the taskbar
+                # was drawn as a music file.
+                if (!hidden && short in kinds && (short "-x-generic") in ours && kind(files[i]) != "mimetypes") {
+                    wanted[icon] = 1
                 }
             }
             for (i = 1; i <= total; i++) if (name(files[i]) in wanted) print files[i]
@@ -243,3 +256,5 @@ unhide_inherited_icons() {
 
 unhide_inherited_icons NozaOS
 unhide_inherited_icons NozaOS-dark
+unhide_inherited_icons NozaOS-minimal
+unhide_inherited_icons NozaOS-minimal-dark

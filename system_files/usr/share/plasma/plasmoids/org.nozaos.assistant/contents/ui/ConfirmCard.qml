@@ -10,6 +10,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.nozaos.menus as Menus
 import org.kde.plasma.components as PlasmaComponents
 
 Rectangle {
@@ -30,7 +31,7 @@ Rectangle {
 
     implicitHeight: content.implicitHeight + 2 * pad
     height: implicitHeight
-    radius: Kirigami.Units.cornerRadius * 2
+    radius: Menus.Look.corner(Kirigami.Units.cornerRadius * 2)
     color: Kirigami.Theme.backgroundColor
     border.width: 1
     border.color: choice === "" ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.2)

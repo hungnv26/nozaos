@@ -13,6 +13,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
 import org.kde.kirigami as Kirigami
+import org.nozaos.menus as Menus
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
@@ -119,7 +120,7 @@ Item {
         anchors.topMargin: Math.round(parent.height * 0.16)
         anchors.bottomMargin: Math.round(parent.height * 0.16)
         visible: box.wide
-        radius: height / 2
+        radius: Menus.Look.corner(height / 2)
         color: Qt.alpha(Kirigami.Theme.textColor, box.typing || frameHover.hovered ? 0.1 : 0.06)
         border.width: 1
         border.color: box.typing ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.18)
@@ -152,7 +153,7 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: height / 2
+                    radius: Menus.Look.corner(height / 2)
                     color: Qt.alpha(Kirigami.Theme.highlightColor,
                         pictureMouse.pressed || box.assistant.expanded ? 0.45 : pictureMouse.containsMouse ? 0.35 : 0.18)
                 }

@@ -1,0 +1,23 @@
+# plasma_applet_org.nozaos.search: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.search/contents/ui/SearchWindow.qml
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.search/contents/ui/main.qml
+msgid "Search apps, files, and settings"
+msgstr "Tìm ứng dụng, tệp và thiết lập"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.search/contents/ui/SearchWindow.qml
+msgid "Most used"
+msgstr "Dùng nhiều nhất"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.search/contents/ui/SearchWindow.qml
+msgid "No results"
+msgstr "Không có kết quả"

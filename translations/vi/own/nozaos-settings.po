@@ -285,6 +285,14 @@ msgid "Light or dark, and the whole look at once"
 msgstr "Sáng hoặc tối, và đổi toàn bộ giao diện cùng lúc"
 
 #. settings_app/texts.cpp
+msgid "Look"
+msgstr "Diện mạo"
+
+#. settings_app/texts.cpp
+msgid "Standard or Minimal, light or dark, accent color"
+msgstr "Tiêu chuẩn hay Tối giản, sáng hay tối, màu nhấn"
+
+#. settings_app/texts.cpp
 msgid "Colors"
 msgstr "Màu sắc"
 

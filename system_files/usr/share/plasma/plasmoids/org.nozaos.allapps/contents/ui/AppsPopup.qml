@@ -222,7 +222,7 @@ FocusScope {
             Layout.fillWidth: true
             Layout.bottomMargin: Kirigami.Units.largeSpacing
             implicitHeight: Kirigami.Units.gridUnit * 2.5
-            radius: height / 2
+            radius: Menus.Look.corner(height / 2)
             color: Qt.alpha(Kirigami.Theme.textColor, 0.06)
             border.width: 1
             border.color: field.activeFocus ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.12)

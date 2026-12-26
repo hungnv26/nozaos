@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "Standard or Minimal, light or dark, accent color",
+        "Description[vi]": "Tiêu chuẩn hay Tối giản, sáng hay tối, màu nhấn",
+        "Icon": "preferences-desktop-theme-global",
+        "Name": "Look",
+        "Name[vi]": "Diện mạo"
+    },
+    "X-KDE-Keywords": "look,theme,minimal,standard,light,dark,accent,colour,color,dock,top bar,taskbar,square,transparent",
+    "X-KDE-Keywords[vi]": "diện mạo,giao diện,tối giản,tiêu chuẩn,sáng,tối,màu nhấn,màu,thanh trên,thanh ứng dụng,vuông,trong suốt",
+    "X-KDE-System-Settings-Parent-Category": "appearance",
+    "X-KDE-Weight": 5
+}

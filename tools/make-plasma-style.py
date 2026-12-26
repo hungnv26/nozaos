@@ -11,12 +11,17 @@ are, so these files are generated: change a radius below and run
 from the top of the repo. Everything the style does not provide (buttons,
 sliders, tray icons) comes from Plasma's default style.
 
+The NozaOS Minimal look has a style of its own, NozaOS-minimal: no round
+corners at all, a thin line around everything, and also square buttons,
+fields and marks in the desktop's own popups.
+
 The piece names and the layout of the files follow Plasma's own
 widgets/panel-background.svg.
 """
 import os
 
 OUT = "system_files/usr/share/plasma/desktoptheme/NozaOS"
+MINIMAL = OUT + "-minimal"
 
 PANEL_RADIUS = 16    # taskbar corners
 DIALOG_RADIUS = 14   # popups: start menu, tray, calendar
@@ -35,6 +40,14 @@ STYLE = """<style type="text/css" id="current-color-scheme">
 .ColorScheme-Text { color:#121c2a; stop-color:#121c2a; }
 .ColorScheme-Background { color:#f1f3fa; stop-color:#f1f3fa; }
 </style>"""
+
+# The same for files that use more of the colour scheme's colours. What stands
+# here only shows where no scheme is there to replace it.
+STYLE_FULL = '<style type="text/css" id="current-color-scheme">\n' + "".join(
+    f".ColorScheme-{name} {{ color:{colour}; stop-color:{colour}; }}\n" for name, colour in (
+        ("Text", "#1e242c"), ("Background", "#f6f8fa"), ("Highlight", "#2b5c97"),
+        ("ViewBackground", "#ffffff"), ("ViewFocus", "#2b5c97"), ("ButtonBackground", "#ffffff"),
+        ("ButtonFocus", "#2b5c97"), ("NeutralText", "#96522a"))) + "</style>"
 
 
 def corners(r):
@@ -117,7 +130,12 @@ def shadow(r, x0, y0):
 
     out.append(f'<rect id="shadow-center" x="{x0 + t}" y="{y0 + t}" width="{EDGE}" height="{EDGE}" style="{clear}"/>')
 
-    # How far the shadow reaches past the frame, read from these rectangles.
+    return defs, out + shadow_hints(t, x0, y0)
+
+
+def shadow_hints(t, x0, y0):
+    """How far the shadow reaches past the frame, read from these rectangles."""
+    out = []
     full = 2 * t + EDGE
     mid = t + EDGE // 2
     for kind, shift, colour in (("margin", -3, "#ff00ff"), ("inset", 1, "#00ff00")):
@@ -125,10 +143,87 @@ def shadow(r, x0, y0):
         out.append(f'<rect id="shadow-hint-bottom-{kind}" x="{x0 + mid + shift}" y="{y0 + full - SHADOW}" width="2" height="{SHADOW}" style="fill:{colour}"/>')
         out.append(f'<rect id="shadow-hint-left-{kind}" x="{x0}" y="{y0 + mid + shift}" width="{SHADOW}" height="2" style="fill:{colour}"/>')
         out.append(f'<rect id="shadow-hint-right-{kind}" x="{x0 + full - SHADOW}" y="{y0 + mid + shift}" width="{SHADOW}" height="2" style="fill:{colour}"/>')
-    return defs, out
+    return out
 
 
-def sheet(r, opacity, side_margin, panel):
+def line_pieces(r, w, style, edge=EDGE):
+    """A line w pixels wide along the inside of a square frame whose corner
+    pieces are r by r: one shape for each of the nine pieces."""
+    return {
+        "topleft": f'<path {style} d="M 0,0 H {r} V {w} H {w} V {r} H 0 Z"/>',
+        "top": f'<rect width="{edge}" height="{w}" {style}/>',
+        "topright": f'<path {style} d="M 0,0 H {r} V {r} H {r - w} V {w} H 0 Z"/>',
+        "left": f'<rect width="{w}" height="{edge}" {style}/>',
+        "center": "",
+        "right": f'<rect x="{r - w}" width="{w}" height="{edge}" {style}/>',
+        "bottomleft": f'<path {style} d="M 0,0 H {w} V {r - w} H {r} V {r} H 0 Z"/>',
+        "bottom": f'<rect y="{r - w}" width="{edge}" height="{w}" {style}/>',
+        "bottomright": f'<path {style} d="M {r - w},0 H {r} V {r} H 0 V {r - w} H {r - w} Z"/>',
+    }
+
+
+def square_frame(r, x0, y0, prefix, fill, line=None, width=1, extra=None):
+    """Nine pieces without round corners. "fill" and "line" are the class and
+    the opacity of a colour of the colour scheme; "extra" adds shapes to
+    single pieces."""
+    lines = line_pieces(r, width, f'class="ColorScheme-{line[0]}" style="fill:currentColor;opacity:{line[1]}"') if line else {}
+    out = []
+    for name, (x, y) in nine(r, x0, y0).items():
+        w, h = piece_size(name, r)
+        base = (f'<rect width="{w}" height="{h}" class="ColorScheme-{fill[0]}" style="fill:currentColor;opacity:{fill[1]}"/>'
+                if fill else f'<rect width="{w}" height="{h}" style="opacity:0.001;fill:#000000"/>')
+        out.append(f'<g id="{prefix}{name}" transform="translate({x},{y})">{base}{lines.get(name, "")}{(extra or {}).get(name, "")}</g>')
+    return out
+
+
+def square_shadow(r, x0, y0):
+    """The shadow of a frame without round corners; see shadow()."""
+    t, s = r + SHADOW, SHADOW
+    clear = "opacity:0.001;fill:#000000"
+    stops = "".join(f'<stop offset="{p:.4f}" style="stop-color:#000;stop-opacity:{a}"/>' for p, a in SHADOW_STOPS)
+    defs, out = [], []
+    for name, (x1, y1, x2, y2) in {"top": (0, s, 0, 0), "bottom": (0, r, 0, t), "left": (s, 0, 0, 0), "right": (r, 0, t, 0)}.items():
+        defs.append(f'<linearGradient id="fade-{name}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">{stops}</linearGradient>')
+    bars = {"top": lambda w: f'<rect width="{w}" height="{s}" style="fill:url(#fade-top)"/>',
+            "bottom": lambda w: f'<rect y="{r}" width="{w}" height="{s}" style="fill:url(#fade-bottom)"/>',
+            "left": lambda h: f'<rect width="{s}" height="{h}" style="fill:url(#fade-left)"/>',
+            "right": lambda h: f'<rect x="{r}" width="{s}" height="{h}" style="fill:url(#fade-right)"/>'}
+    # A corner is a quarter of a round fade, and a bit of the edge on either side.
+    corner = {"topleft": (s, s, 0, 0, s, 0, 0, s), "topright": (r, s, r, 0, 0, 0, r, s),
+              "bottomleft": (s, r, 0, r, s, r, 0, 0), "bottomright": (r, r, r, r, 0, r, r, 0)}
+    for name, (x, y) in nine(t, x0, y0).items():
+        w, h = piece_size(name, t)
+        inside = f'<rect width="{w}" height="{h}" style="{clear}"/>'
+        if name in bars:
+            inside += bars[name](EDGE)
+        elif name in corner:
+            cx, cy, qx, qy, hx, hy, vx, vy = corner[name]
+            defs.append(f'<radialGradient id="fade-{name}" gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" r="{s}">{stops}</radialGradient>')
+            side, end = ("left" if "left" in name else "right"), ("top" if "top" in name else "bottom")
+            inside += (f'<rect x="{qx}" y="{qy}" width="{s}" height="{s}" style="fill:url(#fade-{name})"/>'
+                       f'<rect x="{hx}" y="{hy}" width="{r}" height="{s}" style="fill:url(#fade-{end})"/>'
+                       f'<rect x="{vx}" y="{vy}" width="{s}" height="{r}" style="fill:url(#fade-{side})"/>')
+        out.append(f'<g id="shadow-{name}" transform="translate({x},{y})">{inside}</g>')
+    return defs, out + shadow_hints(t, x0, y0)
+
+
+def controls(states, extra=""):
+    """A file of frames: {name: (fill, line, line width, margins, extra)}."""
+    r, body, x = 8, [], 0
+    size = 2 * r + EDGE
+    for prefix, (fill, line, width, margins, shapes, corner) in states.items():
+        c = corner or r
+        body += square_frame(c, x, 0, prefix + "-" if prefix else "", fill, line, width, shapes)
+        if margins is not None:
+            left, top = margins
+            for side, w, h in (("left", left, 2), ("right", left, 2), ("top", 2, top), ("bottom", 2, top)):
+                body.append(f'<rect id="{prefix}-hint-{side}-margin" x="{x}" y="{size + 30}" width="{w or 0.001}" height="{h or 0.001}" style="fill:#ff00ff"/>')
+        x += 2 * c + EDGE + 6
+    return (HEADER + f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {x} 120" width="{x}" height="120">\n'
+            f"<defs>\n{STYLE_FULL}\n</defs>\n" + "\n".join(body) + extra + "\n</svg>\n")
+
+
+def sheet(r, opacity, side_margin, panel, square=False):
     size = 2 * r + EDGE
     fx, fy = 0, SHADOW                      # the frame itself
     sx, sy = size + 3, 0                    # its shadow
@@ -137,9 +232,17 @@ def sheet(r, opacity, side_margin, panel):
     height = size + 2 * SHADOW + (EDGE + 24 if panel else 0)
 
     fill = "fill:currentColor" + (f";opacity:{opacity}" if opacity < 1 else "")
-    body = frame(r, fx, fy, "", fill, "ColorScheme-Background")
-    body += frame(r, mx, my, "mask-", "fill:#000000")
-    defs, shadow_pieces = shadow(r, sx, sy)
+    if square:
+        body = square_frame(r, fx, fy, "", ("Background", opacity), ("Text", 0.14))
+        body += square_frame(r, mx, my, "mask-", ("Text", 1))
+        defs, shadow_pieces = square_shadow(r, sx, sy)
+        # NozaOS's own widgets look for this to know that they have to be
+        # square too (org.nozaos.menus, Look.qml).
+        body.append('<rect id="nozaos-square" x="0" y="0" width="1" height="1" style="fill:#ff6600"/>')
+    else:
+        body = frame(r, fx, fy, "", fill, "ColorScheme-Background")
+        body += frame(r, mx, my, "mask-", "fill:#000000")
+        defs, shadow_pieces = shadow(r, sx, sy)
     body += shadow_pieces
 
     # Room kept clear between the frame's edge and what it holds.
@@ -188,7 +291,8 @@ def write(path, text):
 # blurred, "solid" and "opaque" when they cannot be see-through at all.
 # Without blur, text behind a popup stays sharp and gets in the way of the
 # text on it, so the plain version lets much less through.
-for folder, opacity in (("", 0.96), ("translucent/", 0.85), ("solid/", 1), ("opaque/", 1)):
+SHEETS = (("", 0.96), ("translucent/", 0.85), ("solid/", 1), ("opaque/", 1))
+for folder, opacity in SHEETS:
     write(f"{OUT}/{folder}widgets/panel-background.svg", sheet(PANEL_RADIUS, opacity, 8, panel=True))
     write(f"{OUT}/{folder}dialogs/background.svg", sheet(DIALOG_RADIUS, opacity, 4, panel=False))
 
@@ -204,6 +308,83 @@ write(f"{OUT}/metadata.json", """{
         "Id": "NozaOS",
         "License": "Apache-2.0",
         "Name": "NozaOS",
+        "Website": "https://github.com/hungnv26/nozaos"
+    },
+    "X-Plasma-API": "5.0"
+}
+""")
+
+# The Minimal style. Its frosted panels let a little more through.
+for folder, opacity in SHEETS:
+    opacity = 0.8 if folder == "translucent/" else opacity
+    write(f"{MINIMAL}/{folder}widgets/panel-background.svg", sheet(8, opacity, 6, panel=True, square=True))
+    write(f"{MINIMAL}/{folder}dialogs/background.svg", sheet(8, opacity, 4, panel=False, square=True))
+    write(f"{MINIMAL}/{folder}widgets/tooltip.svg", sheet(8, opacity, 4, panel=False, square=True))
+    write(f"{MINIMAL}/{folder}widgets/background.svg", sheet(8, opacity, 6, panel=False, square=True))
+
+SIX, NONE = (6, 6), (0, 0)
+FOCUS = ("ButtonFocus", 1)
+EMPTY = (None, None, 1, NONE, None, None)
+write(f"{MINIMAL}/widgets/button.svg", controls({
+    "normal": (("ButtonBackground", 1), ("Text", 0.22), 1, SIX, None, None),
+    "hover": (None, FOCUS, 1, NONE, None, None),
+    "focus": (None, FOCUS, 2, NONE, None, None),
+    "pressed": (("ButtonFocus", 0.25), FOCUS, 1, SIX, None, None),
+    "shadow": EMPTY,
+    "mask-normal": (("Text", 1), None, 1, None, None, None),
+    "toolbutton-hover": (("Text", 0.08), None, 1, SIX, None, None),
+    "toolbutton-focus": (None, FOCUS, 1, SIX, None, None),
+    "toolbutton-pressed": (("Text", 0.16), None, 1, SIX, None, None),
+}))
+write(f"{MINIMAL}/widgets/lineedit.svg", controls({
+    "base": (("ViewBackground", 1), ("Text", 0.25), 1, SIX, None, None),
+    "hover": (None, ("ViewFocus", 0.6), 1, NONE, None, None),
+    "focus": (None, ("ViewFocus", 1), 1, NONE, None, None),
+    "focusframe": (None, ("ViewFocus", 1), 1, (2, 2), None, None),
+}, '<rect id="hint-focus-over-base" y="100" width="2" height="2" style="fill:#ff6600"/>'
+   '<rect id="hint-tile-center" y="104" width="2" height="2" style="fill:#ff6600"/>'))
+write(f"{MINIMAL}/widgets/viewitem.svg", controls({
+    "normal": (None, None, 1, None, None, None),
+    "hover": (("Highlight", 0.12), None, 1, None, None, None),
+    "selected": (("Highlight", 0.22), None, 1, None, None, None),
+    "selected+hover": (("Highlight", 0.3), None, 1, None, None, None),
+}, '<rect id="hint-tile-center" y="100" width="2" height="2" style="fill:#ff6600"/>'))
+write(f"{MINIMAL}/widgets/menubaritem.svg", controls({
+    "normal": (None, None, 1, SIX, None, None),
+    "hover": (("Text", 0.1), None, 1, SIX, None, None),
+    "pressed": (("Text", 0.16), None, 1, SIX, None, None),
+}))
+
+
+def mark(colour, opacity):
+    """The short line under an app that is open. It sits in the piece at the
+    bottom, between two wide corners, so it stays short."""
+    return {"bottom": f'<rect x="4" y="14" width="{EDGE - 8}" height="2" class="ColorScheme-{colour}" style="fill:currentColor;opacity:{opacity}"/>'}
+
+
+FOUR = (4, 4)
+write(f"{MINIMAL}/widgets/tasks.svg", controls({
+    "normal": (None, None, 1, FOUR, mark("Text", 0.55), 16),
+    "minimized": (None, None, 1, FOUR, mark("Text", 0.25), 16),
+    "hover": (("Text", 0.08), None, 1, FOUR, mark("Text", 0.55), 16),
+    "focus": (("Text", 0.08), None, 1, FOUR, mark("Highlight", 1), 16),
+    "attention": (("NeutralText", 0.28), None, 1, FOUR, mark("NeutralText", 1), 16),
+    "progress": (("Highlight", 0.3), None, 1, FOUR, None, 16),
+}, "".join(f'<rect id="group-expander-{side}" x="{i * 12}" y="106" width="8" height="4" style="opacity:0.001;fill:#000000"/>'
+           for i, side in enumerate(("top", "bottom", "left", "right")))))
+
+write(f"{MINIMAL}/metadata.json", """{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Square bars, popups, buttons and fields; everything else as in Breeze. Follows the colour scheme.",
+        "Id": "NozaOS-minimal",
+        "License": "Apache-2.0",
+        "Name": "NozaOS Minimal",
         "Website": "https://github.com/hungnv26/nozaos"
     },
     "X-Plasma-API": "5.0"

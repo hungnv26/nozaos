@@ -177,7 +177,7 @@ The model can ask for these; every one goes through the broker in `broker.py`.
 | `open_app(name)` | read | Starts an installed app, with no arguments. Like everything the assistant opens, it stays open when the assistant ends |
 | `open_file(path)` | read | Opens a document, picture, song or video in the app for it (below). Levels 1 to 3; at level 4 a command does it |
 | `open_settings_page(page)` | read | Opens Settings at a page |
-| `set_setting(name, value)` | change | `theme` (light, dark), `night_light` (on, off), `volume` (0 to 100), `mute` (on, off), `language` (en, vi), `formats` of the clock, dates and numbers (en, vi). The last two go through `nozaos-language` and show after signing out and in again. The login screen's language is changed in Settings only |
+| `set_setting(name, value)` | change | `theme` (light, dark; stays in the look the person has, through `nozaos-look`), `night_light` (on, off), `volume` (0 to 100), `mute` (on, off), `language` (en, vi), `formats` of the clock, dates and numbers (en, vi). The last two go through `nozaos-language` and show after signing out and in again. The login screen's language is changed in Settings only |
 | `install_updates()` | change | Downloads waiting system updates; they start at the next restart |
 | `look_at_screen()` | change | Takes a picture of the whole screen and shows it to the model for this answer (below) |
 | `restart_service(name)` | admin | `NetworkManager`, `bluetooth` or `cups`, through the system's password dialog |

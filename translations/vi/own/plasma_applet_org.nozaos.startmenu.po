@@ -86,44 +86,8 @@ msgid "NozaOS Tips"
 msgstr "Mẹo dùng NozaOS"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Sleep"
-msgstr "Ngủ"
-
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Hibernate"
-msgstr "Ngủ đông"
-
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Update and restart"
-msgstr "Cập nhật và khởi động lại"
-
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Restart"
-msgstr "Khởi động lại"
-
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Update and shut down"
-msgstr "Cập nhật và tắt máy"
-
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Shut down"
-msgstr "Tắt máy"
-
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
 msgid "Change account settings"
 msgstr "Thay đổi cài đặt tài khoản"
-
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Lock"
-msgstr "Khoá"
-
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Sign out"
-msgstr "Đăng xuất"
-
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
-msgid "Switch user"
-msgstr "Đổi người dùng"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.startmenu/contents/ui/StartMenu.qml
 msgid "Open file location"

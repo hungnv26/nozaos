@@ -6,6 +6,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.nozaos.menus as Menus
 
 QQC2.ItemDelegate {
     id: tile
@@ -43,7 +44,7 @@ QQC2.ItemDelegate {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Kirigami.Units.smallSpacing * 2
                 visible: tile.fill >= 0
-                radius: 2
+                radius: Menus.Look.corner(2)
                 color: Qt.alpha(Kirigami.Theme.textColor, 0.15)
 
                 Rectangle {

@@ -19,6 +19,8 @@ cursorTheme=breeze_cursors
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.kwin.aurorae
 theme=__aurorae__svg__NozaOS-dark
+ButtonsOnLeft=M
+ButtonsOnRight=IAX
 
 [kwinrc][WindowSwitcher]
 LayoutName=thumbnail_grid

@@ -1,0 +1,30 @@
+# plasma_applet_org.nozaos.logomenu: one of NozaOS's own programs, in vi.
+# Kept in step with the program by: tools/translations.py update
+msgid ""
+msgstr ""
+"Project-Id-Version: nozaos\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.logomenu/contents/ui/LogoMenu.qml
+msgid "About this PC"
+msgstr "Giới thiệu về máy tính này"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.logomenu/contents/ui/LogoMenu.qml
+msgid "Settings"
+msgstr "Cài đặt"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.logomenu/contents/ui/LogoMenu.qml
+msgid "Store"
+msgstr "Cửa hàng"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.logomenu/contents/ui/LogoMenu.qml
+msgid "Task Manager"
+msgstr "Trình quản lý tác vụ"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.logomenu/contents/ui/main.qml
+msgid "NozaOS menu"
+msgstr "Menu NozaOS"

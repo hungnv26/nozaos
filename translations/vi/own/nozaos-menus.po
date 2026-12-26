@@ -40,3 +40,39 @@ msgstr "Trong menu Bắt đầu và trong Tất cả ứng dụng. Việc bạn 
 #. system_files/usr/lib64/qt6/qml/org/nozaos/menus/MostUsedChoices.qml
 msgid "Clear most used apps and recent files"
 msgstr "Xoá ứng dụng dùng nhiều nhất và tệp gần đây"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/PowerActions.qml
+msgid "Sleep"
+msgstr "Ngủ"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/PowerActions.qml
+msgid "Hibernate"
+msgstr "Ngủ đông"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/PowerActions.qml
+msgid "Update and restart"
+msgstr "Cập nhật và khởi động lại"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/PowerActions.qml
+msgid "Restart"
+msgstr "Khởi động lại"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/PowerActions.qml
+msgid "Update and shut down"
+msgstr "Cập nhật và tắt máy"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/PowerActions.qml
+msgid "Shut down"
+msgstr "Tắt máy"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/PowerActions.qml
+msgid "Lock"
+msgstr "Khoá"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/PowerActions.qml
+msgid "Sign out"
+msgstr "Đăng xuất"
+
+#. system_files/usr/lib64/qt6/qml/org/nozaos/menus/PowerActions.qml
+msgid "Switch user"
+msgstr "Đổi người dùng"

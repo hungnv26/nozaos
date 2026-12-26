@@ -23,7 +23,6 @@ import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as KirigamiComponents
 import org.kde.coreaddons as KCoreAddons
 import org.kde.plasma.plasma5support as P5Support
-import org.kde.plasma.private.sessions as Sessions
 import org.nozaos.menus as Menus
 
 FocusScope {
@@ -202,50 +201,16 @@ FocusScope {
         { name: i18n("NozaOS Tips"), icon: "nozaos-tips", command: "plasma-welcome", bin: false }
     ]
 
-    readonly property var powerChoices: {
-        const choices = [];
-        if (session.canSuspend) {
-            choices.push({ text: i18n("Sleep"), icon: "system-suspend", run: () => menu.leave(() => session.suspend()) });
-        }
-        if (session.canHibernate) {
-            choices.push({ text: i18n("Hibernate"), icon: "system-suspend-hibernate", run: () => menu.leave(() => session.hibernate()) });
-        }
-        // "Skip" leaves out the question whether to; an app with unsaved
-        // work still asks.
-        if (session.canReboot) {
-            choices.push({
-                text: updateWaits ? i18n("Update and restart") : i18n("Restart"),
-                icon: "system-reboot",
-                run: () => menu.leave(() => session.requestReboot(Sessions.SessionManagement.ConfirmationMode.Skip))
-            });
-        }
-        if (session.canShutdown) {
-            choices.push({
-                text: updateWaits ? i18n("Update and shut down") : i18n("Shut down"),
-                icon: "system-shutdown",
-                run: () => menu.leave(() => session.requestShutdown(Sessions.SessionManagement.ConfirmationMode.Skip))
-            });
-        }
-        return choices;
+    // The same lines as in the logo menu of the Minimal look, each closing
+    // this menu first.
+    function leaving(lines: var): var {
+        return lines.map(line => ({ text: line.text, icon: line.icon, run: () => menu.leave(line.run) }));
     }
 
-    readonly property var accountChoices: {
-        const choices = [{ text: i18n("Change account settings"), icon: "user-properties", run: () => menu.start("systemsettings kcm_nozaos_accounts") }];
-        if (session.canLock) {
-            choices.push({ text: i18n("Lock"), icon: "system-lock-screen", run: () => menu.leave(() => session.lock()) });
-        }
-        if (session.canLogout) {
-            choices.push({
-                text: i18n("Sign out"),
-                icon: "system-log-out",
-                run: () => menu.leave(() => session.requestLogout(Sessions.SessionManagement.ConfirmationMode.Skip))
-            });
-        }
-        if (session.canSwitchUser) {
-            choices.push({ text: i18n("Switch user"), icon: "system-switch-user", run: () => menu.leave(() => session.switchUser()) });
-        }
-        return choices;
-    }
+    readonly property var powerChoices: leaving(actions.power)
+    readonly property var accountChoices: [
+        { text: i18n("Change account settings"), icon: "user-properties", run: () => menu.start("systemsettings kcm_nozaos_accounts") }
+    ].concat(leaving(actions.account))
 
     // Closes the menu first, so that it is not in the picture when the PC
     // wakes up or the screen is unlocked.
@@ -254,8 +219,9 @@ FocusScope {
         action();
     }
 
-    Sessions.SessionManagement {
-        id: session
+    Menus.PowerActions {
+        id: actions
+        updateWaits: menu.updateWaits
     }
 
     Places {
@@ -376,7 +342,7 @@ FocusScope {
             Layout.margins: menu.pad
             Layout.bottomMargin: Kirigami.Units.largeSpacing
             implicitHeight: Kirigami.Units.gridUnit * 2.5
-            radius: height / 2
+            radius: Menus.Look.corner(height / 2)
             color: Qt.alpha(Kirigami.Theme.textColor, 0.06)
             border.width: 1
             border.color: searchField.activeFocus ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.12)
@@ -595,7 +561,7 @@ FocusScope {
                 Layout.fillWidth: true
                 Layout.topMargin: Kirigami.Units.largeSpacing
                 implicitHeight: placesRow.implicitHeight + Kirigami.Units.smallSpacing * 2
-                radius: Kirigami.Units.cornerRadius * 2
+                radius: Menus.Look.corner(Kirigami.Units.cornerRadius * 2)
                 color: Qt.alpha(Kirigami.Theme.textColor, 0.05)
 
                 RowLayout {
@@ -833,7 +799,7 @@ FocusScope {
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: Kirigami.Units.cornerRadius * 1.5
+                    radius: Menus.Look.corner(Kirigami.Units.cornerRadius * 1.5)
                     color: Kirigami.Theme.highlightColor
                     opacity: accountMouse.pressed ? 0.28 : accountMouse.containsMouse || accountButton.activeFocus || menu.openList === "account" ? 0.16 : 0
                 }

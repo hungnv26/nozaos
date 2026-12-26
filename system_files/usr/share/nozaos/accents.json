@@ -1,0 +1,22 @@
+{
+    "blue": {
+        "label": "Blue",
+        "light": "#2b5c97",
+        "dark": "#93bdee"
+    },
+    "graphite": {
+        "label": "Graphite",
+        "light": "#444c57",
+        "dark": "#cdd3db"
+    },
+    "pine": {
+        "label": "Pine",
+        "light": "#2c6a56",
+        "dark": "#86c9b1"
+    },
+    "copper": {
+        "label": "Copper",
+        "light": "#96522a",
+        "dark": "#e6ac84"
+    }
+}

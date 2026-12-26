@@ -1,0 +1,24 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NozaOS"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "Search apps, files, and settings in the middle of the screen",
+        "Description[vi]": "Tìm ứng dụng, tệp và cài đặt ở giữa màn hình",
+        "Icon": "search",
+        "Id": "org.nozaos.search",
+        "License": "Apache-2.0",
+        "Name": "Search",
+        "Name[vi]": "Tìm kiếm",
+        "Version": "1.0",
+        "Website": "https://github.com/hungnv26/nozaos"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ]
+}

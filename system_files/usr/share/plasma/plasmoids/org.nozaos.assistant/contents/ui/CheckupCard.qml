@@ -13,6 +13,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.nozaos.menus as Menus
 import org.kde.plasma.components as PlasmaComponents
 
 Column {
@@ -61,7 +62,7 @@ Column {
     Rectangle {
         width: parent.width
         height: content.implicitHeight + 2 * card.pad
-        radius: Kirigami.Units.cornerRadius * 2
+        radius: Menus.Look.corner(Kirigami.Units.cornerRadius * 2)
         color: Kirigami.Theme.backgroundColor
         border.width: 1
         border.color: Qt.alpha(Kirigami.Theme.textColor, 0.2)
