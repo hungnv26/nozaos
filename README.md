@@ -8,7 +8,7 @@ It is an image-based system built on [Fedora Kinoite](https://fedoraproject.org/
 
 ## Status
 
-Early, but installable. The image has NozaOS branding, light and dark themes, its own window frames, icon set and start menu, a Settings app grouped the way Windows users expect, and Wine for running Windows programs. Still to come: final wallpapers, a Settings app of its own, and testing on a range of real PCs. The AI assistant's first stage is in the image: it needs an AI service you choose, online or on another computer on your network, because no model runs on the PC itself yet.
+Early, but installable. The image has NozaOS branding, light and dark themes, its own window frames, icon set and start menu, a Settings app grouped the way Windows users expect, and Wine for running Windows programs. Still to come: final wallpapers, a Settings app of its own, and testing on a range of real PCs. A second look called Minimal (a bar at the top, a dock at the bottom and square corners, in light and dark) is built and has been seen on a test laptop; it is not in a published build or in the ISOs yet. The AI assistant's first stage is in the image: it needs an AI service you choose, online or on another computer on your network, because no model runs on the PC itself yet.
 
 ## Direction: an AI agent built into Linux
 
@@ -70,6 +70,26 @@ All paths are under `system_files/`.
 | `etc/xdg/kwinrc` | Which window frame is the default, the order of the title bar buttons, and the Alt+Tab switcher |
 
 A user who picks other settings in System Settings overrides all of these for their own account. The taskbar layout applies when an account is first set up; later changes to it do not reach existing accounts.
+
+### A second look: Minimal
+
+Not in a published build yet. It is built, and has been seen working on a test laptop in English and Vietnamese; what was seen and what was not is in section 21 of `changeplan.md`.
+
+Today's look, called Standard, stays the default: a taskbar at the bottom with the start menu, and round corners. Minimal is a choice a person makes for their own account:
+
+- a slim bar at the top with the logo's menu (About this PC, Settings, Store, Task Manager, sleep, restart, shut down, lock, sign out), the open app's menus, the system tray, search and the clock;
+- a dock at the bottom with All apps, the Ask NozaOS box, pinned and open apps and the Recycle Bin;
+- a search in the middle of the screen, opened with the Windows key, in place of the start menu;
+- square corners, window buttons as three small squares on the left, fine-line icons and a wallpaper of misty hills;
+- light and dark, and four accent colours: blue, graphite, pine and copper.
+
+The switch is the Look page in Settings > Personalization, or `nozaos-look set minimal dark` (`nozaos-look get` prints what is set). A switch takes a few seconds and open windows stay open. Each look keeps its own bars and pinned apps, a wallpaper the person chose is never replaced, and the keyboard shortcuts are the same in both. The menus, the search and the assistant are the same programs in both looks.
+
+What does not change: apps from other makers keep their own icons; Settings, Firefox and LibreOffice keep their menus in their own window; the login screen is the same in both looks. The assistant changes light and dark inside the look a person has and can open the Look page; asking it to switch the look itself was left out. Not tried yet: signing out and in, and after an update.
+
+The layout may resemble other desktops with a top bar and a dock; no other maker's name, logo, icons, wallpapers or fonts are used. The font is Inter.
+
+The files come with the build that brings the look: two more global themes (`org.nozaos.minimal.light.desktop`, `org.nozaos.minimal.dark.desktop`), the colour schemes `NozaOSMinimal*.colors`, the icon themes `NozaOS-minimal` and `NozaOS-minimal-dark`, window frames of the same names, the wallpaper `NozaOS-minimal`, the bars' template `org.nozaos.desktop.minimal`, the command `usr/bin/nozaos-look`, and `app_style/`, a widget style that makes buttons and fields inside apps square.
 
 ## Desktop files
 
