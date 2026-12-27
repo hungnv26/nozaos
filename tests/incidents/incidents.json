@@ -252,5 +252,24 @@
         "has": "check \"Marking a start-up as good does not fail\""
       }
     ]
+  },
+  {
+    "id": "2026-12-27-libreoffice-closed-itself-while-opening",
+    "what": "On the test PC LibreOffice closed itself within a second of opening, with or without a document, in both looks: \"Failed to load /run/host/share/icons/NozaOS/inherited/status/64/image-missing.svg\". It was found by reading the PC's list of crashes, not by a check.",
+    "cause": "NozaOS's icon sets link to Breeze's icons, and the links started with /usr/share/icons. An app from the Store sees the icon sets under /run/host, where such a link leads nowhere. When the picture for a missing icon is missing too, the program ends itself.",
+    "guards": [
+      {
+        "file": "build_files/tweaks.sh",
+        "has": "ln -sr \"${parent_dir}/${file}\" \"${dir}/inherited/${file}\""
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"The icons also reach apps from the Store\""
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"LibreOffice opens and stays open\""
+      }
+    ]
   }
 ]

@@ -364,6 +364,50 @@ specific_icons() {
     [[ "$(kiconfinder6 folder-documents 2> /dev/null)" == /usr/share/icons/NozaOS*/places/* ]]
 }
 check "Settings pages, Wi-Fi strength, the sound volume and New Folder show their own icons" specific_icons
+# Apps from the Store see the icon sets in another place, where a link that
+# starts with /usr leads nowhere. LibreOffice ended itself over one of them.
+icons_reach_store_apps() {
+    local status=0 found
+    found="$(find /usr/share/icons/NozaOS* -type l -lname '/*' | wc -l)"
+    ((found == 0)) || { echo "${found} links are not relative"; status=1; }
+    found="$(find /usr/share/icons/NozaOS* -xtype l | wc -l)"
+    ((found == 0)) || { echo "${found} links lead nowhere"; status=1; }
+    [[ -s /usr/share/icons/NozaOS/inherited/status/64/image-missing.svg ]] || { echo "no picture for a missing icon"; status=1; }
+    found="$(awk '
+        function done() { if (folder != "" && !size) print FILENAME ": " folder }
+        FNR == 1 { folder = "" }
+        /^\[/ { done(); folder = ($0 == "[Icon Theme]" ? "" : $0); size = 0 }
+        /^Size=/ { size = 1 }
+        ENDFILE { done(); folder = "" }
+    ' /usr/share/icons/NozaOS*/index.theme)"
+    [[ -z "${found}" ]] || { echo "folders without a size:"; echo "${found}"; status=1; }
+    return "${status}"
+}
+check "The icons also reach apps from the Store" icons_reach_store_apps
+# With settings of its own, so nobody's documents or settings are touched.
+libreoffice_stays_open() {
+    local out pid status=0
+    if ! flatpak info org.libreoffice.LibreOffice > /dev/null 2>&1; then
+        echo "LibreOffice is not here yet, so it was not opened"
+        return 0
+    fi
+    out="$(mktemp -d)"
+    flatpak run --instance-id-fd=3 org.libreoffice.LibreOffice --norestore \
+        -env:UserInstallation=file:///tmp/nozaos-check --writer 3> "${out}/id" > "${out}/said" 2>&1 &
+    pid=$!
+    sleep 15
+    if kill -0 "${pid}" 2> /dev/null; then
+        flatpak kill "$(cat "${out}/id")"
+    else
+        echo "it closed itself while opening:"
+        grep -vE '^$|no size field' "${out}/said" | tail -n 3
+        status=1
+    fi
+    wait "${pid}" 2> /dev/null
+    rm -rf "${out}"
+    return "${status}"
+}
+check "LibreOffice opens and stays open" libreoffice_stays_open
 if ((installed)); then
     check "The system disk has a name" system_disk_named
 fi

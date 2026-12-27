@@ -1209,3 +1209,14 @@ looked at in two looks.
 - **2026-12-27, a PC put in Minimal by a pushed copy keeps the round app style**, because the square
   one is not part of the copy and the look then saves the ordinary one. Put right by hand on the
   X280. A PC that gets Minimal with an update has both from the start.
+- **2026-12-27, the X280 seen in the released version after signing in:** the desktop opens in
+  Minimal, apps have square corners, the Look page shows both looks, Files has its menus in the
+  top bar, no service failed.
+- **2026-12-27, LibreOffice closed itself while opening** on the X280, in both looks. The links
+  from NozaOS's icon sets to Breeze's started with `/usr`, which leads nowhere for an app from the
+  Store. They are relative now, and folders Breeze gives no size are left out
+  (`build_files/tweaks.sh`). Two checks added; on the X280 both fail with the old code and pass
+  with the new. Not in a build yet. Why it opened there on 25 December is not known.
+- **2026-12-27, seen and left alone:** the helper that draws file previews (KDE's `kioworker`)
+  sometimes crashes while it shuts down, after a Files window was closed. Nothing on the screen
+  is lost.

@@ -255,7 +255,13 @@ unhide_inherited_icons() {
             }
             for (i = 1; i <= total; i++) if (name(files[i]) in wanted) print files[i]
         }
-    ' | sort > "${list}"
+    ' | sort | awk '
+        # Breeze has files in a few folders its own index does not describe.
+        # Nothing shows those, and programs complain about a folder without a size.
+        NR == FNR { if (/^\[/) described[substr($0, 2, index($0, "]") - 2)] = 1; next }
+        { folder = $0; sub(/\/[^\/]*$/, "", folder) }
+        folder in described
+    ' "${parent_dir}/index.theme" - > "${list}"
     if [[ ! -s "${list}" ]]; then
         echo "unhide_inherited_icons: found nothing to link in $1" >&2
         return 1
@@ -263,7 +269,10 @@ unhide_inherited_icons() {
 
     while IFS= read -r file; do
         mkdir -p "${dir}/inherited/$(dirname "${file}")"
-        ln -s "${parent_dir}/${file}" "${dir}/inherited/${file}"
+        # Relative, or the link leads nowhere for an app from the Store: it sees
+        # these folders in another place (/run/host/share/icons). LibreOffice
+        # closed itself while opening, because of one such picture.
+        ln -sr "${parent_dir}/${file}" "${dir}/inherited/${file}"
     done < "${list}"
 
     # List the new folders in the set's index, each described as Breeze
