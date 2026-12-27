@@ -198,7 +198,10 @@ desktop_is_empty() {
     # An account in use on a PC has the desktop its owner made of it; what a
     # new account would get is in /etc/skel.
     ((on_pc)) && folder="/etc/skel/Desktop"
-    found="$(find "${folder}" -mindepth 1 2> /dev/null)"
+    # The desktop keeps the icon of this folder in a hidden file of its own there,
+    # which nobody sees. Left out at the owner's word (2026-12-27); any other
+    # file counts, hidden or not.
+    found="$(find "${folder}" -mindepth 1 ! -path "${folder}/.directory" 2> /dev/null)"
     [[ -z "${found}" ]] || { echo "on the desktop: ${found}"; return 1; }
 }
 start_menu_has_the_places() {

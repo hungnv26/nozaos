@@ -1195,3 +1195,9 @@ looked at in two looks.
   (`output/mockup-minimal`), not in the repo.
 - **2026-12-26, section 21 built** at the user's word, from the tryout to the user guide, and
   seen on the X280. What was seen and what was not is in the section.
+- **2026-12-27, "A new user gets an empty desktop"** no longer counts `~/Desktop/.directory`, the
+  hidden file with the folder's icon, at the owner's word. It had failed the last startup tests
+  although the desktop was empty. Any other file there, hidden or not, still fails it: tried with
+  a shortcut, a hidden file and a `.directory` one folder down.
+- **2026-12-27, the Look page was gone from the X280** after a restart: the Minimal look was only a
+  pushed copy there, which a restart takes away. The work was pushed to GitHub the same day.
