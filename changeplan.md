@@ -1201,3 +1201,11 @@ looked at in two looks.
   a shortcut, a hidden file and a `.directory` one folder down.
 - **2026-12-27, the Look page was gone from the X280** after a restart: the Minimal look was only a
   pushed copy there, which a restart takes away. The work was pushed to GitHub the same day.
+- **2026-12-27, the Minimal look is in the released image** (`45bd608`, both versions). The startup
+  test passed 187 of 187, with the Minimal checks in it for the first time, and its pictures were
+  looked at: Minimal on, its search, its assistant panel, and Standard back again. The X280 was
+  updated and restarted into it: the Look and Taskbar pages are listed, the square app style is in
+  place, no service failed. Not seen there yet: the screen after signing in.
+- **2026-12-27, a PC put in Minimal by a pushed copy keeps the round app style**, because the square
+  one is not part of the copy and the look then saves the ordinary one. Put right by hand on the
+  X280. A PC that gets Minimal with an update has both from the start.
