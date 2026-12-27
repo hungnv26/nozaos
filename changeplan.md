@@ -1220,3 +1220,11 @@ looked at in two looks.
 - **2026-12-27, seen and left alone:** the helper that draws file previews (KDE's `kioworker`)
   sometimes crashes while it shuts down, after a Files window was closed. Nothing on the screen
   is lost.
+- **2026-12-27, the LibreOffice fix is released** (`0b3f787`, both versions). The startup test
+  passed 189 of 189. The X280 was updated and restarted into it: no icon link leads nowhere, and
+  LibreOffice's sandbox reaches the picture in all four sets. Seen there after signing in, in
+  Minimal: a Word file in Writer and an empty sheet in Calc open and stay open, no crash.
+- **2026-12-27, open: the startup test's four "dark" pictures are in light mode**, in this run and
+  the one before. The window the "All apps" check opens ("Popup check") is still open after the
+  checks have finished, and the command that switches to dark is typed into it instead of the
+  terminal. Why it does not close is not known. The checks themselves are not affected.
