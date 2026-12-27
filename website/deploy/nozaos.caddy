@@ -14,6 +14,17 @@ nozaos.com {
 	@oldvi path /vi /vi/
 	redir @oldvi / 302
 
+	# The private statistics page for the sites on this box (nozaos.com,
+	# blml.app, chat.blml.app). stats/make_stats.py writes it every hour into
+	# /opt/nozaos/site/stats; nobody sees it without the name and password in
+	# stats-users.inc, a file that is only on the server and is written by
+	# /opt/nozaos/stats/set-password.sh.
+	@stats path /stats /stats/*
+	basic_auth @stats {
+		import /etc/caddy/sites/stats-users.inc
+	}
+	header @stats X-Robots-Tag "noindex, nofollow"
+
 	reverse_proxy nozaos-web:8080
 
 	header {

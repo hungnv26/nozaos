@@ -1,0 +1,7 @@
+[Unit]
+Description=Write the private statistics page for the sites on this server
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/nozaos/stats/make_stats.py
+Nice=10
