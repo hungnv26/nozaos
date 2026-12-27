@@ -138,7 +138,7 @@ KCM.SimpleKCM {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     opacity: 0.8
-                    text: i18n("A hidden taskbar comes back when you move the mouse to the bottom edge of the screen. In the Minimal look this is about the dock.")
+                    text: i18n("A hidden taskbar comes back when you push the mouse against the bottom edge of the screen. In the Minimal look this is about the dock: push in the middle, where it was.")
                 }
 
                 HideWay {

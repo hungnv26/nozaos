@@ -105,7 +105,7 @@ vẫn giữ nguyên. Chưa thử với một Windows thật.
 - **Tìm kiếm:** gõ trong menu Bắt đầu, hoặc nhấn Win+S. Nếu muốn có thêm nút tìm kiếm
   trên thanh tác vụ, hãy bật nó trong **Cài đặt > Cá nhân hoá > Thanh tác vụ**.
 - **Để cửa sổ dùng hết chiều cao màn hình,** hãy cho thanh tác vụ ẩn đi: cũng trên trang đó,
-  chọn **Khi cửa sổ cần chỗ** hoặc **Luôn luôn**. Thanh hiện lại khi bạn đưa chuột xuống mép
+  chọn **Khi cửa sổ cần chỗ** hoặc **Luôn luôn**. Thanh hiện lại khi bạn đẩy chuột vào mép
   dưới màn hình.
 - **Tệp:** Win+E. **Cài đặt:** Win+I. **Trình quản lý tác vụ:** Ctrl+Shift+Esc.
   **Chạy và tìm kiếm:** Win+R hoặc Win+S. **Mọi cửa sổ đang mở:** Win+Tab.
@@ -133,8 +133,8 @@ NozaOS bắt đầu với diện mạo **Tiêu chuẩn**: thanh tác vụ ở d�
   đặt, Cửa hàng, Ngủ, Khởi động lại, Tắt máy, Khoá và Đăng xuất. Bên cạnh là các menu của ứng
   dụng đang dùng; Firefox, LibreOffice và một số ứng dụng khác giữ menu trong cửa sổ của
   chúng. Thanh ứng dụng có tất cả ứng dụng, Hỏi NozaOS, các ứng dụng của bạn và Thùng rác. Thanh
-  này trượt đi khi có cửa sổ nằm trên chỗ của nó; đưa chuột xuống mép dưới để thấy lại, hoặc
-  giữ nó luôn hiện trong Cài đặt > Cá nhân hoá > Thanh tác vụ. Ba
+  này trượt đi khi có cửa sổ nằm trên chỗ của nó; đẩy chuột vào giữa mép dưới để thấy lại,
+  hoặc giữ nó luôn hiện trong Cài đặt > Cá nhân hoá > Thanh tác vụ. Ba
   ô vuông ở góc trên bên trái của cửa sổ dùng để đóng, thu nhỏ và phóng to cửa sổ.
 - **Phím tắt giống nhau ở cả hai diện mạo.** Chỉ có phím Windows mở thứ khác: trong diện mạo
   Tối giản, đó là ô tìm kiếm ở giữa màn hình.

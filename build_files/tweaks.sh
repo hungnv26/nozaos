@@ -99,6 +99,11 @@ hide_app org.kde.krfb.desktop                      # shares the screen; Settings
 hide_app fcitx5-configtool.desktop                 # Settings has this as "Input Method"
 hide_app org.kde.kwalletmanager.desktop            # the store of saved passwords
 sed -i 's/^Icon=start-here-kde-plasma$/Icon=nozaos-tips/' /usr/share/applications/org.kde.plasma-welcome.desktop
+# These name the picture of a thing (a camera, a keyboard), which has no tile
+# of its own among the other apps.
+sed -i 's/^Icon=camera-photo$/Icon=accessories-camera/' /usr/share/applications/org.kde.plasma.camera.desktop
+sed -i 's/^Icon=preferences-desktop-emoticons$/Icon=nozaos-emoji/' /usr/share/applications/org.kde.plasma.emojier.desktop
+sed -i 's/^Icon=input-keyboard$/Icon=nozaos-keyboard/' /usr/share/applications/kbd-layout-viewer5.desktop
 
 ### Shortcuts
 # Plasma's shortcut service takes an app's default keys from the app's two

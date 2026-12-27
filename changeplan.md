@@ -736,6 +736,14 @@ of misty hills. In light and dark.
   image when it is built and for apps from the Store when they are installed. On the X280 17
   apps of the image and 11 from the Store. Left as they are: Files (a folder in Standard), web
   apps, whose icon is a picture file, and pictures that programs show inside their own windows.
+- **Gone through again in Minimal** (asked for by the user on 2026-12-27), light and dark, on the
+  X280: the three ways of hiding, the dock coming back for a mouse pushed against the edge, All
+  apps, Ask NozaOS and the Recycle Bin from a hidden dock, full screen, a dock made anew, and
+  going to Standard and back. Four things were wrong and are fixed. Eight apps stood on no tile
+  because they used the picture of a thing (Camera, This PC, Cloud drives, the assistant and
+  others). Wine's pictures had specks beside their tile. Settings said "the bottom edge", while
+  the dock answers only in the middle, where it was. In a small panel the assistant's
+  suggestions lay under the check-ups. A check now looks for apps without a tile.
 - **Not seen:** the look after signing out and in (needs the user's password), after an update,
   and the new checks on a booted system (they run with the next build that is pushed). The
   same checks were run by hand on the X280 and passed. Apps from other

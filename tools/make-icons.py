@@ -334,6 +334,21 @@ def g_lines(c):
     return line("M-8.5 -6.5H8.5M-8.5 0H8.5M-8.5 6.5H2.5", c, 3.2)
 
 
+def g_chat(c):
+    return fill("M-9 -9H9A3 3 0 0 1 12 -6V4A3 3 0 0 1 9 7H1L-5 12V7H-9A3 3 0 0 1 -12 4V-6A3 3 0 0 1 -9 -9z", c)
+
+
+def g_smile(c, eyes):
+    return (dot(0, 0, 11.5, c) + dot(-4, -3, 1.6, eyes) + dot(4, -3, 1.6, eyes)
+            + line("M-5.6 3A6.4 6.4 0 0 0 5.6 3", eyes, 1.9))
+
+
+def g_keys(c, bg):
+    return (fill(rr(-13, -8, 26, 16, 2.6), c)
+            + "".join(dot(x, y, 1.25, bg) for y in (-4, -0.2) for x in (-9, -4.5, 0, 4.5, 9))
+            + line("M-5.5 4.200H5.5", bg, 1.9))
+
+
 def g_exclaim(c):
     return fill(rr(-1.8, -10, 3.6, 13, 1.8), c) + dot(0, 7.6, 2.2, c)
 
@@ -1021,6 +1036,14 @@ APPS = {
     "nozaos-windows-apps": (lambda: app(BRAND, lambda c: g_window(c, play=True)), []),
     "nozaos-tips": (tips, []),
     "nozaos-all-apps": (all_apps, []),
+    "nozaos-assistant": (lambda: app(BRAND, g_chat), []),
+    "nozaos-report-problem": (lambda: app(("#ff8d5e", "#e6432a"), g_exclaim, scale=1.3), []),
+    "nozaos-emoji": (lambda: tile(("#ffc94d", "#f09a0c"), lambda bg: g_smile(WHITE, "#d98200")), []),
+    "nozaos-keyboard": (lambda: tile(("#8a96ab", "#525e74"), lambda bg: g_keys(WHITE, "#5d6a80")), []),
+    # Pictures of things in this look, as on Windows; tiles in the Minimal one.
+    "nozaos-this-pc": (computer, []),
+    "nozaos-cloud-drives": (lambda: folder(g_cloud), []),
+    "nozaos-import-windows": (lambda: folder(g_download), []),
 }
 
 CODE = ["text-x-c++src", "text-x-chdr", "text-x-c++hdr", "text-x-objcsrc", "text-x-objchdr",

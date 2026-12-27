@@ -26,8 +26,8 @@ msgid "Hide the taskbar"
 msgstr "Ẩn thanh tác vụ"
 
 #. settings_pages/taskbar/ui/main.qml
-msgid "A hidden taskbar comes back when you move the mouse to the bottom edge of the screen. In the Minimal look this is about the dock."
-msgstr "Thanh tác vụ đang ẩn hiện lại khi bạn đưa chuột xuống mép dưới màn hình. Trong diện mạo Tối giản, đây là thanh ứng dụng."
+msgid "A hidden taskbar comes back when you push the mouse against the bottom edge of the screen. In the Minimal look this is about the dock: push in the middle, where it was."
+msgstr "Thanh tác vụ đang ẩn hiện lại khi bạn đẩy chuột vào mép dưới màn hình. Trong diện mạo Tối giản, đây là thanh ứng dụng: hãy đẩy ở giữa, chỗ của thanh."
 
 #. settings_pages/taskbar/ui/main.qml
 msgid "Never"

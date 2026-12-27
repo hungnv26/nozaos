@@ -146,9 +146,14 @@ def from_drawing(data, at, side):
     group = ElementTree.Element(f"{{{SVG}}}g", {key: text for key, text in root.attrib.items() if key in (
         "fill", "stroke", "style", "class", "fill-rule", "stroke-width", "stroke-linecap", "stroke-linejoin", "opacity", "color")})
     group.set("transform", f"translate({x:g} {y:g}) scale({scale:g})")
+    # Some makers keep other sizes of the picture beside the page (Wine does).
+    # A drawing of its own cuts them off; in here a mask has to.
+    left, top, w, h = (f"{part:g}" for part in (box[0] * scale + x, box[1] * scale + y, box[2] * scale, box[3] * scale))
+    page = (f'<mask id="nozaos-page" maskUnits="userSpaceOnUse" x="{left}" y="{top}" width="{w}" height="{h}">'
+            f'<rect x="{left}" y="{top}" width="{w}" height="{h}" fill="#ffffff"/></mask>')
     # What a drawing program noted for itself stays behind.
     group.extend(part for part in root if str(part.tag).startswith(f"{{{SVG}}}") and part.tag != f"{{{SVG}}}metadata")
-    return ElementTree.tostring(group, encoding="unicode")
+    return f'{page}<g mask="url(#nozaos-page)">{ElementTree.tostring(group, encoding="unicode")}</g>'
 
 
 def from_picture(data, at, side):

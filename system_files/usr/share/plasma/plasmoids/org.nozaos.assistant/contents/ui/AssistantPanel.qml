@@ -265,6 +265,13 @@ PlasmaExtras.Representation {
             }
 
             ColumnLayout {
+                id: welcome
+
+                // In a panel that was made small, the suggestions leave first
+                // and then the picture; they would lie over what is around them.
+                readonly property bool roomy: parent.height >= Kirigami.Units.gridUnit * 18
+                readonly property bool cramped: parent.height < Kirigami.Units.gridUnit * 13
+
                 anchors.centerIn: parent
                 width: parent.width - Kirigami.Units.gridUnit * 4
                 visible: panel.empty && panel.assistant.service !== "starting"
@@ -272,7 +279,8 @@ PlasmaExtras.Representation {
 
             PlasmaExtras.PlaceholderMessage {
                 Layout.fillWidth: true
-                iconName: panel.unreachable ? "data-warning" : "dialog-messages"
+                iconName: welcome.cramped ? ""
+                    : panel.unreachable ? "data-warning" : "dialog-messages"
                 text: panel.unreachable ? i18n("The AI service is not running on this PC.")
                     : panel.assistant.configured ? i18n("How can I help?")
                     : i18n("The assistant is not set up yet.")
@@ -284,7 +292,7 @@ PlasmaExtras.Representation {
 
                 // Three things to try, for someone who has not asked yet.
                 Repeater {
-                    model: panel.ready && panel.assistant.configured
+                    model: welcome.roomy && panel.ready && panel.assistant.configured
                         ? [i18n("Turn on dark mode"), i18n("Why is my PC slow?"), i18n("Open Files")] : []
 
                     PlasmaComponents.Button {

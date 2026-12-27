@@ -112,11 +112,20 @@ class Tiles(unittest.TestCase):
         self.app(self.system, "wide", DRAWING.format(box="10 0 200 100"), "scalable", "svg")
         tool.main(["--system"])
         for name in ("plain", "packed"):
-            group = self.read(f"scalable/{name}.svg").find(GROUP)
+            group = self.read(f"scalable/{name}.svg").find(f"{GROUP}/{GROUP}")
             self.assertEqual(group.get("transform"), "translate(13.5 13.5) scale(0.37)")
             self.assertEqual(group.get("fill"), "red")
             self.assertEqual([part.tag.partition("}")[2] for part in group], ["circle"])
-        self.assertEqual(self.read("scalable/wide.svg").find(GROUP).get("transform"), "translate(11.65 22.75) scale(0.185)")
+        self.assertEqual(self.read("scalable/wide.svg").find(f"{GROUP}/{GROUP}").get("transform"), "translate(11.65 22.75) scale(0.185)")
+
+    def test_what_lies_beside_a_drawing_s_page_is_cut_off(self):
+        """Wine keeps the smaller sizes of its pictures there."""
+        inside = tool.from_drawing(b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 256 256"><rect x="272" y="220" '
+                                   b'width="48" height="48"/></svg>', 12, 40)
+        root = ElementTree.fromstring(f'<svg xmlns="{tool.SVG}">{inside}</svg>')
+        page = root.find(f"{{{tool.SVG}}}mask")[0]
+        self.assertEqual([float(page.get(key)) for key in ("x", "y", "width", "height")], [12, 12, 40, 40])
+        self.assertEqual(root.find(GROUP).get("mask"), "url(#nozaos-page)")
 
     def test_what_gets_no_tile(self):
         self.app(self.system, "systemsettings", png(128))  # NozaOS has a drawing
@@ -177,6 +186,19 @@ class AsShipped(unittest.TestCase):
                 self.assertIn(f"tiles/{size}", index.partition("Directories=")[2].partition("\n")[0].split(","))
                 self.assertIn(f"\n[tiles/{size}]\n", index)
                 self.assertEqual((SHARE / f"nozaos/icon-tiles/{theme}/{size}.svg").read_text(encoding="utf-8").count("<!-- logo "), 1)
+
+    def test_nozaos_s_own_apps_are_tiles_in_the_minimal_look(self):
+        """Not the picture of a thing, such as a computer or a folder, which
+        has no tile there. A name with no picture gets its tile on the PC."""
+        drawn = {part: {path.stem for path in (SHARE / f"icons/NozaOS-minimal/{part}/scalable").glob("*.svg")}
+                 for part in ("apps", "places", "devices", "mimetypes")}
+        things = (drawn["places"] | drawn["devices"] | drawn["mimetypes"]) - drawn["apps"]
+        self.assertIn("computer", things)
+        for path in sorted((SHARE / "applications").glob("*.desktop")):
+            app = tool.entry(path)
+            if tool.shown(app):
+                with self.subTest(app=path.name):
+                    self.assertNotIn(app["Icon"], things)
 
     def test_it_runs_at_sign_in_and_after_an_install(self):
         self.assertTrue((USER / "graphical-session.target.wants/nozaos-icon-tiles.service").exists())

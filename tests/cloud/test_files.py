@@ -79,8 +79,12 @@ class TheMenuEntry(support.CloudTestCase):
         self.assertEqual(self.entry["Exec"], support.COMMAND.name)
         self.assertEqual(self.entry["Categories"], "Network;Utility;")
         # A plain cloud folder from the desktop's own icons, in the menu
-        # and in the sidebar: never a maker's logo.
-        self.assertEqual(self.entry["Icon"], "folder-cloud")
+        # and in the sidebar: never a maker's logo. The one in the menu has a
+        # name of its own, because the Minimal look puts apps on tiles.
+        self.assertEqual(self.entry["Icon"], "nozaos-cloud-drives")
+        icons = support.REPO / "system_files/usr/share/icons/NozaOS"
+        self.assertEqual((icons / "apps/scalable/nozaos-cloud-drives.svg").read_text(),
+                         (icons / "places/scalable/folder-cloud.svg").read_text())
         self.assertEqual(places.ICON, "folder-cloud")
 
     def test_the_program_can_be_run(self):

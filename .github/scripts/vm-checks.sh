@@ -1834,6 +1834,22 @@ other_apps_on_tiles() {
     systemctl --user is-active --quiet nozaos-icon-tiles.path || { echo "newly installed apps are not noticed"; status=1; }
     return "${status}"
 }
+# And no app in the menus is without one in the Minimal look, where the
+# picture of a thing (a computer, a camera, a folder) stands on no tile.
+every_app_on_a_tile() {
+    python3 - << 'PY'
+import importlib.machinery, importlib.util, pathlib, sys
+loader = importlib.machinery.SourceFileLoader("icon_tiles", "/usr/libexec/nozaos-icon-tiles")
+tool = importlib.util.module_from_spec(importlib.util.spec_from_loader("icon_tiles", loader))
+sys.dont_write_bytecode = True
+loader.exec_module(tool)
+top = pathlib.Path("/usr/share/icons/NozaOS-minimal")
+have = {path.stem for part in ("apps", "tiles") for path in (top / part / "scalable").glob("*.svg")}
+without = sorted(tool.icon_names([pathlib.Path("/usr/share")]) - have)
+print("without a tile:", *without) if without else None
+sys.exit(1 if without else 0)
+PY
+}
 app_from_elsewhere_gets_its_tile() {
     local data="${HOME}/.local/share" name=org.nozaos.tiletest status=1
     mkdir -p "${data}/applications" "${data}/icons/hicolor/scalable/apps"
@@ -1861,6 +1877,7 @@ app_from_elsewhere_gets_its_tile() {
     return "${status}"
 }
 check "Apps of other makers have their logo on a tile" other_apps_on_tiles
+check "Every app in the menus is on a tile in the Minimal look" every_app_on_a_tile
 check "An app installed later gets its tile by itself" app_from_elsewhere_gets_its_tile
 check "The Minimal look has its square app style" square_app_style
 check "Vietnamese: the Look page and the Minimal look's menus" look_in_vietnamese

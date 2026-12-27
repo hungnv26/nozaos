@@ -341,7 +341,7 @@ class TheProgramItself(support.ReportTestCase):
     def test_the_menu_entry(self):
         entry = (support.REPO / "system_files/usr/share/applications/nozaos-report-problem.desktop").read_text(encoding="utf-8")
         for line in ("Name=Report a problem", "Name[vi]=Báo cáo sự cố", "Exec=nozaos-report-problem",
-                     "Icon=tools-report-bug", "Categories=Utility;System;"):
+                     "Icon=nozaos-report-problem", "Categories=Utility;System;"):
             self.assertIn(line + "\n", entry)
         self.assertIn("Comment[vi]=", entry)
         self.assertIn("Keywords[vi]=", entry)
