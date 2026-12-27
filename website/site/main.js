@@ -9,7 +9,7 @@
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     if (next === "dark") root.setAttribute("data-theme", "dark");
     else root.removeAttribute("data-theme");
-    themeColor.setAttribute("content", next === "dark" ? "#070c1c" : "#eef2fd");
+    themeColor.setAttribute("content", next === "dark" ? "#1d2026" : "#f6f8fa");
     try { localStorage.setItem("nozaos-theme", next); } catch (e) {}
   });
 
@@ -19,6 +19,21 @@
     links[i].addEventListener("click", function () {
       if (location.hash) this.href = this.getAttribute("href").split("#")[0] + location.hash;
     });
+  }
+
+  // The first picture can show either look. Standard is what a new PC starts in.
+  var shot = document.querySelector(".shot[data-look]");
+  var lookSwitch = document.querySelector(".lookswitch");
+  if (shot && lookSwitch) {
+    var lookButtons = lookSwitch.querySelectorAll("button");
+    var showLook = function () {
+      shot.setAttribute("data-look", this.getAttribute("data-look"));
+      for (var b = 0; b < lookButtons.length; b++) {
+        lookButtons[b].setAttribute("aria-pressed", lookButtons[b] === this ? "true" : "false");
+      }
+    };
+    for (var b = 0; b < lookButtons.length; b++) lookButtons[b].addEventListener("click", showLook);
+    lookSwitch.hidden = false;
   }
 
   // The assistant's clips. Each point beside the video has a button that
@@ -91,4 +106,50 @@
     }
   };
   for (var d = 0; d < demos.length; d++) setUp(demos[d]);
+})();
+
+// The accent colours in the top bar, and the dock at the bottom.
+(function () {
+  var root = document.documentElement;
+
+  // The four accent colours. Blue is the look's own; a choice is remembered.
+  var swatches = document.querySelectorAll(".accents button");
+  var setAccent = function (name) {
+    if (name === "blue") root.removeAttribute("data-accent");
+    else root.setAttribute("data-accent", name);
+    for (var i = 0; i < swatches.length; i++) {
+      swatches[i].setAttribute("aria-pressed", swatches[i].getAttribute("data-accent") === name ? "true" : "false");
+    }
+  };
+  var pick = function () {
+    var name = this.getAttribute("data-accent");
+    setAccent(name);
+    try { localStorage.setItem("nozaos-accent", name); } catch (e) {}
+  };
+  for (var i = 0; i < swatches.length; i++) swatches[i].addEventListener("click", pick);
+  setAccent(root.getAttribute("data-accent") || "blue");
+
+  // The dock marks the section being read, as a desktop dock marks an open app.
+  var tiles = {}, links = document.querySelectorAll(".dock a[data-for]");
+  for (var k = 0; k < links.length; k++) tiles[links[k].getAttribute("data-for")] = links[k];
+  var mark = function (id) {
+    for (var name in tiles) {
+      if (name === id) tiles[name].setAttribute("aria-current", "true");
+      else tiles[name].removeAttribute("aria-current");
+    }
+  };
+  var sections = document.querySelectorAll("section.block[id]");
+  var waiting = false;
+  var look = function () {
+    waiting = false;
+    var current = "top", middle = window.innerHeight / 2;
+    for (var s = 0; s < sections.length; s++) {
+      if (sections[s].getBoundingClientRect().top <= middle) current = sections[s].id;
+    }
+    mark(current);
+  };
+  window.addEventListener("scroll", function () {
+    if (!waiting) { waiting = true; window.requestAnimationFrame(look); }
+  }, { passive: true });
+  look();
 })();

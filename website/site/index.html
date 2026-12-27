@@ -4,22 +4,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NozaOS: Linux tích hợp AI cho người chuyển từ Windows</title>
-<meta name="description" content="NozaOS là bản phân phối Linux cho máy tính cá nhân có trợ lý AI tích hợp sẵn trong hệ thống, dành cho người chuyển từ Windows: menu Start và thanh tác vụ ở đúng chỗ bạn quen, chạy chương trình Windows qua Wine, trên nền Fedora dạng ảnh hệ thống. Bản thử nghiệm sớm, mã nguồn mở.">
+<title>NozaOS: Linux tích hợp AI cho người chuyển từ Windows hoặc Mac</title>
+<meta name="description" content="NozaOS là hệ điều hành Linux cho máy tính cá nhân, có sẵn trợ lý AI, dành cho người chuyển từ Windows hoặc Mac. Bạn chọn giao diện mình đã quen: thanh tác vụ và menu Bắt đầu, hoặc thanh trên cùng và thanh ứng dụng. Chương trình Windows chạy được nhờ Wine. Hệ thống xây dựng trên nền Fedora. Bản thử nghiệm sớm, mã nguồn mở.">
 <link rel="canonical" href="https://nozaos.com/">
 <link rel="alternate" hreflang="vi" href="https://nozaos.com/">
 <link rel="alternate" hreflang="en" href="https://nozaos.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://nozaos.com/">
-<meta name="theme-color" id="theme-color" content="#eef2fd">
+<meta name="theme-color" id="theme-color" content="#f6f8fa">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="NozaOS">
-<meta property="og:title" content="NozaOS: Linux tích hợp AI cho người chuyển từ Windows">
-<meta property="og:description" content="Hệ điều hành Linux lấy trợ lý AI làm trung tâm: nói điều bạn muốn ngay từ thanh tác vụ, trợ lý sắp xếp tệp, viết tài liệu, cài ứng dụng hoặc kiểm tra máy, trong phạm vi bạn cho phép. Thanh tác vụ và menu Bắt đầu quen thuộc, chạy chương trình Windows qua Wine. Bản thử nghiệm sớm, mã nguồn mở.">
+<meta property="og:title" content="NozaOS: Linux tích hợp AI cho người chuyển từ Windows hoặc Mac">
+<meta property="og:description" content="Hệ điều hành Linux lấy trợ lý AI làm trung tâm: bạn nói điều mình muốn, trợ lý sẽ sắp xếp tệp, soạn tài liệu, cài ứng dụng hoặc kiểm tra máy, trong phạm vi bạn cho phép. Có hai giao diện để chọn: thanh tác vụ và menu Bắt đầu, hoặc thanh trên cùng và thanh ứng dụng. Bản thử nghiệm sớm, mã nguồn mở.">
 <meta property="og:url" content="https://nozaos.com/">
-<meta property="og:image" content="https://nozaos.com/img/og-home2.jpg">
+<meta property="og:image" content="https://nozaos.com/img/og-home3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,13 +30,15 @@
 
 <script>
   // The page opens in the light theme, like NozaOS itself. A visitor who
-  // picked dark with the switch gets dark again; apply that before the page
-  // paints.
+  // picked dark with the switch, or another accent colour, gets that again;
+  // apply it before the page paints.
   (function () {
     try {
+      var accent = localStorage.getItem("nozaos-accent");
+      if (accent && accent !== "blue") document.documentElement.setAttribute("data-accent", accent);
       if (localStorage.getItem("nozaos-theme") === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
-        document.getElementById("theme-color").setAttribute("content", "#070c1c");
+        document.getElementById("theme-color").setAttribute("content", "#1d2026");
       }
     } catch (e) {}
   })();
@@ -51,24 +53,30 @@
 <div class="bar-holder">
   <header class="bar">
     <a class="brand" href="/" aria-label="Trang chủ NozaOS">
-      <img class="only-light" src="/img/logo.svg" width="138" height="30" alt="NozaOS">
-      <img class="only-dark" src="/img/logo-dark.svg" width="138" height="30" alt="NozaOS">
+      <svg viewBox="399.8 215.3 1198.4 1198.4" aria-hidden="true"><path class="m1" d="M680.5 424.38 L670.5 425.39 L654.5 428.82 L641.07 433.5 L630.19 438.5 L571.5 473.63 L500.5 515.25 L495.5 518.79 L488.5 524.86 L481.7 532.5 L476.88 539.5 L473.5 545.68 L471.27 550.5 L468.91 557.5 L466.98 566.5 L465.91 577.5 L464.96 1060.5 L465.72 1071.5 L467.41 1081.5 L470.94 1094.5 L473.07 1100.5 L475.5 1105.56 L477.34 1105.5 L492.5 1092.58 L501.5 1086.12 L556.65 1042.5 L581.5 1023.65 L636.19 980.5 L650.5 969.9 L662.5 959.94 L674.25 951.5 L677.5 947.94 L677.54 694.5 L677.67 674.5 L677.73 673.5 L678.5 672.38 L680.5 673.16 L695.5 683.28 L735.88 712.5 L802.5 763.13 L872.5 818.32 L966.34 894.5 L1023.32 941.5 L1177.5 1070.92 L1190.7 1081.5 L1251.5 1133.03 L1258.39 1138.5 L1264.5 1142.37 L1269.5 1145.07 L1278.5 1148.89 L1284.5 1150.77 L1295.5 1152.68 L1304.5 1153.08 L1313.5 1152.41 L1321.5 1150.64 L1331.5 1146.84 L1337.5 1143.65 L1342.07 1140.5 L1431.14 1055.5 L1437.5 1049.93 L1517.02 974.5 L1516.5 973.71 L1514.5 974.07 L1507.5 976.97 L1495.5 979.77 L1479.5 979.74 L1470.5 978.26 L1464.5 976.69 L1451.29 971.5 L1440.5 966.09 L1425.5 956.01 L1351.5 895.48 L1340.87 887.5 L1327.5 876.41 L1327 875.5 L1324.5 874.21 L1215.5 787 L1194.5 770.96 L1151.5 736.89 L1071.5 675.3 L1059.18 666.5 L1047.5 657.31 L979.5 606.76 L764.5 449.72 L754.56 443.5 L739.34 435.5 L722.5 429.22 L715.5 427.37 L703.5 425.2 L691.5 424.1 Z"/><path class="m2" d="M1427.5 424.47 L1418.5 425.56 L1406.25 428.5 L1393.68 433.5 L1381.5 440.28 L1271.5 518.53 L1258.06 527.5 L1193.86 572.5 L1119.5 623.66 L1090.5 643.09 L1089.81 644.5 L1090.18 645.5 L1096.14 650.5 L1103.5 655.97 L1139.5 685.18 L1215.5 747.36 L1219.5 749.55 L1224.5 750.95 L1231.5 750.92 L1236.5 749.65 L1240.5 747.68 L1320.5 693.44 L1323.5 691.54 L1324.86 691.5 L1325.55 692.5 L1325.73 704.5 L1326.6 858.5 L1326.22 874.5 L1327.5 876.41 L1340.87 887.5 L1351.5 895.48 L1363.29 905.5 L1391.5 927.86 L1419.84 951.5 L1425.5 956.01 L1440.5 966.09 L1451.5 971.59 L1461.2 975.5 L1468.5 977.77 L1479.5 979.74 L1495.5 979.77 L1507.5 976.97 L1516.5 973.57 L1517.5 972.78 L1518.5 973.46 L1520.26 971.5 L1527.61 958.5 L1530.4 951.5 L1532.47 943.5 L1533.86 931.5 L1529.54 654.5 L1526.94 517.5 L1526.09 506.5 L1523.49 493.5 L1519.92 483.5 L1515.5 474.05 L1508.92 463.5 L1503.41 456.5 L1491.5 445.31 L1482.13 438.5 L1477.24 435.5 L1471.18 432.5 L1461.5 428.61 L1451.5 425.92 L1440.5 424.4 L1432.5 424.13 Z M807.5 852.46 L800.5 854.79 L794.5 858.96 L687.5 941.33 L679.5 947.1 L678.5 947.2 L674.25 951.5 L662.5 959.94 L650.5 969.9 L636.19 980.5 L581.5 1023.65 L556.65 1042.5 L501.5 1086.12 L492.5 1092.58 L478.18 1104.5 L476.19 1106.5 L476.08 1107.5 L483.31 1120.5 L492.5 1133.14 L504.5 1146.63 L520.5 1160.75 L537.5 1173.38 L572.5 1196.18 L582.5 1200.7 L591.5 1203.46 L598.5 1204.78 L604.5 1205.56 L612.5 1205.86 L619.5 1205.41 L627.5 1204.04 L639.49 1200.5 L649.5 1195.31 L672.11 1179.5 L892.5 1021.39 L950 980.5 L963.5 971.51 L969.5 966.73 L969.45 965.5 L968.66 964.5 L827.5 856.19 L821.5 853.46 L815.5 852.06 L810.5 852 Z"/></svg><span>NozaOS</span>
     </a>
     <nav aria-label="Các mục">
+      <a href="#looks">Hai giao diện</a>
       <a href="#why">Vì sao NozaOS</a>
       <a href="#ai">AI</a>
-      <a href="#desktop">Bàn làm việc</a>
+      <a href="#desktop">Tiêu chuẩn</a>
+      <a href="#minimal">Tối giản</a>
       <a href="#vietnamese">Tiếng Việt</a>
-      <a href="#status">Hiện trạng</a>
-      <a href="#look">Giao diện</a>
+      <a href="#status">Tiến độ</a>
       <a href="#try">Dùng thử</a>
     </nav>
     <div class="bar-end">
+      <div class="accents" role="group" aria-label="Màu nhấn">
+        <button type="button" data-accent="blue" aria-pressed="false" aria-label="Xanh dương" title="Xanh dương"></button>
+        <button type="button" data-accent="graphite" aria-pressed="false" aria-label="Than chì" title="Than chì"></button>
+        <button type="button" data-accent="pine" aria-pressed="false" aria-label="Xanh thông" title="Xanh thông"></button>
+        <button type="button" data-accent="copper" aria-pressed="false" aria-label="Đồng" title="Đồng"></button>
+      </div>
       <div class="lang" role="group" aria-label="Ngôn ngữ">
         <a href="/" lang="vi" hreflang="vi" title="Tiếng Việt" aria-current="true">VI</a>
         <a href="/en/" lang="en" hreflang="en" title="English">EN</a>
       </div>
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Chuyển giữa giao diện sáng và tối" title="Đổi giao diện">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Chuyển giữa chế độ sáng và tối" title="Đổi chế độ sáng, tối">
         <svg class="only-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
         <svg class="only-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
       </button>
@@ -84,54 +92,132 @@
   <main id="main">
 
     <section class="hero wrap">
-      <p class="pill"><span class="dot" aria-hidden="true"></span>Bản thử nghiệm sớm &middot; tích hợp sẵn trợ lý AI</p>
-      <h1>Linux tích hợp AI cho người chuyển từ Windows.</h1>
-      <p class="lede">NozaOS là hệ điều hành Linux lấy trợ lý AI làm trung tâm. Hãy gõ điều bạn muốn vào ô Hỏi NozaOS trên thanh tác vụ: sắp xếp một thư mục, viết một tài liệu, cài một ứng dụng. Khi bật mức Toàn quyền, trợ lý làm trọn việc đó mà không hỏi lại; trợ lý được làm đến đâu là do bạn quyết định. Thanh tác vụ, menu Bắt đầu và phần cài đặt nằm đúng ở nơi người dùng Windows quen tìm, và toàn bộ là mã nguồn mở.</p>
+      <p class="pill"><span class="dot" aria-hidden="true"></span>Bản thử nghiệm sớm &middot; có sẵn trợ lý AI</p>
+      <h1>Linux tích hợp AI cho người chuyển từ Windows hoặc Mac.</h1>
+      <p class="lede">NozaOS là hệ điều hành Linux lấy trợ lý AI làm trung tâm. Bạn hãy nhập điều mình muốn vào ô Hỏi NozaOS: sắp xếp một thư mục, soạn một tài liệu, cài một ứng dụng. Khi bạn bật mức Toàn quyền, trợ lý làm từ đầu đến cuối mà không hỏi lại; trợ lý được làm đến đâu là do bạn quyết định. Bạn chọn giao diện mình đã quen dùng: thanh tác vụ và menu Bắt đầu nếu bạn chuyển từ Windows, thanh trên cùng và thanh ứng dụng nếu bạn chuyển từ Mac. Toàn bộ là mã nguồn mở.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#try">Dùng thử NozaOS</a>
         <a class="btn btn-ghost" href="#ai">Xem trợ lý làm việc</a>
       </div>
 
-      <figure class="shot">
-        <img class="only-light" src="/img/laptop2-home.webp"
-             srcset="/img/laptop2-home-1100.webp 1100w, /img/laptop2-home.webp 1920w"
+      <div class="lookswitch" role="group" aria-label="Giao diện trong ảnh" hidden>
+        <button type="button" data-look="standard" aria-pressed="true">Tiêu chuẩn</button>
+        <button type="button" data-look="minimal" aria-pressed="false">Tối giản</button>
+      </div>
+
+      <figure class="shot" data-look="standard">
+        <div class="win"><div class="titlebar" aria-hidden="true"><span class="wb"><i></i><i></i><i></i></span><span class="name">Màn hình nền — NozaOS</span><span></span></div>
+        <img class="only-light look-standard" src="/img/w3-std-start.webp"
+             srcset="/img/w3-std-start-1100.webp 1100w, /img/w3-std-start.webp 1920w"
              sizes="(min-width: 1160px) 1120px, 94vw" width="1920" height="1080"
-             alt="Bàn làm việc NozaOS ở giao diện sáng: menu Bắt đầu mở phía trên thanh tác vụ, có ô tìm kiếm, các ứng dụng đã ghim, một hàng ứng dụng dùng nhiều nhất, các tệp gần đây và lối tắt đến Thùng rác, Máy tính này và Mẹo dùng NozaOS. Trên thanh tác vụ có nút Bắt đầu, nút Tất cả ứng dụng và ô ghi Ask NozaOS.">
-        <img class="only-dark" src="/img/laptop2-start-dark.webp" loading="lazy"
-             srcset="/img/laptop2-start-dark-1100.webp 1100w, /img/laptop2-start-dark.webp 1920w"
+             alt="Màn hình NozaOS ở chế độ sáng: menu Bắt đầu đang mở phía trên thanh tác vụ, gồm ô tìm kiếm, các ứng dụng đã ghim, một hàng ứng dụng hay dùng, các tệp mở gần đây và lối tắt đến Thùng rác, Máy tính này và Mẹo dùng NozaOS. Trên thanh tác vụ có nút Bắt đầu, nút Tất cả ứng dụng và ô Ask NozaOS.">
+        <img class="only-dark look-standard" src="/img/w3-std-start-dark.webp" loading="lazy"
+             srcset="/img/w3-std-start-dark-1100.webp 1100w, /img/w3-std-start-dark.webp 1920w"
              sizes="(min-width: 1160px) 1120px, 94vw" width="1920" height="1080"
-             alt="Bàn làm việc NozaOS ở giao diện tối: menu Bắt đầu mở phía trên thanh tác vụ, có các ứng dụng đã ghim, ứng dụng dùng nhiều nhất và tệp gần đây, cùng ô Ask NozaOS trên thanh tác vụ.">
+             alt="Màn hình NozaOS ở chế độ tối: menu Bắt đầu đang mở phía trên thanh tác vụ, gồm các ứng dụng đã ghim, ứng dụng hay dùng và các tệp mở gần đây; trên thanh tác vụ có ô Ask NozaOS.">
+        <img class="only-light look-minimal" src="/img/w3-min-files-vi.webp" loading="lazy"
+             srcset="/img/w3-min-files-vi-1100.webp 1100w, /img/w3-min-files-vi.webp 1920w"
+             sizes="(min-width: 1160px) 1120px, 94vw" width="1920" height="1080"
+             alt="Màn hình NozaOS ở giao diện Tối giản, chế độ sáng: một thanh mảnh ở trên cùng có logo, các menu của ứng dụng Tệp, khay hệ thống và đồng hồ; cửa sổ Tệp có góc vuông và ba nút vuông nhỏ ở góc trên bên trái; phía dưới là thanh ứng dụng có nút Tất cả ứng dụng, ô Hỏi NozaOS, các ứng dụng đã ghim và Thùng rác, trên hình nền đồi núi mờ sương màu nhạt.">
+        <img class="only-dark look-minimal" src="/img/w3-min-files-dark-vi.webp" loading="lazy"
+             srcset="/img/w3-min-files-dark-vi-1100.webp 1100w, /img/w3-min-files-dark-vi.webp 1920w"
+             sizes="(min-width: 1160px) 1120px, 94vw" width="1920" height="1080"
+             alt="Vẫn màn hình đó ở giao diện Tối giản, chế độ tối: cửa sổ Tệp, thanh trên cùng và thanh ứng dụng màu xám đậm trên hình nền đồi núi lúc chạng vạng.">
+        </div>
       </figure>
+    </section>
+
+    <section class="block wrap" id="looks">
+      <p class="eyebrow">Hai giao diện</p>
+      <h2>Hai giao diện. Bạn chọn kiểu mình đã quen.</h2>
+      <p class="intro">NozaOS có sẵn hai giao diện: Tiêu chuẩn cho người chuyển từ Windows, Tối giản cho người chuyển từ Mac. Máy mới dùng giao diện Tiêu chuẩn, và bạn có thể đổi qua lại bất cứ lúc nào ở một trang trong Cài đặt.</p>
+
+      <div class="looks">
+        <article class="card look">
+          <a class="pic" href="#desktop" tabindex="-1" aria-hidden="true">
+            <img class="only-light" src="/img/w3-std-start-1100.webp" loading="lazy" decoding="async" width="1100" height="619" alt="">
+            <img class="only-dark" src="/img/w3-std-start-dark-1100.webp" loading="lazy" decoding="async" width="1100" height="619" alt="">
+          </a>
+          <span class="tag">Cho người chuyển từ Windows &middot; mặc định</span>
+          <h3>Tiêu chuẩn</h3>
+          <ul>
+            <li>Thanh tác vụ ở dưới, có nút Bắt đầu, nút Tất cả ứng dụng và ô Hỏi NozaOS</li>
+            <li>Menu Bắt đầu có ứng dụng đã ghim, ô tìm kiếm và tệp mở gần đây</li>
+            <li>Nút đóng, thu nhỏ, phóng to cửa sổ ở bên phải</li>
+            <li>Góc bo tròn và biểu tượng nhiều màu</li>
+          </ul>
+          <a class="more" href="#desktop">Xem giao diện Tiêu chuẩn</a>
+        </article>
+        <article class="card look">
+          <a class="pic" href="#minimal" tabindex="-1" aria-hidden="true">
+            <img class="only-light" src="/img/w3-min-files-vi-1100.webp" loading="lazy" decoding="async" width="1100" height="619" alt="">
+            <img class="only-dark" src="/img/w3-min-files-dark-vi-1100.webp" loading="lazy" decoding="async" width="1100" height="619" alt="">
+          </a>
+          <span class="tag">Cho người chuyển từ Mac</span>
+          <h3>Tối giản</h3>
+          <ul>
+            <li>Một thanh mảnh ở trên cùng, có menu của ứng dụng đang mở, khay hệ thống và đồng hồ</li>
+            <li>Thanh ứng dụng ở dưới, có nút Tất cả ứng dụng, ô Hỏi NozaOS và các ứng dụng bạn đã ghim</li>
+            <li>Nút đóng, thu nhỏ, phóng to cửa sổ ở bên trái; ô tìm kiếm ở giữa màn hình</li>
+            <li>Góc vuông, biểu tượng nét mảnh và bốn màu nhấn</li>
+          </ul>
+          <a class="more" href="#minimal">Xem giao diện Tối giản</a>
+        </article>
+      </div>
+
+      <div class="trio">
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/></svg>
+          </div>
+          <h3>Vẫn là một NozaOS</h3>
+          <p>Trợ lý, các ứng dụng, Cửa hàng, Cài đặt và phím tắt đều giống nhau. Chỉ khác cách bố trí và hình vẽ.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13M13.500 4.500 17 8l-3.500 3.500M20 16H7M10.500 12.500 7 16l3.500 3.500"/></svg>
+          </div>
+          <h3>Đổi lúc nào cũng được</h3>
+          <p>Bạn vào Cài đặt &gt; Cá nhân hoá &gt; Giao diện để đổi, chỉ mất vài giây. Các cửa sổ đang mở vẫn giữ nguyên, và mỗi giao diện nhớ riêng các ứng dụng bạn đã ghim.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17"/><path d="M12 7.500a4.500 4.500 0 0 1 0 9"/></svg>
+          </div>
+          <h3>Cả hai đều có chế độ sáng và tối</h3>
+          <p>Giao diện nào cũng có chế độ sáng và chế độ tối. Hình nền bạn tự chọn vẫn được giữ khi bạn đổi giao diện.</p>
+        </article>
+      </div>
     </section>
 
     <section class="block wrap" id="why">
       <p class="eyebrow">Vì sao NozaOS</p>
-      <h2>Quen thuộc ở bề ngoài, vững chắc ở bên trong.</h2>
-      <p class="intro">Chuyển sang Linux thường đồng nghĩa với việc phải làm quen một môi trường làm việc hoàn toàn mới, bên cạnh bao thứ khác. NozaOS gỡ bỏ phần đó và giữ lại những điểm khiến Linux đáng để chuyển sang.</p>
+      <h2>Dùng quen như cũ, bên trong vững chắc.</h2>
+      <p class="intro">Chuyển sang Linux thường có nghĩa là bạn phải học lại cách dùng máy tính từ đầu. Với NozaOS, bạn không phải học lại, mà vẫn có được những ưu điểm khiến nhiều người chọn Linux.</p>
 
       <div class="features">
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 16h10"/></svg>
           </div>
-          <h3>Mọi thứ ở đúng chỗ bạn quen</h3>
-          <p>Thanh tác vụ nằm giữa và menu Start với các ứng dụng đã ghim cùng ô tìm kiếm. Nút điều khiển cửa sổ ở bên phải. Đồng hồ và khay hệ thống ở góc màn hình. Ctrl+Shift+Esc mở Task Manager. Cách bố trí mà đôi tay bạn đã quen.</p>
+          <h3>Mọi thứ nằm ở chỗ bạn đã quen</h3>
+          <p>Ở giao diện Tiêu chuẩn: thanh tác vụ nằm giữa, menu Bắt đầu có ứng dụng đã ghim và ô tìm kiếm, nút điều khiển cửa sổ ở bên phải. Ở giao diện Tối giản: thanh trên cùng, thanh ứng dụng, nút điều khiển cửa sổ ở bên trái. Ở cả hai, bạn ấn Ctrl+Shift+Esc để mở Trình quản lý tác vụ. Mọi thứ được bố trí theo cách bạn đã quen dùng.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M6.500 6.500h.01M9.500 6.500h.01"/></svg>
           </div>
-          <h3>Mang theo chương trình Windows</h3>
-          <p>Wine là một phần của hệ thống, nên các tệp <code>.exe</code> và <code>.msi</code> mở được mà không cần thiết lập gì. Không phải chương trình Windows nào cũng chạy được với Wine. Với những chương trình cần thiết lập thêm, mục Windows apps trong menu Start sẽ mở Bottles.</p>
+          <h3>Vẫn dùng được chương trình Windows</h3>
+          <p>NozaOS có sẵn Wine, nên bạn mở được các tệp <code>.exe</code> và <code>.msi</code> mà không phải cài đặt gì thêm. Tuy vậy, không phải chương trình Windows nào cũng chạy được bằng Wine. Với những chương trình cần chỉnh thêm, bạn hãy mở mục Windows apps trong menu Bắt đầu để dùng Bottles.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
           </div>
-          <h3>Cập nhật không bao giờ dở dang</h3>
-          <p>NozaOS là hệ thống dạng ảnh (image-based). Mỗi bản cập nhật thay trọn vẹn ảnh hệ thống ở lần khởi động lại kế tiếp, còn bản trước vẫn nằm trên ổ đĩa để bạn có thể khởi động trở lại vào đó.</p>
+          <h3>Cập nhật không bao giờ bị dở dang</h3>
+          <p>Mỗi lần cập nhật, NozaOS thay cả hệ thống bằng một bản mới hoàn chỉnh khi bạn khởi động lại máy. Bản cũ vẫn được giữ trên ổ đĩa, nên khi cần bạn có thể khởi động lại vào bản đó.</p>
         </article>
 
         <article class="card">
@@ -139,160 +225,162 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.500-8.500M16 7l2.500 2.500"/></svg>
           </div>
           <h3>Bản cập nhật có chữ ký</h3>
-          <p>Mọi ảnh hệ thống được phát hành đều được ký, và hệ thống mang sẵn khóa để kiểm tra. Bản cập nhật chỉ được chấp nhận khi chữ ký hợp lệ.</p>
+          <p>Mọi bản hệ thống được phát hành đều có chữ ký số, và máy của bạn có sẵn khoá để kiểm tra chữ ký đó. Máy chỉ nhận bản cập nhật khi chữ ký hợp lệ.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.900 7.500 9.500 4.500-1.600 7.500-5.100 7.500-9.500V6L12 3Z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg>
           </div>
-          <h3>Bản vá bảo mật mỗi ngày</h3>
-          <p>Ảnh hệ thống được dựng lại hằng ngày trên nền Fedora Kinoite, nên các bản vá bảo mật của Fedora đến với bạn mà không phải chờ một bản phát hành NozaOS.</p>
+          <h3>Vá lỗi bảo mật mỗi ngày</h3>
+          <p>Hệ thống được dựng lại mỗi ngày trên nền Fedora Kinoite, nên bạn nhận được các bản vá bảo mật của Fedora mà không phải chờ NozaOS ra phiên bản mới.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8.500 8-4.500 4 4.500 4M15.500 8l4.500 4-4.500 4M13.500 5l-3 14"/></svg>
           </div>
-          <h3>Không có gì bị che giấu</h3>
-          <p>Toàn bộ hệ điều hành được định nghĩa trong một kho mã công khai và được dựng bằng GitHub Actions. Bạn có thể đọc mọi thay đổi được đưa vào.</p>
+          <h3>Không giấu điều gì</h3>
+          <p>Toàn bộ hệ điều hành nằm trong một kho mã nguồn công khai và được dựng bằng GitHub Actions. Bạn có thể xem từng thay đổi được đưa vào hệ thống.</p>
         </article>
       </div>
     </section>
 
     <section class="block wrap" id="ai">
-      <p class="eyebrow">AI tích hợp sẵn</p>
-      <h2>Nói một lần. Trợ&nbsp;lý làm trọn việc.</h2>
-      <p class="intro">NozaOS được xây dựng quanh trợ lý của mình. Khi bật mức Toàn quyền, bạn gõ điều mình muốn vào ô Hỏi NozaOS và trợ lý làm trọn việc đó, không hỏi lại một câu nào. Dưới đây là ba việc thường ngày, mỗi việc chỉ cần một câu.</p>
+      <p class="eyebrow">Trợ lý AI có sẵn</p>
+      <h2>Bạn chỉ cần nói một lần. Trợ&nbsp;lý lo phần còn lại.</h2>
+      <p class="intro">Trợ lý là trung tâm của NozaOS. Khi bật mức Toàn quyền, bạn chỉ cần nói điều mình muốn, trợ lý sẽ làm từ đầu đến cuối mà không hỏi lại câu nào. Dưới đây là ba việc thường ngày, mỗi việc chỉ cần một câu.</p>
 
       <div class="duo clip" data-demo>
         <figure>
+          <div class="win"><div class="titlebar" aria-hidden="true"><span class="wb"><i></i><i></i><i></i></span><span class="name">Toàn quyền — Trợ lý NozaOS</span><span></span></div>
           <video width="1600" height="900" muted playsinline controls preload="metadata"
-                 poster="/img/full-control-files-vi.webp" src="/video/full-control-files-vi.mp4"
-                 aria-label="Bản ghi màn hình: ở mức Toàn quyền, Trợ lý NozaOS làm việc được chọn bên dưới."></video>
-          <figcaption><strong>Ghi trên một máy Lenovo</strong> với mức kiểm soát đặt ở Toàn quyền. Một số đoạn chờ được tua nhanh; các bước đúng như đã diễn ra.</figcaption>
+                 poster="/img/full-control2-files-vi.webp" src="/video/full-control2-files-vi.mp4"
+                 aria-label="Video quay màn hình: ở mức Toàn quyền, Trợ lý NozaOS thực hiện công việc bạn chọn bên dưới."></video>
+          </div>
+          <figcaption><strong>Quay trên một máy tính xách tay Lenovo</strong>, trợ lý đang ở mức Toàn quyền. Video dọn dẹp thư mục quay ở giao diện Tối giản; hai video còn lại quay ở giao diện Tiêu chuẩn. Một số đoạn chờ được tua nhanh; các bước diễn ra đúng như thực tế.</figcaption>
         </figure>
         <div class="points">
-          <div class="point" data-clip="/video/full-control-files-vi.mp4" data-poster="/img/full-control-files-vi.webp">
-            <h3>Dọn một thư mục</h3>
-            <p>&ldquo;Sắp xếp thư mục Tải về của tôi thành các thư mục theo loại tệp.&rdquo; Trợ lý xem 15 tệp trong đó, tạo năm thư mục và chuyển từng tệp vào đúng chỗ, trong khoảng mười giây. Không tệp nào bị xoá.</p>
+          <div class="point" data-clip="/video/full-control2-files-vi.mp4" data-poster="/img/full-control2-files-vi.webp">
+            <h3>Dọn dẹp một thư mục</h3>
+            <p>&ldquo;Sắp xếp thư mục Tải về của tôi thành các thư mục theo loại tệp.&rdquo; Trợ lý xem 15 tệp trong thư mục, tạo năm thư mục con rồi chuyển từng tệp vào đúng chỗ. Không có tệp nào bị xoá.</p>
             <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: sắp xếp thư mục Tải về</button>
           </div>
           <div class="point" data-clip="/video/full-control-document-vi.mp4" data-poster="/img/full-control-document-vi.webp">
-            <h3>Viết một tài liệu</h3>
-            <p>&ldquo;Viết danh sách đồ cần mang cho chuyến đi Đà Lạt 3 ngày thành tệp Word trong thư mục Tài liệu rồi mở lên.&rdquo; Trợ lý viết danh sách, lưu thành tệp Word và mở trong LibreOffice Writer, sẵn sàng để bạn sửa.</p>
-            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: viết một tệp Word</button>
+            <h3>Soạn một tài liệu</h3>
+            <p>&ldquo;Viết danh sách đồ cần mang cho chuyến đi Đà Lạt 3 ngày thành tệp Word trong thư mục Tài liệu rồi mở lên.&rdquo; Trợ lý soạn danh sách, lưu thành tệp Word rồi mở bằng LibreOffice Writer để bạn sửa tiếp.</p>
+            <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: soạn một tệp Word</button>
           </div>
-          <div class="point" data-clip="/video/full-control-app-vi.mp4" data-poster="/img/full-control-app-vi.webp">
+          <div class="point" data-clip="/video/full-control2-app-vi.mp4" data-poster="/img/full-control2-app-vi.webp">
             <h3>Cài một ứng dụng</h3>
-            <p>&ldquo;Cài GIMP rồi mở lên.&rdquo; Trợ lý tìm ứng dụng trong Store, cài và mở nó. Trên máy này việc đó mất khoảng nửa phút.</p>
+            <p>&ldquo;Cài GIMP rồi mở lên.&rdquo; Trợ lý tìm GIMP trong Cửa hàng, cài đặt rồi mở lên. Trên máy này, việc đó mất khoảng một phút, phần lớn là thời gian tải về.</p>
             <button type="button" class="watch" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg>Xem: cài GIMP rồi mở lên</button>
           </div>
         </div>
       </div>
-      <p class="note">Đổi tên một thư mục ảnh theo ngày chụp cũng diễn ra như vậy. Câu trả lời cho biết việc gì đã được làm, và mục &ldquo;Các bước đã làm&rdquo; bên dưới mở ra danh sách các bước. Các tệp ISO bên dưới cài trợ lý đúng như trong các đoạn ghi này.</p>
+      <p class="note">Việc đổi tên cả một thư mục ảnh theo ngày chụp cũng làm theo cách đó. Câu trả lời cho bạn biết trợ lý đã làm gì; bấm vào mục &ldquo;Các bước đã làm&rdquo; bên dưới để xem từng bước. Trợ lý hoạt động giống nhau ở cả hai giao diện. Các tệp ISO bên dưới cài trợ lý đúng như trong các video này.</p>
 
-      <p class="note">Toàn quyền là mức cao nhất trong bốn mức, và chính bạn bật nó bằng mật khẩu của mình. Máy mới bắt đầu ở mức Cân bằng, là mức hỏi trước khi làm việc lớn. <a href="#levels">Xem bốn mức</a>.</p>
+      <p class="note">Toàn quyền là mức cao nhất trong bốn mức, và chỉ được bật khi chính bạn nhập mật khẩu. Máy mới ở mức Cân bằng: trợ lý sẽ hỏi bạn trước khi làm những việc lớn. <a href="#levels">Xem bốn mức</a>.</p>
 
-      <h3 class="sub">Trợ giúp có mặt ở mọi nơi bạn gặp khó.</h3>
+      <h3 class="sub">Gặp khó ở đâu, bạn hỏi được trợ lý ở đó.</h3>
 
       <div class="duo">
         <figure>
-          <img src="/img/laptop2-ask.webp" width="635" height="860" loading="lazy" decoding="async"
-               alt="Bảng Trợ lý NozaOS mở phía trên ô Ask NozaOS của thanh tác vụ. Câu hỏi là: why is my pc slow? Câu trả lời cho biết bộ nhớ và bộ xử lý đều ổn, gợi ý ba việc nên thử và đề nghị kiểm tra dung lượng đĩa. Bên dưới là năm nút kiểm tra máy tính và ô nhập câu hỏi tiếp theo.">
+          <img src="/img/w3-std-ask.webp" width="600" height="782" loading="lazy" decoding="async"
+               alt="Cửa sổ Trợ lý NozaOS mở phía trên ô Ask NozaOS của thanh tác vụ. Câu hỏi là: why is my pc slow? Trợ lý trả lời rằng hiện không có gì làm máy chậm, cho biết bộ nhớ, bộ xử lý, ổ đĩa và đồ hoạ đều ổn, rồi hỏi lại bạn thấy máy chậm ở đâu và từ khi nào. Bên dưới là năm nút kiểm tra máy tính và ô nhập câu hỏi tiếp theo.">
         </figure>
         <div class="points">
           <div>
-            <h3>Một ô ngay trên thanh tác vụ</h3>
-            <p>Ô Hỏi NozaOS nằm cạnh nút Bắt đầu. Gõ câu hỏi bằng lời lẽ của chính bạn rồi nhấn Enter, hoặc nhấn Win+C, và câu trả lời mở ra ngay phía trên. Khi bảng còn trống, trợ lý gợi ý ba việc để thử.</p>
+            <h3>Một ô ngay trên thanh tác vụ hoặc thanh ứng dụng</h3>
+            <p>Ô Hỏi NozaOS nằm cạnh nút Bắt đầu ở giao diện Tiêu chuẩn, và nằm trên thanh ứng dụng ở giao diện Tối giản. Bạn hãy nhập câu hỏi rồi ấn Enter, hoặc ấn Win+C, câu trả lời sẽ hiện ngay phía trên. Khi chưa có câu hỏi nào, trợ lý gợi ý sẵn ba việc để bạn thử.</p>
           </div>
           <div>
-            <h3>Kiểm tra máy chỉ với một lần bấm</h3>
-            <p>Năm mục kiểm tra xem xét máy chạy chậm, Wi-Fi và mạng, dung lượng ổ đĩa, ứng dụng bị lỗi và bản cập nhật, rồi cho bạn biết kết quả bằng lời lẽ dễ hiểu. Các mục này hoạt động ngay cả khi AI đang tắt.</p>
+            <h3>Kiểm tra máy chỉ bằng một lần bấm</h3>
+            <p>Có năm mục kiểm tra: máy chạy chậm, Wi-Fi và mạng, dung lượng ổ đĩa, ứng dụng bị lỗi và bản cập nhật. Kiểm tra xong, máy cho bạn biết kết quả bằng những câu dễ hiểu. Các mục này vẫn dùng được khi bạn tắt AI.</p>
           </div>
           <div>
             <h3>Bấm chuột phải vào tệp hoặc thư mục</h3>
-            <p>Mục Hỏi trợ lý có trong menu chuột phải của ứng dụng Tệp. Trợ lý mở ra và đã biết bạn đang nói đến tệp hay thư mục nào. Trợ lý chỉ được cho biết tên và vị trí, không phải nội dung bên trong.</p>
+            <p>Trong ứng dụng Tệp, khi bấm chuột phải bạn sẽ thấy mục Hỏi trợ lý. Trợ lý mở ra và biết ngay bạn đang hỏi về tệp hay thư mục nào. Trợ lý chỉ biết tên và vị trí của tệp, không đọc nội dung bên trong.</p>
           </div>
           <div>
             <h3>Hỏi về một trang trong Cài đặt</h3>
-            <p>Các trang Cài đặt của riêng NozaOS có nút Hỏi về trang này, dành cho lúc bạn chưa rõ một thiết lập.</p>
+            <p>Các trang Cài đặt do NozaOS làm đều có nút Hỏi về trang này, để bạn hỏi khi chưa hiểu một thiết lập nào đó.</p>
           </div>
           <div>
-            <h3>Trợ lý có thể nhìn màn hình của bạn</h3>
-            <p>Hãy hỏi &ldquo;cửa sổ này là gì?&rdquo; và trợ lý chụp một ảnh màn hình để trả lời. Ở mức thông thường, trợ lý hỏi bạn mỗi lần, và ảnh không được lưu lại. Tính năng này cần một dịch vụ AI trực tuyến đọc được hình ảnh.</p>
+            <h3>Trợ lý có thể xem màn hình của bạn</h3>
+            <p>Bạn hãy hỏi &ldquo;cửa sổ này là gì?&rdquo;, trợ lý sẽ chụp một ảnh màn hình để trả lời. Ở mức thông thường, trợ lý xin phép bạn mỗi lần chụp và không lưu ảnh lại. Tính năng này cần một dịch vụ AI trực tuyến đọc được hình ảnh.</p>
           </div>
           <div>
-            <h3>Trợ lý báo cho bạn khi có trục trặc</h3>
-            <p>Khi ổ đĩa sắp đầy, một ứng dụng liên tục bị lỗi hoặc một bản cập nhật đã chờ nhiều ngày, một thông báo sẽ đề nghị giúp đỡ. Máy tự nhận ra điều này, mỗi ngày hiện nhiều nhất một thông báo, và chỉ cần một công tắc để tắt.</p>
+            <h3>Trợ lý báo cho bạn khi máy có vấn đề</h3>
+            <p>Khi ổ đĩa sắp đầy, một ứng dụng bị lỗi nhiều lần hoặc một bản cập nhật đã chờ nhiều ngày, máy sẽ hiện thông báo hỏi bạn có cần giúp không. Máy tự phát hiện những việc này, mỗi ngày chỉ báo nhiều nhất một lần, và bạn có thể tắt thông báo bằng một công tắc.</p>
           </div>
         </div>
       </div>
 
       <div class="pair">
         <figure>
-          <img src="/img/laptop2-files-ask.webp" loading="lazy" decoding="async" width="1600" height="900"
-               alt="Ứng dụng Tệp với menu chuột phải của thư mục Documents đang mở. Mục Ask the assistant được tô sáng.">
+          <img src="/img/w3-std-files-ask.webp" loading="lazy" decoding="async" width="1760" height="990"
+               alt="Ứng dụng Tệp, menu chuột phải của thư mục Documents đang mở. Mục Ask the assistant đang được chọn.">
           <figcaption><strong>Trong ứng dụng Tệp.</strong> Mục Hỏi trợ lý (Ask the assistant) nằm trong menu chuột phải.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop2-files-about.webp" loading="lazy" decoding="async" width="1600" height="900"
-               alt="Bảng Trợ lý NozaOS mở phía trên ứng dụng Tệp. Dòng phía trên ô nhập câu hỏi ghi: About: The folder Documents, kèm vị trí của thư mục.">
-          <figcaption><strong>Trợ lý biết bạn muốn nói gì.</strong> Bảng mở ra với tên thư mục đã có sẵn.</figcaption>
+          <img src="/img/w3-std-files-about.webp" loading="lazy" decoding="async" width="1760" height="990"
+               alt="Cửa sổ Trợ lý NozaOS mở phía trên ứng dụng Tệp. Phía trên ô nhập câu hỏi có dòng: About: The folder Documents, kèm vị trí của thư mục.">
+          <figcaption><strong>Trợ lý biết bạn đang hỏi về gì.</strong> Cửa sổ trợ lý mở ra và đã ghi sẵn tên thư mục.</figcaption>
         </figure>
       </div>
 
-      <h3 class="sub" id="levels">Bạn quyết định trợ lý làm đến đâu.</h3>
+      <h3 class="sub" id="levels">Bạn quyết định trợ lý được tự làm đến đâu.</h3>
 
       <figure class="wide">
-        <a href="/img/laptop2-ai-levels-vi.webp">
-        <img src="/img/laptop2-ai-levels-vi.webp" loading="lazy" decoding="async"
-             sizes="(max-width: 1200px) 100vw, 1160px" width="1164" height="828"
-             alt="Trang Cài đặt dành cho AI trong NozaOS. Dưới tiêu đề Trợ lý tự làm đến đâu có bốn lựa chọn: Luôn hỏi trước, Cân bằng (đang chọn), Tự làm và Toàn quyền, mỗi lựa chọn kèm một dòng cho biết trợ lý được làm gì. Phía trên là các công tắc quyền riêng tư, phía dưới là những ghi chú trợ lý lưu lại.">
+        <a href="/img/w3-std-ai-levels-vi.webp">
+        <img src="/img/w3-std-ai-levels-vi.webp" loading="lazy" decoding="async"
+             sizes="(max-width: 1200px) 100vw, 1160px" width="1500" height="800"
+             alt="Trang AI trong Cài đặt của NozaOS. Dưới tiêu đề Trợ lý tự làm đến đâu có bốn lựa chọn: Luôn hỏi trước, Cân bằng, Tự làm và Toàn quyền, mỗi lựa chọn có một dòng giải thích trợ lý được làm gì. Toàn quyền đang được chọn, bên dưới có một dòng cảnh báo. Phía trên là các công tắc về quyền riêng tư, phía dưới là những ghi chú trợ lý lưu lại.">
         </a>
-        <figcaption><strong>Cài đặt &gt; AI.</strong> Một lựa chọn quyết định trợ lý được tự làm đến đâu mà không cần hỏi. Máy mới bắt đầu ở mức Cân bằng.</figcaption>
+        <figcaption><strong>Cài đặt &gt; AI.</strong> Bạn chọn một trong bốn mức để quyết định trợ lý được tự làm những gì mà không cần hỏi. Máy mới ở mức Cân bằng; máy trong ảnh đang bật mức Toàn quyền.</figcaption>
       </figure>
 
       <div class="quad">
         <article class="card">
           <span class="tag quiet">Mức 1</span>
           <h3>Luôn hỏi trước</h3>
-          <p>Trợ lý hỏi trước mỗi thay đổi.</p>
+          <p>Trợ lý luôn hỏi bạn trước khi thay đổi bất cứ điều gì.</p>
         </article>
         <article class="card">
           <span class="tag">Mức 2 &middot; mặc định</span>
           <h3>Cân bằng</h3>
-          <p>Trợ lý đổi giao diện, Ánh sáng đêm và âm lượng mà không hỏi. Trợ lý hỏi trước khi tải bản cập nhật hoặc khởi động lại một dịch vụ.</p>
+          <p>Trợ lý tự đổi chế độ sáng tối, Ánh sáng đêm và âm lượng. Trước khi tải bản cập nhật hoặc khởi động lại một dịch vụ, trợ lý sẽ hỏi bạn.</p>
         </article>
         <article class="card">
           <span class="tag quiet">Mức 3</span>
           <h3>Tự làm</h3>
-          <p>Trợ lý làm mọi việc trong danh sách của nó mà không hỏi, và khởi động lại dịch vụ mạng, Bluetooth và in ấn mà không cần mật khẩu của bạn.</p>
+          <p>Trợ lý tự làm mọi việc trong danh sách được phép, và khởi động lại dịch vụ mạng, Bluetooth, in ấn mà không cần bạn nhập mật khẩu.</p>
         </article>
         <article class="card">
           <span class="tag quiet">Mức 4</span>
           <h3>Toàn quyền</h3>
-          <p>Trợ lý có thể làm bất cứ việc gì bạn làm được trên máy tính, kể cả việc của quản trị viên, mà không hỏi: chạy lệnh, cũng như đọc, sửa và di chuyển tệp.</p>
+          <p>Trợ lý tự làm được mọi việc bạn làm được trên máy, kể cả việc của quản trị viên: chạy lệnh, đọc, sửa và di chuyển tệp.</p>
         </article>
       </div>
 
-      <p class="note">Nâng lên mức Tự làm hoặc Toàn quyền sẽ hỏi mật khẩu của bạn. Hạ xuống chỉ cần một lần bấm. Ở mọi mức, danh sách hoạt động cho thấy trợ lý đã làm gì, cài đặt đã đổi có thể hoàn tác và tệp bị xoá được đưa vào Thùng rác. Ngay cả ở mức Toàn quyền, hệ thống vẫn không cho trợ lý xoá sạch ổ đĩa, đổi việc máy tin những bản cập nhật nào, hay mở kho mật khẩu và các khoá của máy, và trợ lý không bao giờ xoá cả một thư mục nhà. Những lớp chặn này ngăn được sai sót; chúng không phải là sự bảo đảm tuyệt đối. Ở mức Toàn quyền, một câu trả lời sai của mô hình AI vẫn có thể sửa hoặc xoá các tệp của chính bạn.</p>
+      <p class="note">Khi nâng lên mức Tự làm hoặc Toàn quyền, máy sẽ hỏi mật khẩu của bạn. Muốn hạ xuống, bạn chỉ cần bấm một lần. Ở mức nào bạn cũng xem được danh sách những việc trợ lý đã làm, hoàn tác được các thiết lập đã đổi, và tệp bị xoá luôn nằm trong Thùng rác. Ngay cả ở mức Toàn quyền, hệ thống vẫn không cho trợ lý xoá sạch ổ đĩa, đổi nguồn cập nhật mà máy tin cậy, mở kho mật khẩu và các khoá của máy, hay xoá cả thư mục cá nhân của bạn. Những giới hạn này giúp ngăn sai sót, nhưng không bảo đảm tuyệt đối. Ở mức Toàn quyền, chỉ một câu trả lời sai của mô hình AI cũng có thể làm tệp của bạn bị sửa hoặc bị xoá.</p>
 
       <div class="trio">
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500v8"/><path d="M6.800 6.800a7.500 7.500 0 1 0 10.400 0"/></svg>
           </div>
-          <h3>Tắt cho đến khi bạn thiết lập</h3>
-          <p>Trên máy mới, trợ lý ở trạng thái tắt và không có gì được gửi đi đâu cả. Ở lần khởi động đầu tiên, một trang cho bạn chọn dịch vụ AI và dán khoá của dịch vụ đó, hoặc bỏ qua. Các mục kiểm tra máy tính vẫn hoạt động mà không cần trợ lý.</p>
+          <h3>Trợ lý tắt cho đến khi bạn bật</h3>
+          <p>Trên máy mới, trợ lý đang tắt và không có dữ liệu nào được gửi đi. Khi khởi động máy lần đầu, bạn sẽ thấy một trang để chọn dịch vụ AI và dán khoá của dịch vụ đó; bạn cũng có thể bỏ qua. Các mục kiểm tra máy tính vẫn dùng được khi chưa bật trợ lý.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="6.500" width="11" height="11" rx="2"/><path d="M10 3v3.500M14 3v3.500M10 17.500V21M14 17.500V21M3 10h3.500M3 14h3.500M17.500 10H21M17.500 14H21"/></svg>
           </div>
-          <h3>Bạn chọn nơi lấy câu trả lời</h3>
-          <p>Trợ lý cần một mô hình AI để trả lời. Hãy chọn một dịch vụ trực tuyến trong danh sách (Claude, OpenAI, Gemini, OpenRouter hoặc dịch vụ khác) và dùng tài khoản cùng khoá của chính bạn, hoặc kết nối với một máy tính khác trong mạng của bạn đang chạy mô hình. NozaOS hiện chưa kèm sẵn mô hình nào.</p>
+          <h3>Bạn chọn dịch vụ AI để trả lời</h3>
+          <p>Trợ lý cần một mô hình AI để trả lời. Bạn hãy chọn một dịch vụ trực tuyến trong danh sách (Claude, OpenAI, Gemini, OpenRouter hoặc dịch vụ khác) rồi dùng tài khoản và khoá của chính bạn. Bạn cũng có thể kết nối với một máy tính khác trong mạng của mình đang chạy mô hình AI. Hiện NozaOS chưa có sẵn mô hình nào.</p>
         </article>
 
         <article class="card">
@@ -300,27 +388,27 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg>
           </div>
           <h3>Mọi việc đều được ghi lại</h3>
-          <p>Cài đặt &gt; AI liệt kê mọi việc trợ lý đã làm hoặc bị từ chối. Cài đặt đã đổi được ghi ngay dưới câu trả lời và có thể hoàn tác. Ghi chú về những cách đã hiệu quả trên máy của bạn được giữ ngay trên máy, và bạn có thể xoá chúng.</p>
+          <p>Trang Cài đặt &gt; AI liệt kê mọi việc trợ lý đã làm hoặc bị từ chối. Mỗi thiết lập được đổi đều ghi ngay dưới câu trả lời, và bạn có thể hoàn tác. Những ghi chú của trợ lý về cách xử lý đã có hiệu quả trên máy bạn chỉ được lưu trên máy, và bạn có thể xoá chúng.</p>
         </article>
       </div>
 
-      <p class="note">Dành cho người viết mã: Cài đặt &gt; AI có thể cài một trợ lý lập trình (Claude Code hoặc Codex) từ chính nhà phát hành và cấp cho nó các công cụ chỉ tra cứu của NozaOS. Phần này còn mới và chưa được thử với một trợ lý lập trình đã cài.</p>
-      <p class="note">Sẽ có sau: giọng nói, và mô hình chạy ngay trên máy.</p>
+      <p class="note">Dành cho lập trình viên: từ Cài đặt &gt; AI, bạn có thể cài một trợ lý lập trình (Claude Code hoặc Codex) do chính hãng phát hành, và cho nó dùng các công cụ tra cứu của NozaOS (các công cụ này chỉ đọc, không thay đổi gì). Phần này còn mới và chưa được thử với một trợ lý lập trình đã cài.</p>
+      <p class="note">Sẽ có sau: điều khiển bằng giọng nói, và mô hình AI chạy ngay trên máy.</p>
     </section>
 
     <section class="block wrap" id="desktop">
-      <p class="eyebrow">Bàn làm việc</p>
-      <h2>Menu Bắt đầu và thanh tác vụ bạn đã quen.</h2>
-      <p class="intro">Menu Bắt đầu, thanh tác vụ và danh sách ứng dụng đã được làm lại để hoạt động đúng như người dùng Windows mong đợi, với hình vẽ và từ ngữ của riêng NozaOS.</p>
+      <p class="eyebrow">Giao diện Tiêu chuẩn</p>
+      <h2>Menu Bắt đầu và thanh tác vụ quen thuộc.</h2>
+      <p class="intro">Tiêu chuẩn là giao diện mặc định trên máy mới, dành cho người chuyển từ Windows. Menu Bắt đầu, thanh tác vụ và danh sách ứng dụng hoạt động theo cách người dùng Windows đã quen, còn hình vẽ và tên gọi là của riêng NozaOS.</p>
 
       <figure class="wide">
-        <a href="/img/laptop2-allapps-vi.webp">
-        <img src="/img/laptop2-allapps-vi.webp" loading="lazy" decoding="async"
-             srcset="/img/laptop2-allapps-vi-1100.webp 1100w, /img/laptop2-allapps-vi.webp 1920w"
+        <a href="/img/w3-std-allapps-vi.webp">
+        <img src="/img/w3-std-allapps-vi.webp" loading="lazy" decoding="async"
+             srcset="/img/w3-std-allapps-vi-1100.webp 1100w, /img/w3-std-allapps-vi.webp 1920w"
              sizes="(max-width: 1200px) 100vw, 1160px" width="1920" height="1080"
-             alt="Bảng Tất cả ứng dụng mở phía trên thanh tác vụ của NozaOS: ô nhập tên ứng dụng, một hàng Dùng nhiều nhất, và bên dưới là lưới mọi ứng dụng theo tên, trong đó có Chuyển tệp từ Windows, Ổ đĩa đám mây, Điện thoại, Máy ảnh và các ứng dụng LibreOffice.">
+             alt="Danh sách Tất cả ứng dụng mở phía trên thanh tác vụ của NozaOS: ô nhập tên ứng dụng, hàng Dùng nhiều nhất, bên dưới là toàn bộ ứng dụng xếp theo tên, trong đó có Chuyển tệp từ Windows, Ổ đĩa đám mây, Điện thoại, Máy ảnh và các ứng dụng LibreOffice.">
         </a>
-        <figcaption><strong>Tất cả ứng dụng.</strong> Một nút trên thanh tác vụ hiện mọi ứng dụng, những ứng dụng bạn dùng nhiều nhất nằm trên cùng.</figcaption>
+        <figcaption><strong>Tất cả ứng dụng.</strong> Một nút trên thanh tác vụ mở danh sách mọi ứng dụng, những ứng dụng bạn hay dùng nằm trên cùng.</figcaption>
       </figure>
 
       <div class="features">
@@ -329,313 +417,414 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4M7 13h10M7 16.500h6"/></svg>
           </div>
           <h3>Menu Bắt đầu đầy đủ hơn</h3>
-          <p>Ứng dụng đã ghim, những ứng dụng bạn dùng nhiều nhất, và các tệp gần đây kèm thư mục cùng thời gian. Tất cả ứng dụng mở danh sách đầy đủ theo chữ cái. Việc đếm ứng dụng dùng nhiều nhất diễn ra ngay trên máy và không bao giờ rời khỏi máy.</p>
+          <p>Menu có các ứng dụng đã ghim, những ứng dụng bạn hay dùng và các tệp mở gần đây, kèm tên thư mục và thời gian. Nút Tất cả ứng dụng mở danh sách đầy đủ xếp theo chữ cái. Việc thống kê ứng dụng hay dùng chỉ diễn ra trên máy bạn, không gửi đi đâu.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500v8"/><path d="M6.800 6.800a7.500 7.500 0 1 0 10.400 0"/></svg>
           </div>
-          <h3>Nút nguồn và tài khoản, đúng nơi bạn tìm</h3>
-          <p>Nút nguồn mở ra Ngủ, Khởi động lại và Tắt máy. Bấm vào tên của bạn để có Khoá, Đăng xuất và Đổi người dùng. Tài liệu, Tải về, Ảnh và Cài đặt nằm ngay bên cạnh.</p>
+          <h3>Nút nguồn và tài khoản ở đúng chỗ quen thuộc</h3>
+          <p>Bấm nút nguồn để chọn Ngủ, Khởi động lại hoặc Tắt máy. Bấm vào tên của bạn để chọn Khoá, Đăng xuất hoặc Đổi người dùng. Tài liệu, Tải về, Ảnh và Cài đặt nằm ngay bên cạnh.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="1.300"/><circle cx="12" cy="6" r="1.300"/><circle cx="18" cy="6" r="1.300"/><circle cx="6" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="18" cy="12" r="1.300"/><circle cx="6" cy="18" r="1.300"/><circle cx="12" cy="18" r="1.300"/><circle cx="18" cy="18" r="1.300"/></svg>
           </div>
-          <h3>Mọi ứng dụng trong một bảng</h3>
-          <p>Nút Tất cả ứng dụng mở một bảng lớn phía trên thanh tác vụ: ứng dụng dùng nhiều nhất ở trên, mọi ứng dụng ở dưới, cùng một ô để gõ tên. Bàn làm việc vẫn hiện ra xung quanh.</p>
+          <h3>Mọi ứng dụng trong một danh sách</h3>
+          <p>Nút Tất cả ứng dụng mở một danh sách lớn phía trên thanh tác vụ: ứng dụng hay dùng ở trên, toàn bộ ứng dụng ở dưới, kèm một ô để nhập tên cần tìm. Bạn vẫn nhìn thấy màn hình nền ở xung quanh.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 16h10"/></svg>
           </div>
-          <h3>Thanh tác vụ và bàn làm việc gọn gàng</h3>
-          <p>Thanh tác vụ có nút Bắt đầu, Tất cả ứng dụng, ô Hỏi NozaOS và các ứng dụng đang chạy; bấm chuột phải để ghim ứng dụng của riêng bạn. Bàn làm việc ban đầu để trống: Thùng rác, Máy tính này và Mẹo có chỗ riêng trong menu Bắt đầu.</p>
+          <h3>Thanh tác vụ và màn hình nền gọn gàng</h3>
+          <p>Thanh tác vụ có nút Bắt đầu, nút Tất cả ứng dụng, ô Hỏi NozaOS và các ứng dụng đang chạy; muốn ghim thêm ứng dụng, bạn bấm chuột phải vào ứng dụng đó. Màn hình nền ban đầu để trống: Thùng rác, Máy tính này và Mẹo dùng NozaOS nằm trong menu Bắt đầu.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.500 4.500 2.500-4.500 2.500z"/></svg>
           </div>
-          <h3>Những ứng dụng người dùng Windows hay tìm</h3>
-          <p>NozaOS có sẵn trình phát video và nhạc (VLC), chương trình vẽ, ứng dụng quét tài liệu, ứng dụng máy ảnh và ứng dụng điều khiển máy tính từ xa, bên cạnh Firefox, LibreOffice và Thunderbird.</p>
+          <h3>Có sẵn những ứng dụng bạn cần trước tiên</h3>
+          <p>NozaOS có sẵn trình phát video và nhạc (VLC), chương trình vẽ, ứng dụng quét tài liệu, ứng dụng máy ảnh và ứng dụng điều khiển máy tính từ xa, bên cạnh Firefox, LibreOffice và Thunderbird. Cả hai giao diện đều có các ứng dụng này.</p>
         </article>
 
         <article class="card">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.500V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9.500a2 2 0 0 0-2-2h-6l-2-2.500H6a2 2 0 0 0-2 2Z"/><path d="M12 11v5M9.500 13.500 12 16l2.500-2.500"/></svg>
           </div>
-          <h3>Công cụ để dọn sang NozaOS</h3>
-          <p>Chuyển tệp từ Windows sao chép tài liệu, ảnh và dấu trang trình duyệt từ ổ đĩa Windows cũ. Ổ đĩa đám mây đưa OneDrive hoặc Dropbox vào ứng dụng Tệp. Thêm ứng dụng web cho một trang web cửa sổ riêng. Ba công cụ này còn mới: mới chỉ được thử với dữ liệu thử nghiệm, chưa thử với ổ đĩa Windows thật hay tài khoản thật.</p>
+          <h3>Công cụ giúp bạn chuyển sang NozaOS</h3>
+          <p>Chuyển tệp từ Windows chép tài liệu, ảnh và dấu trang trình duyệt từ ổ đĩa Windows cũ sang. Ổ đĩa đám mây đưa OneDrive hoặc Dropbox vào ứng dụng Tệp. Thêm ứng dụng web mở một trang web trong cửa sổ riêng, như một ứng dụng. Ba công cụ này còn mới: chúng tôi mới thử với dữ liệu mẫu, chưa thử với ổ đĩa Windows thật hay tài khoản thật.</p>
         </article>
       </div>
 
       <div class="pair">
         <figure>
-          <img src="/img/laptop2-power-vi.webp" loading="lazy" decoding="async" width="880" height="495"
-               alt="Phần dưới của menu Bắt đầu với menu nguồn đang mở: Ngủ, Khởi động lại và Tắt máy. Cạnh nút nguồn là các biểu tượng nhỏ cho Tài liệu, Tải về, Ảnh và Cài đặt, còn tên tài khoản nằm ở bên trái.">
-          <figcaption><strong>Nguồn.</strong> Ngủ, Khởi động lại và Tắt máy sau một nút bấm.</figcaption>
+          <img src="/img/w3-std-power-vi.webp" loading="lazy" decoding="async" width="880" height="495"
+               alt="Phần dưới của menu Bắt đầu, menu nguồn đang mở với ba mục Ngủ, Khởi động lại và Tắt máy. Cạnh nút nguồn là các biểu tượng nhỏ của Tài liệu, Tải về, Ảnh và Cài đặt; tên tài khoản nằm ở bên trái.">
+          <figcaption><strong>Nguồn.</strong> Ngủ, Khởi động lại và Tắt máy nằm chung trong một nút.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop2-allapps-dark.webp" loading="lazy" decoding="async"
-               srcset="/img/laptop2-allapps-dark-1100.webp 1100w, /img/laptop2-allapps-dark.webp 1920w"
+          <img src="/img/w3-std-allapps-dark.webp" loading="lazy" decoding="async"
+               srcset="/img/w3-std-allapps-dark-1100.webp 1100w, /img/w3-std-allapps-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Bảng Tất cả ứng dụng ở giao diện tối, ứng dụng dùng nhiều nhất ở trên và mọi ứng dụng ở dưới.">
-          <figcaption><strong>Tất cả ứng dụng ở giao diện tối.</strong></figcaption>
+               alt="Danh sách Tất cả ứng dụng ở chế độ tối, ứng dụng hay dùng ở trên, toàn bộ ứng dụng ở dưới.">
+          <figcaption><strong>Tất cả ứng dụng ở chế độ tối.</strong></figcaption>
         </figure>
       </div>
     </section>
 
+    <section class="block wrap" id="minimal">
+      <p class="eyebrow">Giao diện Tối giản</p>
+      <h2>Thanh trên cùng, thanh ứng dụng và các góc vuông.</h2>
+      <p class="intro">Tối giản dành cho người chuyển từ Mac, và cho những ai thích màn hình gọn gàng, ít chi tiết. Vẫn là NozaOS, chỉ khác cách bố trí: một thanh mảnh ở trên cùng, thanh ứng dụng ở dưới, biểu tượng nét mảnh và hình nền đồi núi mờ sương.</p>
+
+      <figure class="wide">
+        <a href="/img/w3-min-files-vi.webp">
+        <img src="/img/w3-min-files-vi.webp" loading="lazy" decoding="async"
+             srcset="/img/w3-min-files-vi-1100.webp 1100w, /img/w3-min-files-vi.webp 1920w"
+             sizes="(max-width: 1200px) 100vw, 1160px" width="1920" height="1080"
+             alt="Giao diện Tối giản, chế độ sáng, ứng dụng Tệp đang mở: một thanh mảnh ở trên cùng có logo, các menu của ứng dụng Tệp, khay hệ thống và đồng hồ; cửa sổ Tệp có góc vuông và ba nút vuông nhỏ ở góc trên bên trái; phía dưới là thanh ứng dụng có nút Tất cả ứng dụng, ô Hỏi NozaOS, các ứng dụng đã ghim và Thùng rác, trên hình nền đồi núi mờ sương màu nhạt.">
+        </a>
+        <figcaption><strong>Tối giản, chế độ sáng.</strong> Menu của ứng dụng đang mở nằm trên thanh trên cùng. Ba ô vuông nhỏ bên trái là các nút điều khiển cửa sổ, còn ô Hỏi NozaOS nằm trên thanh ứng dụng.</figcaption>
+      </figure>
+
+      <div class="features">
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 8.500h18M6.500 6.300h3M11.500 6.300h2"/></svg>
+          </div>
+          <h3>Menu nằm trên thanh trên cùng</h3>
+          <p>Các ứng dụng Tệp, Trình soạn văn bản, Ảnh và Terminal đặt menu trên thanh trên cùng, ngay cạnh tên ứng dụng. Khay hệ thống và đồng hồ nằm ở đầu bên phải của thanh. Cài đặt, Firefox và LibreOffice vẫn để menu trong cửa sổ của mình.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 16.500h8"/></svg>
+          </div>
+          <h3>Thanh ứng dụng tự nhường chỗ</h3>
+          <p>Thanh ứng dụng có nút Tất cả ứng dụng, ô Hỏi NozaOS, các ứng dụng bạn đã ghim và Thùng rác. Khi một cửa sổ cần chỗ, thanh tự ẩn đi; muốn thanh hiện lại, bạn đưa chuột xuống sát cạnh dưới màn hình hoặc ấn Win+C. Trong Cài đặt, bạn có thể chọn cho thanh luôn hiện hoặc luôn ẩn.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m15.500 15.500 4.500 4.500"/></svg>
+          </div>
+          <h3>Ô tìm kiếm ở giữa màn hình</h3>
+          <p>Bạn ấn phím Windows, một ô tìm kiếm sẽ mở ra giữa màn hình, bên dưới là các ứng dụng bạn hay dùng. Bạn nhập từ cần tìm để tìm ứng dụng, tệp và thiết lập.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+          </div>
+          <h3>Menu ở logo</h3>
+          <p>Bấm vào logo ở đầu bên trái thanh trên cùng, bạn sẽ thấy các mục Giới thiệu về máy tính này, Cài đặt, Cửa hàng và Trình quản lý tác vụ, sau đó là ngủ, khởi động lại, tắt máy, khoá, đăng xuất và đổi người dùng.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 4.500h15v15h-15z"/><path d="M9 9h6v6H9z"/></svg>
+          </div>
+          <h3>Góc vuông, biểu tượng nét mảnh</h3>
+          <p>Cửa sổ, menu và nút bấm đều có góc vuông. Các ứng dụng của NozaOS có biểu tượng vẽ bằng nét mảnh trên ô vuông màu nhạt; ứng dụng của hãng khác giữ logo riêng, đặt trên cùng kiểu ô vuông đó. Một số ứng dụng của hãng khác vẫn còn vài góc bo tròn.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 4.500h6.500v6.500H4.500zM13 4.500h6.500v6.500H13zM4.500 13h6.500v6.500H4.500zM13 13h6.500v6.500H13z"/></svg>
+          </div>
+          <h3>Bốn màu nhấn</h3>
+          <p>Xanh dương, Than chì, Xanh thông và Đồng. Màu nhấn được dùng cho mục đang chọn, nút đầu tiên của cửa sổ và các liên kết, ở cả chế độ sáng lẫn chế độ tối.</p>
+        </article>
+      </div>
+
+      <div class="pair">
+        <figure>
+          <img src="/img/w3-min-search-vi.webp" loading="lazy" decoding="async"
+               srcset="/img/w3-min-search-vi-1100.webp 1100w, /img/w3-min-search-vi.webp 1920w"
+               sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
+               alt="Ô tìm kiếm của giao diện Tối giản, chế độ sáng, mở giữa màn hình, phía trên cửa sổ Tệp: một ô ghi Tìm ứng dụng, tệp và thiết lập, bên dưới là các ứng dụng hay dùng gồm Cài đặt, Tệp, LocalSend, Firefox, Trình quản lý tác vụ và Cửa hàng, mỗi ứng dụng nằm trên một ô vuông màu nhạt.">
+          <figcaption><strong>Tìm kiếm ở giữa màn hình.</strong> Ấn phím Windows để mở ô tìm kiếm, bên dưới là các ứng dụng bạn hay dùng.</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/w3-min-apps-vi.webp" loading="lazy" decoding="async"
+               srcset="/img/w3-min-apps-vi-1100.webp 1100w, /img/w3-min-apps-vi.webp 1920w"
+               sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
+               alt="Danh sách Tất cả ứng dụng của giao diện Tối giản mở phía trên thanh ứng dụng: một ô để nhập tên ứng dụng, một hàng ứng dụng hay dùng và toàn bộ ứng dụng xếp theo bảng chữ cái, mỗi ứng dụng nằm trên một ô vuông màu nhạt.">
+          <figcaption><strong>Tất cả ứng dụng.</strong> Danh sách mở ra phía trên thanh ứng dụng, mọi ứng dụng đều nằm trên cùng một kiểu ô vuông.</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/w3-min-menu-vi.webp" loading="lazy" decoding="async"
+               srcset="/img/w3-min-menu-vi-1100.webp 1100w, /img/w3-min-menu-vi.webp 1920w"
+               sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
+               alt="Menu ở logo, đầu bên trái thanh trên cùng của giao diện Tối giản: Giới thiệu về máy tính này, Cài đặt, Cửa hàng, Trình quản lý tác vụ, Ngủ, Khởi động lại, Tắt máy, Khoá, Đăng xuất và Đổi người dùng.">
+          <figcaption><strong>Menu ở logo.</strong> Giới thiệu về máy tính này, Cài đặt, Cửa hàng và Trình quản lý tác vụ, sau đó là ngủ, khởi động lại, tắt máy, khoá và đăng xuất.</figcaption>
+        </figure>
+        <figure>
+          <img src="/img/w3-min-ask-vi.webp" loading="lazy" decoding="async" width="1024" height="576"
+               alt="Cửa sổ Trợ lý NozaOS mở phía trên thanh ứng dụng ở giao diện Tối giản. Mục kiểm tra Dung lượng đĩa cho biết: đĩa còn nhiều chỗ, trống 190,2 GB trên 233,2 GB. Bên dưới là nút Giải thích, năm nút kiểm tra máy tính và ô nhập câu hỏi.">
+          <figcaption><strong>Trợ lý, ngay trên thanh ứng dụng.</strong> Vẫn là trợ lý như ở giao diện Tiêu chuẩn. Trong ảnh là kết quả kiểm tra dung lượng đĩa.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub" id="from-mac">Bạn chuyển từ Mac? Đây là những điều bạn nên biết.</h3>
+
+      <div class="status expect">
+        <div class="card done">
+          <h3>Những điểm quen thuộc</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Một thanh ở trên cùng có menu của ứng dụng đang mở, và thanh ứng dụng ở dưới</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Nút đóng, thu nhỏ và phóng to nằm ở góc trên bên trái cửa sổ</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Ô tìm kiếm ở giữa màn hình</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Bấm vào logo để mở cài đặt, cho máy ngủ, khởi động lại hoặc tắt máy</span></li>
+          </ul>
+        </div>
+
+        <div class="card plain">
+          <h3>Những điểm khác</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.300v.200"/></svg><span>Phím tắt dùng Ctrl thay cho Cmd: Ctrl+C để sao chép, Ctrl+V để dán. Phím tắt giống nhau ở cả hai giao diện.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.300v.200"/></svg><span>Ứng dụng Mac không chạy được trên NozaOS. Chương trình Windows chạy được nhờ Wine; ngoài ra bạn có thể dùng ứng dụng trong Cửa hàng và ứng dụng web.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.300v.200"/></svg><span>NozaOS cài được trên máy tính dùng bộ xử lý Intel hoặc AMD 64-bit. NozaOS không cài được trên máy Mac dùng chip Apple, và chưa được thử trên máy Mac nào.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.300v.200"/></svg><span>Không phải ứng dụng nào cũng đổi theo giao diện: Cài đặt, Firefox và LibreOffice vẫn để menu trong cửa sổ của mình, và màn hình đăng nhập giống nhau ở cả hai giao diện.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Chỉ có cách bố trí là giống Mac. Hình vẽ, màu sắc, hình nền và phông chữ đều là của riêng NozaOS.</p>
+    </section>
+
     <section class="block wrap" id="vietnamese">
       <p class="eyebrow">Tiếng Việt</p>
-      <h2>NozaOS nói tiếng Việt.</h2>
-      <p class="intro">Chọn Tiếng Việt khi cài đặt, hoặc đổi cho một tài khoản sau đó ở trang Ngôn ngữ trong Cài đặt. Khi đó bàn làm việc, các ứng dụng của NozaOS và trợ lý đều dùng tiếng Việt, và kiểu gõ Telex được bật sẵn cho bạn.</p>
+      <h2>NozaOS có sẵn tiếng Việt.</h2>
+      <p class="intro">Bạn chọn Tiếng Việt lúc cài đặt, hoặc đổi sau cho từng tài khoản ở trang Ngôn ngữ trong Cài đặt. Khi đó màn hình, các ứng dụng của NozaOS và trợ lý đều dùng tiếng Việt, và kiểu gõ Telex được bật sẵn.</p>
 
       <div class="duo">
         <figure>
-          <img src="/img/laptop-assistant-vi.webp" width="620" height="800" loading="lazy" decoding="async"
-               alt="Bảng Trợ lý NozaOS bằng tiếng Việt: mục kiểm tra Máy chậm báo bộ nhớ và bộ xử lý đều ổn, tiếp theo là lời giải thích của trợ lý bằng tiếng Việt, phía dưới có năm nút kiểm tra máy tính và ô nhập câu hỏi.">
+          <img src="/img/w3-std-ask-vi.webp" width="600" height="782" loading="lazy" decoding="async"
+               alt="Cửa sổ Trợ lý NozaOS bằng tiếng Việt: mục kiểm tra Máy chậm cho biết bộ nhớ và bộ xử lý đều ổn, tiếp theo là lời giải thích của trợ lý bằng tiếng Việt; phía dưới có năm nút kiểm tra máy tính và ô nhập câu hỏi.">
         </figure>
         <div class="points">
           <div>
-            <h3>Bàn làm việc bằng tiếng Việt</h3>
-            <p>Menu Bắt đầu, thanh tác vụ, danh sách Tất cả ứng dụng, Cài đặt, Tệp, Máy tính này và tên các ứng dụng đều đã được dịch, dùng những từ quen thuộc với người dùng Windows tiếng Việt: Cài đặt, Thùng rác, Máy tính này.</p>
+            <h3>Hệ điều hành bằng tiếng Việt</h3>
+            <p>Menu Bắt đầu, thanh tác vụ, danh sách Tất cả ứng dụng, Cài đặt, Tệp, Máy tính này và tên các ứng dụng đều đã được dịch, dùng những từ người Việt dùng Windows đã quen: Cài đặt, Thùng rác, Máy tính này. Cả hai giao diện đều có tiếng Việt.</p>
           </div>
           <div>
-            <h3>Kiểu gõ Telex, bật sẵn</h3>
-            <p>Tài khoản dùng tiếng Việt có sẵn kiểu gõ Telex ngay từ lần đăng nhập đầu tiên: gõ <code>tieengs Vieetj</code> sẽ ra &ldquo;tiếng Việt&rdquo;. Ctrl+Space chuyển giữa gõ tiếng Việt và gõ thường.</p>
+            <h3>Có sẵn kiểu gõ Telex</h3>
+            <p>Tài khoản dùng tiếng Việt có sẵn kiểu gõ Telex ngay từ lần đăng nhập đầu tiên: bạn gõ <code>tieengs Vieetj</code> là ra &ldquo;tiếng Việt&rdquo;. Ấn Ctrl+Space để chuyển giữa gõ tiếng Việt và gõ tiếng Anh.</p>
           </div>
           <div>
             <h3>Trợ lý trả lời bằng tiếng Việt</h3>
-            <p>Các mục kiểm tra, kết quả kiểm tra và câu hỏi trước mỗi thay đổi đều bằng tiếng Việt, và trợ lý cũng trả lời bằng tiếng Việt. Câu trả lời hay đến đâu còn tuỳ vào mô hình AI bạn chọn.</p>
+            <p>Các mục kiểm tra, kết quả kiểm tra và những câu trợ lý hỏi bạn trước khi thay đổi đều bằng tiếng Việt. Trợ lý cũng trả lời bằng tiếng Việt. Câu trả lời hay đến đâu còn tuỳ vào mô hình AI bạn chọn.</p>
           </div>
           <div>
-            <h3>Đổi ngôn ngữ chỉ bằng một lời nhờ</h3>
-            <p>Trang Ngôn ngữ trong Cài đặt chuyển một tài khoản giữa tiếng Anh và tiếng Việt, và trợ lý cũng làm được việc đó khi bạn nhờ. Ngôn ngữ mới hiện ra sau khi bạn đăng xuất rồi đăng nhập lại.</p>
+            <h3>Nhờ trợ lý đổi ngôn ngữ</h3>
+            <p>Ở trang Ngôn ngữ trong Cài đặt, bạn chuyển tài khoản giữa tiếng Anh và tiếng Việt. Bạn cũng có thể nhờ trợ lý đổi giúp. Ngôn ngữ mới có hiệu lực sau khi bạn đăng xuất rồi đăng nhập lại.</p>
           </div>
         </div>
       </div>
 
       <figure class="wide">
-        <a href="/img/laptop2-start-vi.webp">
-        <img src="/img/laptop2-start-vi.webp" loading="lazy" decoding="async"
-             srcset="/img/laptop2-start-vi-1100.webp 1100w, /img/laptop2-start-vi.webp 1920w"
+        <a href="/img/w3-std-start-vi.webp">
+        <img src="/img/w3-std-start-vi.webp" loading="lazy" decoding="async"
+             srcset="/img/w3-std-start-vi-1100.webp 1100w, /img/w3-std-start-vi.webp 1920w"
              sizes="(max-width: 1200px) 100vw, 1160px" width="1920" height="1080"
-             alt="Bàn làm việc NozaOS bằng tiếng Việt: menu Bắt đầu đang mở với ô tìm kiếm, các tiêu đề Đã ghim, Dùng nhiều nhất và Gần đây, các ứng dụng như Tệp, Cài đặt, Cửa hàng và Trình quản lý tác vụ, các mục Thùng rác, Máy tính này và Mẹo dùng NozaOS, cùng ô Hỏi NozaOS trên thanh tác vụ.">
+             alt="Màn hình NozaOS bằng tiếng Việt: menu Bắt đầu đang mở, có ô tìm kiếm, các tiêu đề Đã ghim, Dùng nhiều nhất và Gần đây, các ứng dụng như Tệp, Cài đặt, Cửa hàng và Trình quản lý tác vụ, các mục Thùng rác, Máy tính này và Mẹo dùng NozaOS, cùng ô Hỏi NozaOS trên thanh tác vụ.">
         </a>
         <figcaption><strong>Menu Bắt đầu bằng tiếng Việt.</strong> Các tiêu đề, tên ứng dụng và ô Hỏi NozaOS trên thanh tác vụ đều bằng tiếng Việt.</figcaption>
       </figure>
 
-      <p class="note">Còn bằng tiếng Anh: tên của một số trang trong Cài đặt. Bộ cài chưa được kiểm tra bằng tiếng Việt.</p>
+      <p class="note">Vẫn còn bằng tiếng Anh: tên một số trang trong Cài đặt. Bộ cài đặt chưa được kiểm tra bằng tiếng Việt.</p>
     </section>
 
     <section class="block wrap" id="status">
-      <p class="eyebrow">Hiện trạng</p>
-      <h2>Dự án đang ở đâu.</h2>
-      <p class="intro">NozaOS vẫn ở giai đoạn đầu. Dưới đây là những gì ảnh hệ thống đã có, được kiểm tra ở mỗi bản dựng bằng quy trình kiểm thử khởi động tự động, và những gì sắp tới.</p>
+      <p class="eyebrow">Tiến độ</p>
+      <h2>NozaOS hiện đã có những gì.</h2>
+      <p class="intro">NozaOS còn ở giai đoạn đầu. Dưới đây là những gì hệ thống đã có, được kiểm tra tự động bằng cách khởi động thử mỗi bản dựng, và những gì sẽ có sau.</p>
 
       <div class="status">
         <div class="card done">
-          <h3>Đã có trong ảnh hệ thống</h3>
+          <h3>Đã có</h3>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Nhận diện NozaOS, từ màn hình khởi động đến trang Giới thiệu hệ thống</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Hai giao diện NozaOS Light và NozaOS Dark, mỗi giao diện có khung cửa sổ riêng</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Thanh tác vụ nổi, căn giữa, có ô Hỏi NozaOS và nút Tất cả ứng dụng</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Menu Bắt đầu với ứng dụng đã ghim và dùng nhiều nhất, tìm kiếm, tệp gần đây, cùng menu nguồn và menu tài khoản</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Tên và hình ảnh NozaOS ở mọi nơi, từ màn hình khởi động đến trang Giới thiệu</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Hai giao diện, Tiêu chuẩn và Tối giản; mỗi giao diện có chế độ sáng và chế độ tối, với khung cửa sổ riêng</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Tiêu chuẩn: thanh tác vụ nổi, nằm giữa, có ô Hỏi NozaOS và nút Tất cả ứng dụng</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Tiêu chuẩn: menu Bắt đầu có ứng dụng đã ghim, ứng dụng hay dùng, ô tìm kiếm, tệp mở gần đây, cùng menu nguồn và menu tài khoản</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Tối giản: thanh trên cùng có menu của ứng dụng đang mở, thanh ứng dụng tự nhường chỗ cho cửa sổ, ô tìm kiếm ở giữa màn hình và bốn màu nhấn</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Bộ biểu tượng NozaOS cho thư mục, thiết bị và các ứng dụng thông dụng</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Ứng dụng Cài đặt được chia nhóm theo cách người dùng Windows quen thuộc, có các trang riêng của NozaOS cho AI, Ngôn ngữ, Thanh tác vụ, Bảo mật và cập nhật</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Wine, để chương trình và bộ cài Windows mở được mà không cần thiết lập</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Store, với kho ứng dụng Flathub</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Ảnh hệ thống có chữ ký, được kiểm tra ở mỗi lần cập nhật</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Trợ lý NozaOS: hỏi ngay từ thanh tác vụ, năm mục kiểm tra máy tính, những việc trợ lý làm giúp bạn và bốn mức kiểm soát</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Lối vào trợ lý từ ứng dụng Tệp và Cài đặt, trợ giúp về những gì đang hiện trên màn hình, và thông báo đề nghị giúp đỡ</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Tiếng Việt: bàn làm việc, trợ lý và kiểu gõ Telex</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Trình phát video và nhạc, chương trình vẽ, cùng các ứng dụng quét tài liệu, máy ảnh và máy tính từ xa</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Mới, chỉ mới thử với dữ liệu thử nghiệm: chuyển tệp từ ổ đĩa Windows, ổ đĩa đám mây trong ứng dụng Tệp, trang web chạy như ứng dụng, và nơi quản lý các trợ lý lập trình</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Ứng dụng Cài đặt chia nhóm theo cách quen thuộc với người dùng Windows, có các trang riêng của NozaOS cho AI, Ngôn ngữ, Thanh tác vụ, Bảo mật và cập nhật</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Wine, để mở chương trình và bộ cài Windows mà không phải thiết lập gì</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Cửa hàng, với các ứng dụng từ Flathub</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Bản hệ thống có chữ ký, được kiểm tra ở mỗi lần cập nhật</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Trợ lý NozaOS: hỏi ngay từ thanh tác vụ hoặc thanh ứng dụng, năm mục kiểm tra máy tính, những việc trợ lý làm giúp bạn và bốn mức cho phép trợ lý tự làm</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Gọi trợ lý ngay từ ứng dụng Tệp và Cài đặt, nhờ trợ lý xem những gì đang hiện trên màn hình, và thông báo hỏi bạn có cần giúp không</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Tiếng Việt: màn hình, trợ lý và kiểu gõ Telex</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Trình phát video và nhạc, chương trình vẽ, cùng các ứng dụng quét tài liệu, máy ảnh và điều khiển máy tính từ xa</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Mới, chỉ mới thử với dữ liệu mẫu: chuyển tệp từ ổ đĩa Windows, ổ đĩa đám mây trong ứng dụng Tệp, trang web chạy như ứng dụng, và nơi quản lý các trợ lý lập trình</span></li>
           </ul>
         </div>
 
         <div class="card plain todo">
-          <h3>Sắp tới</h3>
+          <h3>Sẽ có sau</h3>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Hình nền chính thức</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Diện mạo Tối giản: đã làm xong và có hình trên trang này, chưa có trong bản dựng nào</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Ứng dụng Cài đặt riêng của NozaOS: đã làm xong, chưa được bật</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Kiểm thử trên nhiều dòng máy tính thật</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Kênh ổn định: hiện mọi máy đều theo bản dựng mới nhất</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Cho trợ lý: giọng nói và mô hình chạy ngay trên máy</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Thử giao diện Tối giản trên nhiều máy hơn: đến nay mới thử trên một máy tính xách tay</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Ứng dụng Cài đặt riêng của NozaOS: đã làm xong nhưng chưa bật</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Thử nghiệm trên nhiều loại máy tính thật</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Kênh ổn định: hiện nay mọi máy đều nhận bản dựng mới nhất</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Cho trợ lý: điều khiển bằng giọng nói, và mô hình AI chạy ngay trên máy</span></li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="block wrap" id="look">
-      <p class="eyebrow">Giao diện</p>
-      <h2>Sáng và tối, có sẵn ngay từ đầu.</h2>
-      <p class="intro">Hệ thống đi kèm hai giao diện đồng bộ: màu sắc, khung cửa sổ, thanh tác vụ, hình nền và màn hình đăng nhập cùng thay đổi.</p>
+      <p class="eyebrow">Sáng và tối</p>
+      <h2>Cả hai giao diện đều có chế độ sáng và tối.</h2>
+      <p class="intro">Mỗi giao diện có chế độ sáng và chế độ tối: màu sắc, khung cửa sổ, các thanh và hình nền cùng đổi theo. Bạn chỉ cần gạt một công tắc để chuyển.</p>
+
+      <h3 class="sub">Tiêu chuẩn</h3>
 
       <div class="pair">
         <figure>
-          <img src="/img/laptop2-files.webp" loading="lazy"
-               srcset="/img/laptop2-files-1100.webp 1100w, /img/laptop2-files.webp 1920w"
+          <img src="/img/w3-std-files.webp" loading="lazy"
+               srcset="/img/w3-std-files-1100.webp 1100w, /img/w3-std-files.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Bàn làm việc NozaOS ở giao diện sáng: ứng dụng Tệp hiển thị thư mục Home với các biểu tượng thư mục NozaOS màu vàng, phía trên thanh tác vụ màu sáng.">
-          <figcaption><strong>NozaOS Light.</strong> Giao diện mặc định.</figcaption>
+               alt="Màn hình NozaOS ở chế độ sáng: ứng dụng Tệp đang mở thư mục Home với các biểu tượng thư mục màu vàng của NozaOS, phía trên thanh tác vụ màu sáng.">
+          <figcaption><strong>Tiêu chuẩn, chế độ sáng.</strong> Giao diện mặc định trên máy mới.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop2-files-dark.webp" loading="lazy"
-               srcset="/img/laptop2-files-dark-1100.webp 1100w, /img/laptop2-files-dark.webp 1920w"
+          <img src="/img/w3-std-files-dark.webp" loading="lazy"
+               srcset="/img/w3-std-files-dark-1100.webp 1100w, /img/w3-std-files-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Bàn làm việc NozaOS ở giao diện tối: ứng dụng Tệp hiển thị thư mục Home, phía trên thanh tác vụ màu tối.">
-          <figcaption><strong>NozaOS Dark.</strong> Chỉ cần một lần chuyển trong Settings.</figcaption>
+               alt="Màn hình NozaOS ở chế độ tối: ứng dụng Tệp đang mở thư mục Home, phía trên thanh tác vụ màu tối.">
+          <figcaption><strong>Tiêu chuẩn, chế độ tối.</strong> Bật bằng một công tắc trong Cài đặt.</figcaption>
         </figure>
       </div>
       <div class="pair">
         <figure>
-          <img src="/img/laptop2-settings.webp" loading="lazy"
-               srcset="/img/laptop2-settings-1100.webp 1100w, /img/laptop2-settings.webp 1920w"
+          <img src="/img/w3-std-settings.webp" loading="lazy"
+               srcset="/img/w3-std-settings-1100.webp 1100w, /img/w3-std-settings.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Ứng dụng Cài đặt và Trình quản lý tác vụ mở cạnh nhau trên bàn làm việc NozaOS: Cài đặt hiển thị trang Language với lựa chọn English hoặc Tiếng Việt, còn Trình quản lý tác vụ vẽ biểu đồ mức dùng bộ xử lý, bộ nhớ và ổ đĩa.">
-          <figcaption><strong>Cài đặt và Trình quản lý tác vụ.</strong> Các thiết lập được xếp theo nhóm như Apps, Accounts và Time &amp; language.</figcaption>
+               alt="Ứng dụng Cài đặt và Trình quản lý tác vụ mở cạnh nhau trên màn hình NozaOS: Cài đặt đang ở trang Language với hai lựa chọn English và Tiếng Việt, còn Trình quản lý tác vụ vẽ biểu đồ mức sử dụng bộ xử lý, bộ nhớ và ổ đĩa.">
+          <figcaption><strong>Cài đặt và Trình quản lý tác vụ.</strong> Các thiết lập được xếp thành từng nhóm như Apps, Accounts và Time &amp; language.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop2-store.webp" loading="lazy"
-               srcset="/img/laptop2-store-1100.webp 1100w, /img/laptop2-store.webp 1920w"
+          <img src="/img/w3-std-store.webp" loading="lazy"
+               srcset="/img/w3-std-store-1100.webp 1100w, /img/w3-std-store.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Ứng dụng Store trên màn hình NozaOS, hiển thị trang chủ với các ứng dụng phổ biến và danh sách danh mục.">
-          <figcaption><strong>Store.</strong> Ứng dụng từ kho Flathub.</figcaption>
+               alt="Ứng dụng Store (Cửa hàng) trên màn hình NozaOS, hiện trang chủ với các ứng dụng phổ biến và danh sách thể loại.">
+          <figcaption><strong>Cửa hàng.</strong> Ứng dụng lấy từ kho Flathub.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop2-darkmode.webp" loading="lazy" width="960" height="540"
-               alt="Bảng Brightness &amp; Color mở phía trên thanh tác vụ, có thanh trượt độ sáng, Night Light và công tắc Dark Mode.">
-          <figcaption><strong>Chế độ tối.</strong> Một công tắc trong bảng Brightness &amp; Color trên thanh tác vụ.</figcaption>
+          <img src="/img/w3-std-bright.webp" loading="lazy" width="1209" height="680"
+               alt="Bảng Brightness &amp; Color mở phía trên thanh tác vụ, có thanh chỉnh độ sáng, mục Night Light và công tắc Dark Mode.">
+          <figcaption><strong>Chế độ tối.</strong> Bật bằng một công tắc trong bảng Brightness &amp; Color trên thanh tác vụ.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop2-calendar.webp" loading="lazy" width="960" height="540"
-               alt="Lịch tháng 12 năm 2026 mở phía trên đồng hồ ở đầu bên phải thanh tác vụ.">
-          <figcaption><strong>Lịch.</strong> Chỉ cần bấm vào đồng hồ.</figcaption>
+          <img src="/img/w3-std-calendar.webp" loading="lazy" width="1209" height="680"
+               alt="Lịch tháng 12 năm 2026 mở phía trên đồng hồ ở góc phải thanh tác vụ.">
+          <figcaption><strong>Lịch.</strong> Bấm vào đồng hồ là thấy.</figcaption>
         </figure>
       </div>
       <div class="pair">
         <figure>
-          <img src="/img/laptop2-start-dark.webp" loading="lazy"
-               srcset="/img/laptop2-start-dark-1100.webp 1100w, /img/laptop2-start-dark.webp 1920w"
+          <img src="/img/w3-std-start-dark.webp" loading="lazy"
+               srcset="/img/w3-std-start-dark-1100.webp 1100w, /img/w3-std-start-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Menu Bắt đầu ở giao diện tối, với ô tìm kiếm, các ứng dụng đã ghim, ứng dụng dùng nhiều nhất và các tệp gần đây.">
-          <figcaption><strong>Menu Bắt đầu ở giao diện tối.</strong> Ứng dụng đã ghim, ứng dụng dùng nhiều nhất và tệp gần đây.</figcaption>
+               alt="Menu Bắt đầu ở chế độ tối, có ô tìm kiếm, các ứng dụng đã ghim, ứng dụng hay dùng và các tệp mở gần đây.">
+          <figcaption><strong>Menu Bắt đầu ở chế độ tối.</strong> Ứng dụng đã ghim, ứng dụng hay dùng và tệp mở gần đây.</figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop2-settings-dark.webp" loading="lazy"
-               srcset="/img/laptop2-settings-dark-1100.webp 1100w, /img/laptop2-settings-dark.webp 1920w"
+          <img src="/img/w3-std-settings-dark.webp" loading="lazy"
+               srcset="/img/w3-std-settings-dark-1100.webp 1100w, /img/w3-std-settings-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Ứng dụng Settings và Task Manager ở giao diện tối, mở cạnh nhau trên màn hình NozaOS.">
-          <figcaption><strong>Settings và Task Manager ở giao diện tối.</strong></figcaption>
+               alt="Ứng dụng Settings (Cài đặt) và Task Manager (Trình quản lý tác vụ) ở chế độ tối, mở cạnh nhau trên màn hình NozaOS.">
+          <figcaption><strong>Cài đặt và Trình quản lý tác vụ ở chế độ tối.</strong></figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop2-store-dark.webp" loading="lazy"
-               srcset="/img/laptop2-store-dark-1100.webp 1100w, /img/laptop2-store-dark.webp 1920w"
+          <img src="/img/w3-std-store-dark.webp" loading="lazy"
+               srcset="/img/w3-std-store-dark-1100.webp 1100w, /img/w3-std-store-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Ứng dụng Store ở giao diện tối, hiển thị các ứng dụng phổ biến và danh sách danh mục.">
-          <figcaption><strong>Store ở giao diện tối.</strong></figcaption>
+               alt="Ứng dụng Store (Cửa hàng) ở chế độ tối, hiện các ứng dụng phổ biến và danh sách thể loại.">
+          <figcaption><strong>Cửa hàng ở chế độ tối.</strong></figcaption>
         </figure>
         <figure>
-          <img src="/img/laptop2-desktop-dark.webp" loading="lazy"
-               srcset="/img/laptop2-desktop-dark-1100.webp 1100w, /img/laptop2-desktop-dark.webp 1920w"
+          <img src="/img/w3-std-desktop-dark.webp" loading="lazy"
+               srcset="/img/w3-std-desktop-dark-1100.webp 1100w, /img/w3-std-desktop-dark.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Bàn làm việc NozaOS trống ở giao diện tối: hình nền xanh đậm và thanh tác vụ nổi màu tối có ô Ask NozaOS.">
-          <figcaption><strong>Màn hình nền ở giao diện tối.</strong> Hình nền và thanh tác vụ đổi theo giao diện.</figcaption>
+               alt="Màn hình nền NozaOS trống ở chế độ tối: hình nền xanh đậm và thanh tác vụ nổi màu tối có ô Ask NozaOS.">
+          <figcaption><strong>Màn hình nền ở chế độ tối.</strong> Hình nền và thanh tác vụ đổi màu theo.</figcaption>
         </figure>
       </div>
-      <h3 class="sub" id="minimal">Sắp có: diện mạo thứ hai, Tối giản.</h3>
-      <p class="intro">Dành cho người thích một bàn làm việc gọn và yên tĩnh hơn. Tối giản có một thanh mảnh ở trên cùng, một thanh ứng dụng ở dưới, các góc vuông, biểu tượng nét mảnh và hình nền đồi núi trong sương. Diện mạo này có bản sáng và bản tối, và bạn chuyển qua lại giữa hai diện mạo ngay trong Cài đặt.</p>
+      <h3 class="sub">Tối giản</h3>
 
       <div class="pair">
         <figure>
-          <img src="/img/minimal-files-vi.webp" loading="lazy" decoding="async"
-               srcset="/img/minimal-files-vi-1100.webp 1100w, /img/minimal-files-vi.webp 1920w"
+          <img src="/img/w3-min-files-vi.webp" loading="lazy" decoding="async"
+               srcset="/img/w3-min-files-vi-1100.webp 1100w, /img/w3-min-files-vi.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Bàn làm việc NozaOS ở diện mạo Tối giản, bản sáng: một thanh mảnh ở trên cùng có logo, các menu của ứng dụng Tệp và đồng hồ; cửa sổ Tệp có góc vuông với ba nút vuông nhỏ ở góc trên bên trái; và một thanh ứng dụng ở dưới có nút Mọi ứng dụng, ô Hỏi NozaOS và các ứng dụng đã ghim, trên hình nền đồi núi trong sương màu nhạt.">
-          <figcaption><strong>Tối giản, bản sáng.</strong> Menu của ứng dụng đang mở nằm trên thanh ở trên cùng; ô Hỏi NozaOS nằm trong thanh ứng dụng.</figcaption>
+               alt="Màn hình NozaOS ở giao diện Tối giản, chế độ sáng: một thanh mảnh ở trên cùng có logo, các menu của ứng dụng Tệp, khay hệ thống và đồng hồ; cửa sổ Tệp có góc vuông và ba nút vuông nhỏ ở góc trên bên trái; phía dưới là thanh ứng dụng có nút Tất cả ứng dụng, ô Hỏi NozaOS, các ứng dụng đã ghim và Thùng rác, trên hình nền đồi núi mờ sương màu nhạt.">
+          <figcaption><strong>Tối giản, chế độ sáng.</strong> Đồi núi mờ sương màu nhạt, các thanh và cửa sổ màu sáng.</figcaption>
         </figure>
         <figure>
-          <img src="/img/minimal-files-dark-vi.webp" loading="lazy" decoding="async"
-               srcset="/img/minimal-files-dark-vi-1100.webp 1100w, /img/minimal-files-dark-vi.webp 1920w"
+          <img src="/img/w3-min-files-dark-vi.webp" loading="lazy" decoding="async"
+               srcset="/img/w3-min-files-dark-vi-1100.webp 1100w, /img/w3-min-files-dark-vi.webp 1920w"
                sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Cũng bàn làm việc đó ở diện mạo Tối giản, bản tối: cửa sổ Tệp, thanh trên cùng và thanh ứng dụng màu xám đậm trên hình nền đồi núi lúc chạng vạng.">
-          <figcaption><strong>Tối giản, bản tối.</strong> Các nút của cửa sổ là ba ô vuông nhỏ ở bên trái.</figcaption>
+               alt="Vẫn màn hình đó ở giao diện Tối giản, chế độ tối: cửa sổ Tệp, thanh trên cùng và thanh ứng dụng màu xám đậm trên hình nền đồi núi lúc chạng vạng.">
+          <figcaption><strong>Tối giản, chế độ tối.</strong> Vẫn những ngọn đồi đó lúc chạng vạng.</figcaption>
         </figure>
       </div>
-      <div class="pair">
-        <figure>
-          <img src="/img/minimal-look-vi.webp" loading="lazy" decoding="async"
-               srcset="/img/minimal-look-vi-1100.webp 1100w, /img/minimal-look-vi.webp 1920w"
-               sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Trang Diện mạo trong Cài đặt. Có hai hình để chọn: Tiêu chuẩn, thanh tác vụ ở dưới với menu Bắt đầu và các góc bo tròn, và Tối giản, một thanh ở trên, thanh ứng dụng ở dưới và các góc vuông; Tối giản đang được chọn. Bên dưới là lựa chọn sáng hoặc tối, bốn màu nhấn và một công tắc cho thanh trong suốt.">
-          <figcaption><strong>Một trang để chuyển.</strong> Cài đặt &gt; Cá nhân hoá &gt; Diện mạo: Tiêu chuẩn hoặc Tối giản, sáng hoặc tối, và bốn màu nhấn. Các cửa sổ đang mở vẫn mở.</figcaption>
-        </figure>
-        <figure>
-          <img src="/img/minimal-search-dark.webp" loading="lazy" decoding="async"
-               srcset="/img/minimal-search-dark-1100.webp 1100w, /img/minimal-search-dark.webp 1920w"
-               sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Ô tìm kiếm của diện mạo Tối giản, bản tối, mở ở giữa màn hình: một ô ghi Search apps, files, and settings, và bên dưới là các ứng dụng dùng nhiều nhất.">
-          <figcaption><strong>Tìm kiếm ở giữa màn hình.</strong> Phím Windows mở ô tìm kiếm, kèm các ứng dụng bạn dùng nhiều nhất.</figcaption>
-        </figure>
-        <figure>
-          <img src="/img/minimal-apps.webp" loading="lazy" decoding="async"
-               srcset="/img/minimal-apps-1100.webp 1100w, /img/minimal-apps.webp 1920w"
-               sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Bảng Mọi ứng dụng của diện mạo Tối giản mở phía trên thanh ứng dụng: một ô tìm kiếm, một hàng ứng dụng dùng nhiều nhất và mọi ứng dụng xếp theo bảng chữ cái, với các biểu tượng vuông màu nhạt vẽ bằng nét mảnh.">
-          <figcaption><strong>Mọi ứng dụng.</strong> Một bảng mở ra phía trên thanh ứng dụng. Ứng dụng của các hãng khác giữ biểu tượng riêng của mình.</figcaption>
-        </figure>
-        <figure>
-          <img src="/img/minimal-menu.webp" loading="lazy" decoding="async"
-               srcset="/img/minimal-menu-1100.webp 1100w, /img/minimal-menu.webp 1920w"
-               sizes="(min-width: 860px) 550px, 94vw" width="1920" height="1080"
-               alt="Menu của logo ở đầu bên trái thanh trên cùng trong diện mạo Tối giản: About this PC, Settings, Store, Task Manager, Sleep, Restart, Shut down, Lock, Sign out và Switch user.">
-          <figcaption><strong>Menu của logo.</strong> Thông tin về máy, Cài đặt, Store và Task Manager, rồi đến ngủ, khởi động lại, tắt máy, khoá và đăng xuất.</figcaption>
-        </figure>
-      </div>
-      <p class="note">Tối giản đã được làm xong, và các hình này chụp trên máy thử của chúng tôi. Diện mạo này chưa có trong các tệp ISO hay trong bản cập nhật nào; dự kiến sẽ có trong một bản dựng sau. Ô tìm kiếm, các ứng dụng, trợ lý và phím tắt giống nhau ở cả hai diện mạo. Mỗi diện mạo giữ riêng các ứng dụng đã ghim, và hình nền bạn tự chọn được giữ nguyên. Không phải mọi thứ đều đổi: Cài đặt, Firefox và LibreOffice vẫn giữ menu trong cửa sổ của mình, và màn hình đăng nhập giống nhau ở cả hai diện mạo.</p>
-      <p class="note">Mọi ảnh chụp màn hình trên trang này đều lấy từ NozaOS cài trên một máy tính xách tay Lenovo.</p>
+
+      <figure class="wide">
+        <a href="/img/w3-min-look-vi.webp">
+        <img src="/img/w3-min-look-vi.webp" loading="lazy" decoding="async"
+             srcset="/img/w3-min-look-vi-1100.webp 1100w, /img/w3-min-look-vi.webp 1920w"
+             sizes="(max-width: 1200px) 100vw, 1160px" width="1920" height="1080"
+             alt="Trang Giao diện trong Cài đặt (trong ảnh còn ghi là Diện mạo). Có hai hình để chọn: Tiêu chuẩn, với thanh tác vụ ở dưới, menu Bắt đầu và các góc bo tròn; và Tối giản, với một thanh ở trên cùng, thanh ứng dụng ở dưới và các góc vuông. Tối giản đang được chọn. Bên dưới là lựa chọn chế độ sáng hoặc tối, bốn màu nhấn và công tắc làm các thanh trong suốt.">
+        </a>
+        <figcaption><strong>Tất cả nằm trong một trang.</strong> Bạn vào Cài đặt &gt; Cá nhân hoá &gt; Giao diện để chọn Tiêu chuẩn hoặc Tối giản, sáng hoặc tối; với Tối giản, bạn chọn thêm một trong bốn màu nhấn. Các cửa sổ đang mở vẫn giữ nguyên.</figcaption>
+      </figure>
+      <p class="note">Mọi ảnh chụp màn hình trên trang này đều được chụp từ NozaOS cài trên một máy tính xách tay Lenovo.</p>
     </section>
 
     <section class="block wrap" id="try">
       <p class="eyebrow">Dùng thử</p>
       <h2>Dùng thử NozaOS.</h2>
-      <p class="intro">Cả hai tệp ISO đều cài bản dựng ngày 25 tháng 12, có đầy đủ những gì trang này giới thiệu, trừ diện mạo Tối giản. Sau đó, NozaOS tự tải từng bản dựng mới và chạy bản đó ở lần khởi động lại kế tiếp.</p>
+      <p class="intro">Cả hai tệp ISO đều cài bản dựng ngày 27 tháng 12, có đầy đủ những gì trang này giới thiệu. Sau đó, NozaOS tự tải các bản dựng mới và dùng bản mới ở lần khởi động lại kế tiếp. Máy mới dùng giao diện Tiêu chuẩn; bạn vào Cài đặt &gt; Cá nhân hoá &gt; Giao diện để chuyển sang Tối giản.</p>
 
       <div class="ways">
         <div class="card">
           <span class="tag">Dành cho hầu hết máy tính</span>
           <h3>Cài đặt từ tệp ISO</h3>
-          <p>Tải bộ cài về, ghi vào USB có dung lượng từ 16 GB trở lên, rồi khởi động máy tính dùng bộ xử lý Intel hoặc AMD 64-bit từ USB đó. Hướng dẫn cài đặt trình bày từng bước.</p>
+          <p>Bạn tải bộ cài về, ghi vào USB có dung lượng từ 16 GB trở lên, rồi khởi động máy tính dùng bộ xử lý Intel hoặc AMD 64-bit từ USB đó. Bộ cài không dùng được cho máy Mac dùng chip Apple. Hướng dẫn cài đặt chỉ cho bạn từng bước.</p>
           <div class="get">
-            <a class="btn btn-primary" href="/download/2026-12-25/nozaos-x86_64.iso" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Tải tệp ISO</a>
+            <a class="btn btn-primary" href="/download/2026-12-27/nozaos-x86_64.iso" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Tải tệp ISO</a>
             <a class="btn btn-ghost" href="https://github.com/hungnv26/nozaos/blob/main/docs/user-guide.vi.md" rel="noopener">Xem hướng dẫn cài đặt</a>
           </div>
-          <p class="file">nozaos-x86_64.iso · 8,7 GB · dựng ngày 25 tháng 12 năm 2026</p>
-          <p class="file">Mã kiểm tra SHA-256: <code class="sum">e6e38f600489f72758cd6a643477aadfb3eec5dc761ba8ca2155fbfead2a13c1</code></p>
+          <p class="file">nozaos-x86_64.iso · 8,8 GB · dựng ngày 27 tháng 12 năm 2026</p>
+          <p class="file">Mã kiểm tra SHA-256: <code class="sum">b24720e6bd246d1447f01c67c1e184ed9c04654a24ac256036e12a3d07f4d886</code></p>
         </div>
         <div class="card">
           <span class="tag">Dành cho card đồ hoạ Nvidia</span>
           <h3>Tệp ISO có sẵn trình điều khiển Nvidia</h3>
-          <p>Vẫn là NozaOS, có sẵn trình điều khiển của Nvidia, dành cho máy tính có card đồ hoạ Nvidia. Cách ghi vào USB và cài đặt giống như bản thường. Trong bài thử cài đặt tự động, chạy trên máy ảo không có card Nvidia, phiên bản này cài được và khởi động được, đạt 174 trên 176 mục kiểm tra. Chưa được thử trên máy thật có card Nvidia.</p>
+          <p>Vẫn là NozaOS, có sẵn trình điều khiển của Nvidia, dành cho máy tính dùng card đồ hoạ Nvidia. Bạn ghi vào USB và cài đặt giống như bản thường. Trong bài thử cài đặt tự động trên máy ảo không có card Nvidia, bản này cài được, khởi động được và đạt 190 trên 191 mục kiểm tra. Bản này chưa được thử trên máy thật có card Nvidia.</p>
           <div class="get">
-            <a class="btn btn-primary" href="/download/2026-12-25/nozaos-nvidia-x86_64.iso" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Tải tệp ISO cho Nvidia</a>
+            <a class="btn btn-primary" href="/download/2026-12-27/nozaos-nvidia-x86_64.iso" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Tải tệp ISO cho Nvidia</a>
           </div>
-          <p class="file">nozaos-nvidia-x86_64.iso · 9,7 GB · dựng ngày 25 tháng 12 năm 2026</p>
-          <p class="file">Mã kiểm tra SHA-256: <code class="sum">61085aef25bb0181273aa625bb873d011732cde399d2791e8d6e0bc6817d1977</code></p>
+          <p class="file">nozaos-nvidia-x86_64.iso · 9,7 GB · dựng ngày 27 tháng 12 năm 2026</p>
+          <p class="file">Mã kiểm tra SHA-256: <code class="sum">56b46ef16da9802def76b156ce7c3d8f27449370a9acb45220332730ab9abb29</code></p>
         </div>
       </div>
     </section>
 
     <div class="wrap">
       <section class="band" aria-labelledby="band-title">
-        <h2 id="band-title">Phát triển công khai. Cùng góp phần định hình.</h2>
-        <p>Theo dõi tiến độ, báo lại những gì bị lỗi, hoặc cho chúng tôi biết một người dùng Windows lâu năm sẽ thấy thiếu điều gì trong ngày đầu tiên.</p>
+        <h2 id="band-title">Phát triển công khai. Mời bạn cùng góp ý.</h2>
+        <p>Bạn có thể theo dõi tiến độ, báo lỗi, hoặc cho chúng tôi biết một người dùng Windows hay Mac lâu năm sẽ thấy thiếu gì ngay trong ngày đầu dùng NozaOS.</p>
         <div class="cta">
           <a class="btn btn-primary" href="https://github.com/hungnv26/nozaos" rel="noopener">Xem mã nguồn</a>
           <a class="btn btn-ghost" href="https://github.com/hungnv26/nozaos/issues" rel="noopener">Báo lỗi</a>
@@ -657,10 +846,25 @@
           <a href="https://github.com/hungnv26/nozaos/blob/main/LICENSE" rel="noopener">Giấy phép</a>
         </nav>
       </div>
-      <p class="legal">NozaOS là một dự án độc lập, xây dựng trên Fedora Kinoite thông qua Universal Blue. Dự án không liên kết với, cũng không được bảo trợ bởi Microsoft, Fedora Project hay Universal Blue. Windows là nhãn hiệu của nhóm công ty Microsoft; Fedora là nhãn hiệu của Red Hat, Inc. Phần thiết lập dựng hệ thống được cấp phép theo Apache-2.0.</p>
+      <p class="legal">NozaOS là một dự án độc lập, xây dựng trên Fedora Kinoite thông qua Universal Blue. Dự án không liên kết với Microsoft, Apple, Fedora Project hay Universal Blue, và không được các bên này bảo trợ. Windows là nhãn hiệu của nhóm công ty Microsoft; Mac là nhãn hiệu của Apple Inc.; Fedora là nhãn hiệu của Red Hat, Inc. Phần thiết lập để dựng hệ thống được cấp phép theo Apache-2.0.</p>
     </div>
   </footer>
 </div>
+
+<!-- The dock: every section one click away. main.js marks the section being read. -->
+<nav class="dock" aria-label="Lối tắt">
+  <a href="#top" data-for="top" aria-label="Đầu trang" class="wide-only"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M5 5h3v3H5zM10.500 5h3v3h-3zM16 5h3v3h-3zM5 10.500h3v3H5zM10.500 10.500h3v3h-3zM16 10.500h3v3h-3zM5 16h3v3H5zM10.500 16h3v3h-3zM16 16h3v3h-3z"/></svg><span>Đầu trang</span></a>
+  <a href="#looks" data-for="looks" aria-label="Hai giao diện"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500h7.500v11h-7.500zM13 6.500h7.500v11H13z"/></svg><span>Hai giao diện</span></a>
+  <a href="#why" data-for="why" aria-label="Vì sao NozaOS" class="wide-only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4.500h15v15h-15zM8 12.500l3 3 5.500-6.500"/></svg><span>Vì sao NozaOS</span></a>
+  <a href="#ai" data-for="ai" aria-label="AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 5.500h15v10.500h-8l-4 3.500v-3.500h-3z"/></svg><span>AI</span></a>
+  <a href="#desktop" data-for="desktop" aria-label="Tiêu chuẩn" class="wide-only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h17v13h-17zM3.500 15h17"/></svg><span>Tiêu chuẩn</span></a>
+  <a href="#minimal" data-for="minimal" aria-label="Tối giản" class="wide-only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h17v13h-17zM3.500 8.500h17M9.500 15.500h5"/></svg><span>Tối giản</span></a>
+  <a href="#vietnamese" data-for="vietnamese" aria-label="Tiếng Việt" class="wide-only"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c-3 2.500-3 13.500 0 16M12 4c3 2.500 3 13.500 0 16"/></svg><span>Tiếng Việt</span></a>
+  <a href="#status" data-for="status" aria-label="Tiến độ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 6.500l1.500 1.500 3-3M12.500 6.500h7M4.500 12.500l1.500 1.500 3-3M12.500 12.500h7M5 18.500h3.500M12.500 18.500h7"/></svg><span>Tiến độ</span></a>
+  <a href="#look" data-for="look" aria-label="Sáng và tối" class="wide-only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4.500h15v15h-15z"/><path class="solid" d="M12 4.500h7.500v15H12z"/></svg><span>Sáng và tối</span></a>
+  <span class="sep" aria-hidden="true"></span>
+  <a class="get" href="#try" data-for="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 19.500h14"/></svg><span>Tải về</span></a>
+</nav>
 
 <script src="/main.js" defer></script>
 </body>
