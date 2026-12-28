@@ -104,12 +104,48 @@ msgid "Leave this out"
 msgstr "Bỏ phần này"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Listening… Let go when you have finished."
+msgstr "Đang nghe… Nói xong thì thả ra."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Writing down what you said…"
+msgstr "Đang ghi lại lời bạn nói…"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Reading the answer aloud"
+msgstr "Đang đọc câu trả lời"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Stop reading"
+msgstr "Dừng đọc"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Never mind"
+msgstr "Bỏ qua"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Close"
+msgstr "Đóng"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "Ask about this PC"
 msgstr "Hỏi về máy tính này"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "Set up the assistant in Settings > AI to ask questions"
 msgstr "Hãy thiết lập trợ lý trong Cài đặt > AI để đặt câu hỏi"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Hold to talk"
+msgstr "Giữ để nói"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Talk to the assistant: set this up in Settings > AI"
+msgstr "Nói chuyện với trợ lý: thiết lập trong Cài đặt > AI"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Hold to talk, or hold %1"
+msgstr "Giữ để nói, hoặc giữ %1"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "Stop"

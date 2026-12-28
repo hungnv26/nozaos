@@ -144,11 +144,43 @@ KCM.SimpleKCM {
             page.loadNotes();
             page.loadAgents();
             page.loadLocal();
+            page.loadSpeech();
         });
     }
 
     // A service that was started before an update does not know about the
     // model on this PC yet; the choice stays away then.
+    function gigabytes(bytes) {
+        return (Number(bytes) / 1e9).toLocaleString(Qt.locale(), "f", 1);
+    }
+
+    // Talking to the assistant; "offered" is false on most PCs.
+    property var speech: null
+    property string speechNote: ""
+
+    function loadSpeech() {
+        call("Speech", [], state => {
+            page.speech = state && state.offered ? state : null;
+            page.showSwitches();
+        }, () => page.speech = null);
+    }
+
+    function speechStep(step) {
+        speechNote = "";
+        call("SpeechStep", [step], answer => {
+            if (!answer.ok || step !== "download")
+                page.speechNote = answer.message;
+            page.loadSpeech();
+        });
+    }
+
+    Timer {
+        interval: 1000
+        repeat: true
+        running: page.speech !== null && page.speech.downloading === true
+        onTriggered: page.loadSpeech()
+    }
+
     function loadLocal() {
         call("Local", [], state => page.takeLocal(state), () => page.localModel = null);
     }
@@ -281,6 +313,8 @@ KCM.SimpleKCM {
         notesSwitch.checked = saved.keep_notes === true;
         // Only a service from before notices leaves this out; it shows none.
         noticesSwitch.checked = saved.notices === true;
+        speechSendSwitch.checked = saved.speech_send === true;
+        speechAnswersSwitch.checked = saved.speech_answers === true;
     }
 
     function choose(newKind) {
@@ -726,6 +760,96 @@ KCM.SimpleKCM {
                 onChosen: page.setOne("notices", checked)
             }
 
+            // Talking to it: only on a PC that can do it.
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                visible: page.speech !== null
+                spacing: Kirigami.Units.smallSpacing
+
+                Kirigami.Heading {
+                    Layout.fillWidth: true
+                    level: 4
+                    text: i18n("Talking to the assistant")
+                }
+
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: i18n("Hold the microphone button in the assistant, speak English or Vietnamese, and let go. This PC only listens while you hold it, turns what you said into words by itself, and keeps no recording.")
+                }
+
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    visible: page.speech?.installed === true && (page.speech?.key ?? "") !== ""
+                    wrapMode: Text.WordWrap
+                    text: i18n("You can also hold %1 anywhere. Another key can be chosen in Settings > Keyboard > Shortcuts.", page.speech?.key ?? "")
+                }
+
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    visible: page.speech?.installed !== true
+                    wrapMode: Text.WordWrap
+                    text: page.speech?.downloading === true
+                        ? i18n("Downloading: %1 % of %2 GB. You can close this page and go on working.", page.speech.percent, page.gigabytes(page.speech.size))
+                        : i18n("It needs a download of %1 GB, once.", page.gigabytes(page.speech?.size ?? 0))
+                }
+
+                QQC2.ProgressBar {
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Kirigami.Units.gridUnit * 34
+                    visible: page.speech?.downloading === true
+                    from: 0
+                    to: 100
+                    value: page.speech?.percent ?? 0
+                    Accessible.name: i18n("Download")
+                }
+
+                Kirigami.InlineMessage {
+                    Layout.fillWidth: true
+                    visible: text !== ""
+                    type: (page.speech?.problem ?? "") !== "" ? Kirigami.MessageType.Error : Kirigami.MessageType.Information
+                    text: (page.speech?.problem ?? "") || page.speechNote
+                }
+
+                SwitchRow {
+                    id: speechSendSwitch
+                    visible: page.speech?.installed === true
+                    label: i18n("Send what I said as soon as I let go (otherwise you see the words first and press Enter)")
+                    onChosen: page.setOne("speech_send", checked)
+                }
+
+                SwitchRow {
+                    id: speechAnswersSwitch
+                    visible: page.speech?.installed === true
+                    label: i18n("Read the answers to spoken questions aloud")
+                    onChosen: page.setOne("speech_answers", checked)
+                }
+
+                QQC2.Button {
+                    visible: page.speech?.installed !== true && page.speech?.downloading !== true
+                    icon.name: "download"
+                    text: i18n("Download")
+                    Accessible.name: i18n("Download what talking needs")
+                    onClicked: page.speechStep("download")
+                }
+
+                QQC2.Button {
+                    visible: page.speech?.downloading === true
+                    icon.name: "dialog-cancel"
+                    text: i18n("Stop the download")
+                    onClicked: page.speechStep("cancel")
+                }
+
+                QQC2.Button {
+                    visible: page.speech?.installed === true
+                    icon.name: "edit-delete"
+                    text: i18n("Remove")
+                    Accessible.name: i18n("Remove what talking needs from this PC")
+                    onClicked: removeSpeechDialog.open()
+                }
+            }
+
             // How much the assistant does without asking.
             Kirigami.Heading {
                 Layout.fillWidth: true
@@ -915,10 +1039,19 @@ KCM.SimpleKCM {
             }
 
             Kirigami.PromptDialog {
+                id: removeSpeechDialog
+                parent: page.QQC2.Overlay.overlay
+                title: i18n("Remove talking from this PC?")
+                subtitle: i18n("This frees %1 GB. To talk to the assistant again you would have to download it again.", page.gigabytes(page.speech?.size ?? 0))
+                standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+                onAccepted: page.speechStep("remove")
+            }
+
+            Kirigami.PromptDialog {
                 id: removeModelDialog
                 parent: page.QQC2.Overlay.overlay
                 title: i18n("Remove the model from this PC?")
-                subtitle: i18n("This frees %1 GB. To use the model again you would have to download it again.", (Number(page.localModel?.size ?? 0) / 1e9).toLocaleString(Qt.locale(), "f", 1))
+                subtitle: i18n("This frees %1 GB. To use the model again you would have to download it again.", page.gigabytes(page.localModel?.size ?? 0))
                 standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
                 onAccepted: page.localStep("remove")
             }
@@ -1248,7 +1381,7 @@ KCM.SimpleKCM {
 
         // As the service describes it.
         property var model: ({})
-        readonly property string gigabytes: (Number(model.size ?? 0) / 1e9).toLocaleString(Qt.locale(), "f", 1)
+        readonly property string gigabytes: page.gigabytes(model.size ?? 0)
 
         Layout.fillWidth: true
         Layout.maximumWidth: Kirigami.Units.gridUnit * 34

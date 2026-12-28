@@ -9,7 +9,7 @@ import threading
 import time
 import uuid
 
-from . import assistant, checkups, config, free, keys, levels, local, notes
+from . import assistant, checkups, config, free, i18n, keys, levels, local, notes, speech
 from .broker import Broker
 from .history import History
 from .i18n import _, ngettext
@@ -61,6 +61,7 @@ class Core:
         self.requests = {}
         self.lock = threading.Lock()
         self.local_model = local.Store()
+        self.talk = speech.Speech()
         self.last_used = time.monotonic()
 
     # -- settings ---------------------------------------------------------
@@ -140,6 +141,31 @@ class Core:
         else:
             done, message = False, _("That was not understood.")
         return {"ok": done, "message": message, "local": self.local(), "settings": self.get_settings()}
+
+    # -- talking to it --------------------------------------------------------
+    def speech(self):
+        settings = config.load()
+        return {**self.talk.state(), "send": settings["speech_send"], "answers": settings["speech_answers"]}
+
+    def speech_step(self, step):
+        """"download", "cancel" or "remove": what it needs on this PC."""
+        return {**self.talk.step(step), "speech": self.speech()}
+
+    def listen(self, step):
+        """"start" when the button goes down, "stop" when it is let go (the
+        reply has the words), "cancel" to throw away what was recorded."""
+        if step == "start":
+            return self.talk.listen()
+        if step == "stop":
+            return self.talk.heard("vi" if i18n.language() == "vi" else "en")
+        return self.talk.drop()
+
+    def say(self, text, when_changed=lambda on: None):
+        """Reads the text aloud; an empty one ends the reading."""
+        if not text.strip():
+            self.talk.voice.stop()
+            return {"ok": True}
+        return {"ok": speech.offered() and self.talk.voice.say(text, when_changed)}
 
     def _patiently(self, work, late):
         """Runs work(), but answers `late` if it takes longer than PATIENCE."""
@@ -325,7 +351,7 @@ class Core:
         return {"ok": True}
 
     def busy(self):
-        return self.local_model.busy or any(not entry.done for entry in list(self.requests.values()))
+        return self.local_model.busy or self.talk.busy() or any(not entry.done for entry in list(self.requests.values()))
 
     def messages(self, conversation):
         return [{"role": entry["role"], "content": entry["content"]} for entry in self.history.messages(conversation)]

@@ -15,7 +15,7 @@ import dbus.mainloop.glib
 import dbus.service
 from gi.repository import Gio, GLib
 
-from . import actions, agents, local, panel
+from . import actions, agents, local, panel, talk_key
 from .core import Core
 from .i18n import _
 
@@ -51,6 +51,7 @@ class Service(dbus.service.Object):
 
     def _stop_when_idle(self):
         if not self.core.busy() and time.monotonic() - self.last_used > IDLE_SECONDS:
+            self.core.talk.close()
             self.loop.quit()
             return False
         return True
@@ -143,6 +144,34 @@ class Service(dbus.service.Object):
     @method("s")
     def LocalStep(self, step, reply, error):
         self._later(lambda: self.core.local_step(str(step)), reply)
+
+    # -- talking to it ------------------------------------------------------
+    @dbus.service.signal(INTERFACE, signature="s")
+    def Speaking(self, what):
+        """"yes" when an answer begins to be read aloud, "no" at its end."""
+
+    def _speaking(self, on):
+        GLib.idle_add(lambda: self.Speaking("yes" if on else "no") and False)
+
+    @method()
+    def Speech(self, reply, error):
+        def work():
+            state = self.core.speech()
+            talk_key.keep(state["installed"])
+            return {**state, "key": talk_key.words() if state["installed"] else ""}
+        self._later(work, reply)
+
+    @method("s")
+    def SpeechStep(self, step, reply, error):
+        self._later(lambda: self.core.speech_step(str(step)), reply)
+
+    @method("s")
+    def Listen(self, step, reply, error):
+        self._later(lambda: self.core.listen(str(step)), reply)
+
+    @method("s")
+    def Say(self, text, reply, error):
+        self._later(lambda: self.core.say(str(text), self._speaking), reply)
 
     # -- conversations ------------------------------------------------------
     @method()

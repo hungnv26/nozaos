@@ -996,6 +996,7 @@ msgid ""
 "  set NAME=VALUE ...     kind=off|online|network|local  url=ADDRESS  model=NAME\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
 "                         keep_notes=yes|no  notices=yes|no\n"
+"                         speech_send=yes|no  speech_answers=yes|no\n"
 "  level                  how much the assistant does without asking\n"
 "  level 1|2|3|4          change it (3 and 4 ask for your password)\n"
 "  do ACTION [NAME=VALUE ...]\n"
@@ -1007,6 +1008,9 @@ msgid ""
 "  local                  the model on this PC: is it there, can it be\n"
 "  local download|cancel|remove\n"
 "                         get it and use it (6.6 GB), stop that, or remove it\n"
+"  speech                 talking to the assistant: can this PC do it, is it set up\n"
+"  speech download|cancel|remove\n"
+"                         get what it needs (1.7 GB), stop that, or remove it\n"
 "  ask \"QUESTION\"         ask the assistant\n"
 "  checkups               list the PC check-ups\n"
 "  checkup NAME           run one (no model needed)\n"
@@ -1042,6 +1046,7 @@ msgstr ""
 "  set TÊN=GIÁ_TRỊ ...    kind=off|online|network|local  url=ĐỊA_CHỈ  model=TÊN\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
 "                         keep_notes=yes|no  notices=yes|no\n"
+"                         speech_send=yes|no  speech_answers=yes|no\n"
 "  level                  trợ lý tự làm đến đâu mà không hỏi\n"
 "  level 1|2|3|4          đổi mức đó (mức 3 và 4 hỏi mật khẩu của bạn)\n"
 "  do HÀNH_ĐỘNG [TÊN=GIÁ_TRỊ ...]\n"
@@ -1053,6 +1058,9 @@ msgstr ""
 "  local                  mô hình trên máy tính này: đã có chưa, có tải về được không\n"
 "  local download|cancel|remove\n"
 "                         tải về và dùng (6,6 GB), dừng tải, hoặc xoá mô hình\n"
+"  speech                 nói chuyện với trợ lý: máy này làm được không, đã thiết lập chưa\n"
+"  speech download|cancel|remove\n"
+"                         tải những gì cần (1,7 GB), dừng tải, hoặc xoá\n"
 "  ask \"CÂU HỎI\"          hỏi trợ lý\n"
 "  checkups               liệt kê các lượt kiểm tra máy tính\n"
 "  checkup TÊN            chạy một lượt kiểm tra (không cần mô hình)\n"
@@ -1199,6 +1207,10 @@ msgid "On this PC: {answer}"
 msgstr "Có trên máy này: {answer}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "This PC can do it: {answer}"
+msgstr "Máy này làm được: {answer}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
 msgid "The level has to be 1, 2, 3 or 4."
 msgstr "Mức phải là 1, 2, 3 hoặc 4."
@@ -1277,6 +1289,7 @@ msgid "The model was removed from this PC. The assistant is off until you choose
 msgstr "Đã xoá mô hình khỏi máy tính này. Trợ lý sẽ tắt cho đến khi bạn chọn nơi lấy câu trả lời."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
 msgid "That was not understood."
 msgstr "Không hiểu yêu cầu này."
 
@@ -1458,6 +1471,7 @@ msgid "The download did not finish. Try again."
 msgstr "Chưa tải xong. Hãy thử lại."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
 msgid "The download stopped. Check the internet connection and try again; it carries on where it was."
 msgstr "Quá trình tải bị dừng. Hãy kiểm tra kết nối internet rồi thử lại; máy sẽ tải tiếp phần còn lại."
 
@@ -1466,6 +1480,7 @@ msgid "The model is on this PC, but it could not be chosen. Choose This PC and p
 msgstr "Mô hình đã có trên máy tính này nhưng chưa được chọn. Hãy chọn Máy tính này rồi bấm Lưu."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
 msgid "The download was stopped."
 msgstr "Đã dừng tải."
 
@@ -1506,6 +1521,7 @@ msgid "The answer that helped: {text}"
 msgstr "Câu trả lời hữu ích: {text}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/notices.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/talk_key.py
 msgid "NozaOS Assistant"
 msgstr "Trợ lý NozaOS"
 
@@ -1652,3 +1668,67 @@ msgstr "Mô hình trên máy tính này đang chạy"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/service.py
 msgid "The AI service is already running."
 msgstr "Dịch vụ trợ lý đang chạy rồi."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "Listening could not be started. Restart the PC and try again."
+msgstr "Không bật được phần nghe. Hãy khởi động lại máy rồi thử lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "That was too short. Hold the button while you speak, and let go when you have finished."
+msgstr "Ngắn quá. Hãy giữ nút trong lúc nói và thả ra khi nói xong."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "No sound came from the microphone. Check that it is plugged in and not muted."
+msgstr "Micrô không có tiếng. Hãy kiểm tra xem micrô đã cắm chưa và có bị tắt tiếng không."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "The words could not be made out. Try again."
+msgstr "Không nghe ra được lời nói. Hãy thử lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "Nothing was understood. Try again, a little closer to the microphone."
+msgstr "Máy chưa nghe rõ. Hãy lại gần micrô hơn một chút rồi thử lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "The microphone could not be used."
+msgstr "Không dùng được micrô."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "No microphone was found. Plug one in and try again."
+msgstr "Không tìm thấy micrô nào. Hãy cắm micrô rồi thử lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "This PC cannot do that."
+msgstr "Máy tính này không làm được việc đó."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "You can talk to the assistant now."
+msgstr "Bây giờ bạn có thể nói chuyện với trợ lý."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "There is not enough free disk space. This needs {size} GB, and some room has to stay free."
+msgstr "Ổ đĩa không đủ chỗ trống. Phần này cần {size} GB và ổ đĩa vẫn phải còn trống một ít."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "The download is under way."
+msgstr "Đang tải."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "The download was damaged on the way. Try again."
+msgstr "Tệp tải về bị hỏng. Hãy thử lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "It was removed from this PC."
+msgstr "Đã xoá khỏi máy tính này."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/speech.py
+msgid "Talking to the assistant is not set up yet. Open Settings > AI."
+msgstr "Chưa thiết lập phần nói chuyện với trợ lý. Hãy mở Cài đặt > AI."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/talk_key.py
+msgid "Talk to the assistant (hold)"
+msgstr "Nói chuyện với trợ lý (giữ phím)"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/talk_key.py
+msgid "Space"
+msgstr "Phím cách"

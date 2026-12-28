@@ -35,6 +35,11 @@ DEFAULTS = {
     # notification (a full disk, an app that keeps crashing, an update that
     # waits)? Nothing is sent anywhere for that. See notices.py.
     "notices": True,
+    # Talking to the assistant (speech.py), on PCs that can do it: send what
+    # was heard at once, instead of showing it first; and read the answers to
+    # spoken questions aloud.
+    "speech_send": False,
+    "speech_answers": False,
 }
 
 

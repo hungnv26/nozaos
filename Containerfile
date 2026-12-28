@@ -63,9 +63,25 @@ COPY build_files/get-ollama.sh /get-ollama.sh
 RUN --mount=type=tmpfs,dst=/tmp \
     /get-ollama.sh "${OLLAMA_VERSION}" "${OLLAMA_SHA256}" /ollama
 
+# Talking to the assistant (change plan 8g): the program that turns speech into
+# words and the one that reads answers aloud, from their makers' releases, by
+# checksum. Only in the version for Nvidia cards: in the other one this stage
+# leaves an empty folder.
+FROM ghcr.io/ublue-os/kinoite-main:45 AS speech
+ARG BASE_IMAGE
+ARG WHISPER_VERSION=1.9.6
+ARG WHISPER_SHA256=7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445
+ARG PIPER_WHEEL=https://files.pythonhosted.org/packages/3d/45/fc821cfc3d380a754f7056aebbaf89d3b836130466842d29870e347c8dd3/piper_tts-1.9.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl
+ARG PIPER_SHA256=d6a62533362dc536efba5a71723a53c12676466904bea0ffe0d9e731b2e212a5
+COPY build_files/build-speech.sh /build-speech.sh
+RUN --mount=type=cache,dst=/var/cache \
+    --mount=type=tmpfs,dst=/tmp \
+    /build-speech.sh "${BASE_IMAGE}" /speech \
+        "${WHISPER_VERSION}" "${WHISPER_SHA256}" "${PIPER_WHEEL}" "${PIPER_SHA256}"
+
 # Base image: Universal Blue Kinoite (Fedora Atomic with KDE Plasma).
 # The tag is the Fedora release. Move to the next release on purpose, after
-# testing, by changing the number here and in the three stages above.
+# testing, by changing the number here and in the four stages above.
 FROM ${BASE_IMAGE}:45
 # Repeated so that build.sh can read it: it is how the script knows which of
 # the two versions it is building.
@@ -78,6 +94,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=bind,from=pages,source=/pages,target=/pages \
     --mount=type=bind,from=style,source=/style,target=/style \
     --mount=type=bind,from=ollama,source=/ollama,target=/ollama \
+    --mount=type=bind,from=speech,source=/speech,target=/speech \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \

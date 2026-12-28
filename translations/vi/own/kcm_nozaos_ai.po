@@ -283,6 +283,54 @@ msgid "Let the assistant offer help in a notification when the disk is almost fu
 msgstr "Cho phép trợ lý đề nghị giúp đỡ bằng một thông báo khi ổ đĩa sắp đầy, một ứng dụng liên tục bị lỗi hoặc có bản cập nhật đang chờ (trợ lý chỉ xem trên máy tính này; không có gì được gửi đi)"
 
 #. settings_pages/ai/ui/main.qml
+msgid "Talking to the assistant"
+msgstr "Nói chuyện với trợ lý"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Hold the microphone button in the assistant, speak English or Vietnamese, and let go. This PC only listens while you hold it, turns what you said into words by itself, and keeps no recording."
+msgstr "Giữ nút micrô trong trợ lý, nói tiếng Việt hoặc tiếng Anh, rồi thả ra. Máy chỉ nghe khi bạn giữ nút, tự chuyển lời nói thành chữ ngay trên máy và không lưu bản ghi âm nào."
+
+#. settings_pages/ai/ui/main.qml
+msgid "You can also hold %1 anywhere. Another key can be chosen in Settings > Keyboard > Shortcuts."
+msgstr "Bạn cũng có thể giữ %1 ở bất cứ đâu. Muốn đổi phím, vào Cài đặt > Bàn phím > Phím tắt."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Downloading: %1 % of %2 GB. You can close this page and go on working."
+msgstr "Đang tải: %1 % của %2 GB. Bạn có thể đóng trang này và làm việc tiếp."
+
+#. settings_pages/ai/ui/main.qml
+msgid "It needs a download of %1 GB, once."
+msgstr "Cần tải %1 GB, một lần duy nhất."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Download"
+msgstr "Tải xuống"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Send what I said as soon as I let go (otherwise you see the words first and press Enter)"
+msgstr "Gửi ngay khi tôi thả nút (nếu tắt, bạn xem lại lời đã nói rồi mới bấm Enter)"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Read the answers to spoken questions aloud"
+msgstr "Đọc to câu trả lời cho những câu hỏi bằng giọng nói"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Download what talking needs"
+msgstr "Tải những gì cần để nói chuyện"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Stop the download"
+msgstr "Dừng tải"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove"
+msgstr "Xoá"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove what talking needs from this PC"
+msgstr "Xoá phần nói chuyện khỏi máy tính này"
+
+#. settings_pages/ai/ui/main.qml
 msgid "How much the assistant does on its own"
 msgstr "Trợ lý tự làm đến đâu"
 
@@ -347,10 +395,6 @@ msgid "No notes yet. A note is added when you press Helped under an answer that 
 msgstr "Chưa có ghi chú nào. Một ghi chú được thêm khi bạn bấm Hữu ích dưới một câu trả lời đã xử lý một vấn đề."
 
 #. settings_pages/ai/ui/main.qml
-msgid "Remove"
-msgstr "Xoá"
-
-#. settings_pages/ai/ui/main.qml
 msgid "Remove the note: %1"
 msgstr "Xoá ghi chú: %1"
 
@@ -361,6 +405,14 @@ msgstr "Xoá tất cả ghi chú?"
 #. settings_pages/ai/ui/main.qml
 msgid "Everything the assistant has noted about this PC will be deleted. This cannot be undone."
 msgstr "Mọi thứ trợ lý đã ghi chú về máy tính này sẽ bị xoá. Không thể hoàn tác việc này."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove talking from this PC?"
+msgstr "Xoá phần nói chuyện khỏi máy tính này?"
+
+#. settings_pages/ai/ui/main.qml
+msgid "This frees %1 GB. To talk to the assistant again you would have to download it again."
+msgstr "Việc này giải phóng %1 GB. Muốn nói chuyện với trợ lý lần nữa, bạn sẽ phải tải lại."
 
 #. settings_pages/ai/ui/main.qml
 msgid "Remove the model from this PC?"
@@ -504,16 +556,8 @@ msgid "%1 fits this PC's graphics card (%2). It is a download of %3 GB, once."
 msgstr "%1 chạy được trên card đồ hoạ của máy này (%2). Chỉ cần tải một lần, %3 GB."
 
 #. settings_pages/ai/ui/main.qml
-msgid "Download"
-msgstr "Tải xuống"
-
-#. settings_pages/ai/ui/main.qml
 msgid "Download and use"
 msgstr "Tải về và dùng"
-
-#. settings_pages/ai/ui/main.qml
-msgid "Stop the download"
-msgstr "Dừng tải"
 
 #. settings_pages/ai/ui/main.qml
 msgid "Remove from this PC"
