@@ -241,6 +241,13 @@ kargs = ["rd.driver.blacklist=nouveau", "modprobe.blacklist=nouveau", "nvidia-dr
 match-architectures = ["x86_64"]
 KARGS
     fi
+    # Talking to the assistant (the "speech" stage; change plan 8g). Piper
+    # needs onnxruntime for Python.
+    dnf5 install -y --setopt=install_weak_deps=False python3-onnxruntime
+    cp -avf /speech/. /
+    ldd /usr/libexec/nozaos-speech/whisper-server | tee /tmp/speech-parts.txt
+    if grep -q 'not found' /tmp/speech-parts.txt; then exit 1; fi
+    PYTHONPATH=/usr/lib/nozaos-speech python3 -c 'import piper_tts'
 else
     echo standard > /usr/share/nozaos/variant
 fi

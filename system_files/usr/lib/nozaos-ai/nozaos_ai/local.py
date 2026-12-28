@@ -90,14 +90,21 @@ def _drm():
     return pathlib.Path(os.environ.get("NOZAOS_DRM_DIR") or "/sys/class/drm")
 
 
-def cards():
-    """[(name, its own memory in MB)], the largest first. A graphics part
-    that uses the PC's memory has little or none of its own."""
+def nvidia_cards():
+    """[(name, its own memory in MB)] of the Nvidia cards that have their
+    driver."""
     found = []
     for line in _output(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"]).splitlines():
         name, _comma, memory = line.rpartition(",")
         if name and memory.strip().isdigit():
             found.append((name.strip(), int(memory)))
+    return found
+
+
+def cards():
+    """The same for every graphics card, the largest first. A graphics part
+    that uses the PC's memory has little or none of its own."""
+    found = nvidia_cards()
     for path in _drm().glob("card*/device/mem_info_vram_total"):
         try:
             found.append((_("AMD graphics card"), int(path.read_text()) // 1048576))
@@ -119,8 +126,8 @@ def _nvidia_without_driver():
     return False
 
 
-def _free_bytes():
-    place = folder()
+def free_bytes(place):
+    """The room on the disk that `place` is on, or will be on."""
     while not place.exists():
         place = place.parent
     return shutil.disk_usage(place).free
@@ -133,7 +140,7 @@ def obstacle(found=None):
         if _nvidia_without_driver():
             return _("This PC has an Nvidia graphics card, but the standard version of NozaOS cannot use it for this. The Nvidia version of NozaOS can.")
         return _("This PC's graphics is not strong enough. A model needs a graphics card with at least 8 GB of its own memory.")
-    if _free_bytes() < MODEL_BYTES + SPARE_BYTES:
+    if free_bytes(folder()) < MODEL_BYTES + SPARE_BYTES:
         return _("There is not enough free disk space. The model needs {size} GB, and some room has to stay free.").format(
             size=f"{MODEL_BYTES / 1e9:.1f}")
     return ""

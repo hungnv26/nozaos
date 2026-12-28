@@ -889,6 +889,34 @@ local_ai_says_what_this_pc_can() {
         jq -e '.data[0] | fromjson | .installed or .possible or (.obstacle | length > 20)' > /dev/null
 }
 check "Settings > AI can say whether this PC can run a model" local_ai_says_what_this_pc_can
+# Talking to the assistant (change plan 8g) is only in the version for Nvidia
+# cards, whole; the standard version has nothing of it. The recogniser itself
+# is started only on a PC that has its files, which no check downloads.
+talking_is_where_it_belongs() {
+    local program=/usr/libexec/nozaos-speech/whisper-server missing
+    if [[ "$(cat /usr/share/nozaos/variant)" != nvidia ]]; then
+        [[ ! -e "${program}" ]] || { echo "the standard version has ${program}"; return 1; }
+        ! nozaos-ai speech | head -1 | grep -q -i 'yes\|có'
+        return
+    fi
+    missing="$(ldd "${program}" 2>&1 | grep 'not found')"
+    [[ -z "${missing}" ]] || { echo "${missing}"; return 1; }
+    "${program}" --help 2>&1 | grep -q -e '--flash-attn' || { echo "the recogniser does not start"; return 1; }
+    PYTHONPATH=/usr/lib/nozaos-speech python3 -c 'from piper_tts import PiperVoice, SynthesisConfig' || return 1
+    [[ "$(systemctl --user is-enabled nozaos-speech.service 2>&1)" == static ]] || { echo "nozaos-speech.service is switched on"; return 1; }
+}
+check "Talking to the assistant is in the Nvidia version only, and complete" talking_is_where_it_belongs
+# The first version ended the whole service when it gave out the key to hold.
+asking_about_talking_leaves_the_service_running() {
+    local before after
+    busctl --user --timeout=20 call org.nozaos.AI /org/nozaos/AI org.nozaos.AI1 Speech > /dev/null || return 1
+    before="$(systemctl --user show -p MainPID --value nozaos-ai.service)"
+    busctl --user --timeout=20 --json=short call org.nozaos.AI /org/nozaos/AI org.nozaos.AI1 Speech |
+        jq -e '.data[0] | fromjson | has("offered") and has("installed") and has("key")' > /dev/null || return 1
+    after="$(systemctl --user show -p MainPID --value nozaos-ai.service)"
+    [[ "${before}" == "${after}" && "${after}" != 0 ]] || { echo "the service ended: ${before} ${after}"; return 1; }
+}
+check "Asking about talking leaves the assistant's service running" asking_about_talking_leaves_the_service_running
 # While that model works the PC must not go to sleep by itself, and must be free
 # to again afterwards. The desktop lists a request only after five seconds, and
 # drops it when whoever asked has gone: the first version was dropped at once.

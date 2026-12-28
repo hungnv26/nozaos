@@ -53,7 +53,10 @@ PlasmaExtras.Representation {
     function takeDraft() {
         if (assistant.draft === "")
             return;
-        input.text = assistant.draft;
+        // What was said joins what was typed; anything else takes its place.
+        const before = assistant.draftSpoken ? input.text.trim() : "";
+        input.text = before === "" ? assistant.draft : before + " " + assistant.draft;
+        assistant.draftSpoken = false;
         input.cursorPosition = input.length;
         assistant.draft = "";
         input.forceActiveFocus();
@@ -390,6 +393,66 @@ PlasmaExtras.Representation {
                 }
             }
 
+            // Talking: what is going on, or why nothing came of it.
+            RowLayout {
+                Layout.fillWidth: true
+                visible: panel.assistant.talking !== "" || panel.assistant.talkNote !== "" || panel.assistant.speaking
+                spacing: Kirigami.Units.smallSpacing
+
+                Rectangle {
+                    id: listeningDot
+                    visible: panel.assistant.talking === "listening"
+                    implicitWidth: Kirigami.Units.iconSizes.small / 2
+                    implicitHeight: implicitWidth
+                    radius: width / 2
+                    color: Kirigami.Theme.negativeTextColor
+
+                    SequentialAnimation on opacity {
+                        running: listeningDot.visible && Kirigami.Units.longDuration > 0
+                        loops: Animation.Infinite
+                        alwaysRunToEnd: true
+                        NumberAnimation { to: 0.3; duration: 600 }
+                        NumberAnimation { to: 1; duration: 600 }
+                    }
+                }
+
+                PlasmaComponents.BusyIndicator {
+                    visible: panel.assistant.talking === "hearing"
+                    running: visible
+                    implicitWidth: Kirigami.Units.iconSizes.small
+                    implicitHeight: implicitWidth
+                }
+
+                PlasmaComponents.Label {
+                    Layout.fillWidth: true
+                    text: panel.assistant.talking === "listening" ? i18n("Listening… Let go when you have finished.")
+                        : panel.assistant.talking === "hearing" ? i18n("Writing down what you said…")
+                        : panel.assistant.speaking ? i18n("Reading the answer aloud")
+                        : panel.assistant.talkNote
+                    textFormat: Text.PlainText
+                    font: Kirigami.Theme.smallFont
+                    wrapMode: Text.Wrap
+                    Accessible.role: Accessible.AlertMessage
+                    Accessible.name: text
+                }
+
+                PlasmaComponents.ToolButton {
+                    icon.name: panel.assistant.speaking ? "media-playback-stop" : "dialog-close"
+                    text: panel.assistant.speaking ? i18n("Stop reading") : panel.assistant.talking !== "" ? i18n("Never mind") : i18n("Close")
+                    display: PlasmaComponents.AbstractButton.IconOnly
+                    onClicked: {
+                        if (panel.assistant.speaking)
+                            panel.assistant.hush();
+                        else
+                            panel.assistant.talkCancel();
+                    }
+
+                    PlasmaComponents.ToolTip.text: text
+                    PlasmaComponents.ToolTip.visible: hovered
+                    PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+                }
+            }
+
           RowLayout {
             Layout.fillWidth: true
             spacing: Kirigami.Units.smallSpacing
@@ -421,6 +484,28 @@ PlasmaExtras.Representation {
                         }
                     }
                 }
+            }
+
+            // Hold to talk. Only on PCs that can do it; before it is set up it
+            // leads to where that is done.
+            PlasmaComponents.Button {
+                id: talkButton
+
+                Layout.alignment: Qt.AlignBottom
+                visible: panel.ready && panel.assistant.configured && panel.assistant.speech.offered === true
+                enabled: panel.assistant.talking !== "hearing"
+                down: pressed || panel.assistant.talking === "listening"
+                icon.name: "audio-input-microphone"
+                text: i18n("Hold to talk")
+                display: PlasmaComponents.AbstractButton.IconOnly
+                onPressed: panel.assistant.talkPress()
+                onReleased: panel.assistant.talkRelease()
+                onCanceled: panel.assistant.talkRelease()
+
+                PlasmaComponents.ToolTip.text: !panel.assistant.canTalk ? i18n("Talk to the assistant: set this up in Settings > AI")
+                    : (panel.assistant.speech.key ?? "") !== "" ? i18n("Hold to talk, or hold %1", panel.assistant.speech.key) : text
+                PlasmaComponents.ToolTip.visible: hovered && !pressed
+                PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
             }
 
             PlasmaComponents.Button {

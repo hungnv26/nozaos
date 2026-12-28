@@ -25,6 +25,10 @@ that string. This keeps the interface the same for QML, Python and the shell.
 | `Test()` | | `{"ok", "message"}` |
 | `Models()` | | `{"ok", "models": [names], "starter", "message"}` |
 | `Local()` | | the model on this PC, see below |
+| `Speech()` | | talking to the assistant, see below |
+| `SpeechStep(step)` | `download`, `cancel` or `remove` | `{"ok", "message", "speech": {…as Speech}}` |
+| `Listen(step)` | `start`, `stop` or `cancel` | `{"ok", "message"}`; `stop` adds `text` and `language` |
+| `Say(text)` | an answer; empty ends the reading | `{"ok"}` |
 | `LocalStep(step)` | `download`, `cancel` or `remove` | `{"ok", "message", "local": {…as Local}, "settings"}` |
 
 `kind` is `"off"` (no model; the default), `"online"` (a service on the internet; the
@@ -66,6 +70,24 @@ the user number). The model is in `~/.local/share/nozaos-local-ai`. The model an
 its "thinking" step (`reasoning_effort: none`), and while it works or is being downloaded the
 PC does not go to sleep by itself. A conversation holds 16384 tokens, or 32768 on a card with
 12 GB or more; the oldest messages are dropped when it runs over.
+
+### Talking to the assistant
+
+Only in the version of NozaOS for Nvidia cards, on a card that can hold the model of "This PC"
+(8 GB or more). `Speech()` answers `{"offered", "installed", "size", "downloading", "percent",
+"problem", "listening", "send", "answers", "key"}`; where `offered` is false nothing about talking
+is shown. `send` and `answers` are the settings `speech_send` (send what was heard at once) and
+`speech_answers` (read the answers to spoken questions aloud), both off at first.
+
+`Listen("start")` when the button goes down, `Listen("stop")` when it is let go; the reply to
+`stop` has the words, or a message that says why there are none. What is said is kept in memory
+only, for at most a minute, and turned into words on this PC by whisper.cpp
+(`nozaos-speech.service`, started when needed, 127.0.0.1 only, stopped after ten quiet minutes).
+Nothing is asked of the assistant by `Listen`: the caller shows the words, or sends them with
+`Ask`. The signal `Speaking` says `yes` when an answer begins to be read aloud and `no` at its end.
+
+The key to hold is Win+H (`nozaos_ai/talk_key.py`), a normal desktop shortcut that the person can
+change. The panel listens to the desktop's `globalShortcutPressed` and `globalShortcutReleased`.
 
 ## Conversations
 

@@ -86,7 +86,7 @@ class LocalCase(support.CoreTestCase):
         self.fake_commands({"nvidia-smi": BIG_CARD, "systemctl": f'echo "$@" >> "{self.home}/systemctl"'})
         self.core = Core(History(self.home / "history.db"))
         self.addCleanup(self.core.history.close)
-        room = mock.patch.object(local, "_free_bytes", return_value=100_000_000_000)
+        room = mock.patch.object(local, "free_bytes", return_value=100_000_000_000)
         self.room = room.start()
         self.addCleanup(room.stop)
 

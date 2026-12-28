@@ -25,6 +25,7 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
   set NAME=VALUE ...     kind=off|online|network|local  url=ADDRESS  model=NAME
                          share_checkups=yes|no  allow_actions=yes|no
                          keep_notes=yes|no  notices=yes|no
+                         speech_send=yes|no  speech_answers=yes|no
   level                  how much the assistant does without asking
   level 1|2|3|4          change it (3 and 4 ask for your password)
   do ACTION [NAME=VALUE ...]
@@ -36,6 +37,9 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
   local                  the model on this PC: is it there, can it be
   local download|cancel|remove
                          get it and use it (6.6 GB), stop that, or remove it
+  speech                 talking to the assistant: can this PC do it, is it set up
+  speech download|cancel|remove
+                         get what it needs (1.7 GB), stop that, or remove it
   ask "QUESTION"         ask the assistant
   checkups               list the PC check-ups
   checkup NAME           run one (no model needed)
@@ -76,6 +80,7 @@ class Remote:
         "cancel": "Cancel", "answer": "Answer", "messages": "Messages", "clear_history": "ClearHistory",
         "checkups": "Checkups", "run_checkup": "RunCheckup", "explain_checkup": "ExplainCheckup",
         "activity": "Activity", "undo": "Undo", "set_level": "SetLevel", "local": "Local", "local_step": "LocalStep",
+        "speech": "Speech", "speech_step": "SpeechStep",
         "feedback": "Feedback", "feedback_log": "FeedbackLog", "notes": "Notes",
         "remove_note": "RemoveNote", "remove_notes": "RemoveNotes",
     }
@@ -239,6 +244,10 @@ def main(argv=None):
         # What nozaos-local-ai.service runs.
         from . import local
         return local.serve()
+    if command == "speech" and rest == ["serve"]:
+        # What nozaos-speech.service runs.
+        from . import speech
+        return speech.serve()
 
     if options.direct:
         from .core import Core
@@ -286,7 +295,7 @@ def main(argv=None):
             if not equals:
                 print(_("Write {item} as NAME=VALUE.").format(item=item), file=sys.stderr)
                 return 2
-            changes[name] = boolean(value) if name in ("share_checkups", "allow_actions", "keep_notes", "notices") else value
+            changes[name] = boolean(value) if name in ("share_checkups", "allow_actions", "keep_notes", "notices", "speech_send", "speech_answers") else value
         result = core.set_settings(changes)
         print(result["message"])
         return 0 if result["ok"] else 1
@@ -314,6 +323,25 @@ def main(argv=None):
         for text in (state["obstacle"], state["problem"]):
             if text:
                 print(text)
+        return 1 if state["problem"] else 0
+    if command == "speech":
+        if rest and (len(rest) > 1 or rest[0] not in ("download", "cancel", "remove")):
+            print(USAGE, file=sys.stderr)
+            return 2
+        if rest:
+            result = core.speech_step(rest[0])
+            print(result["message"])
+            if not result["ok"]:
+                return 1
+        state = core.speech()
+        while rest == ["download"] and state["downloading"]:
+            time.sleep(1)
+            state = core.speech()
+            print("\r{percent} %".format(percent=state["percent"]), end="" if state["downloading"] else "\n", flush=True)
+        print(_("This PC can do it: {answer}").format(answer=yes_no(state["offered"])))
+        print(_("On this PC: {answer}").format(answer=yes_no(state["installed"])))
+        if state["problem"]:
+            print(state["problem"])
         return 1 if state["problem"] else 0
     if command == "do":
         return do_action(rest)

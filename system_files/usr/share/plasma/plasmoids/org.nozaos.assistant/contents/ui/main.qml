@@ -69,6 +69,27 @@ PlasmoidItem {
     property string waitingQuestion: ""
     property string waitingCheckup: ""
 
+    // Talking to the assistant (nozaos_ai/speech.py): what the service says
+    // about it. "offered" is false on most PCs, and then none of it shows.
+    property var speech: ({})
+    readonly property bool canTalk: speech.offered === true && speech.installed === true
+    // "", "listening" while the button is held, "hearing" while what was
+    // said is turned into words.
+    property string talking: ""
+    // Why nothing came of it, for the person to read.
+    property string talkNote: ""
+    property double talkSince: 0
+    // The service has answered "start"; until then "stop" has to wait.
+    property bool talkStarted: false
+    property bool talkEnding: false
+    // The words in "draft" were spoken: they join what is in the field.
+    property bool draftSpoken: false
+    // The next question, and the one being answered, were spoken.
+    property bool nextSpoken: false
+    property bool spoken: false
+    // An answer is being read aloud.
+    property bool speaking: false
+
     property int lastKey: 0
     readonly property alias messages: messages
 
@@ -174,6 +195,7 @@ PlasmoidItem {
             }
             settings = reply;
             service = "ready";
+            refreshSpeech();
             // Every time, because the service words them: it may have started
             // anew, in another language, since they were last asked for.
             call("Checkups", [], list => {
@@ -185,6 +207,15 @@ PlasmoidItem {
             });
             tryWaiting();
         });
+    }
+
+    // Also at every press: the panel can stay open while Settings changes.
+    function refreshSpeech(done) {
+        call("Speech", [], state => {
+            speech = parse(state) ?? {};
+            if (done)
+                done();
+        }, () => speech = {});
     }
 
     // A request from outside the panel, or from the box on the taskbar:
@@ -245,8 +276,93 @@ PlasmoidItem {
         asking = false;
         pollPending = false;
         refreshing = false;
+        talking = "";
+        speaking = false;
         checking = 0;
         service = "unreachable";
+    }
+
+    // The button to talk, or its key, went down.
+    function talkPress() {
+        // Right after signing in the panel has not asked the service yet; then
+        // the key was held, which there is only where talking works.
+        if (speech.offered !== undefined && !canTalk) {
+            refreshSpeech(() => {
+                if (!canTalk)
+                    openSettings();
+            });
+            return;
+        }
+        // It was only tapped before, so this press is the end.
+        if (talking === "listening") {
+            talkEnd();
+            return;
+        }
+        if (talking !== "")
+            return;
+        talking = "listening";
+        talkNote = "";
+        talkSince = Date.now();
+        talkStarted = false;
+        talkEnding = false;
+        speaking = false;
+        call("Listen", ["start"], text => {
+            const reply = parse(text) ?? {};
+            if (talking !== "listening")
+                return;
+            if (reply.ok !== true) {
+                talking = "";
+                talkNote = String(reply.message ?? "");
+                return;
+            }
+            talkStarted = true;
+            refreshSpeech();
+            if (talkEnding)
+                talkEnd();
+        });
+    }
+
+    // It was let go. A short tap keeps listening until the next press, for
+    // people who click a button and do not think of holding it.
+    function talkRelease() {
+        if (talking === "listening" && Date.now() - talkSince > 350)
+            talkEnd();
+    }
+
+    function talkEnd() {
+        if (!talkStarted) {
+            talkEnding = true;
+            return;
+        }
+        talking = "hearing";
+        call("Listen", ["stop"], text => {
+            const reply = parse(text) ?? {};
+            if (talking !== "hearing")
+                return;
+            talking = "";
+            if (reply.ok !== true) {
+                talkNote = String(reply.message ?? "");
+                return;
+            }
+            nextSpoken = true;
+            if (speech.send === true && send(String(reply.text)))
+                return;
+            draftSpoken = true;
+            draft = String(reply.text);
+        });
+    }
+
+    function talkCancel() {
+        if (talking !== "")
+            call("Listen", ["cancel"], null, () => {});
+        talking = "";
+        talkNote = "";
+    }
+
+    function hush() {
+        if (speaking)
+            call("Say", [""], null, () => {});
+        speaking = false;
     }
 
     function openSettings() {
@@ -257,6 +373,7 @@ PlasmoidItem {
         if (request !== "")
             call("Cancel", [request], null, () => {});
         endAnswer("");
+        hush();
         messages.clear();
         about = "";
         conversation = "";
@@ -272,6 +389,10 @@ PlasmoidItem {
         // What the person was looking at goes first, on a line of its own.
         const whole = about !== "" ? i18n("About: %1", about) + "\n" + question : question;
         about = "";
+        talkNote = "";
+        hush();
+        spoken = nextSpoken;
+        nextSpoken = false;
         append("user", { "text": whole });
         startAnswer("Ask", () => [conversation, whole], null);
         return true;
@@ -352,6 +473,9 @@ PlasmoidItem {
             showConfirm(reply.confirm ?? null);
             if (reply.done === true) {
                 const failed = reply.ok === false;
+                if (!failed && spoken && speech.answers === true)
+                    call("Say", [String(reply.text ?? "")], null, () => {});
+                spoken = false;
                 endAnswer(failed ? String(reply.error || i18n("The assistant could not answer.")) : "");
             }
         });
@@ -508,6 +632,13 @@ PlasmoidItem {
         onTriggered: root.poll()
     }
 
+    // The service keeps no more than a minute of what is said.
+    Timer {
+        interval: 58000
+        running: root.talking === "listening"
+        onTriggered: root.talkEnd()
+    }
+
     // Runs a command; used to open Settings.
     P5Support.DataSource {
         id: commands
@@ -531,6 +662,31 @@ PlasmoidItem {
         function dbusAside(what) {
             root.expanded = String(what) !== "hide";
         }
+
+        function dbusSpeaking(what) {
+            root.speaking = String(what) === "yes";
+        }
+    }
+
+    // The key to hold for talking (nozaos_ai/talk_key.py). The desktop says
+    // when it goes down and when it is let go.
+    DBus.SignalWatcher {
+        busType: DBus.BusType.Session
+        service: "org.kde.kglobalaccel"
+        path: "/component/org_nozaos_assistant"
+        iface: "org.kde.kglobalaccel.Component"
+
+        function dbusglobalShortcutPressed(owner, name, time) {
+            if (String(name) !== "talk")
+                return;
+            root.expanded = true;
+            root.talkPress();
+        }
+
+        function dbusglobalShortcutReleased(owner, name, time) {
+            if (String(name) === "talk")
+                root.talkRelease();
+        }
     }
 
     compactRepresentation: AskBox {
@@ -544,6 +700,8 @@ PlasmoidItem {
     onExpandedChanged: expanded => {
         if (expanded)
             refresh();
+        else if (talking === "listening")
+            talkCancel();
     }
 
     Component.onDestruction: pollTimer.stop()

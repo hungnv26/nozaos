@@ -1,0 +1,14 @@
+# Turns what is said to the assistant into words, on PCs with an Nvidia card
+# that can do it (change plan 8g). Not enabled: the assistant starts it when
+# the button to talk is held, and stops it after ten quiet minutes. It listens
+# on this PC only and never to the microphone itself; see nozaos_ai/speech.py.
+[Unit]
+Description=NozaOS speech recognition
+Documentation=https://github.com/hungnv26/nozaos/blob/main/docs/ai-interface.md
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/nozaos-ai speech serve
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
