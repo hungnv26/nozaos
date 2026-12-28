@@ -205,8 +205,8 @@ between you and its maker, and it is not held by the assistant's level of contro
 panel (Slow PC, Wi-Fi and network, Disk space, Crashed apps, Updates) look at the PC and
 say what they found in plain words. Nothing is sent anywhere.
 
-**To ask questions, the assistant needs an AI service.** NozaOS does not come with one;
-you use an account of your own, and the service charges you for what you use. The quick
+**To ask questions, the assistant needs an AI service, or a model on your own PC.** NozaOS
+does not come with either. With a service you use an account of your own, and the service charges you for what you use. The quick
 way is the page **Meet your assistant** in the **NozaOS Tips** app, which opens at your
 first sign-in: pick the service, paste the key from your account, and press **Save and
 try**. Everything else is in **Settings > AI**, where you choose where the answers come
@@ -214,12 +214,17 @@ from:
 
 - **An online service:** pick it from the list (or "Another service" and its address), then the key
   and the model.
+- **This PC:** for a PC with a strong graphics card (8 GB of its own memory or more). Press
+  **Download and use** once; it is 6.6 GB, and you can go on working meanwhile. After that the
+  assistant works without the internet and costs nothing, and what you ask stays on the PC. The
+  first answer after a pause takes some seconds longer. **Remove from this PC** gives the room
+  back. If the PC cannot do it, the page says why.
 - **Another computer on my network:** the address of a computer at home or at work that
   runs AI models (for example `192.168.1.20:11434`), and a model that it has.
 
 **Test** says whether it answers. Until this is done, the assistant is off.
 
-With a service set up, the assistant can answer questions about NozaOS, explain a
+With one of these set up, the assistant can answer questions about NozaOS, explain a
 check-up, open apps, documents and Settings pages, find files by name, and change a few settings
 (light or dark theme, Night Light, volume, language). It makes a small change such as the theme straight away
 and says under its answer what it changed. **It asks before it changes the
@@ -260,7 +265,7 @@ is behind **Steps taken** under its answer. Know what you are choosing:
 
 **Settings > AI** lists what it did and has **Undo last change**.
 
-What is sent to the service you chose: what you type, and what the assistant looks up to
+What is sent to the service you chose (with **This PC**, nothing leaves it): what you type, and what the assistant looks up to
 answer it. A check-up's findings are sent only after you have seen them and agreed. The
 two switches in **Settings > AI** turn off explaining check-ups and turn off actions.
 

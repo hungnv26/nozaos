@@ -9,7 +9,7 @@ import threading
 import time
 import uuid
 
-from . import assistant, checkups, config, free, keys, levels, notes
+from . import assistant, checkups, config, free, keys, levels, local, notes
 from .broker import Broker
 from .history import History
 from .i18n import _, ngettext
@@ -22,6 +22,10 @@ CONFIRM_SECONDS = 120
 # How long a model gets to write the two lines of a note. After that the
 # note is made without it.
 NOTE_SECONDS = 90
+# A model on this PC answers without its long "thinking" first. Measured on
+# 2026-12-28 with the assistant's own exam: 95 to 97 of 100 right without it,
+# in seconds instead of up to a minute and a half.
+LOCAL_EXTRA = {"reasoning_effort": "none"}
 
 
 class Request:
@@ -56,6 +60,7 @@ class Core:
         self.history = history or History()
         self.requests = {}
         self.lock = threading.Lock()
+        self.local_model = local.Store()
         self.last_used = time.monotonic()
 
     # -- settings ---------------------------------------------------------
@@ -83,7 +88,11 @@ class Core:
     def set_settings(self, changes):
         if not isinstance(changes, dict):
             return {"ok": False, "message": _("The settings were not understood."), "settings": self.get_settings()}
-        _saved, problem = config.update(changes)
+        before = config.load()["kind"]
+        saved, problem = config.update(changes)
+        if before == "local" and saved["kind"] != "local":
+            # Nothing asks it any more; the graphics card is free again.
+            local.stop()
         return {"ok": not problem, "message": problem or _("Saved."), "settings": self.get_settings()}
 
     def set_level(self, level):
@@ -101,7 +110,36 @@ class Core:
 
     def _provider(self, timeout=120):
         settings = config.load()
+        if settings["kind"] == "local":
+            if not local.installed():
+                raise ProviderError(_("The model is not on this PC yet. Download it first."))
+            try:
+                local.ensure_running()
+            except local.LocalError as error:
+                raise ProviderError(str(error)) from error
+            # The key belongs to the online service and is not sent here.
+            return Provider(local.address(), local.MODEL, "", timeout=timeout, extra=LOCAL_EXTRA, on_this_pc=True)
         return Provider(settings["url"], settings["model"], keys.get(), timeout=timeout)
+
+    # -- the model on this PC -----------------------------------------------
+    def local(self):
+        return self.local_model.state()
+
+    def local_step(self, step):
+        """"download" gets the model and then switches the assistant to it,
+        "cancel" stops that, "remove" takes the model off this PC."""
+        if step == "download":
+            done, message = self.local_model.download(lambda: config.update({"kind": "local"}))
+        elif step == "cancel":
+            done, message = self.local_model.cancel()
+        elif step == "remove":
+            done, message = self.local_model.remove()
+            if done and config.load()["kind"] == "local":
+                config.update({"kind": "off"})
+                message = _("The model was removed from this PC. The assistant is off until you choose where its answers come from.")
+        else:
+            done, message = False, _("That was not understood.")
+        return {"ok": done, "message": message, "local": self.local(), "settings": self.get_settings()}
 
     def _patiently(self, work, late):
         """Runs work(), but answers `late` if it takes longer than PATIENCE."""
@@ -125,11 +163,10 @@ class Core:
         settings = config.load()
         if settings["kind"] == "off":
             return {"ok": False, "message": _("The assistant is switched off.")}
-        if not settings["url"]:
+        if settings["kind"] != "local" and not settings["url"]:
             return {"ok": False, "message": _("Fill in the address first.")}
-        provider = self._provider(timeout=PATIENCE)
         return self._patiently(
-            lambda: {"ok": True, "message": provider.test()},
+            lambda: {"ok": True, "message": self._provider(timeout=PATIENCE).test()},
             _("No answer after 20 seconds. If the model is still starting on the other side, try again in a moment."))
 
     def models(self):
@@ -198,8 +235,12 @@ class Core:
 
         def work():
             broker = Broker(self.history, ask)
-            helper = assistant.Assistant(self._provider(), self.history, broker, settings)
+            helper = None
+            on_this_pc = settings["kind"] == "local"
+            if on_this_pc:
+                local.keep_awake(True)
             try:
+                helper = assistant.Assistant(self._provider(), self.history, broker, settings)
                 answer = helper.answer(conversation, text, sent=sent, on_text=on_text, on_note=on_note, on_step=on_step,
                                        cancel=request.cancel)
                 with request.lock:
@@ -220,13 +261,15 @@ class Core:
                     request.error = _("Something went wrong inside the assistant ({error}).").format(
                         error=f"{type(error).__name__}: {error}")
             finally:
+                if on_this_pc:
+                    local.keep_awake(False)
                 # Before the answer counts as finished, so that a "Helped"
                 # right after it finds what was carried out.
                 # After the question itself, which answer() stored: a note
                 # names the question that led to the first of these.
                 self._keep_steps(conversation, list(steps) + broker.carried)
                 with request.lock:
-                    request.used = list(helper.notes_used)
+                    request.used = list(helper.notes_used) if helper else []
                     request.done = True
                     request.confirm = None
                     request.finished_at = time.monotonic()
@@ -282,7 +325,7 @@ class Core:
         return {"ok": True}
 
     def busy(self):
-        return any(not entry.done for entry in list(self.requests.values()))
+        return self.local_model.busy or any(not entry.done for entry in list(self.requests.values()))
 
     def messages(self, conversation):
         return [{"role": entry["role"], "content": entry["content"]} for entry in self.history.messages(conversation)]

@@ -830,16 +830,112 @@ assistant_loads_cleanly() {
     ! journalctl --user -b --no-pager | grep -E 'org\.nozaos\.assistant.*(Error|is not a type|Cannot assign|ReferenceError|TypeError)'
 }
 # Ollama runs models on the PC itself (change plan 8i). It ships switched
-# off: nothing starts it until the user asks for a local model.
+# off: nothing starts it until the user asks for a local model. Since
+# 2026-12-28 it is the makers' own release (Fedora's was too old for the
+# model NozaOS offers) and has no system service at all, so "switched off"
+# is: no such service, or a disabled one, and nothing running. A PC whose
+# owner chose "This PC" in Settings > AI may have the person's own running.
 ollama_installed_and_off() {
     command -v ollama > /dev/null || { echo "ollama is not installed"; return 1; }
-    [[ "$(systemctl is-enabled ollama.service 2>&1)" == disabled ]] || { systemctl is-enabled ollama.service; return 1; }
-    if pgrep -x ollama > /dev/null; then
+    local enabled
+    enabled="$(systemctl is-enabled ollama.service 2>&1)"
+    [[ "${enabled}" == disabled || "${enabled}" == not-found || "${enabled}" == *"No such file"* ]] || { echo "ollama.service: ${enabled}"; return 1; }
+    [[ "$(systemctl --user is-enabled nozaos-local-ai.service 2>&1)" == static ]] || { systemctl --user is-enabled nozaos-local-ai.service; return 1; }
+    if ! nozaos-ai status | grep -q 'a model on this PC' && pgrep -x ollama > /dev/null; then
         echo "ollama is running"
         return 1
     fi
 }
 check "Ollama is installed and switched off" ollama_installed_and_off
+# Is it new enough for the model, and complete? The part for graphics cards is
+# loaded by name when it starts, so a missing library shows only there.
+ollama_is_new_enough() {
+    local version part missing
+    version="$(OLLAMA_HOST=127.0.0.1:9 ollama --version 2>&1 | grep -o -E '[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
+    [[ "$(printf '%s\n' 0.30.0 "${version}" | sort -V | head -1)" == 0.30.0 ]] || { echo "version '${version}'"; return 1; }
+    for part in /usr/lib/ollama/vulkan/libggml-vulkan.so /usr/lib/ollama/llama-server; do
+        missing="$(LD_LIBRARY_PATH=/usr/lib/ollama ldd "${part}" 2>&1 | grep 'not found')"
+        [[ -z "${missing}" ]] || { echo "${part}: ${missing}"; return 1; }
+    done
+}
+check "Ollama is new enough for the model NozaOS offers, with all its parts" ollama_is_new_enough
+# The service behind "This PC", started the way the assistant starts it. It has
+# to answer on this PC only and hold more than 4096 tokens: with Ollama's own
+# setting a longer conversation never got an answer (seen 2026-12-28).
+local_ai_service_runs() {
+    local was port pid result=0
+    was="$(systemctl --user is-active nozaos-local-ai.service)"
+    port=$((11435 + $(id -u) % 1000))
+    systemctl --user start nozaos-local-ai.service || return 1
+    for _ in {1..40}; do
+        curl -s -o /dev/null "http://127.0.0.1:${port}/api/version" && break
+        sleep 0.5
+    done
+    curl -s "http://127.0.0.1:${port}/api/version" | grep -q '"version"' || { echo "no answer on port ${port}"; result=1; }
+    if ss -H -l -t -n "sport = :${port}" | grep -v -q "127.0.0.1:${port}"; then
+        echo "it listens to other computers too"
+        result=1
+    fi
+    pid="$(systemctl --user show -p MainPID --value nozaos-local-ai.service)"
+    tr '\0' '\n' < "/proc/${pid}/environ" | grep -q -E '^OLLAMA_CONTEXT_LENGTH=(16384|32768)$' || { echo "the length of a conversation is not set"; result=1; }
+    [[ "${was}" == active ]] || systemctl --user stop nozaos-local-ai.service
+    return "${result}"
+}
+check "The service for a model on this PC starts, for this PC only" local_ai_service_runs
+# A PC with a strong enough graphics card is offered the model, any other is
+# told why not; neither may come out empty.
+local_ai_says_what_this_pc_can() {
+    busctl --user --timeout=20 --json=short call org.nozaos.AI /org/nozaos/AI org.nozaos.AI1 Local |
+        jq -e '.data[0] | fromjson | .installed or .possible or (.obstacle | length > 20)' > /dev/null
+}
+check "Settings > AI can say whether this PC can run a model" local_ai_says_what_this_pc_can
+# While that model works the PC must not go to sleep by itself, and must be free
+# to again afterwards. The desktop lists a request only after five seconds, and
+# drops it when whoever asked has gone: the first version was dropped at once.
+local_ai_keeps_the_pc_awake() {
+    timeout 30 python3 - << 'PY'
+import subprocess, sys, threading, time, types
+sys.path.insert(0, "/usr/lib/nozaos-ai")
+from nozaos_ai.service import Service
+
+def listed():
+    name = "org.kde.Solid.PowerManagement.PolicyAgent"
+    return "NozaOS" in subprocess.run(
+        ["busctl", "--user", "get-property", name, "/org/kde/Solid/PowerManagement/PolicyAgent", name, "RequestedInhibitions"],
+        capture_output=True, text=True).stdout.replace("NozaOS test", "")
+
+asker = types.SimpleNamespace(awake=[], awake_bus=None, awake_lock=threading.Lock())
+Service.keep_awake(asker, True)
+time.sleep(7)
+during = listed()
+Service.keep_awake(asker, False)
+time.sleep(1)
+print("while it works:", during, "afterwards:", listed())
+sys.exit(not during or listed())
+PY
+}
+check "The PC stays awake while the model on it works" local_ai_keeps_the_pc_awake
+# Only on a PC that has the model: a conversation longer than Ollama's own
+# limit is answered. (No model is downloaded for a check.)
+local_ai_answers_a_long_question() {
+    local port
+    port=$((11435 + $(id -u) % 1000))
+    systemctl --user start nozaos-local-ai.service || return 1
+    sleep 2
+    python3 - "${port}" << 'PY'
+import json, sys, urllib.request
+notes = " ".join(f"Note {n}: shelf {n * 7 % 31} holds {n * 13 % 97} files." for n in range(500))
+body = {"model": "qwen3.5:9b", "reasoning_effort": "none", "max_tokens": 40, "messages": [
+    {"role": "system", "content": "The secret word is mango."}, {"role": "user", "content": notes + " What is the secret word?"}]}
+request = urllib.request.Request(f"http://127.0.0.1:{sys.argv[1]}/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
+answer = json.load(urllib.request.urlopen(request, timeout=90))
+print(answer["usage"]["prompt_tokens"], answer["choices"][0]["message"]["content"])
+sys.exit(not (answer["usage"]["prompt_tokens"] > 5000 and "mango" in answer["choices"][0]["message"]["content"].lower()))
+PY
+}
+if [[ -f "${XDG_DATA_HOME:-${HOME}/.local/share}/nozaos-local-ai/manifests/registry.ollama.ai/library/qwen3.5/9b" ]]; then
+    check "The model on this PC answers a long question" local_ai_answers_a_long_question
+fi
 check "The system knows which version it is, standard or Nvidia" grep -q -x -E 'standard|nvidia' /usr/share/nozaos/variant
 check "The AI service answers on first use" ai_service_answers
 check "The five PC check-ups give findings with no model" ai_checkups_run

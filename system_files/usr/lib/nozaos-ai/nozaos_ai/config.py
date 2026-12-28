@@ -7,13 +7,16 @@ import json
 import os
 import pathlib
 
+from . import local
 from .i18n import _
 
-KINDS = ("off", "online", "network")
+KINDS = ("off", "online", "network", "local")
 
 DEFAULTS = {
     # "off": no model. "online": a service on the internet, https only.
     # "network": another computer on the user's own network.
+    # "local": a model on this PC (local.py). The address and the model below
+    # are then not used, but kept for when the person goes back.
     "kind": "off",
     # Address of an OpenAI-compatible service, ending in /v1.
     "url": "",
@@ -94,6 +97,8 @@ def update(changes):
         settings[name] = value
     if settings["kind"] not in KINDS:
         return load(), _("The kind has to be off, online or network.")
+    if settings["kind"] == "local" and changes.get("kind") == "local" and not local.installed():
+        return load(), _("The model is not on this PC yet. Download it first.")
     settings["url"] = settings["url"].strip()
     settings["model"] = settings["model"].strip()
     if settings["kind"] == "online" and settings["url"] and not settings["url"].lower().startswith("https://"):
@@ -103,4 +108,6 @@ def update(changes):
 
 def configured(settings=None):
     settings = settings or load()
+    if settings["kind"] == "local":
+        return local.installed()
     return settings["kind"] != "off" and bool(settings["url"]) and bool(settings["model"])

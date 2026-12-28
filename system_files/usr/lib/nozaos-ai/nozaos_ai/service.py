@@ -13,9 +13,9 @@ import time
 import dbus
 import dbus.mainloop.glib
 import dbus.service
-from gi.repository import GLib
+from gi.repository import Gio, GLib
 
-from . import actions, agents, panel
+from . import actions, agents, local, panel
 from .core import Core
 from .i18n import _
 
@@ -43,6 +43,10 @@ class Service(dbus.service.Object):
         self.loop = loop
         self.last_used = time.monotonic()
         actions.screen_hook = self.step_aside
+        self.awake = []
+        self.awake_bus = None
+        self.awake_lock = threading.Lock()
+        local.awake_hook = self.keep_awake
         GLib.timeout_add_seconds(60, self._stop_when_idle)
 
     def _stop_when_idle(self):
@@ -65,6 +69,25 @@ class Service(dbus.service.Object):
             GLib.idle_add(lambda: reply(text) and False)
 
         threading.Thread(target=run, daemon=True).start()
+
+    def keep_awake(self, on):
+        """The PC does not go to sleep by itself while the model on it is
+        working. Closing the lid or choosing Sleep still does what it does."""
+        def ask(member, arguments):
+            # Gio, not dbus: this is called from the threads that work. The
+            # connection is kept, because the desktop forgets the request as
+            # soon as whoever made it is gone.
+            self.awake_bus = self.awake_bus or Gio.bus_get_sync(Gio.BusType.SESSION)
+            name = "org.freedesktop.PowerManagement.Inhibit"
+            return self.awake_bus.call_sync(
+                name, "/org/freedesktop/PowerManagement/Inhibit", name, member, arguments, None,
+                Gio.DBusCallFlags.NONE, 5000).unpack()
+
+        with self.awake_lock:
+            if on:
+                self.awake += ask("Inhibit", GLib.Variant("(ss)", ("NozaOS", _("The model on this PC is working"))))
+            elif self.awake:
+                ask("UnInhibit", GLib.Variant("(u)", (self.awake.pop(),)))
 
     # -- the panel --------------------------------------------------------
     @dbus.service.signal(INTERFACE, signature="s")
@@ -111,6 +134,15 @@ class Service(dbus.service.Object):
     @method()
     def Models(self, reply, error):
         self._later(self.core.models, reply)
+
+    # -- the model on this PC -----------------------------------------------
+    @method()
+    def Local(self, reply, error):
+        self._later(self.core.local, reply)
+
+    @method("s")
+    def LocalStep(self, step, reply, error):
+        self._later(lambda: self.core.local_step(str(step)), reply)
 
     # -- conversations ------------------------------------------------------
     @method()

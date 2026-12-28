@@ -14,6 +14,10 @@ msgid "Ask about this page"
 msgstr "Hỏi về trang này"
 
 #. settings_pages/ai/ui/main.qml
+msgid "The assistant now answers with the model on this PC."
+msgstr "Từ giờ trợ lý trả lời bằng mô hình trên máy tính này."
+
+#. settings_pages/ai/ui/main.qml
 msgid "Saved."
 msgstr "Đã lưu."
 
@@ -155,6 +159,14 @@ msgid "The assistant is off"
 msgstr "Trợ lý đang tắt"
 
 #. settings_pages/ai/ui/main.qml
+msgid "Ready: the model on this PC"
+msgstr "Sẵn sàng: mô hình trên máy tính này"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Not finished: the model is not on this PC"
+msgstr "Chưa xong: mô hình chưa có trên máy tính này"
+
+#. settings_pages/ai/ui/main.qml
 msgid "Ready: %1 at %2"
 msgstr "Sẵn sàng: %1 tại %2"
 
@@ -211,6 +223,14 @@ msgid "A service on the internet that you have an account with. It gives you an 
 msgstr "Một dịch vụ trên internet mà bạn có tài khoản. Dịch vụ đó cho bạn một địa chỉ, một khoá và tên các mô hình của nó."
 
 #. settings_pages/ai/ui/main.qml
+msgid "This PC"
+msgstr "Máy tính này"
+
+#. settings_pages/ai/ui/main.qml
+msgid "The model runs on this PC's graphics card. What you ask stays on this PC, it works without the internet, and there is nothing to pay."
+msgstr "Mô hình chạy trên card đồ hoạ của máy này. Những gì bạn hỏi ở lại trên máy, không cần internet và không tốn tiền."
+
+#. settings_pages/ai/ui/main.qml
 msgid "Another computer on my network"
 msgstr "Một máy tính khác trong mạng của tôi"
 
@@ -237,6 +257,10 @@ msgstr "Đang hỏi xem có những mô hình nào…"
 #. settings_pages/ai/ui/main.qml
 msgid "Privacy"
 msgstr "Quyền riêng tư"
+
+#. settings_pages/ai/ui/main.qml
+msgid "What you ask, and what the assistant looks up to answer, stays on this PC."
+msgstr "Những gì bạn hỏi và những gì trợ lý tra cứu để trả lời đều ở lại trên máy tính này."
 
 #. settings_pages/ai/ui/main.qml
 msgid "What you ask, and what the assistant looks up to answer, is sent to the service you chose above. Nothing is sent while the assistant is off."
@@ -450,3 +474,35 @@ msgstr "Mô hình"
 #. settings_pages/ai/ui/main.qml
 msgid "Find models"
 msgstr "Tìm mô hình"
+
+#. settings_pages/ai/ui/main.qml
+msgid "%1 is on this PC (%2 GB)."
+msgstr "%1 đã có trên máy tính này (%2 GB)."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Checking the download…"
+msgstr "Đang kiểm tra bản vừa tải…"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Downloading %1: %2 % of %3 GB. You can close this page and go on working."
+msgstr "Đang tải %1: %2 % của %3 GB. Bạn có thể đóng trang này và làm việc tiếp."
+
+#. settings_pages/ai/ui/main.qml
+msgid "%1 fits this PC's graphics card (%2). It is a download of %3 GB, once."
+msgstr "%1 chạy được trên card đồ hoạ của máy này (%2). Chỉ cần tải một lần, %3 GB."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Download"
+msgstr "Tải xuống"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Download and use"
+msgstr "Tải về và dùng"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Stop the download"
+msgstr "Dừng tải"
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove from this PC"
+msgstr "Xoá khỏi máy này"

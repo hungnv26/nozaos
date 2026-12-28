@@ -49,9 +49,23 @@ RUN --mount=type=cache,dst=/var/cache \
     --mount=type=tmpfs,dst=/tmp \
     /src/build.sh /style
 
+# The program that runs an AI model on the PC itself, for "This PC" in
+# Settings > AI (change plan 8i). Fedora has Ollama 0.24, and the model that
+# does the assistant's work best needs 0.30 or newer, so it is the makers' own
+# release, taken by its checksum. The parts for one maker's cards only (2.5 GB)
+# are left out: what is left (100 MB) uses Nvidia's and AMD's cards alike, and
+# was measured to be as fast. To move to another version, change both lines and
+# run the assistant's exam again (docs/assistant-eval.md).
+FROM ghcr.io/ublue-os/kinoite-main:45 AS ollama
+ARG OLLAMA_VERSION=0.40.26
+ARG OLLAMA_SHA256=af4d3fd9162092b20626fcf1c28903d45fffe4b32a58a10343121467122a802d
+COPY build_files/get-ollama.sh /get-ollama.sh
+RUN --mount=type=tmpfs,dst=/tmp \
+    /get-ollama.sh "${OLLAMA_VERSION}" "${OLLAMA_SHA256}" /ollama
+
 # Base image: Universal Blue Kinoite (Fedora Atomic with KDE Plasma).
 # The tag is the Fedora release. Move to the next release on purpose, after
-# testing, by changing the number here and in the two stages above.
+# testing, by changing the number here and in the three stages above.
 FROM ${BASE_IMAGE}:45
 # Repeated so that build.sh can read it: it is how the script knows which of
 # the two versions it is building.
@@ -63,6 +77,7 @@ ARG BASE_IMAGE
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=bind,from=pages,source=/pages,target=/pages \
     --mount=type=bind,from=style,source=/style,target=/style \
+    --mount=type=bind,from=ollama,source=/ollama,target=/ollama \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
