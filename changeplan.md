@@ -1334,3 +1334,8 @@ looked at in two looks.
   day before (37 to 34 of the same 38; repeats say mostly chance): written down there. **Left for
   the owner:** with "This PC" the assistant may not use the PC check-ups until "check-up findings may be
   sent" is on, although nothing is sent anywhere. The other models are removed from the PC again.
+- **2026-12-29, the startup test's disk ran full.** 194 of 195 checks passed; the one that installs an
+  app had no space left. NozaOS was not at fault: the test's settings named no size, so the disk was
+  made twice as large as the image, and the image had just lost 6 GB (Ollama 0.40.26 took the place of
+  Fedora's 0.24, which brought AMD's programming tools along). The disk now has 32 GiB whatever the
+  image weighs, and the test stops with a clear message when it is smaller.

@@ -128,6 +128,19 @@ jobs:
           # the installer uses by default.
           additional-args: --use-librepo=True --rootfs btrfs
 
+      # Too small a disk fails checks that have nothing to do with it.
+      - name: Check the size of the virtual disk
+        env:
+          OUTPUT_DIR: ${{ steps.build.outputs.output-directory }}
+        run: |
+          disk="$(sudo find "${OUTPUT_DIR}" -name '*.qcow2' | head -1)"
+          size="$(sudo qemu-img info --output=json "${disk}" | jq '."virtual-size" / 1073741824 | floor')"
+          echo "The virtual disk has ${size} GiB."
+          if (( size < 32 )); then
+            echo "::error::The virtual disk has ${size} GiB, at least 32 are needed (disk_config/boot-test.toml)."
+            exit 1
+          fi
+
       - name: Show kernel denials if the disk build failed
         if: failure()
         run: sudo dmesg | grep -i -E 'apparmor|denied|audit' | tail -n 40 || true

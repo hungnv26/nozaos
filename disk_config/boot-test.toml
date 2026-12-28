@@ -19,3 +19,11 @@ data = ""
 # splash fall back to text, so tell the splash to ignore it.
 [customizations.kernel]
 append = "rhgb quiet plymouth.ignore-serial-consoles"
+
+# Without a size of its own the disk is made twice as large as the image. On
+# 2026-12-29 the image lost 6 GB, the disk went from 31 to 20 GiB with it, and
+# the check that installs an app ran out of space. The same size as in
+# disk.toml.
+[[customizations.filesystem]]
+mountpoint = "/"
+minsize = "32 GiB"
