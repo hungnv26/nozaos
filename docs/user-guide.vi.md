@@ -230,21 +230,26 @@ hãng làm ra nó, và không chịu mức kiểm soát của trợ lý NozaOS.
 bảng (Máy chậm, Wi-Fi và mạng, Dung lượng đĩa, Ứng dụng bị lỗi, Cập nhật) xem xét máy tính
 và nói điều tìm thấy bằng lời lẽ dễ hiểu. Không có gì được gửi đi đâu cả.
 
-**Để đặt câu hỏi, trợ lý cần một dịch vụ AI.** NozaOS không kèm sẵn dịch vụ nào; bạn
-dùng tài khoản của chính mình, và dịch vụ tính tiền cho phần bạn dùng. Cách nhanh nhất là
+**Để đặt câu hỏi, trợ lý cần một dịch vụ AI hoặc một mô hình ngay trên máy của bạn.**
+NozaOS không kèm sẵn cả hai. Nếu chọn dịch vụ, bạn dùng tài khoản của chính mình, và dịch vụ tính tiền cho phần bạn dùng. Cách nhanh nhất là
 trang **Làm quen với trợ lý** trong ứng dụng **Mẹo dùng NozaOS**, ứng dụng này tự mở ở lần
 đăng nhập đầu tiên: chọn dịch vụ, dán khoá lấy từ tài khoản của bạn, rồi bấm **Lưu và
 thử**. Mọi thứ khác nằm trong **Cài đặt > AI**, nơi bạn chọn câu trả lời đến từ đâu:
 
 - **Một dịch vụ trực tuyến:** chọn dịch vụ trong danh sách (hoặc "Dịch vụ khác" và địa chỉ
   của nó), rồi đến khoá và mô hình.
+- **Máy tính này:** dành cho máy có card đồ hoạ mạnh (bộ nhớ riêng từ 8 GB trở lên). Bấm
+  **Tải về và dùng** một lần; mô hình nặng 6,6 GB và bạn vẫn làm việc được trong lúc tải. Sau
+  đó trợ lý chạy không cần internet, không tốn tiền, và những gì bạn hỏi ở lại trên máy. Nếu
+  lâu không dùng, câu trả lời đầu tiên sẽ chậm hơn vài giây. **Xoá khỏi máy này** để lấy lại
+  chỗ trống. Nếu máy không chạy được, trang này nói rõ lý do.
 - **Một máy tính khác trong mạng của tôi:** địa chỉ của một máy tính ở nhà hoặc ở chỗ làm
   đang chạy các mô hình AI (ví dụ `192.168.1.20:11434`), và một mô hình mà máy đó có.
 
 Nút **Kiểm tra thử** cho biết dịch vụ có trả lời không. Trước khi làm xong việc này, trợ
 lý ở trạng thái tắt.
 
-Khi đã có dịch vụ, trợ lý có thể trả lời câu hỏi về NozaOS, giải thích một lượt kiểm tra,
+Khi đã chọn xong một trong các cách trên, trợ lý có thể trả lời câu hỏi về NozaOS, giải thích một lượt kiểm tra,
 mở ứng dụng, tài liệu và các trang Cài đặt, tìm tệp theo tên, và đổi một vài thiết lập (giao diện
 sáng hoặc tối, Ánh sáng đêm, âm lượng, ngôn ngữ). Với một thay đổi nhỏ như giao diện, trợ lý làm ngay và
 ghi bên dưới câu trả lời điều đã thay đổi. **Trợ lý hỏi trước khi đổi ngôn ngữ, tải bản cập nhật hoặc
@@ -286,7 +291,7 @@ sau dòng **Các bước đã làm** bên dưới câu trả lời. Hãy biết 
 **Cài đặt > AI** liệt kê những việc trợ lý đã làm và có nút **Hoàn tác thay đổi gần
 nhất**.
 
-Những gì được gửi đến dịch vụ bạn chọn: những gì bạn gõ, và những gì trợ lý tra cứu để
+Những gì được gửi đến dịch vụ bạn chọn (nếu chọn **Máy tính này** thì không có gì rời khỏi máy): những gì bạn gõ, và những gì trợ lý tra cứu để
 trả lời. Kết quả của một lượt kiểm tra chỉ được gửi sau khi bạn đã xem và đồng ý. Hai công
 tắc trong **Cài đặt > AI** tắt việc giải thích các lượt kiểm tra và tắt các hành động.
 
