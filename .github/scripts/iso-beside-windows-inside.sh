@@ -22,7 +22,12 @@ as_root() { echo nozaostest | sudo -S -p "" "$@"; }
     else
         if grep -q "nozaos.test=1" /proc/cmdline; then echo "changed version: yes"; else echo "changed version: no"; fi
         systemctl --failed --no-legend
+        # What the last shutdown said about putting the changed version in place.
+        as_root journalctl -b -1 -u ostree-finalize-staged.service --no-pager
     fi
     echo "DONE"
 } > "/tmp/$1.txt" 2>&1
 curl -s --upload-file "/tmp/$1.txt" "${HOST}/$1.txt"
+# Shut down the way the start menu does. The PC's power button asks first, and
+# a changed version is only put in place by a proper shutdown.
+as_root systemctl poweroff
