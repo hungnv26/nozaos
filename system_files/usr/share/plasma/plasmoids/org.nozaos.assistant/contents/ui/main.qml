@@ -86,9 +86,23 @@ PlasmoidItem {
     property bool talkEnding: false
     // The words in "draft" were spoken: they join what is in the field.
     property bool draftSpoken: false
+    // They are there to be typed over.
+    property bool draftSelected: false
     // The next question, and the one being answered, were spoken.
     property bool nextSpoken: false
     property bool spoken: false
+    // The newest question, when it was spoken: its line, its words, what the
+    // person was looking at, and the id of its answer. It can be corrected
+    // until something else is asked.
+    property int spokenKey: -1
+    property string spokenText: ""
+    property string spokenAbout: ""
+    property string lastRequest: ""
+    // It is being corrected: its words are in the field.
+    property bool correcting: false
+    // The words in the field may be wrong, and the recogniser said so.
+    property bool unsure: false
+    readonly property bool canCorrect: spokenKey >= 0 && !correcting && !asking && service === "ready"
     // An answer is being read aloud.
     property bool speaking: false
 
@@ -97,6 +111,8 @@ PlasmoidItem {
 
     // A line was added to the conversation.
     signal added()
+    // What is in the field was said again and is on its way.
+    signal replaced()
 
     switchWidth: Kirigami.Units.gridUnit * 14
     switchHeight: Kirigami.Units.gridUnit * 14
@@ -154,6 +170,7 @@ PlasmoidItem {
             "findings": "[]",
             "facts": "",
             "asking": false,
+            "misheard": false,
             "answerId": "",
             "feedback": "",
             "thanks": ""
@@ -354,12 +371,52 @@ PlasmoidItem {
                 talkNote = String(reply.message ?? "");
                 return;
             }
+            const words = String(reply.text);
+            const again = correcting || unsure;
             nextSpoken = true;
-            if (speech.send === true && send(String(reply.text)))
-                return;
-            draftSpoken = true;
-            draft = String(reply.text);
+            if (speech.send === true && reply.sure !== false) {
+                if (answering) {
+                    // Said while the last answer is still coming.
+                    waitingQuestion = words;
+                    talkNote = i18n("“%1” is asked as soon as this answer is finished.", words);
+                    return;
+                }
+                if (send(words)) {
+                    if (again)
+                        replaced();
+                    return;
+                }
+            }
+            // Said again, it takes the place of what was there.
+            draftSpoken = !again;
+            draftSelected = false;
+            unsure = reply.sure === false;
+            if (unsure)
+                talkNote = i18n("I am not sure that I heard this right. Press Enter to send it, or say it again.");
+            draft = words;
         });
+    }
+
+    // "Not what I said": the answer ends, and the words come back into the
+    // field, to be typed over or said again. What they changed on the PC is
+    // put back when the right ones are sent (Correct in the AI core).
+    function correct() {
+        if (!canCorrect)
+            return;
+        waitingQuestion = "";
+        stop();
+        hush();
+        talkNote = "";
+        correcting = true;
+        about = spokenAbout;
+        draftSpoken = false;
+        draftSelected = true;
+        draft = spokenText;
+    }
+
+    function keepIt() {
+        correcting = false;
+        about = "";
     }
 
     function talkCancel() {
@@ -385,6 +442,10 @@ PlasmoidItem {
         endAnswer("");
         hush();
         messages.clear();
+        spokenKey = -1;
+        correcting = false;
+        unsure = false;
+        waitingQuestion = "";
         about = "";
         conversation = "";
         if (service === "ready")
@@ -397,14 +458,30 @@ PlasmoidItem {
         if (question === "" || answering || !configured || service !== "ready")
             return false;
         // What the person was looking at goes first, on a line of its own.
-        const whole = about !== "" ? i18n("About: %1", about) + "\n" + question : question;
+        const seen = about;
+        const whole = seen !== "" ? i18n("About: %1", seen) + "\n" + question : question;
         about = "";
         talkNote = "";
         hush();
-        spoken = nextSpoken;
+        // Corrected by hand it still began as speech.
+        spoken = nextSpoken || correcting;
         nextSpoken = false;
-        append("user", { "text": whole });
-        startAnswer("Ask", () => [conversation, whole], null);
+        unsure = false;
+        const wrong = correcting ? lastRequest : null;
+        // With everything that came of it.
+        for (let row = correcting ? find(spokenKey) : messages.count; row >= 0 && row < messages.count; row += 1) {
+            if (messages.get(row).kind !== "checkup")
+                messages.setProperty(row, "misheard", true);
+        }
+        correcting = false;
+        const key = append("user", { "text": whole });
+        spokenKey = spoken ? key : -1;
+        spokenText = question;
+        spokenAbout = seen;
+        if (wrong !== null)
+            startAnswer("Correct", () => [wrong, conversation, whole], null);
+        else
+            startAnswer("Ask", () => [conversation, whole], null);
         return true;
     }
 
@@ -416,6 +493,8 @@ PlasmoidItem {
         const key = append("assistant", { "busy": true });
         answerKey = key;
         asking = true;
+        if (member === "ExplainCheckup")
+            spokenKey = -1;
 
         const begin = () => {
             if (key !== answerKey)
@@ -432,6 +511,7 @@ PlasmoidItem {
                 asking = false;
                 if (id !== "") {
                     request = id;
+                    lastRequest = id;
                     // The answer's id stays with its line: it is what
                     // "Helped" and "Did not help" are about.
                     change(key, { "answerId": id });

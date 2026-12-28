@@ -69,6 +69,29 @@ class TheBox(unittest.TestCase):
         self.assertIn("box.assistant.handle(", timer)
 
 
+class TheSpokenQuestion(unittest.TestCase):
+    """What the chat window does with spoken words (main.qml); the rest of a
+    correction is Core.correct (test_correct.py)."""
+
+    def setUp(self):
+        text = (support.REPO / "system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml").read_text(encoding="utf-8")
+        self.function = lambda name: text.partition(f"    function {name}(")[2].partition("\n    }\n")[0]
+
+    def test_words_the_recogniser_doubted_are_not_sent_by_themselves(self):
+        self.assertIn("if (speech.send === true && reply.sure !== false) {", self.function("talkEnd"))
+
+    def test_the_wrong_answer_is_stopped_at_once(self):
+        correct = self.function("correct")
+        self.assertLess(correct.index("stop()"), correct.index("draft = spokenText"))
+        # Nothing is asked before the person has given the right words.
+        self.assertNotIn("startAnswer", correct)
+
+    def test_the_right_words_go_with_the_number_of_the_wrong_answer(self):
+        send = self.function("send")
+        self.assertIn('startAnswer("Correct", () => [wrong, conversation, whole], null)', send)
+        self.assertLess(send.index("const wrong = correcting ? lastRequest : null"), send.index("correcting = false"))
+
+
 class FirstModel(unittest.TestCase):
     def test_the_newest_of_the_first_family_that_is_there(self):
         names = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-sonnet-5-6", "claude-opus-5-6"]

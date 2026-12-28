@@ -815,7 +815,7 @@ KCM.SimpleKCM {
                 SwitchRow {
                     id: speechSendSwitch
                     visible: page.speech?.installed === true
-                    label: i18n("Send what I said as soon as I let go (otherwise you see the words first and press Enter)")
+                    label: i18n("Send what I said as soon as I let go (switched off, you see the words first and press Enter)")
                     onChosen: page.setOne("speech_send", checked)
                 }
 

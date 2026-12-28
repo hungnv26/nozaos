@@ -58,6 +58,9 @@ PlasmaExtras.Representation {
         input.text = before === "" ? assistant.draft : before + " " + assistant.draft;
         assistant.draftSpoken = false;
         input.cursorPosition = input.length;
+        if (assistant.draftSelected)
+            input.selectAll();
+        assistant.draftSelected = false;
         assistant.draft = "";
         input.forceActiveFocus();
     }
@@ -85,6 +88,10 @@ PlasmaExtras.Representation {
 
         function onDraftChanged() {
             panel.takeDraft();
+        }
+
+        function onReplaced() {
+            input.clear();
         }
     }
 
@@ -253,6 +260,8 @@ PlasmaExtras.Representation {
                                         width: lines.lineWidth
                                         waitingText: panel.assistant.confirmKey >= 0 ? i18n("Waiting for your answer…") : i18n("Thinking…")
                                         onRated: helped => panel.assistant.rate(key, helped)
+                                        correctable: panel.assistant.canCorrect && key === panel.assistant.spokenKey
+                                        onCorrected: panel.assistant.correct()
                                     }
                                 }
                             }
@@ -386,6 +395,37 @@ PlasmaExtras.Representation {
                     text: i18n("Leave this out")
                     display: PlasmaComponents.AbstractButton.IconOnly
                     onClicked: panel.assistant.about = ""
+
+                    PlasmaComponents.ToolTip.text: text
+                    PlasmaComponents.ToolTip.visible: hovered
+                    PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+                }
+            }
+
+            // What was heard wrong is in the field.
+            RowLayout {
+                Layout.fillWidth: true
+                visible: panel.assistant.correcting && panel.assistant.talking === ""
+                spacing: Kirigami.Units.smallSpacing
+
+                PlasmaComponents.Label {
+                    Layout.fillWidth: true
+                    text: i18n("Correct the words and press Enter, or hold the button and say it again.")
+                    textFormat: Text.PlainText
+                    font: Kirigami.Theme.smallFont
+                    wrapMode: Text.Wrap
+                    Accessible.role: Accessible.AlertMessage
+                    Accessible.name: text
+                }
+
+                PlasmaComponents.ToolButton {
+                    icon.name: "dialog-close"
+                    text: i18n("Never mind")
+                    display: PlasmaComponents.AbstractButton.IconOnly
+                    onClicked: {
+                        panel.assistant.keepIt();
+                        input.clear();
+                    }
 
                     PlasmaComponents.ToolTip.text: text
                     PlasmaComponents.ToolTip.visible: hovered

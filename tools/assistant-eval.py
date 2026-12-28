@@ -1269,10 +1269,10 @@ def dry_run(desk, pc, level=1):
         action["run"] = pc.runner(name) if name in stand_ins else refuse_to_run
 
 
-def what_the_model_is_told(desk, settings):
+def what_the_model_is_told(desk, settings, this_pc=False):
     """The rules and the list of actions, exactly as they are sent."""
     tools = desk.broker.Broker(None, None).tools(settings)
-    return desk.assistant.system_prompt([tool["function"]["name"] for tool in tools]), tools
+    return desk.assistant.system_prompt([tool["function"]["name"] for tool in tools], on_this_pc=this_pc), tools
 
 
 def ask_once(desk, text, pc, options):
@@ -1304,7 +1304,7 @@ def ask_once(desk, text, pc, options):
 
     class EvalCore(desk.core.Core):
         def _provider(self, timeout=120):
-            return EvalProvider(address, model, key, timeout=timeout)
+            return EvalProvider(address, model, key, timeout=timeout, on_this_pc=bool(options.get("this_pc")))
 
         def _settings(self):
             # The level of the run, whatever the level of whoever runs this
@@ -1577,7 +1577,7 @@ def evaluate(options, questions, pc_data, say=print, every=None):
                 check_model(desk, options)
             # A fingerprint of everything the model is told, to see at a
             # glance whether two results were made with the same rules.
-            result["told"][language] = digest(*what_the_model_is_told(desk, settings))
+            result["told"][language] = digest(*what_the_model_is_told(desk, settings, options.get("this_pc", False)))
             for number, question in enumerate(questions, 1):
                 entry = result["questions"].setdefault(question["id"], {"kind": question["kind"]})
                 tally = entry[language] = {"passed": 0, "runs": 0, "right_language": 0, "detail": []}
@@ -1659,7 +1659,7 @@ def main(arguments=None):
     parser.add_argument("--repeat", type=int, default=1, help="how often each question is asked")
     parser.add_argument("--temperature", default="0", help='a number, or "default" to leave it to the service')
     parser.add_argument("--this-pc", action="store_true",
-                        help='ask as "This PC" in Settings > AI does (LOCAL_EXTRA in core.py); --temperature 0 still wins')
+                        help='ask as "This PC" in Settings > AI does (LOCAL_EXTRA in core.py, LOCAL_RULES in assistant.py); --temperature 0 still wins')
     parser.add_argument("--json", dest="out", help="write the whole result to this file")
     parser.add_argument("--save-baseline", action="store_true",
                         help="write the result to tests/ai/eval/baselines/<model>.json (<model>.level<N>.json above level 1)")

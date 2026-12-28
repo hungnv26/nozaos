@@ -307,8 +307,8 @@ msgid "Download"
 msgstr "Tải xuống"
 
 #. settings_pages/ai/ui/main.qml
-msgid "Send what I said as soon as I let go (otherwise you see the words first and press Enter)"
-msgstr "Gửi ngay khi tôi thả nút (nếu tắt, bạn xem lại lời đã nói rồi mới bấm Enter)"
+msgid "Send what I said as soon as I let go (switched off, you see the words first and press Enter)"
+msgstr "Gửi lời tôi nói ngay khi thả nút (nếu tắt, bạn xem lại lời trước rồi bấm Enter)"
 
 #. settings_pages/ai/ui/main.qml
 msgid "Read the answers to spoken questions aloud"

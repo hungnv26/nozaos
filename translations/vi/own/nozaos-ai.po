@@ -1330,6 +1330,10 @@ msgid "The model gave an empty answer."
 msgstr "Mô hình trả về câu trả lời trống."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "This could not be put back: {what}"
+msgstr "Không đưa lại như cũ được: {what}"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
 msgid "That answer is no longer available."
 msgstr "Câu trả lời đó không còn nữa."
 

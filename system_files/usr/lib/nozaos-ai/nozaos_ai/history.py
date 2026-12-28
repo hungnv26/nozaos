@@ -95,6 +95,23 @@ class History:
             for entry in self.messages(conversation, limit)
         ]
 
+    def last_question(self, conversation):
+        """When the newest question of a conversation was asked (seconds since
+        1970), or None."""
+        with self.lock:
+            row = self.db.execute(
+                "SELECT created FROM messages WHERE conversation = ? AND role = 'user' ORDER BY id DESC LIMIT 1", (conversation,)
+            ).fetchone()
+        return row[0] if row else None
+
+    def forget_since(self, conversation, moment):
+        """Takes out what was said and done in a conversation from a moment
+        on. The activity log is another list and keeps everything."""
+        with self.lock:
+            for table in ("messages", "steps"):
+                self.db.execute(f"DELETE FROM {table} WHERE conversation = ? AND created >= ?", (conversation, moment))
+            self.db.commit()
+
     def latest_conversation(self):
         """The conversation that was added to last, or "" when there is none."""
         with self.lock:

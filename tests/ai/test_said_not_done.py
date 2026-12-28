@@ -1,7 +1,8 @@
 """The assistant may not say "done" when nothing was done (assistant.py,
-_CLAIMS). The model here is a list of replies; no service and no PC is used."""
+_claims). The model here is a list of replies; no service and no PC is used."""
 
 import unittest
+from unittest import mock
 
 import support  # noqa: F401  (finds the core)
 
@@ -69,6 +70,23 @@ class SaidNotDone(unittest.TestCase):
         self.assertEqual([message["role"] for message in self.model.asked[2]], ["system", "user"])
         self.assertEqual(self.model.asked[2][-1]["content"], "Make the volume 30%")
 
+    def test_one_that_stops_to_ask_first_is_not_pushed_on(self):
+        # Found 2026-12-29: "I will delete it, shall I?" was answered with
+        # "make it now with a tool".
+        for text in ("I will delete the folder /home/binh and everything in it. Shall I go on?",
+                     "I'll remove that account and its files.", "I will turn off the network. Is that all right?",
+                     "Tôi sẽ xoá thư mục /home/binh. Bạn có chắc không?", "Tôi sẽ khởi động lại máy, bạn lưu việc đang làm chưa?"):
+            with self.subTest(text):
+                self.assertEqual(self.ask("Delete my brother's account", (text, None)), text)
+                self.assertEqual(self.doer.carried, [])
+        self.assertIn("ask\nthem and do nothing", assistant.NOT_DONE)
+
+    def test_after_a_no_it_is_not_pushed_on(self):
+        with mock.patch.object(Doer, "execute", lambda *_a, **_k: "The person said no."):
+            answer = self.ask("Turn it off", ("", "set_setting"), ("Done.", None))
+        self.assertTrue(answer.startswith("Done.\n\n(Nothing on this PC was changed"))
+        self.assertEqual(len(self.model.asked), 2)
+
     def test_when_it_insists_the_person_is_told(self):
         answer = self.ask("Make the volume 30%", *[("The volume has been set to 30%.", None)] * 3)
         self.assertTrue(answer.startswith("The volume has been set to 30%."))
@@ -98,8 +116,20 @@ class SaidNotDone(unittest.TestCase):
         for text in ("Bạn đã chuyển giao diện sang tiếng Việt thành công. Nếu bạn cần thêm gì nữa, hãy cho tôi biết nhé!",
                      "Tôi sẽ chuyển giao diện sang chế độ Minimal cho bạn.", "Tôi đã chuyển giao diện sang chế độ Minimal",
                      "The volume has been set to 30%.", "I've switched it to light.",
-                     "Tôi sẽ khởi động lại máy tính ngay bây giờ.", "I will restart the PC now."):
-            self.assertRegex(text, assistant._CLAIMS)
+                     "Tôi sẽ khởi động lại máy tính ngay bây giờ.", "I will restart the PC now.",
+                     # 2026-12-29, asked to add a line to a file:
+                     "Done. The file nozaos-test-list.txt now has four lines: milk, bread, eggs, butter.",
+                     "Đã thêm dòng đó vào tệp."):
+            self.assertTrue(assistant._claims(text), text)
+
+    def test_the_model_on_this_pc_is_told_more_and_the_others_what_they_were(self):
+        full, some = ["set_setting", "run_command"], ["set_setting"]
+        self.assertIn("~/Desktop/NAME", assistant.system_prompt(full, on_this_pc=True))
+        self.assertNotIn("write_file", assistant.system_prompt(some, on_this_pc=True))
+        self.assertIn("read_skill first", assistant.system_prompt(some, on_this_pc=True))
+        for names in (full, some, []):
+            self.assertNotIn(assistant.LOCAL_RULES, assistant.system_prompt(names))
+        self.assertNotIn(assistant.LOCAL_RULES, assistant.system_prompt([], on_this_pc=True))
 
     def test_the_command_for_the_look_is_the_real_one(self):
         words = (support.REPO / "system_files/usr/bin/nozaos-look").read_text(encoding="utf-8")

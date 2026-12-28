@@ -77,15 +77,17 @@ PC does not go to sleep by itself. A conversation holds 16384 tokens, or 32768 o
 Only in the version of NozaOS for Nvidia cards, on a card that can hold the model of "This PC"
 (8 GB or more). `Speech()` answers `{"offered", "installed", "size", "downloading", "percent",
 "problem", "listening", "send", "answers", "key"}`; where `offered` is false nothing about talking
-is shown. `send` and `answers` are the settings `speech_send` (send what was heard at once) and
-`speech_answers` (read the answers to spoken questions aloud), both off at first.
+is shown. `send` and `answers` are the settings `speech_send` (send what was heard at once, on at
+first) and `speech_answers` (read the answers to spoken questions aloud, off at first).
 
 `Listen("start")` when the button goes down, `Listen("stop")` when it is let go; the reply to
 `stop` has the words, or a message that says why there are none. What is said is kept in memory
 only, for at most a minute, and turned into words on this PC by whisper.cpp
 (`nozaos-speech.service`, started when needed, 127.0.0.1 only, stopped after ten quiet minutes).
 Nothing is asked of the assistant by `Listen`: the caller shows the words, or sends them with
-`Ask`. The signal `Speaking` says `yes` when an answer begins to be read aloud and `no` at its end.
+`Ask`. `sure` in the reply is false when the recogniser doubted a word: such words are shown to the
+person first, whatever `send` says. A spoken question that was heard wrong is asked anew with
+`Correct` (below). The signal `Speaking` says `yes` when an answer begins to be read aloud and `no` at its end.
 
 The key to hold is Win+H (`nozaos_ai/talk_key.py`), a normal desktop shortcut that the person can
 change. The panel listens to the desktop's `globalShortcutPressed` and `globalShortcutReleased`.
@@ -96,6 +98,7 @@ change. The panel listens to the desktop's `globalShortcutPressed` and `globalSh
 | --- | --- | --- |
 | `NewConversation()` | | a conversation id (a plain string, not JSON) |
 | `Ask(conversation, text)` | | `{"request": id}` or `{"error": message}` |
+| `Correct(request, conversation, text)` | the id the misheard question's answer had; what was really said | as `Ask` |
 | `Poll(request)` | | see below |
 | `Cancel(request)` | | `{"ok": true}` |
 | `Messages(conversation)` | | `[{"role": "user" or "assistant", "content"}]` |
@@ -131,6 +134,10 @@ An answer arrives over time. Call `Poll` a few times a second until `done` is tr
   minutes. The text of the question is written by NozaOS's own code from the action
   about to happen, never by the model.
 - When `done` is true and `ok` is false, `error` says why, in a sentence for the user.
+- `Correct` is for the newest question of a conversation. It ends that answer, undoes what it had
+  changed (the same undo as in Settings > AI), takes the question and its answer out of the
+  conversation and asks `text` in its place. `steps` begins with what was put back and what could
+  not be; the activity log keeps all of it.
 - `Cancel` ends the answer at once: the next `Poll` has `done` true and no `confirm`. An
   open question counts as not answered.
 - **Treat `text` as untrusted.** It is Markdown written by a model that may have read text

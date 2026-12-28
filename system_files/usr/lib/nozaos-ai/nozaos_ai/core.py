@@ -30,6 +30,10 @@ NOTE_SECONDS = 90
 LOCAL_EXTRA = {"reasoning_effort": "none", "temperature": 0.2, "presence_penalty": 0}
 
 
+# How long a stopped answer may take to write down what it had done.
+SETTLE_SECONDS = 5
+
+
 class Request:
     """One answer on its way."""
 
@@ -48,6 +52,9 @@ class Request:
         self.answered = threading.Event()
         self.cancel = threading.Event()
         self.finished_at = None
+        # The worker has written everything down. "done" can come before it:
+        # whoever stops an answer does not wait.
+        self.settled = threading.Event()
         # The ids of the notes from earlier that this answer was given.
         self.used = []
 
@@ -213,15 +220,19 @@ class Core:
     def new_conversation(self):
         return uuid.uuid4().hex[:12]
 
-    def _start(self, conversation, text, sent=None, steps=()):
+    def _start(self, conversation, text, sent=None, steps=(), told=()):
         """`steps` is what was already carried out for this question, such
-        as the check-up that is about to be explained."""
+        as the check-up that is about to be explained; `told` is what the
+        person is to read above the answer."""
         settings = self._settings()
         if not config.configured(settings):
             return {"error": NOT_SET_UP}
         if not text.strip():
             return {"error": _("There is nothing to answer.")}
         request = Request()
+        request.notes = list(told)
+        request.steps = [{"kind": "did", "text": note} for note in told]
+        request.step_from = len(request.steps)
         request_id = uuid.uuid4().hex[:12]
         with self.lock:
             self._forget_old()
@@ -301,6 +312,7 @@ class Core:
                     request.done = True
                     request.confirm = None
                     request.finished_at = time.monotonic()
+                request.settled.set()
 
         threading.Thread(target=work, daemon=True).start()
         return {"request": request_id}
@@ -320,6 +332,46 @@ class Core:
 
     def ask(self, conversation, text):
         return self._start(conversation or self.new_conversation(), text)
+
+    def correct(self, request_id, conversation, text):
+        """`text` is what the person really said; the newest question of this
+        conversation was misheard. That one is ended, what it changed is put
+        back where that can be done, and it leaves the conversation: a small
+        model follows what it reads there."""
+        request = self.requests.get(request_id)
+        if request and not request.settled.is_set():
+            self.cancel(request_id)
+            request.settled.wait(SETTLE_SECONDS)
+        asked = self.history.last_question(conversation) if text.strip() else None
+        if asked is None:
+            return self.ask(conversation, text)
+        told, left = self._put_back(conversation, asked)
+        self.history.forget_since(conversation, asked)
+        sent = None
+        if left:
+            told.append(_("This could not be put back: {what}").format(what="; ".join(left)))
+            sent = (f"{text}\n\n[From NozaOS, not from the person: what they said before this was written down wrongly. Because of "
+                    f"that, this was done and is still so: {'; '.join(left)}. Leave it, unless what they really said needs it otherwise.]")
+        return self._start(conversation, text, sent=sent, told=told)
+
+    def _put_back(self, conversation, since):
+        """Undoes what was changed since a moment, the newest first.
+        Returns (what to tell the person, what is still changed)."""
+        changed = [step for step in self.history.steps(conversation) if step["time"] >= since and step["kind"] != "read"]
+        since_then = {entry["id"]: entry for entry in self.history.activity(200) if entry["time"] >= since}
+        broker = Broker(self.history, lambda *_question: "no")
+        told = []
+        while (entry := self.history.last_undo()) and entry["id"] in since_then:
+            done, message = broker.undo()
+            if not done:
+                break  # it stays in the list below
+            told.append(message)
+            was = since_then[entry["id"]]
+            for step in reversed(changed):
+                if (step["action"], step["arguments"]) == (was["action"], was["arguments"]):
+                    changed.remove(step)
+                    break
+        return told, [step["result"].splitlines()[0] for step in changed if step["result"].strip()]
 
     def poll(self, request_id):
         request = self.requests.get(request_id)

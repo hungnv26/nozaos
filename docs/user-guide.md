@@ -268,9 +268,12 @@ is behind **Steps taken** under its answer. Know what you are choosing:
 **Talking to it** works on PCs with the Nvidia version of NozaOS and a graphics card with 8 GB of
 its own memory or more. Press **Download** under **Talking to the assistant** in **Settings > AI**
 once (1.7 GB). Then hold **Win+H**, or the microphone button in the assistant, say what you want in
-English or Vietnamese, and let go. The words appear in the box, so that you can correct them, and
-**Enter** sends them; a switch in Settings sends them at once instead, and another reads the
-answers aloud. The PC listens only while you hold the button, works out the words by itself and
+English or Vietnamese, and let go. What you said is sent at
+once. If it was heard wrong, press **Not what I said** under it: the words come back into the box,
+where you correct them and press **Enter**, or hold the button and say it again. What the wrong
+words changed is put back where that can be done. When the PC is not sure it heard you right, the
+words wait in the box for your **Enter**. One switch in Settings makes them always wait, another
+reads the answers aloud. The PC listens only while you hold the button, works out the words by itself and
 keeps no recording. On other PCs none of this is shown.
 
 What is sent to the service you chose (with **This PC**, nothing leaves it): what you type, and what the assistant looks up to

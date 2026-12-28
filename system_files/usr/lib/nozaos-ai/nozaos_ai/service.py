@@ -182,6 +182,10 @@ class Service(dbus.service.Object):
     def Ask(self, conversation, text, reply, error):
         self._later(lambda: self.core.ask(str(conversation), str(text)), reply)
 
+    @method("sss")
+    def Correct(self, request, conversation, text, reply, error):
+        self._later(lambda: self.core.correct(str(request), str(conversation), str(text)), reply)
+
     @method("s")
     def Poll(self, request, reply, error):
         self._later(lambda: self.core.poll(str(request)), reply)

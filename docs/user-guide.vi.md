@@ -294,9 +294,11 @@ nhất**.
 **Nói chuyện với trợ lý** dùng được trên máy cài bản NozaOS dành cho Nvidia, có card đồ hoạ với
 bộ nhớ riêng từ 8 GB trở lên. Trong **Cài đặt > AI**, mục **Nói chuyện với trợ lý**, bấm **Tải
 xuống** một lần (1,7 GB). Sau đó giữ **Win+H** hoặc nút micrô trong trợ lý, nói điều bạn muốn bằng
-tiếng Việt hoặc tiếng Anh, rồi thả ra. Lời bạn nói hiện trong ô để bạn sửa nếu cần, bấm **Enter**
-để gửi. Trong Cài đặt có một công tắc để gửi ngay khi thả nút và một công tắc để đọc to câu trả
-lời. Máy chỉ nghe khi bạn giữ nút, tự chuyển lời nói thành chữ và không lưu bản ghi âm. Trên các
+tiếng Việt hoặc tiếng Anh, rồi thả ra. Lời bạn nói được gửi đi ngay. Nếu máy
+nghe nhầm, bấm **Tôi không nói vậy** ở dưới câu đó: câu vừa nghe hiện lại trong ô, bạn sửa rồi bấm
+**Enter**, hoặc giữ nút và nói lại. Những gì đã thay đổi vì câu nghe nhầm được đưa về như cũ nếu
+được. Khi không chắc đã nghe đúng, máy để lời bạn nói trong ô và chờ bạn bấm **Enter**. Trong Cài
+đặt có một công tắc để lúc nào cũng xem lại trước khi gửi và một công tắc để đọc to câu trả lời. Máy chỉ nghe khi bạn giữ nút, tự chuyển lời nói thành chữ và không lưu bản ghi âm. Trên các
 máy khác, phần này không hiện ra.
 
 Những gì được gửi đến dịch vụ bạn chọn (nếu chọn **Máy tính này** thì không có gì rời khỏi máy): những gì bạn gõ, và những gì trợ lý tra cứu để
