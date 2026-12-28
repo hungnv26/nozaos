@@ -273,6 +273,29 @@
     ]
   },
   {
+    "id": "2026-12-28-installer-stopped-by-a-deleted-ubuntu",
+    "what": "On the first PC with Windows and a deleted Ubuntu the installer stopped half way: \"Bootloader write config: grub2-mkconfig: Child process exited with code 1\". Windows was not harmed. The beside-Windows test had passed that morning.",
+    "cause": "Ubuntu's start menu file, EFI/ubuntu/grub.cfg, stays on the boot partition when Ubuntu's own partition is deleted. The installer's ostree takes the first such file for its own start menu and gives up when it cannot write a new one. The test's leftover folder of another Linux did not have that file.",
+    "guards": [
+      {
+        "file": ".github/scripts/add-installer-branding.sh",
+        "has": "/.github/scripts/installer-other-systems.py\" \"${WORK}/original/${code}\""
+      },
+      {
+        "file": ".github/scripts/iso-beside-windows.sh",
+        "has": "sudo tee \"${MOUNT}/EFI/ubuntu/grub.cfg\""
+      },
+      {
+        "file": ".github/scripts/iso-beside-windows.sh",
+        "has": "check \"The installer finishes\""
+      },
+      {
+        "file": ".github/scripts/iso-beside-windows.sh",
+        "has": "check \"The changed version starts\""
+      }
+    ]
+  },
+  {
     "id": "2026-12-29-every-pc-had-the-same-id",
     "what": "The test PC came back from an update under a new network address and without its earlier logs. Its own ID (/etc/machine-id) had changed, and was the same as on every other PC with that version of NozaOS.",
     "cause": "The build upgrades systemd, and that package's script writes an ID at once: into the image. A PC that never changed the file gets the new image's one at each update.",
