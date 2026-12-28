@@ -1269,3 +1269,8 @@ looked at in two looks.
   (`tests/ai/test_local.py`, six checks in `vm-checks.sh`). The check "Ollama is installed and
   switched off" now also accepts that there is no system service at all, since Fedora's package,
   which brought it, is gone; it still fails when one is switched on or something runs unasked.
+  The page was then compiled and walked through there by pressing its buttons: offer, download with
+  its bar, stop, use, **Test**, remove, and back to the online service with its key still saved; the
+  finished page looked at in both languages, the steps in English. **Remove from this PC** asks first.
+  That question opened out of sight, and so would the older "Remove all notes?" (same cause, same
+  fix; that one not seen, the PC has no notes). A check now looks at every such question.
