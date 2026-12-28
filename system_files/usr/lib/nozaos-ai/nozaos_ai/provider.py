@@ -1,8 +1,8 @@
 """One interface to a model, whoever runs it.
 
 Speaks the chat interface that OpenAI defined and that most services and
-local model servers (Ollama, llama.cpp and others) also offer. A local model
-added later is one more address here, not new code.
+local model servers (Ollama, llama.cpp and others) also offer. A model on
+this PC (local.py) is one more address here, not new code.
 
 Uses only Python's standard library.
 """
@@ -137,10 +137,15 @@ class _NoRedirects(urllib.request.HTTPRedirectHandler):
 
 
 _opener = urllib.request.build_opener(_NoRedirects)
+# What is on this PC is never asked for through a proxy.
+_opener_here = urllib.request.build_opener(_NoRedirects, urllib.request.ProxyHandler({}))
 
 
 class Provider:
-    def __init__(self, url, model, key="", timeout=90):
+    def __init__(self, url, model, key="", timeout=90, extra=None, on_this_pc=False):
+        # `extra` goes into every question, for what only one service knows.
+        self.extra = dict(extra or {})
+        self.on_this_pc = on_this_pc
         # A badly written address is reported when the connection is used,
         # so that making a Provider never fails.
         self.problem = ""
@@ -169,7 +174,7 @@ class Provider:
     def _open(self, request):
         host = urllib.parse.urlsplit(self.url).netloc or self.url
         try:
-            return _opener.open(request, timeout=self.timeout)
+            return (_opener_here if self.on_this_pc else _opener).open(request, timeout=self.timeout)
         except urllib.error.HTTPError as error:
             detail = ""
             if 300 <= error.code < 400:
@@ -191,11 +196,17 @@ class Provider:
                 raise ProviderError(
                     detail or _("{host} answered, but not as an AI service. Check the address and the model name.").format(host=host)
                 ) from error
+            if self.on_this_pc and "context length" in detail:
+                raise ProviderError(
+                    _("That is more text than the model on this PC can hold at once. Start a new chat, or ask about a shorter piece.")
+                ) from error
             if error.code == 429:
                 raise ProviderError(_("The service says it is busy or the account's limit is reached. Try again later.")) from error
             raise ProviderError(detail or _("The service answered with error {code}.").format(code=error.code)) from error
         except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as error:
             # OSError covers time-outs and refused or dropped connections.
+            if self.on_this_pc:
+                raise ProviderError(_("The model on this PC did not answer. Try again in a moment.")) from error
             raise ProviderError(_("Could not reach {host}. Check the address and the network connection.").format(host=host)) from error
 
     @staticmethod
@@ -234,7 +245,7 @@ class Provider:
         on_text is called with each piece of the answer as it arrives.
         tool_calls entries are {"id", "name", "arguments" (a dict)}.
         """
-        body = {"model": self.model, "messages": messages, "stream": True}
+        body = {"model": self.model, "messages": messages, "stream": True, **self.extra}
         if tools:
             body["tools"] = tools
         shown = ThinkFilter()

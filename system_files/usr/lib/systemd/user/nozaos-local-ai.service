@@ -1,0 +1,14 @@
+# The model that runs on this PC, for someone who chose "This PC" in
+# Settings > AI (change plan 8i). Not enabled: the assistant starts it when an
+# answer is needed. It is Ollama, listening on this PC only; its settings are
+# in nozaos_ai/local.py.
+[Unit]
+Description=NozaOS local AI model
+Documentation=https://github.com/hungnv26/nozaos/blob/main/docs/ai-interface.md
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/nozaos-ai local serve
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes

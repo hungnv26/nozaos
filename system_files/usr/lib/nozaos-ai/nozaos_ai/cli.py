@@ -22,7 +22,7 @@ from .i18n import _
 USAGE = _("""nozaos-ai [--direct] COMMAND
 
   status                 what is set up
-  set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME
+  set NAME=VALUE ...     kind=off|online|network|local  url=ADDRESS  model=NAME
                          share_checkups=yes|no  allow_actions=yes|no
                          keep_notes=yes|no  notices=yes|no
   level                  how much the assistant does without asking
@@ -33,6 +33,9 @@ USAGE = _("""nozaos-ai [--direct] COMMAND
   set-key                save the key for the service (asked for, not shown)
   test                   check that the service answers
   models                 list the models the service offers
+  local                  the model on this PC: is it there, can it be
+  local download|cancel|remove
+                         get it and use it (6.6 GB), stop that, or remove it
   ask "QUESTION"         ask the assistant
   checkups               list the PC check-ups
   checkup NAME           run one (no model needed)
@@ -72,7 +75,7 @@ class Remote:
         "models": "Models", "new_conversation": "NewConversation", "ask": "Ask", "poll": "Poll",
         "cancel": "Cancel", "answer": "Answer", "messages": "Messages", "clear_history": "ClearHistory",
         "checkups": "Checkups", "run_checkup": "RunCheckup", "explain_checkup": "ExplainCheckup",
-        "activity": "Activity", "undo": "Undo", "set_level": "SetLevel",
+        "activity": "Activity", "undo": "Undo", "set_level": "SetLevel", "local": "Local", "local_step": "LocalStep",
         "feedback": "Feedback", "feedback_log": "FeedbackLog", "notes": "Notes",
         "remove_note": "RemoveNote", "remove_notes": "RemoveNotes",
     }
@@ -91,6 +94,10 @@ class Remote:
             return answer if name == "new_conversation" else json.loads(answer)
 
         return call
+
+
+def yes_no(value):
+    return _("yes") if value else _("no")
 
 
 def boolean(value):
@@ -228,6 +235,11 @@ def main(argv=None):
         print(notices.run(pretend=pretend, dry_run="dry-run" in rest))
         return 0
 
+    if command == "local" and rest == ["serve"]:
+        # What nozaos-local-ai.service runs.
+        from . import local
+        return local.serve()
+
     if options.direct:
         from .core import Core
         core = Core()
@@ -241,11 +253,11 @@ def main(argv=None):
     if command == "status":
         settings = core.get_settings()
 
-        def yes_or_no(value):
-            return _("yes") if value else _("no")
-
         if settings["kind"] == "off":
             print(_("The assistant is off. Nothing is sent anywhere."))
+        elif settings["kind"] == "local":
+            print(_("Answers come from a model on this PC. Nothing is sent anywhere."))
+            print(_("Ready: {answer}").format(answer=yes_no(settings["configured"])))
         else:
             address = settings["url"] or _("(no address yet)")
             if settings["kind"] == "online":
@@ -253,19 +265,19 @@ def main(argv=None):
             else:
                 print(_("Answers come from another computer on the network: {address}").format(address=address))
             print(_("Model: {model}").format(model=settings["model"] or _("(none chosen)")))
-            print(_("Key saved: {answer}").format(answer=yes_or_no(settings["has_key"])))
-            print(_("Ready: {answer}").format(answer=yes_or_no(settings["configured"])))
-        print(_("Check-up findings may be sent: {answer}").format(answer=yes_or_no(settings["share_checkups"])))
-        print(_("Actions allowed: {answer}").format(answer=yes_or_no(settings["allow_actions"])))
+            print(_("Key saved: {answer}").format(answer=yes_no(settings["has_key"])))
+            print(_("Ready: {answer}").format(answer=yes_no(settings["configured"])))
+        print(_("Check-up findings may be sent: {answer}").format(answer=yes_no(settings["share_checkups"])))
+        print(_("Actions allowed: {answer}").format(answer=yes_no(settings["allow_actions"])))
         # A service that was started before an update may not know this one yet.
         if "level" in settings:
             print(_("Level of control: {level}, {name}").format(
                 level=settings["level"], name=levels_module.names()[levels_module.clamp(settings["level"])]))
         # A service that was started before an update may not know this one yet.
         if "keep_notes" in settings:
-            print(_("Notes about what worked are kept: {answer}").format(answer=yes_or_no(settings["keep_notes"])))
+            print(_("Notes about what worked are kept: {answer}").format(answer=yes_no(settings["keep_notes"])))
         if "notices" in settings:
-            print(_("Notices that offer help: {answer}").format(answer=yes_or_no(settings["notices"])))
+            print(_("Notices that offer help: {answer}").format(answer=yes_no(settings["notices"])))
         return 0
     if command == "set":
         changes = {}
@@ -278,6 +290,31 @@ def main(argv=None):
         result = core.set_settings(changes)
         print(result["message"])
         return 0 if result["ok"] else 1
+    if command == "local":
+        if not rest:
+            state = core.local()
+        elif len(rest) == 1 and rest[0] in ("download", "cancel", "remove"):
+            result = core.local_step(rest[0])
+            print(result["message"])
+            if not result["ok"]:
+                return 1
+            state = result["local"]
+            while rest[0] == "download" and state["downloading"]:
+                time.sleep(1)
+                state = core.local()
+                print("\r{percent} %".format(percent=state["percent"]), end="", flush=True)
+            if rest[0] != "download":
+                return 0
+            print()
+        else:
+            print(USAGE, file=sys.stderr)
+            return 2
+        print(_("Model: {model}").format(model=state["title"]))
+        print(_("On this PC: {answer}").format(answer=yes_no(state["installed"])))
+        for text in (state["obstacle"], state["problem"]):
+            if text:
+                print(text)
+        return 1 if state["problem"] else 0
     if command == "do":
         return do_action(rest)
     if command == "level":

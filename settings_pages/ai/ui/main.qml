@@ -1,8 +1,8 @@
 /*
     Settings > AI.
 
-    Where the assistant's answers come from (nowhere, an online service, or
-    another computer on the user's own network), what the assistant may do,
+    Where the assistant's answers come from (nowhere, an online service, a
+    model on this PC, or another computer on the user's own network), what the assistant may do,
     what it has noted about this PC, and what it has done lately.
 
     The page keeps nothing itself. It reads and changes everything through
@@ -53,13 +53,16 @@ KCM.SimpleKCM {
             "has_key": false,
             "configured": false
         })
-    // The choice on screen, which may not be saved yet: "off", "online", "network".
+    // The choice on screen, which may not be saved yet: "off", "online", "local", "network".
     property string kind: "off"
+    // The model on this PC, as the service describes it (docs/ai-interface.md):
+    // null with a service from before it, and the choice is not shown then.
+    property var localModel: null
     // The online services offered by name, as the AI service lists them:
     // [{name, url}]. Empty with a service from before the list, and then
     // the address is typed as it always was.
     property list<var> services: []
-    // What the page is waiting for: "", "save", "test", "models", "key".
+    // What the page is waiting for: "", "save", "test", "models", "key", "local".
     property string busy: ""
     // The outcome of the last button pressed, shown under the buttons.
     property string note: ""
@@ -85,9 +88,12 @@ KCM.SimpleKCM {
     property bool agentsNoteIsError: false
 
     // The fields that belong to the choice on screen.
+    readonly property bool typed: kind === "online" || kind === "network"
     readonly property ServiceFields fields: kind === "online" ? onlineFields : networkFields
+    // "This PC" is chosen and the model is not there: only the download helps.
+    readonly property bool localMissing: kind === "local" && localModel?.installed !== true
     // Is what is on screen different from what is saved?
-    readonly property bool changed: kind !== saved.kind || (kind !== "off" && (fields.address.trim() !== saved.url || fields.modelName.trim() !== saved.model || fields.key !== ""))
+    readonly property bool changed: kind !== saved.kind || (typed && (fields.address.trim() !== saved.url || fields.modelName.trim() !== saved.model || fields.key !== ""))
 
     // One call to the AI service. "args" is a list of strings. The answer,
     // read from its JSON, goes to onReply. If the call itself fails, the
@@ -137,7 +143,61 @@ KCM.SimpleKCM {
             page.loadActivity();
             page.loadNotes();
             page.loadAgents();
+            page.loadLocal();
         });
+    }
+
+    // A service that was started before an update does not know about the
+    // model on this PC yet; the choice stays away then.
+    function loadLocal() {
+        call("Local", [], state => page.takeLocal(state), () => page.localModel = null);
+    }
+
+    function takeLocal(state) {
+        const before = page.localModel;
+        page.localModel = state && state.model ? state : null;
+        if (!before || !before.downloading || !page.localModel || page.localModel.downloading)
+            return;
+        // The download has just ended. When it went well the service has
+        // switched the assistant to the model.
+        call("GetSettings", [], settings => {
+            page.saved = settings;
+            page.tested = "";
+            page.show();
+            if (page.localModel.installed && settings.kind === "local") {
+                page.noteIsError = false;
+                page.note = i18n("The assistant now answers with the model on this PC.");
+            }
+        });
+    }
+
+    // "download", "cancel" or "remove".
+    function localStep(step) {
+        note = "";
+        busy = "local";
+        call("LocalStep", [step], answer => {
+            page.busy = "";
+            if (answer.local)
+                page.localModel = answer.local;
+            if (answer.settings && step !== "cancel") {
+                page.saved = answer.settings;
+                page.tested = "";
+                if (step === "remove")
+                    page.show();
+            }
+            // While it downloads, the bar says it.
+            if (!answer.ok || step !== "download" || !page.localModel.downloading) {
+                page.note = answer.message;
+                page.noteIsError = !answer.ok;
+            }
+        });
+    }
+
+    Timer {
+        interval: 1000
+        repeat: true
+        running: page.localModel !== null && page.localModel.downloading === true
+        onTriggered: page.loadLocal()
     }
 
     // A service that was started before an update does not know about
@@ -188,11 +248,15 @@ KCM.SimpleKCM {
     function show() {
         kind = saved.kind;
         showKind();
-        if (kind !== "off") {
-            fields.setAddress(saved.url);
-            fields.setModel(saved.model);
+        // With the model on this PC or with nothing chosen, the service from
+        // before is still remembered, for whoever goes back to it.
+        const online = kind === "online" || (!typed && saved.url.startsWith("https://"));
+        if (online || kind === "network") {
+            const target = online ? onlineFields : networkFields;
+            target.setAddress(saved.url);
+            target.setModel(saved.model);
         }
-        if (kind !== "online")
+        if (!online)
             onlineFields.setAddress("");
         onlineFields.key = "";
         networkFields.key = "";
@@ -204,6 +268,7 @@ KCM.SimpleKCM {
     function showKind() {
         offChoice.checked = kind === "off";
         onlineChoice.checked = kind === "online";
+        localChoice.checked = kind === "local";
         networkChoice.checked = kind === "network";
     }
 
@@ -235,7 +300,7 @@ KCM.SimpleKCM {
             "kind": kind
         };
         let key = "";
-        if (kind !== "off") {
+        if (typed) {
             changes.url = fields.address.trim();
             changes.model = fields.modelName.trim();
             key = fields.key;
@@ -476,7 +541,7 @@ KCM.SimpleKCM {
                             Layout.fillWidth: true
                             level: 2
                             wrapMode: Text.WordWrap
-                            text: page.saved.kind === "off" ? i18n("The assistant is off") : page.saved.configured ? i18n("Ready: %1 at %2", page.saved.model, page.saved.url) : page.saved.url === "" ? i18n("Not finished: fill in the address") : i18n("Not finished: choose a model")
+                            text: page.saved.kind === "off" ? i18n("The assistant is off") : page.saved.kind === "local" ? (page.saved.configured ? i18n("Ready: the model on this PC") : i18n("Not finished: the model is not on this PC")) : page.saved.configured ? i18n("Ready: %1 at %2", page.saved.model, page.saved.url) : page.saved.url === "" ? i18n("Not finished: fill in the address") : i18n("Not finished: choose a model")
                         }
 
                         QQC2.Label {
@@ -542,6 +607,29 @@ KCM.SimpleKCM {
             }
 
             QQC2.RadioButton {
+                id: localChoice
+                visible: page.localModel !== null
+                QQC2.ButtonGroup.group: kinds
+                text: i18n("This PC")
+                onToggled: page.choose("local")
+            }
+
+            QQC2.Label {
+                Layout.fillWidth: true
+                Layout.leftMargin: offChoice.indicator.width + offChoice.spacing
+                visible: page.localModel !== null
+                wrapMode: Text.WordWrap
+                opacity: 0.8
+                text: i18n("The model runs on this PC's graphics card. What you ask stays on this PC, it works without the internet, and there is nothing to pay.")
+            }
+
+            LocalModel {
+                Layout.leftMargin: offChoice.indicator.width + offChoice.spacing
+                visible: page.kind === "local" && page.localModel !== null
+                model: page.localModel ?? ({})
+            }
+
+            QQC2.RadioButton {
                 id: networkChoice
                 QQC2.ButtonGroup.group: kinds
                 text: i18n("Another computer on my network")
@@ -571,14 +659,14 @@ KCM.SimpleKCM {
                 spacing: Kirigami.Units.smallSpacing
 
                 QQC2.Button {
-                    enabled: page.changed && page.busy === ""
+                    enabled: page.changed && page.busy === "" && !page.localMissing
                     icon.name: "document-save"
                     text: i18n("Save")
                     onClicked: page.saveNow()
                 }
 
                 QQC2.Button {
-                    enabled: page.kind !== "off" && page.busy === ""
+                    enabled: page.kind !== "off" && page.busy === "" && !page.localMissing
                     text: i18n("Test")
                     onClicked: page.test()
                 }
@@ -617,7 +705,7 @@ KCM.SimpleKCM {
             QQC2.Label {
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
-                text: i18n("What you ask, and what the assistant looks up to answer, is sent to the service you chose above. Nothing is sent while the assistant is off.")
+                text: page.saved.kind === "local" ? i18n("What you ask, and what the assistant looks up to answer, stays on this PC.") : i18n("What you ask, and what the assistant looks up to answer, is sent to the service you chose above. Nothing is sent while the assistant is off.")
             }
 
             SwitchRow {
@@ -1138,6 +1226,74 @@ KCM.SimpleKCM {
             icon.name: "view-refresh"
             text: i18n("Find models")
             onClicked: page.findModels()
+        }
+    }
+
+    // The model on this PC: get it, watch it arrive, remove it.
+    component LocalModel: ColumnLayout {
+        id: local
+
+        // As the service describes it.
+        property var model: ({})
+        readonly property string gigabytes: (Number(model.size ?? 0) / 1e9).toLocaleString(Qt.locale(), "f", 1)
+
+        Layout.fillWidth: true
+        Layout.maximumWidth: Kirigami.Units.gridUnit * 34
+        spacing: Kirigami.Units.smallSpacing
+
+        QQC2.Label {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            text: local.model.installed ? i18n("%1 is on this PC (%2 GB).", local.model.title, local.gigabytes)
+                : local.model.downloading ? (local.model.checking ? i18n("Checking the download…") : i18n("Downloading %1: %2 % of %3 GB. You can close this page and go on working.", local.model.title, local.model.percent, local.gigabytes))
+                : local.model.possible ? i18n("%1 fits this PC's graphics card (%2). It is a download of %3 GB, once.", local.model.title, local.model.card, local.gigabytes)
+                : String(local.model.obstacle ?? "")
+        }
+
+        QQC2.ProgressBar {
+            Layout.fillWidth: true
+            visible: local.model.downloading === true
+            from: 0
+            to: 100
+            value: local.model.percent ?? 0
+            indeterminate: local.model.checking === true
+            Accessible.name: i18n("Download")
+        }
+
+        QQC2.Label {
+            Layout.fillWidth: true
+            visible: text !== ""
+            wrapMode: Text.WordWrap
+            color: Kirigami.Theme.negativeTextColor
+            text: local.model.problem ?? ""
+        }
+
+        RowLayout {
+            spacing: Kirigami.Units.smallSpacing
+
+            QQC2.Button {
+                visible: !local.model.installed && !local.model.downloading && local.model.possible === true
+                enabled: page.busy === ""
+                icon.name: "download"
+                text: i18n("Download and use")
+                onClicked: page.localStep("download")
+            }
+
+            QQC2.Button {
+                visible: local.model.downloading === true
+                enabled: page.busy === ""
+                icon.name: "dialog-cancel"
+                text: i18n("Stop the download")
+                onClicked: page.localStep("cancel")
+            }
+
+            QQC2.Button {
+                visible: local.model.installed === true
+                enabled: page.busy === ""
+                icon.name: "edit-delete"
+                text: i18n("Remove from this PC")
+                onClicked: page.localStep("remove")
+            }
         }
     }
 

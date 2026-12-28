@@ -24,10 +24,12 @@ that string. This keeps the interface the same for QML, Python and the shell.
 | `SetLevel(level)` | `1`, `2`, `3` or `4` | `{"ok", "message", "settings"}`; going up to 3 or 4 shows the system's password dialog first |
 | `Test()` | | `{"ok", "message"}` |
 | `Models()` | | `{"ok", "models": [names], "starter", "message"}` |
+| `Local()` | | the model on this PC, see below |
+| `LocalStep(step)` | `download`, `cancel` or `remove` | `{"ok", "message", "local": {…as Local}, "settings"}` |
 
 `kind` is `"off"` (no model; the default), `"online"` (a service on the internet; the
-address must start with `https://`) or `"network"` (another computer on the user's own
-network). `url` is the address of an OpenAI-compatible service; `192.168.1.20:11434` is
+address must start with `https://`), `"network"` (another computer on the user's own
+network) or `"local"` (a model on this PC; it can only be chosen once the model is there). `url` is the address of an OpenAI-compatible service; `192.168.1.20:11434` is
 accepted and read as `http://192.168.1.20:11434/v1`. `configured` is true when kind is not
 off and both address and model are set. The key is kept in KDE Wallet, never in a file,
 and is never returned: `has_key` only says whether there is one.
@@ -45,6 +47,25 @@ panel from outside, and notices" below.
 `message` is always a sentence that can be shown to the user as it is. Every call answers
 within about 20 seconds, because D-Bus callers give up after 25; a `Test` that is still
 waiting by then says so and can be tried again.
+
+### The model on this PC
+
+`Local()` answers `{"model", "title", "size", "installed", "possible", "obstacle", "card",
+"downloading", "checking", "percent", "problem"}`. `obstacle` is a sentence that says why this
+PC cannot have the model (no graphics card with 8 GB of its own memory, a full disk), `problem`
+one that says why the last download ended. `LocalStep("download")` returns at once; call
+`Local()` once a second while `downloading` is true. When the download ends, the service has
+set `kind` to `local` by itself. `url`, `model` and the key of the service used before are
+kept, not used and not sent, for whoever goes back to it.
+
+`nozaos_ai/local.py` holds all of it. The program is Ollama, taken from its makers' release in
+the image build (`build_files/get-ollama.sh`). It runs as the person's own service
+(`nozaos-local-ai.service`), which is started when an answer is needed and is never enabled;
+it listens on 127.0.0.1 on a port of the account's own (11435 plus the last three digits of
+the user number). The model is in `~/.local/share/nozaos-local-ai`. The model answers without
+its "thinking" step (`reasoning_effort: none`), and while it works or is being downloaded the
+PC does not go to sleep by itself. A conversation holds 16384 tokens, or 32768 on a card with
+12 GB or more; the oldest messages are dropped when it runs over.
 
 ## Conversations
 

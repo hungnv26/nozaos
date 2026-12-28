@@ -993,7 +993,7 @@ msgid ""
 "nozaos-ai [--direct] COMMAND\n"
 "\n"
 "  status                 what is set up\n"
-"  set NAME=VALUE ...     kind=off|online|network  url=ADDRESS  model=NAME\n"
+"  set NAME=VALUE ...     kind=off|online|network|local  url=ADDRESS  model=NAME\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
 "                         keep_notes=yes|no  notices=yes|no\n"
 "  level                  how much the assistant does without asking\n"
@@ -1004,6 +1004,9 @@ msgid ""
 "  set-key                save the key for the service (asked for, not shown)\n"
 "  test                   check that the service answers\n"
 "  models                 list the models the service offers\n"
+"  local                  the model on this PC: is it there, can it be\n"
+"  local download|cancel|remove\n"
+"                         get it and use it (6.6 GB), stop that, or remove it\n"
 "  ask \"QUESTION\"         ask the assistant\n"
 "  checkups               list the PC check-ups\n"
 "  checkup NAME           run one (no model needed)\n"
@@ -1036,7 +1039,7 @@ msgstr ""
 "nozaos-ai [--direct] LỆNH\n"
 "\n"
 "  status                 những gì đã được thiết lập\n"
-"  set TÊN=GIÁ_TRỊ ...    kind=off|online|network  url=ĐỊA_CHỈ  model=TÊN\n"
+"  set TÊN=GIÁ_TRỊ ...    kind=off|online|network|local  url=ĐỊA_CHỈ  model=TÊN\n"
 "                         share_checkups=yes|no  allow_actions=yes|no\n"
 "                         keep_notes=yes|no  notices=yes|no\n"
 "  level                  trợ lý tự làm đến đâu mà không hỏi\n"
@@ -1047,6 +1050,9 @@ msgstr ""
 "  set-key                lưu khoá của dịch vụ (được hỏi, không hiện ra)\n"
 "  test                   kiểm tra xem dịch vụ có trả lời không\n"
 "  models                 liệt kê các mô hình mà dịch vụ cung cấp\n"
+"  local                  mô hình trên máy tính này: đã có chưa, có tải về được không\n"
+"  local download|cancel|remove\n"
+"                         tải về và dùng (6,6 GB), dừng tải, hoặc xoá mô hình\n"
 "  ask \"CÂU HỎI\"          hỏi trợ lý\n"
 "  checkups               liệt kê các lượt kiểm tra máy tính\n"
 "  checkup TÊN            chạy một lượt kiểm tra (không cần mô hình)\n"
@@ -1075,6 +1081,14 @@ msgstr ""
 "                         hoặc cấp cho nó các công cụ của NozaOS rồi thu lại\n"
 "  tools-server           các công cụ của NozaOS cho một trợ lý lập trình (do trợ lý đó khởi động)\n"
 "  serve                  chạy dịch vụ (hệ thống tự khởi động dịch vụ này)\n"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "yes"
+msgstr "có"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "no"
+msgstr "không"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Allow? [y/N] "
@@ -1121,16 +1135,16 @@ msgid "The AI service could not be reached. Try: nozaos-ai --direct {command}"
 msgstr "Không kết nối được với dịch vụ trợ lý. Hãy thử: nozaos-ai --direct {command}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
-msgid "yes"
-msgstr "có"
-
-#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
-msgid "no"
-msgstr "không"
-
-#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "The assistant is off. Nothing is sent anywhere."
 msgstr "Trợ lý đang tắt. Không có gì được gửi đi đâu cả."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Answers come from a model on this PC. Nothing is sent anywhere."
+msgstr "Câu trả lời đến từ mô hình trên máy tính này. Không có gì được gửi đi đâu cả."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "Ready: {answer}"
+msgstr "Sẵn sàng: {answer}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "(no address yet)"
@@ -1157,10 +1171,6 @@ msgid "Key saved: {answer}"
 msgstr "Đã lưu khoá: {answer}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
-msgid "Ready: {answer}"
-msgstr "Sẵn sàng: {answer}"
-
-#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Check-up findings may be sent: {answer}"
 msgstr "Cho phép gửi kết quả kiểm tra: {answer}"
 
@@ -1183,6 +1193,10 @@ msgstr "Thông báo đề nghị giúp đỡ: {answer}"
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 msgid "Write {item} as NAME=VALUE."
 msgstr "Hãy viết {item} theo dạng TÊN=GIÁ_TRỊ."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
+msgid "On this PC: {answer}"
+msgstr "Có trên máy này: {answer}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/cli.py
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/levels.py
@@ -1230,6 +1244,11 @@ msgid "The kind has to be off, online or network."
 msgstr "Thiết lập kind phải là off, online hoặc network."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/config.py
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "The model is not on this PC yet. Download it first."
+msgstr "Mô hình chưa có trên máy tính này. Hãy tải về trước."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/config.py
 msgid "An online service has to have an address that starts with https://, so that what you send is encrypted."
 msgstr "Địa chỉ của dịch vụ trực tuyến phải bắt đầu bằng https://, để những gì bạn gửi được mã hoá."
 
@@ -1252,6 +1271,14 @@ msgstr "Khoá đã được lưu trong kho mật khẩu."
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
 msgid "The key was removed."
 msgstr "Đã xoá khoá."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "The model was removed from this PC. The assistant is off until you choose where its answers come from."
+msgstr "Đã xoá mô hình khỏi máy tính này. Trợ lý sẽ tắt cho đến khi bạn chọn nơi lấy câu trả lời."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
+msgid "That was not understood."
+msgstr "Không hiểu yêu cầu này."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/core.py
 msgid "Something went wrong inside the assistant ({error})."
@@ -1398,6 +1425,58 @@ msgstr "Mức hiện tại là {level}: {name}."
 msgid "The level could not be changed."
 msgstr "Không đổi được mức."
 
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "AMD graphics card"
+msgstr "Card đồ hoạ AMD"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "This PC has an Nvidia graphics card, but the standard version of NozaOS cannot use it for this. The Nvidia version of NozaOS can."
+msgstr "Máy này có card đồ hoạ Nvidia, nhưng bản NozaOS thường không dùng được card cho việc này. Bạn cần bản NozaOS dành cho Nvidia."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "This PC's graphics is not strong enough. A model needs a graphics card with at least 8 GB of its own memory."
+msgstr "Đồ hoạ của máy này chưa đủ mạnh. Mô hình cần card đồ hoạ có bộ nhớ riêng từ 8 GB trở lên."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "There is not enough free disk space. The model needs {size} GB, and some room has to stay free."
+msgstr "Ổ đĩa không đủ chỗ trống. Mô hình cần {size} GB và ổ đĩa vẫn phải còn trống một ít."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "The model on this PC could not be started. Restart the PC and try again."
+msgstr "Không khởi động được mô hình trên máy tính này. Hãy khởi động lại máy rồi thử lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "The model is on this PC."
+msgstr "Mô hình đã có trên máy tính này."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "The model is being downloaded."
+msgstr "Đang tải mô hình."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "The download did not finish. Try again."
+msgstr "Chưa tải xong. Hãy thử lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "The download stopped. Check the internet connection and try again; it carries on where it was."
+msgstr "Quá trình tải bị dừng. Hãy kiểm tra kết nối internet rồi thử lại; máy sẽ tải tiếp phần còn lại."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "The model is on this PC, but it could not be chosen. Choose This PC and press Save."
+msgstr "Mô hình đã có trên máy tính này nhưng chưa được chọn. Hãy chọn Máy tính này rồi bấm Lưu."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "The download was stopped."
+msgstr "Đã dừng tải."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "The model could not be removed."
+msgstr "Không xoá được mô hình."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/local.py
+msgid "The model was removed from this PC."
+msgstr "Đã xoá mô hình khỏi máy tính này."
+
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/notes.py
 msgid "What worked on this PC: {text}"
 msgstr "Cách đã hiệu quả trên máy tính này: {text}"
@@ -1519,12 +1598,20 @@ msgid "{host} answered, but not as an AI service. Check the address and the mode
 msgstr "{host} có phản hồi, nhưng không phải là dịch vụ AI. Hãy kiểm tra địa chỉ và tên mô hình."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "That is more text than the model on this PC can hold at once. Start a new chat, or ask about a shorter piece."
+msgstr "Đoạn này dài hơn mức mô hình trên máy có thể xử lý một lần. Hãy mở cuộc trò chuyện mới hoặc hỏi về một đoạn ngắn hơn."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
 msgid "The service says it is busy or the account's limit is reached. Try again later."
 msgstr "Dịch vụ báo đang bận hoặc tài khoản đã hết hạn mức. Hãy thử lại sau."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
 msgid "The service answered with error {code}."
 msgstr "Dịch vụ trả về lỗi {code}."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
+msgid "The model on this PC did not answer. Try again in a moment."
+msgstr "Mô hình trên máy tính này không trả lời. Hãy thử lại sau giây lát."
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/provider.py
 msgid "Could not reach {host}. Check the address and the network connection."
@@ -1557,6 +1644,10 @@ msgstr "Hoạt động tốt: {model} đã trả lời."
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/service.py
 msgid "Something went wrong inside the assistant."
 msgstr "Đã xảy ra lỗi bên trong trợ lý."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/service.py
+msgid "The model on this PC is working"
+msgstr "Mô hình trên máy tính này đang chạy"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/service.py
 msgid "The AI service is already running."

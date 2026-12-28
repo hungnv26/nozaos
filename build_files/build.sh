@@ -41,10 +41,6 @@ PACKAGES=(
     # Copies the person's own files to another drive on a schedule (13b). It
     # adds a Backups page to Settings and an icon in the taskbar's corner.
     kup-backup
-    # Runs AI models on the PC itself, for NozaOS Assistant (change plan 8i).
-    # Brings ollama-vulkan with it, which can use a graphics card. It is
-    # switched off below and holds no model until the user asks for one.
-    ollama
     # Cloud drives in Files (change plan 13j): OneDrive and Dropbox as
     # folders. fuse3 brings fusermount3, which rclone needs to show a drive
     # as a folder and which its package does not ask for.
@@ -116,10 +112,6 @@ if [[ "$(wc -l <<< "${kde_versions}")" -ne 1 ]]; then
     exit 1
 fi
 
-# Installed, not running: a model server that nobody asked for would only
-# cost memory.
-systemctl disable ollama.service
-
 ### System files
 # Everything under system_files/ in the git repo is copied to / as is.
 cp -avf "/ctx/system_files"/. /
@@ -128,6 +120,11 @@ cp -avf "/ctx/system_files"/. /
 cp -avf /pages/. /
 # The square app style of the Minimal look, from the "style" stage.
 cp -avf /style/. /
+# Ollama, which runs an AI model on the PC itself (the "ollama" stage). It
+# holds no model, and nothing starts it until the person has chosen "This PC"
+# in Settings > AI (nozaos-local-ai.service, in the person's own account).
+cp -avf /ollama/. /
+/usr/bin/ollama --version
 
 # NozaOS's own programs are Python (the AI core, the file import, the
 # problem report, ...), one folder each. /usr cannot be written on an
