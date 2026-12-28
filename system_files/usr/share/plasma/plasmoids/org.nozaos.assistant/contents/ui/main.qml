@@ -81,6 +81,8 @@ PlasmoidItem {
     property double talkSince: 0
     // The service has answered "start"; until then "stop" has to wait.
     property bool talkStarted: false
+    // Its name, when it is a Bluetooth or USB microphone.
+    property string talkMicrophone: ""
     property bool talkEnding: false
     // The words in "draft" were spoken: they join what is in the field.
     property bool draftSpoken: false
@@ -315,9 +317,17 @@ PlasmoidItem {
                 talkNote = String(reply.message ?? "");
                 return;
             }
+            talkMicrophone = String(reply.microphone ?? "");
             talkStarted = true;
+            // The time to hold it counts from when it listens.
+            const waited = Date.now() - talkSince;
+            talkSince = Date.now();
             refreshSpeech();
-            if (talkEnding)
+            if (talkEnding && reply.ready === true && waited > 900) {
+                // Let go before the microphone was on: what was said is lost.
+                talkCancel();
+                talkNote = i18n("The microphone was not on yet. Speak when it says that it is listening.");
+            } else if (talkEnding)
                 talkEnd();
         });
     }

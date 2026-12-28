@@ -56,6 +56,10 @@ LONGEST_SECONDS = 60
 SHORTEST_SECONDS = 0.4
 # People let go of the button while the last word is still coming.
 TAIL_SECONDS = 0.25
+# A Bluetooth headset sends nothing but zeros for about a second, until its
+# microphone is on. Nobody is told "Listening" before that. One that is muted
+# sends zeros for ever, so there is an end to the waiting.
+READY_SECONDS = 2
 IDLE_SECONDS = 600
 # The loudest moment of a recording in which nobody spoke, or whose
 # microphone is not plugged in, stays below this (1 is as loud as it gets).
@@ -65,6 +69,12 @@ QUIET = 0.006
 # Measured 2026-12-28: words right in Vietnamese went up to 95 of 100.
 HINTS_VI = ("Lệnh cho máy tính: cài đặt, ổ đĩa, âm lượng, giao diện tối, giao diện sáng, thư mục, tệp, màn hình nền, "
             "thùng rác, trình duyệt Firefox, trình phát video VLC, Wi-Fi, Bluetooth, máy in, cập nhật.")
+
+# Measured 2026-12-29, 18 sentences: wrong words went from 15 to 9 of 107 with
+# the sound of a headset, from 10 to 6 with noise, and stayed at 0 in clear
+# speech.
+HINTS_EN = ("Commands for a PC: Settings, Wi-Fi, Bluetooth, volume, dark mode, light mode, Night Light, the look, wallpaper, "
+            "desktop, folder, file, Recycle Bin, Firefox, VLC, printer, update.")
 
 # Whisper learned from videos: given noise or silence it writes what videos
 # say at their end. A whole recording that comes out as one of these is not
@@ -221,9 +231,7 @@ def hear(samples, preferred="en"):
             # A word or two can sound like any language; it is one of the
             # two NozaOS speaks.
             language = preferred
-            answer = _ask(sound, language) if language == "en" else answer
-        if language == "vi":
-            answer = _ask(sound, "vi", HINTS_VI)
+        answer = _ask(sound, language, HINTS_VI if language == "vi" else HINTS_EN)
     except (OSError, ValueError, http.client.HTTPException) as error:
         raise SpeechError(_("The words could not be made out. Try again.")) from error
     text = " ".join(unicodedata.normalize("NFC", str(answer.get("text", ""))).split())
@@ -234,11 +242,26 @@ def hear(samples, preferred="en"):
 
 # -- the microphone -------------------------------------------------------------
 
+def microphone():
+    """The name of a Bluetooth or USB microphone, as in Settings > Sound; ""
+    for the PC's own sockets, whose names say nothing to people."""
+    try:
+        found = subprocess.run(["wpctl", "inspect", "@DEFAULT_AUDIO_SOURCE@"], capture_output=True, text=True, timeout=2).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    values = dict(re.findall(r'^[\s*]*([\w.-]+) = "(.*)"$', found, re.MULTILINE))
+    if not re.match(r"bluez_|alsa_input\.usb", values.get("node.name", "")):
+        return ""
+    return values.get("node.description", "")
+
+
 class Recorder:
     """Records from the microphone chosen in Settings > Sound, into memory."""
 
     def __init__(self):
         self.sound = bytearray()
+        self.arrived = 0  # bytes, the zeros too
+        self.ready = threading.Event()  # real sound arrives
         try:
             self.program = subprocess.Popen(
                 ["pw-record", "--rate", str(RATE), "--channels", "1", "--format", "s16", "--raw", "--latency", "30ms",
@@ -253,20 +276,29 @@ class Recorder:
             self.program.wait(0.3)
         except subprocess.TimeoutExpired:
             return
-        if self.sound:
+        self.thread.join(1)
+        if self.arrived:
             return
         raise SpeechError(_("No microphone was found. Plug one in and try again."))
 
     def _read(self):
         most = 2 * RATE * LONGEST_SECONDS
         while chunk := self.program.stdout.read1(65536):
+            self.arrived += len(chunk)
+            if self.arrived > most:
+                self.program.terminate()
+            if not self.ready.is_set():
+                chunk = chunk.lstrip(b"\0")
+                if not chunk:
+                    continue
+                if len(chunk) % 2:  # half of the first value was a zero
+                    chunk = b"\0" + chunk
+                self.ready.set()
             if len(self.sound) < most:
                 self.sound += chunk
-            else:
-                self.program.terminate()
 
     def finish(self):
-        if self.program.poll() and not self.sound:
+        if self.program.poll() and not self.arrived:
             raise SpeechError(_("No microphone was found. Plug one in and try again."))
         self.program.terminate()
         try:
@@ -499,12 +531,13 @@ class Speech:
             try:
                 if old:
                     old.finish()
-                self.recorder = Recorder()
+                recorder = self.recorder = Recorder()
             except SpeechError as error:
                 return {"ok": False, "message": str(error)}
         # Loaded while the person speaks, so that they do not wait for it.
         threading.Thread(target=self._warm, daemon=True).start()
-        return {"ok": True, "message": ""}
+        recorder.ready.wait(READY_SECONDS)
+        return {"ok": True, "message": "", "ready": recorder.ready.is_set(), "microphone": microphone()}
 
     @staticmethod
     def _warm():

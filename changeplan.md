@@ -1281,3 +1281,14 @@ looked at in two looks.
   not notice changed switches; the Vietnamese voice stumbled over "GB". The recogniser could not be
   compiled on the Mac: the compiler crashed at two different places while the Mac imitated an Intel
   processor, so GitHub's build is the first real one.
+- **2026-12-29, the first real person at the microphone (8g).** The words came out wrong. The
+  microphone in use was a Bluetooth headset, which had taken over from the wired one: it sends
+  nothing but zeros for 0.9 to 1 second after the press, while the panel already said "Listening",
+  so the first words were lost. Now the panel says that the microphone is being switched on, and
+  "Listening" only when sound arrives (at most 2 seconds later), with the name of a Bluetooth or USB
+  microphone. English also gets a list of everyday PC words: in 18 sentences the wrong words went
+  from 15 to 9 of 107 with a headset's sound, from 10 to 6 with noise, 0 in clear speech. Tried on
+  the PC with recorded sentences and with a stand-in for the headset in the tests; **still to do:**
+  the same person again, with the headset and with the wired microphone.
+- **2026-12-29, first build with the recogniser.** It compiles on GitHub in under three minutes; the
+  build stopped at copying a folder of licences as a file, mended.
