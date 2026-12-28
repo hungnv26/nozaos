@@ -710,7 +710,7 @@ KCM.SimpleKCM {
 
             SwitchRow {
                 id: checkupsSwitch
-                label: i18n("Let the assistant explain PC check-ups (sends the check-up's findings to the service)")
+                label: page.saved.kind === "local" ? i18n("Let the assistant explain PC check-ups") : i18n("Let the assistant explain PC check-ups (sends the check-up's findings to the service)")
                 onChosen: page.setOne("share_checkups", checked)
             }
 
@@ -901,13 +901,26 @@ KCM.SimpleKCM {
                 }
             }
 
-            // Removing every note cannot be undone, so it is asked first.
+            // Removing every note cannot be undone, so it is asked first. The
+            // parent is named because a settings page has no application
+            // window: without it a dialog is laid out in the middle of the
+            // whole long page, out of sight, and the page only turns dark.
             Kirigami.PromptDialog {
                 id: removeAllDialog
+                parent: page.QQC2.Overlay.overlay
                 title: i18n("Remove all notes?")
                 subtitle: i18n("Everything the assistant has noted about this PC will be deleted. This cannot be undone.")
                 standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
                 onAccepted: page.removeAllNotes()
+            }
+
+            Kirigami.PromptDialog {
+                id: removeModelDialog
+                parent: page.QQC2.Overlay.overlay
+                title: i18n("Remove the model from this PC?")
+                subtitle: i18n("This frees %1 GB. To use the model again you would have to download it again.", (Number(page.localModel?.size ?? 0) / 1e9).toLocaleString(Qt.locale(), "f", 1))
+                standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+                onAccepted: page.localStep("remove")
             }
 
             // 6. What the assistant did lately.
@@ -1292,7 +1305,7 @@ KCM.SimpleKCM {
                 enabled: page.busy === ""
                 icon.name: "edit-delete"
                 text: i18n("Remove from this PC")
-                onClicked: page.localStep("remove")
+                onClicked: removeModelDialog.open()
             }
         }
     }

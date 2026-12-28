@@ -267,6 +267,10 @@ msgid "What you ask, and what the assistant looks up to answer, is sent to the s
 msgstr "Những gì bạn hỏi, và những gì trợ lý tra cứu để trả lời, được gửi đến dịch vụ bạn chọn ở trên. Không có gì được gửi đi khi trợ lý đang tắt."
 
 #. settings_pages/ai/ui/main.qml
+msgid "Let the assistant explain PC check-ups"
+msgstr "Cho trợ lý giải thích các lượt kiểm tra máy tính"
+
+#. settings_pages/ai/ui/main.qml
 msgid "Let the assistant explain PC check-ups (sends the check-up's findings to the service)"
 msgstr "Cho trợ lý giải thích các lượt kiểm tra máy tính (gửi kết quả kiểm tra đến dịch vụ)"
 
@@ -357,6 +361,14 @@ msgstr "Xoá tất cả ghi chú?"
 #. settings_pages/ai/ui/main.qml
 msgid "Everything the assistant has noted about this PC will be deleted. This cannot be undone."
 msgstr "Mọi thứ trợ lý đã ghi chú về máy tính này sẽ bị xoá. Không thể hoàn tác việc này."
+
+#. settings_pages/ai/ui/main.qml
+msgid "Remove the model from this PC?"
+msgstr "Xoá mô hình khỏi máy tính này?"
+
+#. settings_pages/ai/ui/main.qml
+msgid "This frees %1 GB. To use the model again you would have to download it again."
+msgstr "Việc này giải phóng %1 GB. Muốn dùng lại mô hình, bạn sẽ phải tải lại từ đầu."
 
 #. settings_pages/ai/ui/main.qml
 msgid "Recent activity"

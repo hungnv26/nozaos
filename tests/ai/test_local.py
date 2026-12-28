@@ -325,5 +325,15 @@ class NotThere(LocalCase):
         self.assertIn("Start a new chat", str(caught.exception))
 
 
+class Page(unittest.TestCase):
+    def test_every_question_on_a_settings_page_says_where_it_opens(self):
+        # Without a parent it opened out of sight and only darkened the page
+        # (seen 2026-12-28 with "Remove from this PC").
+        for page in (support.REPO / "settings_pages").glob("*/ui/*.qml"):
+            for block in page.read_text(encoding="utf-8").split("Kirigami.PromptDialog {")[1:]:
+                with self.subTest(page=page.parts[-3], dialog=block.split("\n")[1].strip()):
+                    self.assertIn("parent: page.QQC2.Overlay.overlay", block.split("onAccepted")[0])
+
+
 if __name__ == "__main__":
     unittest.main()
