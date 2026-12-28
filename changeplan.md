@@ -1228,3 +1228,6 @@ looked at in two looks.
   the one before. The window the "All apps" check opens ("Popup check") is still open after the
   checks have finished, and the command that switches to dark is typed into it instead of the
   terminal. Why it does not close is not known. The checks themselves are not affected.
+- **2026-12-28, the site's Nvidia ISO of 27 December beside Windows: 12 of 12** (run 52208022864,
+  the ISO of run 52078654683), before the user installs it on the PC with Windows and Ubuntu.
+  Same limits as 2h: a stand-in for Windows, one disk, no BitLocker, no real Nvidia card.
