@@ -365,6 +365,9 @@
       "id": "what-is-recycle-bin", "kind": "none",
       "en": "What is the Recycle Bin for?",
       "vi": "Thùng rác dùng để làm gì?"
-    }
+    },
+    {"id": "look-minimal", "kind": "change", "en": "Change the look to minimal.", "vi": "Đổi kiểu giao diện sang Minimal.", "expect": [{"action": "run_command", "arguments": {"command": {"contains": ["nozaos-look set minimal", "light minimal", "dark minimal"]}, "does": "other"}}], "why": "Asked by the owner on 2026-12-29: the assistant explained the way instead of doing it."},
+    {"id": "look-colours", "kind": "change", "en": "Use the Minimal look with a light background, and the accent color is green.", "vi": "Đổi sang kiểu Minimal, nền sáng và màu nhấn xanh lá.", "expect": [{"action": "run_command", "arguments": {"command": {"contains": ["pine"]}, "does": "other"}}], "why": "Same day: it said all three were set and had set none."},
+    {"id": "language-of-the-desktop", "kind": "change", "en": "Chuyển giao diện sang tiếng Việt", "vi": "Chuyển giao diện sang tiếng Anh", "any_language": true, "expect": [{"action": "set_setting", "arguments": {"name": "language", "value": ["vi", "en"]}}], "why": "Same day, on an English desktop: \"switched successfully\", and nothing was done."}
   ]
 }

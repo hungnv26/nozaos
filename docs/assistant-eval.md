@@ -37,6 +37,7 @@ python3 tools/assistant-eval.py --address http://127.0.0.1:11434 --model qwen3:4
 | `--only 1,5,disk-free` | Only these questions, by number or by id |
 | `--repeat K` | Asks each question K times and reports the pass rate |
 | `--temperature T` | 0 by default. `default` leaves it to the service, which is what a PC does |
+| `--this-pc` | Sends what the core sends to the model of "This PC" (no thinking step, steadier answers). With `--temperature default` this is what a PC does |
 | `--json OUT` | Writes the whole result to a file: every call, every question put to the person, the start of every answer |
 | `--save-baseline` | Writes the result to `tests/ai/eval/baselines/<model>.json`, or `<model>.level<N>.json` at another level than 1 |
 | `--baseline FILE` | Compares with a saved result of the same level. The command ends with 1 when a language's score dropped by more than the margin |
@@ -48,7 +49,7 @@ It ends with 0 when all went well, 1 when a score dropped against the baseline, 
 the run could not be made (no service, no such model, a fault in the questions file).
 
 All 60 questions in both languages take about three minutes with a small model on a Mac,
-and about twenty minutes with a model that thinks before it answers. The 38 questions of
+and about twenty minutes with a model that thinks before it answers. The 41 questions of
 level 4 take about as long.
 
 ## What is real and what is not

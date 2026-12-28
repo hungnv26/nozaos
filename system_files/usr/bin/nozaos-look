@@ -23,6 +23,9 @@ Open windows stay open.
 theme was applied by something else. The first page of Settings can pick the
 other look's theme: its bars then come along, as they do with "set". The
 change at sunset gets the chosen accent colour back.
+
+A command of the assistant's may not stop and start the desktop. "set" then
+only applies the theme and waits: the same service brings the rest.
 """
 
 import fcntl
@@ -550,7 +553,29 @@ def change_look(old, new, mode, accent, mode_before, accent_before="blue"):
     (HOME / f"{new}.json").unlink(missing_ok=True)
 
 
-def set_look(words):
+def may_restart():
+    """Whether this program can stop and start the desktop."""
+    return bool(run("systemctl", "--user", "show", "--property=Version", ok=True))
+
+
+def leave_to_service(look, mode, accent, accent_before, let_go, wait=60):
+    """Has the service nozaos-look-follow make the change. It gives way to a
+    "set" that is at work, so the lock is let go of first."""
+    keep_state(accent=accent)
+    let_go()
+    try:
+        run("plasma-apply-lookandfeel", "--apply", PACKAGES[(look, mode)], timeout=60)
+        until = time.monotonic() + wait
+        while state()["bars"] != look:
+            if time.monotonic() > until:
+                raise Failed("The look was not changed.")
+            time.sleep(0.3)
+    except (Failed, subprocess.TimeoutExpired):
+        keep_state(accent=accent_before)
+        raise
+
+
+def set_look(words, let_go=lambda: None):
     look, mode, accent = old = current()
     for word in words:
         if word in LOOKS:
@@ -563,7 +588,9 @@ def set_look(words):
             raise SystemExit(f"nozaos-look: there is no look, mode or accent called \"{word}\"")
     if accent != old[2] and look != "minimal":
         raise Failed("The accent colours belong to the minimal look.")
-    if look != old[0]:
+    if look != old[0] and not may_restart():
+        leave_to_service(look, mode, accent, old[2], let_go)
+    elif look != old[0]:
         change_look(old[0], look, mode, accent, *old[1:])
         plain_on_slow_pc(look)
     else:
@@ -645,7 +672,7 @@ def main(words):
             if words == ["follow"]:
                 follow()
             else:
-                set_look(words[1:])
+                set_look(words[1:], lambda: fcntl.flock(lock, fcntl.LOCK_UN))
     elif words[:1] == ["see-through"] and words[1:] in (["get"], ["on"], ["off"]):
         print(see_through(words[1]))
         if words[1] != "get":

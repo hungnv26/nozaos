@@ -84,13 +84,27 @@ Item {
     }
 
     function submit() {
-        const question = field.text.trim();
+        opening.question = field.text.trim();
         field.clear();
         release();
-        if (question === "")
-            box.assistant.expanded = true;
-        else
-            box.assistant.handle({ "ask": question });
+        opening.restart();
+    }
+
+    // The panel closes when it loses the keyboard. Opened at the moment the
+    // box gives the keyboard back, it lost it again before it was seen, and
+    // the answer came with nothing on the screen. So the box goes first.
+    Timer {
+        id: opening
+
+        property string question: ""
+
+        interval: 150
+        onTriggered: {
+            if (question === "")
+                box.assistant.expanded = true;
+            else
+                box.assistant.handle({ "ask": question });
+        }
     }
 
     // The button.

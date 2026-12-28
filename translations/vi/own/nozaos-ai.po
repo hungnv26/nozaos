@@ -699,6 +699,14 @@ msgid "Looked at a note from earlier on this PC: {problem}"
 msgstr "Đã xem một ghi chú trước đây trên máy tính này: {problem}"
 
 #. system_files/usr/lib/nozaos-ai/nozaos_ai/assistant.py
+msgid "That was not done: nothing was changed on this PC. Try asking in other words."
+msgstr "Việc đó chưa làm được: chưa có gì thay đổi trên máy tính này. Hãy thử nói cách khác."
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/assistant.py
+msgid "(Nothing on this PC was changed for this answer.)"
+msgstr "(Câu trả lời này chưa làm thay đổi gì trên máy tính.)"
+
+#. system_files/usr/lib/nozaos-ai/nozaos_ai/assistant.py
 msgid "Explain the {title} check-up"
 msgstr "Giải thích lượt kiểm tra {title}"
 

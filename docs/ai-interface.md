@@ -67,7 +67,8 @@ the image build (`build_files/get-ollama.sh`). It runs as the person's own servi
 (`nozaos-local-ai.service`), which is started when an answer is needed and is never enabled;
 it listens on 127.0.0.1 on a port of the account's own (11435 plus the last three digits of
 the user number). The model is in `~/.local/share/nozaos-local-ai`. The model answers without
-its "thinking" step (`reasoning_effort: none`), and while it works or is being downloaded the
+its "thinking" step (`reasoning_effort: none`) and with steadier settings than its makers' (a
+temperature of 0.2 instead of 1, no penalty for repeating a word), and while it works or is being downloaded the
 PC does not go to sleep by itself. A conversation holds 16384 tokens, or 32768 on a card with
 12 GB or more; the oldest messages are dropped when it runs over.
 
