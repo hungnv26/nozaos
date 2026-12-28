@@ -33,7 +33,7 @@ fi
 
 # One line of "diskutil info" output, by its label.
 field() {
-    sed -n "s/^ *$2: *//p" <<< "$1" | head -1
+    sed -n "s|^ *$2: *||p" <<< "$1" | head -1
 }
 
 # Says why a disk must not be written to; says nothing if it may be.
