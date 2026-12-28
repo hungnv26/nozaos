@@ -106,14 +106,17 @@ sudo umount "${MOUNT}"
 # on the boot partition, which the two systems share.
 note() {
     local number
+    local -a sums=()
     for number in 1 2 3 4; do
         sgdisk -i "${number}" "${DISK}" | grep -E "GUID|sector" > "${WORK}/$1-table-${number}"
         sgdisk -i "${number}" "${DISK}" >> "${OUT}/$1-partition-details.txt"
     done
     for number in 2 3 4; do
         sudo sha256sum "${LOOP}p${number}" | cut -d' ' -f1 > "${WORK}/$1-bytes-${number}" &
+        sums+=("$!")
     done
-    wait
+    # These only: the web server for the VM runs in the background as well.
+    wait "${sums[@]}"
     sudo mount -o ro "${LOOP}p1" "${MOUNT}"
     (cd "${MOUNT}/EFI/Microsoft" && sudo find . -type f -exec sha256sum {} + | sort -k 2) > "${WORK}/$1-boot-files"
     (cd "${MOUNT}/EFI/ubuntu" && sudo find . -type f -exec sha256sum {} + | sort -k 2) > "${WORK}/$1-other-linux"
@@ -163,6 +166,18 @@ check "NozaOS has partitions of its own" test "$(grep -cE '^ +[0-9]+ ' "${OUT}/a
 
 # An installation that stopped half way must not have harmed Windows either:
 # everything about Windows is looked at in both cases, NozaOS only if it is there.
+# The program inside shuts NozaOS down when it is done.
+# shellcheck disable=SC2329  # called through check
+shut_down() {
+    local waited=0 off=0
+    while vm_running && ((waited < 120)); do
+        sleep 5
+        waited=$((waited + 5))
+    done
+    vm_running || off=1
+    if ((off)); then rm -f "${WORK}/qemu.pid"; else stop_vm; fi
+    ((off))
+}
 nozaos_starts() {
 ### NozaOS starts
 python3 "${HERE}/vm-host.py" "${PORT}" "${OUT}" "${HERE}/iso-beside-windows-inside.sh" &
@@ -193,12 +208,7 @@ shot "nozaos-3-terminal"
 check "NozaOS starts and signs in" test -s "${OUT}/first.txt"
 check "NozaOS takes a change of its start-up, as an update makes" grep -q "^change: ok" "${OUT}/first.txt"
 cat "${OUT}/first.txt" 2> /dev/null || true
-monitor "system_powerdown"
-for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18; do
-    vm_running || break
-    sleep 5
-done
-stop_vm
+check "NozaOS shuts down" shut_down
 
 # Started again: the changed version has to come up, and that is where a start
 # menu that is not kept up to date would show the old one.
@@ -219,9 +229,7 @@ wait_for_line "${OUT}/second.txt" "DONE" 120 || true
 shot "nozaos-4-second-start"
 check "The changed version starts" grep -q "^changed version: yes" "${OUT}/second.txt"
 cat "${OUT}/second.txt" 2> /dev/null || true
-monitor "system_powerdown"
-sleep 20
-stop_vm
+check "NozaOS shuts down after the second start" shut_down
 
 open_disk
 note end
