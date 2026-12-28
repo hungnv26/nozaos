@@ -35,7 +35,7 @@ on:
         type: boolean
         default: false
       add_look:
-        description: "Put this branch's logo, colours and translations on the ISO first"
+        description: "Put this branch's logo, colours, translations and corrections on the ISO first"
         type: boolean
         default: false
 
@@ -44,7 +44,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: ${{ github.workflow }}
+  # An ISO as it is and one with this branch's changes can be tried side by side.
+  group: ${{ github.workflow }}-${{ inputs.add_look }}
   cancel-in-progress: true
 
 env:
