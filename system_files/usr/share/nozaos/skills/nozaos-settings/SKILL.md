@@ -41,7 +41,7 @@ Users, Login Screen, Screen Locking and Online Accounts are listed in their own 
 
 | The user wants to | Path |
 | --- | --- |
-| Switch between light and dark | Settings > Personalization > Colors & Themes > Global Theme |
+| Switch between light and dark, or between the Standard and the Minimal look | Settings > Personalization > Look. The assistant can do it directly (see the commands below) |
 | Change the wallpaper | Settings > Personalization > Wallpaper |
 | Change resolution or the size of text and icons (scale) | Settings > System > Display > Display Configuration |
 | Warmer screen colours in the evening | Settings > System > Display > Night Light |
@@ -77,7 +77,7 @@ Run them as the signed-in user, inside the desktop session, without `sudo`. They
 
 | Setting | Read | Change |
 | --- | --- | --- |
-| Look (light or dark) | `kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage` | `plasma-apply-lookandfeel --apply org.nozaos.dark.desktop` or `org.nozaos.light.desktop`. `plasma-apply-lookandfeel --list` prints every look |
+| Look, light or dark, accent colour | `nozaos-look get` prints all three, such as `nozaos light blue` | `nozaos-look set WORDS`, with any of: `nozaos` (the Standard look, with a taskbar) or `minimal`; `light` or `dark`; and for Minimal an accent: `blue`, `graphite`, `pine` (green), `copper`. Example: `nozaos-look set minimal light pine`. The bars are away for a few seconds |
 | Colours only | `plasma-apply-colorscheme --list-schemes` (marks the one in use) | `plasma-apply-colorscheme NozaOSDark` or `NozaOSLight` |
 | Wallpaper | | `plasma-apply-wallpaperimage /path/to/picture.jpg` |
 | Night Light | `kreadconfig6 --file kwinrc --group NightColor --key Active` (`true` is on; `false` or nothing is off) | `kwriteconfig6 --file kwinrc --group NightColor --key Active true` (or `false`), then `busctl --user call org.kde.KWin /KWin org.kde.KWin reconfigure` |
@@ -89,7 +89,7 @@ Run them as the signed-in user, inside the desktop session, without `sudo`. They
 | Wi-Fi | `nmcli radio wifi`, `nmcli device wifi list --rescan no`, `nmcli -t -f DEVICE,TYPE,STATE,CONNECTION device` | `nmcli radio wifi on` or `off` |
 | Bluetooth | `bluetoothctl show` (the line `Powered:`) | `bluetoothctl power on` or `off` |
 | Date, time, time zone | `timedatectl` | In Settings |
-| Language | `localectl status` | In Settings |
+| Language | `localectl status` | `set_setting`, not a command |
 | Default browser | `xdg-settings get default-web-browser` | In Settings |
 | Screen locks by itself | `kreadconfig6 --file kscreenlockerrc --group Daemon --key Autolock` | In Settings |
 

@@ -1292,3 +1292,20 @@ looked at in two looks.
   the same person again, with the headset and with the wired microphone.
 - **2026-12-29, first build with the recogniser.** It compiles on GitHub in under three minutes; the
   build stopped at copying a folder of licences as a file, mended.
+- **2026-12-29, "when I send it, nothing happens" (8g, 8i, 14).** The words were heard right; what
+  came after was wrong in three ways. (1) **It said "done" and had done nothing.** The model of "This
+  PC" (`qwen3.5:9b`) answered "switched successfully" without using a tool, mostly in the middle of a
+  conversation. Now an answer that says something was changed, when nothing was, is not shown: the
+  assistant is told so and asked again, up to twice, and if it insists, the answer ends with "Nothing
+  on this PC was changed for this answer". The model also gets steadier settings (temperature 0.2
+  instead of its makers' 1). (2) **It did not know how to change the look.** It now has the command
+  `nozaos-look set …`. On the real PC that command failed half way, which the exam's stand-in PC had
+  not shown: a command of the assistant's may not stop and start the desktop. It now leaves the change
+  to NozaOS's own service, which does the same for the Settings page. (3) **Asking from the "Ask
+  NozaOS…" box did not open the chat:** the answer came with nothing on the screen (0 of 4 on this PC).
+  The box now gives the keyboard back before the chat opens: 10 of 10 in Minimal, 4 of 4 in Standard.
+  The owner's own conversation, played nine times on the stand-in PC: every sentence carried out, before that
+  the two about the look never. Seen on the PC: Standard and Minimal, light, green, asked in the chat
+  and from a command. Scores in `docs/assistant-eval.md`. **Left:** when the look changes between
+  Standard and Minimal the chat closes with the old bars, so its last answer is not seen; at the
+  levels below Full control the assistant still cannot change the look (`actions.py`, the owner's).

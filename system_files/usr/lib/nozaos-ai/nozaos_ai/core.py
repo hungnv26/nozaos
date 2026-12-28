@@ -25,7 +25,9 @@ NOTE_SECONDS = 90
 # A model on this PC answers without its long "thinking" first. Measured on
 # 2026-12-28 with the assistant's own exam: 95 to 97 of 100 right without it,
 # in seconds instead of up to a minute and a half.
-LOCAL_EXTRA = {"reasoning_effort": "none"}
+# The model's own settings are for writing stories (temperature 1, and a
+# penalty for repeating a word); here it has to pick the right tool each time.
+LOCAL_EXTRA = {"reasoning_effort": "none", "temperature": 0.2, "presence_penalty": 0}
 
 
 class Request:

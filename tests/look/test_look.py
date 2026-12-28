@@ -208,7 +208,7 @@ class There(unittest.TestCase):
         if self.fails and self.fails in command:
             self.fails = ""
             raise look.Failed("it broke")
-        return ""
+        return "Version=262" if command[:3] == ("systemctl", "--user", "show") else ""
 
     def read(self, file, group, key):
         text = (self.config / file).read_text(encoding="utf-8")
@@ -375,6 +375,50 @@ class Followed(There):
         self.pick("org.nozaos.minimal.dark.desktop")
         self.assertNotIn("stop", self.calls)
         self.assertEqual(self.text(), DESKTOP)
+
+
+class Fenced(Followed):
+    """Asked for by a command that may not stop and start the desktop, as the
+    assistant's: the service makes the change."""
+
+    test_the_other_looks_theme_brings_its_bars = test_bars_mixed_by_hand_are_left_alone = None
+    test_a_theme_of_the_same_look_or_of_somebody_else_leaves_the_bars = None
+
+    def setUp(self):
+        super().setUp()
+        self.may, self.service, self.let_go = False, True, []
+        patch = mock.patch.object(look, "ACCENTS", SHARE / "nozaos/accents.json")
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def run_program(self, *command, **named):
+        if command[:3] == ("systemctl", "--user", "show"):
+            return "Version=262" if self.may else ""  # an error, there
+        if command[0] == "plasma-apply-lookandfeel" and self.service and self.let_go:
+            self.service = False  # the change itself applies the theme once more
+            self.pick(command[2])
+        return super().run_program(*command, **named)
+
+    def test_the_service_makes_the_change_with_the_accent_asked_for(self):
+        look.set_look(["minimal", "light", "pine"], lambda: self.let_go.append(1))
+        self.assertEqual(self.let_go, [1])
+        self.assertEqual(look.state()["bars"], "minimal")
+        self.assertEqual(look.current(), ("minimal", "light", "pine"))
+        self.assertIn("plasma-apply-colorscheme NozaOSMinimalLightPine", self.calls)
+        self.assertEqual(self.calls.count("stop"), 1)
+
+    def test_when_the_service_does_nothing_it_says_so(self):
+        self.service = False
+        with self.assertRaisesRegex(look.Failed, "not changed"):
+            look.leave_to_service("minimal", "light", "pine", "blue", lambda: None, wait=0)
+        self.assertEqual(look.state()["accent"], "blue")
+        self.assertEqual(self.text(), DESKTOP)
+
+    def test_who_may_does_it_directly(self):
+        self.may = True
+        look.set_look(["minimal"], lambda: self.let_go.append(1))
+        self.assertEqual(self.let_go, [])
+        self.assertEqual(look.state()["bars"], "minimal")
 
 
 class SlowPc(There):

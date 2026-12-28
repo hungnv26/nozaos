@@ -1290,6 +1290,8 @@ def ask_once(desk, text, pc, options):
     level = options.get("level", 1)
     dry_run(desk, pc, level)
     address, model, extra = options["address"], options["model"], options.get("extra") or {}
+    if options.get("this_pc"):
+        extra = {**desk.core.LOCAL_EXTRA, **extra}
     key = os.environ.get("NOZAOS_AI_KEY", "")
 
     class EvalProvider(desk.provider.Provider):
@@ -1656,6 +1658,8 @@ def main(arguments=None):
     parser.add_argument("--only", default="", help="question numbers or ids, with commas between them")
     parser.add_argument("--repeat", type=int, default=1, help="how often each question is asked")
     parser.add_argument("--temperature", default="0", help='a number, or "default" to leave it to the service')
+    parser.add_argument("--this-pc", action="store_true",
+                        help='ask as "This PC" in Settings > AI does (LOCAL_EXTRA in core.py); --temperature 0 still wins')
     parser.add_argument("--json", dest="out", help="write the whole result to this file")
     parser.add_argument("--save-baseline", action="store_true",
                         help="write the result to tests/ai/eval/baselines/<model>.json (<model>.level<N>.json above level 1)")
@@ -1691,7 +1695,7 @@ def main(arguments=None):
             raise EvalError("A baseline holds every question: leave out --only, or use --json for a part.")
         questions = load_questions(questions_path(chosen.level))
         options = {
-            "address": chosen.address, "model": chosen.model, "extra": extra, "temperature": temperature,
+            "address": chosen.address, "model": chosen.model, "extra": extra, "temperature": temperature, "this_pc": chosen.this_pc,
             "repeat": chosen.repeat, "timeout": chosen.timeout, "level": chosen.level,
             "languages": list(LANGUAGES) if chosen.language == "both" else [chosen.language],
             "key": os.environ.get(chosen.key_env, "") if chosen.key_env else "",

@@ -263,6 +263,7 @@ class Answers(LocalCase):
                 time.sleep(0.02)
         self.assertEqual(state["text"], "Hello from the stand-in model.", state)
         self.assertEqual(self.model.requests[-1]["reasoning_effort"], "none")
+        self.assertEqual(self.model.requests[-1]["temperature"], 0.2)
         self.assertEqual(made.call_args.args[2], "")
         self.assertEqual(awake, [True, False])
         self.assertTrue(self.core.test()["ok"])

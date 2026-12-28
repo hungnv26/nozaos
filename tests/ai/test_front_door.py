@@ -55,6 +55,20 @@ class Requests(support.CoreTestCase):
         self.assertIn("/home/somebody/Documents", about)
 
 
+class TheBox(unittest.TestCase):
+    """The "Ask NozaOS…" box on the taskbar (AskBox.qml). Seen on a real PC on
+    2026-12-29: asked and answered, and the panel never showed."""
+
+    def test_the_panel_opens_after_the_keyboard_was_given_back(self):
+        text = (support.REPO / "system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AskBox.qml").read_text(encoding="utf-8")
+        submit = text.partition("function submit() {")[2].partition("\n    }\n")[0]
+        self.assertLess(submit.index("release()"), submit.index("opening.restart()"))
+        self.assertNotIn("expanded", submit)
+        self.assertNotIn("handle(", submit)
+        timer = text.partition("id: opening")[2].partition("\n    }\n")[0]
+        self.assertIn("box.assistant.handle(", timer)
+
+
 class FirstModel(unittest.TestCase):
     def test_the_newest_of_the_first_family_that_is_there(self):
         names = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-sonnet-5-6", "claude-opus-5-6"]
