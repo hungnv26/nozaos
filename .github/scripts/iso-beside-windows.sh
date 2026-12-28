@@ -81,7 +81,16 @@ sudo cp "${WORK}/bootmgfw.efi" "${MOUNT}/EFI/Boot/bootx64.efi"
 # As full as Windows leaves it, about 30 MB.
 head -c 18M /dev/urandom | sudo tee "${MOUNT}/EFI/Microsoft/Boot/Fonts/fonts.ttf" > /dev/null
 head -c 64K /dev/urandom | sudo tee "${MOUNT}/EFI/Microsoft/Boot/BCD" > /dev/null
-head -c 4M /dev/urandom | sudo tee "${MOUNT}/EFI/ubuntu/grubx64.efi" > /dev/null
+# What Ubuntu leaves there when its own partition is deleted. Its grub.cfg made
+# the installer stop on the first real PC (2026-12-28).
+for name in shimx64.efi grubx64.efi mmx64.efi; do
+    head -c 1M /dev/urandom | sudo tee "${MOUNT}/EFI/ubuntu/${name}" > /dev/null
+done
+sudo tee "${MOUNT}/EFI/ubuntu/grub.cfg" > /dev/null << 'CFG'
+search.fs_uuid 0f0e0d0c-1111-2222-3333-444455556666 root
+set prefix=($root)'/boot/grub'
+configfile $prefix/grub.cfg
+CFG
 df -h "${MOUNT}"
 sudo umount "${MOUNT}"
 
@@ -107,6 +116,7 @@ note() {
     wait
     sudo mount -o ro "${LOOP}p1" "${MOUNT}"
     (cd "${MOUNT}/EFI/Microsoft" && sudo find . -type f -exec sha256sum {} + | sort -k 2) > "${WORK}/$1-boot-files"
+    (cd "${MOUNT}/EFI/ubuntu" && sudo find . -type f -exec sha256sum {} + | sort -k 2) > "${WORK}/$1-other-linux"
     (cd "${MOUNT}" && sudo find . -type f | sort) > "${OUT}/$1-boot-partition.txt"
     df -h "${MOUNT}" >> "${OUT}/$1-boot-partition.txt"
     sudo umount "${MOUNT}"
@@ -126,7 +136,9 @@ stop_vm
 check "Before: Windows' loader starts" started_windows "${OUT}/windows-before.log"
 
 ### The installation, by mouse and keyboard
-DISK="${DISK}" "${HERE}/iso-installer-screens.sh" "${ISO}" "${OUT}" install
+installed=1
+DISK="${DISK}" "${HERE}/iso-installer-screens.sh" "${ISO}" "${OUT}" install || installed=0
+check "The installer finishes" test "${installed}" = 1
 
 ### What is left of Windows
 open_disk
@@ -143,13 +155,17 @@ for number in 2 3 4; do
     check "Windows' ${names[number]} is the same to the last byte" same "bytes-${number}"
 done
 check "Windows' files on the boot partition are the same" same boot-files
+check "The other Linux's files on the boot partition are the same" same other-linux
 # The installer writes the boot partition's label its own way ("EFI System
 # Partition"). Nothing goes by that label, so it is only shown.
 diff "${OUT}/before-partition-details.txt" "${OUT}/after-partition-details.txt" | tee "${OUT}/partition-changes.txt" || true
 check "NozaOS has partitions of its own" test "$(grep -cE '^ +[0-9]+ ' "${OUT}/after-partitions.txt")" -gt 4
 
+# An installation that stopped half way must not have harmed Windows either:
+# everything about Windows is looked at in both cases, NozaOS only if it is there.
+nozaos_starts() {
 ### NozaOS starts
-python3 "${HERE}/vm-host.py" "${PORT}" "${OUT}" "$0" &
+python3 "${HERE}/vm-host.py" "${PORT}" "${OUT}" "${HERE}/iso-beside-windows-inside.sh" &
 HOST_PID=$!
 trap 'kill "${HOST_PID}" 2> /dev/null || true' EXIT
 # With the start-up list the installer left in the firmware.
@@ -170,15 +186,53 @@ monitor "sendkey alt-f4"
 sleep 5
 launch "terminal"
 sleep 15
-type_text "lsblk -o name,size,fstype,label,mountpoints > r.txt; efibootmgr >> r.txt 2>&1; df -h / /boot /boot/efi >> r.txt; curl -s --upload-file r.txt 10.0.2.2:${PORT}/inside.txt"
+type_text "curl -s 10.0.2.2:${PORT}/iso-beside-windows-inside.sh | bash -s first"
 monitor "sendkey ret"
-wait_for_line "${OUT}/inside.txt" "Filesystem" 60 || true
+wait_for_line "${OUT}/first.txt" "DONE" 240 || true
 shot "nozaos-3-terminal"
-check "NozaOS starts and signs in" test -s "${OUT}/inside.txt"
-cat "${OUT}/inside.txt" 2> /dev/null || true
+check "NozaOS starts and signs in" test -s "${OUT}/first.txt"
+check "NozaOS takes a change of its start-up, as an update makes" grep -q "^change: ok" "${OUT}/first.txt"
+cat "${OUT}/first.txt" 2> /dev/null || true
+monitor "system_powerdown"
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18; do
+    vm_running || break
+    sleep 5
+done
+stop_vm
+
+# Started again: the changed version has to come up, and that is where a start
+# menu that is not kept up to date would show the old one.
+KEEP_VARS=1 start_vm -drive "file=${DISK},if=virtio,format=raw" -serial "file:${OUT}/nozaos-2.log"
+sleep 110
+monitor "sendkey ret"
+sleep 2
+type_text "${PASSWORD}"
+monitor "sendkey ret"
+sleep 60
+monitor "sendkey alt-f4"
+sleep 5
+launch "terminal"
+sleep 15
+type_text "curl -s 10.0.2.2:${PORT}/iso-beside-windows-inside.sh | bash -s second"
+monitor "sendkey ret"
+wait_for_line "${OUT}/second.txt" "DONE" 120 || true
+shot "nozaos-4-second-start"
+check "The changed version starts" grep -q "^changed version: yes" "${OUT}/second.txt"
+cat "${OUT}/second.txt" 2> /dev/null || true
 monitor "system_powerdown"
 sleep 20
 stop_vm
+
+open_disk
+note end
+close_disk
+# shellcheck disable=SC2329  # called through check
+same_at_end() { cmp -s "${WORK}/before-$1" "${WORK}/end-$1"; }
+check "At the end: Windows' files on the boot partition are the same" same_at_end boot-files
+check "At the end: the other Linux's files are the same" same_at_end other-linux
+
+}
+[[ "${installed}" == 0 ]] || nozaos_starts
 
 ### Windows starts, picked in the PC's boot menu
 # The boot menu is a stick here whose loader does what the menu would: it
