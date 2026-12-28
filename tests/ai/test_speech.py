@@ -152,6 +152,35 @@ class Listening(SpeechCase):
         self.assertTrue(self.server.asked[0]["sound"])
         self.assertFalse(self.core.busy())
 
+    def test_english_is_heard_with_the_everyday_words(self):
+        self.talk(tone(1.5))
+        self.assertIn("Recycle Bin", self.server.asked[-1]["prompt"])
+
+    def test_a_bluetooth_microphone_is_waited_for(self):
+        # It sends zeros until it is on: nobody is told to speak before.
+        (self.home / "said.raw").write_bytes(tone(1.5).tobytes())
+        self.commands(BIG_CARD, f'head -c 9600 /dev/zero; sleep 0.8; head -c 9600 /dev/zero; cat "{self.home}/said.raw"; exec sleep 30')
+        begun = time.monotonic()
+        started = self.core.listen("start")
+        self.assertGreater(time.monotonic() - begun, 0.75)
+        self.assertTrue(started["ready"])
+        time.sleep(0.3)
+        self.assertAlmostEqual(len(self.core.talk.recorder.sound), 2 * len(tone(1.5)), delta=4)
+        self.assertEqual(self.core.listen("stop")["text"], "Turn on dark mode.")
+
+    def test_a_muted_microphone_is_not_waited_for_for_ever(self):
+        self.commands(BIG_CARD, "head -c 64000 /dev/zero; exec sleep 30")
+        with mock.patch.object(speech, "READY_SECONDS", 0.2):
+            started = self.core.listen("start")
+        self.assertEqual((started["ok"], started["ready"]), (True, False))
+        self.assertFalse(self.core.listen("stop")["ok"])
+        self.assertEqual(self.server.asked, [])
+
+    def test_the_name_of_the_microphone(self):
+        for node, name in (("bluez_input.00:11", "My Headset"), ("alsa_input.usb-Maker_Mic-00.mono", "My Headset"), ("alsa_input.pci-0000_00.stereo", "")):
+            self.fake_commands({"wpctl": f"""printf '    device.api = "x"\n  * node.description = "My Headset"\n  * node.name = "{node}"\n'"""})
+            self.assertEqual(speech.microphone(), name)
+
     def test_no_recording_is_left_on_the_disk(self):
         before = {path for path in self.home.rglob("*")}
         self.talk(tone(1.5))
@@ -219,10 +248,11 @@ class Listening(SpeechCase):
 
     def test_a_recording_has_an_end(self):
         with mock.patch.object(speech, "LONGEST_SECONDS", 1):
-            self.commands(BIG_CARD, "exec cat /dev/zero")
-            recorder = speech.Recorder()
-            recorder.program.wait(5)
-            self.assertLessEqual(len(recorder.finish()), 3 * speech.RATE)
+            for endless in ("/dev/zero", "/dev/urandom"):
+                self.commands(BIG_CARD, "exec cat " + endless)
+                recorder = speech.Recorder()
+                recorder.program.wait(5)
+                self.assertLessEqual(len(recorder.finish()), 3 * speech.RATE)
 
     def test_a_small_card_holds_one_model_at_a_time(self):
         self.commands("echo 'NVIDIA GeForce RTX 3060 Ti, 8188'")

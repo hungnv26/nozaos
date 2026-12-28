@@ -401,7 +401,7 @@ PlasmaExtras.Representation {
 
                 Rectangle {
                     id: listeningDot
-                    visible: panel.assistant.talking === "listening"
+                    visible: panel.assistant.talking === "listening" && panel.assistant.talkStarted
                     implicitWidth: Kirigami.Units.iconSizes.small / 2
                     implicitHeight: implicitWidth
                     radius: width / 2
@@ -425,7 +425,9 @@ PlasmaExtras.Representation {
 
                 PlasmaComponents.Label {
                     Layout.fillWidth: true
-                    text: panel.assistant.talking === "listening" ? i18n("Listening… Let go when you have finished.")
+                    text: panel.assistant.talking === "listening" ? (!panel.assistant.talkStarted ? i18n("Wait a moment, the microphone is being switched on…")
+                            : panel.assistant.talkMicrophone !== "" ? i18n("Listening with %1… Let go when you have finished.", panel.assistant.talkMicrophone)
+                            : i18n("Listening… Let go when you have finished."))
                         : panel.assistant.talking === "hearing" ? i18n("Writing down what you said…")
                         : panel.assistant.speaking ? i18n("Reading the answer aloud")
                         : panel.assistant.talkNote

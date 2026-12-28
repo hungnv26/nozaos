@@ -104,6 +104,14 @@ msgid "Leave this out"
 msgstr "Bỏ phần này"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Wait a moment, the microphone is being switched on…"
+msgstr "Chờ một chút, micrô đang bật…"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Listening with %1… Let go when you have finished."
+msgstr "Đang nghe bằng %1… Nói xong thì thả ra."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "Listening… Let go when you have finished."
 msgstr "Đang nghe… Nói xong thì thả ra."
 
@@ -214,6 +222,10 @@ msgstr "Không hữu ích"
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/MessageBubble.qml
 msgid "Steps taken (%1)"
 msgstr "Các bước đã làm (%1)"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "The microphone was not on yet. Speak when it says that it is listening."
+msgstr "Micrô chưa kịp bật. Hãy nói khi thấy chữ Đang nghe."
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
 msgid "The AI service gave an answer that could not be read."
