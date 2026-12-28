@@ -40,7 +40,7 @@ install -D -m 0644 "${work}/src/LICENSE" "${out}/usr/share/licenses/nozaos-speec
 mkdir -p "${out}/usr/lib/nozaos-speech"
 # Without the parts for training voices and for Hebrew (22 MB).
 unzip -q "${work}/piper.zip" -d "${out}/usr/lib/nozaos-speech" -x 'piper/*' 'piper_tts/hebrew/*' 'piper_tts/train/*' 'piper_tts/img/*' '*.data/*'
-find "${out}/usr/lib/nozaos-speech" -ipath '*dist-info*' -iname '*COPYING*' -o -ipath '*dist-info*' -iname '*LICENSE*' |
+find "${out}/usr/lib/nozaos-speech" -type f -path '*dist-info/licenses/*' |
     while read -r file; do cp "${file}" "${out}/usr/share/licenses/nozaos-speech/piper-$(basename "${file}")"; done
 cat > "${out}/usr/share/licenses/nozaos-speech/README" << 'TEXT'
 whisper.cpp    MIT              https://github.com/ggml-org/whisper.cpp
