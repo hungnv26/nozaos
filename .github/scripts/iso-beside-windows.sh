@@ -204,7 +204,8 @@ sleep 15
 type_text "curl -s 10.0.2.2:${PORT}/iso-beside-windows-inside.sh | bash -s first"
 monitor "sendkey ret"
 wait_for_line "${OUT}/first.txt" "DONE" 240 || true
-shot "nozaos-3-terminal"
+# (It may have shut down already.)
+shot "nozaos-3-terminal" || true
 check "NozaOS starts and signs in" test -s "${OUT}/first.txt"
 check "NozaOS takes a change of its start-up, as an update makes" grep -q "^change: ok" "${OUT}/first.txt"
 cat "${OUT}/first.txt" 2> /dev/null || true
@@ -226,7 +227,8 @@ sleep 15
 type_text "curl -s 10.0.2.2:${PORT}/iso-beside-windows-inside.sh | bash -s second"
 monitor "sendkey ret"
 wait_for_line "${OUT}/second.txt" "DONE" 120 || true
-shot "nozaos-4-second-start"
+# (It may have shut down already.)
+shot "nozaos-4-second-start" || true
 check "The changed version starts" grep -q "^changed version: yes" "${OUT}/second.txt"
 cat "${OUT}/second.txt" 2> /dev/null || true
 check "NozaOS shuts down after the second start" shut_down
