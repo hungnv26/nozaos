@@ -33,12 +33,16 @@ Item {
     // "not_helped", and the line of thanks that goes with it.
     required property string feedback
     required property string thanks
+    // It was spoken, heard wrong, and said or typed again since.
+    required property bool misheard
+    // It was spoken and can still be corrected.
+    property bool correctable: false
     // What to show while the answer has no text yet.
     property string waitingText
 
     readonly property bool mine: kind === "user"
     // A whole answer that arrived can be said to have helped or not.
-    readonly property bool finished: !mine && !busy && error === "" && text !== "" && answerId !== ""
+    readonly property bool finished: !mine && !misheard && !busy && error === "" && text !== "" && answerId !== ""
     readonly property var stepList: JSON.parse(steps)
     // One thing that was done is as short as the line that would hide it.
     readonly property bool folds: !busy && (stepList.length > 1 || (stepList.length === 1 && stepList[0].kind === "said"))
@@ -47,6 +51,7 @@ Item {
     readonly property real widest: Math.round(width * 0.9)
 
     signal rated(bool helped)
+    signal corrected()
 
     implicitHeight: parts.implicitHeight
     height: implicitHeight
@@ -92,6 +97,7 @@ Item {
             width: Math.min(bubble.widest, Math.ceil(inner.implicitWidth) + 2 * bubble.pad)
             height: inner.implicitHeight + 2 * bubble.pad
             radius: Menus.Look.corner(Kirigami.Units.cornerRadius * 2)
+            opacity: bubble.misheard ? 0.55 : 1
             color: bubble.error !== "" ? Kirigami.Theme.negativeBackgroundColor
                 : bubble.mine ? Qt.alpha(Kirigami.Theme.highlightColor, 0.22)
                 : Qt.alpha(Kirigami.Theme.textColor, 0.06)
@@ -111,6 +117,7 @@ Item {
                     text: bubble.mine ? bubble.text : bubble.tame(bubble.text)
                     textFormat: bubble.mine ? TextEdit.PlainText : TextEdit.MarkdownText
                     wrapMode: TextEdit.Wrap
+                    font.strikeout: bubble.misheard && bubble.mine
                     onLinkActivated: link => {
                         if (/^https?:\/\//i.test(link))
                             Qt.openUrlExternally(link);
@@ -154,6 +161,20 @@ Item {
                     }
                 }
             }
+        }
+
+        PlasmaComponents.ToolButton {
+            visible: bubble.correctable
+            x: parent.width - width
+            text: i18n("Not what I said")
+            icon.name: "document-edit"
+            font: Kirigami.Theme.smallFont
+            opacity: 0.8
+            onClicked: bubble.corrected()
+
+            PlasmaComponents.ToolTip.text: i18n("Correct the words. What they changed is put back where that can be done.")
+            PlasmaComponents.ToolTip.visible: hovered
+            PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
         }
 
         PlasmaComponents.ToolButton {

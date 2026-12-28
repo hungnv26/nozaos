@@ -104,6 +104,14 @@ msgid "Leave this out"
 msgstr "Bỏ phần này"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Correct the words and press Enter, or hold the button and say it again."
+msgstr "Sửa lại rồi bấm Enter, hoặc giữ nút và nói lại."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
+msgid "Never mind"
+msgstr "Bỏ qua"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "Wait a moment, the microphone is being switched on…"
 msgstr "Chờ một chút, micrô đang bật…"
 
@@ -126,10 +134,6 @@ msgstr "Đang đọc câu trả lời"
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "Stop reading"
 msgstr "Dừng đọc"
-
-#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
-msgid "Never mind"
-msgstr "Bỏ qua"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/AssistantPanel.qml
 msgid "Close"
@@ -220,12 +224,28 @@ msgid "Did not help"
 msgstr "Không hữu ích"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/MessageBubble.qml
+msgid "Not what I said"
+msgstr "Tôi không nói vậy"
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/MessageBubble.qml
+msgid "Correct the words. What they changed is put back where that can be done."
+msgstr "Sửa lại câu này. Những gì đã thay đổi vì câu nghe nhầm sẽ được đưa về như cũ nếu được."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/MessageBubble.qml
 msgid "Steps taken (%1)"
 msgstr "Các bước đã làm (%1)"
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
 msgid "The microphone was not on yet. Speak when it says that it is listening."
 msgstr "Micrô chưa kịp bật. Hãy nói khi thấy chữ Đang nghe."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "“%1” is asked as soon as this answer is finished."
+msgstr "“%1” sẽ được hỏi ngay khi trợ lý trả lời xong câu này."
+
+#. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
+msgid "I am not sure that I heard this right. Press Enter to send it, or say it again."
+msgstr "Tôi không chắc đã nghe đúng. Bấm Enter để gửi, hoặc nói lại."
 
 #. system_files/usr/share/plasma/plasmoids/org.nozaos.assistant/contents/ui/main.qml
 msgid "The AI service gave an answer that could not be read."

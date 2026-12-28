@@ -35,6 +35,7 @@ class Whisper:
         self.asked = []
         self.text = {"auto": "Turn on dark mode.", "en": "Turn on dark mode.", "vi": "Bật chế độ tối."}
         self.language = "english"
+        self.likely = [0.9, 0.8]
 
         class Handler(http.server.BaseHTTPRequestHandler):
             def log_message(self, *_arguments):
@@ -49,7 +50,8 @@ class Whisper:
                 fields = {name.decode(): value.decode() for name, value in fields.items()}
                 fields["sound"] = b"RIFF" in body and b"WAVE" in body
                 outer.asked.append(fields)
-                standin.send_json(self, 200, {"text": outer.text[fields["language"]], "detected_language": outer.language, "language": outer.language})
+                standin.send_json(self, 200, {"text": outer.text[fields["language"]], "detected_language": outer.language, "language": outer.language,
+                                                "segments": [{"words": [{"word": "x", "probability": value} for value in outer.likely]}]})
 
         self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.port = self.server.server_address[1]
@@ -380,13 +382,27 @@ class TheKey(unittest.TestCase):
 
 
 class Settings(SpeechCase):
-    def test_nothing_is_sent_or_read_aloud_unasked(self):
+    def test_it_is_sent_at_once_and_not_read_aloud_unasked(self):
+        # Sent at once: the owner's word of 2026-12-29.
         state = self.core.speech()
-        self.assertFalse(state["send"])
+        self.assertTrue(state["send"])
         self.assertFalse(state["answers"])
-        self.assertTrue(self.core.set_settings({"speech_send": True, "speech_answers": True})["ok"])
-        self.assertTrue(self.core.speech()["send"])
+        self.assertTrue(self.core.set_settings({"speech_send": False, "speech_answers": True})["ok"])
+        self.assertFalse(self.core.speech()["send"])
         self.assertTrue(config.load()["speech_answers"])
+
+
+class Certain(unittest.TestCase):
+    def answer(self, *likely):
+        return {"segments": [{"words": [{"word": "x", "probability": value} for value in likely]}]}
+
+    def test_one_doubtful_word_is_enough(self):
+        self.assertTrue(speech.certain(self.answer(0.9, 0.3)))
+        self.assertFalse(speech.certain(self.answer(0.9, 0.05, 0.9)))
+
+    def test_a_recogniser_that_does_not_say_is_believed(self):
+        self.assertTrue(speech.certain({"text": "Hello"}))
+        self.assertTrue(speech.certain({"segments": [{"words": [{"word": "x"}]}]}))
 
 
 if __name__ == "__main__":

@@ -38,7 +38,7 @@ DEFAULTS = {
     # Talking to the assistant (speech.py), on PCs that can do it: send what
     # was heard at once, instead of showing it first; and read the answers to
     # spoken questions aloud.
-    "speech_send": False,
+    "speech_send": True,
     "speech_answers": False,
 }
 

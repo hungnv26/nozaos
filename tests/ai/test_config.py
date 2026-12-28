@@ -26,7 +26,7 @@ class ConfigTest(support.CoreTestCase):
         self.assertEqual(settings, {
             "kind": "off", "url": "", "model": "",
             "share_checkups": False, "allow_actions": True, "keep_notes": True,
-            "notices": True, "speech_send": False, "speech_answers": False,
+            "notices": True, "speech_send": True, "speech_answers": False,
         })
         # Nothing goes to a model, and no check-up is shared, until the user says so.
         self.assertFalse(config.configured())
@@ -158,7 +158,7 @@ class ConfigTest(support.CoreTestCase):
         self.assertEqual(config.load(), {
             "kind": "network", "url": "", "model": "",
             "share_checkups": False, "allow_actions": False, "keep_notes": True,
-            "notices": True, "speech_send": False, "speech_answers": False,
+            "notices": True, "speech_send": True, "speech_answers": False,
         })
 
     def test_load_turns_an_unknown_kind_off(self):

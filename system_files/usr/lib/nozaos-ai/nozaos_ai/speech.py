@@ -65,6 +65,13 @@ IDLE_SECONDS = 600
 # microphone is not plugged in, stays below this (1 is as loud as it gets).
 QUIET = 0.006
 
+# A sentence with a word the recogniser gives less than this (of 1) waits for
+# the person. Measured 2026-12-29, 100 recordings, clear, noisy, thin or cut
+# short: that held back 1 of the 60 heard right and 8 of the 40 heard wrong,
+# among them all 5 it had made up. At 0.2 it was 3 and 15, and a right one was
+# held back on the first try at a real PC; the button is there for the rest.
+UNSURE = 0.1
+
 # Everyday words of a PC, which the recogniser otherwise takes for others.
 # Measured 2026-12-28: words right in Vietnamese went up to 95 of 100.
 HINTS_VI = ("Lệnh cho máy tính: cài đặt, ổ đĩa, âm lượng, giao diện tối, giao diện sáng, thư mục, tệp, màn hình nền, "
@@ -206,6 +213,13 @@ def _as_wav(samples):
     return out.getvalue()
 
 
+def certain(answer):
+    """Whether the recogniser was sure of every word. Words it is not sure of
+    are not sent by themselves; the person sees them first."""
+    likely = [word.get("probability") for part in answer.get("segments") or [] for word in part.get("words") or []]
+    return min((value for value in likely if isinstance(value, (int, float))), default=1) >= UNSURE
+
+
 def believable(text, seconds):
     """False for what the recogniser makes up out of noise."""
     plain = text.strip(" .!?…\"'-–[]()♪").strip()
@@ -216,7 +230,7 @@ def believable(text, seconds):
 
 
 def hear(samples, preferred="en"):
-    """What was said: (text, language)."""
+    """What was said: (text, language, whether it is certain)."""
     seconds = len(samples) / RATE
     if seconds < SHORTEST_SECONDS:
         raise SpeechError(_("That was too short. Hold the button while you speak, and let go when you have finished."))
@@ -237,7 +251,7 @@ def hear(samples, preferred="en"):
     text = " ".join(unicodedata.normalize("NFC", str(answer.get("text", ""))).split())
     if not believable(text, seconds):
         raise SpeechError(_("Nothing was understood. Try again, a little closer to the microphone."))
-    return text, language
+    return text, language, certain(answer)
 
 
 # -- the microphone -------------------------------------------------------------
@@ -555,12 +569,12 @@ class Speech:
             recorder, self.recorder = self.recorder, None
         try:
             samples = recorder.finish()
-            text, language = hear(samples, preferred)
+            text, language, sure = hear(samples, preferred)
         except SpeechError as error:
             return {"ok": False, "text": "", "message": str(error)}
         finally:
             self._later_stop()
-        return {"ok": True, "text": text, "language": language, "message": ""}
+        return {"ok": True, "text": text, "language": language, "sure": sure, "message": ""}
 
     def drop(self):
         """Never mind: what was recorded is thrown away."""

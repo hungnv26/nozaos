@@ -94,6 +94,26 @@ Rules you always keep:
 - For a slow PC, network trouble, a full disk, a crashing app or questions
   about updates, the PC check-ups give real measurements: use run_checkup."""
 
+# Only for the model that runs on this PC ("This PC" in Settings > AI), which is
+# small. Each line is something it got wrong on a real PC on 2026-12-29. The
+# other models are told what they were told before: more words cost the ones
+# measured more than they gave (docs/assistant-eval.md).
+LOCAL_RULES = """More rules, for you:
+- How something works in NozaOS, where a setting is, which command to use: read
+  the guide for it with read_skill first, then answer."""
+LOCAL_RULES_FULL = LOCAL_RULES + """
+- "On my Desktop" ("trên màn hình nền") means the folder ~/Desktop: the file
+  is ~/Desktop/NAME. Documents is ~/Documents, Downloads is ~/Downloads. Use
+  that path at once and do not ask where the file is.
+- write_file also makes Word documents and spreadsheets: give a path that ends
+  in .docx or .xlsx and plain text as the content. When they ask for a letter
+  or a list, write it yourself and save it.
+- To add something to a file, read it, then write all of it again with
+  write_file.
+- To delete ("xoá", "xóa") is delete_file, never move_file.
+- "Tiếng" as something to hear is the sound (mute, volume), not the language.
+- Asked plainly to restart, shut down or lock the PC, do it with power."""
+
 # How many times in one answer the model may ask for actions. A job at
 # level 4 can take many steps.
 ROUNDS_FULL = 30
@@ -102,12 +122,23 @@ ROUNDS_FULL = 30
 # What an answer sounds like that says something was changed on the PC. Opening
 # something is not here: that changes nothing.
 _CLAIMS = re.compile(
-    r"\bI(?:'ve| have)?(?: just| now)? (?:changed|switched|set|turned|enabled|disabled|applied|installed|removed|deleted|created|moved|renamed|updated)\b"
-    r"|\b(?:is|are) now (?:on|off|set|dark|light|enabled|disabled|using|minimal|vietnamese|english)\b"
-    r"|\b(?:has|have) been (?:changed|switched|set|turned|enabled|disabled|applied|installed|removed|deleted|created|moved|renamed|updated)\b"
-    r"|\bsuccessfully\b|\bI(?:'ll| will) (?:change|switch|set|turn|apply|install|remove|delete|create|move|restart|shut)\b"
-    r"|\bđã (?:được )?(?:chuyển|đổi|thay đổi|bật|tắt|đặt|cài|áp dụng|xoá|xóa|tạo|di chuyển|cập nhật)\b|\bthành công\b"
-    r"|\b(?:tôi|mình) sẽ (?:chuyển|đổi|thay đổi|bật|tắt|đặt|cài|áp dụng|xoá|xóa|tạo|khởi động lại)\b", re.IGNORECASE)
+    r"\bI(?:'ve| have)?(?: just| now)? (?:changed|switched|set|turned|enabled|disabled|applied|installed|removed|deleted|created|moved|renamed|updated|added|saved)\b"
+    r"|^\s*done\b|\bnow (?:has|contains|reads)\b|\b(?:is|are) now (?:on|off|set|dark|light|enabled|disabled|using|minimal|vietnamese|english)\b"
+    r"|\b(?:has|have) been (?:changed|switched|set|turned|enabled|disabled|applied|installed|removed|deleted|created|moved|renamed|updated|added|saved)\b"
+    r"|\bsuccessfully\b"
+    r"|\bđã (?:được )?(?:chuyển|đổi|thay đổi|bật|tắt|đặt|cài|áp dụng|xoá|xóa|tạo|di chuyển|cập nhật|thêm|lưu)\b|\bthành công\b", re.IGNORECASE)
+# "I will switch it" and then nothing. Deleting is not here, nor is an answer
+# with a question in it: there the model stopped to ask first, as its rules
+# want, and must not be pushed on.
+_PROMISES = re.compile(
+    r"\bI(?:'ll| will) (?:change|switch|set|turn|apply|create|restart)\b"
+    r"|\b(?:tôi|mình) sẽ (?:chuyển|đổi|thay đổi|bật|tắt|đặt|áp dụng|tạo|khởi động lại)\b", re.IGNORECASE)
+
+
+def _claims(said):
+    """Whether an answer says that something was changed, or is about to be."""
+    return bool(_CLAIMS.search(said) or ("?" not in said and _PROMISES.search(said)))
+
 
 # Said to the model when it says so and no tool changed anything. When it says
 # it again, it gets the question alone: the conversation before, with its own
@@ -116,7 +147,8 @@ _CLAIMS = re.compile(
 NOT_DONE = """[From NozaOS, not from the person:] Your answer says that something was or will be
 changed, but no tool changed anything on this PC. The person asked: "{text}"
 If that is a change, make it now with a tool. If it cannot be done, say plainly that it was not
-done, and why. If they asked for no change, answer them again without saying that something was
+done, and why. If it deletes something or cannot be put back, and you meant to ask first, ask
+them and do nothing. If they asked for no change, answer them again without saying that something was
 changed. Do not mention this message. Answer in the language the person wrote in."""
 
 
@@ -124,11 +156,13 @@ def full_control(tool_names):
     return "run_command" in tool_names
 
 
-def system_prompt(tool_names, notes=()):
+def system_prompt(tool_names, notes=(), on_this_pc=False):
     """What the model is told before the conversation. `notes` are the
     notes from earlier that fit the question; they come last, in a block
     of their own that says what they are."""
     parts = [RULES_FULL if full_control(tool_names) else RULES]
+    if on_this_pc and tool_names:
+        parts.append(LOCAL_RULES_FULL if full_control(tool_names) else LOCAL_RULES)
     language = i18n.language_name()
     if language:
         parts.append(
@@ -184,8 +218,9 @@ class Assistant:
         tools = self.broker.tools(self.settings)
         names = [tool["function"]["name"] for tool in tools]
         found = notes_for(text, self.settings)
+        on_this_pc = getattr(self.provider, "on_this_pc", False)
         self.notes_used = [entry["id"] for entry in found]
-        messages = [{"role": "system", "content": system_prompt(names, found)}]
+        messages = [{"role": "system", "content": system_prompt(names, found, on_this_pc)}]
         messages += self.history.for_model(conversation)
         messages.append({"role": "user", "content": sent or text})
         self.history.add(conversation, "user", text, sent)
@@ -195,6 +230,9 @@ class Assistant:
 
         pieces, earlier = [], []
         reminded = 0
+        # A change was asked for with a tool and not carried out: the person
+        # said no, or it was refused or failed. Then it is not pushed on.
+        tried = False
 
         def forward(piece):
             pieces.append(piece)
@@ -208,14 +246,14 @@ class Assistant:
                 # Some models cannot use tools at all; carry on without them.
                 if tools and "tool" in str(error).lower():
                     tools = []
-                    messages[0] = {"role": "system", "content": system_prompt([], found)}
+                    messages[0] = {"role": "system", "content": system_prompt([], found, on_this_pc)}
                     continue
                 raise
             if cancel is not None and cancel.is_set():
                 break
             if not reply["tool_calls"]:
                 said = "".join(pieces)
-                if reminded == 2 or not tools or not _CLAIMS.search(said) or self._changed():
+                if reminded == 2 or tried or not tools or not _claims(said) or self._changed():
                     break
                 # It is asked again, and the person never sees what it said
                 # before.
@@ -245,6 +283,7 @@ class Assistant:
                     result = "Stopped by the person before this was done."
                 else:
                     result = self.broker.execute(call["name"], call["arguments"], self.settings, on_note=on_note)
+                    tried = tried or actions.ACTIONS.get(call["name"], {}).get("kind") != "read"
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
                 if call["name"] == "look_at_screen":
                     picture = actions.take_picture() or picture
@@ -270,8 +309,8 @@ class Assistant:
         answer = "".join(pieces).strip()
         if reminded and not answer and not (cancel is not None and cancel.is_set()):
             answer = _("That was not done: nothing was changed on this PC. Try asking in other words.")
-        elif reminded and _CLAIMS.search(answer) and not self._changed():
-            # It keeps saying so. It may be right (something changed long
+        elif (reminded or tried) and _claims(answer) and not self._changed():
+            # It says so all the same. It may be right (something changed long
             # ago), so its words stay, with what is certain below them.
             note = "\n\n" + _("(Nothing on this PC was changed for this answer.)")
             answer += note
