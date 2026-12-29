@@ -1241,7 +1241,10 @@ looked at in two looks.
   was made again with the old installer (run 52230415485); the mended one passed 20 of 20 (run
   52249383841), Windows' partitions the same to the last byte, an update-like change included. The
   same branch hides the red nouveau lines at the start of the Nvidia installer; that can only be
-  seen on a real card and has not been. Not on main yet; the ISOs on the site still have the fault.
+  seen on a real card and has not been. On main since 2026-12-29 (`074d337`, at the owner's word),
+  and in the ISOs on the site since then (runs 52471736564 and 52471740361; install test 200 of 200
+  and, for Nvidia, 199 of 200). Both ISOs passed 20 of 20 beside the stand-in for Windows with
+  Ubuntu's `grub.cfg` on the disk (runs 52482788296 and 52478036563). Not tried on a real PC.
 - **2026-12-28, first look at NozaOS on a real Nvidia card** (`45bd608`, over SSH). The driver
   (620.70.06) runs with Secure Boot on, after its key was accepted on the blue MOK screen; the desktop, OpenGL
   and Vulkan are drawn by the card; video is read and written by it (4K60 to H.264, HEVC and AV1 at
