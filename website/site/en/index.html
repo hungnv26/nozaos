@@ -93,7 +93,7 @@
     <section class="hero wrap">
       <p class="pill"><span class="dot" aria-hidden="true"></span>Early preview &middot; AI assistant built in</p>
       <h1>The AI-native Linux for people coming from Windows or a Mac.</h1>
-      <p class="lede">NozaOS is a Linux desktop with an AI assistant at its centre. Type what you want into the Ask NozaOS box: sort a folder, write a document, install an app. With Full control switched on, it does the whole job without asking; how far it may go is your choice. Pick the look your hands know: a taskbar and start menu if you come from Windows, a top bar and dock if you come from a Mac. It is all open source.</p>
+      <p class="lede">NozaOS is a Linux desktop with an AI assistant at its centre. Type what you want into the Ask NozaOS box: sort a folder, write a document, install an app. With Full control switched on, it does the whole job without asking; how far it may go is your choice. On a PC with an Nvidia graphics card the assistant can run on the PC itself, and you can talk to it. Pick the look your hands know: a taskbar and start menu if you come from Windows, a top bar and dock if you come from a Mac. It is all open source.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#try">Try the preview</a>
         <a class="btn btn-ghost" href="#ai">Watch the assistant work</a>
@@ -379,7 +379,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="6.500" width="11" height="11" rx="2"/><path d="M10 3v3.500M14 3v3.500M10 17.500V21M14 17.500V21M3 10h3.500M3 14h3.500M17.500 10H21M17.500 14H21"/></svg>
           </div>
           <h3>You choose where answers come from</h3>
-          <p>The assistant needs an AI model to answer. Pick an online service from the list (Claude, OpenAI, Gemini, OpenRouter or another) and use your own account and key, or connect to another computer on your network that runs a model. NozaOS does not include a model of its own yet.</p>
+          <p>The assistant needs an AI model to answer. Pick an online service from the list (Claude, OpenAI, Gemini, OpenRouter or another) and use your own account and key, or connect to another computer on your network that runs a model. On a PC with a strong graphics card, the model can run on the PC itself.</p>
         </article>
 
         <article class="card">
@@ -391,8 +391,46 @@
         </article>
       </div>
 
+      <h3 class="sub" id="on-this-pc">With an Nvidia card, it runs on your PC and you can talk to it.</h3>
+
+      <div class="duo clip">
+        <figure>
+          <div class="win"><div class="titlebar" aria-hidden="true"><span class="wb"><i></i><i></i><i></i></span><span class="name">Talking to the assistant — NozaOS</span><span></span></div>
+          <video width="1280" height="720" muted playsinline controls preload="metadata"
+                 poster="/img/nv-talk-en.webp" src="/video/nv-talk-en.mp4"
+                 aria-label="Screen recording: with Win+H held, a question is spoken to the NozaOS Assistant. The panel shows Listening, then the question How much free space is left on my disk? and the answer: You have 362 GB of free space on your disk. Then the sentence Switch to light mode is spoken, and the whole desktop turns from dark to light."></video>
+          </div>
+          <figcaption><strong>Recorded on a PC with an Nvidia RTX 5060 Ti.</strong> The model runs on the card, and no online service is used. Nothing is sped up. The clip has no sound: the label at the bottom left shows when Win+H is held and the sentence is spoken. The sentences were played to the PC from a recording.</figcaption>
+        </figure>
+        <div class="points">
+          <div class="point">
+            <h3>A model on your own graphics card</h3>
+            <p>In Settings &gt; AI, choose This PC and press Download and use once (6.6 GB). After that the assistant needs no online service and no key. It works without the internet and costs nothing, and what you ask stays on the PC.</p>
+          </div>
+          <div class="point">
+            <h3>Hold Win+H and say it</h3>
+            <p>Hold Win+H, or the microphone button in the assistant, say what you want in English or Vietnamese, and let go. The PC turns your voice into words by itself, listens only while you hold the key and keeps no recording. This is a second download, of 1.7 GB.</p>
+          </div>
+          <div class="point">
+            <h3>Heard wrong? Press &ldquo;Not what I said&rdquo;</h3>
+            <p>Your words are sent the moment you let go. If they came out wrong, Not what I said brings them back for you to correct or say again, and puts back what the wrong words changed where that can be done. When the PC is not sure what it heard, the words wait for your Enter.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">In this clip each answer came within four seconds of letting go of the key. A switch in Settings &gt; AI reads the answers aloud. The model on the PC needs a graphics card with at least 8 GB of its own memory, and talking is only in the Nvidia version of NozaOS. Both are new and have been seen on one PC so far, the one in the clip, whose card has 16 GB.</p>
+
+      <p class="note">A model that fits on a graphics card is smaller than the ones online, and it gets more things wrong. While this clip was being made, it opened the home folder when it was asked for Downloads. You can change to an online service and back in Settings &gt; AI at any time.</p>
+
+      <figure class="wide native">
+        <a href="/img/nv-this-pc-en.webp">
+        <img src="/img/nv-this-pc-en.webp" loading="lazy" decoding="async" width="986" height="806"
+             alt="The Settings page for AI on the Nvidia PC, in the dark theme. A green tick reads: Ready: the model on this PC. Under Where the assistant's answers come from, This PC is chosen, with the line: Qwen3.5 9B is on this PC (6.6 GB) and a button Remove from this PC. Under Privacy it reads: What you ask, and what the assistant looks up to answer, stays on this PC. Under Talking to the assistant are two switches: Send what I said as soon as I let go, and Read the answers to spoken questions aloud.">
+        </a>
+        <figcaption><strong>Settings &gt; AI on the same PC.</strong> This PC is chosen as the place the answers come from, and the Privacy line says that what you ask stays on the PC. The two switches for talking are below it.</figcaption>
+      </figure>
+
       <p class="note">For people who write code: Settings &gt; AI can install a coding agent (Claude Code or Codex) from its maker and give it NozaOS's tools that only look things up. This part is new and has not been tried with an installed agent yet.</p>
-      <p class="note">Coming later: voice, and a model that runs on the PC itself.</p>
     </section>
 
     <section class="block wrap" id="desktop">
@@ -660,6 +698,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Signed images, checked on every update</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>The NozaOS Assistant: questions from the taskbar or the dock, five PC check-ups, jobs it does for you, and four levels of control</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Ways in to the assistant from Files and Settings, help with what is on the screen, and notices that offer help</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>New, seen on one PC with an Nvidia card: a model that runs on the PC itself, and talking to the assistant by holding Win+H</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>Vietnamese: the desktop, the assistant and Telex typing</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>A video and music player, a paint program, and scanning, camera and remote desktop apps</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.300 12.300 2.500 2.500 4.900-5.300"/></svg><span>New, tried with test data only: files from a Windows drive, cloud drives in Files, websites as apps, and a hub for coding agents</span></li>
@@ -670,11 +709,11 @@
           <h3>Still to come</h3>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Final wallpapers</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Minimal on more PCs: so far it has been tried on one test laptop</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Minimal on more PCs: so far it has been tried on two</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>NozaOS's own Settings app: it is built, and not switched on yet</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>Testing on a range of real PCs</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>A stable channel: today every PC follows the newest build</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>For the assistant: voice, and a model that runs on the PC itself</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3.500" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>The model on the PC and talking, tried on more PCs and by more people</span></li>
           </ul>
         </div>
       </div>
@@ -787,13 +826,13 @@
         </a>
         <figcaption><strong>One page for all of it.</strong> Settings &gt; Personalization &gt; Look: Standard or Minimal, light or dark, and in Minimal one of four accent colours. Open windows stay open.</figcaption>
       </figure>
-      <p class="note">Every screenshot on this page comes from NozaOS installed on a Lenovo laptop.</p>
+      <p class="note">Every screenshot on this page comes from NozaOS installed on a real PC: a Lenovo laptop, and a desktop PC with an Nvidia card for the clip of talking and the Settings picture under it.</p>
     </section>
 
     <section class="block wrap" id="try">
       <p class="eyebrow">Try it</p>
       <h2>Try the preview.</h2>
-      <p class="intro">Both ISOs install the build of 27 December, with everything this page shows. After that, NozaOS fetches each new build by itself and starts it the next time you restart. A new PC starts in the Standard look; Settings &gt; Personalization &gt; Look switches to Minimal.</p>
+      <p class="intro">Both ISOs install the build of 29 December, with everything this page shows. After that, NozaOS fetches each new build by itself and starts it the next time you restart. A new PC starts in the Standard look; Settings &gt; Personalization &gt; Look switches to Minimal.</p>
 
       <div class="ways">
         <div class="card">
@@ -801,21 +840,21 @@
           <h3>Install from an ISO</h3>
           <p>Download the installer, write it to a USB stick of 16 GB or more, and start a 64-bit Intel or AMD PC from it. It does not install on a Mac with an Apple chip. The install guide walks through each step.</p>
           <div class="get">
-            <a class="btn btn-primary" href="/download/2026-12-27/nozaos-x86_64.iso" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Download the ISO</a>
+            <a class="btn btn-primary" href="/download/2026-12-29/nozaos-x86_64.iso" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Download the ISO</a>
             <a class="btn btn-ghost" href="https://github.com/hungnv26/nozaos/blob/main/docs/user-guide.md" rel="noopener">Read the install guide</a>
           </div>
-          <p class="file">nozaos-x86_64.iso · 8.8 GB · built 27 December 2026</p>
-          <p class="file">SHA-256 checksum: <code class="sum">b24720e6bd246d1447f01c67c1e184ed9c04654a24ac256036e12a3d07f4d886</code></p>
+          <p class="file">nozaos-x86_64.iso · 6.2 GB · built 29 December 2026</p>
+          <p class="file">SHA-256 checksum: <code class="sum">b08c287a5407d5e2cb72717c5dbcceabc1e887942fc7be971259300a6885c284</code></p>
         </div>
         <div class="card">
           <span class="tag">For Nvidia graphics cards</span>
           <h3>ISO with Nvidia's driver</h3>
-          <p>The same NozaOS with Nvidia's driver built in, for a PC with an Nvidia graphics card. Write it to a USB stick and install it the same way. In the automated install test, which runs on a virtual PC with no Nvidia card, it installs and starts, and 190 of 191 checks pass. It has not been tried on a real Nvidia PC yet.</p>
+          <p>The same NozaOS with Nvidia's driver built in, for a PC with an Nvidia graphics card. If the card has 8 GB of its own memory or more, this is the version in which the assistant can run on the PC itself and you can talk to it. Write it to a USB stick and install it the same way. In the automated install test, which runs on a virtual PC with no Nvidia card, it installs and starts, and 199 of 200 checks pass. The same build runs on a real PC with an Nvidia RTX 5060 Ti, beside Windows and with Secure Boot on.</p>
           <div class="get">
-            <a class="btn btn-primary" href="/download/2026-12-27/nozaos-nvidia-x86_64.iso" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Download the Nvidia ISO</a>
+            <a class="btn btn-primary" href="/download/2026-12-29/nozaos-nvidia-x86_64.iso" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Download the Nvidia ISO</a>
           </div>
-          <p class="file">nozaos-nvidia-x86_64.iso · 9.7 GB · built 27 December 2026</p>
-          <p class="file">SHA-256 checksum: <code class="sum">56b46ef16da9802def76b156ce7c3d8f27449370a9acb45220332730ab9abb29</code></p>
+          <p class="file">nozaos-nvidia-x86_64.iso · 7.3 GB · built 29 December 2026</p>
+          <p class="file">SHA-256 checksum: <code class="sum">8a006bc497915176f6522ac7a06db9af3768792da34e766f39145d747768292b</code></p>
         </div>
       </div>
     </section>

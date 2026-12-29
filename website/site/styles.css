@@ -316,6 +316,8 @@ section.block { padding: 112px 0 0; }
 .wide img { display: block; width: 100%; height: auto; border: 1px solid var(--line-2); box-shadow: var(--shadow-sm); }
 .wide figcaption { margin-top: 12px; font-size: .95rem; color: var(--muted); }
 .wide figcaption strong { color: var(--text); font-weight: 600; }
+/* A picture shown no larger than it was taken, so its small text stays sharp. */
+.wide.native { max-width: 986px; }
 .trio { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 /* The assistant's four levels of control */
 .quad { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

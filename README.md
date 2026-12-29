@@ -1,27 +1,89 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="website/site/img/logo-dark.svg">
+    <img src="website/site/img/logo.svg" alt="NozaOS" width="260">
+  </picture>
+</p>
+
 # NozaOS
 
-**The AI-native Linux for people coming from Windows.**
+**The AI-native Linux for people coming from Windows or a Mac.**
 
-NozaOS is a desktop Linux distribution with an AI assistant designed into the system. The assistant checks what is wrong with the PC, changes settings, opens apps and finds files when asked, and asks before it changes anything. The desktop feels familiar to people coming from Windows: the same kind of taskbar, start menu, settings layout and keyboard shortcuts, with a compatibility layer for Windows apps and games. A first version of the assistant is in the image, switched off until you choose where its answers come from.
+[nozaos.com](https://nozaos.com/en/) · [Download the ISO](https://nozaos.com/en/#try) · [User guide](docs/user-guide.md) · [Hướng dẫn tiếng Việt](docs/user-guide.vi.md) · [Change plan](changeplan.md)
 
-It is an image-based system built on [Fedora Kinoite](https://fedoraproject.org/atomic-desktops/kinoite/) (KDE Plasma) through [Universal Blue](https://universal-blue.org/). The whole OS is defined in this repo, built by GitHub Actions, and delivered as a container image that installed machines update from.
+![The NozaOS desktop in the Standard look: the start menu open above a centred taskbar with the Ask NozaOS box](website/site/img/w3-std-start-1100.webp)
+
+NozaOS is a desktop Linux distribution with an AI assistant designed into the system. You tell the assistant what you want, and it sorts a folder, writes a document, installs an app or finds out why the PC is slow. How much it may do without asking is the owner's choice. The desktop comes in two looks, so that people coming from Windows or from a Mac find things where they expect them, and Windows programs run through a compatibility layer.
+
+It is an image-based system built on [Fedora Kinoite](https://fedoraproject.org/atomic-desktops/kinoite/) (KDE Plasma) through [Universal Blue](https://universal-blue.org/). The whole OS is defined in this repo, built and tested by GitHub Actions, and delivered as a signed container image that installed PCs update from.
+
+## A short tour
+
+Every picture and clip here was taken on a real PC that runs NozaOS: a Lenovo X280 laptop and a desktop PC with an Nvidia RTX 5060 Ti. The site, [nozaos.com](https://nozaos.com/en/), has more of them.
+
+### Say it once, and the assistant does the whole job
+
+![Screen recording: the assistant is asked to sort the Downloads folder by type, and moves 15 files into five folders](docs/media/assistant-sorts-downloads.gif)
+
+At the level called Full control, one sentence is enough: "Sort my Downloads folder into folders by type." The assistant looks at the files, makes the folders and moves every file, and its answer lists the steps it took. In this clip the typing and some of the waiting are sped up.
+
+![Screen recording: the assistant writes a packing list as a Word file and opens it in LibreOffice Writer](docs/media/assistant-writes-document.gif)
+
+"Write a packing list for a 3 day trip to Da Lat as a Word file in Documents and open it." The same clips in full quality: [sort a folder](https://nozaos.com/video/full-control2-files-en.mp4), [write a document](https://nozaos.com/video/full-control-document-en.mp4), [install an app](https://nozaos.com/video/full-control2-app-en.mp4).
+
+### On an Nvidia card, the model runs on the PC and you can talk to it
+
+![Screen recording: with Win+H held, a question is spoken, the assistant answers, and a second spoken sentence switches the desktop to light mode](docs/media/assistant-talking-nvidia.gif)
+
+New in the Nvidia version. In Settings > AI, **This PC** downloads a model (Qwen3.5 9B, 6.6 GB) that runs on the graphics card through Ollama. After that the assistant needs no online service and no key, and what is asked stays on the PC. On the same PC a person can hold **Win+H**, say what they want in English or Vietnamese and let go. Speech is turned into words on the PC by whisper.cpp, and no recording is kept. **Not what I said** under a spoken sentence brings the words back, and puts back what they changed where that can be done.
+
+The clip is not sped up: each answer came within four seconds of letting go of the key. It has no sound; the label at the bottom left marks when the key is held. Both features have been seen on one PC so far. [The clip in full quality](https://nozaos.com/video/nv-talk-en.mp4).
+
+<img src="website/site/img/nv-this-pc-en.webp" alt="Settings > AI with This PC chosen: the model is on the PC, and the Privacy line says that what you ask stays on this PC" width="760">
+
+### The owner decides how far it goes
+
+![Settings > AI: four levels, from Ask every time to Full control](website/site/img/w3-std-ai-levels.webp)
+
+There are four levels, from **Ask every time** to **Full control**. A new PC starts at **Balanced**, which makes small changes such as the theme and asks before anything bigger. Going up to the two highest levels asks for the owner's password. At every level the assistant's actions are logged, a changed setting can be undone, and a file it deletes the proper way goes to the Recycle Bin. Even at Full control the system keeps it from wiping a disk, from changing which updates the PC trusts and from opening the PC's password store.
+
+### Two looks: Standard and Minimal
+
+| Standard, for people coming from Windows | Minimal, for people coming from a Mac |
+| --- | --- |
+| ![Standard look, dark: a taskbar at the bottom and round corners](website/site/img/w3-std-desktop-dark-1100.webp) | ![Minimal look, light: a bar at the top, a dock at the bottom and square corners](website/site/img/w3-min-files-1100.webp) |
+
+Standard has a taskbar, a start menu and round corners. Minimal has a slim bar at the top with the open app's menus, a dock, square corners and four accent colours. Both come in light and dark, both run the same programs, and one page in Settings switches between them in a few seconds.
+
+### In Vietnamese too
+
+![The start menu in Vietnamese](website/site/img/w3-std-start-vi-1100.webp)
+
+The desktop, NozaOS's own apps and the assistant are translated into Vietnamese, with Telex typing set up. The assistant answers in the language it is asked in.
+
+## What has been built
+
+For developers who want to know what is in the repo. Each line names where the work lives.
+
+| Part | What it is | Where |
+| --- | --- | --- |
+| The image | Fedora Kinoite 45 with NozaOS's files, packages and identity laid over it. Two versions are built: one for most PCs, one with Nvidia's driver | `Containerfile`, `build_files/`, `system_files/` |
+| The assistant's core | A per-user service in plain Python that every screen talks to over D-Bus, and the `nozaos-ai` command. It holds the conversation, the actions and their four levels, the undo list, the activity log, five PC check-ups that need no model, the guides the model reads and the notes it keeps about the PC | `system_files/usr/lib/nozaos-ai/`, [docs/ai-interface.md](docs/ai-interface.md) |
+| Where answers come from | An online service the owner chooses (with their own key), another computer on the network, or a model on the PC's own graphics card through Ollama | `provider.py`, `local.py` in the core |
+| Talking | Push-to-talk with Win+H, speech to words with whisper.cpp on the PC, answers read aloud with Piper. In the Nvidia version only | `speech.py`, `talk_key.py`, `build_files/build-speech.sh` |
+| The desktop | Seven Plasma widgets written in QML: the start menu, All apps, the assistant's panel, the search, the logo's menu, This PC and the Recycle Bin. Two looks with their themes, icons, window frames and wallpapers, most of them drawn by scripts | `system_files/usr/share/plasma/`, `tools/make-*.py`, `app_style/` |
+| Settings pages | Nine pages of NozaOS's own in C++ and QML: AI, Look, Language, Taskbar, Security, Update, Windows apps, Accounts and Gaming. A Settings app of its own is built and not switched on yet | `settings_pages/`, `settings_app/` |
+| Windows apps | Wine in the image, Bottles from the Store, and the SELinux rules they need | `build_files/build.sh`, `system_files/usr/share/nozaos/selinux/` |
+| Vietnamese | NozaOS's own text, the parts of KDE's programs that KDE has not translated, and a word list | `translations/` |
+| The installer | Fedora's installer with NozaOS's look, built into an ISO on demand | `disk_config/`, `installer/` |
+| Tests | More than 1,300 unit tests. An exam that puts fixed questions to a real model and scores what the assistant did. Close to 200 checks run inside a virtual machine that starts every published image, and again on a system installed from the ISO, also beside a stand-in for Windows | `tests/`, `tools/assistant-eval.py`, [docs/assistant-eval.md](docs/assistant-eval.md), `.github/scripts/vm-checks.sh` |
+| The site | nozaos.com in English and Vietnamese, as plain HTML | `website/` |
 
 ## Status
 
-Early, but installable. The image has NozaOS branding, light and dark themes, its own window frames, icon set and start menu, a Settings app grouped the way Windows users expect, and Wine for running Windows programs. Still to come: final wallpapers, a Settings app of its own, and testing on a range of real PCs. A second look called Minimal (a bar at the top, a dock at the bottom and square corners, in light and dark) is built and has been seen on a test laptop; it is not in a published build or in the ISOs yet. The AI assistant's first stage is in the image: it needs an AI service you choose, online or on another computer on your network, because no model runs on the PC itself yet.
+Early, but installable: version 0.1 is in progress, and there is one update channel. What exists has been seen working on two real PCs, a Lenovo X280 laptop and a desktop PC with an Nvidia RTX 5060 Ti that runs NozaOS beside Windows with Secure Boot on. Still to come: final wallpapers, a stable channel, the Settings app of NozaOS's own, and testing on more PCs and with more people. The model on the PC and talking are new and have been tried on one PC.
 
-## Direction: an AI agent built into Linux
-
-NozaOS is designed around an assistant that ships with the system, not an app added later. The plan is section 8 of [changeplan.md](changeplan.md).
-
-First stage, in the image now:
-
-- **Assistant:** a taskbar button that opens a chat panel.
-- **PC check-ups:** slow PC, Wi-Fi, disk space, a crashed app and update status, explained in plain words. They work without a model too.
-- **Actions that ask first:** opening apps, changing the user's own settings and finding files. A change needs a yes, can be undone and is logged, and a model never gets unrestricted administrator rights.
-- **Where the model runs:** at an online service the user chooses, or on another computer on their network. Nothing leaves the PC until a provider is set up in Settings > AI.
-
-Later: voice, help with what is on the screen, models that run on the PC itself, and a hub for coding agents.
+[changeplan.md](changeplan.md) lists what is not done yet, with a dated log of what was tried and what was found. [CHANGELOG.md](CHANGELOG.md) says what each version holds.
 
 ## How it is built
 
@@ -37,13 +99,13 @@ Later: voice, help with what is on the screen, models that run on the PC itself,
 | `disk_config/iso-test.toml` | The same, plus the installer's answers, for the ISO that CI installs by itself in a virtual machine. Never boot that ISO on a real computer: it erases the first disk |
 | `disk_config/boot-test.toml` | Disk settings for the boot test, including its throwaway test account |
 | `image-template.env` | Image name and metadata read by the `Justfile` |
-| `.github/workflows/build.yml` | Builds and publishes the image on every push to `main` and once a day |
+| `.github/workflows/build.yml` | Builds and publishes the image on every push to `main` and once a day, in two versions: `latest` for most PCs and `nvidia` with Nvidia's driver |
 | `.github/workflows/installer-iso.yml` | Builds the installer ISO on demand, and installs a copy of it in a virtual machine to prove that installing works |
 | `.github/workflows/installer-walkthrough.yml` | Starts an ISO that an earlier Installer ISO run built and saves screenshots of the installer's screens, in a few minutes and without building anything |
 | `.github/workflows/boot-test.yml` | Boots the published image in a virtual machine after each pushed build, runs checks inside it and saves screenshots of the boot splash, login screen and desktop |
 | `.github/workflows/lint.yml`, `tools/lint.sh` | Static checks on every push: scripts, config files, QML and the generated artwork |
 
-A push to `main` builds the image and publishes it to `ghcr.io/hungnv26/nozaos`. The daily build picks up Fedora's security updates without any change here.
+A push to `main` builds the image and publishes it to `ghcr.io/hungnv26/nozaos` (tags `latest` and `nvidia`). The daily build picks up Fedora's security updates without any change here.
 
 ## Branding files
 
@@ -73,7 +135,7 @@ A user who picks other settings in System Settings overrides all of these for th
 
 ### A second look: Minimal
 
-Not in a published build yet. It is built, and has been seen working on a test laptop in English and Vietnamese; what was seen and what was not is in section 21 of `changeplan.md`.
+In the image and the ISOs since 27 December 2026, and seen working on two PCs in English and Vietnamese; what was seen and what was not is in section 21 of `changeplan.md`.
 
 Today's look, called Standard, stays the default: a taskbar at the bottom with the start menu, and round corners. Minimal is a choice a person makes for their own account:
 
@@ -85,11 +147,11 @@ Today's look, called Standard, stays the default: a taskbar at the bottom with t
 
 The switch is the Look page in Settings > Personalization, or `nozaos-look set minimal dark` (`nozaos-look get` prints what is set). A switch takes a few seconds and open windows stay open. Each look keeps its own bars and pinned apps, a wallpaper the person chose is never replaced, and the keyboard shortcuts are the same in both. The menus, the search and the assistant are the same programs in both looks.
 
-What does not change: apps from other makers keep their own icons; Settings, Firefox and LibreOffice keep their menus in their own window; the login screen is the same in both looks. The assistant changes light and dark inside the look a person has and can open the Look page; asking it to switch the look itself was left out. Not tried yet: signing out and in, and after an update.
+What does not change: apps from other makers keep their own icons; Settings, Firefox and LibreOffice keep their menus in their own window; the login screen is the same in both looks. The assistant changes light and dark inside the look a person has and can open the Look page; at Full control it can switch the look itself too. Not tried yet: signing out and in, and after an update.
 
 The layout may resemble other desktops with a top bar and a dock; no other maker's name, logo, icons, wallpapers or fonts are used. The font is Inter.
 
-The files come with the build that brings the look: two more global themes (`org.nozaos.minimal.light.desktop`, `org.nozaos.minimal.dark.desktop`), the colour schemes `NozaOSMinimal*.colors`, the icon themes `NozaOS-minimal` and `NozaOS-minimal-dark`, window frames of the same names, the wallpaper `NozaOS-minimal`, the bars' template `org.nozaos.desktop.minimal`, the command `usr/bin/nozaos-look`, and `app_style/`, a widget style that makes buttons and fields inside apps square.
+The files: two more global themes (`org.nozaos.minimal.light.desktop`, `org.nozaos.minimal.dark.desktop`), the colour schemes `NozaOSMinimal*.colors`, the icon themes `NozaOS-minimal` and `NozaOS-minimal-dark`, window frames of the same names, the wallpaper `NozaOS-minimal`, the bars' template `org.nozaos.desktop.minimal`, the command `usr/bin/nozaos-look`, and `app_style/`, a widget style that makes buttons and fields inside apps square.
 
 ## Desktop files
 
@@ -137,6 +199,8 @@ Every published image is signed with cosign. The image carries the public key (`
 
 ## Checks
 
+- **Unit tests:** `tests/` holds more than 1,300 tests of the assistant's core, the looks, the menus, the translations and the installer's settings. The Lint workflow runs them on every push; they need no desktop.
+- **The assistant's exam:** `tools/assistant-eval.py` puts a fixed set of questions to a real model and scores what the assistant then did, at each level of control and in both languages. A change to the assistant's rules must not lower the score; [docs/assistant-eval.md](docs/assistant-eval.md) has the method and the scores.
 - **Lint:** `tools/lint.sh` runs shellcheck, yamllint, qmllint and desktop-file-validate, parses every JSON, TOML, XML and SVG file, and confirms that the generated artwork matches its generators. It needs a Fedora system or container with those tools; the Lint workflow runs it on every push.
 - **Boot test:** after each pushed build, the image is booted in a virtual machine and `.github/scripts/vm-checks.sh` runs inside it: theme, start menu, apps, Wine, the Store's app source and the signature policy. The run fails if a check fails. Its screenshots and logs are in the run's `boot-screenshots` artifact.
 - **Install test:** the Installer ISO workflow installs from an ISO onto an empty virtual disk, boots the result and runs the same checks there. It also starts the ISO that people download and saves screenshots of the installer's first screen (the `installer-screens` artifact).
@@ -174,7 +238,9 @@ The installer on the ISO is Fedora's (Anaconda). The ISO builder makes it from F
 
 People who only want to install NozaOS should read [docs/user-guide.md](docs/user-guide.md). The same guide in Vietnamese: [docs/user-guide.vi.md](docs/user-guide.vi.md).
 
-Build an installer ISO by running the **Installer ISO** workflow from the Actions tab. The ISO and its checksum are attached to the finished run as the `nozaos-installer-iso` artifact. Write the ISO to a USB stick of 16 GB or more, with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or balenaEtcher, and boot a 64-bit Intel or AMD PC from it. Installing erases the disk you choose.
+The ISOs that were last tested are on [nozaos.com](https://nozaos.com/en/#try), one for most PCs and one with Nvidia's driver, each with its checksum.
+
+To build an installer ISO yourself, run the **Installer ISO** workflow from the Actions tab. The ISO and its checksum are attached to the finished run as the `nozaos-installer-iso` artifact. Write the ISO to a USB stick of 16 GB or more, with [Fedora Media Writer](https://fedoraproject.org/workstation/download) or balenaEtcher, and boot a 64-bit Intel or AMD PC from it. Installing erases the disk you choose.
 
 A machine that already runs a Fedora Atomic or Universal Blue system can switch to NozaOS without reinstalling:
 
@@ -182,6 +248,10 @@ A machine that already runs a Fedora Atomic or Universal Blue system can switch 
 sudo bootc switch ghcr.io/hungnv26/nozaos:latest
 ```
 
+Use the tag `nvidia` in place of `latest` on a PC with an Nvidia graphics card.
+
 ## Credits and licence
 
-The build setup comes from Universal Blue's [image-template](https://github.com/ublue-os/image-template), licensed under Apache-2.0 (see `LICENSE`). NozaOS is not affiliated with Microsoft, the Fedora Project or Universal Blue.
+The build setup comes from Universal Blue's [image-template](https://github.com/ublue-os/image-template), licensed under Apache-2.0 (see `LICENSE`). The model on the PC runs through [Ollama](https://ollama.com/), and speech uses [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [Piper](https://github.com/OHF-Voice/piper1-gpl).
+
+NozaOS is not affiliated with Microsoft, Apple, Nvidia, the Fedora Project or Universal Blue. Windows is a trademark of Microsoft, and Mac is a trademark of Apple.
