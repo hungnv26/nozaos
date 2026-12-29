@@ -271,5 +271,24 @@
         "has": "check \"LibreOffice opens and stays open\""
       }
     ]
+  },
+  {
+    "id": "2026-12-29-every-pc-had-the-same-id",
+    "what": "The test PC came back from an update under a new network address and without its earlier logs. Its own ID (/etc/machine-id) had changed, and was the same as on every other PC with that version of NozaOS.",
+    "cause": "The build upgrades systemd, and that package's script writes an ID at once: into the image. A PC that never changed the file gets the new image's one at each update.",
+    "guards": [
+      {
+        "file": "build_files/build.sh",
+        "has": ": > /etc/machine-id"
+      },
+      {
+        "file": ".github/scripts/vm-checks.sh",
+        "has": "check \"This PC has an ID of its own, and the image holds none\""
+      },
+      {
+        "file": ".github/scripts/boot-screenshots.sh",
+        "has": "type_text \"sh sameid.sh\""
+      }
+    ]
   }
 ]

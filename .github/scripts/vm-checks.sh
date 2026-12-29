@@ -411,6 +411,17 @@ check "LibreOffice opens and stays open" libreoffice_stays_open
 if ((installed)); then
     check "The system disk has a name" system_disk_named
 fi
+# The image must hold no ID, or all PCs share it and lose it at an update. The
+# ID in use must be in the file itself, not only laid over it until the next
+# start.
+own_machine_id() {
+    local id
+    if [[ -s /usr/etc/machine-id ]]; then echo "the image holds an ID"; return 1; fi
+    id="$(cat /etc/machine-id)"
+    [[ "${id}" =~ ^[0-9a-f]{32}$ ]] || { echo "the PC has no ID"; return 1; }
+    if findmnt --noheadings /etc/machine-id; then echo "the ID was not saved"; return 1; fi
+}
+check "This PC has an ID of its own, and the image holds none" own_machine_id
 check "Win+R opens the run box" key_runs 0x10000052 org.kde.krunner.desktop
 check "Win+E opens Files" key_runs 0x10000045 org.kde.dolphin.desktop
 check "Win+I opens Settings" key_runs 0x10000049 systemsettings.desktop
@@ -2369,6 +2380,13 @@ kwriteconfig6 --file plasma-localerc --group Formats --key LANG vi_VN.UTF-8
 { localectl status; echo; cat /etc/locale.conf; echo; cat "\${HOME}/.config/plasma-localerc"; } >> "\${HOME}/setvi.txt" 2>&1
 curl -s --upload-file "\${HOME}/setvi.txt" ${HOST}/setvi.txt
 SETVI
+    # For the second start: is the ID of this PC still the one it had here?
+    cp /etc/machine-id "${HOME}/first-id.txt"
+    cat > "${HOME}/sameid.sh" << SAMEID
+#!/bin/sh
+if cmp "\${HOME}/first-id.txt" /etc/machine-id; then echo "ID kept"; else echo "ID changed"; fi > "\${HOME}/sameid.txt" 2>&1
+curl -s --upload-file "\${HOME}/sameid.txt" ${HOST}/same-id.txt
+SAMEID
 fi
 
 echo "DONE  passed=${passed} failed=${failed}" >> "${RESULTS}"

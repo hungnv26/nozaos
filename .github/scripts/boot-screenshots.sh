@@ -278,6 +278,11 @@ monitor "sendkey ret"
 wait_for_line "${OUT}/vm/secure-boot.txt" "SecureBoot" 60 || true
 shot "secure-boot-3-terminal"
 
+# The PC's own ID, against the one noted by the checks in the first start.
+type_text "sh sameid.sh"
+monitor "sendkey ret"
+wait_for_line "${OUT}/vm/same-id.txt" "ID" 60 || true
+
 # Set the whole system to Vietnamese, as the installer does for someone who
 # picks that language, with the script the checks left behind.
 type_text "sh setvi.sh"
@@ -324,6 +329,14 @@ if grep -q '^SecureBoot enabled' "${OUT}/vm/secure-boot.txt" 2> /dev/null; then
 else
     echo "Secure Boot: NOT confirmed; see the secure-boot screenshots."
 fi
+same_id=1
+if grep -q '^ID kept' "${OUT}/vm/same-id.txt" 2> /dev/null; then
+    echo "The PC's own ID: the same after a restart."
+    same_id=0
+else
+    echo "The PC's own ID: NOT the same after a restart, or no answer."
+    cat "${OUT}/vm/same-id.txt" 2> /dev/null || true
+fi
 if [[ ! -f "${OUT}/vm/results.txt" ]] || ! grep -q '^DONE' "${OUT}/vm/results.txt"; then
     echo "No complete results came back from the virtual machine."
     exit 1
@@ -333,4 +346,4 @@ cat "${OUT}/vm/ask-box.txt"
 if grep -q '^FAIL' "${OUT}/vm/results.txt" "${OUT}/vm/ask-box.txt"; then
     exit 1
 fi
-exit "${secure_boot}"
+exit "$((secure_boot || same_id))"

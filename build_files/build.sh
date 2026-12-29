@@ -289,3 +289,16 @@ for folder in /var/home /var/mnt /var/srv /var/opt /var/usrlocal; do
         exit 1
     fi
 done
+
+### Every PC makes an ID of its own
+# /etc/machine-id tells one PC from another: the name its logs are kept
+# under, and what its Wi-Fi address is worked out from. The upgrade step
+# brings a new systemd, whose package script writes an ID on the spot, into
+# the image. Until 2026-12-29 every PC on one version of NozaOS therefore had
+# the same ID, and another one after each update: the test PC came back from
+# an update under a new network address and without its earlier logs. An
+# empty file is what systemd asks of an image: the PC fills it in at its
+# first start and keeps it through updates. (Not a missing file: that would
+# start systemd's own first-start questions.)
+: > /etc/machine-id
+chmod 0444 /etc/machine-id

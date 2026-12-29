@@ -1339,3 +1339,12 @@ looked at in two looks.
   made twice as large as the image, and the image had just lost 6 GB (Ollama 0.40.26 took the place of
   Fedora's 0.24, which brought AMD's programming tools along). The disk now has 32 GiB whatever the
   image weighs, and the test stops with a clear message when it is smaller.
+- **2026-12-29, every PC had the same ID.** Seen when the Nvidia PC came back from its update under
+  another network address. The ID that tells one PC from another was written into the image by a
+  package's script during the build, so it was the same for everybody on one version and changed with
+  each update; the logs from before went out of sight each time. The image now holds an empty file, and
+  each PC makes its own ID once. PCs that already run NozaOS get their lasting one with the next
+  update. The startup test checks it, also after a restart. **Noted, not done:** the logs kept under
+  the earlier IDs stay on the disk; the key that lets programs talk to a braille display
+  (`/etc/brlapi.key`) comes from the base image and is the same everywhere (it is of use only to
+  programs already on the PC).
