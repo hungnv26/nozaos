@@ -37,7 +37,7 @@ At the level called Full control, one sentence is enough: "Sort my Downloads fol
 
 New in the Nvidia version. In Settings > AI, **This PC** downloads a model (Qwen3.5 9B, 6.6 GB) that runs on the graphics card through Ollama. After that the assistant needs no online service and no key, and what is asked stays on the PC. On the same PC a person can hold **Win+H**, say what they want in English or Vietnamese and let go. Speech is turned into words on the PC by whisper.cpp, and no recording is kept. **Not what I said** under a spoken sentence brings the words back, and puts back what they changed where that can be done.
 
-The clip is not sped up: each answer came within four seconds of letting go of the key. It has no sound; the label at the bottom left marks when the key is held. Both features have been seen on one PC so far. [The clip in full quality](https://nozaos.com/video/nv-talk-en.mp4).
+The clip is not sped up: each answer came within four seconds of letting go of the key. It has no sound; the label at the bottom left marks when the key is held. The sentences were read by a computer voice and played to the PC. Both features have been seen on one PC so far. [The clip in full quality](https://nozaos.com/video/nv-talk-en.mp4).
 
 <img src="website/site/img/nv-this-pc-en.webp" alt="Settings > AI with This PC chosen: the model is on the PC, and the Privacy line says that what you ask stays on this PC" width="760">
 
